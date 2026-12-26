@@ -1,5 +1,5 @@
-/*  Tests indépendants, d'après la spécification seule (SPEC_IMPL_I3_I5_TEMOIN.md, notée SPEC ; docs/CHEMIN_COMPLET_2612.md,
-    § 3, invariants I-1 à I-6) : signature exacte des familles (I-5), politique d'approbation (I-3, I-4), témoins des preuves.
+/*  Tests indépendants, d'après la spécification seule (SPEC_IMPL_I3_I5_TEMOIN.md, notée SPEC, amendements v0.2 compris ;
+    docs/CHEMIN_COMPLET_2612.md, § 3, invariants I-1 à I-6) : signature exacte des familles (I-5), politique d'approbation (I-3, I-4), témoins des preuves.
     Du code testé, seuls l'interface (noms, arités, formes des termes et des champs) est reprise. Les attendus viennent de SPEC.
 
     Sans donnée externe, sauf le bloc signature_requetes_compilees (sauté si la base est absente : OEDIPAMAAS_BASE_CHEMIN, par
@@ -8,13 +8,13 @@
 
     Générateurs : graine fixée 2612, et graine variable par la variable d'environnement OEDIPAMAAS_GRAINE_I5 (affichée).
 
-    Ordre de chargement. signature_famille est chargé ici EN PREMIER, avant library(yall) et les modules qui l'importent :
-    c'est le seul ordre dans lequel signature/3 fonctionne au commit 8bc1ddf. Les tests de contenu (forme canonique,
-    politique, codage) peuvent ainsi porter leur propre verdict ; le défaut de chargement a ses tests à lui, bloc
-    signature_chargement, chacun dans un processus neuf et dans les ordres réels de la commande. Aucun attendu n'en dépend.  */
+    Ordre de chargement (SPEC v0.2) : signature/3 doit fonctionner quand library(yall) est chargée avant le module ; les
+    bibliothèques (yall comprise, par use_module(library(yall))) et les modules qui importent signature_famille le sont donc
+    avant lui, et aucun chargement « en premier » ne masque le défaut. Le bloc signature_chargement refait chaque ordre réel
+    dans un processus neuf.  */
 :- encoding(utf8).
-:- use_module('../../oedipamaas/socle/signature_famille', []).     % en premier : voir l'en-tête
 :- use_module(library(plunit)).
+:- use_module(library(yall)).
 :- use_module(library(process)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -26,6 +26,7 @@
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/satisfaction', []).
+:- use_module('../../oedipamaas/socle/signature_famille', []).
 :- use_module(connaissances_essai, []).
 :- use_module(adaptation_04, [k04/3]).
 
@@ -37,6 +38,23 @@ sig(Type, F, S) :- requetes_iconclass:signature(Type, requete(n, F), S).
 sig(F, S) :- sig(classe, F, S).
 
 sha256_prefixe(S, H) :- crypto_data_hash(S, Hex, [algorithm(sha256), encoding(utf8)]), string_concat("sha256:", Hex, H).
+
+% SPEC v0.2 : « sha256 de la forme écrite de (Signature, Langue) ». La spécification ne fixe pas l'écrivain : on admet les deux
+% formes écrites relisibles standard de Prolog du couple (writeq et write_canonical), Signature étant la chaîne de l'entrée.
+empreintes_du_couple(S, L, Hs) :-
+    atom_string(A, L),
+    with_output_to(string(F1), writeq((S, A))), with_output_to(string(F2), write_canonical((S, A))),
+    maplist(sha256_prefixe, [F1, F2], Hs).
+
+% les empreintes publiées des familles d'une liste d'entrées, par couple (Signature, "langue")
+% (accès aux champs hors des méta-appels : la notation pointée s'évaluerait avant le but qui lie le dictionnaire)
+familles_de(Entrees, CoupleH) :-
+    politique([Entrees], P), get_dict(familles, P, Fs), maplist(couple_empreinte, Fs, CoupleH).
+couple_empreinte(F, (S-L)-H) :- get_dict(signature, F, S), get_dict(langue, F, L), get_dict(empreinte, F, H).
+
+langue_aleatoire(L) :-
+    random_between(1, 4, N), length(Cs, N),
+    maplist([C]>>random_member(C, [a, e, n, f, r, g, 'Z', '-', ' ', '\'', 'é', '1']), Cs), atomic_list_concat(Cs, L).
 
 % les quatre exemples exigés par SPEC § 1
 exemple(un_lion, type(v(x), lion)).
@@ -71,7 +89,7 @@ sans_mots(type(X, _), type(X, w)).
 sans_mots(propriete(X, _), propriete(X, w)).
 sans_mots(evenement(E, _), evenement(E, w)).
 sans_mots(relation(X, _, Y), relation(X, w, Y)).
-sans_mots(nom(X, Ks), nom(X, Ws)) :- length(Ks, N), length(Ws, N), maplist(=(w), Ws).
+sans_mots(nom(X, _), nom(X, w)).            % SPEC v0.2 : la liste de variantes est un seul emplacement, quelle que soit sa longueur
 sans_mots(genre(_), genre(w)).
 sans_mots(role(E, R, X), role(E, R, X)).
 sans_mots(meme(X, Y), meme(X, Y)).
@@ -122,11 +140,14 @@ atome_(1, type(X, W)) :- referent(X), mot(W).
 atome_(2, type(X, W)) :- referent(X), mot(W).
 atome_(3, propriete(X, W)) :- referent(X), mot(W).
 atome_(4, relation(X, W, Y)) :- referent(X), referent(Y), mot(W).
-atome_(5, nom(X, [W])) :- referent(X), mot(W).
+atome_(5, nom(X, Ws)) :- referent(X), variantes(Ws).
 atome_(6, evenement(E, W)) :- evenement_(E), mot(W).
 atome_(7, role(E, R, X)) :- evenement_(E), referent(X), random_member(R, [agent, patient]).
 atome_(8, et([type(X, W), type(Y, W2), distincts(X, Y)])) :-
     referent(X), repeat, referent(Y), Y \== X, !, mot(W), mot(W2).
+
+variantes(Ws) :- random_between(1, 4, N), length(Ws, N), maplist([W]>>random_member(W, [lion, agneau, roi, georges, 'saint georges']), Ws).
+variantes_neuves(Ws) :- random_between(1, 6, N), length(Ws, N), maplist([W]>>random_member(W, [chien, 'saint georges', 'épée', w, v1]), Ws).
 
 formule(D, F) :-
     random_between(1, 10, I),
@@ -154,7 +175,7 @@ remplacer_mots(type(X, _), type(X, W)) :- !, mot_neuf(W).
 remplacer_mots(propriete(X, _), propriete(X, W)) :- !, mot_neuf(W).
 remplacer_mots(evenement(X, _), evenement(X, W)) :- !, mot_neuf(W).
 remplacer_mots(relation(X, _, Y), relation(X, W, Y)) :- !, mot_neuf(W).
-remplacer_mots(nom(X, Ks), nom(X, Ws)) :- !, maplist([_, W]>>random_member(W, [chien, 'saint georges', 'épée', w, v1]), Ks, Ws).   % une clé est un atome
+remplacer_mots(nom(X, _), nom(X, Ws)) :- !, variantes_neuves(Ws).     % une clé est un atome ; la longueur change aussi
 remplacer_mots(A, A).
 mot_neuf(W) :- random_member(W, [chien, cheval, 'saint georges', 'épée', 1000, w, v1]).
 
@@ -313,15 +334,56 @@ test(graphes_reguliers_graine_variable) :- graine_variable(G), campagne_symetriq
 
 :- end_tests(signature_generateur).
 
+% --- Les noms propres (SPEC v0.2) : une liste de variantes est un seul emplacement de mots ------------------------------------
+
+noms_de(F, Ls) :- findall(N, ( sub_term(A, F), nonvar(A), A = nom(_, K), length(K, N) ), Ls).
+
+campagne_noms(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(Longueurs,
+            ( between(1, N, _),
+              requete_aleatoire(F0), F = et([F0, nom(v(a), [georges])]),
+              requetes:bien_formee(requete(g, F), []),
+              remplacer_mots(F, G0), melanger(G0, G1), renommer(G1, G),
+              sig(F, S), sig(G, S2),
+              ( S == S2 -> true ; format(user_error, "~Nnoms, graine ~w : ~q ~q~n", [Graine, F, G]) ), assertion(S == S2),
+              % négatif : un atome nom de plus n'est pas une variante de plus
+              variantes(Vs), sig(et([F, nom(v(a), Vs)]), S3), assertion(S3 \== S),
+              noms_de(F, L1), noms_de(G, L2), append(L1, L2, Longueurs) ),
+            Ls),
+    append(Ls, Toutes), sort(Toutes, U), length(U, K), assertion(K >= 4).      % le générateur varie bien les longueurs
+
+:- begin_tests(signature_noms).
+
+test(le_nombre_de_variantes_ne_compte_pas) :-
+    sig(nom(v(x), [georges]), S1), sig(nom(v(x), [michel, 'saint michel', michael]), S2),
+    assertion(S1 == S2), assertion(sub_string(S1, _, _, _, "nom(v1,w)")).
+test(longueurs_de_un_a_trente) :-                 % limite
+    sig(nom(v(x), [a]), S),
+    forall(between(1, 30, N), ( length(Ks, N), maplist(=(georges), Ks), sig(nom(v(x), Ks), S2), assertion(S2 == S) )).
+test(deux_atomes_nom_ne_sont_pas_deux_variantes) :-      % négatif : le nombre d'atomes et leurs variables restent
+    sig(nom(v(x), [a, b]), S1),
+    sig(et([nom(v(x), [a]), nom(v(x), [b])]), S2),
+    sig(et([nom(v(x), [a]), nom(v(y), [b])]), S3),
+    sig(type(v(x), a), S4),
+    sort([S1, S2, S3, S4], U), assertion(length(U, 4)).
+test(generateur_noms_graine_fixee) :- campagne_noms(2612, 300).
+test(generateur_noms_graine_variable) :- graine_variable(G), campagne_noms(G, 300).
+
+:- end_tests(signature_noms).
+
 % --- L'interface de SPEC § 1 dans les ordres de chargement réels, chacun dans un processus neuf ---------------------------------
 
 socle(Module, Chemin) :-
     source_file(socle(_, _), F), file_directory_name(F, D), atom_concat(D, '/../../oedipamaas/socle/', S0),
     atom_concat(S0, Module, A), absolute_file_name(A, Chemin, [file_type(prolog), access(read)]).
 
+a_charger(library(L), library(L), '') :- !.
+a_charger(M, C, ', []') :- socle(M, C).
+
 % charger les modules dans cet ordre, puis demander la signature de « lion » par le module dit
 signature_en_processus(Modules, Par, Exit, Sortie) :-
-    findall(U, ( member(M, Modules), socle(M, C), format(atom(U), "use_module(~q, [])", [C]) ), Us),
+    findall(U, ( member(M, Modules), a_charger(M, C, Imports), format(atom(U), "use_module(~q~w)", [C, Imports]) ), Us),
     format(atom(But), "~q:signature(classe, requete(n, type(v(x), lion)), S), write(S)", [Par]),
     append(Us, [But], Buts), atomic_list_concat(Buts, ', ', Tout),
     format(atom(G), "catch((~w), E, (print_message(error, E), halt(1)))", [Tout]),
@@ -331,6 +393,8 @@ signature_en_processus(Modules, Par, Exit, Sortie) :-
 
 ordre(temoin_positif_signature_famille_seul, [signature_famille], signature_famille).
 ordre(interface_de_la_spec_requetes_iconclass, [requetes_iconclass], requetes_iconclass).
+ordre(yall_avant_le_module, [library(yall), signature_famille], signature_famille).          % SPEC v0.2
+ordre(yall_avant_requetes_iconclass, [library(yall), requetes_iconclass], requetes_iconclass).
 ordre(codage_seul, [codage], signature_famille).
 ordre(sortie_noyau_puis_codage, [sortie_noyau, codage], signature_famille).
 ordre(commande_puis_codage, [oedipamaas, codage], signature_famille).
@@ -356,6 +420,16 @@ charger_index_reel :-
 
 :- begin_tests(signature_requetes_compilees, [condition(base_chemin(_)), setup(charger_index_reel),
                                               cleanup(retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)))]).
+
+% SPEC v0.2 : 11H(GEORGE), même signature en fr et en en, quel que soit le nombre de variantes
+test(saint_georges_meme_signature_en_fr_et_en_en, [nondet]) :-
+    findall(L-T-F, ( member(L, [fr, en]), requetes_index:requete_compilee('11H(GEORGE)', L, _, requete(_, F), _, _, _, T/_/_) ), Rs0),
+    sort(Rs0, Rs), assertion(memberchk(fr-_-_, Rs)), assertion(memberchk(en-_-_, Rs)),
+    findall(L-N, ( member(L-_-F, Rs), noms_de(F, [N|_]) ), Ns), format(user_error, "~N% 11H(GEORGE), variantes : ~w~n", [Ns]),
+    assertion(( member(fr-A, Ns), member(en-B, Ns), A =\= B )),        % la prémisse : des nombres différents
+    findall(S, ( member(_-T-F, Rs), sig(T, F, S) ), Ss0), sort(Ss0, Ss), assertion(Ss = [_]),
+    Ss = [S0|_], member(_-T0-nom(V, _), Rs), !,
+    forall(between(1, 12, N), ( length(Ks, N), maplist(=('GEORGE'), Ks), sig(T0, nom(V, Ks), S1), assertion(S1 == S0) )).
 
 test(invariance_sur_un_echantillon_de_suffisantes) :-
     set_random(seed(2612)),
@@ -406,8 +480,30 @@ test(chaque_famille_dit_signature_langue_empreinte) :-
     assertion(length(P.familles, 2)),
     findall(S-L, ( member(F, P.familles), dict_pairs(F, _, Ps), pairs_keys(Ps, Ks),
                    assertion(Ks == [empreinte, langue, signature]),
-                   S = F.signature, L = F.langue, sha256_prefixe(S, H), assertion(F.empreinte == H) ), SLs),
+                   S = F.signature, L = F.langue, empreintes_du_couple(S, L, Hs), assertion(memberchk(F.empreinte, Hs)) ), SLs),
     msort(SLs, Obs), msort([S1-"en", S2-"fr"], Att), assertion(Obs == Att).
+% SPEC v0.2 : deux approbations de même signature et de langues différentes ont deux empreintes
+test(meme_signature_deux_langues_deux_empreintes, [forall(member(L1-L2, [fr-en, en-essai, 'zh-Hant'-'zh-hant']))]) :-
+    sigs([S|_]), familles_de([famille_justifiee(S, L1), famille_justifiee(S, L2)], Fs),
+    pairs_values(Fs, Hs), assertion(Hs = [_, _]), sort(Hs, U), assertion(length(U, 2)),
+    sha256_prefixe(S, SansLangue), assertion(\+ memberchk(SansLangue, Hs)).
+test(empreinte_de_famille_ne_depend_que_du_couple) :-     % négatif : ni des autres entrées, ni de leur ordre
+    sigs([S1, S2, S3|_]), familles_de([famille_justifiee(S1, fr)], [C-H]),
+    familles_de([famille_justifiee(S3, en), famille_justifiee(S1, fr), famille_justifiee(S2, essai)], Fs),
+    assertion(memberchk(C-H, Fs)).
+test(generateur_empreintes_de_familles_graine_fixee) :- campagne_familles(2612, 200).
+test(generateur_empreintes_de_familles_graine_variable) :- graine_variable(G), campagne_familles(G, 200).
+
+campagne_familles(Graine, N) :-
+    sigs(Sigs), set_random(seed(Graine)),
+    findall(Fs, ( between(1, N, _), random_between(1, 4, K), length(Es, K),
+                  maplist({Sigs}/[famille_justifiee(S, L)]>>
+                              ( random_member(S, Sigs), ( maybe(0.5) -> random_member(L, [fr, en, essai]) ; langue_aleatoire(L) ) ), Es),
+                  familles_de(Es, Fs) ), Fss),
+    append(Fss, Toutes0), sort(Toutes0, Toutes),
+    pairs_keys(Toutes, Couples), pairs_values(Toutes, Hs),
+    sort(Couples, UC), sort(Hs, UH), length(Toutes, NT), length(UC, NC), length(UH, NH),
+    assertion(NC == NT), assertion(NH == NT).      % une empreinte par couple, un couple par empreinte
 test(generateur_ensembles_egaux_ssi_empreintes_egales_graine_fixee) :- campagne_politique(2612, 200).
 test(generateur_ensembles_egaux_ssi_empreintes_egales_graine_variable) :- graine_variable(G), campagne_politique(G, 200).
 
@@ -444,6 +540,60 @@ test(forme_nouvelle_acceptee) :-
     assertion(Es == [famille_justifiee(S, en)]).
 
 :- end_tests(politique_ancienne_forme).
+
+% SPEC v0.2, « Langue d'une entrée » : tout atome de langue est accepté ; un terme non atomique ou non instancié est refusé.
+% (Les chaînes et les nombres sont atomiques sans être des atomes : la spécification ne tranche pas, ils ne sont pas testés.)
+requete_en(L, Sig) :-
+    sig(classe, type(v(x), lion), Sig),
+    assertz(requetes_index:requete_compilee('E', L, classe, requete('E', type(v(x), lion)), aucune, compilee, [], classe/1/[[type]])).
+oublier_requete_en :- retractall(requetes_index:requete_compilee('E', _, _, _, _, _, _, _)).
+
+justifiee_au_codage(L) :- codage:famille_de_requete_justifiee(classe/1/[[type]], requete(n, type(v(x), chien)), L).
+
+refusee(E) :-
+    avec_politique([[E]], ( leve_une_erreur(codage:familles_de_la_politique(_), _),
+                            leve_une_erreur(sortie_noyau:politique_du_noyau(_), _),
+                            leve_une_erreur(justifiee_au_codage(fr), _) )).
+
+langue_acceptee(L, Autre) :-
+    setup_call_cleanup(
+        requete_en(L, Sig),
+        avec_politique([[famille_justifiee(Sig, L)]],
+            ( codage:familles_de_la_politique(Es), assertion(Es == [famille_justifiee(Sig, L)]),
+              familles_de([famille_justifiee(Sig, L)], [(Sig-LS)-_]), atom_string(L, LA), assertion(LS == LA),
+              assertion(( justifiee_au_codage(L) -> true )), assertion(\+ justifiee_au_codage(Autre)),
+              sortie_noyau:famille_justifiee('E'-L, B), assertion(B == true) )),
+        oublier_requete_en).
+
+:- begin_tests(politique_langue).
+
+test(langue_d_essai_acceptee, [forall(member(L, [essai, gen]))]) :- langue_acceptee(L, en).
+test(langue_d_essai_n_approuve_pas_une_autre_langue) :-      % négatif (I-4)
+    setup_call_cleanup(
+        requete_en(essai, Sig),
+        avec_politique([[famille_justifiee(Sig, en)]], ( sortie_noyau:famille_justifiee('E'-essai, B), assertion(B == false),
+                                                        assertion(\+ justifiee_au_codage(essai)) )),
+        oublier_requete_en).
+test(atomes_de_langue_inhabituels, [forall(member(L, ['zh-Hant', 'Langue d’essai', x]))]) :- langue_acceptee(L, en).   % limite
+test(terme_non_atomique_refuse, [forall(member(L, [lang(fr), 'fr'-'CA', [fr], [fr, en], f(_)]))]) :-
+    sig(type(v(x), lion), S), refusee(famille_justifiee(S, L)).
+test(langue_non_instanciee_refusee) :-                       % limite : elle s'unifierait à toute langue
+    sig(type(v(x), lion), S), refusee(famille_justifiee(S, _)).
+test(langue_refusee_melee_a_une_entree_valide) :-
+    sig(type(v(x), lion), S),
+    avec_politique([[famille_justifiee(S, essai)], [famille_justifiee(S, _)]],
+                   ( leve_une_erreur(codage:familles_de_la_politique(_), _),
+                     leve_une_erreur(sortie_noyau:politique_du_noyau(_), _) )).
+test(generateur_langues_graine_fixee) :- campagne_langues(2612, 100).
+test(generateur_langues_graine_variable) :- graine_variable(G), campagne_langues(G, 100).
+
+campagne_langues(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(L-Autre, ( between(1, N, _), langue_aleatoire(L), langue_aleatoire(Autre), L \== Autre ), Ps),
+    assertion(Ps \== []),
+    forall(member(L-Autre, Ps), langue_acceptee(L, Autre)).
+
+:- end_tests(politique_langue).
 
 % ==============================================================================================================================
 % I-4 (langue, schéma), I-1 et I-2 sur le codage : un index de requêtes écrit ici et le K d'essai de test_codage.pl
@@ -552,6 +702,42 @@ texte_construit(N, Brut, Texte, Entites, Passages) :-
     random_member(Avant, ["", " ", "\n\n  ", "\t"]), random_member(Apres, ["", "  \n"]),
     atomics_to_string([Avant, Texte, Apres], Brut).
 
+types_d_appui(P, Ts) :- findall(T, ( member(X, P.temoins), T = X.type_appui ), Ts0), msort(Ts0, Ts).
+
+% deux ou trois entités ; chaque atome demande le mot de son entité (mot_egal) ou « fruit » sur une pomme (chemin_de_sens) ; des
+% distinctions entre variables. L'attendu vient de la construction et de SPEC v0.2, pas de la sortie.
+campagne_types(Graine, N) :-
+    set_random(seed(Graine)),
+    forall(between(1, N, _), cas_types(Graine)).
+cas_types(Graine) :-
+    random_between(2, 3, K),
+    findall(I-W, ( between(1, K, I), random_member(W, [homme, pomme]) ), Ms),
+    findall(e(E, W, Pid)-passage(Pid, D, F),
+            ( member(I-W, Ms), atom_concat(e, I, E), atom_concat(p_, I, Pid), D is (I - 1) * 6, F is D + 5 ), EPs),
+    pairs_keys_values(EPs, Es, Passages),
+    findall(W, member(_-W, Ms), Mots), atomics_to_string(Mots, " ", Texte),
+    findall(type(v(V), Q)-TA,
+            ( member(I-W, Ms), atom_concat(x, I, V),
+              ( W == pomme, maybe(0.5) -> Q = fruit, TA = "chemin_de_sens" ; Q = W, TA = "mot_egal" ) ), AtTs),
+    pairs_keys_values(AtTs, Atomes, Types),
+    findall(distincts(v(X), v(Y))-distinct(A, B),
+            ( member(I-_, Ms), member(J-_, Ms), I < J, maybe(0.6), atom_concat(x, I, X), atom_concat(x, J, Y),
+              atom_concat(e, I, A), atom_concat(e, J, B) ), Cs),
+    pairs_keys_values(Cs, Contraintes, Faits),
+    append(Atomes, Contraintes, Tous), append(Passages, Faits, Extra),
+    un_graphe(Texte, Es, Extra, G),
+    temoigner(et(Tous), G, Texte, Preuves, _),
+    sort(Types, U), ( U = [Seul] -> Attendu = Seul ; Attendu = "mixte" ),
+    % la preuve qui lie chaque variable à son entité existe ; toutes les preuves suivent la règle du type
+    forall(member(P, Preuves),
+           ( findall(T, ( member(X, P.temoins), T = X.type_appui, T \== "contrainte" ), NC), sort(NC, UNC),
+             ( UNC = [S] -> R = S ; R = "mixte" ),
+             ( P.type_preuve == R -> true ; format(user_error, "~Ntypes, graine ~w : ~q ~q~n", [Graine, Tous, P]) ),
+             assertion(P.type_preuve == R),
+             forall(member(X, P.temoins),
+                    ( sub_string(X.atome, 0, _, _, "distincts") -> assertion(X.type_appui == "contrainte") ; assertion(X.type_appui \== "contrainte") )) )),
+    maplist(get_dict(type_preuve), Preuves, TypesRendus), assertion(memberchk(Attendu, TypesRendus)).
+
 campagne_temoins(Graine, N) :-
     set_random(seed(Graine)),
     forall(between(1, N, _),
@@ -589,12 +775,33 @@ test(contrainte_distincts_null_avec_raison) :-
     partition([T]>>get_dict(debut, T, null), P.temoins, Nuls, Pleins),
     assertion(length(Pleins, 2)), assertion(Nuls = [_]),
     Nuls = [N|_], assertion(N.fin == null), assertion(N.mot == null), assertion(N.champ == null), assertion(N.portee == null),
-    assertion(sub_string(N.atome, 0, _, _, "distincts")).
+    assertion(sub_string(N.atome, 0, _, _, "distincts")), assertion(N.type_appui == "contrainte"),
+    forall(member(T, Pleins), assertion(T.type_appui \== "contrainte")).
+% SPEC v0.2 : une contrainte n'entre pas dans le calcul de « mixte »
+test(mot_egal_plus_contrainte_reste_mot_egal) :-
+    un_graphe("homme pomme", [e(e1, homme, p_1), e(e2, pomme, p_2)], [passage(p_1, 0, 5), passage(p_2, 6, 11), distinct(e1, e2)], G),
+    temoigner(et([type(v(x), homme), type(v(y), pomme), distincts(v(x), v(y))]), G, "homme pomme", Preuves, U),
+    forall(member(P, Preuves),
+           ( types_d_appui(P, Ts), assertion(Ts == ["contrainte", "mot_egal", "mot_egal"]),
+             assertion(P.type_preuve == "mot_egal"), assertion(P.sans_lien_lexical == false) )),
+    assertion(U.sans_lien_lexical == false).
+test(deux_types_non_contraintes_et_contrainte_mixte) :-      % négatif : la contrainte ne masque pas « mixte »
+    un_graphe("homme pomme", [e(e1, homme, p_1), e(e2, pomme, p_2)], [passage(p_1, 0, 5), passage(p_2, 6, 11), distinct(e1, e2)], G),
+    temoigner(et([type(v(x), homme), type(v(y), fruit), distincts(v(x), v(y))]), G, "homme pomme", [P|_], _),
+    types_d_appui(P, Ts), assertion(Ts == ["chemin_de_sens", "contrainte", "mot_egal"]), assertion(P.type_preuve == "mixte").
+test(chemin_de_sens_plus_contrainte) :-                      % limite : un seul appui non-contrainte d'un autre type que mot_egal
+    un_graphe("pomme pomme", [e(e1, pomme, p_1), e(e2, pomme, p_2)], [passage(p_1, 0, 5), passage(p_2, 6, 11), distinct(e1, e2)], G),
+    temoigner(et([type(v(x), fruit), type(v(y), fruit), distincts(v(x), v(y))]), G, "pomme pomme", [P|_], _),
+    types_d_appui(P, Ts), assertion(Ts == ["chemin_de_sens", "chemin_de_sens", "contrainte"]),
+    assertion(P.type_preuve == "chemin_de_sens").
+test(generateur_types_de_preuve_graine_fixee) :- campagne_types(2612, 30).
+test(generateur_types_de_preuve_graine_variable) :- graine_variable(G), campagne_types(G, 30).
 test(contrainte_de_nombre_null_avec_raison) :-        % limite : contrainte sur une seule variable
     un_graphe("homme", [e(e1, homme, p_1)], [passage(p_1, 0, 5), nombre(e1, 2)], G),
     temoigner(et([type(v(x), homme), nombre(v(x), 2)]), G, "homme", [P], _),
     assertion(length(P.temoins, 2)), maplist(controler_temoin("homme"), P.temoins),
-    findall(D, ( member(T, P.temoins), D = T.debut ), Ds0), msort(Ds0, Ds), assertion(Ds == [0, null]).
+    findall(D, ( member(T, P.temoins), D = T.debut ), Ds0), msort(Ds0, Ds), assertion(Ds == [0, null]),
+    types_d_appui(P, Ts), assertion(Ts == ["contrainte", "mot_egal"]), assertion(P.type_preuve == "mot_egal").
 test(blancs_de_tete_du_champ) :-                     % les décalages sont dans le champ tel que reçu
     un_graphe("homme", [e(e1, homme, p_1)], [passage(p_1, 0, 5)], G),
     temoigner(type(v(x), homme), G, " \n\t homme \n", [P], _), P.temoins = [T], assertion(T.debut-T.fin == 4-9).

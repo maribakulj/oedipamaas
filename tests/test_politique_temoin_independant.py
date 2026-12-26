@@ -1,5 +1,5 @@
 """Tests indépendants, de bout en bout par la commande, d'après la spécification seule (SPEC_IMPL_I3_I5_TEMOIN.md, notée
-SPEC ; docs/CHEMIN_COMPLET_2612.md, § 3, I-1 à I-6) : versions.politique (I-3), approbation par langue et par schéma (I-4),
+SPEC, amendements v0.2 compris ; docs/CHEMIN_COMPLET_2612.md, § 3, I-1 à I-6) : versions.politique (I-3), approbation par langue et par schéma (I-4),
 statuts et preuves inchangés (I-1, I-2), témoins et sans_lien_lexical (§ 3), non-régression contre la configuration C0.
 
 Données (hors dépôt) : base et K du chemin 26/12, UDPipe et ses modèles. Absents, les tests sont sautés.
@@ -39,7 +39,8 @@ pytestmark = [
     pytest.mark.skipif(not (MODELES and Path(MODELES).is_dir()), reason="OEDIPAMAAS_MODELES absent"),
 ]
 
-TYPES_APPUI = {"mot_egal", "chemin_de_sens", "couverture", "designation", "alias", "egalite"}
+TYPES_APPUI = {"mot_egal", "chemin_de_sens", "couverture", "designation", "alias", "egalite", "contrainte"}
+CONTRAINTES = ("distincts(", "meme(", "nombre(")     # SPEC v0.2 : « distincts, meme... » ; nombre/2 : contrainte de nombre
 CLES_TEMOIN = {"atome", "referent", "assertion", "champ", "debut", "fin", "mot", "portee", "type_appui"}
 
 
@@ -285,15 +286,33 @@ def test_chemin_de_sens_a_un_lien_lexical(sans):
     assert vus == {"chemin_de_sens", "mot_egal"}, vus
 
 
+def types_non_contraintes(p):
+    return {t["type_appui"] for t in p["temoins"] if t["type_appui"] != "contrainte"}
+
+
 def test_types_d_appui_et_de_preuve(sans):
-    fautes = []
+    """SPEC § 3 et v0.2 : une contrainte, et elle seule, a type_appui « contrainte », des décalages null et une raison ; elle
+    n'entre pas dans le calcul de « mixte »."""
+    fautes, n_contraintes = [], 0
     for o, c, p in preuves(sans["lignes"]):
+        ou = (o["document"], c["notation"])
         types = {t["type_appui"] for t in p["temoins"]}
         if not types <= TYPES_APPUI:
-            fautes.append((o["document"], c["notation"], "type d'appui hors liste", types))
-        elif p["type_preuve"] != (next(iter(types)) if len(types) == 1 else "mixte"):
-            fautes.append((o["document"], c["notation"], p["type_preuve"], types))
-    assert not fautes, fautes[:3]
+            fautes.append((*ou, "type d'appui hors liste", types))
+            continue
+        for t in p["temoins"]:
+            contrainte = t["atome"].startswith(CONTRAINTES)
+            if contrainte is not (t["type_appui"] == "contrainte"):
+                fautes.append((*ou, "contrainte mal typée", t))
+            if contrainte:
+                n_contraintes += 1
+                if not (t["debut"] is None and t["fin"] is None and t.get("raison")):
+                    fautes.append((*ou, "contrainte sans null ni raison", t))
+        nc = types_non_contraintes(p)
+        if p["type_preuve"] != (next(iter(nc)) if len(nc) == 1 else "mixte"):
+            fautes.append((*ou, p["type_preuve"], types))
+    assert n_contraintes > 0, "aucune contrainte exercée"
+    assert not fautes, f"{len(fautes)} faute(s), premières : {fautes[:3]}"
 
 
 def test_usage_sans_lien_lexical(sans):
@@ -392,7 +411,9 @@ def signatures(dossier, sans, docs):
     fichier = dossier / "notations.jsonl"
     ecrire_jsonl(fichier, [{"n": n} for n in notations])
     sortie = prolog(dossier, "signatures", f"""
-:- use_module('{SOCLE}/signature_famille', []).      % en premier : voir tests/plunit/test_politique_temoin_independant.pl
+:- use_module(library(yall)).                        % SPEC v0.2 : avant le module, l'ordre qui échouait
+:- use_module('{SOCLE}/codage', []).
+:- use_module('{SOCLE}/signature_famille', []).
 :- use_module(library(json)).
 :- initialization(main, main).
 main([Index, F]) :- set_stream(user_output, encoding(utf8)), load_files(Index, [redefine_module(true)]),
@@ -411,23 +432,33 @@ main([Index, F]) :- set_stream(user_output, encoding(utf8)), load_files(Index, [
     return res
 
 
+def test_saint_georges_meme_signature_en_fr_et_en_en(signatures):
+    """SPEC v0.2 : la liste de variantes d'un nom est un seul emplacement : 11H(GEORGE) (trois variantes en anglais, deux en
+    français dans la base) a la même signature dans les deux langues."""
+    s = signatures["11H(GEORGE)"]
+    assert s["en"] == s["fr"] and "nom(v1,w)" in s["en"], s
+
+
 @pytest.fixture(scope="module")
 def approuvees(sans, signatures, docs):
     """Des signatures anglaises approuvées en anglais seulement : une « centrale », identique en français pour un code rendu dans
-    les deux langues (cas central d'I-4), et la moitié des autres (graine 2612) ; le reste n'est pas approuvé (autre schéma)."""
+    les deux langues (cas central d'I-4), celle de saint Georges (nom propre, v0.2) et la moitié des autres (graine 2612) ; le
+    reste n'est pas approuvé (autre schéma). La première est aussi approuvée dans la langue d'essai « essai » (voir avec)."""
     rendus = {lg: {c["notation"] for d in docs if d["langue"] == lg for c in sans["par_id"][d["id"]]["codes"]} for lg in ("en", "fr")}
     communs = sorted(n for n in rendus["en"] & rendus["fr"]
                      if "en" in signatures.get(n, {}) and signatures[n]["en"] == signatures[n].get("fr"))
     assert communs, "aucun code rendu dans les deux langues avec la même signature"
     centrale = signatures["48C514" if "48C514" in communs else communs[0]]["en"]
-    autres = sorted({s["en"] for s in signatures.values() if "en" in s} - {centrale})
+    georges = signatures["11H(GEORGE)"]["en"]
+    autres = sorted({s["en"] for s in signatures.values() if "en" in s} - {centrale, georges})
     assert len(autres) >= 2
-    return [centrale] + random.Random(2612).sample(autres, len(autres) // 2)
+    return list(dict.fromkeys([centrale, georges])) + random.Random(2612).sample(autres, len(autres) // 2)
 
 
 @pytest.fixture(scope="module")
 def avec(dossier, docs, approuvees):
-    terme = "[" + ", ".join(f"famille_justifiee({json.dumps(s)}, en)" for s in approuvees) + "]"
+    entrees = [(s, "en") for s in approuvees] + [(approuvees[0], "essai")]       # v0.2 : tout atome de langue
+    terme = "[" + ", ".join(f"famille_justifiee({json.dumps(s)}, {lg})" for s, lg in entrees) + "]"
     r = commande(dossier, "avec", docs, politique=terme)
     r["par_id"] = {o["document"]: o for o in r["lignes"]}
     return r
@@ -450,9 +481,21 @@ def test_politique_non_vide_dans_la_sortie(sans, avec, docs, approuvees):
     vide = sans["manifeste"]["versions"]["politique"]
     p = avec["lignes"][0]["versions"]["politique"]
     assert p["identifiant"] != "aucune" and p["empreinte"] != vide["empreinte"]
-    assert sorted((f["signature"], f["langue"]) for f in p["familles"]) == sorted((s, "en") for s in approuvees)
+    attendues = [(s, "en") for s in approuvees] + [(approuvees[0], "essai")]
+    assert sorted((f["signature"], f["langue"]) for f in p["familles"]) == sorted(attendues)
+    # v0.2 : l'empreinte est celle du couple (Signature, Langue) : une par famille, même signature en deux langues comprise
+    empreintes = [f["empreinte"] for f in p["familles"]]
+    assert all(re.fullmatch(r"sha256:[0-9a-f]{64}", e) for e in empreintes), empreintes
+    assert len(set(empreintes)) == len(empreintes), p["familles"]
     assert all(o["versions"]["politique"] == p for o in avec["lignes"])
     assert avec["manifeste"] and avec["manifeste"]["versions"]["politique"] == p
+
+
+def test_sortie_avec_une_langue_d_essai_reste_valide_1_9(dossier, avec, docs):
+    """SPEC v0.2 : pas de liste close fr/en : une politique qui nomme la langue « essai » donne une sortie 1.9 valide."""
+    exiger_sans_erreur(avec, docs)
+    assert "essai" in {f["langue"] for f in avec["lignes"][0]["versions"]["politique"]["familles"]}
+    assert valider(dossier, "essai", avec["lignes"]) == [0] * len(avec["lignes"])
 
 
 def test_approbation_limitee_a_sa_langue_et_a_son_schema(avec, docs, signatures, approuvees):
@@ -489,10 +532,12 @@ def test_la_politique_ne_change_ni_statut_ni_preuves(sans, avec, docs):
 
 
 @pytest.mark.parametrize("politique", ["[scene/1/[[type]]]", "[famille_justifiee(classe/1/[[type]], en)]",
-                                       '[famille_justifiee("signature(classe,type(v1,w))", en), classe/1/[[type]]]'],
-                         ids=["ancienne", "ancienne_enveloppee", "melee"])
-def test_commande_refuse_l_ancienne_forme(dossier, request, politique):
-    """SPEC § 1 : une erreur explicite, pas de repli : aucune ligne réussie, aucun manifeste « aucune », code de sortie non nul."""
+                                       '[famille_justifiee("signature(classe,type(v1,w))", en), classe/1/[[type]]]',
+                                       '[famille_justifiee("signature(classe,type(v1,w))", lang(en))]',      # v0.2 : non atomique
+                                       '[famille_justifiee("signature(classe,type(v1,w))", _)]'],            # v0.2 : non instancié
+                         ids=["ancienne", "ancienne_enveloppee", "melee", "langue_composee", "langue_libre"])
+def test_commande_refuse_une_entree_invalide(dossier, request, politique):
+    """SPEC § 1 et v0.2 : une erreur explicite, pas de repli : aucune ligne réussie, aucun manifeste « aucune », code de sortie non nul."""
     r = commande(dossier, "vieux_" + request.node.callspec.id, [DOCS_FIXES[3]], politique=politique)
     assert r["code"] != 0
     assert "famille_justifiee" in r["stderr"] + json.dumps(r["lignes"])
