@@ -1,14 +1,19 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.4) : le statut des entités (règles F1
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.5) : le statut des entités (règles F1
     à F5) et la réécriture des qualificatifs `portee` et `modalite`, après les portées du discours, l'ancrage et le récit rapporté.
     Appelé par interpretation:interpreter/8 SEULEMENT avec l'option figuration(Regles).
 
     Le module ne nomme AUCUN mot plein : des relations UD, des classes fermées grammaticales (déterminants, prépositions,
     subordonnants, mots interrogatifs) et des appels à la ressource (oedipamaas/k/figuration_lexique.pl). Chaque règle retire un
-    appui, elle n'en crée jamais : une portée autre que `represente` et une modalité autre qu'`affirme` ne sont jamais ramenées.
-    (Réserve : `portee oeuvre` est la seule portée qu'un atome `genre(W)` accepte, satisfaction:appui_core ; docs, § 1.)
+    appui, elle n'en crée jamais, ni de contenu ni d'œuvre (§ 1, I-RETRAIT) : les seules réécritures sont `portee represente` en
+    `source` ou `non_ancre`, et `modalite affirme` en `non_affirme`. Le module n'écrit jamais `represente` ni `oeuvre`, et ne
+    touche ni la polarité ni l'énonciateur ; une portée autre que `represente` et une modalité autre qu'`affirme` sont conservées.
+    Une assertion niée (polarite neg) n'est réécrite par aucune règle, ni en portée ni en modalité : un appui négatif fonde une
+    réfutation, et le retirer pourrait lever une contradiction. La trace n'en dit rien.
 
-    Les statuts : oeuvre (portee oeuvre), mentionne (portee source), nie_ou_cache et suppose (modalite non_affirme). Une assertion niée
-    (polarite neg) garde sa modalité : la négation grammaticale est déjà son statut (§ 1).
+    Les statuts : oeuvre (portee non_ancre : seul le lecteur de base pose `portee oeuvre`, la seule qu'un atome `genre(W)` accepte,
+    satisfaction:appui_core), mentionne (portee source), nie_ou_cache et suppose (modalite non_affirme). En interne (partage de F3,
+    ancrage et antécédents de F2), le statut reste nommé oeuvre : seule l'écriture du qualificatif change. Une entité niée peut
+    recevoir un statut en interne et le partager avec ses compléments (F3) ; seules ses assertions niées restent inchangées.
 
     Ce qui porte sur une ENTITÉ (son assertion, ses noms, ses propriétés) : F1, F2, F3 (partage du statut d'une tête), F4 (thème d'un
     prédicat de non-visibilité), F5. Ce qui porte sur une ZONE de la phrase (le sous-arbre d'un jeton : entités, noms, propriétés,
@@ -18,7 +23,7 @@
     La trace : une liste de figuration(Assertion, Regle, StatutAvant, StatutApres), un terme par qualificatif réécrit (les entités,
     e_P_J, s'y comptent à part des noms n_, des propriétés q_, des événements v_ et des relations r_ : une entité passée à l'œuvre est
     un terme d'assertion e_ et de StatutApres oeuvre) ; StatutAvant est
-    figure, nie_ou_cache (assertion niée), ou la portée ou la modalité d'avant si elle n'est pas celle par défaut.  */
+    figure, ou la portée ou la modalité d'avant si elle n'est pas celle par défaut.  */
 :- module(figuration, [ regles_figuration/2,     % +Options, -Regles : les règles demandées ; échoue sans figuration(_)
                         figurer/7                % +Langue, +Regles, +Jetons, +Entites, +Faits0, -Faits, -Trace
                       ]).
@@ -659,24 +664,26 @@ classe_de_coreference(C, Es0, Es) :-
 
 % --- La réécriture des qualificatifs -----------------------------------------------------------------------------------------------
 
+% (1.5) une assertion niée n'est réécrite par aucune règle (§ 1, « Le sens de la prudence ») : rien dans la trace
+requalifier(C, _, _, F, F, []) :-
+    ( F = portee(A, _) -> true ; F = modalite(A, _) ),
+    fait(C, polarite(A, neg)), !.
 requalifier(C, Zones, Statuts, portee(A, represente), portee(A, P), Trace) :- !,
     statuts_de(C, Zones, Statuts, A, Ss),
     (   memberchk(mentionne-R, Ss) -> P = source, tracer(C, A, R, mentionne, Trace)
-    ;   memberchk(oeuvre-R, Ss) -> P = oeuvre, tracer(C, A, R, oeuvre, Trace)
+    ;   memberchk(oeuvre-R, Ss) -> P = non_ancre, tracer(C, A, R, oeuvre, Trace)     % 1.5 : la trace garde le motif oeuvre
     ;   P = represente, Trace = []
     ).
 requalifier(C, Zones, Statuts, modalite(A, affirme), modalite(A, M), Trace) :- !,
     statuts_de(C, Zones, Statuts, A, Ss),
-    (   fait(C, polarite(A, pos)),
-        ( memberchk(nie_ou_cache-R, Ss) -> St = nie_ou_cache ; memberchk(suppose-R, Ss) -> St = suppose )
+    (   ( memberchk(nie_ou_cache-R, Ss) -> St = nie_ou_cache ; memberchk(suppose-R, Ss) -> St = suppose )
     ->  M = non_affirme, tracer(C, A, R, St, Trace)
     ;   M = affirme, Trace = []
     ).
 requalifier(_, _, _, F, F, []).
 
 tracer(C, A, R, Apres, [figuration(A, R, Avant, Apres)]) :-
-    (   fait(C, polarite(A, neg)) -> Avant = nie_ou_cache
-    ;   fait(C, portee(A, P)), P \== represente -> Avant = P
+    (   fait(C, portee(A, P)), P \== represente -> Avant = P
     ;   fait(C, modalite(A, M)), M \== affirme -> Avant = M
     ;   Avant = figure
     ).

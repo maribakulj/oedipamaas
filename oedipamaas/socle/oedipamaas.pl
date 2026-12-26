@@ -207,9 +207,10 @@ usage(Texte) :-
                        requiert déjà l'ancrage (cartel, notice, savant, inconnu strict). Quand elle est demandée, chaque ligne dit `lecture.experience` et
                        versions.reglages.experience. Sans l'option, la sortie ne change pas
   --figuration REGLES  les règles de docs/FIGURATION_ET_MENTION.md, séparées par des virgules, parmi f1 à f5 ; DÉSACTIVÉE par défaut (le noyau
-                       seulement). Elle requalifie (portee oeuvre ou source, modalite non_affirme) ce que le texte ne pose pas comme figuré. Quand elle
-                       est demandée, chaque ligne dit versions.reglages.figuration, et, avec le diagnostic, lecture.figuration (la trace). Sans
-                       l'option, la sortie ne change pas
+                       seulement). Elle retire l'appui de ce que le texte ne pose pas comme figuré, par trois réécritures seulement : portee
+                       represente en source, portee represente en non_ancre, modalite affirme en non_affirme ; une assertion niée
+                       (polarite neg) n'est pas réécrite. Quand elle est demandée, chaque ligne dit versions.reglages.figuration, et,
+                       avec le diagnostic, lecture.figuration (la trace). Sans l'option, la sortie ne change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
