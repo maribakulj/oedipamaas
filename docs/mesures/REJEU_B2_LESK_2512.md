@@ -49,8 +49,9 @@ comptage est **exploratoire** et n'établit aucun gain. La règle a été écrit
   plus petit identifiant dans 481 liens sur 496. La règle de base ne mesure donc qu'un artefact. Avec les témoins
   admissibles, aucune `couverture` n'est rétrogradable, et le classement n'agit que sur les `chemin`. Sur les `chemin`
   seuls, il rétrograde 14 justes sur 40 et 56 faux sur 78.
-- **En anglais, Lesk n'agit jamais.** B2 n'y laisse aucune égalité, si bien que la préférence anglaise se ramène au
-  rang de traduction. En français, Lesk réduit la classe de tête pour 507 mots sur 947.
+- **En anglais, Lesk n'agit presque jamais.** Sur les 386 mots anglais de l'échantillon, B2 ne laisse aucune égalité,
+  et 0,06 % des appels du rejeu en ont une (section 1, C1) ; 11 codes anglais changent de première preuve (section 5,
+  point 4). La préférence anglaise se ramène donc, en pratique, au rang de traduction. En français, Lesk réduit la classe de tête pour 507 mots sur 947.
 - **Faisabilité.** La règle de base se calcule en sortie, sans toucher au noyau, mais elle demande la vue du texte et
   les index du rejeu. La règle « alt » demande l'accès aux témoins admissibles (`satisfaction:liens_pos`, interne) :
   c'est une modification du noyau.
@@ -87,7 +88,10 @@ pas partie des 160 cas. La règle est « alt ». Le critère retient le classeme
 
 **Limite majeure : cette préinscription n'est pas aveugle.** Les 195 justes sont exactement ceux du comptage
 exploratoire de la section 2. La part des justes rétrogradés (7/39 et 11/43) était donc connue d'avance, et la règle
-« alt » a été choisie après comparaison sur ces mêmes justes. Seuls les faux hors des 160 cas sont neufs. Cette limite
+« alt » a été choisie après comparaison sur ces mêmes justes. Les faux hors des 160 cas avaient aussi été comptés par
+la même règle (supplément « faux jugés (tous) ») ; ils n'avaient seulement pas servi au diagnostic détaillé. Les deux
+colonnes de proportions, donc l'écart, étaient ainsi déductibles avant la préinscription ; seuls les intervalles et les
+précisions sont nouveaux. Cette limite
 ne renverse pas le verdict négatif, mais elle interdit de lire la mesure comme une épreuve indépendante.
 
 **Verdict : non retenu.** Trop de codes justes sont rétrogradés, dans les deux langues. La règle d'arrêt (« moins de
@@ -116,9 +120,12 @@ Cette analyse s'appuie sur les données ci-dessus et sur les 55 fiches de sens d
    les preuves mixtes ; en pondéré, ce n'est que 4 %, ou 7 %. Les 9 erreurs S2 sont toutes à `chemin`. Pour ces
    couvertures, aucun choix de sens côté texte ne peut écarter le code tant que le sens du libellé n'est pas fixé :
    c'est le cas de « mistress » et de « nursery ». En revanche, « avocat », « opération » et « pièce » sont des `chemin`
-   partis d'un autre mot du texte, et trois d'entre eux sont rétrogradés par la règle « alt ». Une erreur de sens
+   partis d'un autre mot du texte ; trois des quatre fiches de ces mots (F107, F108 et F111 : « avocat » et les deux
+« opération ») sont rétrogradées par la règle « alt », tandis que F147 (« pièce ») reste en tête. Une erreur de sens
    **peut** donc demander les deux côtés, mais le côté texte porte la plus grande part des erreurs de sens : environ
-   73 % en pondéré, d'après la note `docs/SENS_LIBELLE_PAR_L_ARBRE.md`, § 6.
+   73 % en pondéré (de 55 à 76 % selon l'attribution des cas mixtes ou disputés), d'après la note
+   `docs/SENS_LIBELLE_PAR_L_ARBRE.md`, § 6, proposée par la PR #144 (non fusionnée à ce jour) ; le calcul repose sur
+   `causes_adjugees.json` et `comptes.txt`.
 3. **Sur les chemins, la préférence se trompe trop souvent pour classer.** Sur `chemin` seul, le classement rétrograde
    24 des 31 S1, mais aussi 14 des 40 justes (35 %). En anglais, ces rétrogradations viennent du rang de traduction (B2)
    et non de Lesk. Le taux d'erreur du premier sens est une explication plausible, mais non mesurée sur ces codes : sous
@@ -134,7 +141,9 @@ Cette analyse s'appuie sur les données ci-dessus et sur les 55 fiches de sens d
 
 **Ce qui en découle** (pistes, aucune n'est lancée) :
 - Mener en parallèle la désambiguïsation côté texte, qui porte la plus grande part, et la fixation du sens du libellé
-  par l'arbre, utile surtout pour la certification (point 2 ; note `docs/SENS_LIBELLE_PAR_L_ARBRE.md`).
+  par l'arbre (point 2 ; note `docs/SENS_LIBELLE_PAR_L_ARBRE.md`, proposée par la PR #144). Qu'elle serve surtout à la
+  certification est une hypothèse : la note dit seulement que le côté texte pèse plus pour la justesse, et un code
+  compatible reste `conditionnel` (§ 2.4 de la note).
 - Une sélection anglaise qui ne soit pas le premier sens de WordNet (point 4).
 - Faire agir la désambiguïsation sur la certification par des preuves qui tiennent pour tous les sens admissibles, et
   non par une préférence. Un code reste `conditionnel` quand ses preuves dépendent du sens. C'est déjà la règle. Une
