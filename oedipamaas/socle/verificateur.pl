@@ -820,10 +820,14 @@ complement_d_une_personne(c(_, G, LT, _, _), Cl) :-
 nom_incompatible_porte(C, Cl, Ks) :-
     C = c(K, G, LT, LQ, _),
     member(nom(A, E, Nom0, _), G), meme_classe(G, E, Cl), memberchk(polarite(A, pos), G),
-    nom_lu_par_la_branche(G, A, Nom0, Nom),                                % § 9, C : la forme sans titre
+    formes_lues(G, A, Nom0, Formes), member(Nom, Formes),                  % § 9, C : la forme sans titre
     K:cle_de_nom(Nom, Clef),
     individus(C, LT, Clef, Is), Is \== [], individus_de(C, LQ, Ks, Js), Js \== [],
     \+ ( member(I, Is), member(J, Js), \+ couple_certain(C, I, J, _) ), !.
+
+% la forme sans titre d'un nom porté, sinon le nom écrit ; un graphe qui en donne plusieurs les soumet toutes au contrôle
+formes_lues(G, A, Nom0, Formes) :-
+    findall(N, member(nom_sans_titre(A, N), G), Ns), ( Ns == [] -> Formes = [Nom0] ; Formes = Ns ).
 
 % V5 : une hypothèse par branche que la preuve traverse ; Oe l'entité de l'appui de relation, Ox l'assertion de nom du possesseur
 hyp_de_branche(Js, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks))) :-

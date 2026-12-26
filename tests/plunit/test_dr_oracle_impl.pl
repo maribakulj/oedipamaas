@@ -421,6 +421,10 @@ ham_titre(G) :-
     avec([entite(e3, homme, p_5), nom(n3, e3, 'King Ham', p_6), nom_sans_titre(n3, 'Ham'), coref(e1, e3)], G).
 test(c_la_forme_titree_n_est_pas_lue) :- k(roi, K), ham_titre(G), q_noe(Q), accord(K, G, Q, Ps), assertion(Ps \== []),
     statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses).
+% deux formes sans titre pour une assertion (graphe anormal) : le vérificateur les contrôle toutes, il n'en ignore aucune
+test(c_deux_formes_sans_titre_jamais_admises) :-
+    k(ham_clos, K), ham_titre(G0), append(G0, [nom_sans_titre(n3, 'Lot')], G1), msort(G1, _), q_noe(Q),
+    avec([], Gb), preuves(K, Gb, Q, [P0]), replacee(G1, P0, P), rejets(K, G1, Q, P, Rs), assertion(memberchk(appuis, Rs)).
 test(c_la_forme_sans_titre_est_lue) :- k(ham_clos, K), ham_titre(G), q_noe(Q), statut(K, G, Q, S),
     assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
 
