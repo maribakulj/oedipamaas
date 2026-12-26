@@ -18,9 +18,9 @@
 
     Une source de plus, à part (R-P3, docs/CAMPAGNE_B_RP.md, § 7) : les FORMES RELATIONNELLES des individus à nom
     relationnel (noms_relationnels:formes_du_nom/4 : Kn, mots clés de la forme « X'S R » / « R OF X » / « R DE X »,
-    alternant anglais, partagés par les notations de même nom). Le lecteur ne les joint plus au référent de la tête : la
-    désignation relationnelle les remplace (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 8, Q-3). Elles restent écrites
-    comme nom_relationnel(Cle), et n'entrent pas dans nom_joint/1 : la règle R-J et les libellés sont lus comme avant. Sans les libellés analysés (que le lexique précède), le type d'une
+    alternant anglais, partagés par les notations de même nom), que le lecteur joint aussi par le génitif et sous une tête
+    nom commun, en gardant le possesseur comme référent (interpretation.pl). Elles sont écrites comme nom_relationnel(Cle), et n'entrent pas dans nom_joint/1 :
+    la règle R-J et les libellés sont lus comme avant. Sans les libellés analysés (que le lexique précède), le type d'une
     notation est celui que donnent son code, son gabarit et la marque de récit de son libellé ; le test rp_base de
     tests/plunit/test_rp_impl.pl contrôle que ces formes sont celles que les définitions mettent dans les listes.
 

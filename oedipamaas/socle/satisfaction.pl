@@ -206,7 +206,7 @@ predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, relation/5, coref/
            limite/1, echeance/1, langues/2, memo_trie/1, preference/1,
            % la désignation relationnelle : les traits de la tête et du relatum (interpretation.pl)
            nombre_grammatical/2, determination/2, quantification/2, modifieur_non_subsectif/1, coordonne/1, nom_sans_titre/2,
-           nom_incomplet/1]).
+           nom_incomplet/1, tete_personne/1]).
 
 charger(M, G) :-
     predicats(Ps), forall(member(P, Ps), dynamic(M:P)),
@@ -825,13 +825,16 @@ lien_neg(K, M, P, L, Cat, T, W, negation(Cl, Faits, Cat, T, W, L)) :-
 
 % La désignation relationnelle : les appuis (§§ 6 et 7). L'atome dr(R, A) est un atome A d'une branche relationnelle ; R =
 % r(Nombre, Tete, Tetes, Ks). L'appui positif :
-%   type    une tête admise (tete_admise/7), son mot lu dans un sens qui est un nœud de Tete ET d'une tête anglaise de Tetes
+%   type    une tête admise (tete_admise/6), son mot lu dans un sens qui est un nœud de Tete ET d'une tête anglaise de Tetes
 %           (le même synset, D-R6), sans aucun pas ;
-%   relation  le mot de l'assertion est la marque de l'atome, lue mot(L, W) (P-2 : la branche est inerte si la langue du
-%           texte n'est pas celle de la requête) ; la tête E1 admise, de ce synset et présente ; le relatum E2 non coordonné
+%   relation  le mot de l'assertion est la marque de l'atome (P-2 : la branche est inerte si la langue du texte n'est pas
+%           celle de la requête), lue par les règles ordinaires des sens (§ 9, A : un sens de la marque que K inventorie sans
+%           exhaustivité demande sens_inventorie) ; la tête E1 admise, de ce synset et présente ; le relatum E2 non coordonné
 %           (P-7), qui peut n'être que mentionné : sa présence n'est pas demandée (P-6 amendé, § 8, Q-2) ;
-%   nom     du possesseur : le porteur peut n'être que mentionné (portee source, P-6) ; le nom sans son titre (D-R7), et
-%           seulement s'il est lu en entier (nom_incomplet/1 : il ne continue ni avant ni après ; §§ 7.2 à 7.4 de R-P).
+%   nom     du possesseur : x doit être nommé, sa portée est quelconque (§ 9, H ; D-R8), celle de l'assertion de nom comme
+%           celle du porteur, toutes deux positives, affirmées, hors alternative ; l'énonciateur suit la règle ordinaire (D) ;
+%           le nom sans son titre (D-R7), et seulement s'il est lu en entier (nom_incomplet/1 : il ne continue ni avant ni
+%           après ; §§ 7.2 à 7.4 de R-P).
 % L'appui négatif est celui de A.
 appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), type(R, Tete)), pos, Q, appui(E, E, P, Lien)) :-
     M:entite(E, W, P), W \== nom_propre, M:classe(E, R), qualifie(M, E, pos, represente, Q),
@@ -843,11 +846,11 @@ appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), relation(R1, Mq, R2)), pos, Q,
     qualifie(M, A, pos, represente, Q0), present(M, E1),
     tete_admise(K, M, E1, R1, Nb, Ks),
     M:entite(E1, W1, _), W1 \== nom_propre, once(lien_meme_synset(K, M, L, W1, Tete, Tetes, _)),
-    Lien = couverture(Mq, mot(LT, Mq), [[mot(LT, Mq)]]),
+    lien_pos(K, M, L, r, Mq, Mq, Lien),
     effectif(M, Q0, [E1], Q1), Q = Q1.
 appui_core(K, M, _, _, dr(_, nom(R, Ks)), pos, Q, appui(A, E, P, Lien)) :-
     nom_de_relatum(M, A, E, Nom, P), \+ M:nom_incomplet(A), M:classe(E, R),
-    qualifie(M, A, pos, Ctx, Q), mentionne(Ctx), qualifie(M, E, pos, CtxE, _), mentionne(CtxE),
+    qualifie(M, A, pos, _, Q0), once(qualifie(M, E, pos, _, _)), effectif_du_porteur(M, Q0, E, Q),
     member(Kq, Ks), lien_de_nom(K, M, Nom, [Kq], Lien).
 appui_core(K, M, P0, L, dr(_, A), neg, Q, Ap) :- appui_core(K, M, P0, L, A, neg, Q, Ap).
 appui_core(K, M, _, L, type(R, T), pos, Q, appui(E, E, P, Lien)) :-
@@ -878,9 +881,14 @@ appui_core(K, M, P0, _, nom(R, Ks), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
 % la prémisse d'un appui de nom (l'assertion avec son propre nom) est l'atome nom(R, [C]) lu dans LT (§ 6, arbitrage B) : niée de façon certaine par un nom nié de la
 % classe de MÊME FORME d'origine (le même Nom) ou dont la clé touche certainement C (la règle de la négation d'un nom, L = LT) ; possiblement (negl) par un nom nié dont la
 % clé touche possiblement C (la même clé sous une autre forme, ou un couple relié)
-appui_core(K, M, P0, _, nom_prem(R, Nom, C), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
+% La forme d'origine d'un nom écrit avec un titre et lu sans lui par le lien (désignation relationnelle ; la prémisse est
+% alors titre(Nom, SansTitre) et la clé C n'est pas celle de Nom) est la forme sans titre, des deux côtés (§ 9, F).
+appui_core(K, M, P0, _, nom_prem(R, Forme, C), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
     M:langues(LT, _),
-    M:nom(A, E, Nom2, P), M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
+    (   Forme = titre(Nom0, Court), \+ K:cle_de_nom(Nom0, C) -> Nom = Court, nom_de_relatum(M, A, E, Nom2, P)
+    ;   ( Forme = titre(Nom, _) -> true ; Nom = Forme ), M:nom(A, E, Nom2, P)
+    ),
+    M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
     (   Nom2 == Nom -> Sg = neg
     ;   K:cle_de_nom(Nom2, C2), nom_classe(K, P0, LT, LT, C2, C, Cl), ( Cl == certain -> Sg = neg ; Sg = negl )
     ).
@@ -926,9 +934,12 @@ externe(A, A).
 atome_i(A) :- requetes:atome(A).
 atome_i(dr(_, _)).
 
-% le porteur d'un nom de relatum peut n'être que mentionné (P-6) : contexte représenté ou source
-mentionne(represente).
-mentionne(source).
+% l'énonciateur d'un appui de nom du possesseur (§ 9, D) : la règle ordinaire (effectif/4), le porteur pouvant n'avoir
+% qu'une portée qui n'est pas l'image (§ 9, H)
+effectif_du_porteur(M, Q0, E, Q) :-
+    (   Q0 == auteur, \+ qualifie(M, E, pos, _, auteur) -> once(qualifie(M, E, pos, _, Q1)), Q = Q1
+    ;   Q = Q0
+    ).
 % le nom du possesseur : sans son titre de personne quand le lecteur l'a lu (D-R7)
 nom_de_relatum(M, A, E, Nom, P) :- M:nom(A, E, N0, P), ( M:nom_sans_titre(A, N1) -> Nom = N1 ; Nom = N0 ).
 % le nom d'un appui de nom : celui de l'assertion, ou son nom sans titre quand la clé du lien est celle de ce dernier
@@ -941,27 +952,40 @@ nom_de_l_appui(K, M, O, Lien, Nom) :-
 %     défini ou un génitif, sans partitif (la définitude décide : un numéral donne le cardinal de la somme) ; un trait absent
 %     laisse le nombre inconnu : pas admise ;
 %   - sans modifieur non subsectif (D-R6) ;
-%   - sa classe n'est pas elle-même le complément, par une marque de P-2, d'une autre entité figurée (P-6) ;
-%   - sa classe ne porte aucun nom dont les candidats sont certainement distincts de ceux des clés de la notation (D-R2).
+%   - sa classe n'est pas le complément, par une marque de P-2, d'une autre entité dont la tête est un nom de personne
+%     (P-6 amendé, § 9), quelles que soient la polarité de la relation et la présence de cette entité ;
+%   - sa classe n'a pas, par une marque de P-2, deux compléments de classes différentes : c'est une coordination (§ 9, G) ;
+%   - sa classe ne porte aucun nom dont les candidats sont certainement distincts de ceux des clés de la notation (D-R2),
+%     le nom lu sans son titre (§ 9, C).
 tete_admise(K, M, E, R, Nb, Ks) :-
     M:langues(LT, LQ),
     nombre_admis(M, E, Nb),
-    \+ modifiee_non_subsectivement(M, LT, E),
-    \+ complement_d_un_autre(M, LT, R),
+    \+ modifiee_non_subsectivement(M, LT, R),
+    \+ complement_d_une_personne(M, LT, R),
+    \+ deux_relata(M, LT, R),
     \+ nom_distinct_porte(K, M, LT, LQ, R, Ks).
 nombre_admis(M, E, Nb) :-
     once(M:nombre_grammatical(E, Nb)), \+ ( M:nombre_grammatical(E, N2), N2 \== Nb ),
     once(M:determination(E, _)),
     \+ M:quantification(E, partitif).
-modifiee_non_subsectivement(M, _, E) :- M:modifieur_non_subsectif(E), !.
-modifiee_non_subsectivement(M, LT, E) :-
-    M:propriete(_, E, W, _), ressources_designation:modifieur_non_subsectif(LT, W), !.
-complement_d_un_autre(M, LT, R) :-
-    M:classe(E2, R), M:relation(A, E1, Mq, E2, _), ressources_designation:marque_relation(LT, Mq),
-    M:classe(E1, R1), R1 \== R, qualifie(M, A, pos, represente, _), present(M, E1), !.
+% la classe fermée se lit sur la tête et ses coréférents (§ 9, E)
+modifiee_non_subsectivement(M, LT, R) :-
+    M:classe(E, R),
+    (   M:modifieur_non_subsectif(E) -> true
+    ;   M:propriete(_, E, W, _), ressources_designation:modifieur_non_subsectif(LT, W)
+    ),
+    !.
+complement_d_une_personne(M, LT, R) :-
+    M:classe(E2, R), M:relation(_, E1, Mq, E2, _), ressources_designation:marque_relation(LT, Mq),
+    M:classe(E1, R1), R1 \== R, M:tete_personne(E1), !.
+deux_relata(M, LT, R) :-
+    findall(R2,
+            ( M:classe(E, R), M:relation(_, E, Mq, E2, _), ressources_designation:marque_relation(LT, Mq), M:classe(E2, R2) ),
+            Rs0),
+    sort(Rs0, [_, _|_]).
 nom_distinct_porte(K, M, LT, LQ, R, Ks) :-
     cibles_designe(K, LQ, Ks, Cibles), Cibles \== [],
-    M:classe(E, R), M:nom(A, E, Nom, _), M:polarite(A, pos), K:cle_de_nom(Nom, C),
+    M:classe(E, R), nom_de_relatum(M, A, E, Nom, _), M:polarite(A, pos), K:cle_de_nom(Nom, C),
     dom_designe(K, LT, C, Dom), Dom \== [],
     forall(( member(I, Dom), member(J, Cibles) ), certainement_distincts(K, I, J, _)), !.
 
@@ -1571,7 +1595,9 @@ porteur_nie(K, M, E) :-
 base(_, type(R, _), appui(_, _, _, Lien), type(R, W)) :- lien_s0(Lien, W, _).
 % la prémisse d'un appui de nom : l'assertion avec son propre nom ; contestée de façon certaine par un nom nié de même forme d'origine
 % (§ 6), possiblement par un nom de même clé : nom_prem(R, Nom, C), dont l'hypothèse s'écrit negation_autre_designation(nom(R, [C]))
-base(M, nom(R, _), appui(A, _, _, Lien), nom_prem(R, Nom, C)) :- lien_nom_cle(Lien, C), M:nom(A, _, Nom, _).
+base(M, nom(R, _), appui(A, _, _, Lien), nom_prem(R, Forme, C)) :-
+    lien_nom_cle(Lien, C), M:nom(A, _, Nom, _),
+    ( M:nom_sans_titre(A, Court) -> Forme = titre(Nom, Court) ; Forme = Nom ).
 base(_, propriete(R, _), appui(_, _, _, Lien), propriete(R, W)) :- lien_s0(Lien, W, _).
 base(_, evenement(V, _), appui(_, _, _, Lien), evenement(V, W)) :- lien_s0(Lien, W, _).
 base(_, relation(R1, _, R2), appui(_, _, _, Lien), relation(R1, W, R2)) :- lien_s0(Lien, W, _).

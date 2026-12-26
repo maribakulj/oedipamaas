@@ -68,7 +68,11 @@ bien_formee(R, [pas_une_requete(R)]).
 erreur(F, forme(G)) :- sous_terme_formule(F, G), \+ forme_connue(G).
 erreur(F, ou_a_une_branche(G)) :- sous_terme_formule(F, G), G = ou(Fs), length(Fs, L), L < 2.
 erreur(F, et_vide) :- sous_terme_formule(F, et([])).
-% la variable du possesseur d'une branche est fraîche (N4) : hors de la branche, elle n'apparaît nulle part
+% la variable du possesseur d'une branche est fraîche (N4) : hors de la branche, elle n'apparaît nulle part ; deux branches au
+% même X sont mal formées (§ 9, G), même identiques
+erreur(F, variable_de_branche_partagee(X)) :-
+    findall(X0, ( sous_terme_formule(F, G), nonvar(G), G = relationnelle(_, _, X0, _), branche_valide(G) ), Xs0),
+    msort(Xs0, Xs), append(_, [X, Y|_], Xs), X == Y.
 erreur(F, variable_de_branche_partagee(X)) :-
     sous_terme_formule(F, G), G = relationnelle(_, _, X, _), branche_valide(G),
     hors_de(F, G, F1), variables(F1, Vs), memberchk(X, Vs).

@@ -1,5 +1,5 @@
 /*  La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) : tests d'implémentation du MOTEUR, écrits
-    d'après les §§ 6 et 7. Les contre-modèles c1 à c10 de la relecture, sous un K écrit ici (le harnais de NOYAU 0.4), avec
+    d'après les §§ 6 à 9. Les contre-modèles c1 à c10 de la relecture, sous un K écrit ici (le harnais de NOYAU 0.4), avec
     leurs jumeaux positifs. Sans base, sauf le dernier groupe (le lecteur et la compilation), qui demande OEDIPAMAAS_BASE et
     l'analyseur UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES) ; sans eux, il est sauté, avec un message.
 
@@ -39,6 +39,9 @@ k(mere, [ att(sens(en, n, 'mother-in-law', c_mil)), att(exhaustif(sens(en, n, 'm
           att(sens(en, n, mother, c_mother)), att(exhaustif(sens(en, n, mother))), att(inclus(c_mil, c_mother)),
           att(designe(en, 'DION', i_dion)), att(exhaustif(designe(en, 'DION'))) ]).
 
+k(marque_ouverte, Fs) :- k(clos, F0), append(F0, [att(sens(en, r, of, c_of))], Fs).
+k(marque_close, Fs) :- k(marque_ouverte, F0), append(F0, [att(exhaustif(sens(en, r, of)))], Fs).
+
 kmod(Nom, M) :- k(Nom, Fs), atom_concat(m_dr_, Nom, M), ( current_module(M) -> true ; reconstruire_k(M, Nom, complet, Fs) ).
 
 % --- les graphes ---------------------------------------------------------------------------------------------------------
@@ -70,6 +73,11 @@ test(selection_de_la_branche, all(N == [1, 3, 3, 3])) :-
 test(variable_de_branche_partagee) :-
     branche(pluriel, son, [son], ['A'], ['B'], B),
     F = et([ou([nom(v(p), ['A']), B]), type(v(dr_x1), son)]),
+    requetes:bien_formee(requete(q, F), Es), assertion(memberchk(variable_de_branche_partagee(v(dr_x1)), Es)).
+% § 9, G : deux branches au même X sont mal formées, même identiques
+test(deux_branches_au_meme_x, forall(member(Autre, [son, daughter]))) :-
+    branche(pluriel, son, [son], ['A'], ['B'], B1), branche(pluriel, Autre, [Autre], ['A'], ['B'], B2),
+    F = ou([nom(v(p), ['A']), B1, B2]),
     requetes:bien_formee(requete(q, F), Es), assertion(memberchk(variable_de_branche_partagee(v(dr_x1)), Es)).
 test(forme_refusee) :-
     F = ou([nom(v(p), ['A']),
@@ -114,9 +122,10 @@ test(c5_coordination) :-
 test(c6_contradiction_sur_x) :-
     kmod(clos, K), avec([nom(n5, e2, 'Noah', p_9), neg(n5)], G), q_noe(Q),
     statut(K, G, Q, en, S), assertion(memberchk(S, [non_certifiee, contradictoire])).
-% c9 (P-6, portée) : « the wife of Noah's son » : le fils est complément d'une autre entité ; jumeau : une autre relation
+% c9 (P-6, portée) : « the wife of Noah's son » : le fils est complément d'un nom de personne ; jumeau : une autre relation
+% (§ 9 : tete_personne(e5) ajouté au graphe, que le lecteur écrit pour « wife »)
 test(c9_portee) :-
-    kmod(clos, K), avec([entite(e5, wife, p_8), relation(r3, e5, of, e1, p_9)], G), q_noe(Q),
+    kmod(clos, K), avec([entite(e5, wife, p_8), relation(r3, e5, of, e1, p_9), tete_personne(e5)], G), q_noe(Q),
     statut(K, G, Q, en, S), assertion(S == inconnue).
 test(c9_jumeau) :-
     kmod(clos, K), avec([entite(e5, portrait, p_8), relation(r3, e1, before, e5, p_9)], G), q_noe(Q),
@@ -207,6 +216,67 @@ test(nom_avec_prenom) :-
     kmod(clos, K), sans(nom(n2, _, _, _), [nom(n2, e2, 'Rose Noah', p_3)], G), q_noe(Q),
     statut(K, G, Q, en, S), assertion(S == inconnue).
 
+% § 9, P-6 amendé : une œuvre qui gouverne n'écarte pas (« a painting of the sons of Noah »)
+test(p6_oeuvre_n_ecarte_pas) :-
+    kmod(clos, K), avec([entite(e5, painting, p_8), relation(r3, e5, of, e1, p_9)], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == etablie_sous_hypotheses).
+% § 9, B et I : quelles que soient la polarité de la relation et la présence de l'entité qui gouverne
+test(p6_personne_quelle_que_soit_la_relation,
+     forall(member(F, [neg(r3), mod(r3, possible), neg(e5), por(e5, source), mod(e5, possible)]))) :-
+    kmod(clos, K), avec([entite(e5, wife, p_8), relation(r3, e5, of, e1, p_9), tete_personne(e5), F], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == inconnue).
+
+% § 9, A : la marque suit les règles ordinaires des sens ; un sens de « of » inventorié sans exhaustivité : sens_inventorie ;
+% avec exhaustivité : pas d'hypothèse de sens sur la relation
+test(a_marque_inventoriee_non_exhaustive) :-
+    kmod(marque_ouverte, K), avec([], G), q_noe(Q), resultat(K, G, Q, en, S, Els), assertion(S == etablie_sous_hypotheses),
+    hyps(Els, Hs), assertion(memberchk(hyp(inventaire_non_exhaustif, sens_inventorie(r1, of)), Hs)).
+test(a_marque_exhaustive) :-
+    kmod(marque_close, K), avec([], G), q_noe(Q), resultat(K, G, Q, en, S, Els), assertion(S == etablie_sous_hypotheses),
+    hyps(Els, Hs), assertion(\+ memberchk(hyp(_, sens_inventorie(_, of)), Hs)).
+
+% § 9, H : x nommé, quelle que soit sa portée (celle du porteur et celle de l'assertion de nom)
+test(h_toute_portee, forall(member(P, [represente, source, autre_oeuvre, histoire, non_ancre]))) :-
+    kmod(clos, K), avec([por(e2, P), por(n2, P)], G), q_noe(Q), statut(K, G, Q, en, S),
+    assertion(S == etablie_sous_hypotheses).
+% § 9, D : l'énonciateur du porteur suit la règle ordinaire : un porteur qu'une autre source seule dit là ne donne pas un
+% appui de l'auteur ; jumeau : l'énonciateur du porteur est l'auteur
+test(d_porteur_d_une_autre_source) :-
+    kmod(clos, K), avec([enon(e2, cite(catalogue))], G), q_noe(Q), statut(K, G, Q, en, S),
+    assertion(S \== etablie_sous_hypotheses).
+test(d_porteur_mentionne_d_une_autre_source) :-
+    kmod(clos, K), avec([por(e2, source), enon(e2, cite(catalogue))], G), q_noe(Q), statut(K, G, Q, en, S),
+    assertion(S \== etablie_sous_hypotheses).
+
+% § 9, E : la classe fermée se lit sur les coréférents de la tête
+test(e_modifieur_d_un_coreferent,
+     forall(member(F, [modifieur_non_subsectif(e3), propriete(a1, e3, adoptive, p_1)]))) :-
+    kmod(clos, K), avec([entite(e3, homme, p_5), coref(e1, e3), F], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == inconnue).
+
+% § 9, G : deux relata de classes différentes valent une coordination, quelle que soit la polarité ; jumeau : deux relations
+% vers la même classe
+test(g_deux_relata, forall(member(F, [[], [neg(r5)]]))) :-
+    kmod(clos, K),
+    avec([entite(e6, homme, p_6), nom(n6, e6, 'Lot', p_7), relation(r5, e1, of, e6, p_8)|F], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == inconnue).
+test(g_meme_relatum) :-
+    kmod(clos, K), avec([entite(e6, homme, p_6), coref(e2, e6), relation(r5, e1, of, e6, p_8)], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == etablie_sous_hypotheses).
+
+% § 9, C : le contrôle des noms de la tête lit le nom sans son titre ; jumeau : le même sous K qui ne les distingue pas
+test(c_controle_sans_titre) :-
+    kmod(ham, K),
+    avec([entite(e3, homme, p_5), nom(n3, e3, 'Prince Ham', p_6), nom_sans_titre(n3, 'Ham'), coref(e1, e3)], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == inconnue).
+% § 9, F : la forme d'origine est la forme sans titre : un nom nié « Noah » conteste la prémisse « Noah » lue dans
+% « Patriarch Noah », de façon certaine ; jumeau : sans nom nié
+test(f_forme_sans_titre) :-
+    kmod(clos, K),
+    sans(nom(n2, _, _, _), [nom(n2, e2, 'Patriarch Noah', p_3), nom_sans_titre(n2, 'Noah'),
+                            nom(n7, e2, 'King Noah', p_9), nom_sans_titre(n7, 'Noah'), neg(n7)], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S \== etablie_sous_hypotheses).
+
 % le nom du possesseur se lit en entier (§§ 7.2 à 7.4 de R-P) : un nom qui continue ne désigne pas
 test(nom_incomplet) :- kmod(clos, K), avec([nom_incomplet(n2)], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
 
@@ -246,7 +316,7 @@ traits(L, T, Attendus) :-
     lire(L, T, Fs),
     findall(F, ( member(F, Fs), functor(F, N, _),
                  memberchk(N, [nombre_grammatical, determination, quantification, modifieur_non_subsectif, coordonne, nom_sans_titre,
-                               nom_incomplet]) ),
+                               nom_incomplet, tete_personne]) ),
             Ts0),
     maplist(sans_identifiant, Ts0, Ts1), msort(Ts1, Ts), msort(Attendus, A),
     assertion(Ts == A).
@@ -257,21 +327,27 @@ sans_identifiant(modifieur_non_subsectif(_), modifieur).
 sans_identifiant(coordonne(_), coordonne).
 sans_identifiant(nom_sans_titre(_, N), titre(N)).
 sans_identifiant(nom_incomplet(_), incomplet).
+sans_identifiant(tete_personne(_), personne).
 
-phrase_lue(en, "The sons of Noah.", [nombre(pluriel), det(defini)]).
-phrase_lue(en, "Noah's three sons.", [nombre(pluriel), det(genitif), q(numeral)]).
-phrase_lue(en, "Two of Noah's sons.", [nombre(pluriel), det(genitif), q(partitif)]).
-phrase_lue(en, "The sons of Noah and Lot.", [nombre(pluriel), det(defini), coordonne]).
-phrase_lue(en, "The wife of King Dion.", [nombre(singulier), det(defini), titre('Dion')]).
-phrase_lue(en, "Prophet Noah's sons.", [nombre(pluriel), det(genitif), titre('Noah')]).
-phrase_lue(en, "The adoptive son of Filippo.", [nombre(singulier), det(defini), modifieur]).
-phrase_lue(en, "The ex-wife of Dion.", [nombre(singulier), det(defini), modifieur]).
-phrase_lue(en, "The sons of Rose Noah.", [nombre(pluriel), det(defini)]).
+phrase_lue(en, "The sons of Noah.", [nombre(pluriel), det(defini), personne]).
+phrase_lue(en, "Noah's three sons.", [nombre(pluriel), det(genitif), q(numeral), personne]).
+phrase_lue(en, "Two of Noah's sons.", [nombre(pluriel), det(genitif), q(partitif), personne]).
+phrase_lue(en, "The sons of Noah and Lot.", [nombre(pluriel), det(defini), coordonne, personne]).
+phrase_lue(en, "The wife of King Dion.", [nombre(singulier), det(defini), titre('Dion'), personne]).
+phrase_lue(en, "Prophet Noah's sons.", [nombre(pluriel), det(genitif), titre('Noah'), personne]).
+phrase_lue(en, "The adoptive son of Filippo.", [nombre(singulier), det(defini), modifieur, personne]).
+phrase_lue(en, "The ex-wife of Dion.", [nombre(singulier), det(defini), modifieur, personne]).
+phrase_lue(en, "The sons of Rose Noah.", [nombre(pluriel), det(defini), personne]).
 % le nom continue après lui par une particule et un mot à majuscule : deux relations (la femme de Dion, Dion de Syracuse)
-phrase_lue(en, "The wife of Dion of Syracuse.", [nombre(singulier), nombre(singulier), det(defini), incomplet]).
-phrase_lue(fr, "Le fils de Filippe de Champaigne.", [nombre(singulier), det(defini), incomplet]).
-phrase_lue(fr, "Les cinq martyrs franciscains du Maroc.", [nombre(pluriel), det(defini), q(numeral)]).
-phrase_lue(fr, "Deux des fils de Noé.", [nombre(pluriel), det(defini), q(partitif)]).
+phrase_lue(en, "The wife of Dion of Syracuse.", [nombre(singulier), nombre(singulier), det(defini), incomplet, personne]).
+phrase_lue(fr, "Le fils de Filippe de Champaigne.", [nombre(singulier), det(defini), incomplet, personne]).
+phrase_lue(fr, "Les cinq martyrs franciscains du Maroc.", [nombre(pluriel), det(defini), q(numeral), personne]).
+phrase_lue(fr, "Deux des fils de Noé.", [nombre(pluriel), det(defini), q(partitif), personne]).
+% § 9 : une œuvre n'est pas un nom de personne ; « wife » et « son » le sont
+phrase_lue(en, "A painting of the daughters of Orion.",
+           [nombre(singulier), nombre(pluriel), det(defini), personne]).
+phrase_lue(en, "The wife of Noah's son.",
+           [nombre(singulier), nombre(singulier), det(defini), det(genitif), personne, personne]).
 
 % I-P6 (§§ 7.2 à 7.4 de R-P), avec le vrai analyseur : quand le nom continue, X seul n'est jamais un nom lu en entier du
 % relatum (il est lu avec sa suite, ou marqué nom_incomplet) ; les jumeaux sans suite le gardent
@@ -318,11 +394,13 @@ atom_concat_base(RI) :- base(Base), atom_concat(Base, '/requetes_index', RI).
 test(lecteur, forall(phrase_lue(L, T, A))) :- traits(L, T, A).
 test(nom_qui_continue, forall(nom_continue(L, T, X))) :- noms_du_relatum(L, T, Ns), assertion(\+ memberchk(X, Ns)).
 test(nom_entier, forall(nom_entier(L, T, X))) :- noms_du_relatum(L, T, Ns), assertion(memberchk(X, Ns)).
-% la jonction de R-P3 est retirée (§ 8, Q-3) : le référent de la tête ne reçoit plus le nom de la suite
-test(pas_de_jonction, forall(member(L-T, [en-"The sons of Noah.", en-"Noah's sons.", fr-"La femme de Dion."]))) :-
+% la jonction de R-P3 est rétablie (§ 9, Q-3 retiré) : le référent de la tête reçoit le nom de la suite, et la branche
+% s'y ajoute
+test(jonction, forall(member(L-T-J, [en-"The sons of Noah."-'sons of Noah', en-"Noah's sons."-'Noah\'s sons',
+                                     fr-"La femme de Dion."-'femme de Dion']))) :-
     lire(L, T, Fs), oedipamaas:options_de_lecture(ctx{genre: inconnu, strict: false}, doc{genre: inconnu}, _, Os),
-    assertion(\+ memberchk(noms_relationnels(_), Os)),
-    findall(N, ( member(nom(_, E, N, _), Fs), memberchk(relation(_, E, _, _, _), Fs) ), Ns), assertion(Ns == []).
+    assertion(memberchk(noms_relationnels(true), Os)),
+    findall(N, ( member(nom(_, E, N, _), Fs), memberchk(relation(_, E, _, _, _), Fs) ), Ns), assertion(Ns == [J]).
 test(option_du_chemin_du_noyau) :-
     oedipamaas:options_de_lecture(ctx{genre: inconnu, strict: false}, doc{genre: inconnu}, _, Os),
     assertion(memberchk(designation_relationnelle(true), Os)).
