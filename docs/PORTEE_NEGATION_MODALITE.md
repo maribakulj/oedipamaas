@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.2, 26/12, projet)
+# La portée de la négation et de la modalité (spécification 0.3, 26/12, projet ; I et III prêts à implémenter)
 
 ## 1. Le principe
 
@@ -107,6 +107,89 @@ langue, et ces cas n'en sont que des exemples. Aucune règle n'est écrite avant
   Si le cas de l'audit se reproduit, le défaut est dans la lecture (coréférence ou portée) ou dans la définition
   compilée, et non dans le noyau. La reproduction le dira.
 
+### Mise en œuvre de I et III (0.3, d'après le diagnostic du 26/12)
+
+Les cas de l'audit sont reproduits sur main b5d2d08 (`/mnt/project-files/verif_audit_astra_2612/`). Un diagnostic de la
+lecture (brouillon interne) établit que **la cause n'est pas dans le noyau**. En description, l'entité de Georges reçoit
+`pos`, `affirme` et `represente`, et la négation ne l'atteint jamais : aucune règle ne lit l'attribut d'une copule niée.
+Le sujet « the painting » de « depicts » reçoit la portée par défaut `represente`, et il appuie donc l'atome `type`.
+Les arbres réels ne suivent pas la forme attendue. « n'est pas saint Georges » est analysé avec saint en VERB, est en
+`aux:pass` et Georges en `xcomp`. « is not Saint George » donne Saint en ADJ et George en `obj`. Les décisions
+suivantes, prises avant toute implémentation, en tiennent compte.
+
+**Activation.** Les deux règles sont des options de sûreté du lecteur, désactivées par défaut :
+`OEDIPAMAAS_SURETE=identites` et `OEDIPAMAAS_SURETE=oeuvre_sujet`. Elles entrent dans `versions.reglages`. Leur
+activation par défaut se décide après la mesure, dans une PR à part. Ce sont des règles de retrait, et elles relèvent
+donc des mêmes conditions que la figuration 1.7 (I-RETRAIT, I-REFUTATION avec les hypothèses de doute), sauf I-a
+ci-dessous, qui ajoute un appui et se mesure comme tel.
+
+**I. L'identité niée (option `identites`).**
+- **Le groupe de désignation.** Un titre (classe du lecteur `titre/1`) et le nom propre qu'il gouverne ou qui le
+  gouverne (`flat`, `flat:name`, `obj`, `xcomp`) forment un seul groupe, quelle que soit la catégorie que l'analyseur
+  donne au titre. Le mot principal P du groupe est le plus haut des deux dans l'arbre.
+- **L'attribut d'une copule.** Le groupe est attribut si P a un sujet (`nsubj` ou `nsubj:pass`) et l'un de ces
+  dépendants : `cop`, ou bien `aux` ou `aux:pass` de lemme copule. La classe grammaticale `copule` de la ressource
+  contient `être` (fr) et `be` (en), et elle n'est pas close. La condition « P est un titre du groupe » empêche de
+  prendre un vrai passif (« est représenté ») pour une copule.
+- **I-a, l'attribut affirmé.** Le lecteur émet `coref(sujet, groupe)` dans les deux langues, comme il le fait déjà en
+  anglais. Une identité affirmée n'est plus perdue en français. Cet effet **ajoute** un appui, et la mesure compte donc
+  les codes ajoutés (critère ci-dessous).
+- **I-b, l'attribut nié.** P a un `advmod` de la classe `negation_adv`, sans particule de focalisation qui le précède ou
+  le suit. La classe grammaticale `focalisation` contient `seulement`, `uniquement`, `only`, `just` et `merely`, et elle
+  n'est pas close. L'entité du groupe et son nom reçoivent `modalite non_affirme`, **et non** `polarite neg`. Le texte
+  dit que la figure n'est pas Georges, pas que Georges est absent de l'image : nier l'entité réfuterait à tort un code
+  appuyé ailleurs. Aucun `coref` n'est émis. Les conjoints du groupe suivent, sauf ceux qu'introduit `mais` ou `but`
+  (N4), qui restent affirmés et reçoivent le `coref` de I-a.
+- **I-c, le sujet.** Une copule niée n'est pas un verbe nié au sens d'`argument_d_un_verbe_nie/2` : le sujet garde ses
+  qualificatifs. Il en va de même pour le sujet d'un passif nié dont le verbe n'est ni de présence (classe
+  `presence`) ni de figuration. Dans « saint Georges n'est pas armé », Georges reste affirmé et la propriété est niée.
+  Dans « saint Georges n'est pas représenté », la lecture actuelle ne change pas.
+- **I-d, la sorte.** « n'est pas un saint » ne change pas : le `coref` reste, l'entité prédicative est niée, et le noyau
+  lit la négation prédicative (`predicative/2`). Si l'on retirait le `coref`, l'entité niée resterait seule dans sa
+  classe, et cela voudrait dire « aucun saint ».
+- **Hors de I.** La propriété adjectivale niée (« this lion is not black », N2) et le discours rapporté (II) viennent
+  ensuite.
+
+**III. L'œuvre sujet (option `oeuvre_sujet`).**
+- **La règle.** Elle vaut dans tous les genres. Le sujet actif d'un verbe de figuration employé transitivement
+  (conditions de `sujet_d_une_figuration/2`) reçoit `portee non_ancre`, avec le motif `oeuvre` dans la trace, si sa
+  tête relève de la classe `support_ou_representation` du K. C'est la classe de F1, et elle n'est pas une liste du
+  moteur. La règle s'applique que le verbe soit nié ou non. Elle n'écrit jamais `oeuvre`. Le genre ne vient que de ce
+  que pose le lecteur de base (figuration 1.5).
+- **Le partitif nié.** Dans « le tableau ne représente pas de lion », l'argument `obl:arg` introduit par « de » est
+  l'objet nié (N1). `presence_niee/2` ne doit plus prendre le verbe pour un intransitif, ni nier le sujet.
+- **La distinction.** Un référent introduit par un mot de distinction n'est jamais coréférent avec l'œuvre décrite, et
+  il reste figuré. La classe grammaticale `distinction` contient `autre`, `another`, `other` et `second`, et elle n'est
+  pas close. Aujourd'hui, aucune coréférence n'est émise dans ce cas : un test le fixe.
+- **La perte assumée.** Une œuvre figurée qui est sujet (« the painting on the wall shows a ship ») perd elle aussi
+  son appui de contenu. Le contenu qu'elle montre garde le sien. La mesure compte cette perte.
+
+**La notice (question du coordinateur).** En notice, « Ce personnage est saint Georges » ne donne rien, et c'est
+voulu. Q-R2 (b), décision de la propriétaire du 19/12, veut que seul ce que le texte rattache à l'image soit figuré.
+Les ancres sont un verbe de représentation, un cadre, « visible »… Un démonstratif n'en est pas une. Ancrer un
+déictique (« ce personnage », « this figure ») serait une règle d'ancrage nouvelle. Elle changerait la précision et le
+rappel des notices, et elle demanderait de dire quels noms sont déictiques (« cet artiste » ne l'est pas). Elle relève
+donc d'un arbitrage, et elle n'est pas implémentée ici. En revanche, l'asymétrie de « Le personnage représenté est
+saint Georges », proposé en anglais mais pas en français, est une perte : I-a la corrige.
+
+**Tests prescrits** (écrits par un autre agent que l'implémenteur, en français et en anglais, sur des phrases
+construites ; avec et sans l'option) :
+- un témoin positif, l'affirmative en description : 11H(GEORGE) au premier rang, avec et sans l'option ;
+- I-b, la négative : 11H(GEORGE) absent avec l'option ;
+- la variante « pas seulement » / « not only » : Georges présent ;
+- « … n'est pas saint Georges mais saint Michel » : Georges absent, Michel présent ;
+- la négative suivie de « saint Georges est à gauche » : Georges présent, sans réfutation ;
+- « saint Georges n'est pas armé » : Georges présent (I-c) ;
+- « n'est pas un saint » : sortie inchangée (I-d) ;
+- I-a, « Le personnage représenté est saint Georges » en notice : Georges proposé dans les deux langues ;
+- III : « The painting depicts another painting » ne cite plus le jeton de l'œuvre dans aucune preuve de 48C514, mais
+  48C514 reste appuyé par l'objet ;
+- III : « The painting does not depict a lion » : plus aucun 48C514 ;
+- III : « Le tableau ne représente pas de lion » : le tableau n'est plus nié ;
+- sans les options, les sorties sont identiques à main hors `versions` ;
+- les propriétés I-RETRAIT (appuis inclus), sauf pour I-a, et l'inclusion des réfutations et des hypothèses de doute
+  sur ces paires.
+
 ### Mesure de ces principes
 
 On les mesure sur la série commune de cas opposés du chantier « chemin complet » : rôles inversés, négation, œuvre ou
@@ -137,5 +220,6 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.3 (26/12) : mise en œuvre de I et III d'après le diagnostic ; options de sûreté `identites` et `oeuvre_sujet` ; `non_affirme` et non `neg` pour l'identité niée ; notice : ancrage voulu (Q-R2), ancrage déictique laissé à un arbitrage.
 - 0.2 (26/12) : identité niée, discours rapporté, œuvre ou figure (principes I à III), avant toute implémentation et avant la reproduction des cas de l'audit.
 - 0.1 (26/12) : projet, avant toute implémentation.
