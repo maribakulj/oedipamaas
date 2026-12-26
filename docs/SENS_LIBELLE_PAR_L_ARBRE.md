@@ -1,5 +1,14 @@
 # Le sens d'un mot de libellé fixé par l'arbre, puis confronté au texte (note de conception 0.3, 26/12)
 
+> **État au 26/12 : la règle du côté libellé est réfutée par sa mesure L1.** Le tirage comptait 200 fiches neuves,
+> annotées en double et à l'aveugle par modèle. Les deux annotateurs relèvent **112 erreurs strictes**, pour une limite
+> de 4. Le sens fixé est hors des sens admissibles dans 86 cas. La cause probable est le risque P_arbre (§ 1) :
+> le voisinage de WordNet relie des sens sans rapport avec la notation, comme dans l'échec « hierarchie ».
+> Aucune fixation n'est employée. Le côté texte (§ 7) repose sur la même machine : il n'est pas implémenté en l'état,
+> pas plus que l'option `sens_restreints` du noyau. Le résultat est archivé dans
+> `/mnt/project-files/sens_arbre_2612/RESULTAT_L1.md`. Le code de la ressource reste sur la branche comme
+> infrastructure non branchée.
+
 **Statut.** Spécification, écrite par l'architecte formel. Rien n'est implémenté ni branché. Le côté libellé ne change
 ni le noyau, ni le vérificateur, ni l'oracle, ni l'interpréteur de référence ; le côté texte demande **un point du noyau**
 (§ 7.6), le vérificateur restant inchangé. **Origine.** La PR #137 (`docs/mesures/REJEU_B2_LESK_2512.md`,
