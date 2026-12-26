@@ -76,7 +76,10 @@
     Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md). Une coordination conjonctive du libellé
     (chaîne « conj » dont un coordinateur est and, et ou &) exige chacun de ses termes dans la suffisante ; la nécessaire reste
     l'union. Une liste à plusieurs coordinateurs conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations : la
-    suffisante est la disjonction des conjonctions, et la ligne est partielle (coordination_incomplete). La compilation décrite
+    suffisante est la disjonction des conjonctions, et la ligne est partielle (coordination_incomplete). Un terme dont la tête
+    porte un complément comitatif (« with », « avec ») ferme un groupe comme un coordinateur. Un dépendant (amod, nmod, acl,
+    complément prépositionnel) écrit hors de l'étendue d'une coordination et rattaché à un seul de ses termes est distribué à
+    chacun (classes ; chaque terme le requiert en plus, et la suffisante implique celle de la lecture locale). La compilation décrite
     ci-dessus, gardes comprises, se fait sur l'union ; la coordination est appliquée en dernier
     (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après les étapes
     d'ensemble). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
@@ -335,7 +338,7 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     Alts0 \== [], tete_partagee_a_droite(L, Alts0, Alts),
     findall(Fa, ( member(Cs-_-_, Alts), et_ou_un(Cs, Fa) ), Fas), ou_ou_un(Fas, F0),
     aspects(N, L, Gs, Rg), avec_aspects(F0, Gs, F),
-    coordination_de_classe(L, Ws0, Ws, Ss, Alts, Gs, F, Coordination),
+    coordination_de_classe(N-L, Net, Ph, Ws0, Ws, Ss, Alts, Gs, F, Coordination),
     parentheses_non_lues(N, L, Rp),
     findall(Fn1, ( member(Cs-_-_, Alts), necessaire(Cs, Fn1) ), Fns), ou_ou_un(Fns, Fn),
     findall(R, ( member(_-Ra-_, Alts), member(R, Ra) ), Rs00),
@@ -361,14 +364,55 @@ avec_aspects(F0, Gs, et([F0|Gs])).
 % La suffisante d'union reste la requête des gardes ; la coordination à appliquer est rendue comme un marqueur
 % coordination(C) parmi les raisons de compiler_/7 (extraire_coordination/3) : [] sans changement.
 
-% coordination_de_classe(+L, +Mots, +Definis, +Segments, +Alternatives, +Aspects, +SuffisanteUnion, -Marqueur) :
-% Segments, les segments distribués (un à un ceux que numérote definitions:analyser_coordination/5) ; Alternatives, les
-% Conditions-Raisons-Segment lues
-coordination_de_classe(L, Ms, Ws, Ss, Alts, Gs, F, Marqueur) :-
+% coordination_de_classe(+Ligne, +Texte, +Phrases, +Mots, +Definis, +Segments, +Alternatives, +Aspects, +SuffisanteUnion,
+% -Marqueur) : Segments, les segments distribués (un à un ceux que numérote definitions:analyser_coordination/5) ;
+% Alternatives, les Conditions-Raisons-Segment lues
+coordination_de_classe(N-L, Net, Ph, Ms, Ws, Ss, Alts, Gs, F, Marqueur) :-
     definitions:analyser_coordination(L, Ms, Ws, Conjonction, Ra0),
     findall(I-Fa, ( member(Cs-_-S, Alts), nth1(I, Ss, S0), S0 == S, et_ou_un(Cs, Fa) ), Paires),
-    suffisante_de_classe(Conjonction, Paires, Gs, F, Suffisante, Ra1),
+    conditions_distribuees(Conjonction, N-L, Net, Ph, Ms, Ws, Ss, Paires, Ajouts),
+    suffisante_de_classe(Conjonction, Paires, Ajouts, Gs, F, Suffisante, Ra1),
     marqueur(Suffisante, Ra0, Ra1, Marqueur).
+
+% A19 : la lecture distribuée d'un dépendant placé hors de l'étendue d'une coordination (definitions:dependants_partages/4).
+% conditions_distribuees(+Conjonction, +Ligne, +Texte, +Phrases, +Mots, +Definis, +Segments, +Paires, -Ajouts) : Ajouts,
+% J-Conditions : ce que le terme de segment J doit en plus, lu comme le lecteur des textes le lirait si le dépendant était
+% rattaché à son conjoint (l'analyse est modifiée sur ce seul rattachement). Seules les conditions liées au conjoint
+% sont ajoutées ; rien n'est retiré : la suffisante nouvelle implique celle de la lecture locale
+conditions_distribuees(aucune, _, _, _, _, _, _, _, []) :- !.
+conditions_distribuees(_, N-L, Net, Ph, Ms, Ws, Ss, Paires, Ajouts) :-
+    definitions:dependants_partages(L, Ms, Ws, Partages),
+    findall(J, member(partage(J, _, _, _), Partages), Js0), sort(Js0, Js),
+    findall(J-Cs, ( member(J, Js), conditions_du_terme(J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Cs), Cs \== [] ), Ajouts).
+
+conditions_du_terme(J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Nouvelles) :-
+    memberchk(J-Formule, Paires), !,
+    atomes_de(Formule, Deja),
+    findall(D-C, member(partage(J, C, D, _), Partages), DCs0), sort(DCs0, DCs1), un_conjoint_par_dependant(DCs1, DCs),
+    rattacher(DCs, Ph, PhJ),
+    findall(I, ( member(partage(J, _, _, Is), Partages), member(I, Is) ), Ids0), sort(Ids0, Ids),
+    nth1(J, Ss, S), debuts_du_segment(S, Ds0),
+    findall(X, ( member(I, Ids), memberchk(mot(I, _, _, _, _, _, _, X, _), Ms) ), Ds1), append(Ds0, Ds1, Ds),
+    graphe(N, L, Net, PhJ, FsJ), graphe_requete(FsJ, PhJ, debuts(Ds), Cs, _),
+    findall(v(E), ( member(_-C, DCs), atomic_list_concat([e, 1, C], '_', E) ), Cibles0), sort(Cibles0, Cibles),
+    findall(A, ( member(V, Cibles), atteint(Cs, [V], [V], Composante), member(A, Cs), atome_dans(A, Composante) ), As0),
+    findall(A, ( member(A, As0), \+ memberchk(A, Deja) ), As1), list_to_set(As1, Nouvelles).
+conditions_du_terme(_, _, _, _, _, _, _, _, []).      % un terme sans condition lue n'est pas exigé (coordination_incomplete)
+
+atomes_de(et(As), As) :- !.
+atomes_de(A, [A]).
+
+% un dépendant d'un terme à deux conjoints dans le même segment est rattaché au premier
+un_conjoint_par_dependant([], []).
+un_conjoint_par_dependant([D-C|DCs], [D-C|R]) :- exclude([X]>>( X = D0-_, D0 == D ), DCs, DCs1), un_conjoint_par_dependant(DCs1, R).
+
+% le rattachement de chaque dépendant D au conjoint C, dans la première phrase (un libellé n'en a qu'une)
+rattacher(DCs, [phrase(Ms)|Ph], [phrase(Ms1)|Ph]) :- maplist(rattache(DCs), Ms, Ms1).
+rattache(DCs, mot(I, F, Lm, C, Tr, H, R, D, Fin), mot(I, F, Lm, C, Tr, H1, R, D, Fin)) :-
+    ( memberchk(I-H0, DCs) -> H1 = H0 ; H1 = H ).
+
+% un atome dont toutes les variables (au moins une) sont dans la composante
+atome_dans(A, Composante) :- requetes:variables(A, Vs), Vs \== [], subtract(Vs, Composante, []).
 
 % le marqueur de ce qui s'applique après les étapes d'ensemble : [] quand rien ne change
 marqueur(Suffisante, Ra0, Ra1, Marqueur) :-
@@ -377,13 +421,13 @@ marqueur(Suffisante, Ra0, Ra1, Marqueur) :-
 
 % Paires : numéro de segment - sa formule. Un terme dont aucun segment n'a de condition ne peut pas être exigé : la
 % conjonction lue n'est alors pas celle de la liste (coordination_incomplete), et avec moins de deux termes rien ne s'exige
-suffisante_de_classe(aucune, _, _, _, inchangee, []).
-suffisante_de_classe(conjonction(Termes, Hors), Paires, Gs, F, Suffisante, Ra) :-
-    findall(Fas, ( member(T, Termes), formules_des_segments(T, Paires, Fas), Fas \== [] ), Fass),
-    length(Termes, Nt), length(Fass, Nl),
+suffisante_de_classe(aucune, _, _, _, _, inchangee, []).
+suffisante_de_classe(conjonction(Termes, Hors), Paires, Ajouts, Gs, F, Suffisante, Ra) :-
+    termes_lus(Termes, Paires, Lus),
+    length(Termes, Nt), length(Lus, Nl),
     (   Nl < Nt -> Ra = [coordination_incomplete] ; Ra = [] ),
-    (   Fass = [_, _|_]
-    ->  maplist(ou_ou_un, Fass, Ts0),
+    (   Lus = [_, _|_]
+    ->  maplist(formule_du_terme(Ajouts), Lus, Ts0),
         termes_separes(Ts0, Ts),
         formules_des_segments(Hors, Paires, Fh),
         (   Fh == [] -> F0 = et(Ts) ; ou_ou_un([et(Ts)|Fh], F0) ),
@@ -393,14 +437,12 @@ suffisante_de_classe(conjonction(Termes, Hors), Paires, Gs, F, Suffisante, Ra) :
     ).
 % A16 : une juxtaposition de coordinations est la disjonction de leurs conjonctions (et des segments juxtaposés) ; rien ne
 % change si aucune n'a deux termes lus
-suffisante_de_classe(juxtaposition(Groupes, Hors), Paires, Gs, F, Suffisante, Ra) :-
-    findall(Fass, ( member(Termes, Groupes),
-                    findall(Fas, ( member(T, Termes), formules_des_segments(T, Paires, Fas), Fas \== [] ), Fass),
-                    Fass \== [] ), Lus),
+suffisante_de_classe(juxtaposition(Groupes, Hors), Paires, Ajouts, Gs, F, Suffisante, Ra) :-
+    findall(G, ( member(Termes, Groupes), termes_lus(Termes, Paires, G), G \== [] ), Lus),
     append(Groupes, Tous), append(Lus, TousLus), length(Tous, Nt), length(TousLus, Nl),
     (   Nl < Nt -> Ra = [coordination_incomplete] ; Ra = [] ),
     (   once(member([_, _|_], Lus))
-    ->  maplist(maplist(ou_ou_un), Lus, Tss0),
+    ->  maplist(maplist(formule_du_terme(Ajouts)), Lus, Tss0),
         append(Tss0, Ts0), termes_separes(Ts0, Ts), decouper(Tss0, Ts, Tss),
         maplist(et_ou_un, Tss, Conjonctions),
         formules_des_segments(Hors, Paires, Fh),
@@ -411,6 +453,15 @@ suffisante_de_classe(juxtaposition(Groupes, Hors), Paires, Gs, F, Suffisante, Ra
     ;   Suffisante = inchangee
     ).
 formules_des_segments(Is, Paires, Fs) :- findall(F, ( member(I, Is), memberchk(I-F, Paires) ), Fs).
+
+% les termes qui ont des conditions : J-Formules, J le segment du terme
+termes_lus(Termes, Paires, Lus) :-
+    findall(J-Fas, ( member(T, Termes), T = [J|_], formules_des_segments(T, Paires, Fas), Fas \== [] ), Lus).
+
+% un terme : ses alternatives, et les conditions du dépendant distribué (A19)
+formule_du_terme(Ajouts, J-Fas, Formule) :-
+    ou_ou_un(Fas, F0),
+    (   memberchk(J-Cs, Ajouts) -> atomes_de(F0, As0), append(As0, Cs, As), et_ou_un(As, Formule) ; Formule = F0 ).
 
 % la liste Ts découpée selon les longueurs des listes modèles
 decouper([], [], []).

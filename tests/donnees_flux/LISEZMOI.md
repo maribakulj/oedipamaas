@@ -317,11 +317,12 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
 
 **Provenance, dixième étape : la coordination de classe** (un « et » d'un libellé de classe exige ses termes ;
-`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `d5b460f4e19d615ac0466a56fba217cf97b02203`, qui contient main `c85995ac`). La sortie de la
+`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `98e2fecf9cb9ca4e285abba74d7133f61cedf68a`, qui contient main `c85995ac`). La sortie de la
 commande change légitimement avec ce lot : **la règle retire des codes ou en plafonne, elle n'en ajoute aucun**. Même procédure : classes gelées AVANT toute production
-(`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `85806c2d…` ; leur auteur avait déjà vu le journal de la CI en échec et une première rédaction de cette étape, sans A16, le fichier le dit) ;
+(`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `8025570c…` ; **pour la rédaction avec A18 et A19 la production avait été lancée avant le gel** : seuls la
+reproduction de l'arbre d'avant, la taille et la liste des fichiers différents avaient été lus, le fichier le dit) ;
 l'arbre « après » de la neuvième étape (`6dd1c4fb…`, `arbre_apres_lot_etape0.json`, refait à l'identique), **augmenté du seul diff du lot**
-(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac d5b460f4e19d615ac0466a56fba217cf97b02203` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
+(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac 98e2fecf9cb9ca4e285abba74d7133f61cedf68a` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
 ni docs, ni tests), appliqué en trois voies. `renforcement.pl` (F-28) et `typage/adaptateur_iconclass.pl` (R7) n'existent pas dans l'arbre de référence : leurs lignes ne
 sont pas reprises. Chaque écart entre la résolution et le diff du lot est listé ligne par ligne dans `provenance_lot_coord/controle_hunks.txt` :
 
@@ -340,10 +341,10 @@ appels qualifiés (outil refait à cette étape, ses comptes ne se comparent pas
 `definitions.pl`, un module produit dans la base, chargé à l'exécution ; (3) **construction de la base** de la CI dans une copie de chacun des deux arbres ;
 (4) l'arbre AVANT le lot, avec sa base, reproduit les sept références **octet pour octet** ; (5) l'écart est tout entier dans les classes (aucune violation) ; sur les 194
 suffisantes changées de la base de la CI, `inclusion.pl` répond « oui » pour « la nouvelle implique l'ancienne » ; (6) **recoupement** : la base construite depuis
-l'arbre complet de la branche (`d5b460f4e19d615ac0466a56fba217cf97b02203`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
+l'arbre complet de la branche (`98e2fecf9cb9ca4e285abba74d7133f61cedf68a`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
 l'arbre « après ».
 
-Écarts : l'index passe de `7abde957…` à `6f3a6ac9…`, avec **197 lignes** de `requetes_index.pl` modifiées sur 1 414, toutes de type `classe` (nécessaire et type
+Écarts : l'index passe de `7abde957…` à `76c6c6ea…`, avec **197 lignes** de `requetes_index.pl` modifiées sur 1 414, toutes de type `classe` (nécessaire et type
 identiques, aucune raison retirée, une seule passe de `compilee` à `partielle`, aucune ne gagne `compilee`) ; `definitions_index.pl` : 195 définitions sur 1 409,
 identiques à celles d'avant quand on les relit en union ; `libelles_lus.pl` inchangé. Dans les sorties : **122 codes retirés** (102 dans `descriptions_ci`, 15 dans
 `avec_fautes`, 5 dans le mode texte), tous `conditionnel` et `exploratoire` ; **13 codes gardés changent** (statut inchangé) ; **aucun code ajouté ni déplacé** ;
@@ -452,8 +453,13 @@ gardés maintenant (`provenance_lot_coord/contre_premiere_etape10.tsv`). Aucun a
 - `48B22` fr (fr-02), « l'artiste et sa famille, ses parents, etc. » : « ses parents » est lu comme une alternative ; la preuve prend « femme » pour
   « parent ».
 
+**A18 (comitatif) et A19 (lecture distribuée) : ce qui change par rapport à la rédaction avec A16.** **Aucun code** : les mêmes 122 codes sont retirés et les mêmes
+13 changent ; dans les sorties et les manifestes, seul `versions.base` diffère. 59 lignes d'index des extraits diffèrent (33 `fr`, 26 `en`, toutes `classe`) : une
+par A18 (`42B741` fr, dont les six retraits gardent leur cause : « enfant » n'a pas de témoin), les autres par A19 ; `31A254` (en et fr) perd
+`divergence_des_langues`.
+
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_coord.json` (l'arbre de la neuvième étape, avec les quatre fichiers du lot) ; arbre résultant
-`ff6afa09a1a03462841f88070bcb3717e232656a`.
+`c6650e9ef612dba195334ef02224ba188675928c`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_coord.json`).
 
