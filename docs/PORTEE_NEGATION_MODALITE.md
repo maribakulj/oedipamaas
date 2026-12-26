@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.5, 26/12, projet ; I et III prêts à implémenter)
+# La portée de la négation et de la modalité (spécification 0.6, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -195,6 +195,29 @@ suivra, comme à l'étape A.
 - **La distinction.** Aucune règle nouvelle : un test fixe qu'aucun `coref` ne relie le sujet et l'objet de « depicts
   another painting » / « représente un autre tableau ».
 
+**Décisions de l'implémentation (0.6, 26/12, sur les escalades de l'implémenteur et du testeur).**
+- **Les marques de l'attribut se cherchent sur tout le groupe.** Le `nsubj`, la copule et la négation peuvent porter
+  sur n'importe quel jeton du groupe, et pas seulement sur P. Dans « n'est pas vraiment saint Georges », UDPipe prend
+  Georges pour racine et rattache le sujet, la copule et « pas » à « saint », son `amod`. Le groupe est l'unité
+  prédicative, et c'est sur lui que se lit la construction.
+- **Destinataire, pour III seulement.** Un destinataire est un `obl:arg` introduit par « à » ou « to ». Un `obl:mod`
+  (« à droite », « au premier plan ») n'en est pas un. `sujet_d_une_figuration/2` ne change pas pour ses autres
+  appelants.
+- **I-b ne touche aucune assertion de `polarite neg`.** Le noyau ne réfute que par une assertion `affirme` : écrire
+  `non_affirme` sur une assertion niée retirerait une réfutation. Une assertion déjà niée garde donc sa modalité. C'est
+  la règle de la figuration 1.5.
+- **I-e est une correction de la lecture de base**, comme le partitif : un titre n'est pas une propriété. La propriété
+  ou l'événement tiré du titre disparaît même quand il est nié (« saint » nié sur le personnage). Pour ces assertions,
+  I-REFUTATION ne s'applique pas, et la mesure compte les réfutations qui disparaissent.
+- **Les classes grammaticales n'ont pas de provenance par entrée** (`mot_grammatical/3`). Leur déclaration
+  (`classe_grammaticale/3`) suffit, et un commentaire du module renvoie à la présente spécification.
+- **Le chemin historique.** Les deux options ne valent que sur le chemin du noyau. Sur le chemin historique, elles
+  sont sans effet, et la commande le dit (`versions.reglages`).
+- **Les tests.** Le test du partitif s'écrit sur ce qui se voit : le tableau n'est pas nié, et 48C514 est absent. Un
+  cas dont la précondition ne tient pas (le code ne sort pas déjà sans l'option, comme « neither … nor ») est
+  déclaré « sans objet » et ne compte pas comme réussi. Les pertes déclarées (« but Saint Michael », mal analysé ;
+  « saint Georges n'est pas armé ») sont fixées par un test de la lecture actuelle.
+
 **La notice (question du coordinateur).** En notice, « Ce personnage est saint Georges » ne donne rien, et c'est
 voulu. Q-R2 (b), décision de la propriétaire du 19/12, ne pose comme figuré que ce que le texte rattache à l'image (un
 verbe de représentation, un cadre, « visible »…). Un démonstratif n'est pas une ancre. Ancrer un déictique
@@ -271,6 +294,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.6 (26/12, implémentation) : marques de l'attribut sur tout le groupe ; destinataire limité à `obl:arg` pour III ; I-b ne touche pas les assertions niées ; I-e correction de la lecture de base ; classes sans provenance par entrée ; options sans effet sur le chemin historique ; tests sans objet déclarés.
 - 0.5 (26/12, seconde relecture) : I-b défini par ses classes (« no longer » compris), adverbes autres que de lieu admis ; entités multiples du groupe ; polarité jamais changée ; conjoint de « mais » ; partitif nié déclaré correction de la lecture de base, sans I-REFUTATION pour ce sujet ; « figure » en français, perte déclarée ; propriétés avec ajouts attendus ; K de production pour les tests.
 - 0.4 (26/12, relecture indépendante) : groupe de désignation défini, `case` et compléments exclus, I-a restreint à l'affirmative simple, I-b sur toute négation lue, I-c limité à la copule, I-e (titre), III étendu au `xcomp` et au partitif sous condition, garde des noms de personne ; classes `copule`, `focalisation`, `correction` ; contradictions avec 0.2 levées.
 - 0.3 (26/12) : mise en œuvre de I et III d'après le diagnostic ; options de sûreté `identites` et `oeuvre_sujet` ; `non_affirme` et non `neg` pour l'identité niée ; notice : ancrage voulu (Q-R2), ancrage déictique laissé à un arbitrage.
