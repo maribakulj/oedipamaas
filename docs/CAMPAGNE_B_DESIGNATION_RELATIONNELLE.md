@@ -112,3 +112,72 @@ positif.
   pertes sont reclassées en justes, résolues ou restantes.
 - Une seule mesure du banc, sur des notices réelles neuves (protocole de la PR 140, § 7.7), sur la version qui porte
   cette désignation.
+
+## 6. Décisions après la relecture indépendante (orchestrateur, 26/12)
+
+La relecture (auditeur sémantique, rapport privé `REVUE_SPEC_DESIGNATION_RELATIONNELLE.md`, contre-modèles c1 à c10
+exécutés, moteur et oracle d'accord) a jugé la v1 de cette spécification **à amender**. Les décisions suivantes
+remplacent ce qui les contredit aux §§ 1 à 5.
+
+- **D-R1, représentation (B1) : atomes ordinaires, avec une hypothèse obligatoire.** La branche relationnelle est une
+  disjonction d'atomes ordinaires : `type(v(p), R)`, une relation d'argument, `nom(v(x), [X…])`. La négation, la modalité
+  et la figuration s'y appliquent atome par atome, par les règles existantes. La branche est reconnaissable par un
+  constructeur déclaré, `relationnelle(P, R, X, Atomes)`. Toute preuve dont la sélection passe par elle doit porter
+  l'hypothèse `designation_relationnelle_supposee(Oe, R, Ox, Ks)` : Oe l'assertion de la tête, Ox l'assertion de nom du
+  possesseur, Ks les clés de la notation, nature `designation`. Le vérificateur l'exige (V5), et `forme_contenu/1` reçoit
+  cette forme. C'est une modification critique : revue ciblée Opus après l'implémentation.
+- **D-R2, garantie (B2).** Une preuve qui passe par la branche n'est **jamais** certifiée, quel que soit K. C'est
+  l'hypothèse obligatoire de D-R1 qui le garantit, et non l'absence d'exhaustivité dans K. Il faut aussi un **contrôle des
+  noms portés par p** : si l'entité tête porte elle-même un nom dont les candidats sont certainement distincts de ceux de
+  Ks (c4 : « Ham, son of Noah »), la branche ne vaut pas. Test obligatoire sous K clos : c1 donne
+  `etablie_sous_hypotheses` avec cette hypothèse.
+- **D-R3, statuts (B3).** La garantie du § 3 se réécrit ainsi : en calcul complet, l'ensemble des substitutions
+  certifiables ne décroît pas, et aucune n'est certifiée par la branche. Les autres statuts peuvent changer dans des
+  sens qui sont des conséquences de Belnap, et non des défauts. On les déclare et on les mesure :
+  - une réfutation de la seule branche A devient `inconnue` (c3) ;
+  - `inconnue` devient `non_certifiee` ou `contradictoire` (c6) ;
+  - sous échéance, un code certifié peut devenir `incomplet`, ce qui se mesure par le coût.
+  La mesure compare les statuts avant et après sur les 932 sondes, et un code obtenu par la seule branche B porte
+  `necessaire: false`.
+- **D-R4, relation d'argument et compatibilité (B4).** Le lecteur n'est pas modifié. La relation d'argument d'un nom
+  relationnel est un **concept de relation de K**, atteint par `sens/4` depuis « 's », of, de, du, des et d' dans les
+  deux langues, comme le prévoit la décision 35 (préposition polysémique : plusieurs lectures, sous l'hypothèse de sens,
+  donc une préférence). Ce concept n'est pas une relation interchangeable : c'est la place d'argument de R, et la relation
+  sémantique est R elle-même. La compatibilité se teste par **monotonie** : pour tout certifiable de main, il existe un
+  certifiable nouveau de même σ restreinte et de mêmes hypothèses. On vérifie aussi que les preuves de main restent
+  acceptées contre les requêtes de main (c8).
+- **D-R5, nombre et partie (B5) : pas de désignation au singulier dans ce lot.** Le singulier « Ham, son of Noah »
+  dénote un membre, une partie au sens de la sémantique des pluriels (Link). Ce n'est pas une désignation plus faible du
+  groupe. Le lier à `nom/2` affirmerait une identité fausse, même sous hypothèse. La branche exige donc le **pluriel
+  défini** de la tête quand la notation est au pluriel, et le singulier quand elle est au singulier. Le lecteur doit
+  exposer le nombre de la tête : c'est un ajout au contrat des assertions, listé et testé. La relation de partie demande
+  une extension de l'expressivité du noyau, que Marcel a validée en principe le 26/12 avec ses conditions. Elle est
+  renvoyée à cette extension. Savoir si l'image d'un seul fils relève de la notation du groupe est une **question de
+  politique de codage**, posée à la propriétaire, qui ne se tranche pas dans le moteur. D'ici là, « Ham, son of Noah »
+  reste une perte déclarée. (P2) est retiré.
+- **D-R6, même relation (B6).** Elle se juge par le **même synset**, ou sa traduction WOLF, comme au § 6 de R-P. Un
+  hyponyme ne donne pas de désignation (« mother-in-law » n'est pas « mother »). Le cas « hyponyme, hypothèse » de (P3)
+  est retiré. Les **modifieurs non subsectifs** de la tête annulent la branche : adoptif, spirituel, putatif, prétendu,
+  ancien, ex-, faux, et leurs équivalents. Ils forment une classe fermée de la grammaire des deux langues, tenue dans
+  les ressources linguistiques et non dans le moteur, au même titre que les titres du § 6. Les autres modifieurs
+  (numéral, adjectif subsectif) n'interviennent pas, comme dit (P1). Les noms déverbaux ou agentifs (founder, murderer,
+  teacher : un sens de WordNet dérivé d'un verbe) sont exclus du lot, car ils portent un rôle d'événement et relèvent de
+  l'extension (N2).
+- **D-R7, mot à majuscule avant X (B7), option (b).** Avant X, un mot à majuscule de classe ouverte prolonge le nom,
+  comme le prénom le fait (« Rose Noah », « Pierre Noé »), sauf s'il est un **titre de personne au sens de WordNet** :
+  l'un de ses sens nominaux descend d'un concept de rang ou de fonction de personne (souverain, aristocrate, dignitaire,
+  chef religieux, prophète). Dans le doute, le nom continue. Cela tient I-P6. Tests : « the sons of Rose Noah », « les
+  fils de Pierre Noé », « the wife of Grace Dion » ne désignent pas ; « the wife of King Dion » et « le roi Dion » désignent.
+  (P4) est remplacé par cette règle.
+- **D-R8, présence des relata (B8).** La branche exige que la tête e soit figurée (c'est elle qui est codée) et que x soit
+  **nommé**, pas qu'il soit présent : x peut n'être que mentionné. Pour la portée (c9, « the wife of Noah's son »), la
+  branche ne vaut que pour une tête e qui n'est pas elle-même le complément d'un autre nom relationnel figuré : dans
+  « the wife of Noah's son », « son » est le relatum de « wife », et non la figure codée. Le statut existentiel des
+  participants non figurés est le même problème que pour les événements de l'extension : la règle s'alignera sur la sienne
+  quand elle sera écrite.
+- **N1.** (P3) et D-R6 ne produisent jamais d'appui négatif, de réfutation ni de statut de rejet : une absence de
+  désignation n'est pas une exclusion.
+- **N6, les deux chemins.** Sur « Noah's sons », la clé jointe (R-P v3) et la branche donnent le même p. Le statut retient
+  la preuve la plus forte par l'ordre existant des statuts. On mesure si la jonction de la v3 devient redondante (§ 3).
+- **Contre-modèles.** Ce sont ceux du § 4, ceux de l'annexe et de la liste « à ajouter » du rapport de relecture, chacun
+  avec un jumeau positif, sous un K ouvert et sous un K clos.
