@@ -3,6 +3,8 @@
 
         swipl --stack-limit=3g outils/mesure/requete_fermee.pl PAIRES.tsv ENTREES.jsonl SORTIE_DOSSIER --base BASE --k DOSSIER_K
                                                              [--delai SECONDES] [--k-essai] [--ecraser]
+                                                             [--graphes G.jsonl] [--requetes R.jsonl] [--sens S.jsonl]
+                                                             [--ecrire-graphes F.jsonl]
 
     PAIRES.tsv     en-tête `id_texte<TAB>notation`, UTF-8, fin de ligne finale, une paire distincte par ligne.
     ENTREES.jsonl  le format de la commande (oedipamaas:lire_entree_jsonl/4) : {"id", "texte" | "titre" et "description", "langue", "genre", "options"} ;
@@ -21,7 +23,61 @@
     OEDIPAMAAS_INDEX_PERIME=accepter, inscrite au manifeste et sur chaque ligne, champ index_perime), K refusé, sortie existante. Toute autre
     erreur arrête l'outil (code 1), sans sortie.
 
-    Ce que l'outil fait, sans refaire aucune règle :
+    OPTIONS DE SUBSTITUTION (version 1.1 ; diagnostic seulement, toutes facultatives ; aucune n'est accessible depuis la commande ni
+    depuis le K de production). Chaque ligne de requete_fermee.jsonl porte, même sans option, graphe_source (lu | donne), requete_source
+    (index | donnee) et sens_restreints (liste, vide sans --sens) ; sans option, le reste de la ligne est celui de la version 1.0.
+    Les fichiers sont des JSONL en UTF-8, un objet par ligne avec EXACTEMENT les champs dits (lignes vides ignorées ; une ligne mal
+    formée, deux objets sur une ligne ou une clé répétée refusent le lot, code 2). Un terme Prolog est lu par term_string/2 sur un terme
+    UNIQUE et CLOS (un texte vide, un texte qui contient autre chose après le terme, y compris « end_of_file. », une variable ou une
+    quasi-citation : refus ; blancs et commentaires sont admis ; rien n'est exécuté).
+    Priorité des statuts : sans_description > inexprimable > graphe_invalide > sans_requete.
+    --graphes G      {"id": ID_TEXTE, "faits": "LISTE PROLOG D'ASSERTIONS"} : ce graphe remplace celui de lire_la_figure/5. Un texte des
+                     paires sans ligne : refus (pas de repli vers le graphe lu) ; les lignes d'autres textes sont sans effet. Le graphe
+                     est validé par assertions:valider/2 ; invalide, la paire a le statut graphe_invalide (erreurs en detail). Aucun texte
+                     des paires n'est analysé (seul l'échauffement emploie UDPipe). Un texte sans description garde le statut
+                     sans_description : sa ligne est exigée, son graphe est sans effet (dit sur la sortie d'erreur s'il n'est pas "[]").
+    --requetes R     {"notation": N, "langue": "fr"|"en", "requete": "CORPS"} ou {"notation", "langue", "inexprimable": "RAISON"} : le corps
+                     remplace la suffisante de l'index (la requête est requete(N, Corps)) ; une paire sans ligne pour (notation, langue du
+                     texte) : refus. La notation reste exigée dans l'index (statut_compilation, type, raisons, famille en viennent).
+                     inexprimable : statut inexprimable, RAISON en detail, sans satisfaction.
+                     CONSTRUCTIONS ADMISES : et/1 et ou/1 (de listes) ; type/2 (variable, atome ou entier : un concept de K désigné
+                     directement) ; propriete/2, evenement/2 (variable, atome) ; nom/2 (variable, liste non vide d'atomes) ; role/3
+                     (variable, rôle, variable), les rôles de requetes:roles/1 ; relation/3 (variable, atome, variable) ; genre/1
+                     (atome) ; meme/2 et distincts/2 (variables) ; nombre/2 (variable, entier >= 1 ; Amendement 2) ; variables v(atome).
+                     Tout le reste est refusé (entre autres noeud/1), de même qu'un corps que requetes:bien_formee/2 refuse.
+    --sens S         {"id": ID_TEXTE, "langue": "fr"|"en", "mot": M, "categorie": "n"|"a"|"v"|"r", "sens": [N, ...]} : pour ce texte seul, les
+                     sens de K pour (langue, catégorie, mot) sont l'intersection de K:sens/4 et de la liste (N : un entier, ou la chaîne
+                     qui écrit le sens). Un sens donné absent de K est signalé sur la ligne (sens_absent_de_k), jamais ajouté.
+                     Une intersection VIDE (liste vide, ou aucun sens donné présent dans K) refuse le lot (sens_restriction_vide), pour
+                     toute ligne du fichier, y compris d'un texte hors des paires : un mot restreint ne passe jamais par le repli sans
+                     sens mot(L, W) de satisfaction.pl. Un fichier sans ligne ne restreint rien (dit sur la sortie d'erreur).
+                     FORME DU MOT (refus sens_mot_non_normalise, avec la forme attendue) : M doit être exactement l'atome que le noyau
+                     demande à K:sens/4, c'est-à-dire un mot des assertions du graphe (dans sa langue) ou le terme d'un atome d'une requête
+                     du texte. K cherche un mot sous des clés normalisées (NFC, casse pliée, blancs réduits, « _ » et trait d'union lus
+                     comme des espaces) alors que la restriction ne filtre que l'atome exact : une ligne est donc refusée quand le noyau
+                     demande, pour ce texte, une autre graphie de mêmes clés qu'aucune ligne ne restreint (« Lion » pour « lion » ; si le
+                     noyau demande les deux graphies, chacune a sa ligne). Un mot que le noyau ne demande pas pour le texte (absent, autre
+                     langue, texte hors des paires) doit être canonique (NFC, casse pliée, ni « _ » ni blanc irrégulier ; le trait
+                     d'union est gardé) ; il est alors admis, ne filtre rien, et le manifeste le dit (restrictions_sans_mot, ou
+                     identifiants_hors_des_paires). Ce contrôle suit la lecture du texte : il précède toute écriture.
+                     Réalisation : un module dérivé de K par texte, qui délègue toute l'interface de K et ne filtre que sens/4 ; le module
+                     K n'est pas modifié, rien n'est écrit. LIMITES :
+                       - la restriction porte sur K:sens/4, qui sert aussi au TYPE d'un atome de la requête : si le mot restreint est aussi
+                         le terme d'un atome de même catégorie (dans la langue du texte ; genre(T) est de catégorie n), les nœuds de ce type sont
+                         restreints aussi, et l'atome reste satisfait par identité de sens. La ligne le dit : aussi_terme_de_la_requete: true (sur la ligne,
+                         champ absent sinon, et sur le mot concerné dans sens_restreints) ;
+                       - exhaustif/1, fondement/2 et les autres prédicats de K sont inchangés (un inventaire déclaré exhaustif le reste) ;
+                       - une ligne (à intersection non vide) pour un texte hors des paires est sans effet, dite sur la sortie d'erreur et au
+                         manifeste ;
+                       - les tables du noyau sont par module : un texte restreint les recalcule (dans son délai).
+    --ecrire-graphes F   le graphe lu de chaque texte, au format de --graphes (refusé avec --graphes ; fichier existant : --ecraser).
+                     Refusés, même avec --ecraser : un chemin dans le dossier de la base, un fichier d'entrée (paires, entrées,
+                     --requetes, --sens) ou de sortie du lot, liens symboliques suivis. Un fichier qui ne s'ouvre pas refuse le lot
+                     (ecrire_graphes_non_ouvrable) avant toute autre écriture.
+                     Un texte sans description : faits "[]" ; un texte dont la lecture est interrompue n'a pas de graphe, donc pas de
+                     ligne (dit sur la sortie d'erreur et au manifeste).
+
+    Ce que l'outil fait, sans refaire aucune règle (hors substitution demandée) :
       - la requête est la suffisante de requete_compilee/8 (BASE/requetes_index.pl), lue telle quelle, jamais recompilée ;
       - le graphe est celui que le chemin du noyau de la commande lit (oedipamaas:lire_la_figure/5 : texte de figure, genre, ancrage, récit
         rapporté, options.strict ; --strict et --experience de la commande n'ont pas d'équivalent ici), validé par assertions:valider/2 ;
@@ -66,16 +122,19 @@
 :- use_module(library(readutil)).
 :- use_module(library(filesex)).
 :- use_module(library(lists)).
+:- use_module(library(ordsets)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(assoc)).
 :- use_module(library(aggregate)).
 :- use_module(library(error)).
 :- use_module(library(time)).
+:- use_module(library(gensym)).
 :- use_module('../noyau/choix_k').
+:- use_module('../../oedipamaas/k/cles', [cle_recherche/2, cles_du_lemme/2]).       % les clés sous lesquelles K cherche un mot
 :- encoding(utf8).
 
-version_outil("requete_fermee 1.0").
+version_outil("requete_fermee 1.1").
 delai_par_defaut(300).
 
 main :-
@@ -97,7 +156,7 @@ refus(Terme) :- throw(error(refus(Terme), _)).
 executer(Argv) :-
     get_time(T0),
     (   Argv = [Paires0, Entrees0, Sortie|Args] -> true
-    ;   throw(error(usage_incorrect('swipl outils/mesure/requete_fermee.pl PAIRES.tsv ENTREES.jsonl SORTIE_DOSSIER --base BASE --k K [--delai S] [--k-essai] [--ecraser]'), _))
+    ;   throw(error(usage_incorrect('swipl outils/mesure/requete_fermee.pl PAIRES.tsv ENTREES.jsonl SORTIE_DOSSIER --base BASE --k K [--delai S] [--k-essai] [--ecraser] [--graphes G] [--requetes R] [--sens S] [--ecrire-graphes F]'), _))
     ),
     options_k(Args, Opts, Rest),
     options_propres(Rest, Propres),
@@ -108,19 +167,27 @@ executer(Argv) :-
     lire_entrees(Entrees0, Docs),
     documents_des_paires(Paires, Docs, PaireDocs),
     verifier_base(Base0, Base),
+    verifier_ecriture_graphes(Propres, Opts, Sortie, Base, [Paires0, Entrees0]),
     empreinte_dossier(Base, BaseEmp),
     controler_index(Base),
     charger_index(Base),
-    requetes_des_paires(PaireDocs, Requetes),
+    requetes_des_paires(PaireDocs, Requetes0),
+    lire_graphes_donnes(Propres, PaireDocs, Graphes),
+    lire_requetes_donnees(Propres, Requetes0, Requetes),
+    lire_sens_donnes(Propres, PaireDocs, SensLignes, SensHors),
     valider_et_choisir_k(Opts, KInfo), k_module(KInfo, K), k_mode_json(KInfo, Km),
+    restrictions_de_k(K, SensLignes, Sens),
+    forall(( member(Hors, SensHors), get_assoc(Hors, Sens, RsHors) ), controler_formes(Hors, [], RsHors)),
     % --- le moteur --------------------------------------------------------------------------------------------------------
     charger_moteur(Base),
-    analyser_textes(Requetes, Analyses),
+    ( Graphes == aucun -> analyser_textes(Requetes, Analyses) ; empty_assoc(Analyses) ),
     echauffer(K, Requetes),
     get_time(T1),
-    evaluer_textes(K, Delai, Requetes, Analyses, Lignes),
+    substitutions(Propres, Graphes, Sens, SensHors, Subst),
+    evaluer_textes(K, Delai, Subst, Requetes, Analyses, Lignes, GraphesLus),
     get_time(T2),
-    ecrire_sorties(Sortie, Paires0, Entrees0, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Lignes, t(T0, T1, T2)),
+    restrictions_sans_mot(Sens, Requetes, GraphesLus, SansMot),
+    ecrire_sorties(Sortie, Paires0, Entrees0, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Subst, SansMot, GraphesLus, Lignes, t(T0, T1, T2)),
     length(Lignes, N),
     format("~d paires : ~w~n", [N, Sortie]).
 
@@ -134,6 +201,10 @@ options_propres_([O, V|R], Ps0, Ps) :-
 options_propres_(R, _, _) :- throw(error(usage_incorrect(arguments_inconnus(R)), _)).
 nom_option('--base', base).
 nom_option('--delai', delai).
+nom_option('--graphes', graphes).
+nom_option('--requetes', requetes).
+nom_option('--sens', sens).
+nom_option('--ecrire-graphes', ecrire_graphes).
 
 verifier_options(Opts, Propres, Base, Delai) :-
     (   get_dict(k, Opts, K) -> true ; throw(error(usage_incorrect('--k DOSSIER_K est obligatoire : aucun repli vers un autre K'), _)) ),
@@ -195,6 +266,264 @@ documents_des_paires(Paires, Docs, PaireDocs) :-
     maplist(document_de_la_paire(Docs), Paires, PaireDocs).
 document_de_la_paire(Docs, p(Id, N), pd(Id, N, Doc)) :-
     (   get_assoc(Id, Docs, Doc) -> true ; refus(texte_absent_des_entrees(Id)) ).
+
+% --- les fichiers de substitution : tout refus est levé ici, avant la première écriture ----------------------------------------
+verifier_ecriture_graphes(Propres, Opts, Sortie, Base, Entrees) :-
+    (   get_dict(ecrire_graphes, Propres, F0)
+    ->  (   get_dict(graphes, Propres, _)
+        ->  throw(error(usage_incorrect('--ecrire-graphes écrit le graphe LU : refusé avec --graphes'), _))
+        ;   true ),
+        absolute_file_name(F0, F), absolute_file_name(Sortie, S),
+        findall(E, ( ( member(E0, Entrees) ; member(O, [requetes, sens]), get_dict(O, Propres, E0) ), absolute_file_name(E0, E) ), Es),
+        findall(R, ( member(N, ['requete_fermee.jsonl', 'MANIFESTE_requete_fermee.json']), directory_file_path(S, N, R) ), Rs),
+        (   ( F == S ; ( member(A, Es) ; member(A, Rs) ), meme_fichier(F, A) )
+        ->  refus(ecrire_graphes_sur_un_autre_fichier_du_lot(F))
+        ;   true ),
+        (   dans_le_dossier(F, Base) -> refus(ecrire_graphes_dans_la_base(F)) ; true ),
+        (   exists_directory(F) -> refus(ecrire_graphes_est_un_dossier(F)) ; true ),
+        file_directory_name(F, D),
+        (   ( exists_directory(D) ; D == S ) -> true ; refus(ecrire_graphes_dossier_absent(D)) ),
+        (   exists_file(F), \+ get_dict(ecraser, Opts, true)
+        ->  throw(error(permission_error(ecraser, fichier_de_graphes, F), context(_, 'le fichier existe : choisir un nouveau fichier, ou --ecraser')))
+        ;   true )
+    ;   true ).
+
+% le chemin sans « . », « .. » ni lien symbolique, à aucun niveau (les composants absents sont gardés tels quels)
+chemin_reel(F, R) :-
+    absolute_file_name(F, A),
+    atomic_list_concat(Cs, '/', A),
+    foldl(composant_reel, Cs, '', R).
+composant_reel('', R, R) :- !.
+composant_reel(C, R0, R) :-
+    atomic_list_concat([R0, C], '/', P),
+    (   read_link(P, _, Cible) -> chemin_reel(Cible, R) ; R = P ).
+
+meme_fichier(A, B) :-
+    (   chemin_reel(A, R), chemin_reel(B, R) -> true
+    ;   exists_file(A), exists_file(B), same_file(A, B) ).          % un lien physique
+
+dans_le_dossier(F, Dossier) :-
+    chemin_reel(F, RF), chemin_reel(Dossier, RD), atom_concat(RD, '/', Prefixe),
+    (   sub_atom(RF, 0, _, _, Prefixe) -> true
+    ;   exists_file(F),
+        directory_member(Dossier, G, [recursive(true), file_type(regular), hidden(true)]), same_file(F, G)
+    ->  true ).
+
+% les objets d'un fichier JSONL, chacun avec son numéro de ligne (liste vide pour un fichier sans objet : à l'appelant d'en juger)
+lire_jsonl(Fichier, Genre, Objets) :-
+    (   exists_file(Fichier) -> true ; refus(fichier_illisible(Genre, Fichier)) ),
+    catch(setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), read_string(S, _, Texte), close(S)),
+          error(E, _), refus(fichier_illisible(Genre, E))),
+    (   sub_string(Texte, _, _, _, "\xFFFD\") -> refus(fichier_illisible(Genre, caractere_de_remplacement)) ; true ),
+    split_string(Texte, "\n", "", Ls),
+    findall(N-L, ( nth1(N, Ls, L), split_string(L, "", " \t\r", [L1]), L1 \== "" ), NLs),
+    maplist(objet_de_ligne(Genre), NLs, Objets).
+
+objet_de_ligne(Genre, N-L, N-D) :-
+    (   catch(setup_call_cleanup(open_string(L, S),
+                                 ( json_read_dict(S, D, [end_of_file(fin)]), read_string(S, _, Reste) ),
+                                 close(S)),
+              error(_, _), fail),
+        is_dict(D), split_string(Reste, "", " \t\r", [""])
+    ->  true
+    ;   ligne_refusee(Genre, N, pas_un_objet_json) ).
+
+ligne_refusee(Genre, N, Pourquoi) :- refus(ligne_mal_formee(Genre, ligne(N), Pourquoi)).
+
+champs(D, Champs) :- dict_pairs(D, _, Ps), pairs_keys(Ps, Cs0), msort(Cs0, Cs), msort(Champs, Cs).
+
+identifiant_texte(V, Id) :- ( string(V), V \== "" -> Id = V ; integer(V), format(string(Id), "~d", [V]) ).
+
+langue_donnee("fr", fr).
+langue_donnee("en", en).
+
+% un terme Prolog unique et clos (term_string/2 ignore en silence ce qui suit un point final : le reste du texte est donc vérifié ici).
+% Une borne est ajoutée après le texte : elle doit être le terme qui suit le premier ET épuiser le flux. La fin du flux ne sert pas de
+% témoin : l'atome end_of_file écrit dans le texte ne s'en distingue pas.
+terme_unique(Texte, T) :-
+    string(Texte),
+    member(Suffixe, ["", "\n."]),
+    atomics_to_string([Texte, Suffixe, "\n'$fin_du_texte'."], Complet),
+    catch(setup_call_cleanup(open_string(Complet, S),
+                             ( read_term(S, T0, [quasi_quotations(Q)]), read_term(S, Borne, [quasi_quotations(_)]), peek_code(S, C) ),
+                             close(S)),
+          error(_, _), fail),
+    Borne == '$fin_du_texte', C == -1, !,
+    T0 \== end_of_file, Q == [], ground(T0),
+    term_string(T, Texte), T == T0.
+
+repetee([K|Ks], D) :- msort([K|Ks], T), append(_, [D, D2|_], T), D == D2, !.
+
+% Graphes : aucun | assoc Id -> liste de faits (pour chaque texte des paires)
+lire_graphes_donnes(Propres, PaireDocs, Graphes) :-
+    (   get_dict(graphes, Propres, F)
+    ->  lire_jsonl(F, graphes, Os),
+        (   Os == [] -> refus(fichier_sans_ligne(graphes, F)) ; true ),
+        maplist(graphe_de_ligne, Os, Ps),
+        pairs_keys(Ps, Ids),
+        (   repetee(Ids, Id2) -> refus(identifiant_repete(graphes, Id2)) ; true ),
+        list_to_assoc(Ps, Graphes),
+        findall(Id-Doc, member(pd(Id, _, Doc), PaireDocs), IdDocs0), sort(1, @<, IdDocs0, IdDocs),
+        forall(member(Id-Doc, IdDocs), controler_graphe_du_texte(Graphes, Id, Doc))
+    ;   Graphes = aucun ).
+
+graphe_de_ligne(N-D, Id-Fs) :-
+    (   champs(D, [id, faits]), identifiant_texte(D.id, Id) -> true ; ligne_refusee(graphes, N, champs_attendus([id, faits])) ),
+    (   terme_unique(D.faits, Fs) -> true ; ligne_refusee(graphes, N, faits_non_analysables) ).
+
+controler_graphe_du_texte(Graphes, Id, Doc) :-
+    (   get_assoc(Id, Graphes, Fs) -> true ; refus(texte_sans_graphe(Id)) ),
+    (   \+ oedipamaas:texte_de_figure(Doc, _), Fs \== []
+    ->  format(user_error, "requete_fermee : --graphes : texte sans description, graphe sans effet : ~q~n", [Id])
+    ;   true ).
+
+% la suffisante de chaque paire remplacée par la requête donnée, ou par inexprimable(Raison)
+lire_requetes_donnees(Propres, Requetes0, Requetes) :-
+    (   get_dict(requetes, Propres, F)
+    ->  lire_jsonl(F, requetes, Os),
+        (   Os == [] -> refus(fichier_sans_ligne(requetes, F)) ; true ),
+        maplist(requete_de_ligne, Os, Ps),
+        pairs_keys(Ps, Cles),
+        (   repetee(Cles, C) -> refus(cle_repetee(requetes, C)) ; true ),
+        list_to_assoc(Ps, A),
+        maplist(substituer_requete(A), Requetes0, Requetes)
+    ;   Requetes = Requetes0 ).
+
+requete_de_ligne(N-D, (Notation-L)-Su) :-
+    (   ( champs(D, [notation, langue, requete]) ; champs(D, [notation, langue, inexprimable]) ),
+        string(D.notation), D.notation \== "", langue_donnee(D.langue, L)
+    ->  atom_string(Notation, D.notation)
+    ;   ligne_refusee(requetes, N, champs_attendus([notation, langue, 'requete | inexprimable'])) ),
+    (   get_dict(inexprimable, D, R)
+    ->  ( string(R), R \== "" -> Su = inexprimable(R) ; ligne_refusee(requetes, N, raison_vide) )
+    ;   (   terme_unique(D.requete, Corps) -> true ; ligne_refusee(requetes, N, requete_non_analysable_ou_non_close) ),
+        (   formule_admise(Corps) -> true ; ligne_refusee(requetes, N, construction_non_admise) ),
+        requetes:bien_formee(requete(Notation, Corps), Es),
+        (   Es == [] -> Su = requete(Notation, Corps) ; ligne_refusee(requetes, N, requete_mal_formee(Es)) )
+    ).
+
+% les constructions admises (en-tête)
+formule_admise(et(Fs)) :- !, is_list(Fs), maplist(formule_admise, Fs).
+formule_admise(ou(Fs)) :- !, is_list(Fs), maplist(formule_admise, Fs).
+formule_admise(type(V, T)) :- variable_admise(V), ( atom(T) -> true ; integer(T) ).
+formule_admise(propriete(V, T)) :- variable_admise(V), atom(T).
+formule_admise(evenement(V, T)) :- variable_admise(V), atom(T).
+formule_admise(nom(V, Ks)) :- variable_admise(V), is_list(Ks), Ks \== [], maplist(atom, Ks).
+formule_admise(role(V, R, W)) :- variable_admise(V), role_admis(R), variable_admise(W).
+formule_admise(relation(V, R, W)) :- variable_admise(V), atom(R), variable_admise(W).
+formule_admise(genre(T)) :- atom(T).
+formule_admise(meme(V, W)) :- variable_admise(V), variable_admise(W).
+formule_admise(distincts(V, W)) :- variable_admise(V), variable_admise(W).
+formule_admise(nombre(V, K)) :- variable_admise(V), integer(K), K >= 1.   % Amendement 2 : la contrainte du noyau (docs/NOYAU.md, § 3), nécessaire à une condition fidèle
+variable_admise(v(N)) :- atom(N).
+role_admis(R) :- requetes:roles(Rs), memberchk(R, Rs).
+
+substituer_requete(A, pd(Id, N, Doc, L, Ty, _, St, Rs, Fa), pd(Id, N, Doc, L, Ty, Su, St, Rs, Fa)) :-
+    (   get_assoc(N-L, A, Su) -> true ; refus(paire_sans_requete_donnee(N, L)) ).
+
+% Lignes : s(Id, Langue, Categorie, Mot, SensDonnes), toutes les lignes du fichier ; Hors : les identifiants hors des paires
+lire_sens_donnes(Propres, PaireDocs, Lignes, Hors) :-
+    (   get_dict(sens, Propres, F)
+    ->  lire_jsonl(F, sens, Os),
+        (   Os == [] -> format(user_error, "requete_fermee : --sens : fichier sans ligne, aucune restriction~n", []) ; true ),
+        maplist(sens_de_ligne, Os, Lignes),
+        findall(c(I, L, C, W), member(s(I, L, C, W, _), Lignes), Cles),
+        (   repetee(Cles, C2) -> refus(cle_repetee(sens, C2)) ; true ),
+        findall(I, member(pd(I, _, _), PaireDocs), Ids0), sort(Ids0, Ids),
+        findall(I, ( member(s(I, _, _, _, _), Lignes), \+ memberchk(I, Ids) ), Hors0), sort(Hors0, Hors),
+        (   Hors == [] -> true ; format(user_error, "requete_fermee : --sens : lignes sans effet (textes hors des paires) : ~q~n", [Hors]) )
+    ;   Lignes = [], Hors = [] ).
+
+sens_de_ligne(N-D, s(Id, L, Cat, Mot, Sens)) :-
+    (   champs(D, [id, langue, mot, categorie, sens]), identifiant_texte(D.id, Id), langue_donnee(D.langue, L),
+        string(D.mot), D.mot \== "", categorie_donnee(D.categorie, Cat), is_list(D.sens),
+        maplist([X]>>( integer(X) -> true ; string(X), X \== "" ), D.sens)
+    ->  atom_string(Mot, D.mot), Sens = D.sens
+    ;   ligne_refusee(sens, N, champs_attendus([id, langue, mot, categorie, sens])) ).
+categorie_donnee("n", n).
+categorie_donnee("a", a).
+categorie_donnee("v", v).
+categorie_donnee("r", r).
+
+% --- la restriction de sens (K chargé) ---------------------------------------------------------------------------------------
+% Sens : assoc Id -> [r(Langue, Categorie, Mot, Retenus, Absents)] ; une intersection vide est un refus, pour toute ligne (en-tête).
+% Une ligne d'un texte hors des paires reste dans l'assoc : aucun texte évalué ne la demande.
+restrictions_de_k(K, Lignes, Sens) :-
+    maplist(restriction_de_k(K), Lignes, Ps0),
+    keysort(Ps0, Ps1), group_pairs_by_key(Ps1, Gs0),
+    maplist([I-Rs0, I-Rs]>>sort(Rs0, Rs), Gs0, Gs),
+    list_to_assoc(Gs, Sens).
+restriction_de_k(K, s(Id, L, Cat, W, Donnes), Id-r(L, Cat, W, Retenus, Absents)) :-
+    findall(N, K:sens(L, Cat, W, N), Ns0), sort(Ns0, Ns),
+    findall(N, ( member(N, Ns), once(( member(D, Donnes), sens_ecrit(N, D) )) ), Retenus),
+    findall(D, ( member(D, Donnes), \+ ( member(N, Ns), sens_ecrit(N, D) ) ), Absents),
+    (   Retenus \== [] -> true
+    ;   forme_canonique(W, F), F \== W, K:sens(L, Cat, F, M), member(D, Donnes), sens_ecrit(M, D)
+    ->  refus(sens_mot_non_normalise(Id, L, Cat, W, attendu(F)))             % la forme canonique, elle, se restreindrait
+    ;   refus(sens_restriction_vide(Id, L, Cat, W, absents(Absents))) ).
+sens_ecrit(N, D) :-
+    (   integer(D) -> N == D
+    ;   format(string(D1), "~w", [N]), ( D1 == D -> true ; format(string(D2), "~q", [N]), D2 == D ) ),
+    !.
+
+% un module dérivé de K : toute son interface déléguée, seul sens/4 filtré ; K n'est pas modifié
+module_restreint(K, Restrictions, D) :-
+    gensym(requete_fermee_k_sens_, D),
+    module_property(K, exports(Es)),
+    forall(( member(Nom/A, Es), Nom/A \== sens/4, functor(H, Nom, A), predicate_property(K:H, defined) ),
+           assertz(D:(H :- K:H))),
+    forall(member(r(L, C, W, Ok, _), Restrictions), assertz(D:sens_admis(L, C, W, Ok))),
+    assertz(D:(sens(L, C, W, N) :- K:sens(L, C, W, N), ( sens_admis(L, C, W, Ok) -> memberchk(N, Ok) ; true ))).
+
+% --- la forme du mot restreint (en-tête) --------------------------------------------------------------------------------------
+% les mots que le noyau demande à K:sens/4 pour un texte : d(Langue, Categorie, Mot), ceux des assertions de son graphe (dans la langue
+% du graphe) et les termes des atomes de ses requêtes (dans la langue du texte)
+mots_demandes(Graphe, Requetes, Demandes) :-
+    findall(D, ( Graphe = graphe(Fs), mot_du_graphe(Fs, D) ; member(R, Requetes), mot_de_requete(R, D) ), Ds),
+    sort(Ds, Demandes).
+mot_du_graphe(Fs, d(L, C, W)) :- memberchk(doc(L, _), Fs), mot_d_assertion(Fs, C, W).
+mot_d_assertion(Fs, n, W) :- member(entite(_, W, _), Fs), W \== nom_propre.
+mot_d_assertion(Fs, a, W) :- member(propriete(_, _, W, _), Fs).
+mot_d_assertion(Fs, v, W) :- member(evenement(_, W, _), Fs).
+mot_d_assertion(Fs, r, W) :- member(relation(_, _, W, _, _), Fs).
+mot_de_requete(pd(_, _, _, L, _, requete(_, F), _, _, _), d(L, C, T)) :-
+    requetes:atomes(F, As), member(_-At, As), terme_de_atome(At, C, T), atom(T).
+
+controler_formes(Id, Demandes, Restrictions) :-
+    forall(member(r(L, C, W, _, _), Restrictions),
+           (   forme_non_filtree(Demandes, Restrictions, L, C, W, Attendu)
+           ->  refus(sens_mot_non_normalise(Id, L, C, W, attendu(Attendu)))
+           ;   true )).
+
+% une autre graphie de W (mêmes clés dans K) que le noyau demande et qu'aucune ligne ne restreint échapperait à la restriction
+forme_non_filtree(Demandes, Restrictions, L, C, W, V) :-
+    member(d(L, C, V), Demandes), V \== W, memes_cles(V, W), \+ memberchk(r(L, C, V, _, _), Restrictions), !.
+% un mot que le noyau ne demande pas : canonique
+forme_non_filtree(Demandes, _, L, C, W, F) :-
+    \+ memberchk(d(L, C, W), Demandes), forme_canonique(W, F), F \== W.
+
+memes_cles(A, B) :- cles_du_lemme(A, As), cles_du_lemme(B, Bs), ord_intersect(As, Bs).
+
+% la clé de recherche de K, « _ » lu comme une espace, sans blanc au bord
+forme_canonique(W, F) :-
+    atomic_list_concat(Ps, '_', W), atomic_list_concat(Ps, ' ', W1),
+    cle_recherche(W1, Cle), atom_string(Cle, S0), split_string(S0, "", " ", [S]), atom_string(F, S).
+
+% les restrictions admises qui ne filtrent rien : le noyau ne demande pas ce mot pour ce texte (graphe connu)
+restrictions_sans_mot(Sens, Requetes, GraphesLus, SansMot) :-
+    findall(s(Id, L, C, W),
+            ( member(Id-graphe(Fs), GraphesLus), get_assoc(Id, Sens, Restrictions),
+              findall(R, ( member(R, Requetes), R = pd(Id, _, _, _, _, _, _, _, _) ), Rs),
+              mots_demandes(graphe(Fs), Rs, Demandes),
+              member(r(L, C, W, _, _), Restrictions), \+ memberchk(d(L, C, W), Demandes) ),
+            Ecartees),
+    (   Ecartees == [] -> true
+    ;   format(user_error, "requete_fermee : --sens : restrictions sans effet (mot que le noyau ne demande pas pour le texte) : ~q~n", [Ecartees]) ),
+    maplist([s(I, L, C, W), _{id: I, langue: L, categorie: C, mot: W}]>>true, Ecartees, SansMot).
+
+substitutions(Propres, Graphes, Sens, SensHors, s(Graphes, GSource, QSource, Sens, SensHors, Propres)) :-
+    ( Graphes == aucun -> GSource = "lu" ; GSource = "donne" ),
+    ( get_dict(requetes, Propres, _) -> QSource = "donnee" ; QSource = "index" ).
 
 % --- la base ---------------------------------------------------------------------------------------------------------------
 verifier_base(Base0, Base) :-
@@ -279,31 +608,49 @@ lire_graphe(Doc, Phrases, Fs) :-
     assertions:valider(Fs, Err),
     (   Err == [] -> true ; throw(error(assertions_invalides(Doc.id, Err), _)) ).
 
-% les textes dans l'ordre de leur première paire ; les lignes dans l'ordre des paires
-evaluer_textes(K, Delai, Requetes, Analyses, Lignes) :-
+% les textes dans l'ordre de leur première paire ; les lignes dans l'ordre des paires ; GraphesLus : Id-graphe(Fs) | sans_description | …
+evaluer_textes(K, Delai, Subst, Requetes, Analyses, Lignes, GraphesLus) :-
     findall(Id, member(pd(Id, _, _, _, _, _, _, _, _), Requetes), Ids0),
     list_to_set(Ids0, Ids),
     length(Ids, NT),
-    foldl(evaluer_texte(K, Delai, Requetes, Analyses, NT), Ids, Parts, 1, _),
-    append(Parts, Lignes0),
+    foldl(evaluer_texte(K, Delai, Subst, Requetes, Analyses, NT), Ids, Parts, 1, _),
+    pairs_keys_values(Parts, Parts1, Graphes),
+    pairs_keys_values(GraphesLus, Ids, Graphes),
+    append(Parts1, Lignes0),
     list_to_assoc(Lignes0, A),
     maplist(ligne_de_la_paire(A), Requetes, Lignes).
 ligne_de_la_paire(A, pd(Id, N, _, _, _, _, _, _, _), Ligne) :- get_assoc(Id-N, A, Ligne).
 
-% le délai est celui du texte : une échéance commune à sa lecture et à toutes ses requêtes
-evaluer_texte(K, Delai, Requetes, Analyses, NT, Id, Lignes, I, I1) :-
+% le délai est celui du texte : une échéance commune à sa lecture (ou à la validation du graphe donné) et à toutes ses requêtes
+evaluer_texte(K, Delai, Subst, Requetes, Analyses, NT, Id, Lignes-Graphe, I, I1) :-
     I1 is I + 1,
     findall(R, ( member(R, Requetes), R = pd(Id, _, _, _, _, _, _, _, _) ), Rs),
     Rs = [pd(Id, _, Doc, _, _, _, _, _, _)|_],
-    get_assoc(Id, Analyses, A),
+    Subst = s(Graphes, _, _, Sens, _, _),
+    ( get_assoc(Id, Sens, Restrictions) -> true ; Restrictions = [] ),
+    (   Restrictions == [] -> Kt = K
+    ;   module_restreint(K, Restrictions, Kt), satisfaction:ouvrir_session(Kt) ),
     get_time(T0), Echeance is T0 + Delai,
+    graphe_du_texte(Graphes, Analyses, Id, Doc, Echeance, Graphe),
+    (   Restrictions == [] -> true ; mots_demandes(Graphe, Rs, Demandes), controler_formes(Id, Demandes, Restrictions) ),
+    maplist(evaluer_paire(Kt, Echeance, Graphe, Subst, Restrictions), Rs, Lignes),
+    (   I mod 20 =:= 0 -> format(user_error, "textes ~d/~d~n", [I, NT]) ; true ).
+
+graphe_du_texte(aucun, Analyses, Id, Doc, Echeance, Graphe) :- !,
+    get_assoc(Id, Analyses, A),
     (   A == sans_description -> Graphe = sans_description
     ;   A = analyse(Ph),
         sous_echeance(Echeance, lire_graphe(Doc, Ph, Fs), Issue),
         ( Issue == fait -> Graphe = graphe(Fs) ; Graphe = interrompu )
-    ),
-    maplist(evaluer_paire(K, Echeance, Graphe), Rs, Lignes),
-    (   I mod 20 =:= 0 -> format(user_error, "textes ~d/~d~n", [I, NT]) ; true ).
+    ).
+graphe_du_texte(Donnes, _, Id, Doc, Echeance, Graphe) :-
+    (   \+ oedipamaas:texte_de_figure(Doc, _) -> Graphe = sans_description
+    ;   get_assoc(Id, Donnes, Fs),
+        sous_echeance(Echeance, assertions:valider(Fs, Err), Issue),
+        (   Issue \== fait -> Graphe = interrompu
+        ;   Err == [] -> Graphe = graphe(Fs)
+        ;   Graphe = invalide(Err) )
+    ).
 
 % sous_echeance(+Echeance, :But, -Issue) : fait | interrompu ; toute autre erreur passe
 :- meta_predicate sous_echeance(+, 0, -).
@@ -315,18 +662,45 @@ sous_echeance(Echeance, But, Issue) :-
     ;   throw(error(erreur_interne(but_echoue(But)), _))
     ).
 
-evaluer_paire(K, Echeance, Graphe, pd(Id, N, _, L, Ty, Su, St, Rs, Fa), (Id-N)-Ligne) :-
-    maplist(q, Rs, RsS), q(Ty, TyS), q(Fa, FaS), q(Su, SuS),
+evaluer_paire(K, Echeance, Graphe, Subst, Restrictions, pd(Id, N, _, L, Ty, Su, St, Rs, Fa), (Id-N)-Ligne) :-
+    maplist(q, Rs, RsS), q(Ty, TyS), q(Fa, FaS), ( Su = inexprimable(_) -> q(aucune, SuS) ; q(Su, SuS) ),
     Base = _{id_texte: Id, notation: N, langue: L, langue_requete: L, statut_compilation: St, raisons: RsS,
              type: TyS, famille: FaS, requete: SuS, definition_candidats: "complement_04"},
     resultat(K, Echeance, Graphe, L, Su, Res),
-    marque_index_perime(Base.put(Res), Ligne).
+    marque_substitution(Subst, L, Su, Restrictions, Base.put(Res), L1),
+    marque_index_perime(L1, Ligne).
+
+% les champs de source, sur chaque ligne ; aussi_terme_de_la_requete et sens_absent_de_k seulement quand ils s'appliquent
+marque_substitution(s(_, GS, QS, _, _, _), Langue, Su, Restrictions, L0, L) :-
+    findall(_{langue: RL, categorie: C, mot: W, sens: Ns, aussi_terme_de_la_requete: T},
+            ( member(r(RL, C, W, Ok, _), Restrictions), maplist(sens_json, Ok, Ns),
+              ( RL == Langue, terme_de_la_requete(Su, C, W) -> T = true ; T = false ) ),
+            Restreints),
+    Sources = L0.put(_{graphe_source: GS, requete_source: QS, sens_restreints: Restreints}),
+    (   member(R, Restreints), get_dict(aussi_terme_de_la_requete, R, true)
+    ->  L1 = Sources.put(aussi_terme_de_la_requete, true)
+    ;   L1 = Sources ),
+    findall(_{langue: RL, categorie: C, mot: W, sens: Absents},
+            ( member(r(RL, C, W, _, Absents), Restrictions), Absents \== [] ),
+            Manquants),
+    ( Manquants == [] -> L = L1 ; L = L1.put(sens_absent_de_k, Manquants) ).
+sens_json(N, J) :- ( integer(N) -> J = N ; atom(N) -> atom_string(N, J) ; q(N, J) ).
+terme_de_la_requete(requete(_, F), Cat, W) :-
+    requetes:atomes(F, As), member(_-At, As), terme_de_atome(At, Cat, T), T == W, !.
+
+% le terme qu'un atome fait chercher dans K, avec sa catégorie : ceux de mot_de_atome/3, et genre(T) (catégorie n). genre(T) reste hors de
+% mot_de_atome/3, dont dépendent les champs d'un atome dans la sortie
+terme_de_atome(genre(T), n, T) :- !.
+terme_de_atome(At, Cat, T) :- mot_de_atome(At, Cat, T).
 
 % la marque de la commande (controler_index_requetes/1), sur chaque ligne ; aucune marque quand l'index est à jour
 marque_index_perime(L0, L) :-
     (   nb_current(index_perime, M), M \== aucun -> L = L0.put(index_perime, M) ; L = L0 ).
 
+% l'ordre des clauses est la priorité des statuts : sans_description > inexprimable > graphe_invalide > sans_requete > interrompu
 resultat(_, _, sans_description, _, _, _{statut: sans_description, atomes: []}) :- !.
+resultat(_, _, _, _, inexprimable(R), _{statut: inexprimable, detail: R, atomes: []}) :- !.
+resultat(_, _, invalide(Err), _, _, _{statut: graphe_invalide, detail: D, atomes: []}) :- !, q(Err, D).
 resultat(_, _, _, _, aucune, _{statut: sans_requete, atomes: []}) :- !.
 resultat(_, _, interrompu, _, _, _{statut: interrompu, etape: lecture, atomes: null}) :- !.
 resultat(K, Echeance, graphe(Fs), L, Su, Res) :-
@@ -431,7 +805,7 @@ accessible(K, [N|Fr], Vus, Cibles) :-
     ).
 
 % --- les sorties -----------------------------------------------------------------------------------------------------------
-ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Lignes, t(T0, T1, T2)) :-
+ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Subst, SansMot, GraphesLus, Lignes, t(T0, T1, T2)) :-
     % tout ce qui peut échouer est calculé avant la première écriture
     crypto_file_hash(PairesF, ShaP, [algorithm(sha256), encoding(octet)]),
     crypto_file_hash(EntreesF, ShaE, [algorithm(sha256), encoding(octet)]),
@@ -440,9 +814,13 @@ ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Del
     oedipamaas:versions(Base, V0),            % le moteur et l'analyseur, dits comme par la commande
     reglages(Delai, Reglages),
     comptes(Lignes, Comptes),
+    Subst = s(_, _, _, _, SensHors, Propres),
+    fichiers_donnes(Propres, SensHors, SansMot, Donnes),
+    graphes_a_ecrire(Propres, GraphesLus, AEcrire),
     directory_file_path(Sortie, 'requete_fermee.jsonl', FL),
     directory_file_path(Sortie, 'MANIFESTE_requete_fermee.json', FM),
-    ( exists_directory(Sortie) -> true ; make_directory_path(Sortie) ),
+    ( exists_directory(Sortie) -> Creee = false ; make_directory_path(Sortie), Creee = true ),
+    ecrire_graphes(AEcrire, Sortie, Creee, Ecrits),        % en premier : un fichier qui ne s'ouvre pas refuse avant toute autre écriture
     forall(member(F0, [FL, FM]), ( exists_file(F0) -> delete_file(F0) ; true )),
     setup_call_cleanup(open(FL, write, S1, [encoding(utf8), newline(posix)]),
                        forall(member(Li, Lignes), ( json_write_dict(S1, Li, [width(0), null(null)]), nl(S1) )), close(S1)),
@@ -458,14 +836,16 @@ ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Del
     atom_string(Base, BaseS),
     get_dict(usage, KInfo, Usage), ( Usage == "tests" -> Test = true ; Test = false ),
     version_outil(Vo),
+    Entrees = _{paires_tsv: _{chemin: PairesS, sha256: ShaP}, entrees_jsonl: _{chemin: EntreesS, sha256: ShaE}}.put(Donnes),
+    Sorties = _{requete_fermee_jsonl: _{sha256: ShaL, lignes: NL}}.put(Ecrits),
     Manifeste = _{ test: Test,
                    outil: _{nom: "requete_fermee", version: Vo, specification: "docs/mesures/PROTOCOLE_C5_SUIVANTE_RAPPEL.md, § 10.3"},
                    code: Code,
                    k: _{chemin: Kdir, empreinte_k: Mk.empreinte_k, empreinte_k_pl: Mk.empreinte_k_pl, version: Km.version, mode: Km.mode,
                         usage: Km.usage, module: Km.module},
                    base: BaseEmp.put(chemin, BaseS),
-                   entrees: _{paires_tsv: _{chemin: PairesS, sha256: ShaP}, entrees_jsonl: _{chemin: EntreesS, sha256: ShaE}},
-                   sorties: _{requete_fermee_jsonl: _{sha256: ShaL, lignes: NL}},
+                   entrees: Entrees,
+                   sorties: Sorties,
                    comptes: Comptes,
                    moteur: V0.moteur,
                    analyseur: V0.analyseur,
@@ -473,6 +853,40 @@ ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Del
                    execution: _{ecraser: Ecr, date: Date, duree_s: Duree, duree_preparation_s: DChg, duree_evaluation_s: DEval, pic_memoire_ko: Pic} },
     setup_call_cleanup(open(FM, write, S3, [encoding(utf8), newline(posix)]),
                        ( json_write_dict(S3, Manifeste, [width(0), null(null)]), nl(S3) ), close(S3)).
+
+% les fichiers de substitution donnés : chemin et sha256 (dict vide sans eux)
+fichiers_donnes(Propres, SensHors, SansMot, Dict) :-
+    findall(C-V, ( member(C-V, [identifiants_hors_des_paires-SensHors, restrictions_sans_mot-SansMot]), V \== [] ), Ecarts),
+    findall(Cle-Info,
+            ( member(O-Cle, [graphes-graphes_jsonl, requetes-requetes_jsonl, sens-sens_jsonl]), get_dict(O, Propres, F),
+              absolute_file_name(F, A), atom_string(A, AS), crypto_file_hash(A, H, [algorithm(sha256), encoding(octet)]),
+              ( O == sens -> dict_pairs(Plus, i, Ecarts) ; Plus = i{} ),
+              Info = _{chemin: AS, sha256: H}.put(Plus) ),
+            Ps),
+    dict_pairs(Dict, d, Ps).
+
+% les lignes de --ecrire-graphes, préparées avant toute écriture : chaque graphe est relu et comparé (l'aller-retour est exact)
+graphes_a_ecrire(Propres, GraphesLus, AEcrire) :-
+    (   get_dict(ecrire_graphes, Propres, F0)
+    ->  absolute_file_name(F0, F),
+        findall(Id-Fs, ( member(Id-G, GraphesLus), ( G = graphe(Fs) -> true ; G == sans_description, Fs = [] ) ), Ps),
+        maplist(ligne_de_graphe, Ps, Ls),
+        findall(Id, member(Id-interrompu, GraphesLus), Sans),
+        (   Sans == [] -> true ; format(user_error, "requete_fermee : --ecrire-graphes : lecture interrompue, aucune ligne pour ~q~n", [Sans]) ),
+        AEcrire = ecrire(F, Ls, Sans)
+    ;   AEcrire = rien ).
+ligne_de_graphe(Id-Fs, _{id: Id, faits: T}) :-
+    with_output_to(string(T), write_term(Fs, [quoted(true)])),
+    (   terme_unique(T, Fs2), Fs2 == Fs -> true ; throw(error(erreur_interne(graphe_non_relisible(Id)), _)) ).
+
+% le dossier de sortie créé pour ce lot est retiré (il est vide) si le fichier de graphes ne s'ouvre pas
+ecrire_graphes(rien, _, _, d{}).
+ecrire_graphes(ecrire(F, Ls, Sans), Sortie, Creee, _{graphes_ecrits: _{chemin: FS, sha256: H, lignes: N, textes_sans_graphe: Sans}}) :-
+    setup_call_cleanup(catch(open(F, write, S, [encoding(utf8), newline(posix)]), error(E, _),
+                             ( ( Creee == true -> delete_directory(Sortie) ; true ), refus(ecrire_graphes_non_ouvrable(F, E)) )),
+                       forall(member(L, Ls), ( json_write_dict(S, L, [width(0)]), nl(S) )), close(S)),
+    crypto_file_hash(F, H, [algorithm(sha256), encoding(octet)]),
+    length(Ls, N), atom_string(F, FS).
 
 comptes(Lignes, _{paires: NP, textes: NT, statuts: Sts, statuts_compilation: Stc}) :-
     length(Lignes, NP),
