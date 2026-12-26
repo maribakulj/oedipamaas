@@ -463,7 +463,7 @@ fondement est INV-NEC (§ 8, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8) : Q_n ne 
 une conclusion ; son calcul est diagnostique. Avant la 1.3, l'interruption du calcul de Q_n rendait le code incomplet, puis le document
 (couplage), et `necessaire: null` disait à la fois « aucune », « calcul incomplet » et « mal formée ».
 
-La commande écrivait `"protocole": "1.3"` (elle écrit la 1.7, voir « Protocole 1.4 » à « Protocole 1.7 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
+La commande écrivait `"protocole": "1.3"` (elle écrit la 1.8, voir « Protocole 1.4 » à « Protocole 1.8 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
 fermé : un champ de la 1.3 dans un document 1.2 est refusé), et les quatre versions sont acceptées en entrée. C'est une version mineure :
 des champs ajoutés ; mais le **sens** de `complet` est précisé, ce qui est la raison d'une nouvelle version et non d'un simple ajout.
 
@@ -626,7 +626,7 @@ le champ `protocole`**, hors `couts_ms` (temps mesurés) et hors `versions.regle
   `\r`. Une déclaration ou un texte de figure peut donc garder un `\r` de bord. Le corriger changerait la sortie de documents sans titre.
 
 **Protocole 1.5 : le genre de lecture, le mode strict et le récit rapporté (chantier R : lots D0-b et D-r ; décisions de la propriétaire du 19/12, Q-R2 (b)
-et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrivait `"protocole": "1.5"` (elle écrit la 1.7, voir « Protocole 1.7 ») sur toutes les lignes et dans le manifeste ; la 1.0
+et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrivait `"protocole": "1.5"` (elle écrit la 1.8, voir « Protocole 1.8 ») sur toutes les lignes et dans le manifeste ; la 1.0
 à la 1.4 restent valides pour le validateur, chacune avec sa forme (le schéma est fermé : `lecture`, `versions.marqueurs_recit` et
 `documents_par_ancrage` sont refusés hors 1.5), et les six versions sont acceptées en entrée.
 
@@ -768,14 +768,21 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
 obligations). Ce qui change : la règle d'usage 2 (`appui_lexical_direct`) exige une requête `compilee`, et le validateur contrôle en 1.6
 `appui_lexical_direct` ⇒ `compilation.statut == "compilee"`. La 1.0 à la 1.5 restent valides, chacune avec sa forme et ses règles, et les sept
 versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
-(La commande écrit la 1.7, ci-dessous.)
+(La commande écrit la 1.8, ci-dessous.)
 
-**Protocole 1.7 : les propositions en deux rangs (25/12 ; `docs/USAGES_SORTIE.md`, § 3, règle 5, et § 4).** La commande écrit `"protocole": "1.7"`
+**Protocole 1.7 : les propositions en deux rangs (25/12 ; `docs/USAGES_SORTIE.md`, § 3, règle 5, et § 4).** La commande écrivait `"protocole": "1.7"`
 sur toutes les lignes et dans le manifeste. À la forme de la 1.6 s'ajoutent `usage.rang` sur chaque code, `rang` sur chaque preuve et
 `versions.k_rangs` ; les codes de rang 1 précèdent ceux de rang 2. La fusion de deux passes (`outils/sortie/fusion_rangs.pl`,
 `docs/USAGES_SORTIE.md`, § 3 bis) ajoute `versions.rangs`. Le rang vient de K (`rang_relation(R, 2)`) ; avec un K qui ne définit pas ce
 prédicat, tous les rangs valent 1 et `versions.k_rangs` vaut `"absents"`. La 1.0 à la 1.6 restent valides, et les huit versions sont acceptées en
 entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
+
+**Protocole 1.8 : les deux modes (26/12 ; `docs/USAGES_SORTIE.md`, §§ 3 bis et 4).** La commande écrit `"protocole": "1.8"` sur toutes les lignes
+et dans le manifeste. À la forme de la 1.7 s'ajoute `versions.second_rang`, obligatoire : `"non_calcule"` (mode opérationnel, par défaut : K à la
+règle 0.2 et au `pivot_rang_2(cache)`), `"passage_unique"` (règle 0.2 et `visible_marque`), `"sans_objet"` (autre règle de pivot, terme absent du
+manifeste, ou pas de K compilé) ; avec une passe 2, la fusion écrit `"calcule"`, ou `"interrompu"` pour un document resté sans rang 2. La valeur
+est lue dans le manifeste du K chargé. La 1.0 à la 1.7 restent valides, chacune avec sa forme, et les neuf
+versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
 
 ## 4. Les dépendances par catégorie
 

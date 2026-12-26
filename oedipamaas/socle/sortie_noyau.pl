@@ -106,13 +106,15 @@
     `usage.rang` (2 si toutes ses preuves acceptées, au moins une, sont de rang 2 ; sinon 1) ; les codes de rang 1 précèdent ceux
     de rang 2 dans `codes`. Aucun code n'est retiré ; aucun statut, preuve, hypothèse ni exploitabilité ne change. Un K qui ne
     définit pas rang_relation/2 n'a aucune relation de rang 2 : la sortie le dit (`versions.k_rangs`, k_rangs/2).
+    Le protocole 1.8 : les deux modes (docs/USAGES_SORTIE.md, § 3 bis). La sortie dit si le second rang a été calculé
+    (`versions.second_rang`, second_rang/2), d'après les termes regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé.
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
 :- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, preuves_avant_interruption_json/4,
                           qualification_du_noyau/1, kctx_de/3,
                           classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6, usage_d_un_code/7,
-                          usage_d_un_code/8, rang_d_une_preuve/3, rang_d_un_code/2, k_rangs/2,
+                          usage_d_un_code/8, rang_d_une_preuve/3, rang_d_un_code/2, k_rangs/2, second_rang/2,
                           usage_sans_appui_lexical/1, diagnostic_des_codes/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -241,6 +243,47 @@ rangs_herites(K) :-
     member(M, [user, system]), M \== K,
     predicate_property(M:rang_relation(_, _), defined),
     predicate_property(M:rang_relation(_, _), implementation_module(Impl)), !.
+
+% second_rang(+K, -Valeur) (protocole 1.8) : ce que la sortie d'une passe unique dit du second rang, d'après les termes
+% regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle 0.2 et cache -> "non_calcule" (mode
+% opérationnel) ; règle 0.2 et visible_marque -> "passage_unique" ; une autre règle (0.1, qui écrit aussi pivot_rang_2(cache) :
+% tous les sens y sont visibles), un terme absent, un K sans manifeste (adaptateur historique) ou K == none -> "sans_objet".
+% Aucun repli : une valeur inconnue d'un des deux termes, ou un terme répété, est une erreur. "calcule" et "interrompu" ne sont
+% écrits que par la fusion des deux passes (fusion_rangs.pl).
+second_rang(K, Valeur) :-
+    must_be(atom, K),
+    (   k_definit_le_manifeste(K)
+    ->  K:manifeste(Manifeste),
+        must_be(list, Manifeste),
+        % les valeurs connues sont celles du constructeur (k/transformer.pl), que le chemin de la commande ne charge pas
+        terme_du_pivot(Manifeste, regle_pivot_dbnary, [pivot_traduction_anglaise_0_1, pivot_sens_a_sens_0_2], Regle),
+        terme_du_pivot(Manifeste, pivot_rang_2, [cache, visible_marque], Rang2),
+        second_rang_des_termes(Regle, Rang2, Valeur)
+    ;   Valeur = "sans_objet"
+    ).
+% la valeur du terme Nom/1 du manifeste, ou `absent`
+terme_du_pivot(Manifeste, Nom, Connues, Valeur) :-
+    Terme =.. [Nom, X],
+    findall(X, member(Terme, Manifeste), Xs),
+    (   Xs == [] -> Valeur = absent
+    ;   Xs = [V], atom(V), memberchk(V, Connues) -> Valeur = V
+    ;   atom_concat(Nom, '_du_manifeste', Domaine), domain_error(Domaine, Xs)
+    ).
+second_rang_des_termes(Regle, Rang2, Valeur) :-
+    (   Regle == pivot_sens_a_sens_0_2, Rang2 == cache -> Valeur = "non_calcule"
+    ;   Regle == pivot_sens_a_sens_0_2, Rang2 == visible_marque -> Valeur = "passage_unique"
+    ;   Valeur = "sans_objet"
+    ).
+% comme pour rang_relation/2 : un prédicat hérité de `user` ou de `system` n'est pas celui de K
+k_definit_le_manifeste(K) :-
+    K \== none,
+    predicate_property(K:manifeste(_), defined),
+    \+ manifeste_herite(K).
+manifeste_herite(K) :-
+    predicate_property(K:manifeste(_), implementation_module(Impl)),
+    member(M, [user, system]), M \== K,
+    predicate_property(M:manifeste(_), defined),
+    predicate_property(M:manifeste(_), implementation_module(Impl)), !.
 
 % A1 : rang_d_une_preuve(+K, +Preuve, -Rang) : 2 si au moins une hypothèse de la preuve (les siennes, pas celles du code) porte sur un
 % fait de rang 2 ; 1 sinon. Le rang est celui du fait (docs/PIVOT_SENS_A_SENS.md, § 3 bis), lu dans la provenance prov_k(L, _) de son
