@@ -22,7 +22,7 @@
     INV-K5 est contrôlée (raison fondements) ; D26 oppose les noms portés aux noms admissibles ; pas d'alias, I0 et témoin documentaire
     sous leurs formes canoniques.
 
-    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 8) : le constructeur
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 9) : le constructeur
     relationnelle(P, R, X, Atomes) se lit comme un « et » pour les chemins et la sélection. Avant les contrôles qui lisent les
     appuis, chaque appui d'un atome d'une branche est marqué br(Chemin, R, Appui) (marquer_preuve/3), ce qui lui donne les
     conditions de la branche (section « La désignation relationnelle »). V5 exige en plus, pour chaque branche que la preuve
@@ -778,8 +778,7 @@ appui_de_branche(c(_, G, _, _, _), S, _, nom(X, _), appui(A, E, P, _)) :-
     \+ memberchk(nom_incomplet(A), G).
 un_second_relatum(G, LT, Cl1, Cl2) :-
     member(relation(_, E, M, F, _), G), marque_relation(LT, M), meme_classe(G, E, Cl1), \+ meme_classe(G, F, Cl2), !.
-nomme_par_l_auteur(G, A) :-
-    once(( qualifie(G, A, pos, Ctx, auteur), memberchk(Ctx, [represente, source]) )).
+nomme_par_l_auteur(G, A) :- once(qualifie(G, A, pos, _, auteur)).                        % § 9, H : toute portée
 
 % le lien cité d'un atome de la branche (V3)
 lien_de_branche(C, R, type(_, T), appui(E, E, _, Lien)) :-
@@ -809,15 +808,18 @@ tete_de_branche(C, r(Nb, _, _, Ks), E, Cl) :-
     \+ memberchk(quantification(E, partitif), G),                                 % P-7 : la partie ne désigne pas
     \+ memberchk(modifieur_non_subsectif(E), G),                                  % D-R6
     \+ ( member(propriete(_, E2, W, _), G), meme_classe(G, E2, Cl), mot_non_subsectif(C, W) ),
-    \+ complement_d_une_autre_tete(C, Cl),                                        % P-6 : la portée
+    \+ complement_d_une_personne(C, Cl),                                          % P-6 (§ 9) : la portée
     \+ nom_incompatible_porte(C, Cl, Ks).                                         % D-R2
 mot_non_subsectif(c(_, _, LT, _, _), W0) :-
     atom(W0), downcase_atom(W0, W),
     (   modifieur_non_subsectif(LT, W) -> true
     ;   prefixe_non_subsectif(LT, Pre), atom_concat(Pre, _, W) ), !.
-complement_d_une_autre_tete(c(_, G, LT, _, _), Cl) :-
+% la classe Cl est le complément d'une autre classe dont une mention est un nom de personne (tete_personne/1) ; ni la polarité
+% de la relation ni la présence de cette classe ne comptent
+complement_d_une_personne(c(_, G, LT, _, _), Cl) :-
     member(relation(_, Tr, M, Co, _), G), marque_relation(LT, M), meme_classe(G, Co, Cl),
-    \+ meme_classe(G, Tr, Cl), present(G, Tr), !.
+    \+ meme_classe(G, Tr, Cl), meme_classe(G, Tr, Rtr),
+    member(tete_personne(E), G), meme_classe(G, E, Rtr), !.
 % un nom que la classe porte désigne des individus, tous certainement distincts de tous ceux des clés de la notation
 nom_incompatible_porte(C, Cl, Ks) :-
     C = c(K, G, LT, LQ, _),

@@ -30,7 +30,7 @@
     statut_reference(+K, +Graphe, +Requete, +Options, -Statut)
     preuves_reference(+K, +Graphe, +Requete, +Options, -Preuves)    une preuve 0.4 par solution certifiable, dans l ordre standard de preuve/6
     satisfaire_reference(+K, +Graphe, +Requete, +Options, -resultat(Statut, Preuves, complet))
-    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 8, qui l'emportent sur les §§ 1 à 5) :
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 9 ; les derniers l'emportent) :
     le constructeur relationnelle(P, R, X, Atomes) est une conjonction dont les atomes portent une marque interne
     dr(Chemin, R, Atome) ; leurs appuis POSITIFS sont restreints (section « La désignation relationnelle »), leurs appuis
     négatifs sont ceux de l'atome ordinaire (N1). Toute preuve dont la sélection passe par la branche porte, en plus des
@@ -129,6 +129,7 @@ preuves_reference(K, G, Q, Opts, Ps) :- vue_et_preuves(K, G, Q, Opts, _, Ps).
 vue_et_preuves(K, G, requete(Id, F0), Opts, vue(Cert, Cmin, NCmin, Fmin), Preuves) :-
     contexte(K, G, Opts, C),
     marquer(F0, [], F),
+    variables_de_branche_propres(F0),
     vars_formule(F, Vs),
     findall(cert(Cl, S, SelN)-Pr,
             ( selection(F, [], Sel0), sort(Sel0, Sel), vars_atomes(Sel, VsS), totale(G, F, VsS, S0), sort(S0, S),
@@ -168,6 +169,22 @@ forme_de_branche(P, r(Nb, Tete, Tetes, Ks), X, [type(P1, Tete1), D, nom(X1, KsX)
     ;   marque_de_branche(P, X, D)
     ).
 marque_de_branche(P, X, R) :- R = relation(P1, M, X1), P1 == P, X1 == X, atom(M).
+% N4, § 9 (G) : la variable du possesseur d'une branche n'est lue nulle part hors d'elle (deux branches au même X comprises)
+variables_de_branche_propres(F) :-
+    findall(Ch-X, branche_en(F, [], Ch, X), Bs),
+    findall(Pos-Vs, ( feuille_en(F, [], Pos, L), vars_formule(L, Vs) ), Ls),
+    (   member(Ch-X, Bs), member(Pos-Vs, Ls), \+ append(Ch, _, Pos), memberchk(X, Vs)
+    ->  throw(error(requete_invalide(variable_de_branche_partagee(X)), _))
+    ;   true
+    ).
+% les fils d'un noeud de la formule, avec leur chemin
+enfant_en(F, P, G, P1) :-
+    ( F = et(Fs) -> true ; F = ou(Fs) -> true ; F = relationnelle(_, _, _, Fs) ),
+    nth1(I, Fs, G), append(P, [I], P1).
+branche_en(relationnelle(_, _, X, _), Ch, Ch, X).
+branche_en(F, P, Ch, X) :- compound(F), enfant_en(F, P, G, P1), branche_en(G, P1, Ch, X).
+feuille_en(F, P, Pos, L) :- ( F = et(_) ; F = ou(_) ; F = relationnelle(_, _, _, _) ), !, enfant_en(F, P, G, P1), feuille_en(G, P1, Pos, L).
+feuille_en(F, P, P, F).
 cles_closes(L) :- is_list(L), L \== [], maplist(atom, L).
 nu(dr(_, _, A), A) :- !.
 nu(A, A).
@@ -514,7 +531,7 @@ base_branche(C, S, R, relation(X, M, Y), Mo,
     member(entite(E1, W1, _), G), W1 \== nom_propre,
     tete_admise(C, R, E1, R1),
     once(sens_meme_synset(C, W1, Tete, Tetes, _)).
-% nom(X, KsX) : le porteur n'est que nommé (D-R8, P-6 : contexte represente ou source) ; le nom est celui sans titre de
+% nom(X, KsX) : le porteur n'est que nommé (D-R8, § 9 H : toute portée) ; le nom est celui sans titre de
 % personne s'il existe (D-R7) ; un nom qui continue ne désigne pas (§§ 7.2 à 7.4 de R-P)
 base_branche(C, S, _, nom(X, Ks), Mo, b(A, E, P, A, nom_cite(X, Cl, Nom), [E], [], nom(Cl, Ks))) :-
     C = ctx(K, G, _, _, _),
@@ -531,7 +548,7 @@ autre_relatum(G, LT, R1, R2) :-
     member(relation(_, E3, M, E4, _), G), marque_relation(LT, M), dans_la_classe(G, E3, R1), \+ dans_la_classe(G, E4, R2), !.
 
 nomme(G, Mo, A) :-
-    qualifie(G, A, pos, Ctx, Q), memberchk(Ctx, [represente, source]), ( Mo == auteur -> Q == auteur ; true ), !.
+    qualifie(G, A, pos, _, Q), ( Mo == auteur -> Q == auteur ; true ), !.            % § 9, H : toute portée
 
 nom_effectif(G, A, Nom0, Nom) :-
     findall(N, member(nom_sans_titre(A, N), G), Ns0), sort(Ns0, Ns),
@@ -542,7 +559,7 @@ nom_effectif(G, A, Nom0, Nom) :-
 
 % la tête admise (interface § 2.3, Q-1) : E, de classe Cl, a le nombre de la notation et lui seul, un déterminant défini ou un
 % génitif, n'est pas partitive, n'a ni modifieur non subsectif ni propriété de la classe fermée, n'est pas le complément d'une
-% autre entité présente, et ne porte aucun nom certainement distinct de ceux de la notation (D-R2)
+% personne (§ 9, P-6), et ne porte aucun nom certainement distinct de ceux de la notation (D-R2)
 tete_admise(C, r(Nb, _, _, Ks), E, Cl) :-
     C = ctx(_, G, _, _, _),
     memberchk(nombre_grammatical(E, Nb), G),
@@ -551,7 +568,7 @@ tete_admise(C, r(Nb, _, _, Ks), E, Cl) :-
     \+ member(quantification(E, partitif), G),
     \+ member(modifieur_non_subsectif(E), G),
     \+ propriete_non_subsective(C, Cl),
-    \+ complement_d_autrui(C, Cl),
+    \+ complement_d_une_personne(C, Cl),
     \+ nom_porte_distinct(C, Cl, Ks).
 
 propriete_non_subsective(C, Cl) :-
@@ -560,11 +577,14 @@ propriete_non_subsective(C, Cl) :-
     (   modifieur_non_subsectif(LT, W) -> true
     ;   prefixe_non_subsectif(LT, Pre), sub_atom(W, 0, _, _, Pre) ), !.
 
-% P-6 : la classe est le complément, par une marque du génitif ou du complément de nom, d'une autre entité présente
-complement_d_autrui(C, Cl) :-
+% P-6 (§ 9) : la classe est le complément, par une marque du génitif ou du complément de nom, d'une autre classe dont une
+% mention est un nom de personne (tete_personne/1, écrit par le lecteur d'après WordNet) ; quelles que soient la polarité de la
+% relation et la présence de cette entité (B, I)
+complement_d_une_personne(C, Cl) :-
     C = ctx(_, G, LT, _, _),
     member(relation(_, E1, M, E2, _), G), marque_relation(LT, M), dans_la_classe(G, E2, Cl),
-    \+ dans_la_classe(G, E1, Cl), present(G, E1), !.
+    \+ dans_la_classe(G, E1, Cl), dans_la_classe(G, E1, R1),
+    member(tete_personne(E), G), dans_la_classe(G, E, R1), !.
 
 % D-R2 : un nom porté par la classe (assertion positive ; avec et sans titre de personne) désigne des individus tous
 % certainement distincts de tous ceux des clés de la notation

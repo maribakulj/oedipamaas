@@ -1,7 +1,8 @@
 /*  La désignation relationnelle : l'ORACLE (satisfaction_reference.pl) et le VÉRIFICATEUR (verificateur.pl), d'après la
-    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 8) et l'interface commune. Les contre-modèles c1 à c10
+    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 9) et l'interface commune. Les contre-modèles c1 à c10
     de la relecture, chacun avec son jumeau positif, sous un K ouvert (aucune désignation exhaustive) et un K clos ; l'accord
-    oracle / vérificateur ; les rejets de preuves forgées. Le moteur optimisé n'est pas appelé. Sans base.
+    oracle / vérificateur ; les rejets de preuves forgées. Le moteur optimisé n'est pas appelé. Les décisions du § 9 (portée,
+    mention, deux relata, branches au même X) sont en fin de fichier. Sans base.
 
         cd tests/plunit && swipl -g run_tests -t halt test_dr_oracle_impl.pl
 */
@@ -211,17 +212,6 @@ test(c7_jumeau_meme_synset, [forall(member(Nom, [mere_clos, mere_ouvert]))]) :-
     k(Nom, K), dion(mother, G), q_mere(Q), statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses),
     accord(K, G, Q, Ps), assertion(Ps \== []).
 
-% c9 : « the wife of Noah's son » : le fils est complément d'une autre entité ; jumeau : une relation qui n'est pas une marque
-test(c9_portee, [forall(deux_k(Nom))]) :-
-    k(Nom, K), avec([entite(e5, wife, p_8), relation(r3, e5, of, e1, p_9)], G), q_noe(Q),
-    statut(K, G, Q, S), assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
-test(c9_jumeau, [forall(deux_k(Nom))]) :-
-    k(Nom, K), avec([entite(e5, portrait, p_8), relation(r3, e1, before, e5, p_9)], G), q_noe(Q),
-    statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses), accord(K, G, Q, Ps), assertion(Ps \== []).
-test(c9_preuve_replacee_refusee) :-
-    k(clos, K), avec([], G0), avec([entite(e5, wife, p_8), relation(r3, e5, of, e1, p_9)], G), q_noe(Q),
-    preuves(K, G0, Q, [P0]), replacee(G, P0, P), rejets(K, G, Q, P, Rs), assertion(memberchk(appuis, Rs)).
-
 % c10 : un texte français, une requête anglaise : la branche est inerte (limite déclarée, P-2)
 test(c10_entre_langues) :-
     k(bilingue, K),
@@ -291,8 +281,10 @@ test(q2_relatum_mentionne, [forall(deux_k(Nom))]) :-
 test(q2_hors_branche) :-
     k(clos, K), graphe([entite(e2, homme, p_2), nom(n2, e2, 'Noah', p_3), por(e2, source), por(n2, source)], G),
     q_nom(['NOAH'], Q), statut(K, G, Q, S), assertion(S == inconnue).
-test(q2_oeuvre_n_est_pas_mentionne) :-
-    k(clos, K), avec([por(e2, oeuvre), por(n2, oeuvre)], G), q_noe(Q), statut(K, G, Q, S), assertion(S == inconnue).
+% § 9, H : toute portée (tour 1 : « oeuvre » n'était pas une mention, attendu inconnue)
+test(q2_toute_portee_oeuvre_comprise) :-
+    k(clos, K), avec([por(e2, oeuvre), por(n2, oeuvre)], G), q_noe(Q), statut(K, G, Q, S),
+    assertion(S == etablie_sous_hypotheses).
 % l'atome relation est un atome ordinaire (D-R1) : sous lexique partiel, le mot de la marque porte l'hypothèse d'inventaire
 test(marque_sous_lexique_partiel) :-
     k(partiel, K), avec([], G), q_noe(Q), statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses),
@@ -332,3 +324,65 @@ test(preuve_ordinaire_non_restreinte) :-
     preuves(K, G, Q, [P]), accepte(K, G, Q, P).
 
 :- end_tests(dr_oracle_requete).
+
+% --- § 9, P-6 : la portée (un nom de personne gouverne) ------------------------------------------------------------------
+
+% § 9 : la tête de l'entité qui gouverne est un nom de personne quand le lecteur a écrit tete_personne/1 (un sens WordNet sous
+% person.n.01, jugé par le lecteur) ; l'oracle et le vérificateur ne lisent que ce fait
+gouverneur(Mot, Extra, G) :- avec([entite(e5, Mot, p_8), relation(r3, e5, of, e1, p_9)|Extra], G).
+personne(Mot, Extra, G) :- gouverneur(Mot, [tete_personne(e5)|Extra], G).
+
+:- begin_tests(dr_oracle_portee).
+
+% c9 : « the wife of Noah's son » : le fils est complément d'une autre entité ; jumeau : une relation qui n'est pas une marque
+test(c9_portee, [forall(deux_k(Nom))]) :-
+    k(Nom, K), avec([entite(e5, wife, p_8), relation(r3, e5, of, e1, p_9), tete_personne(e5)], G), q_noe(Q),
+    statut(K, G, Q, S), assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
+test(c9_jumeau, [forall(deux_k(Nom))]) :-
+    k(Nom, K), avec([entite(e5, portrait, p_8), relation(r3, e1, before, e5, p_9)], G), q_noe(Q),
+    statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses), accord(K, G, Q, Ps), assertion(Ps \== []).
+test(c9_preuve_replacee_refusee) :-
+    k(clos, K), avec([], G0), avec([entite(e5, wife, p_8), relation(r3, e5, of, e1, p_9), tete_personne(e5)], G), q_noe(Q),
+    preuves(K, G0, Q, [P0]), replacee(G, P0, P), rejets(K, G, Q, P, Rs), assertion(memberchk(appuis, Rs)).
+
+% une œuvre, un objet, un lieu n'écarte pas (« a painting of the daughters of Orion ») : sans tete_personne/1
+test(p6_non_personne_n_ecarte_pas, [forall(member(Mot, [painting, portrait, statue, house, camp]))]) :-
+    gouverneur(Mot, [], G), admis(G).
+test(p6_personne_ecarte) :- personne(wife, [], G), refus(G).
+% B : quelle que soit la polarité ; I : quelle que soit la présence de l'entité qui gouverne
+test(p6_toute_polarite_et_presence,
+     [forall(member(Extra, [[neg(r3)], [neg(e5)], [por(e5, autre_oeuvre), por(r3, autre_oeuvre)], [por(e5, source)],
+                            [por(e5, histoire)], [mod(e5, possible), mod(r3, possible)]]))]) :-
+    personne(wife, Extra, G), refus(G).
+% la tête de personne se lit sur toutes les mentions de la classe qui gouverne
+test(p6_tete_sur_les_coreferents) :-
+    gouverneur(nom_propre, [entite(e6, wife, p_7), coref(e5, e6), tete_personne(e6)], G), refus(G).
+% la mention d'une tête de personne qui ne gouverne pas la tête n'écarte rien
+test(p6_personne_ailleurs) :-
+    gouverneur(portrait, [entite(e7, wife, p_7), tete_personne(e7)], G), admis(G).
+
+:- end_tests(dr_oracle_portee).
+
+% --- § 9 : H (toute portée de la mention), G (deux branches au même X) ------------------------------------------------
+
+:- begin_tests(dr_oracle_s9).
+
+test(h_toute_portee, [forall(( member(Por, [represente, oeuvre, source, autre_oeuvre, histoire, non_ancre]), deux_k(Nom) ))]) :-
+    k(Nom, K), avec([por(e2, Por), por(n2, Por)], G), q_noe(Q),
+    statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses), accord(K, G, Q, Ps), assertion(Ps \== []).
+% la tête, elle, doit toujours être présente
+test(h_tete_non_presente, [forall(member(Por, [source, autre_oeuvre, histoire, non_ancre]))]) :-
+    avec([por(e1, Por)], G), refus(G).
+% deux relations de la tête vers deux entités différentes, l'une niée : une coordination, pas de désignation
+test(g_second_relatum_nie) :-
+    avec([entite(e4, homme, p_6), nom(n4, e4, 'Lot', p_7), relation(r2, e1, of, e4, p_8), neg(r2)], G), refus(G).
+
+deux_branches(requete(q, ou([nom(v(p), Ks), B1, B2]))) :-
+    ks_noe(Ks), disj_en(D), branche(pluriel, son, Ks, ['NOAH'], D, B1), branche(pluriel, child, Ks, ['NOAH'], D, B2).
+test(g_deux_branches_au_meme_x_oracle, [error(requete_invalide(variable_de_branche_partagee(v(dr_x1))))]) :-
+    k(clos, K), avec([], G), deux_branches(Q), statut_reference(K, G, Q, [langue_requete(en)], _).
+test(g_deux_branches_au_meme_x_verificateur) :-
+    k(clos, K), avec([], G), q_noe(Q0), preuves(K, G, Q0, [P]), deux_branches(Q),
+    rejets(K, G, Q, P, Rs), assertion(Rs == [requete_mal_formee]).
+
+:- end_tests(dr_oracle_s9).

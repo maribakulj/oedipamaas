@@ -152,6 +152,7 @@ terme_connu(determination(_, _)).
 terme_connu(quantification(_, _)).
 terme_connu(modifieur_non_subsectif(_)).
 terme_connu(coordonne(_)).
+terme_connu(tete_personne(_)).
 terme_connu(nom_sans_titre(_, _)).
 terme_connu(nom_incomplet(_)).
 
@@ -178,6 +179,7 @@ entite_citee(determination(E, _), E).
 entite_citee(quantification(E, _), E).
 entite_citee(modifieur_non_subsectif(E), E).
 entite_citee(coordonne(E), E).
+entite_citee(tete_personne(E), E).
 
 mot_de(entite(_, W, _), W). mot_de(nom(_, _, W, _), W). mot_de(propriete(_, _, W, _), W).
 mot_de(evenement(_, W, _), W). mot_de(relation(_, _, W, _, _), W).
