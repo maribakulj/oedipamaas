@@ -188,6 +188,65 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
   à part, qui demande en plus I-REFUTATION et la disponibilité des référents retirés pour les propositions
   (spécification 1.6). Sinon, elles restent désactivées.
 
+## Résultats de la qualification préinscrite de F2 + F3 + F4 en 1.5 (26/12)
+
+- **Exécution.** Code de main 4149b22, après la fusion de la PR #139. Base `base_ref_2612e` et K de production passe 1
+  (k.pl 813f0ca2…), donc le premier rang seul (mode opérationnel). 848 notices tirées (348 fr, 500 en). Deux passes : la
+  référence (60 incomplets, 0 erreur) et l'option `--figuration f2,f3,f4` (45 incomplets, 0 erreur). Dans chaque
+  passe, un fils tué faute de mémoire a été relancé par la commande, et le document est complet. 787 documents sont
+  complets dans les deux passes.
+- **Jugements.** 202 éléments (102 retraits de la meilleure case, dont 28 fr et 74 en, et 100 témoins, 60 fr et 40 en ;
+  graine 20261227). Aucun ajout à juger. Deux annotateurs à l'aveugle, accord 197/202, cinq désaccords adjugés à
+  l'aveugle. **Jugements par modèle.** Les 102 retraits jugés ne sont qu'une petite part des 5 269 codes retirés :
+  les 5 167 autres, hors de la meilleure case, ne sont pas jugés (préinscription).
+- **Une convention que la préinscription ne fixait pas.** Un code qui désigne le type d'objet de l'œuvre elle-même
+  (« tapestry » pour une tapisserie, « drawing » pour un dessin, « sculpture » pour une sculpture) compte-t-il comme
+  contenu ? L'adjudication l'a relevée sur deux désaccords. La revue de la PR #154 a montré qu'elle ne s'y limite pas :
+  sur beaucoup d'autres éléments, les deux annotateurs ont répondu `fausse` de concert pour cette seule raison (« This
+  is the work's own medium », « nomme la technique de l'œuvre »). La première version de cette section ne basculait
+  que les deux désaccords. C'était une erreur de ma part, qui faisait croire à un enjeu de 15 contre 14,4.
+- **Précision de référence de la meilleure case** (lecture littérale) : 47,1 % en français, 23,3 % en anglais.
+- **Retraits jugés** (lecture littérale) : en français, 3 justes, 23 faux, 2 indécidables ; en anglais, 10 justes,
+  61 faux, 3 indécidables.
+
+| critère | lecture littérale de la consigne | convention « type d'objet », appliquée partout (estimation) |
+|---|---|---|
+| C3 : retraits jugés ≥ 20 | 102 : tenu | 102 : tenu |
+| C1 : T ≤ 0,5 E | T = 13, E = 28,8 : **tenu** (seuil 14,4) | T ≈ 38, E ≈ 32,0 : **non tenu** (seuil 16,0 ; T/E ≈ 1,2) |
+| C2 : justes retirés ≤ 5 % des justes de la case, en poids | fr 1,3 %, en 2,3 % : tenu | fr ≈ 5,4 %, en ≈ 5,2 % : **non tenu** |
+| C4 : pas plus d'erreurs ni d'incomplets | 0 et 45, contre 0 et 60 : tenu | tenu |
+| C5 : ajouts ≤ 10 | 0 : tenu | 0 : tenu |
+| C6 : aucune transition qui renforce un code | conditionnel → absent 5 245, → non_certifie 21 ; non_certifie → absent 24 : tenu | tenu |
+
+  La colonne de droite reprend le recalcul de la revue, fait avec les mêmes poids et la même formule de E. Les éléments
+  y sont classés d'après les justifications et les textes, et ce classement n'est pas adjugé. Deux contrôles plus
+  grossiers concluent de même : un filtre mécanique sur les justifications (T = 39, E = 35,3) et l'anglais seul
+  (T = 26, seuil 14,7). Sous cette convention, les règles retirent plus de justes que le hasard. La variante « en
+  buste », préinscrite, ne change rien (un témoin français : T = 13, E = 28,4, C2 fr 1,4 %).
+- **Verdict : non qualifiées. C'est un écart à la préinscription, que je nomme.** La règle préinscrite dit « si C1 à
+  C6 tiennent, les trois règles sont qualifiées ». Sous la lecture littérale de la feuille E11, qu'elle fixait, elles
+  le seraient. L'auteur de l'écart est l'orchestrateur du fil « Distinguer figuré et simplement
+  mentionné », qui ne l'applique pas, pour trois raisons. Les deux annotateurs ont divergé sur deux éléments, et
+  l'adjudication a signalé que la réponse dépendait de cette convention. Sous l'autre lecture, C1 échoue nettement et C2
+  de peu (5,4 % et 5,2 % pour un seuil de 5 %). Choisir la lecture, résultats connus, reviendrait à l'ajuster aux sorties. L'écart va dans le sens
+  prudent : les règles restent désactivées. Il est soumis à la propriétaire, avec la question de méthode : un code qui
+  désigne le type de l'œuvre décrite, et non ce qu'elle montre, est-il juste ? Quelle que soit la réponse, l'activation
+  demande en plus I-REFUTATION, hypothèses de doute comprises, et la disponibilité des référents retirés pour les
+  propositions (spécification 1.7).
+- **Options soumises à la propriétaire.**
+  - (a) Le type de l'œuvre décrite n'est pas un contenu, ce qui est la lecture littérale. Les règles passent alors les
+    critères préinscrits, et leur activation reste soumise à la spécification 1.7.
+  - (b) Il en est un. Les règles échouent, et elles restent désactivées.
+  - (c) La question est laissée ouverte. Les règles restent désactivées, et une prochaine préinscription fixera la
+    convention avant toute mesure.
+
+  Recommandation de l'orchestrateur : (c), puis (a) ou (b) par une décision écrite au registre.
+- **Ce que la mesure apprend.** Les règles ne font plus que retirer : 0 ajout, et aucun statut renforcé, sur 787
+  notices neuves. La justesse des retraits dépend fortement de la convention. En lecture littérale, 84 des
+  97 retraits décidés de la meilleure case sont faux (86,6 %). Sous l'autre convention, il n'y en a plus qu'environ
+  59 (61 %). Une bonne part de ce que les règles retirent est le type de l'œuvre elle-même.
+- **Sorties et jugements.** Archive interne `/mnt/project-files/figuration_2512/qualification15_2612.tar.xz`.
+
 ## Archives
 
 `/mnt/project-files/figuration_2512/` (privé) : `figuration_mesure_2512.tar.xz` (sorties des sept exécutions,
