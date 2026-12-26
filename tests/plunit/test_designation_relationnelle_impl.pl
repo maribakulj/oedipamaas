@@ -142,8 +142,16 @@ test(p5_sans_determinant) :-
 test(p5_genitif) :-
     kmod(clos, K), sans(determination(_, _), [determination(e1, genitif)], G), q_noe(Q),
     statut(K, G, Q, en, S), assertion(S == etablie_sous_hypotheses).
+% P-5 amendé (§ 8, Q-1) : la définitude décide ; un numéral ne retire pas la désignation (tour 1 : inconnue)
 test(p5_numeral) :-
-    kmod(clos, K), avec([quantification(e1, numeral)], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
+    kmod(clos, K), avec([quantification(e1, numeral)], G), q_noe(Q), statut(K, G, Q, en, S),
+    assertion(S == etablie_sous_hypotheses).
+test(p5_numeral_sans_definitude) :-
+    kmod(clos, K), sans(determination(_, _), [quantification(e1, numeral)], G), q_noe(Q), statut(K, G, Q, en, S),
+    assertion(S == inconnue).
+test(p5_numeral_partitif) :-
+    kmod(clos, K), avec([quantification(e1, numeral), quantification(e1, partitif)], G), q_noe(Q), statut(K, G, Q, en, S),
+    assertion(S == inconnue).
 test(p5_partitif) :-
     kmod(clos, K), avec([quantification(e1, partitif)], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
 test(p5_notation_au_singulier) :-
@@ -176,12 +184,19 @@ test(tete_possible) :-
 test(n1_relation_niee) :-
     kmod(clos, K), avec([neg(r1)], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
 
-% P-6 : le nom du possesseur admet un porteur seulement mentionné. La relation, elle, demande encore un porteur présent
-% (règle existante, non excepté par P-6) : la branche entière n'est alors pas établie (voir le rapport, escalade).
-test(p6_nom_d_un_porteur_mentionne) :-
-    kmod(clos, K), avec([por(e2, source), por(n2, source)], G), q_noe(Q), resultat(K, G, Q, en, S, Els),
-    assertion(S == inconnue),
-    Els = [partiel(Sat, _)], assertion(memberchk(_-nom(v(dr_x1), ['NOAH']), Sat)).
+% P-6 amendé (§ 8, Q-2) : le relatum peut n'être que mentionné, pour ses deux atomes (nom et relation) ; la tête doit être
+% présente, et aucun atome hors de la branche ne reçoit l'exception (tour 1 : inconnue, la relation demandait x présent)
+mentionne_x([por(e2, source), por(n2, source)]).
+test(p6_relatum_mentionne) :-
+    kmod(clos, K), mentionne_x(X), avec(X, G), q_noe(Q), resultat(K, G, Q, en, S, Els),
+    assertion(S == etablie_sous_hypotheses), hyps(Els, Hs), assertion(relationnelle_dans(Hs)).
+test(p6_tete_seulement_mentionnee) :-
+    kmod(clos, K), avec([por(e1, source)], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
+test(p6_relatum_nie_ou_possible, forall(member(F, [neg(e2), mod(e2, possible), neg(n2)]))) :-
+    kmod(clos, K), avec([F], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
+test(p6_pas_d_exception_hors_de_la_branche, forall(member(A, [nom(v(x), ['NOAH']),
+                                                              et([type(v(p), son), relation(v(p), of, v(x))])]))) :-
+    kmod(clos, K), mentionne_x(X), avec(X, G), statut(K, G, requete(q, A), en, S), assertion(S == inconnue).
 
 % la clé du nom sans titre (D-R7)
 test(nom_sans_titre) :-
@@ -258,6 +273,39 @@ phrase_lue(fr, "Le fils de Filippe de Champaigne.", [nombre(singulier), det(defi
 phrase_lue(fr, "Les cinq martyrs franciscains du Maroc.", [nombre(pluriel), det(defini), q(numeral)]).
 phrase_lue(fr, "Deux des fils de Noé.", [nombre(pluriel), det(defini), q(partitif)]).
 
+% I-P6 (§§ 7.2 à 7.4 de R-P), avec le vrai analyseur : quand le nom continue, X seul n'est jamais un nom lu en entier du
+% relatum (il est lu avec sa suite, ou marqué nom_incomplet) ; les jumeaux sans suite le gardent
+nom_continue(en, "The son of Filippo Lippi.", 'Filippo').
+nom_continue(en, "The wife of Dion Boucicault.", 'Dion').
+nom_continue(en, "The sons of Noah Webster.", 'Noah').
+nom_continue(en, "The daughters of Orion Smith.", 'Orion').
+nom_continue(en, "The wife of Dion of Syracuse.", 'Dion').
+nom_continue(en, "The martyrs of Maroc City.", 'Maroc').
+nom_continue(en, "The sons of Noah O'Brien.", 'Noah').
+nom_continue(en, "John Dion's wife.", 'Dion').
+nom_continue(en, "Lucius Cassius Dion's wife.", 'Dion').
+nom_continue(en, "Swift, Lemuel Gulliver's Travels.", 'Gulliver').
+nom_continue(en, "View of Young Noah's sons.", 'Noah').
+nom_continue(fr, "Les filles d'Orion Dupont.", 'Orion').
+nom_continue(fr, "Le fils de Filippo de la Tour.", 'Filippo').
+nom_continue(fr, "Le fils de Filippo d'Orléans.", 'Filippo').
+nom_continue(fr, "Les fils de Pierre Noé.", 'Noé').
+nom_entier(en, "The son of Filippo.", 'Filippo').
+nom_entier(en, "The sons of Noah, Webster.", 'Noah').
+nom_entier(en, "King Dion's wife.", 'Dion').
+nom_entier(en, "Young Noah's sons.", 'Noah').
+nom_entier(en, "Filippo's son Filippino.", 'Filippo').
+nom_entier(en, "Noah's sons Shem.", 'Noah').
+nom_entier(en, "Prophet Noah's sons.", 'Noah').
+nom_entier(fr, "Les filles d'Orion.", 'Orion').
+% les noms du relatum lus en entier
+noms_du_relatum(L, T, Ns) :-
+    lire(L, T, Fs),
+    findall(N, ( member(relation(_, _, _, E2, _), Fs), member(nom(A, E2, N0, _), Fs), \+ memberchk(nom_incomplet(A), Fs),
+                 ( memberchk(nom_sans_titre(A, N1), Fs) -> N = N1 ; N = N0 ) ),
+            Ns0),
+    sort(Ns0, Ns).
+
 compiler(N, L, F) :-
     atom_concat_base(RI), load_files(RI, []),
     findall(F0, requetes_index:requete_compilee(N, L, _, requete(_, F0), _, _, _, _), [F1]),
@@ -268,6 +316,13 @@ atom_concat_base(RI) :- base(Base), atom_concat(Base, '/requetes_index', RI).
 :- begin_tests(dr_base, [condition(base_presente), setup(charger)]).
 
 test(lecteur, forall(phrase_lue(L, T, A))) :- traits(L, T, A).
+test(nom_qui_continue, forall(nom_continue(L, T, X))) :- noms_du_relatum(L, T, Ns), assertion(\+ memberchk(X, Ns)).
+test(nom_entier, forall(nom_entier(L, T, X))) :- noms_du_relatum(L, T, Ns), assertion(memberchk(X, Ns)).
+% la jonction de R-P3 est retirée (§ 8, Q-3) : le référent de la tête ne reçoit plus le nom de la suite
+test(pas_de_jonction, forall(member(L-T, [en-"The sons of Noah.", en-"Noah's sons.", fr-"La femme de Dion."]))) :-
+    lire(L, T, Fs), oedipamaas:options_de_lecture(ctx{genre: inconnu, strict: false}, doc{genre: inconnu}, _, Os),
+    assertion(\+ memberchk(noms_relationnels(_), Os)),
+    findall(N, ( member(nom(_, E, N, _), Fs), memberchk(relation(_, E, _, _, _), Fs) ), Ns), assertion(Ns == []).
 test(option_du_chemin_du_noyau) :-
     oedipamaas:options_de_lecture(ctx{genre: inconnu, strict: false}, doc{genre: inconnu}, _, Os),
     assertion(memberchk(designation_relationnelle(true), Os)).
