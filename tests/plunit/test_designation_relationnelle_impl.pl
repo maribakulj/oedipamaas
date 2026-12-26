@@ -361,7 +361,7 @@ phrase_lue(en, "A painting of the daughters of Orion.",
            [nombre(singulier), nombre(pluriel), det(defini), personne]).
 phrase_lue(en, "The wife of Noah's son.",
            [nombre(singulier), nombre(singulier), det(defini), det(genitif), personne, personne]).
-% § 10 : « study » a un sens sous person.n.01 parmi d'autres : pas un nom de personne (« daughters » l'est)
+% § 11 : le premier sens de « study » est une activité : pas un nom de personne (« daughters » l'est)
 phrase_lue(en, "A study of the daughters of Orion.", [nombre(singulier), nombre(pluriel), det(defini), personne]).
 % § 10 : le trait est écrit aussi sur le coréférent de la tête (apposition « a martyr », qui n'est la tête d'aucune
 % relation) ; jumeau : une apposition qui n'est pas une personne
@@ -410,13 +410,13 @@ compiler(N, L, F) :-
     designation_relationnelle:ajouter_branches(N, L, Nom, F).
 atom_concat_base(RI) :- base(Base), atom_concat(Base, '/requetes_index', RI).
 
-% § 10 : les exemples de la spécification, sur WordNet : tous les sens nominaux sous person.n.01, ou non
+% § 11 : les exemples anglais de la spécification, sur WordNet : le premier sens nominal sous person.n.01, ou non
 de_personne(L, W) :-
     b_setval(interpretation_langue, L), interpretation:nom_de_personne(t(1, 1, W, W, 'NOUN', _, 0, root, _, _)).
 
 :- begin_tests(dr_base, [condition(base_presente), setup(charger)]).
 
-test(nom_de_personne, forall(member(W, [wife, son, daughter]))) :- assertion(de_personne(en, W)).
+test(nom_de_personne, forall(member(W, [wife, son, daughter, mother]))) :- assertion(de_personne(en, W)).
 test(pas_un_nom_de_personne, forall(member(W, [study, figure, head, image, model, subject, painting, zzzz]))) :-
     assertion(\+ de_personne(en, W)).
 

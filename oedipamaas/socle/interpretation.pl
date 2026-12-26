@@ -746,9 +746,10 @@ deja_nomme(Texte, Ents, E, K) :-
 %                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
 %     modifieur_non_subsectif(E1)                 adoptif, ancien, faux, « ex- »… (D-R6 ; ressources_designation)
 %     coordonne(E2)                               le relatum est coordonné (« of Noah and Lot », « of Noah or Lot » ; P-7)
-%     tete_personne(E)                            E, la tête ou l'un de ses coréférents, est un nom de personne : son lemme a
-%                                                 des sens nominaux de WordNet, TOUS sous person.n.01 par les seules
-%                                                 hyperonymies (§ 10, P-6 : « the wife of Noah's son » ; « study » n'en est pas)
+%     tete_personne(E)                            E, la tête ou l'un de ses coréférents, est un nom de personne (P-6 : « the
+%                                                 wife of Noah's son » ; « study » n'en est pas) : en anglais, le premier sens
+%                                                 nominal du lemme dans WordNet descend de person.n.01 par les seules
+%                                                 hyperonymies (§ 11) ; en français, tous ses sens de WOLF (§ 10, § 11 ouvert)
 %     nom_incomplet(A)                            le nom du relatum (A, son assertion de nom) ne se lit pas en entier :
 %                                                 il continue (« Dion of Syracuse », « Filippe de Champaigne », « Orion
 %                                                 Smith », « Rose Noah » ; §§ 7.2 à 7.4 de R-P, D-R7), un titre de
@@ -859,12 +860,26 @@ synset_du_mot(fr, W, S) :-
     ressources:wolf(S, W).
 sous_un_titre(S) :- sous_une_racine(ressources_designation:racine_titre, S).
 
-% un nom de personne (§ 10) : le lemme a des sens nominaux (WOLF en français) et TOUS descendent de person.n.01 ; un mot
-% sans aucun sens connu n'en est pas un
+% un nom de personne (§ 11, anglais) : le PREMIER sens nominal du lemme dans WordNet 3.0 (rang 1) descend de person.n.01.
+% En français, la règle du § 10 reste (TOUS les sens de WOLF) : le § 11 ne dit pas comment départager plusieurs synsets de
+% WOLF de même premier rang, dont les uns sont des personnes et les autres non (« enfant », « roi ») ; escalade ouverte.
+% Un mot sans aucun sens connu n'en est pas un.
 nom_de_personne(t(_, _, _, L, _, _, _, _, _, _)) :-
     downcase_atom(L, W), b_getval(interpretation_langue, Langue),
-    findall(S, synset_du_mot(Langue, W, S), Ss), Ss \== [],
+    personne_par_le_sens(Langue, W).
+personne_par_le_sens(en, W) :-
+    premier_sens_anglais(W, S),
+    sous_une_racine(ressources_designation:racine_personne, S).
+personne_par_le_sens(fr, W) :-
+    findall(S, synset_du_mot(fr, W, S), Ss), Ss \== [],
     forall(member(S, Ss), sous_une_racine(ressources_designation:racine_personne, S)).
+% le rang de WordNet compte les sens d'un lemme sans la casse (« God » est le premier sens de « god ») : la forme en
+% minuscules d'abord, sinon la forme à majuscule qui porte le rang 1
+premier_sens_anglais(W, S) :-
+    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    (   wordnet:s(S, _, W, n, 1, _) -> true
+    ;   wordnet:s(S, _, M, n, 1, _), M \== W, downcase_atom(M, W) -> true
+    ).
 
 % S est une racine, ou descend d'une racine par les seules hyperonymies (sans les instances, P-4)
 sous_une_racine(Racine, S) :- call(Racine, S), !.
