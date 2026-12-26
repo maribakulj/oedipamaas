@@ -1,4 +1,4 @@
-# Un chemin complet vers un code fiable : première étape (26/12/2026, v0.3, après la revue et la contre-vérification de la PR #152)
+# Un chemin complet vers un code fiable : première étape (26/12/2026, v0.4, après la revue, la contre-vérification et la vérification de la PR #152)
 
 Chantier principal décidé par la propriétaire le 26/12 (réorganisation acceptée) : un chemin complet, d'une description réelle
 en français ou en anglais à un code Iconclass publiable, sur un périmètre étroit, avec son passage justificatif. Cette étape
@@ -144,10 +144,11 @@ et son statut. Elles se lisent séparément et ne se fondent jamais en un seul v
   - `prouve` seulement si D-1 = `etablie`, D-2 = `justifiee` (toutes versions comprises, VER-26) et D-3 = `autorisee` ;
   - une autre étiquette pour un code sous hypothèse, si la propriétaire l'admet (§ 5).
 - **Rapport avec « certifié ».** Les jalons QC-4 (J1, J2, V1) portent sur des **codes certifiés**. Un code est certifié quand
-  son statut est `etabli` ; un code conditionnel est `exploitable: false`. Cette spécification garde ce sens. **`prouve` est
-  plus strict** : il exige en plus D-2 (VER-26 compris) et D-3. Un code `etabli` sans politique de publication reste certifié,
-  sans être `prouve`. Les jalons continuent donc de porter sur les codes certifiés, et la mesure qui autorise D-3 porte sur eux.
-  Savoir si un code publié sous hypothèse compterait dans les jalons est une question ouverte (§ 5, Q-P3).
+  son statut est `etabli` au sens des règles en vigueur, VER-26 comprise ; un code conditionnel est `exploitable: false`.
+  Cette spécification garde ce sens. **`prouve` est plus strict** : il exige en plus le reste de D-2 et D-3. Un code `etabli`
+  sans politique de publication reste certifié, sans être `prouve`. Les jalons continuent de porter sur les codes certifiés.
+  La mesure qui autorise D-3 porte sur la population de la strate : des codes certifiés pour `prouve`, des codes conditionnels
+  pour une strate sous hypothèse (§ 5). Savoir si ces derniers compteraient dans les jalons est une question ouverte (Q-P3).
 
 ### 3.4 Invariants (à tester indépendamment)
 
@@ -193,7 +194,7 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
   - l'inventaire, c'est-à-dire le sens du mot égal (S1) ;
   - en français, le sens non attesté du mot partagé ;
   - et des corrections de lecture : D1, D2, T1, T2.
-- **Volume (C0) :** en anglais, 146 codes sur 100 textes T-c5 et 774 sur 195 notices. En français, 508 sur 300 et 101 sur
+- **Volume (C0, bornes supérieures avant VER-26) :** en anglais, 146 codes sur 100 textes T-c5 et 774 sur 195 notices. En français, 508 sur 300 et 101 sur
   92 notices. Ces volumes comptent quelques requêtes hors du schéma F1 ; au seul atome `type`, il reste 145 et 766 en anglais,
   469 et 97 en français.
 - **Le français exige un obstacle de plus.** Sans admettre aussi le sens non attesté du mot partagé (`LEX_SENS_COMMUN`, une
@@ -216,7 +217,8 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
   - et, pour S1, soit une clôture qualifiée dans un périmètre (option A de l'arbitrage de clôture du 26/12, CLO-26), soit la
     question du § 5.
 - **J1 :** en anglais, le nombre de codes par notice serait suffisant (couverture 90 % des notices complètes) si la justesse
-  atteignait le seuil ; elle ne l'atteint pas. Le rappel de J1 (10 %) n'est pas évalué ici.
+  atteignait le seuil ; elle ne l'atteint pas. Le rappel de J1 (10 %) n'est pas évalué ici. Ces volumes et cette couverture sont
+  des **bornes supérieures, avant VER-26** (§ 5) : ils peuvent tomber jusqu'à zéro.
 
 ### P-2. Personnage désigné par son nom, en français et en anglais
 
@@ -227,7 +229,7 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
   - la désignation : homonymes, noms composés (N1), nom relationnel (PR 132) ;
   - l'identité niée (« n'est pas saint Georges ») ;
   - la mention (« le catalogue mentionne »).
-- **Volume :** 19 codes en anglais et 47 en français sur T-c5 ; 91 et 7 sur notices. C'est trop peu pour J1 seul.
+- **Volume (bornes supérieures avant VER-26) :** 19 codes en anglais et 47 en français sur T-c5 ; 91 et 7 sur notices. C'est trop peu pour J1 seul.
 - **Justesse :** 63-64 % sur T-c5. 7 des 11 faux viennent de N1.
 - **Dépend de :**
   - la portée de la négation 0.2 (fil figuration) ;
@@ -238,7 +240,7 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
 
 ### P-3. P-1 et P-2 réunis, une seule politique
 
-- **Volume :** en anglais, 165 codes sur T-c5 et 866 sur 178 des 195 notices ; en français, 62 et 7, ou 555 et 108 si l'on
+- **Volume** (bornes supérieures, avant VER-26) **:** en anglais, 165 codes sur T-c5 et 866 sur 178 des 195 notices ; en français, 62 et 7, ou 555 et 108 si l'on
   admet aussi le sens du mot partagé. P-2 ajoute peu de volume et ne change pas la justesse mesurée (en 68,0 % puis 67,2 % ;
   fr 60,9 % puis 61,1 %). Son intérêt est ailleurs : la négation et l'identité s'y testent.
 - **Mesure :** elle se fait sur notices neuves, une fois P-1 et P-2 corrigés séparément.
@@ -260,14 +262,17 @@ rôles, mesuré par le banc.
 publié sous une étiquette distincte de « prouvé » ? Dans les trois options, D-1 reste `conditionnelle` avec ses hypothèses
 listées, et rien n'est jamais présenté comme prouvé ni compté comme certifié sans décision (Q-P3).
 
-**Ce que l'hypothèse admise remplace dans D-2.** D-2 (§ 3.2) exige une famille justifiée pour le schéma exact, VER-26, des liens
-lexicaux attestés ou une clôture qualifiée, et une couverture garantie des lectures. Il est proposé que l'admission d'une nature
-d'hypothèse remplace **seulement** l'exigence qu'elle nomme :
-- l'inventaire du mot égal remplace la couverture garantie des lectures de ce mot ;
-- la désignation remplace la garantie du rattachement du nom à l'individu ;
-- le sens non attesté du mot partagé (Q-P2) remplace l'attestation de ce seul lien.
-Tout le reste de D-2 reste exigé : famille justifiée, définition compilée en entier, VER-26, plafond F-28. Sans cela, « sous
-hypothèse » couvrirait aussi les définitions partielles, qui portent 78 à 84 % des codes.
+**Ce que l'hypothèse admise tolère, sans toucher à D-2.** D-2 (§ 3.2) ne change jamais : un code dont un lien n'est pas
+attesté reste `non_justifiee`, avec sa raison. Ce qui change, c'est la règle d'étiquette de D-3 : une politique sous
+hypothèse **tolère seulement les raisons de refus de D-2 qui correspondent aux natures qu'elle admet**. Retirer la politique
+laisse donc D-1 et D-2 identiques (I-1). Correspondances proposées :
+- l'inventaire du mot égal tolère l'absence de couverture garantie des lectures de ce mot ;
+- la désignation tolère l'absence de garantie du rattachement du nom à l'individu ;
+- le sens non attesté du mot partagé (Q-P2) tolère l'absence d'attestation de ce seul lien ;
+- sous B, chaque autre nature admise tolère de même la seule raison qu'elle nomme (par exemple, une inclusion non attestée).
+Aucune autre raison n'est tolérée : famille non justifiée, définition partielle, VER-26 et plafond F-28 refusent toujours.
+Sans cela, « sous hypothèse » couvrirait aussi les définitions partielles, qui portent 78 à 84 % des codes. La strate d'un code
+porte l'**ensemble** de ses natures d'hypothèse (par exemple inventaire et sens commun en français), pas une seule.
 
 **Les volumes qui suivent sont des bornes supérieures** : C0, verrou de famille supposé levé, codes compilés et complets
 (T-c5 / notices), **avant VER-26**. L'outil de compte n'a pas d'obstacle de version. Une version d'un libellé qui n'établit
@@ -283,7 +288,7 @@ et les volumes pourraient tomber jusqu'à zéro.
     l'étude, justes à 61-68 %, au prix d'une modification du noyau.
   - A est la plus sûre des trois options, mais presque vide.
 - **B. Oui, pour toute nature d'hypothèse, strate par strate.**
-  - D-3 n'autorise qu'une strate (langue, genre, schéma, nature d'hypothèse) dont la mesure passe le seuil : niveau B pour J1
+  - D-3 n'autorise qu'une strate (langue, genre, schéma, ensemble des natures d'hypothèse) dont la mesure passe le seuil : niveau B pour J1
     et J2, A pour V1, que les codes comptent ou non dans les jalons. La nature d'hypothèse fait partie du périmètre de la
     politique (§ 3.3), sans quoi une strate pourrait mêler des natures.
   - Une population juste à 3-7 %, comme le sens choisi en contexte, **ne passerait pas le seuil**.
