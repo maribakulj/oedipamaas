@@ -64,3 +64,62 @@ comptage est **exploratoire** et n'établit aucun gain. La règle a été écrit
 - `/mnt/project-files/classement_propositions_2512/` contient la règle, les comptes et les scripts (privé : textes de
   notices).
 - Les deux sont inscrits au registre de conservation.
+
+## 4. Mesure préinscrite du classement, hors des 160 cas (26/12)
+
+On a d'abord fait un accès en lecture seule aux témoins admissibles, sur la branche
+`claude/temoins-admissibles-lecture`. Il n'est pas fusionné, car il touche le noyau. Sur 189 des 200 textes, les
+sorties sont identiques à celles de main ; sur les 11 autres, l'égalité n'est pas établie.
+
+La mesure suit une préinscription faite par l'orchestrateur. Elle porte sur les codes jugés de l'étape 0 qui ne font
+pas partie des 160 cas. La règle est « alt ». Le critère retient le classement si les justes rétrogradés sont au plus
+15 % et si l'écart (faux − justes) dépasse 20 points, avec une borne inférieure de son intervalle au-dessus de
+10 points.
+
+| langue | faux à `chemin` rétrogradés | justes à `chemin` rétrogradés | écart [IC 95 %] |
+|---|---|---|---|
+| anglais | 68,2 % (394/578) | **17,9 %** (7/39) | 50,2 [35,8 ; 62,1] |
+| français | 66,8 % (627/939) | **25,6 %** (11/43) | 41,2 [26,8 ; 54,9] |
+
+**Verdict : non retenu.** Trop de codes justes sont rétrogradés, dans les deux langues. La règle d'arrêt (« moins de
+50 justes ») était ambiguë. Lue sur les seuls justes à `chemin` (39 et 43), elle imposait de s'arrêter avant la
+mesure. Le verdict est donc présenté comme **descriptif**. La conclusion ne change dans aucune des deux lectures. À
+titre descriptif, la précision des codes en tête double : en anglais, 27,4 % contre 14,7 % ; en français, 14,2 % contre
+6,8 %. Elle reste toutefois très loin d'une précision certifiable.
+
+## 5. Pourquoi les gains de Lesk sur le choix des sens n'améliorent pas les classifications
+
+Cette analyse s'appuie sur les données ci-dessus et sur les 55 fiches de sens de la PR #127, sans nouvelle étude.
+
+1. **Une préférence ne décide pas de l'existence d'un code.** Un code est émis dès qu'une lecture admissible le prouve
+   (supervaluation, ⊥ gardé). Choisir un sens en premier ne retire aucune lecture, ce qui est voulu (principe 1.1) : le
+   code faux reste émis, et seule la preuve affichée change (théorème C ; 605 codes français, 1,9 %). Le gain de +4,6
+   points en A@1 sur SEL porte sur le sens rangé premier ; le codage, lui, dépend de l'ensemble des sens admissibles.
+   Pour qu'un meilleur choix de sens améliore le codage, il faut qu'il agisse sur la décision. Il le peut par une
+   exclusion, interdite sauf par la grammaire ou la logique. Il le peut aussi par un classement des propositions, qui
+   est mesuré ici et ne suffit pas.
+2. **La moitié des erreurs de sens sont des couvertures, où aucun sens du texte ne se distingue.** Dans une
+   `couverture`, le mot du texte et celui du libellé sont égaux, et tous les sens du mot du texte rejoignent le libellé,
+   parce que le sens du mot du libellé n'est pas fixé (étape 2, mesure d'arrêt échouée). Sur les 46 faux S1, 9 sont
+   des couvertures seules et 6 des cas mixtes. Aucun choix de sens côté texte ne peut les écarter, tant que le sens du
+   libellé n'est pas fixé. C'est le cas d'« avocat », de « pièce », d'« opération », de « mistress » et de « nursery ».
+   **Le problème est bilatéral** : le désambiguïser d'un seul côté ne sert à rien dans ce cas.
+3. **Sur les chemins, Lesk se trompe trop souvent pour classer.** Le classement rétrograde 24 des 31 S1 à `chemin` seul,
+   mais aussi 18 à 26 % des codes justes. Avec une précision de départ de 7 à 15 %, rétrograder un quart des justes coûte
+   plus cher en rappel que ce que la précision y gagne. La cause tient à l'A@1 : même avec Lesk, il reste de l'ordre de
+   60 % en français, si bien qu'un sens sur trois ou quatre est mal choisi.
+4. **En anglais, Lesk n'agit jamais.** B2 n'y laisse aucune égalité (0 mot sur 386), et la préférence anglaise est donc
+   le rang de traduction, c'est-à-dire le premier sens de WordNet. Or 57 % des erreurs de sens pondérées sont anglaises
+   (PR #127). Le seul mécanisme mesuré ne touche pas la langue qui porte le plus d'erreurs.
+5. **Une partie des « erreurs de sens » sont des erreurs de lien.** Les 19 erreurs françaises L2 ont un synset qui
+   n'est même pas un sens du mot : il vient du pivot de traduction. Aucune sélection parmi les sens ne les corrige, car
+   le sens fautif n'est pas parmi eux.
+
+**Ce qui en découle** (pistes, aucune n'est lancée) :
+- Fixer conjointement le sens du mot du texte et celui du mot du libellé, comme un même problème de désambiguïsation
+  dans les deux contextes (point 2), plutôt que du seul côté du texte.
+- Une sélection anglaise qui ne soit pas le premier sens de WordNet (point 4).
+- Faire agir la désambiguïsation sur la certification par des preuves qui tiennent pour tous les sens admissibles, et
+  non par une préférence. Un code reste `conditionnel` quand ses preuves dépendent du sens. C'est déjà la règle. Le
+  gain viendra donc des connaissances qui ferment des sens (clôtures à périmètre explicite, autre fil), non du
+  classement.
