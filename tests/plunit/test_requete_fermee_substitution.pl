@@ -374,7 +374,9 @@ rfss_forme_interdite("findall(a, true, [a])").
 rfss_forme_interdite("(type(v(x), lion), halt)").
 rfss_forme_interdite("(type(v(x), lion) ; type(v(x), licorne))").
 rfss_forme_interdite("requete('99A(LION)', type(v(x), lion))").
-rfss_forme_interdite("et([type(v(x), lion), nombre(v(x), 2)])").
+rfss_forme_interdite("et([type(v(x), lion), nombre(v(x), 0)])").
+% Amendement 2 : nombre/2 admis avec un entier >= 1 (contrainte du noyau) ; un nombre nul ou non entier reste refusé
+rfss_forme_interdite("et([type(v(x), lion), nombre(v(x), deux)])").
 rfss_forme_interdite("sous(v(x), lion)").
 rfss_forme_interdite("type(v(x), lion, fr)").
 rfss_forme_interdite("type(v(x))").
@@ -389,7 +391,7 @@ rfss_forme_interdite("type(x, lion)").
 rfss_forme_interdite("type(v(x), f(y))").
 rfss_forme_interdite("type(v(x), shell(true))").
 rfss_forme_interdite("nom(v(x), [call(halt)])").
-% A2 : noeud/1 et nombre/2 restent refusés ; type/2 n'admet qu'un atome ou un entier ; rôles : les six seulement
+% A2 : noeud/1 reste refusé (nombre/2 seul : contrainte sans atome, mal formée) ; type/2 n'admet qu'un atome ou un entier ; rôles : les six seulement
 rfss_forme_interdite("noeud(v(x))").
 rfss_forme_interdite("et([type(v(x), lion), noeud(v(x))])").
 rfss_forme_interdite("nombre(v(x), 2)").
@@ -438,7 +440,7 @@ rfss_enfouir(N, F, G) :-
 test(forme_interdite_enfouie) :-
     rfss_semer,
     forall(between(1, 6, _),
-           ( random_member(Bad, [non(type(v(x), lion)), call(halt), nombre(v(x), 2), sous(v(x), lion), type(v(x), lion, fr)]),
+           ( random_member(Bad, [non(type(v(x), lion)), call(halt), nombre(v(x), 0), sous(v(x), lion), type(v(x), lion, fr)]),
              random_between(1, 3, P), rfss_enfouir(P, Bad, Corps), rfss_q(Corps, C), rfss_refus_corps(C) )).
 
 :- end_tests(rfss_refus_requetes).

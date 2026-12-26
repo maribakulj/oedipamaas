@@ -43,8 +43,8 @@
                      CONSTRUCTIONS ADMISES : et/1 et ou/1 (de listes) ; type/2 (variable, atome ou entier : un concept de K désigné
                      directement) ; propriete/2, evenement/2 (variable, atome) ; nom/2 (variable, liste non vide d'atomes) ; role/3
                      (variable, rôle, variable), les rôles de requetes:roles/1 ; relation/3 (variable, atome, variable) ; genre/1
-                     (atome) ; meme/2 et distincts/2 (variables) ; variables v(atome). Tout le reste est refusé (entre autres nombre/2 et
-                     noeud/1), de même qu'un corps que requetes:bien_formee/2 refuse.
+                     (atome) ; meme/2 et distincts/2 (variables) ; nombre/2 (variable, entier >= 1 ; Amendement 2) ; variables v(atome).
+                     Tout le reste est refusé (entre autres noeud/1), de même qu'un corps que requetes:bien_formee/2 refuse.
     --sens S         {"id": ID_TEXTE, "langue": "fr"|"en", "mot": M, "categorie": "n"|"a"|"v"|"r", "sens": [N, ...]} : pour ce texte seul, les
                      sens de K pour (langue, catégorie, mot) sont l'intersection de K:sens/4 et de la liste (N : un entier, ou la chaîne
                      qui écrit le sens). Un sens donné absent de K est signalé sur la ligne (sens_absent_de_k), jamais ajouté.
@@ -414,6 +414,7 @@ formule_admise(relation(V, R, W)) :- variable_admise(V), atom(R), variable_admis
 formule_admise(genre(T)) :- atom(T).
 formule_admise(meme(V, W)) :- variable_admise(V), variable_admise(W).
 formule_admise(distincts(V, W)) :- variable_admise(V), variable_admise(W).
+formule_admise(nombre(V, K)) :- variable_admise(V), integer(K), K >= 1.   % Amendement 2 : la contrainte du noyau (docs/NOYAU.md, § 3), nécessaire à une condition fidèle
 variable_admise(v(N)) :- atom(N).
 role_admis(R) :- requetes:roles(Rs), memberchk(R, Rs).
 
