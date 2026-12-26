@@ -180,6 +180,13 @@ s'emploient qu'avec cette sortie** : la passe 1 seule ferait disparaître les co
 antérieur, on remet `pivot_traduction_anglaise_0_1` dans `iconclass_04.pl` et on n'emploie pas la passe 2. Le défaut du
 code reste la règle 0.1. Coût : environ 4,4 fois l'état B seul, ou 2,2 fois l'état A.
 
+**Adoption de 0.2.2 (26/12).** Les deux configurations de production passent à `pivot_sens_a_sens_0_2_2`. Le motif est
+de principe : retirer une clôture tacite de l'inventaire anglais (décision Q-C (A)), non un gain mesuré. La mesure du
+fil du banc (`/mnt/project-files/pivot_022_2612/mesure_banc_2612/MESURE_PIVOT_022_2612.md`, plan fixé avant, sans
+critère d'adoption) ne montre qu'un code faux évité et aucun code juste perdu ; l'échantillon français est petit, et
+l'effet n'est pas borné au-delà des textes mesurés. Pour revenir à 0.2, on remet `pivot_sens_a_sens_0_2` dans les deux
+configurations ; la fusion exige la même règle dans les deux passes.
+
 ## 5. Invariants (contrôlés par les tests)
 
 - **I1, inclusion.** L'ensemble des couples (E, C) de rang 1 est inclus dans celui de la règle 0.1 sur les mêmes
