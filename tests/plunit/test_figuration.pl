@@ -11,7 +11,8 @@
     le reconnaît (1.5), la trace gardant `oeuvre` (portee oeuvre : seulement posée par le lecteur de base) ; mentionné =
     portee source ; nié ou caché, supposé = modalite non_affirme. La polarité reste celle du lecteur. La section
     « Spécification 1.5 », en fin de fichier, vérifie l'invariant I-RETRAIT (§ 1 et § 4), dont : aucune assertion de
-    polarité neg n'est réécrite, et les appuis négatifs sont les mêmes avant et après.
+    polarité neg n'est réécrite, et les appuis positifs et négatifs après les règles sont inclus dans ceux d'avant (un
+    appui négatif disparaît quand son porteur n'est plus présent).
 
     La version 1.1 tranche les ambiguïtés A1 à A3 et A5 à A12 relevées sur la 1.0. Restent SANS test (deux attentes
     contraires sont défendables, ou la phrase qui le provoquerait ne l'isole pas) :
@@ -2283,8 +2284,8 @@ cas(r15_aquatinte_montre, fr, 'Une gravure à l\'eau-forte et à l\'aquatinte su
     w(un, un, 'DET', ['Definite'='Ind'], 14, det), w(port, port, 'NOUN', [], 12, obj)]]).
 
 % § 1 (1.5) : « Elles ne réécrivent pas non plus une assertion de polarite neg » ; § 4 : « aucune assertion niée n'est
-% réécrite, [...] l'ensemble des appuis positifs [...] après les règles est inclus dans celui d'avant, et [...]
-% l'ensemble des appuis négatifs est inchangé »
+% réécrite, et [...] les ensembles d'appuis positifs et négatifs que le noyau peut tirer de la lecture (contenu et
+% genre) après les règles sont inclus dans ceux d'avant »
 
 % ---- le contrôle
 permise(q(P0, M0, neg), Q1) :- !, Q1 == q(P0, M0, neg).
@@ -2302,6 +2303,48 @@ appuis_possibles(Fs, As) :-
             As0),
     sort(As0, As).
 
+% les appuis que le noyau peut tirer (§ 1) : ils exigent en plus un porteur présent (satisfaction.pl, present/2 et
+% appui_core, pour la forme de chaque atome) ; les liens lexicaux avec la requête sont supposés (sur-ensemble)
+qualifiee(Fs, A, Pol, Portee) :-
+    memberchk(modalite(A, affirme), Fs), memberchk(polarite(A, Pol), Fs), memberchk(portee(A, Portee), Fs),
+    \+ ( member(alternative(_, As), Fs), memberchk(A, As) ).
+present_(Fs, E) :- qualifiee(Fs, E, pos, represente).
+coreferents(Fs, Vus0, Vus) :-
+    (   ( member(coref(X, Y), Fs) ; member(coref(Y, X), Fs) ), memberchk(X, Vus0), \+ memberchk(Y, Vus0)
+    ->  coreferents(Fs, [Y|Vus0], Vus)
+    ;   Vus = Vus0
+    ).
+classe_de(Fs, E, C) :- coreferents(Fs, [E], C0), sort(C0, C).
+nue_(Fs, E) :-
+    \+ member(nom(_, E, _, _), Fs), \+ member(propriete(_, E, _, _), Fs), \+ member(relation(_, E, _, _, _), Fs),
+    \+ member(relation(_, _, _, E, _), Fs), \+ member(role(_, _, E), Fs), \+ member(nombre(E, _), Fs),
+    \+ member(distinct(E, _), Fs), \+ member(distinct(_, E), Fs).
+
+tirable(Fs, app(E, contenu, pos)) :- member(entite(E, W, _), Fs), W \== nom_propre, qualifiee(Fs, E, pos, represente).
+% type nié : entité nue ; prédicative (un membre présent dans la classe) ou seule dans sa classe
+tirable(Fs, app(E, contenu, neg)) :-
+    member(entite(E, W, _), Fs), W \== nom_propre, qualifiee(Fs, E, neg, represente), nue_(Fs, E),
+    classe_de(Fs, E, C),
+    once(( member(M, C), present_(Fs, M) ; C == [E] )).
+tirable(Fs, app(E, genre, Pol)) :-
+    member(entite(E, W, _), Fs), W \== nom_propre, qualifiee(Fs, E, Pol, oeuvre), ( Pol == neg -> nue_(Fs, E) ; true ).
+tirable(Fs, app(A, contenu, Pol)) :-
+    ( member(nom(A, E, _, _), Fs) ; member(propriete(A, E, _, _), Fs) ),
+    qualifiee(Fs, A, Pol, represente), present_(Fs, E).
+tirable(Fs, app(A, contenu, Pol)) :-
+    member(relation(A, E1, _, E2, _), Fs), qualifiee(Fs, A, Pol, represente), present_(Fs, E1), present_(Fs, E2).
+tirable(Fs, app(V, contenu, pos)) :- member(evenement(V, _, _), Fs), qualifiee(Fs, V, pos, represente).
+% événement nié : un AUTRE événement présent a les mêmes rôles vers les mêmes référents, et les porteurs sont présents
+tirable(Fs, app(N, contenu, neg)) :-
+    member(evenement(N, _, _), Fs), qualifiee(Fs, N, neg, represente),
+    once(( member(evenement(V, _, _), Fs), V \== N, qualifiee(Fs, V, pos, represente),
+           forall(member(role(N, Ro, E), Fs),
+                  ( present_(Fs, E), classe_de(Fs, E, C), member(role(V, Ro, E2), Fs), classe_de(Fs, E2, C) )) )).
+tirable(Fs, app(role(V, Ro, E), contenu, pos)) :-
+    member(role(V, Ro, E), Fs), qualifiee(Fs, V, pos, represente), present_(Fs, E).
+
+appuis_tirables(Fs, As) :- findall(A, tirable(Fs, A), As0), sort(As0, As).
+
 hors_portee_modalite(Fs, Autres) :-
     exclude([F]>>( F = portee(_, _) ; F = modalite(_, _) ), Fs, Autres0), msort(Autres0, Autres).
 
@@ -2311,12 +2354,14 @@ violation(F0, Fs, V) :-
     member(portee(A, _), F0), qualifs(F0, A, Q0),
     ( qualifs(Fs, A, Q1) -> \+ permise(Q0, Q1) ; Q1 = absente ),
     ( Q0 = q(_, _, neg) -> V = neg_reecrite(A, Q0, Q1) ; V = transition(A, Q0, Q1) ).
-% appuis positifs : inclusion ; appuis négatifs (contenu et genre) : égalité
+% appuis positifs et négatifs (contenu et genre) : inclusion (§ 1) ; un appui qui disparaît n'est pas une violation
 violation(F0, Fs, appuis_crees(Cs)) :-
     appuis_de_polarite(pos, F0, A0), appuis_de_polarite(pos, Fs, A1), ord_subtract(A1, A0, Cs), Cs \== [].
-violation(F0, Fs, appuis_negatifs_changes(retires(Moins), crees(Plus))) :-
-    appuis_de_polarite(neg, F0, A0), appuis_de_polarite(neg, Fs, A1), A0 \== A1,
-    ord_subtract(A0, A1, Moins), ord_subtract(A1, A0, Plus).
+violation(F0, Fs, appuis_negatifs_crees(Cs)) :-
+    appuis_de_polarite(neg, F0, A0), appuis_de_polarite(neg, Fs, A1), ord_subtract(A1, A0, Cs), Cs \== [].
+% les mêmes, tirés par le noyau : avec la présence des porteurs
+violation(F0, Fs, appuis_tirables_crees(Cs)) :-
+    appuis_tirables(F0, A0), appuis_tirables(Fs, A1), ord_subtract(A1, A0, Cs), Cs \== [].
 % polarité, énonciateur et tout autre fait
 violation(F0, Fs, autres_faits(moins(Moins), plus(Plus))) :-
     hors_portee_modalite(F0, H0), hors_portee_modalite(Fs, H1), H0 \== H1,
@@ -2456,7 +2501,7 @@ test(i_retrait_controle_voit_l_appui_et_l_enonciateur) :-
     F0 = [entite(e, x, p), polarite(e, neg), modalite(e, affirme), portee(e, represente), enonciateur(e, auteur)],
     F1 = [entite(e, x, p), polarite(e, neg), modalite(e, affirme), portee(e, oeuvre), enonciateur(e, cite(y))],
     violations(F0, F1, Vs),
-    memberchk(appuis_negatifs_changes(retires([app(e, contenu, neg)]), crees([app(e, genre, neg)])), Vs),
+    memberchk(appuis_negatifs_crees([app(e, genre, neg)]), Vs),
     memberchk(neg_reecrite(e, _, _), Vs), memberchk(autres_faits(_, _), Vs),
     % un appui positif créé est vu aussi (modalité ramenée à affirme)
     P0 = [polarite(a, pos), modalite(a, non_affirme), portee(a, represente)],
@@ -2472,7 +2517,7 @@ test(i_retrait_controle_voit_une_neg_reecrite, [forall(( member(E, [e_1_4, v_1_8
     lire(noyau, neg_dessin, F0), qualifs(F0, E, q(represente, affirme, neg)),
     trafiquer(Trafic, E, F0, Fs), violations(F0, Fs, Vs),
     memberchk(neg_reecrite(E, q(represente, affirme, neg), _), Vs),
-    memberchk(appuis_negatifs_changes(retires([app(E, contenu, neg)]), crees([])), Vs),
+    \+ memberchk(appuis_negatifs_crees(_), Vs), \+ memberchk(appuis_tirables_crees(_), Vs),
     catch(( retrait_respecte(trafic, F0, Fs), fail ), error(i_retrait_viole(trafic, _), _), true).
 % positif : le même graphe, intact puis avec la même réécriture sur une assertion positive (le dessin), est accepté
 test(i_retrait_controle_accepte_le_graphe_intact) :-
@@ -2484,6 +2529,26 @@ test(i_retrait_controle_neg_sans_appui) :-
     lire(noyau, neg_dessin, F1), trafiquer(portee-source, e_1_4, F1, F0),
     trafiquer(modalite-non_affirme, e_1_4, F0, Fs), violations(F0, Fs, Vs),
     Vs = [neg_reecrite(e_1_4, q(source, affirme, neg), q(source, non_affirme, neg))].
+
+% inclusion, positif : le porteur d'un aboiement nié (le chien) passe à source à la main ; l'appui négatif disparaît, et
+% celui de l'aboiement affirmé avec lui, sans violation
+test(i_retrait_controle_accepte_un_appui_negatif_disparu,
+     [forall(member(Trafic, [portee-source, portee-non_ancre, modalite-non_affirme]))]) :-
+    lire(noyau, neg_aboiement_temoin, F0), qualifs(F0, v_1_11, q(represente, affirme, neg)),
+    appuis_tirables(F0, T0), memberchk(app(v_1_11, contenu, neg), T0), memberchk(app(v_1_7, contenu, pos), T0),
+    trafiquer(Trafic, e_1_2, F0, Fs), violations(F0, Fs, []),
+    appuis_tirables(Fs, T1), \+ memberchk(app(v_1_11, contenu, neg), T1).
+% négatif : le sens inverse (un appui négatif qui apparaît) est refusé
+test(i_retrait_controle_refuse_un_appui_negatif_apparu) :-
+    lire(noyau, neg_aboiement_temoin, F1), trafiquer(portee-source, e_1_2, F1, F0),
+    violations(F0, F1, Vs), memberchk(appuis_tirables_crees(Cs), Vs), memberchk(app(v_1_11, contenu, neg), Cs).
+% cas limite : sans aboiement affirmé présent, l'événement nié n'a aucun appui, ni avant ni après (§ 1 : le noyau exige
+% un porteur présent) ; et une négation existentielle (« aucun » référent seul de sa classe) n'exige aucun porteur
+test(i_retrait_controle_limite_porteurs) :-
+    lire(noyau, neg_aboiement_temoin, F0), trafiquer(portee-source, v_1_7, F0, F1),
+    appuis_tirables(F1, T1), \+ memberchk(app(v_1_11, contenu, neg), T1),
+    E = [entite(e, lion, p), polarite(e, neg), modalite(e, affirme), portee(e, represente)],
+    appuis_tirables(E, [app(e, contenu, neg)]).
 
 % § 4, « sur des lectures produites par le lecteur de base » : toutes les phrases du fichier, chaque règle seule et les
 % 32 ensembles
@@ -2579,6 +2644,27 @@ cas(neg_dessin, fr, 'Un dessin sans cadre ; on ne voit pas le papier.', [[
     w(voit, voir, 'VERB', [], 2, parataxis), w(pas, pas, 'ADV', ['Polarity'='Neg'], 8, advmod),
     w(le, le, 'DET', ['Definite'='Def'], 11, det), w(papier, papier, 'NOUN', [], 8, obj),
     w('.', '.', 'PUNCT', [], 2, punct)]]).
+
+% 1.5 (§ 1) : un appui négatif disparaît, sans réécriture, quand son porteur perd sa présence. La phrase (de
+% l'implémenteur, inventée) : l'aboiement nié garde ses qualificatifs, son agent passe à source, l'aboiement affirmé
+% de la relative aussi (complétive d'un verbe de communication, F3). Le témoin : la même sans « a caption mentions »
+n(100000508, 'noun.animal', [100000413], [hound], []).
+vb(200000064, 'verb.perception', [], [bark], [aboyer]).
+
+cas(neg_aboiement, en, 'A caption mentions that the hound, a dog that barks, does not bark.', [[
+    w('A', a, 'DET', ['Definite'='Ind'], 2, det), w(caption, caption, 'NOUN', [], 3, nsubj),
+    w(mentions, mention, 'VERB', [], 0, root), w(that, that, 'SCONJ', [], 15, mark),
+    w(the, the, 'DET', ['Definite'='Def'], 6, det), w(hound, hound, 'NOUN', [], 15, nsubj),
+    w(',', ',', 'PUNCT', [], 9, punct), w(a, a, 'DET', ['Definite'='Ind'], 9, det), w(dog, dog, 'NOUN', [], 6, appos),
+    w(that, that, 'PRON', ['PronType'='Rel'], 11, nsubj), w(barks, bark, 'VERB', [], 9, 'acl:relcl'),
+    w(',', ',', 'PUNCT', [], 9, punct), w(does, do, 'AUX', [], 15, aux), w(not, not, 'PART', [], 15, advmod),
+    w(bark, bark, 'VERB', [], 3, ccomp), w('.', '.', 'PUNCT', [], 3, punct)]]).
+cas(neg_aboiement_temoin, en, 'The hound, a dog that barks, does not bark.', [[
+    w('The', the, 'DET', ['Definite'='Def'], 2, det), w(hound, hound, 'NOUN', [], 11, nsubj),
+    w(',', ',', 'PUNCT', [], 5, punct), w(a, a, 'DET', ['Definite'='Ind'], 5, det), w(dog, dog, 'NOUN', [], 2, appos),
+    w(that, that, 'PRON', ['PronType'='Rel'], 7, nsubj), w(barks, bark, 'VERB', [], 5, 'acl:relcl'),
+    w(',', ',', 'PUNCT', [], 5, punct), w(does, do, 'AUX', [], 11, aux), w(not, not, 'PART', [], 11, advmod),
+    w(bark, bark, 'VERB', [], 0, root), w('.', '.', 'PUNCT', [], 11, punct)]]).
 
 % toute assertion niée de la lecture sans option garde ses qualificatifs
 niees_inchangees(Contexte, F0, Fs) :-
@@ -2742,6 +2828,26 @@ preposition(en, satin, on, []).
 preposition(fr, aquatinte, 'à', [j(l, 'l\'', le, 'DET', ['Definite'='Def'], m, det)]).
 preposition(fr, satin, sur, []).
 
+% « A S mentions that the P, a A that Vs, does not V. » : tirage des mots (sujets, porteurs, verbes intransitifs)
+tirage_porteur(Texte, [Ws], P, VN, VP) :-
+    random_member(S, [caption, scroll, label, note, herald]), random_member(P, [hound, man, monk]),
+    random_member(A-Art, [dog-a, angel-an, boy-a]),
+    random_member(VL-Vs, [bark-barks, sleep-sleeps, sing-sings, pray-prays]), VN = VL, VP = Vs,
+    Js = [j(d, 'A', a, 'DET', ['Definite'='Ind'], g, det), j(g, S, S, 'NOUN', [], v, nsubj),
+          j(v, mentions, mention, 'VERB', [], 0, root), j(t, that, that, 'SCONJ', [], n, mark),
+          j(e, the, the, 'DET', ['Definite'='Def'], p, det), j(p, P, P, 'NOUN', [], n, nsubj),
+          j(k1, ',', ',', 'PUNCT', [], a, punct), j(f, Art, a, 'DET', ['Definite'='Ind'], a, det),
+          j(a, A, A, 'NOUN', [], p, appos), j(r, that, that, 'PRON', ['PronType'='Rel'], rv, nsubj),
+          j(rv, Vs, VL, 'VERB', [], a, 'acl:relcl'), j(k2, ',', ',', 'PUNCT', [], a, punct),
+          j(x, does, do, 'AUX', [], n, aux), j(no, not, not, 'PART', [], n, advmod),
+          j(n, VL, VL, 'VERB', [], v, ccomp), j(k3, '.', '.', 'PUNCT', [], v, punct)],
+    numeroter(Js, Texte, Ws).
+% le porteur, l'événement nié (dernier verbe de la complétive) et l'événement affirmé de la relative
+cibles_porteur([Ws], P, NieL, FormeRel, E, N, V) :-
+    indice(Ws, P, nsubj, E),
+    nth1(IN, Ws, w(_, NieL, 'VERB', _, _, ccomp)), nth1(IV, Ws, w(FormeRel, NieL, 'VERB', _, _, 'acl:relcl')), !,
+    atomic_list_concat([v_1_, IN], N), atomic_list_concat([v_1_, IV], V).
+
 % des phrases niées pour les sources des propriétés : N par position
 sources_niees(N, Sources) :-
     findall(La-T-Wss,
@@ -2809,6 +2915,48 @@ test(gen_neg_s1_objet_de_communication) :- propriete_niee(objet_de_communication
 test(gen_neg_s1_theme_non_visible) :- propriete_niee(theme_non_visible).
 test(gen_neg_s1_complement_de_nom) :- propriete_niee(complement_de_nom).
 test(gen_neg_s1_defini_sans_antecedent) :- propriete_niee(defini_sans_antecedent).
+
+% 1.5 : l'exemple de l'aboiement. F3 (« la complétive [...] ainsi que les événements et relations ») : le chien et
+% l'aboiement de la relative passent à source ; l'aboiement nié garde ses qualificatifs ; les appuis positif et négatif
+% de l'aboiement disparaissent ensemble, et I-RETRAIT tient (inclusion)
+test(neg_s1_appui_negatif_disparait_avec_le_porteur, [forall(member(R, [[f3], [f1, f3], [f1, f2, f3, f4, f5]]))]) :-
+    lire(noyau, neg_aboiement, F0),
+    qualifs(F0, v_1_15, q(represente, affirme, neg)), memberchk(role(v_1_15, agent, e_1_6), F0),
+    appuis_tirables(F0, T0), memberchk(app(v_1_15, contenu, neg), T0), memberchk(app(v_1_11, contenu, pos), T0),
+    lire(R, neg_aboiement, Fs),
+    niees_inchangees(aboiement-R, F0, Fs), retrait_respecte(aboiement-R, F0, Fs),
+    attendu(Fs, F0, e_1_6, source), attendu(Fs, F0, v_1_11, source),
+    appuis_tirables(Fs, T1),
+    \+ memberchk(app(v_1_15, contenu, neg), T1), \+ memberchk(app(v_1_11, contenu, pos), T1).
+% contre-exemple : sans « a caption mentions », rien ne change, l'appui négatif reste
+test(neg_s1_appui_negatif_reste_sans_communication) :-
+    toutes(T), lire(noyau, neg_aboiement_temoin, F0), lire(T, neg_aboiement_temoin, Fs),
+    appuis_tirables(Fs, T1), memberchk(app(v_1_11, contenu, neg), T1), memberchk(app(v_1_7, contenu, pos), T1),
+    identique(neg_aboiement_temoin, T), retrait_respecte(temoin, F0, Fs).
+% cas limite : la phrase à complétive sans F3 : aucune autre règle n'y touche
+test(neg_s1_appui_negatif_reste_sans_f3) :-
+    identique(neg_aboiement, [f1, f2, f4, f5]).
+% propriété générale (graine fixée et graine variable) : des variantes de la même construction
+test(gen_neg_s1_porteur_mentionne) :-
+    toutes(T), graines(Gs),
+    forall(member(G, Gs),
+           tirages(40, G,
+                   ( tirage_porteur(Texte, Wss, PorteurL, NieL, PosL),
+                     lire_analyse(noyau, en, Texte, Wss, F0),
+                     cibles_porteur(Wss, PorteurL, NieL, PosL, E, N, V),
+                     appuis_tirables(F0, T0),
+                     (   qualifs(F0, N, q(represente, affirme, neg)), memberchk(app(N, contenu, neg), T0),
+                         memberchk(app(V, contenu, pos), T0) -> true
+                     ;   throw(error(premisse_non_tenue(graine(G), Texte, T0), _))
+                     ),
+                     forall(member(R, [[f3], T]),
+                            ( lire_analyse(R, en, Texte, Wss, Fs),
+                              niees_inchangees(Texte-R, F0, Fs), retrait_respecte(Texte-R, F0, Fs),
+                              appuis_tirables(Fs, T1),
+                              (   qualifs(Fs, E, q(source, affirme, pos)), \+ memberchk(app(N, contenu, neg), T1),
+                                  \+ memberchk(app(V, contenu, pos), T1) -> true
+                              ;   throw(error(porteur_non_retire(graine(G), Texte, R, T1), _))
+                              ) )) ))).
 
 :- end_tests(figuration_retrait_neg).
 
