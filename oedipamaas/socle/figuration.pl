@@ -1,14 +1,17 @@
-/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.4) : le statut des entités (règles F1
+/*  Ce que le texte figure et ce qu'il ne fait que mentionner (docs/FIGURATION_ET_MENTION.md, 1.5) : le statut des entités (règles F1
     à F5) et la réécriture des qualificatifs `portee` et `modalite`, après les portées du discours, l'ancrage et le récit rapporté.
     Appelé par interpretation:interpreter/8 SEULEMENT avec l'option figuration(Regles).
 
     Le module ne nomme AUCUN mot plein : des relations UD, des classes fermées grammaticales (déterminants, prépositions,
     subordonnants, mots interrogatifs) et des appels à la ressource (oedipamaas/k/figuration_lexique.pl). Chaque règle retire un
-    appui, elle n'en crée jamais : une portée autre que `represente` et une modalité autre qu'`affirme` ne sont jamais ramenées.
-    (Réserve : `portee oeuvre` est la seule portée qu'un atome `genre(W)` accepte, satisfaction:appui_core ; docs, § 1.)
+    appui, elle n'en crée jamais, ni de contenu ni d'œuvre (§ 1, I-RETRAIT) : les seules réécritures sont `portee represente` en
+    `source` ou `non_ancre`, et `modalite affirme` en `non_affirme`. Le module n'écrit jamais `represente` ni `oeuvre`, et ne
+    touche ni la polarité ni l'énonciateur ; une portée autre que `represente` et une modalité autre qu'`affirme` sont conservées.
 
-    Les statuts : oeuvre (portee oeuvre), mentionne (portee source), nie_ou_cache et suppose (modalite non_affirme). Une assertion niée
-    (polarite neg) garde sa modalité : la négation grammaticale est déjà son statut (§ 1).
+    Les statuts : oeuvre (portee non_ancre : seul le lecteur de base pose `portee oeuvre`, la seule qu'un atome `genre(W)` accepte,
+    satisfaction:appui_core), mentionne (portee source), nie_ou_cache et suppose (modalite non_affirme). Une assertion niée
+    (polarite neg) garde sa modalité : la négation grammaticale est déjà son statut (§ 1). En interne (partage de F3, ancrage et
+    antécédents de F2), le statut reste nommé oeuvre : seule l'écriture du qualificatif change.
 
     Ce qui porte sur une ENTITÉ (son assertion, ses noms, ses propriétés) : F1, F2, F3 (partage du statut d'une tête), F4 (thème d'un
     prédicat de non-visibilité), F5. Ce qui porte sur une ZONE de la phrase (le sous-arbre d'un jeton : entités, noms, propriétés,
@@ -662,7 +665,7 @@ classe_de_coreference(C, Es0, Es) :-
 requalifier(C, Zones, Statuts, portee(A, represente), portee(A, P), Trace) :- !,
     statuts_de(C, Zones, Statuts, A, Ss),
     (   memberchk(mentionne-R, Ss) -> P = source, tracer(C, A, R, mentionne, Trace)
-    ;   memberchk(oeuvre-R, Ss) -> P = oeuvre, tracer(C, A, R, oeuvre, Trace)
+    ;   memberchk(oeuvre-R, Ss) -> P = non_ancre, tracer(C, A, R, oeuvre, Trace)     % 1.5 : la trace garde le motif oeuvre
     ;   P = represente, Trace = []
     ).
 requalifier(C, Zones, Statuts, modalite(A, affirme), modalite(A, M), Trace) :- !,
