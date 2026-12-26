@@ -149,3 +149,25 @@ la rend lisible, sans liste écrite à la main et sans traduction ajoutée.
 - **Tests de la v2.** Les tests de `test_rp_spec.pl` qui exigent « aucune clé ajoutée » datent de la v2. Leur auteur les
   met à jour selon I-P1' : seules les formes de R-P3 sont ajoutées. C'est la spécification qui a changé, pas les sorties
   du moteur.
+
+### 7.2 Le nom joint ne coupe pas un nom plus long (orchestrateur, 26/12, après la contre-revue)
+
+La contre-revue a montré que la jonction du § 7 joint « the son of Filippo » dans « the son of Filippo Lippi », et
+« the sons of Noah » dans « the sons of Noah Webster ». Le possesseur du texte (Filippo Lippi) n'est alors pas X (Filippo).
+Ce sont des faux que main n'avait pas, même s'ils restent conditionnels.
+
+- **Règle (principe général de la lecture des noms propres).** Un nom propre du texte se lit en entier. La jonction d'une
+  forme relationnelle n'a lieu que si le possesseur du texte est un nom propre **complet**, c'est-à-dire si le nom ne se
+  poursuit ni après la suite jointe (mot suivant en relation `flat` ou `compound` avec le possesseur, ou nom propre
+  contigu), ni avant elle dans le cas « X'S R » (mot précédent en relation `flat` ou `compound` avec X). Pour la forme
+  jointe, X compte ici tel qu'il est écrit dans la forme. Aucune liste de noms n'intervient.
+- **Invariant I-P6 (nouveau).** Aucune désignation par un nom relationnel quand le nom du possesseur dans le texte est
+  plus long que X. Cela se teste de bout en bout : « the son of Filippo Lippi », « the sons of Noah Webster », « la
+  femme de Dion Cassius », « the daughters of Orion Smith » ne désignent pas la notation relationnelle.
+- **Pertes déclarées, qui relèvent de la désignation relationnelle générale** (elles étaient trouvées sur main par le
+  seul X, donc par le mauvais chemin) : le singulier « Ham, son of Noah » ou « Noah's son Ham » pour NOAH'S SONS, la
+  forme mixte « les fils de Noah », et la forme non contiguë « Noah's three sons ». La v3 garde aussi une ambiguïté
+  déclarée : « les filles de Protée » désigne PROETUS' DAUGHTERS, d'après le libellé fr d'Iconclass (Protée est aussi le
+  dieu marin).
+- **Hors du lot.** La jonction R-J de D1c (noms à particule) pourrait avoir le même défaut : c'est noté, et ce n'est pas
+  traité ici.
