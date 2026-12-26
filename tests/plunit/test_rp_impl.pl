@@ -416,6 +416,121 @@ test(pas_de_doublon_avec_r_j, [true(Ns == [nom_propre-'Martyrs of Maroc'])]) :-
 
 :- end_tests(rp_lecture_v3).
 
+% --- § 7.2 (I-P6) : un nom joint ne coupe pas un nom propre plus long ------------------------------------------------
+%
+% Les analyses sont celles qu'UDPipe 1 (modèles 2.5) donne de ces textes, recopiées à la main.
+
+% les noms relationnels ajoutés par la jonction (ceux que la lecture sans l'option n'a pas)
+ajoutes(Lexique, Texte, Specs, Noms) :-
+    lexique_relationnel([], Lexique),
+    lecture(Texte, Specs, [], F0), lecture(Texte, Specs, [noms_relationnels(true)], F1),
+    findall(N, ( member(nom(_, _, N, _), F1), \+ memberchk(nom(_, _, N, _), F0) ), Ns0),
+    msort(Ns0, Noms).
+
+% « R OF X » : « The R of X », puis la suite du nom (les jetons à partir du cinquième)
+de(Tete, X, Suite, [m('The', the, 'DET', 2, det), m(Tete, Tete, 'NOUN', 0, root), m(of, of, 'ADP', 4, case),
+                    m(X, X, 'PROPN', 2, nmod)|Suite]).
+% « X'S R », précédé ou non d'autres jetons
+genitif_de(Marque, X, R, [m(X, X, 'PROPN', 3, 'nmod:poss'), m(Marque, '\'s', 'PART', 1, case), m(R, R, 'NOUN', 0, root)]).
+
+lex(['SON OF FILIPPO', 'FILIPPO\'S SON', 'WIFE OF DION', 'DION\'S WIFE', 'SONS OF NOAH', 'NOAH\'S SONS',
+     'DAUGHTERS OF ORION', 'FILLES D\'ORION', 'ORION\'S DAUGHTERS', 'FEMME DE DION', 'PROETUS\' DAUGHTERS',
+     'SWIFT, GULLIVER\'S TRAVELS']).
+
+:- begin_tests(rp_nom_complet, [cleanup(sans_lexique)]).
+
+% après la suite : un nom propre contigu en flat
+test(flat_apres, [forall(member(Tete-X-Y, [son-'Filippo'-'Lippi', wife-'Dion'-'Boucicault', sons-'Noah'-'Webster',
+                                            daughters-'Orion'-'Smith'])),
+                  true(Ns == [])]) :-
+    atomic_list_concat(['The', Tete, of, X, Y], ' ', T), de(Tete, X, [m(Y, Y, 'PROPN', 4, flat)], S),
+    lex(L), ajoutes(L, T, S, Ns).
+% les mêmes sans la suite : joints (la règle ne refuse rien d'autre)
+test(sans_suite, [forall(member(Tete-X, [son-'Filippo', wife-'Dion', sons-'Noah', daughters-'Orion'])), true(Ns == [N])]) :-
+    atomic_list_concat(['The', Tete, of, X], ' ', T), atomic_list_concat([Tete, of, X], ' ', N), de(Tete, X, [], S),
+    lex(L), ajoutes(L, T, S, Ns).
+% un nom propre contigu que l'analyseur rattache ailleurs (appos sur un autre mot)
+test(propn_contigu_sans_lien, [true(Ns == [])]) :-
+    de(son, 'Filippo', [m('Brunelleschi', 'Brunelleschi', 'PROPN', 2, appos)], S),
+    lex(L), ajoutes(L, 'The son of Filippo Brunelleschi', S, Ns).
+% compound : le possesseur est le dépendant du mot suivant, nom commun ou non (lettre de la règle)
+test(compound_apres, [true(Ns == [])]) :-
+    lex(L),
+    ajoutes(L, 'The sons of Noah building', [m('The', the, 'DET', 2, det), m(sons, son, 'NOUN', 0, root), m(of, of, 'ADP', 5, case),
+                                             m('Noah', 'Noah', 'PROPN', 5, compound), m(building, building, 'NOUN', 2, nmod)], Ns).
+% la ponctuation sépare : ni contigu ni lié
+test(virgule_apres, [true(Ns == ['sons of Noah'])]) :-
+    de(sons, 'Noah', [m(',', ',', 'PUNCT', 6, punct), m('Webster', 'Webster', 'PROPN', 2, appos)], S),
+    lex(L), ajoutes(L, 'The sons of Noah, Webster', S, Ns).
+% un complément prépositionnel n'allonge pas le nom (limite : un nom à particule, « de Champaigne », n'est pas vu)
+test(complement_apres, [true(Ns == ['wife of Dion'])]) :-
+    de(wife, 'Dion', [m(of, of, 'ADP', 6, case), m('Syracuse', 'Syracuse', 'PROPN', 4, nmod)], S),
+    lex(L), ajoutes(L, 'The wife of Dion of Syracuse', S, Ns).
+% « d’ » rangé en nom propre : Orion et Dupont sont deux parties flat d'un même nom
+test(elision_nom_plus_long, [true(Ns == [])]) :-
+    lex(L),
+    ajoutes(L, 'Les filles d’Orion Dupont', [m('Les', le, 'DET', 2, det), m(filles, filles, 'NOUN', 0, root),
+                                             m('d’', 'd’', 'PROPN', 2, appos), m('Orion', 'Orion', 'PROPN', 3, 'flat:name'),
+                                             m('Dupont', 'Dupont', 'PROPN', 3, 'flat:name')], Ns).
+% « X'S R » : le mot précédent en flat (X dépendant de lui) ou frère flat de X
+test(flat_avant, [true(Ns == [])]) :-
+    lex(L),
+    ajoutes(L, 'John Dion\'s wife', [m('John', 'John', 'PROPN', 4, 'nmod:poss'), m('Dion', 'Dion', 'PROPN', 1, flat),
+                                     m('\'s', '\'s', 'PART', 1, case), m(wife, wife, 'NOUN', 0, root)], Ns).
+test(frere_flat_avant, [true(Ns == [])]) :-
+    lex(L),
+    ajoutes(L, 'Lucius Cassius Dion\'s wife', [m('Lucius', 'Lucius', 'PROPN', 5, 'nmod:poss'), m('Cassius', 'Cassius', 'PROPN', 1, flat),
+                                               m('Dion', 'Dion', 'PROPN', 1, flat), m('\'s', '\'s', 'PART', 1, case),
+                                               m(wife, wife, 'NOUN', 0, root)], Ns).
+test(compound_avant, [true(Ns == [])]) :-
+    lex(L),
+    ajoutes(L, 'King Dion\'s wife', [m('King', 'King', 'PROPN', 2, compound), m('Dion', 'Dion', 'PROPN', 4, 'nmod:poss'),
+                                     m('\'s', '\'s', 'PART', 2, case), m(wife, wife, 'NOUN', 0, root)], Ns).
+% un mot précédent sans lien de nom ne refuse rien (« Young » lu ADP), même nom propre
+test(avant_sans_lien, [true(Ns == ['Noah\'s sons'])]) :-
+    lex(L),
+    ajoutes(L, 'Young Noah\'s sons', [m('Young', young, 'ADP', 4, case), m('Noah', 'Noah', 'PROPN', 4, 'nmod:poss'),
+                                      m('\'s', '\'s', 'PART', 2, case), m(sons, son, 'NOUN', 0, root)], Ns).
+% « X'S R » : le nom propre qui suit R n'allonge pas le possesseur
+test(propn_apres_le_genitif, [true(Ns == ['Filippo\'s son'])]) :-
+    genitif_de('\'s', 'Filippo', son, S0), append(S0, [m('Filippino', 'Filippino', 'PROPN', 3, appos)], S),
+    lex(L), ajoutes(L, 'Filippo\'s son Filippino', S, Ns).
+% le modèle français donne « Noah's » d'un seul jeton, et sépare « Proetus » de « ' » (ponctuation)
+test(genitif_colle, [true(Ns == ['Noah\'s sons'])]) :-
+    lex(L), ajoutes(L, 'Noah\'s sons', [m('Noah\'s', 'Noah\'s', 'ADJ', 2, amod), m(sons, sons, 'NOUN', 0, root)], Ns).
+test(genitif_colle_flat_avant, [true(Ns == [])]) :-
+    lex(L), ajoutes(L, 'John Dion\'s wife', [m('John', 'John', 'PROPN', 0, root), m('Dion\'s', 'Dion\'s', 'PROPN', 1, 'flat:name'),
+                                             m(wife, wife, 'NOUN', 1, 'flat:name')], Ns).
+test(apostrophe_seule, [true(Ns == ['Proetus\' daughters'])]) :-
+    lex(L), ajoutes(L, 'Proetus\' daughters', [m('Proetus', 'Proetus', 'PROPN', 0, root), m('\'', '\'', 'PUNCT', 1, punct),
+                                               m(daughters, daughters, 'NOUN', 1, 'flat:name')], Ns).
+% « Auteur, Titre » : X est ce qui précède le génitif depuis la virgule ; le prénom de l'auteur ne compte pas, celui du
+% personnage compte
+auteur_titre(T, Avant, S) :-
+    append(Avant, ['Swift', ',', 'Gulliver', '\'s', 'Travels'], Fs), atomic_list_concat(Fs, ' ', T0),
+    atomic_list_concat(Ps, ' , ', T0), atomic_list_concat(Ps, ', ', T1),
+    atomic_list_concat(Qs, ' \'s', T1), atomic_list_concat(Qs, '\'s', T),
+    length(Avant, K), I is K + 1, G is K + 3, R is K + 5,
+    findall(m(F, F, 'PROPN', I, flat), member(F, Avant), Ms),
+    append(Ms, [m('Swift', 'Swift', 'PROPN', R, list), m(',', ',', 'PUNCT', G, punct),
+                m('Gulliver', 'Gulliver', 'PROPN', R, 'nmod:poss'), m('\'s', '\'s', 'PART', G, case),
+                m('Travels', 'Travels', 'PROPN', 0, root)], S).
+test(auteur_titre, [true(memberchk('Swift, Gulliver\'s Travels', Ns))]) :-
+    auteur_titre(T, [], S), lex(L), ajoutes(L, T, S, Ns).
+test(prenom_du_personnage, [true(Ns == [])]) :-
+    lex(L),
+    ajoutes(L, 'Swift, Lemuel Gulliver\'s Travels',
+            [m('Swift', 'Swift', 'PROPN', 7, list), m(',', ',', 'PUNCT', 4, punct),
+             m('Lemuel', 'Lemuel', 'PROPN', 7, 'nmod:poss'), m('Gulliver', 'Gulliver', 'PROPN', 3, flat),
+             m('\'s', '\'s', 'PART', 3, case), m('Travels', 'Travels', 'PROPN', 0, root)], Ns).
+% une suite sans la marque de sa construction est une erreur, pas un refus silencieux
+test(marque_absente, [forall(member(Sens, [genitif, lien])), error(existence_error(marque_de_la_forme, _))]) :-
+    b_setval(interpretation_texte, 'Noah sons'),
+    interpretation:jetons_du_possesseur(Sens, [t(1, 1, 'Noah', 'Noah', 'PROPN', [], 2, compound, 0, 4),
+                                               t(1, 2, sons, son, 'NOUN', [], 0, root, 5, 9)], _).
+
+:- end_tests(rp_nom_complet).
+
 % --- § 7 : le lexique -------------------------------------------------------------------------------------------------
 
 :- begin_tests(rp_lexique_v3, [cleanup(sans_lexique)]).

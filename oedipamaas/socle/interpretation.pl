@@ -8,7 +8,8 @@
     - référents : noms communs et noms propres ; un nom propre en plusieurs mots (flat, compound) est un seul nom ;
       un nom propre complément d'un autre par une particule, attesté par le lexique des noms joints de la base
       (« Joseph of Arimathaea » ; R-J), est joint à ce nom ; avec l'option noms_relationnels(true), une suite de mots qui
-      forme un nom relationnel du lexique (« Noah's sons », « la femme de Dion » ; R-P3) nomme de plus le référent de la tête ;
+      forme un nom relationnel du lexique (« Noah's sons », « la femme de Dion » ; R-P3) nomme de plus le référent de la tête,
+      si le possesseur est un nom propre complet (§ 7.2, I-P6 : « the son of Filippo Lippi » n'est pas joint) ;
       un titre (« saint », « Saint ») rattaché à un nom propre en devient la tête (« Saint Jérôme » : entite saint,
       nom Jérôme) ;
     - propriétés : adjectifs épithètes (amod), participes sans complément (« agenouillé », « kneeling »), attributs
@@ -514,6 +515,7 @@ referent(Ts, Ents, T, E) :-
 % Le lexique est celui de la base, que la commande exige (oedipamaas:exiger_noms_joints/1) ; un lexique fourni par un test,
 % sans nom_relationnel/1, n'a pas de nom relationnel. Une suite qui est une clé mais sans position de jeton est une
 % erreur, comme pour R-J (graphie_de_surface/2). Une tête que la lecture ne range pas parmi les référents ne reçoit rien.
+% Un nom joint ne coupe pas un nom propre plus long du texte (§ 7.2, I-P6 : possesseur_complet/3).
 noms_relationnels_du_texte(Ts, Ents, Fs) :-
     (   option_de_lecture(noms_relationnels(true)),
         predicate_property(noms_joints_index:nom_relationnel(_), defined)
@@ -539,6 +541,7 @@ nom_relationnel_du_texte(Ts, Ents, Bords, nom(A, E, relationnel(Ns), passage_nom
     graphie_relationnelle(Texte, Ns, Nom), normaliser_nom(Nom, K),
     once(noms_joints_index:nom_relationnel(K)),
     once(tete_de_forme(K, Tete, Sens)),
+    possesseur_complet(Ts, Ns, Sens),
     jeton_de_tete(Ns, Tete, Sens, H),
     once(entite_du_jeton(Ts, Ents, H, E)),
     \+ deja_nomme(Texte, Ents, E, K),
@@ -582,6 +585,61 @@ autre_genitif(W0, W) :-
 jeton_de_tete(Ns, Tete, Sens, H) :-
     findall(T, ( member(T, Ns), forme_de_jeton(T, Tete) ), Hs),
     (   Sens == genitif -> last(Hs, H) ; Hs = [H|_] ).
+
+% § 7.2 (I-P6) : un nom propre du texte se lit en entier. La suite Ns n'est jointe que si le possesseur, tel qu'il est
+% écrit dans la forme (les jetons Xs), est un nom complet : il ne se poursuit ni après la suite (mot suivant lié à X par
+% flat ou compound ; et, quand la suite finit par X, nom propre contigu), ni avant X dans le cas « X'S R » (mot précédent
+% lié à X par flat ou compound). Aucune liste de noms. La ponctuation est un jeton : un nom qu'elle sépare n'est pas
+% contigu ; la phrase de l'analyseur borne le nom.
+possesseur_complet(Ts, Ns, Sens) :-
+    jetons_du_possesseur(Sens, Ns, Xs),
+    \+ nom_poursuivi_apres(Ts, Ns, Sens, Xs),
+    \+ nom_poursuivi_avant(Ts, Sens, Xs).
+
+% Les jetons du possesseur, lus aux positions dans la graphie de la suite, quel que soit le découpage de l'analyseur
+% (« Noah » « 's », ou « Noah's » d'un seul jeton avec le modèle français ; « d' » seul ou collé à « Orion ») :
+% « R OF X », ce qui suit le dernier lien ; « X'S R », ce qui précède la marque du génitif, depuis la dernière virgule
+% (« SWIFT, GULLIVER'S TRAVELS » : Gulliver). Une suite sans la marque de sa construction est une erreur.
+jetons_du_possesseur(Sens, Ns, Xs) :-
+    graphie_de_surface(Ns, Nom0), apostrophe_droite(Nom0, Nom1), downcase_atom(Nom1, Nom2),
+    atom_chars(Nom2, Cs0), maplist(espace_unifie, Cs0, Cs), atom_chars(G, Cs),
+    (   bornes_du_possesseur(Sens, G, A0, B0) -> true
+    ;   throw(error(existence_error(marque_de_la_forme, Sens-G), context(interpretation:jetons_du_possesseur/3, _)))
+    ),
+    Ns = [t(_, _, _, _, _, _, _, _, D0, _)|_], A is D0 + A0, B is D0 + B0,
+    include(chevauche(A, B), Ns, Xs),
+    (   Xs \== [] -> true
+    ;   throw(error(existence_error(jetons_du_possesseur, Sens-G), context(interpretation:jetons_du_possesseur/3, _)))
+    ).
+espace_unifie(C, E) :- ( char_type(C, space) -> E = ' ' ; E = C ).
+chevauche(A, B, t(_, _, _, _, _, _, _, _, D, F)) :- F > A, D < B.
+bornes_du_possesseur(genitif, G, A, B) :-
+    findall(P, ( member(M, ['\'s ', '\' ']), sub_atom(G, P, _, _, M) ), Ps), max_list(Ps, B),
+    findall(V, ( sub_atom(G, P0, 1, _, ','), P0 < B, V is P0 + 1 ), Vs), max_list([0|Vs], A).
+bornes_du_possesseur(lien, G, A, B) :-
+    findall(E, ( member(L, [' of ', ' de ', ' du ', ' des ', ' d\'']), sub_atom(G, P, N, _, L), E is P + N ), Es),
+    max_list(Es, A), atom_length(G, B).
+
+nom_poursuivi_apres(Ts, Ns, Sens, Xs) :-
+    last(Ns, t(S, I, _, _, _, _, _, _, _, _)), J is I + 1, jeton(Ts, S, J, N),
+    (   lie_au_nom(N, Xs) -> true
+    ;   Sens == lien, propre(N), \+ particule_elidee(N)
+    ).
+nom_poursuivi_avant(Ts, genitif, Xs) :-
+    Xs = [t(S, I, _, _, _, _, _, _, _, _)|_], J is I - 1, jeton(Ts, S, J, P),
+    lie_au_nom(P, Xs).
+% « d’ », que l'analyseur range parfois en nom propre, est une particule, pas un nom
+particule_elidee(t(_, _, Fo, _, _, _, _, _, _, _)) :- apostrophe_droite(Fo, F), sub_atom(F, _, 1, 0, '\'').
+
+% W fait partie du même nom qu'un jeton de X : l'un dépend de l'autre par flat ou compound, ou les deux sont des parties
+% flat d'un même nom (« Lucius Cassius Dion » : Cassius et Dion dépendent de Lucius)
+lie_au_nom(W, Xs) :- member(X, Xs), meme_nom(W, X), !.
+meme_nom(t(S, I1, _, _, _, _, H1, R1, _, _), t(S, I2, _, _, _, _, H2, R2, _, _)) :-
+    rel_de_base(R1, B1), rel_de_base(R2, B2),
+    (   H1 == I2, lien_de_grappe(B1) -> true
+    ;   H2 == I1, lien_de_grappe(B2) -> true
+    ;   H1 == H2, B1 == flat, B2 == flat
+    ).
 
 % le référent porte déjà ce nom (R-J, ou une grappe de la grammaire)
 deja_nomme(Texte, Ents, E, K) :-
