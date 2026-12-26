@@ -327,3 +327,20 @@ Avec cette règle, wife, son, daughter, mother, femme, fils et mère écartent. 
 n'écartent pas, car leur premier sens est une activité, un dessin, une partie du corps ou une représentation. Un mot
 sans aucun sens connu n'est pas un nom de personne : choix validé, puisque dans ce cas la branche reste possible comme
 hypothèse. Cela ne produit jamais d'exclusion, seulement l'absence ou la présence d'une désignation supposée.
+
+## 12. Le sens dominant en français, et un défaut du lecteur (orchestrateur, 26/12)
+
+- **Synsets nominaux seulement.** Le test « nom de personne » ne lit que les synsets **nominaux** que WOLF associe au mot.
+  Le lecteur lisait aussi les synsets verbaux et adjectivaux : c'est un défaut à corriger. Il cause aussi le débordement
+  de pile sur « La porte de la maison de Noé. », présent depuis 13334b76. Ce défaut est **bloquant**, et un test de non-
+  régression le couvre.
+- **Rang en français.** Le rang d'un synset WOLF est son rang WordNet pour le mot de tête anglais du synset. Le premier
+  rang du mot français est le rang minimal parmi ses synsets nominaux. **Ex aequo** (549 mots, dont enfant, roi, maître,
+  modèle, sujet) : le mot est un nom de personne si **au moins un** des synsets de premier rang descend de person.n.01.
+  C'est la règle prudente du § 9 : dans le doute, pas de désignation par la branche (la jonction reste). Conséquence
+  déclarée : « modèle » et « sujet » écartent en français, alors que leurs équivalents anglais n'écartent pas.
+- **Instances.** On monte par les seules hyperonymies, comme au P-4 : une personne atteinte seulement par une instance ne
+  compte pas.
+- **Limite déclarée.** Queen et reine n'écartent pas si leur premier sens n'est pas une personne dans WordNet 3.0. On le
+  constate, et on ne le corrige pas par une liste.
+- Le vérificateur indépendant du terme (`tete_personne_reference.pl`, écrit par l'auteur de l'oracle) suit la même règle.
