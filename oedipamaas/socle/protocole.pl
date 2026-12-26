@@ -37,6 +37,9 @@
     docs/INTEGRATION_NOYAU.md, « L'expérience du lecteur ») : `lecture.experience` {nom, appliquee} (nom : « passe_narratif » ; appliquee : faux quand le genre requiert déjà l'ancrage,
     l'expérience étant alors ignorée avec mention) et `versions.reglages.experience` (« passe_narratif »), présents seulement quand la commande a reçu `--experience`, et ensemble (sur une ligne qui a une lecture : l'un sans l'autre est refusé ; `appliquee` vrai avec `ancrage` « requis » aussi). Une sortie produite
     avec cette option n'est pas la lecture par défaut et ne doit pas servir à l'entraînement de figure sans décision.
+    Additifs facultatifs de même nature (docs/FIGURATION_ET_MENTION.md ; `--figuration`, désactivée par défaut) : `versions.reglages.figuration`
+    (les règles, parmi f1 à f5, présentes seulement quand la commande a reçu l'option) et `lecture.figuration` (avec le diagnostic seulement : la
+    liste des requalifications {assertion, regle, avant, apres} ; exige `versions.reglages.figuration`).
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
     par document, `declarations` {titre, titre_texte?} (la déclaration de titre, rendue telle quelle ; `titre_texte` : le texte de genre titre
@@ -521,7 +524,7 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration], E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
@@ -541,6 +544,13 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, sens_en, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, index_perime, t_chaine, E).
 % experience : présent seulement si la commande a reçu --experience (expérience du lecteur, désactivée par défaut) ; le nom de l'expérience
 c_reglages(Ch, R, E) :- enfant(Ch, R, experience, t_vocabulaire_chaines(["passe_narratif"]), E).
+% figuration : présent seulement si la commande a reçu --figuration ; les règles demandées, sans doublon
+c_reglages(Ch, R, E) :- enfant(Ch, R, figuration, c_regles_figuration, E).
+c_regles_figuration(Ch, X, E) :-
+    (   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   t_liste_chaines_distinctes(Ch, X, E)
+    ;   t_liste(t_vocabulaire_chaines(["f1", "f2", "f3", "f4", "f5"]), Ch, X, E)
+    ).
 genre_ch(Ch, X, E) :- genres(Gs), t_vocabulaire(Gs, Ch, X, E).
 % le délai doux : transmis au noyau (échéance de satisfaire_lot/5), ou aucun (la baseline : interruption dure)
 c_delai_doux(Ch, X, E) :- t_vocabulaire_chaines(["noyau", "aucun"], Ch, X, E).
@@ -1195,7 +1205,10 @@ c_lecture(D, Ch, X, E) :-
     ;   noeud(D, raisonneur, "historique-t1t2") -> err(Ch, "la baseline n'a pas de lecture par genre", E)
     ;   \+ noeud(D, erreur, null) -> err(Ch, "une ligne en erreur n'a pas de lecture : rien n'y a été conclu", E)
     ;   noeud(D, figure, _) -> err(Ch, "un document sans description n'a pas de lecture : rien n'a été lu", E)
-    ;   objet(Ch, X, [genre, ancrage, strict, marqueurs_sans_portee], [experience], E)
+    ;   objet(Ch, X, [genre, ancrage, strict, marqueurs_sans_portee], [experience, figuration], E)
+    ;   enfant(Ch, X, figuration, t_liste(c_requalification), E)
+    ;   is_dict(X), noeud(X, figuration, _), \+ reglage_figuration(D),
+        sous(Ch, figuration, C), err(C, "lecture.figuration sans versions.reglages.figuration", E)
     ;   enfant(Ch, X, genre, t_vocabulaire_chaines(["cartel", "notice", "description", "savant", "inconnu"]), E)
     ;   enfant(Ch, X, ancrage, t_vocabulaire_chaines(["requis", "par_construction"]), E)
     ;   enfant(Ch, X, strict, t_bool, E)
@@ -1213,6 +1226,16 @@ c_lecture(D, Ch, X, E) :-
         sous(Ch, experience, C), err(C, "lecture.experience sans versions.reglages.experience : les deux sont présents ensemble ou absents ensemble", E)
     ;   is_dict(X), \+ noeud(X, experience, _), reglage_experience(D),
         sous(Ch, experience, C), err(C, "champ obligatoire absent : versions.reglages.experience est présent, lecture.experience l'est avec lui", E)
+    ).
+% versions.reglages.figuration est présent (la commande a reçu --figuration)
+reglage_figuration(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, figuration, _).
+% une requalification de la trace de figuration
+c_requalification(Ch, X, E) :-
+    (   objet(Ch, X, [assertion, regle, avant, apres], [], E)
+    ;   enfant(Ch, X, assertion, t_chaine, E)
+    ;   enfant(Ch, X, regle, t_vocabulaire_chaines(["f1", "f2", "f3", "f4", "f5"]), E)
+    ;   enfant(Ch, X, avant, t_chaine, E)
+    ;   enfant(Ch, X, apres, t_vocabulaire_chaines(["oeuvre", "mentionne", "nie_ou_cache", "suppose"]), E)
     ).
 % versions.reglages.experience est présent (la commande a reçu --experience)
 reglage_experience(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, experience, _).
