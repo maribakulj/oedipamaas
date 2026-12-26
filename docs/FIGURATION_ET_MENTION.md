@@ -43,8 +43,8 @@ perd seulement `represente` et passe à `non_ancre` (« le texte ne rattache pas
 la trace garde le motif `oeuvre`. Seul le lecteur de base pose `portee oeuvre`.
 
 Pourquoi (mesure du 26/12, `docs/mesures/FIGURATION_2512.md`) : en 1.4, F3 donnait `portee oeuvre` aux compléments
-d'une tête de l'œuvre (« Dessin à l'encre et crayon de couleur sur papier » : l'encre, le crayon, la couleur). L'atome
-`genre(T)` les acceptait alors comme genres de l'œuvre : 945 codes sont apparus sur 1 043 notices. F1 avait le même effet
+d'une tête de l'œuvre (« Dessin à l'encre et crayon de couleur sur papier » : la couleur ; l'encre et le papier sont
+déjà de l'œuvre par le lecteur de base). L'atome `genre(T)` les acceptait alors comme genres de l'œuvre : 945 codes sont apparus sur 1 043 notices. F1 avait le même effet
 (217 codes sur T-c5).
 
 Une règle fausse fait donc perdre un code juste (du rappel), jamais gagner un code faux. C'est pourquoi une classe
