@@ -35,6 +35,17 @@ d'une relation. Tous sont uniques dans le document.
 | `distinct(E1, E2)` | le texte dit que deux entités désignent deux référents différents (« un autre homme », « l'un… l'autre ») ; sans elle, deux entités non coréférentes ont une identité inconnue (docs/NOYAU.md, § 1) |
 | `incompris(P, Raison)` | passage non interprété ; `Raison` : un atome (`analyse_incertaine`, `hors_couverture`…) |
 | `saillance(E, principal)` | le référent `E` est donné par le texte pour le sujet de l'image : complément d'un pont (« depicts X », « Portrait de X »), ou dans la première phrase figurée de la description (ancrage version 2, `mondes.pl`) ; les autres référents figurés sont des composants |
+| `nombre_grammatical(E, N)` | désignation relationnelle : `singulier` ou `pluriel`, le trait Number de la tête d'une `relation/5` ; absent : nombre inconnu |
+| `determination(E, D)` | désignation relationnelle : la tête d'une `relation/5` a un déterminant défini (`defini`) ou un génitif possesseur (`genitif`) |
+| `quantification(E, Q)` | désignation relationnelle : la tête porte un numéral (`numeral`) ou est le complément d'une quantité (`partitif`) |
+| `modifieur_non_subsectif(E)` | désignation relationnelle : la tête porte un modifieur d'une classe fermée (adoptif, ancien, faux, « ex- »…) |
+| `coordonne(E)` | désignation relationnelle : le complément d'une `relation/5` est coordonné |
+| `nom_incomplet(A)` | désignation relationnelle : le nom du complément (assertion `nom/4` `A`) continue avant ou après |
+| `nom_sans_titre(A, Nom)` | désignation relationnelle : le nom de l'assertion `A` sans le titre de personne qui le commence ; l'assertion `nom/4` n'est pas changée |
+
+Les sept termes de la désignation relationnelle (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, §§ 7 et 8) sont des faits
+EN PLUS, sans qualificatif, que le lecteur n'écrit qu'avec l'option `designation_relationnelle(true)` (le chemin du noyau) :
+ils n'ajoutent ni ne retirent aucune assertion. Sans l'option (la compilation des libellés), la lecture est inchangée.
 
 Sur le chemin du noyau (chantier R, `docs/CHANTIER_R.md`, §§ 4.1 et 4.2 ; protocole 1.5), deux mécanismes posent ces portées sans changer la forme des assertions :
 l'**ancrage requis** (D0-b : pour les genres `cartel`, `notice`, `savant`, et `inconnu` en mode strict, une assertion garde `represente` seulement si le texte la
