@@ -18,7 +18,8 @@ Le moteur est un programme Prolog autonome. Il lui faut :
   « Base compilée » et « La chaîne de la base » ;
 - un **K**, la base de connaissances lexicales du noyau, compilé par `oedipamaas/k/construire.pl`.
 
-Toutes les commandes se lancent depuis la racine du dépôt.
+Toutes les commandes se lancent depuis la racine du dépôt, avec une locale UTF-8 (par exemple `export LANG=C.UTF-8`).
+Sans elle, SWI-Prolog s'arrête sur un argument accentué (« current locale cannot represent argv »).
 
 ### Le bon K
 
@@ -28,8 +29,12 @@ n'est pas le K de production. Celui-ci se construit depuis `oedipamaas/k/configs
 `jugements_complet.pl`. On y remplace chaque chemin de `/home/user/donnees` par celui des ressources locales :
 `chemins_ressource`, `empreinte_declaree`, `graines_fichier`, `wordnet_fichier`, `wordnet_autres_fichiers`,
 `wolf_fichier`, `dbnary_dossier` et `aat_zip`. Les ressources doivent être celles que déclare la configuration, aux
-empreintes déclarées. C'est vrai aussi des graines (`outils/k/graines_iconclass.pl`, sur la même base). Sinon le K est
-refusé. Puis :
+empreintes déclarées, sinon le K est refusé (INV-R2). **Limite : les graines.** La configuration déclare un fichier de
+graines précis (`graines.pl`, empreinte `483720be…`, 61 598 graines), tiré d'une base du 07/12. Ce fichier n'est pas dans
+le dépôt. `outils/k/graines_iconclass.pl` lancé sur une base actuelle en donne un autre (65 460 graines), que la
+validation refuse. Le K de production ne se reconstruit donc qu'avec ce fichier archivé, conservé dans les archives du
+projet. Sans lui, il n'est pas reconstructible depuis une base actuelle. Avec lui, la commande ci-dessous redonne à
+l'octet le `k.pl` de production. Puis :
 
 ```sh
 swipl --stack-limit=3g oedipamaas/k/construire.pl --reserver-pile --config CONFIGS/iconclass_04.pl --sortie K1
@@ -72,7 +77,8 @@ le mode opérationnel. Le détail est dans [docs/USAGES_SORTIE.md](docs/USAGES_S
 
 Chaque ligne est un document. Ses champs principaux sont décrits dans [docs/INTEGRATION_NOYAU.md](docs/INTEGRATION_NOYAU.md), § 3 :
 - `erreur`, `complet` et `interruption` : un document peut être interrompu par le délai (30 s par défaut) ; il
-  garde alors ce qu'il a calculé ;
+  garde alors ce qu'il a calculé. Au-delà de la garde dure (2 × délai + 5 000 ms), il est en erreur `delai_depasse`,
+  sans aucun code ;
 - `codes[]` : `notation`, `exploitabilite` (exploitable ou non, et pourquoi), `hypotheses`, `raisons_non_etablissement`,
   `compilation.statut` (la définition du libellé est-elle compilée en entier ?), `satisfaction.preuves[]` (le terme de
   preuve, l'avis du vérificateur) ;
@@ -100,8 +106,10 @@ Le genre (`titre`, `cartel`, `notice`, `description`, `savant`, `inconnu`) déci
   `inconnu` est lu **comme une description**. Avec `--strict`, il est lu comme un genre non descriptif : l'ancrage est
   requis. La ligne de sortie le dit dans `lecture` (`genre`, `ancrage`, `strict`). `--strict` ne change que le genre
   `inconnu`. Il évite de prendre pour figuré ce qu'un texte non descriptif mentionne seulement, mais il retire beaucoup
-  de codes justes : sur de vraies notices, environ 80 % des codes, sans gain de précision mesuré
-  ([docs/CHANTIER_R.md](docs/CHANTIER_R.md)). Une identification affirmée sans rattachement explicite à l'image est perdue. Pour un import de collection, déclarez le genre de chaque champ.
+  de codes justes. Dans la mesure du 20/12 sur de vraies notices, l'ancrage requis retirait environ 80 % de tous les
+  codes sans changer la précision, alors d'environ 3 % ([docs/CHANTIER_R.md](docs/CHANTIER_R.md)). Une identification
+  affirmée sans rattachement explicite à l'image est perdue. Pour un import de collection, déclarez le genre de chaque
+  document. Le genre vaut pour tout le document.
 - `titre` : le texte est le titre de l'œuvre. Il est rendu dans `declarations`, jamais lu comme une description.
 
 Les autres options sont listées par `swipl oedipamaas/socle/commande.pl --aide`. Elles comprennent `--budget`,
@@ -132,13 +140,12 @@ git clone https://github.com/iconclass/data iconclass-data
 oedipamaas-historique-0-2 base iconclass-data base/
 oedipamaas-historique-0-2 vecteurs base/ --revision <commit du modèle>
 oedipamaas-historique-0-2 coder base/ descriptions/ codes.jsonl --semantique paraphrase-multilingual-MiniLM-L12-v2
-oedipamaas-historique-0-2 expliquer base/ descriptions/exemple.json 11H(JEROME) --semantique paraphrase-multilingual-MiniLM-L12-v2
+oedipamaas-historique-0-2 expliquer base/ descriptions/exemple.json '11H(JEROME)' --semantique paraphrase-multilingual-MiniLM-L12-v2
 ```
 
 ## Sources et licences
 
-Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (ODC-By 1.0 pour
-`explicit.zip`, CC0 pour l'extraction SPARQL du Getty), Wikidata (CC0), SWI-Prolog (BSD-2). Les modèles d'UDPipe, nécessaires
+Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (ODC-By 1.0), Wikidata (CC0), SWI-Prolog (BSD-2). Les modèles d'UDPipe, nécessaires
 au moteur, sont sous CC BY-NC-SA 4.0, une licence non commerciale. Pour la baseline 0.2, des modèles de phrases sous licence Apache-2.0 ou MIT.
 
 Le dépôt est sous licence MIT, **sauf `tests/donnees_ci/`** : ces petits extraits de ressources (Iconclass, WordNet 3.0, WOLF, DBnary,
