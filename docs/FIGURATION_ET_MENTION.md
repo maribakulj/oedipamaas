@@ -38,7 +38,7 @@ contradiction, donc faire apparaître un code (relevé par l'implémenteur, 26/1
 des appuis positifs après une règle est inclus dans celui d'avant, et celui des appuis négatifs aussi : c'est
 l'invariant **I-RETRAIT**, vérifié par un test de propriété (§ 4). Un appui négatif peut disparaître sans que son
 assertion soit réécrite, quand son porteur perd sa présence (le noyau exige un porteur présent, `satisfaction.pl`,
-`present/2` : « a caption mentions that the hound does not bark » perd ensemble l'appui positif et l'appui négatif de
+`present/2` : « a caption mentions that the hound, a dog that barks, does not bark » perd ensemble l'appui positif et l'appui négatif de
 l'aboiement). Il en découle qu'aucun code ne gagne un appui positif qu'il n'avait pas. Un code peut seulement changer
 de statut si une contradiction se lève parce qu'un appui négatif a disparu et qu'un appui positif ancien survit : la
 mesure compte ces transitions, et toute transition depuis `contradictoire` est examinée une à une (§ 5). Ce qu'une règle reconnaît comme relevant de l'œuvre (F1, F3)
