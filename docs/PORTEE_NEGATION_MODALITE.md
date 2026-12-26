@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.7, 26/12, projet ; I et III implémentés sur branche, en revue)
+# La portée de la négation et de la modalité (spécification 0.8, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -179,8 +179,7 @@ suivra, comme à l'étape A.
 
 **III. L'œuvre sujet (option `oeuvre_sujet`).**
 - **La règle.** Elle vaut dans tous les genres, après l'ancrage. Elle porte sur le sujet actif (`nsubj`, pas
-  `nsubj:pass`) d'un verbe de `verbe_de_figuration/1`, sans destinataire (conditions de `sujet_d_une_figuration/2`),
-  qui a un objet. L'objet est ici un `obj`, un `xcomp` nominal (« représente à droite un lion »), ou, sous un verbe nié,
+  `nsubj:pass`) d'un verbe de `verbe_de_figuration/1` qui a un objet, sans condition de destinataire (0.7, ci-dessous). L'objet est ici un `obj`, un `xcomp` nominal (« représente à droite un lion »), ou, sous un verbe nié,
   un `obl:arg` introduit par « de ». Si la tête du sujet a un sens dans la classe `support_ou_representation` du K
   (celle de F1), n'est pas une personne nommée et **n'a aucun sens de personne** (`noun.person`, ce qui exclut
   « figure » et « model »), alors l'entité du sujet, son nom et ses propriétés non niées passent de `represente` à
@@ -209,9 +208,10 @@ suivra, comme à l'étape A.
 - **I-b ne touche aucune assertion de `polarite neg`.** Le noyau ne réfute que par une assertion `affirme` : écrire
   `non_affirme` sur une assertion niée retirerait une réfutation. Une assertion déjà niée garde donc sa modalité. C'est
   la règle de la figuration 1.5.
-- **I-e est une correction de la lecture de base**, comme le partitif : un titre n'est pas une propriété. La propriété
-  ou l'événement tiré du titre disparaît même quand il est nié (« saint » nié sur le personnage). Pour ces assertions,
-  I-REFUTATION ne s'applique pas, et la mesure compte les réfutations qui disparaissent.
+- **I-e ne touche pas une assertion niée (0.8).** La propriété ou l'événement tiré du titre disparaît quand il est
+  affirmé. Nié (« saint » nié sur le personnage), il reste, comme toute assertion niée sous I-b. La 0.6 l'exemptait
+  d'I-REFUTATION sans le soumettre à personne. Cette exemption est retirée (contre-vérification de la PR #154), et la
+  propriété d'inclusion des réfutations vaut donc pour I-e.
 - **Les classes grammaticales n'ont pas de provenance par entrée** (`mot_grammatical/3`). Leur déclaration
   (`classe_grammaticale/3`) suffit, et un commentaire du module renvoie à la présente spécification.
 - **Le chemin historique (0.7).** Les deux options ne valent que sur le chemin du noyau. Sur le chemin historique, elles
@@ -220,8 +220,10 @@ suivra, comme à l'étape A.
   l'aide de la commande le disent.
 - **Les tests.** Le test du partitif s'écrit sur ce qui se voit : le tableau n'est pas nié, et 48C514 est absent. Un
   cas dont la précondition ne tient pas (le code ne sort pas déjà sans l'option, comme « neither … nor ») est
-  déclaré « sans objet » et ne compte pas comme réussi. Les pertes déclarées (« but Saint Michael », mal analysé ;
-  « saint Georges n'est pas armé ») sont fixées par un test de la lecture actuelle.
+  déclaré « sans objet » et ne compte pas comme réussi. Une attente prescrite ne se modifie pas d'après une sortie observée (0.8). « … but Saint Michael » garde l'attente
+  prescrite, qui veut Michel présent. L'échec en anglais, dû à l'analyse, est une **limite déclarée**. Le test reste,
+  marqué « échec connu » (`fixme` de plunit) : il est visible dans le compte rendu et ne fige pas la lecture actuelle.
+  « Saint Georges n'est pas armé » est hors de I, et aucun test ne fige sa lecture.
 
 **La notice (question du coordinateur).** En notice, « Ce personnage est saint Georges » ne donne rien. C'est l'effet
 de l'ancrage v1 en vigueur. La décision Q-R2 (b) de la propriétaire, du 19/12, pose « portée `non_ancre` par défaut,
@@ -231,7 +233,14 @@ représentation, un cadre, « visible »…) vient de la lecture que l'orchestra
 La question de l'ancrage déictique (« ce personnage », « this figure ») n'a jamais été posée : elle reste ouverte. Y
 répondre demanderait une règle d'ancrage nouvelle. Celle-ci changerait la précision et le rappel des notices, et il
 faudrait dire quels noms sont déictiques (« cet artiste » ne l'est pas). Elle relève donc d'un arbitrage, et elle n'est
-pas implémentée ici. En revanche, l'asymétrie de « Le personnage représenté est saint Georges », proposé en anglais
+pas implémentée ici. Les options à soumettre à la propriétaire sont les suivantes.
+- (a) Garder l'ancrage v1. Un démonstratif n'ancre rien.
+- (b) Ancrer un groupe démonstratif dont la tête est un nom de figure, tiré d'une classe de la ressource : « ce
+  personnage », « this figure », mais pas « cet artiste ». La mesure, faite sur des notices, compterait les codes
+  ajoutés et leur justesse.
+- (c) Ne pas trancher avant la mesure de (b) sous une option désactivée.
+
+L'orchestrateur recommande (c). En revanche, l'asymétrie de « Le personnage représenté est saint Georges », proposé en anglais
 mais pas en français, est une perte, et I-a la corrige.
 
 **Tests prescrits.** Ils sont écrits par un autre agent que l'implémenteur, sur des phrases construites, en français et
@@ -302,6 +311,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.8 (26/12, contre-vérification de la PR #154) : exemption de I-e retirée ; « but Saint Michael » garde l'attente prescrite (échec connu, déclaré) ; renvoi au destinataire aligné.
 - 0.7 (26/12, implémentation) : III sans condition de destinataire ; exclusions et conditions de I-a lues sur tout le groupe ; aucun champ de protocole nouveau pour le chemin historique.
 - 0.6 (26/12, implémentation) : marques de l'attribut sur tout le groupe ; destinataire limité à `obl:arg` pour III ; I-b ne touche pas les assertions niées ; I-e correction de la lecture de base ; classes sans provenance par entrée ; options sans effet sur le chemin historique ; tests sans objet déclarés.
 - 0.5 (26/12, seconde relecture) : I-b défini par ses classes (« no longer » compris), adverbes autres que de lieu admis ; entités multiples du groupe ; polarité jamais changée ; conjoint de « mais » ; partitif nié déclaré correction de la lecture de base, sans I-REFUTATION pour ce sujet ; « figure » en français, perte déclarée ; propriétés avec ajouts attendus ; K de production pour les tests.
