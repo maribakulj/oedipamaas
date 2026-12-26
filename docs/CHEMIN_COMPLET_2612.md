@@ -1,4 +1,4 @@
-# Un chemin complet vers un code fiable : première étape (26/12/2026, v0.1)
+# Un chemin complet vers un code fiable : première étape (26/12/2026, v0.2, après la revue de la PR #152)
 
 Chantier principal décidé par la propriétaire le 26/12 (réorganisation acceptée) : un chemin complet, d'une description réelle
 en français ou en anglais à un code Iconclass publiable, sur un périmètre étroit, avec son passage justificatif. Cette étape
@@ -7,7 +7,7 @@ existantes. Rien n'est activé en production, aucune famille n'est approuvée.
 
 Les arbitrages des 25 et 26/12 restent en vigueur (seuils J1, J2, V1 ; pas de clôture arbitraire ; hors ligne, sans LLM ;
 moteur généraliste). L'audit externe du 26/12 est une source d'idées ; ses constats repris ici ont été reproduits par le
-projet (`verif_audit_astra_2612/VERIFICATION_AUDIT_ASTRA.md`, fichiers privés).
+projet (vérification de l'audit externe du 26/12, fichiers privés).
 
 Données, scripts et sorties : `/mnt/project-files/chemin_2612/` (privé). Ce document ne contient aucun texte de notice.
 
@@ -23,9 +23,12 @@ Données, scripts et sorties : `/mnt/project-files/chemin_2612/` (privé). Ce do
 | exécution | `commande_parallele.pl`, 3 fils, délai 30 s (`chemin_2612/lancer.sh`) |
 
 **Rejeu.** Les 400 textes T-c5 et les 300 notices réelles de la mesure du pivot 0.2.2 (déjà consommées) ont été rejoués sur
-C0. Sur T-c5, les 400 documents sont complets dans les deux passes ; les codes, statuts, classes et preuves sont identiques,
-à un champ de minutage près (`complet_diagnostic` d'un code). Sur les notices, 287 documents sont complets dans les deux
-passes, avec la même identité, à deux champs de minutage près. Les documents interrompus dépendent du temps (13 sur 300).
+C0. Sur les documents complets des deux côtés, les ensembles de codes, les statuts, les classes et les preuves sont
+identiques. **Les conditions nécessaires ne le sont pas toujours** : sur T-c5 (400 documents), 30 codes d'un document passent de
+`necessaire: true, calculee` à `null, interrompue` sur C0, avec `complet_diagnostic` ; sur les notices (287 documents complets
+des deux côtés), 63 codes de 2 documents font de même. L'écart vient du délai, il touche le diagnostic des conditions
+nécessaires et non la décision, mais le rejeu n'est pas déterministe à l'octet. Les documents interrompus dépendent aussi
+du temps (13 sur 300 sur C0). Comparaison : `chemin_2612/rejeu/` (script et résultat).
 Les sorties de C0 se réconcilient avec leurs manifestes (documents, statuts, sha256).
 
 **Écart connu.** Le K de production refait le 26/12 (`k_production_2612/passe1`, k.pl 813f0ca2…) n'a pas la même empreinte que
@@ -117,6 +120,10 @@ et son statut. Elles se lisent séparément et ne se fondent jamais en un seul v
 
 - **Établie par :**
   - une famille de constructions justifiée pour ce **schéma exact**, dans cette langue (§ 3.4) ;
+  - **toutes les versions linguistiques présentes du libellé établissent le code** (VER-26, option A conservatoire, en vigueur ;
+    `docs/ARCHITECTURE_MULTILINGUE.md`, § 2) : une version qui ne l'établit pas, y compris une version non formalisée, donne
+    `non_justifiee` avec la raison `version_non_etablie(Langue)`. L'option C de VER-26 (fidélité déclarée par version) la
+    remplacera quand elle sera spécifiée ;
   - des liens lexicaux attestés, ou permis par une clôture qualifiée dans un périmètre explicite (arbitrage du 26/12, § 3) ;
   - une couverture garantie des lectures en jeu.
 - **Statuts :** `justifiee`, `non_justifiee` (avec la liste des raisons : famille, compilation partielle, renforcée, liens non
@@ -134,8 +141,12 @@ et son statut. Elles se lisent séparément et ne se fondent jamais en un seul v
 - **Statuts :** `autorisee`, `refusee` (avec sa raison), `non_evaluee`. Une politique inconnue, ou dont les versions ne
   concordent pas, donne `non_evaluee`.
 - **Étiquette publiée,** calculée à partir des trois décisions, jamais saisie à la main :
-  - `prouve` seulement si D-1 = `etablie`, D-2 = `justifiee` et D-3 = `autorisee` ;
+  - `prouve` seulement si D-1 = `etablie`, D-2 = `justifiee` (toutes versions comprises, VER-26) et D-3 = `autorisee` ;
   - une autre étiquette pour un code sous hypothèse, si la propriétaire l'admet (§ 5).
+- **Rapport avec « certifié ».** Les jalons QC-4 (J1, J2, V1) portent sur des **codes certifiés**. Aujourd'hui un code est
+  certifié quand son statut est `etabli`, et un code conditionnel est `exploitable: false`. Cette spécification ne change pas
+  ce sens : `prouve` correspond à « certifié ». Savoir si un code publié sous hypothèse compterait dans les jalons est une
+  question ouverte, posée à la propriétaire au § 5.
 
 ### 3.4 Invariants (à tester indépendamment)
 
@@ -158,7 +169,8 @@ et son statut. Elles se lisent séparément et ne se fondent jamais en un seul v
   Elle abstrait seulement les mots. F1 compilée est sûre pour l'instant, car ses requêtes n'ont qu'un atome. Elle ne le serait
   plus dès que le compilateur produirait des conjonctions (PR 142, `complement/3`). D'où cet ordre : signature d'abord,
   justification ensuite.
-- **I-6. Pas de justification avant la lecture.** Aucune famille n'est justifiée avant la correction de l'identité niée et de
+- **I-6. Pas de justification avant la lecture** (choix de ce fil et du coordinateur, réversible ; ce n'est pas un critère
+  décidé par la propriétaire). Aucune famille n'est justifiée avant la correction de l'identité niée et de
   la confusion œuvre/figure (fil « Distinguer figuré et simplement mentionné »). 48C514 relève de F2 : la justifier
   aujourd'hui certifierait un faux connu.
 
@@ -181,7 +193,10 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
   - en français, le sens non attesté du mot partagé ;
   - et des corrections de lecture : D1, D2, T1, T2.
 - **Volume (C0) :** en anglais, 146 codes sur 100 textes T-c5 et 774 sur 195 notices. En français, 508 sur 300 et 101 sur
-  92 notices.
+  92 notices. Ces volumes comptent quelques requêtes hors du schéma F1 ; au seul atome `type`, il reste 145 et 766 en anglais,
+  469 et 97 en français.
+- **Le français exige un obstacle de plus.** Sans admettre aussi le sens non attesté du mot partagé (`LEX_SENS_COMMUN`, une
+  connaissance non attestée), la cellule française ne garde que 15 codes sur T-c5 et 0 sur les notices.
 - **Justesse :**
   - aujourd'hui : 68 % et 61 % sur T-c5, 31 % et 48 % sur notices ;
   - projection : si D1, D2, T1 et T2 étaient corrigés sans perte, environ 84-85 % sur T-c5 (comptes bruts, très petits
@@ -192,8 +207,10 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
   - l'héritage des ancêtres ;
   - la négation et la mention (PR 139, fil figuration) ;
   - la signature des familles (ce fil) ;
-  - et, pour S1, soit une clôture qualifiée dans un périmètre (option A du 26/12), soit la question du § 5.
-- **J1 :** le volume suffirait en anglais (couverture 90 % des notices complètes). La justesse manque.
+  - et, pour S1, soit une clôture qualifiée dans un périmètre (option A de l'arbitrage de clôture du 26/12, CLO-26), soit la
+    question du § 5.
+- **J1 :** en anglais, le nombre de codes par notice serait suffisant (couverture 90 % des notices complètes) si la justesse
+  atteignait le seuil ; elle ne l'atteint pas. Le rappel de J1 (10 %) n'est pas évalué ici.
 
 ### P-2. Personnage désigné par son nom, en français et en anglais
 
@@ -215,8 +232,12 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
 
 ### P-3. P-1 et P-2 réunis, une seule politique
 
-- **Volume :** c'est la seule réunion qui approche les volumes de J1 en anglais.
+- **Volume :** en anglais, 165 codes sur T-c5 et 866 sur 178 des 195 notices ; en français, 62 et 7, ou 555 et 108 si l'on
+  admet aussi le sens du mot partagé. P-2 ajoute surtout de la justesse démontrable, peu de volume.
 - **Mesure :** elle se fait sur notices neuves, une fois P-1 et P-2 corrigés séparément.
+
+**Précision d'ensemble** de toutes les preuves acceptées, tous obstacles levés (levier « tout » sur T-c5) : 8,0 % en anglais et
+6,2 % en français. C'est la mesure défavorable de référence.
 
 **Sans voie :**
 - le sens en contexte (`SENS_CONTEXTE`) : 3-7 % de justes ;
@@ -226,34 +247,58 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
 Le rappel dépend surtout des définitions : 59 des 130 oublis E11 viennent d'abord de la compilation. C'est le chantier des
 rôles, mesuré par le banc.
 
-## 5. Question pour la propriétaire (non tranchée)
+## 5. Questions pour la propriétaire (non tranchées)
 
-Un code qui dépend encore d'une hypothèse de sens, mais dont la fiabilité est mesurée au seuil convenu, peut-il être publié
-sous une étiquette distincte de « prouvé » ?
+**Q-P1.** Un code qui dépend encore d'une hypothèse de sens, mais dont la fiabilité est mesurée au seuil convenu, peut-il être
+publié sous une étiquette distincte de « prouvé » ? Dans les trois options, D-1 reste `conditionnelle` avec ses hypothèses
+listées, et rien n'est jamais présenté comme prouvé. Une condition commune est proposée : D-2 = `justifiee` reste exigée
+(famille justifiée pour le schéma exact, définition compilée en entier, VER-26, plafond F-28). Sans elle, « sous hypothèse »
+couvrirait aussi les définitions partielles, qui portent 78 à 84 % des codes.
 
-- **A. Non.**
-  - Ce qui est publié : seuls les codes sans hypothèse (D-1 `etablie`).
-  - Conséquence : d'après l'étude de clôture, 0 code en français et au plus 7 en anglais sur 400 textes, tant que l'inventaire
-    des sens n'est pas clos dans un périmètre qualifié. J1 n'est pas en vue.
-- **B. Oui, pour toute hypothèse.**
-  - Étiquette : « qualifié sous hypothèse ». D-1 reste `conditionnelle` et les hypothèses sont listées.
-  - Conditions : D-3 n'autorise que sur une mesure au seuil du jalon, par langue, genre et schéma. L'autorisation est révocable.
-  - Conséquence : la garantie devient statistique pour ces codes. Elle s'étendrait aussi au sens choisi en contexte, dont la
-    justesse est de 3 à 7 %.
-- **C. Oui, seulement pour des natures d'hypothèse nommées.**
-  - Natures admises : l'inventaire du mot égal et la désignation. Jamais un sens choisi en contexte, jamais une connaissance
-    non attestée.
-  - Seuils : niveau B pour J1 et J2, niveau A pour V1.
-  - Étiquette : la même que B, avec la nature de l'hypothèse.
-  - Conséquence : P-1 et P-2 deviennent publiables le jour où leur mesure atteint le seuil. Rien n'est publiable avant.
+Volumes de C0, verrou de famille supposé levé, codes compilés et complets (T-c5 / notices) :
 
-**Avis :** C. L'objectif de V1 est déjà une borne mesurée, de nature empirique. C borne cet usage aux hypothèses dont l'erreur
-est observable et corrigeable. Il garde « prouvé » pour la seule dérivation sans hypothèse.
+- **A. Non : seuls les codes sans hypothèse.**
+  - Aujourd'hui : **0 code**, dans les deux langues.
+  - Inventaire clos dans le périmètre de l'étude de clôture (P1) : **0 en français**. En anglais, au plus 7 codes sur les
+    400 textes, qui viennent de mots anglais à un seul synset et non de P1 ; « au plus » n'est pas démontré (erratum).
+  - Autre voie, sans clôture : les preuves par identité (option B de CLO-26), 647 codes en borne supérieure, justes à 61-68 %,
+    au prix d'une modification du noyau.
+  - A est sûr mais presque vide.
+- **B. Oui, pour toute nature d'hypothèse, strate par strate.**
+  - D-3 n'autorise qu'une strate (langue, genre, schéma, nature d'hypothèse) dont la mesure passe le seuil.
+  - Une population juste à 3-7 %, comme le sens choisi en contexte, **ne passerait pas le seuil**. Elle ne passerait que diluée
+    dans une strate qui mêlerait les natures d'hypothèse ; il faut donc que la nature fasse partie de la strate.
+  - Aujourd'hui, aucune strate ne passe : la meilleure est à 61-68 % sur T-c5 et à 31-48 % sur notices.
+- **C. Oui, seulement pour l'inventaire du mot égal et la désignation.**
+  - Jamais un sens choisi en contexte, jamais une connaissance non attestée.
+  - Anglais : P-1 et P-2 donnent 165 codes sur T-c5 et 866 sur notices, justes à 67 % sur T-c5. Publiables seulement le jour où
+    leur mesure atteindra le seuil.
+  - Français : **C laisse P-1 hors publication.** Le mot partagé y a un sens non attesté, que C exclut. Il reste 62 codes sur T-c5
+    et 7 sur notices (surtout P-2). Avec un inventaire clos, l'hypothèse d'inventaire tombe, mais le sens non attesté reste.
+
+**Q-P2.** Faut-il admettre aussi, en français, le sens non attesté du mot que partagent le texte et le libellé ? Cela
+élargit C : il y aurait alors 555 codes sur T-c5 et 108 sur notices, justes à 61 % sur T-c5 (30 justes, 20 faux bruts). C'est
+une connaissance lexicale non attestée, donc une question de principe (attestation du 24/12).
+
+**Q-P3.** Un code publié sous hypothèse compterait-il dans les jalons J1, J2 et V1, qui portent sur des codes certifiés ?
+  - **Non :** les jalons restent sur les codes prouvés, et les codes sous hypothèse sont comptés à part.
+  - **Oui :** au même niveau de précision que le jalon (B pour J1 et J2, A pour V1). L'objet des jalons change alors.
+
+Cette décision revient à la propriétaire ; ce fil ne propose pas de réponse.
+
+**Avis, réexaminé après la revue.** Pour Q-P1, C reste l'option la plus prudente, puisqu'elle limite l'usage aux hypothèses
+dont l'erreur s'observe et se corrige. Mais il faut le dire nettement : en français, C ne débloque presque rien sans Q-P2, et
+dans les deux langues aucune strate n'atteint aujourd'hui le seuil. B, strate par strate, n'est pas moins sûre que C ; elle
+est seulement plus large. Aucune des trois options ne produit de code publiable avant que les corrections du § 4 portent la
+justesse au seuil. La question peut donc attendre la première remesure de P-1 et P-2.
 
 ## 6. Suite de ce fil
 
-- **Implémenter sur branche** I-3, I-5 et le témoin exposé (§ 3.1), avec des tests indépendants et une revue Opus ciblée
-  (sortie et codage : modification critique).
+- **Implémentation de I-3, I-5 et du témoin exposé (§ 3.1)** : faite sur une branche locale, hors de cette PR. Sur T-c5, la sortie
+  est identique à celle de C0 une fois retirés les champs ajoutés. Restent l'adaptation de 23 tests existants au protocole 1.9,
+  des tests indépendants et une revue Opus ciblée (sortie et codage : modification critique). Elle sera proposée dans une PR
+  à part.
 - **Ne pas justifier de famille** avant I-5 et I-6.
-- **Remesurer P-1 et P-2 sur C0,** puis sur notices neuves, à chaque correction des fils dont ils dépendent.
+- **Remesurer P-1 et P-2 sur C0,** puis sur notices neuves, à chaque correction des fils dont ils dépendent. Ajouter la série
+  commune de cas opposés comme contrôle de non-régression, jamais comme mesure de justesse.
 - **Diagnostic par substitution** (fil du banc) sur les faux des deux cellules.
