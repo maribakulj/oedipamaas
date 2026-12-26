@@ -207,9 +207,10 @@ usage(Texte) :-
                        requiert déjà l'ancrage (cartel, notice, savant, inconnu strict). Quand elle est demandée, chaque ligne dit `lecture.experience` et
                        versions.reglages.experience. Sans l'option, la sortie ne change pas
   --figuration REGLES  les règles de docs/FIGURATION_ET_MENTION.md, séparées par des virgules, parmi f1 à f5 ; DÉSACTIVÉE par défaut (le noyau
-                       seulement). Elle requalifie (portee oeuvre ou source, modalite non_affirme) ce que le texte ne pose pas comme figuré. Quand elle
-                       est demandée, chaque ligne dit versions.reglages.figuration, et, avec le diagnostic, lecture.figuration (la trace). Sans
-                       l'option, la sortie ne change pas
+                       seulement). Elle retire l'appui de ce que le texte ne pose pas comme figuré, par trois réécritures seulement : portee
+                       represente en source, portee represente en non_ancre, modalite affirme en non_affirme ; une assertion niée
+                       (polarite neg) n'est pas réécrite. Quand elle est demandée, chaque ligne dit versions.reglages.figuration, et,
+                       avec le diagnostic, lecture.figuration (la trace). Sans l'option, la sortie ne change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
@@ -1064,7 +1065,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
                               connaissances_commun, connaissances_en, connaissances_fr, figuration]), Dx = Dir
-                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique]), Dx = DirK ),
+                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     directory_file_path(Base, 'requetes_index.pl', Rq),
@@ -1774,7 +1775,9 @@ versions(Base, _{moteur: Vm, base: Vb, analyseur: Va, regles: Vr}) :-
     ;   Va = "non configuré"
     ),
     module_property(oedipamaas, file(F)), file_directory_name(F, Dir),
-    findall(C, ( member(X, [assertions, conllu, interpretation, raisonnement, noms_propres, udpipe, oedipamaas, arbre, notation, mondes]),
-                 atom_concat(X, '.pl', Fx), directory_file_path(Dir, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
+    file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
+    findall(C, ( ( member(X, [assertions, conllu, interpretation, raisonnement, noms_propres, udpipe, oedipamaas, arbre, notation, mondes]), Dx = Dir
+                 ; member(X, [lecture_lexique]), Dx = DirK ),         % les mots que le lecteur consulte (LEXIQUE_LECTURE.md, § 3)
+                 atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     string_concat("sha256:", H, Vr).
