@@ -164,6 +164,24 @@ préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture
 - **Ce que cela ne dit pas.** Ces textes ont servi au diagnostic du défaut : ce n'est pas une qualification. Celle-ci
   demande des notices neuves, avec un critère préinscrit.
 
+## Qualification préinscrite de F2 + F3 + F4 en 1.5 (écrite le 26/12, avant toute exécution)
+
+- **Textes.** Le corpus de la campagne B, moins les 241 textes de la PR #132 et les 1 200 des mesures ci-dessus. On prend
+  les 896 textes français qui restent et 300 textes anglais tirés au hasard (graine 20261227). Le tirage ne regarde
+  aucune sortie. Volume attendu, d'après la mesure précédente : environ 25 retraits jugeables dans la meilleure case en
+  français et 35 en anglais, assez pour C3.
+- **Code.** Celui de main au moment de l'exécution, avec la 1.5 : la PR qui la porte doit être fusionnée. Les deux bras
+  tournent sur le même code, la même base et le même K, l'un sans l'option, l'autre avec `--figuration f2,f3,f4`.
+  Seuls comptent les codes du premier rang (mode opérationnel, arbitrage du 26/12, point 6).
+- **Jugements.** Même plan qu'en préinscription : recensement des retraits de la meilleure case, 60 témoins en
+  français et 40 en anglais (même graine), recensement des ajouts de la case. Deux annotateurs à l'aveugle, puis une
+  adjudication, avec la même feuille. **Jugements par modèle.** La convention du portrait « en buste » reste ouverte :
+  les deux variantes seront calculées.
+- **Critère.** C1 à C5, tels qu'en préinscription, avec C2 en poids. On ajoute **C6** : aucune transition depuis
+  `contradictoire`, ou bien chacune est examinée et expliquée avant tout verdict.
+- **Décision.** Si C1 à C6 tiennent, les trois règles sont qualifiées. Leur activation par défaut fait l'objet d'une PR
+  à part. Sinon, elles restent désactivées.
+
 ## Archives
 
 `/mnt/project-files/figuration_2512/` (privé) : `figuration_mesure_2512.tar.xz` (sorties des sept exécutions,
