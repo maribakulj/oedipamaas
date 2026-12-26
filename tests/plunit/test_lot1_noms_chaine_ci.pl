@@ -17,6 +17,20 @@
     union, comme avant le renforcement ; une incohérence y est une erreur). Il ne change que les classes et les genres coordonnés ; la forme conjonctive elle-même
     est l'objet de tests/plunit/test_coord_classes_spec.pl. L'état figé « avant » n'est pas modifié.
 
+    GROUPES RÉELS (26/12, correction C2 de la revue ciblée v0.6). La vue en union est recalculée par le moteur : elle ne montre plus les listes de noms des
+    groupes réellement exigés d'une définition coordonnée (une coordination qui viderait ces listes la laisserait verte). verifier_groupes/5 applique donc la
+    MÊME propriété (controle_listes_d2:verifier_definition/5) à chaque groupe exigé de la définition réelle, sans appeler aucun accesseur du moteur et quelle que
+    soit la forme (union ou conjonction). La preuve (§ 1, « La condition suffisante » : Q_u = H ∨ X1 ∨ … ∨ Xn devient H ∨ (∃X1 ∧ … ∧ ∃Xn), et sous A16
+    H ∨ ⋁j ⋀i ∃Xi) ne fait que regrouper les alternatives ; elle n'en change aucune et n'en perd aucune. L'unité comparée est donc l'alternative :
+      - chaque alternative de chaque groupe d'après correspond à une alternative d'avant qui vérifie la propriété (même squelette ; I-D2-1 à I-D2-4) ;
+      - chaque alternative d'avant se retrouve ainsi dans au moins un groupe d'après ;
+      - aucun groupe n'est vide.
+    LIMITES : la répartition des alternatives entre les groupes (la forme) n'est pas contrôlée ici (test_coord_classes_spec.pl) ; l'appariement se fait sans
+    position : deux alternatives de même squelette qui échangeraient leurs listes ne seraient pas vues ici (la vue en union les voit, position par position,
+    hors des groupes coordonnés).
+    L'unité « controle_groupes » (définitions construites à la main et tirées au hasard) ne demande pas la base : elle tourne toujours. Graine du générateur :
+    fixée (20261226), plus une graine variable OEDIPAMAAS_GRAINE_LOT1 (7 par défaut), écrite sur la sortie d'erreur.
+
     PRÉREQUIS (comme tests/plunit/test_inv_nec_chaine_ci.pl). OEDIPAMAAS_CI_CHAINE=1 : la chaîne est voulue ; un prérequis absent est alors un ÉCHEC
     (OEDIPAMAAS_CI_BASE : la base de la CI). Sans OEDIPAMAAS_CI_CHAINE=1, le niveau est SAUTÉ, avec un message sur la sortie d'erreur (jamais en silence). Le nom
     de ce fichier contient « chaine_ci » : le job « chaîne complète sur extraits » de .github/workflows/tests.yml le lance.
@@ -70,6 +84,132 @@ calculer_les_deux_etats :-
 resultat(Mod, N, L, R) :-
     (   catch(Mod:definition(N, L, D), E, ( R = erreur(E) )) -> ( var(R) -> R = def(D) ; true ) ; R = aucune ).
 
+% --- la propriété du lot D2 sur les groupes réellement exigés (voir l'en-tête, « GROUPES RÉELS ») --------------------------------------------------------------
+% verifier_groupes(+N, +L, +DefAvant, +DefApres, -Violations) : DefApres est la définition telle que le moteur la rend, non relue
+verifier_groupes(N, L, def(T1, E1, _, _, _), def(T2, E2, _, _, _), Vs) :-
+    findall(v(groupe_vide_ou_mal_forme, N, L, G), ( member(G, E2), G \= un_de([_|_]) ), Vg),
+    alternatives_des_groupes(E1, A1s), alternatives_des_groupes(E2, A2s0), sort(A2s0, A2s),
+    findall(v(alternative_apres_sans_origine, N, L, A2-Causes),
+            ( member(A2, A2s), \+ ( member(A1, A1s), ecarts(N, L, T1-A1, T2-A2, []) ),
+              findall(C, ( member(A1, A1s), ecarts(N, L, T1-A1, T2-A2, Cs), \+ memberchk(v(squelette, _, _, _), Cs), member(v(C, _, _, _), Cs) ), Cs0),
+              sort(Cs0, Causes) ),
+            Va),
+    findall(v(alternative_avant_perdue, N, L, A1),
+            ( member(A1, A1s), \+ ( member(A2, A2s), ecarts(N, L, T1-A1, T2-A2, []) ) ),
+            Vp),
+    append([Vg, Va, Vp], Vs).
+alternatives_des_groupes(Exige, As) :- findall(A, ( member(un_de(Alts), Exige), member(A, Alts) ), As).
+% la propriété du test d'origine (le vérificateur du lot), appliquée à une alternative d'avant et une alternative d'après
+ecarts(N, L, T1-A1, T2-A2, Vs) :-
+    controle_listes_d2:verifier_definition(N, L, def(T1, [un_de([A1])], [], [], []), def(T2, [un_de([A2])], [], [], []), Vs).
+
+% la mutation de la revue (toute liste de noms vidée), et le choix d'un groupe où l'appliquer
+vider_les_listes(T, T) :- var(T), !.
+vider_les_listes(nom(Ks), nom([])) :- is_list(Ks), !.
+vider_les_listes(T, T1) :- compound(T), !, T =.. [F|As], maplist(vider_les_listes, As, As1), T1 =.. [F|As1].
+vider_les_listes(T, T).
+nom_non_vide(G) :- sub_term(S, G), compound(S), S = nom([_|_]), !.
+% remplacer_groupe(?I, +Exige, ?Ancien, ?Nouveau, ?Exige1) : Exige1 est Exige où le I-ième groupe Ancien devient Nouveau
+remplacer_groupe(I, Exige, Ancien, Nouveau, Exige1) :- nth1(I, Exige, Ancien, Reste), nth1(I, Exige1, Nouveau, Reste).
+
+% --- contrôle du contrôle : définitions construites à la main (la base n'est pas nécessaire) -----------------------------------------------------------------
+:- begin_tests(controle_groupes).
+
+classe(Groupes, def(classe, Groupes, [], [], [])).
+exemple_avant(D) :- classe([un_de([[nom(['MARY'])], [mot(unicorn)], [mot(dove), nom(['PETER', 'PIERRE'])]])], D).
+exemple_conjonction(D) :- classe([un_de([[nom(['MARY'])]]), un_de([[mot(unicorn)]]), un_de([[mot(dove), nom(['PETER', 'PIERRE'])]])], D).
+causes(Avant, Apres, Noms) :- verifier_groupes('00T', en, Avant, Apres, Vs), findall(C, member(v(C, _, _, _), Vs), Cs), sort(Cs, Noms).
+
+test(positif_union_inchangee) :- exemple_avant(A), causes(A, A, Cs), assertion(Cs == []).
+test(positif_conjonction) :- exemple_avant(A), exemple_conjonction(P), causes(A, P, Cs), assertion(Cs == []).
+
+test(negatif_liste_videe_dans_un_groupe_coordonne) :-
+    exemple_avant(A), classe([un_de([[nom([])]]), un_de([[mot(unicorn)]]), un_de([[mot(dove), nom(['PETER', 'PIERRE'])]])], P),
+    verifier_groupes('00T', en, A, P, Vs),
+    assertion(memberchk(v(alternative_apres_sans_origine, '00T', en, [nom([])]-['I-D2-3', 'I-D2-4']), Vs)),
+    assertion(memberchk(v(alternative_avant_perdue, '00T', en, [nom(['MARY'])]), Vs)).
+test(negatif_cle_ajoutee) :-
+    exemple_avant(A), classe([un_de([[nom(['MARY', 'ANNE'])]]), un_de([[mot(unicorn)]]), un_de([[mot(dove), nom(['PETER', 'PIERRE'])]])], P),
+    causes(A, P, Cs), assertion(Cs \== []).
+test(negatif_liste_de_classe_reduite) :-
+    exemple_avant(A), classe([un_de([[nom(['MARY'])]]), un_de([[mot(unicorn)]]), un_de([[mot(dove), nom(['PETER'])]])], P),
+    causes(A, P, Cs), assertion(Cs \== []).
+test(negatif_alternative_perdue) :-
+    exemple_avant(A), classe([un_de([[nom(['MARY'])]]), un_de([[mot(unicorn)]])], P),
+    causes(A, P, Cs), assertion(Cs == [alternative_avant_perdue]).
+test(negatif_groupe_vide) :-
+    exemple_avant(A), exemple_conjonction(def(T, E, C, Ct, Ms)), append(E, [un_de([])], E1),
+    causes(A, def(T, E1, C, Ct, Ms), Cs), assertion(Cs == [groupe_vide_ou_mal_forme]).
+test(negatif_cle_du_nom_de_notation_retiree) :-
+    A = def(individu, [un_de([[nom(['NERO', 'CHRIST'])]])], [], [], []), P = def(individu, [un_de([[nom(['CHRIST'])]])], [], [], []),
+    verifier_groupes('98B(NERO)', en, A, P, Vs),
+    assertion(( member(v(alternative_apres_sans_origine, _, _, _-Causes), Vs), memberchk('I-D2-2', Causes) )).
+
+% limites : un retrait légitime du lot D2 ; une liste déjà vide avant ; une alternative répétée dans plusieurs groupes (forme conjonctive d'A16) ;
+% une définition sans liste
+test(limite_retrait_du_lot_sur_un_individu) :-
+    A = def(individu, [un_de([[nom(['NERO', 'CHRIST'])]])], [], [], []), P = def(individu, [un_de([[nom(['NERO'])]])], [], [], []),
+    verifier_groupes('98B(NERO)', en, A, P, Vs), assertion(Vs == []).
+test(limite_liste_vide_avant_et_apres) :-
+    classe([un_de([[nom([])], [mot(dove)]])], A), classe([un_de([[nom([])]]), un_de([[mot(dove)]])], P), causes(A, P, Cs), assertion(Cs == []).
+test(limite_alternative_dans_plusieurs_groupes) :-
+    classe([un_de([[mot(a)], [mot(b)], [nom(['X'])], [mot(d)]])], A),                                                    % (a et b) ou (X et d)
+    classe([un_de([[mot(a)], [nom(['X'])]]), un_de([[mot(a)], [mot(d)]]), un_de([[mot(b)], [nom(['X'])]]), un_de([[mot(b)], [mot(d)]])], P),
+    causes(A, P, Cs), assertion(Cs == []).
+test(limite_definition_sans_liste) :-
+    classe([un_de([[mot(a)], [mot(b)]])], A), classe([un_de([[mot(a)]]), un_de([[mot(b)]])], P), causes(A, P, Cs), assertion(Cs == []).
+
+% générateur : une union d'alternatives (listes disjointes d'une alternative à l'autre) et une forme conjonctive tirée au hasard (disjonction de
+% conjonctions, plus des alternatives juxtaposées) sont acceptées ; toute mutation d'une liste, ou la perte d'une alternative, est refusée
+graine_variable(G) :- ( getenv('OEDIPAMAAS_GRAINE_LOT1', A), atom_number(A, G0), integer(G0) -> G = G0 ; G = 7 ).
+test(generateur_formes_et_mutations, [forall(member(Source, [fixe, variable]))]) :-
+    ( Source == fixe -> Graine = 20261226 ; graine_variable(Graine) ),
+    format(user_error, "test_lot1_noms_chaine_ci : générateur des groupes, graine ~w ~w (OEDIPAMAAS_GRAINE_LOT1)~n", [Source, Graine]),
+    set_random(seed(Graine)),
+    numlist(1, 400, Is),
+    maplist(un_tirage(Graine), Is, Genres), sort(Genres, Vus),
+    assertion(Vus == [ajouter, perdre, reduire, vider]).                     % les quatre mutations ont toutes été tirées
+
+un_tirage(Graine, I, Genre) :-
+    random_between(2, 6, K), numlist(1, K, Ns), maplist(alternative_tiree, Ns, Alts),
+    forme_tiree(Alts, Groupes),
+    classe([un_de(Alts)], A), classe(Groupes, P),
+    verifier_groupes('00T', en, A, P, Vs),
+    (   Vs == [] -> true ; throw(forme_refusee(graine(Graine), tirage(I), A, P, Vs)) ),
+    random_member(Genre-Mutant, [vider-_, ajouter-_, reduire-_, perdre-_]),
+    mutation_tiree(Genre, Groupes, Mutant), classe(Mutant, Q),
+    verifier_groupes('00T', en, A, Q, Vm),
+    (   Vm \== [] -> true ; throw(mutation_acceptee(graine(Graine), tirage(I), Genre, A, Q)) ).
+
+% une alternative : un nom (deux ou trois clés propres à son rang), parfois avec un mot ; ou un mot seul (la première porte toujours un nom)
+alternative_tiree(I, Alt) :-
+    random_between(1, 3, F), ( I =:= 1, F =:= 3 -> F1 = 1 ; F1 = F ),
+    format(atom(K1), "K~dA", [I]), format(atom(K2), "K~dB", [I]), format(atom(K3), "K~dC", [I]), format(atom(W), "w~d", [I]),
+    random_member(Ks, [[K1, K2], [K1, K2, K3]]),
+    (   F1 =:= 1 -> Alt = [nom(Ks)] ; F1 =:= 2 -> Alt = [mot(W), nom(Ks)] ; Alt = [mot(W)] ).
+% la forme : des alternatives juxtaposées (H, parfois aucune), le reste en coordinations de termes ; un groupe exigé par choix d'un terme dans chaque coordination
+forme_tiree(Alts, Groupes) :-
+    random_permutation(Alts, P), length(P, K), Hmax is K - 2, random_between(0, Hmax, NH), length(H, NH), append(H, Termes, P),
+    decouper(Termes, Coordinations),
+    findall(un_de(G), ( maplist([C, T]>>member(T, C), Coordinations, Choisis), append(Choisis, H, G) ), Groupes).
+decouper([], []) :- !.
+decouper(Ts, [C|Cs]) :- length(Ts, K), random_between(1, K, N), length(C, N), append(C, Reste, Ts), decouper(Reste, Cs).
+
+mutation_tiree(vider, Gs, Gs1) :- muter_une_liste([_, []]>>true, Gs, Gs1).
+mutation_tiree(ajouter, Gs, Gs1) :- muter_une_liste([Ks, ['INTRUS'|Ks]]>>true, Gs, Gs1).
+mutation_tiree(reduire, Gs, Gs1) :- muter_une_liste([[_|Ks], Ks]>>true, Gs, Gs1).
+mutation_tiree(perdre, Gs, Gs1) :-                                                          % une alternative disparaît de tous les groupes
+    alternatives_des_groupes(Gs, As0), sort(As0, As), random_member(A, As),
+    findall(un_de(R), ( member(un_de(G), Gs), exclude(==(A), G, R), R \== [] ), Gs1).
+% F appliquée à la liste de noms d'UNE alternative d'UN groupe tiré au hasard
+muter_une_liste(F, Gs, Gs1) :-
+    findall(I-J, ( nth1(I, Gs, un_de(Alts)), nth1(J, Alts, Alt), memberchk(nom(_), Alt) ), Places), random_member(I-J, Places),
+    remplacer_groupe(I, Gs, un_de(Alts), un_de(Alts1), Gs1),
+    nth1(J, Alts, Alt, R), nth1(J, Alts1, Alt1, R),
+    select(nom(Ks), Alt, nom(Ks1), Alt1), !, call(F, Ks, Ks1).
+
+:- end_tests(controle_groupes).
+
 :- begin_tests(chaine_ci, [condition(chaine_voulue), setup(preparer)]).
 
 % au moins une définition d'individu dans les extraits, sans quoi les tests suivants ne prouveraient rien
@@ -97,6 +237,37 @@ test(relecture_en_union_non_vide_et_bornee_aux_classes_et_genres) :-
     assertion(Rs \== []),
     findall(T, ( member(T-_-_, Rs), \+ memberchk(T, [classe, genre]) ), Autres), assertion(Autres == []),
     length(Rs, K), format(user_error, "test_lot1_noms_chaine_ci : ~d définitions coordonnées relues en union~n", [K]).
+
+% I-D2-1 à I-D2-4 sur chaque groupe exigé des définitions RÉELLES (sans relecture par le moteur ; voir l'en-tête, « GROUPES RÉELS »)
+test(invariants_i_d2_sur_chaque_groupe_exige) :-
+    findall(V, ( paire_def(N, L, def(D1), def(D2)), verifier_groupes(N, L, D1, D2, Vs), member(V, Vs) ), Vios),
+    aggregate_all(count, paire_def(_, _, def(_), def(_)), Compte), length(Vios, NV),
+    format(user_error, "test_lot1_noms_chaine_ci : groupes réels : ~d définitions comparées, ~d violation(s)~n", [Compte, NV]),
+    (   Vios == [] -> true ; forall(limit(20, member(V, Vios)), format(user_error, "violation : ~q~n", [V])), fail ).
+
+% pas de passage à vide : les extraits contiennent des définitions à plus de groupes qu'avant (les coordonnées) dont des groupes portent une liste de noms.
+% La mutation de la revue (toute liste de noms vidée), appliquée à un seul groupe à la fois de chaque définition réelle, est refusée à chaque fois ; appliquée à
+% tous les groupes de ces définitions (la mutation de la revue elle-même), aussi
+test(mutation_listes_videes_refusee_sur_les_groupes_reels) :-
+    findall(N-L, ( paire_def(N, L, def(def(_, E1, _, _, _)), def(def(_, E2, _, _, _))), coordonnee_avec_listes(E1, E2) ), Coord),
+    assertion(Coord \== []),
+    findall(N-L-I-C, ( paire_def(N, L, def(D1), def(def(T, E2, Co, Ct, Ms))),
+                       remplacer_groupe(I, E2, G, G1, E3), nom_non_vide(G), vider_les_listes(G, G1),
+                       ( memberchk(N-L, Coord) -> C = coordonnee ; C = autre ),
+                       verifier_groupes(N, L, D1, def(T, E3, Co, Ct, Ms), []) ), Acceptes),
+    aggregate_all(count, ( paire_def(N, L, def(_), def(def(_, E, _, _, _))), member(G, E), nom_non_vide(G) ), Mutants),
+    aggregate_all(count, ( member(N-L, Coord), paire_def(N, L, _, def(def(_, E, _, _, _))), member(G, E), nom_non_vide(G) ), MutantsC),
+    length(Coord, NC), length(Acceptes, NA),
+    format(user_error, "test_lot1_noms_chaine_ci : ~d définitions coordonnées à listes de noms ; ~d groupes vidés un à un (~d dans les coordonnées), ~d accepté(s) à tort~n",
+           [NC, Mutants, MutantsC, NA]),
+    assertion(MutantsC > 0),
+    assertion(Acceptes == []),
+    findall(N-L, ( member(N-L, Coord), paire_def(N, L, def(D1), def(def(T, E2, Co, Ct, Ms))), vider_les_listes(E2, E3),
+                   verifier_groupes(N, L, D1, def(T, E3, Co, Ct, Ms), []) ), NonVues),
+    assertion(NonVues == []).
+coordonnee_avec_listes(E1, E2) :-
+    length(E1, K1), length(E2, K2), K2 > K1,
+    include(nom_non_vide, E2, [_|_]).
 
 % le tableau d'exemples, sur les extraits (les lignes que les extraits contiennent) : FOURTEEN HOLY HELPERS, en et fr
 test(quatorze_saints_auxiliaires_une_seule_cle) :-
