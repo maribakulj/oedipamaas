@@ -1,0 +1,422 @@
+/*  La portée, parties I et III : les propriétés, la non-régression et le lexique.
+    docs/PORTEE_NEGATION_MODALITE.md 0.5, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») ;
+    docs/LEXIQUE_LECTURE.md 1.4, « Classes ajoutées pour la portée ».
+
+    1. Inclusion, les deux options ensemble : les appuis d'après, regroupés par classe de coréférence, sont inclus dans
+       la réunion de ceux d'avant et des ajouts attendus de I-a et de I-c, écrits ici phrase par phrase ; là où ni I-a ni
+       I-c ne s'applique, l'inclusion est stricte. Elle est vérifiée au niveau de l'assertion (entité par entité), et la
+       coréférence à part : c'est plus exigeant que par classe. Les réfutations et les hypothèses de doute se vérifient
+       sur la sortie du noyau (test_portee_codes.pl).
+    2. Un générateur d'analyses, graine fixée 20261226 et graine variable OEDIPAMAAS_GRAINE_PORTEE (7 par défaut) ; les
+       attendus sont calculés des paramètres de la phrase, d'après les règles de la spécification.
+    3. Non-régression : sans les options, les assertions sont celles de main (donnees_portee/lecture_sans_option.pl,
+       calculées avec le lecteur de main 4149b221).
+    4. Le contenu exact des cinq classes ajoutées au lexique.
+
+    K minuscule (aide_portee) pour la partie III ; aucune base, aucun analyseur.  */
+:- use_module(aide_portee).
+:- use_module(library(plunit)).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(random)).
+:- encoding(utf8).
+
+:- prolog_load_context(directory, D),
+   atomic_list_concat([D, '/../../oedipamaas/k/lecture_lexique.pl'], F),
+   use_module(F, []),
+   assertz(fichier_du_lexique(F)).
+
+:- dynamic k_avant/1.
+installer :- preparer_mini_k(A), assertz(k_avant(A)).
+ranger :- retract(k_avant(A)), restaurer_mini_k(A).
+
+% --- les ajouts attendus, phrase par phrase ---------------------------------------------------------------------------
+
+% ic(Id, MotDuSujet) : I-c, le sujet d'une copule au groupe attribut nié garde ses qualificatifs (ses appuis peuvent
+% apparaître)
+ic(neg_fr, personnage).       ic(neg_en, figure).
+ic(david_fr, personnage).     ic(david_en, figure).         ic(david2_en, figure).
+ic(ni_fr, personnage).        ic(ni_en, figure).
+ic(plus_fr, personnage).      ic(nolonger_en, figure).
+ic(vraiment_fr, personnage).  ic(really_en, figure).
+ic(reell_fr, personnage).     ic(actually_en, figure).
+ic(certes_fr, personnage).    ic(certainly_en, figure).
+ic(seulfin_fr, personnage).   ic(onlyfin_en, figure).
+ic(mais_fr, personnage).      ic(mais_en, figure).
+ic(puis_fr, personnage).      ic(puis_en, figure).
+ic(second2_fr, saint).        ic(second2_en, saint).
+
+% ia(Id, MotDuSujet, MotsDuGroupe) : I-a, la coréférence entre le sujet et le groupe affirmé peut apparaître
+ia(aff_fr, personnage, ['Georges']).          ia(aff_en, figure, ['George']).
+ia(davida_fr, personnage, [roi, 'David']).    ia(davida_en, figure, ['David']).
+ia(davida2_en, figure, [king, 'David']).
+ia(rep_fr, personnage, ['Georges']).          ia(rep_en, figure, ['George']).
+ia(rep2_en, figure, ['George']).
+ia(seul_fr, personnage, ['Georges']).         ia(uniq_fr, personnage, ['Georges']).
+ia(seul_en, figure, ['George']).              ia(just_en, figure, ['George']).
+ia(merely_en, figure, ['George']).
+ia(mais_fr, personnage, ['Michel']).          ia(mais_en, figure, ['Michael']).
+
+% en notice, la coréférence de I-a rattache le groupe à l'image : ses appuis apparaissent
+ia_appuis(rep_fr, 'Georges').                 ia_appuis(rep2_en, 'George').
+ia_appuis(rep2_en, figure).
+
+mots_presents(Fs, Id, Mots, Es) :-
+    findall(E, ( member(M, Mots), sur_mot(Fs, Id, M, E) ), Es0), sort(Es0, Es).
+
+entite_de_l_appui(a(E, _), E).
+entite_de_l_appui(a(_, relation(_, E)), E).
+
+lemme_de_titre(saint). lemme_de_titre(sainte). lemme_de_titre(saindre). lemme_de_titre('Saint').
+% un titre n'est jamais un ajout attendu (I-e)
+appui_de_titre(a(_, propriete(P))) :- lemme_de_titre(P).
+appui_de_titre(a(_, evenement(P))) :- lemme_de_titre(P).
+
+entites_des_ajouts(Id, Fs, Es) :-
+    findall(E, ( ( ic(Id, M) ; ia_appuis(Id, M) ), sur_mot(Fs, Id, M, E) ), Es0), sort(Es0, Es).
+
+% hors_attendu(+Id, +F0, +F, -Appuis, -Corefs) : ce que F a de plus que F0 et que la spécification n'annonce pas
+hors_attendu(Id, F0, F, Appuis, Corefs) :-
+    appuis(F0, A0), appuis(F, A), subtract(A, A0, Nouveaux),
+    entites_des_ajouts(Id, F, Es),
+    exclude({Es}/[Ap]>>( \+ appui_de_titre(Ap), entite_de_l_appui(Ap, E), memberchk(E, Es) ), Nouveaux, Appuis),
+    paires_coref(F0, P0), paires_coref(F, P), subtract(P, P0, Ajoutees),
+    exclude({Id, F0, F}/[X-Y]>>( lies(F0, X, Y) ; attendue(Id, F, X, Y) ), Ajoutees, Corefs).
+attendue(Id, F, X, Y) :-
+    ia(Id, Su, Gr), entites_du_mot(F, Id, Su, Ss), mots_presents(F, Id, Gr, Gs),
+    ( memberchk(X, Ss), memberchk(Y, Gs) ; memberchk(Y, Ss), memberchk(X, Gs) ).
+
+:- begin_tests(portee_inclusion, [setup(installer), cleanup(ranger)]).
+
+test(appuis_inclus, [forall(cas_de_portee(Id, _, _, _))]) :-
+    lire(sans, Id, F0), lire(deux, Id, F),
+    hors_attendu(Id, F0, F, Appuis, Corefs),
+    assertion(Id-Appuis-Corefs == Id-[]-[]).
+
+% témoin que la propriété n'est pas vide : avec les deux options, quelque chose change bien sur les phrases visées
+test(les_options_agissent, [forall(member(Id, [neg_fr, neg_en, this_en, autre_en, nodepfr, mais_fr, rep_fr]))]) :-
+    lire(sans, Id, F0), lire(deux, Id, F), assertion(F \== F0).
+
+:- end_tests(portee_inclusion).
+
+% =====================================================================================================================
+% Le générateur
+% =====================================================================================================================
+
+% --- partie I : l'attribut d'une copule -------------------------------------------------------------------------------
+% i(Langue, Forme, Negation, Adverbe, Preposition, Correction)
+%   Forme : copule (nsubj, cop sur la tête du groupe), passif (français : saint en VERB, aux:pass, Georges en xcomp),
+%           objet (anglais : Saint en ADJ, George en obj) ; trois formes observées chez UDPipe
+
+tirer(_, i(La, Forme, Neg, Adv, Prep, Corr)) :-
+    random_member(La, [fr, en]),
+    ( La == fr -> random_member(Forme, [copule, passif]) ; random_member(Forme, [copule, objet]) ),
+    negations(La, Ns), random_member(Neg, [aucune, aucune|Ns]),
+    adverbes(La, As), random_member(Adv, [aucun, aucun, aucun|As]),
+    % une préposition seule (sans adverbe) sur la forme à copule : « n'est pas avec saint Georges »
+    ( random(P), P < 0.2, Forme == copule, Neg \== nolonger, Adv == aucun -> preposition(La, Prep) ; Prep = aucune ),
+    ( Neg \== aucune, Prep == aucune, random(Q), Q < 0.3 -> Corr = oui ; Corr = non ).
+
+negations(fr, [pas, pas, plus, jamais]).
+negations(en, [not, not, never, nolonger]).
+adverbes(fr, [vraiment, certainement, seulement, uniquement, 'derrière', devant, 'près', loin]).
+adverbes(en, [really, certainly, only, just, merely, behind, beside, near, far]).
+preposition(fr, avec).
+preposition(en, with).
+
+focalisation(A) :- memberchk(A, [seulement, uniquement, only, just, merely]).
+lieu(A) :- memberchk(A, ['derrière', devant, 'près', loin, behind, beside, near, far]).
+
+% les attendus, d'après la spécification
+attribut(i(_, _, _, Adv, Prep, _)) :- Prep == aucune, \+ lieu(Adv).
+nie(i(_, _, Neg, Adv, _, _)) :- Neg \== aucune, \+ focalisation(Adv).
+ia_attendu(C) :- C = i(_, _, _, Adv, _, Corr), attribut(C), \+ nie(C), ( Adv == aucun ; focalisation(Adv) ), Corr == non.
+
+% la phrase et ses mots ; L : le préfixe « sujet copule », N : la négation, A : l'adverbe
+phrase_i(i(La, Forme, Neg, Adv, Prep, Corr), Texte, Ws) :-
+    ( La == fr -> Dem = 'Ce', Nom = personnage, Titre = saint, Qui = 'Georges', Etre = est, LE = 'être', Autre = 'Michel'
+    ; Dem = 'This', Nom = figure, Titre = 'Saint', Qui = 'George', Etre = is, LE = be, Autre = 'Michael' ),
+    negation_mots(La, Neg, Avant, Apres),
+    ( Adv == aucun -> MAdv = [] ; MAdv = [adv(Adv)] ),
+    % « certainement / certainly » précède la négation, les autres adverbes la suivent
+    ( memberchk(Adv, [certainement, certainly]) -> Milieu0 = MAdv, Milieu1 = [] ; Milieu0 = [], Milieu1 = MAdv ),
+    ( Prep == aucune -> MPrep = [] ; MPrep = [prep(Prep)] ),
+    append([[det(Dem), sujet(Nom)], Avant, [etre(Etre, LE)], Milieu0, Apres, Milieu1, MPrep, [titre(Titre), qui(Qui)]],
+           Base),
+    ( Corr == oui
+    ->  ( La == fr -> Mais = mais ; Mais = but ),
+        append(Base, [mais(Mais), titre2(Titre), autre(Autre)], Ms0)
+    ;   Ms0 = Base ),
+    append(Ms0, [point], Ms),
+    position(titre(_), Ms, IT), position(sujet(_), Ms, IS),
+    maplist(mot_de(La, Forme, Ms, IT, IS), Ms, Ws),
+    maplist([w(F, _, _, _, _, _), F]>>true, Ws, Formes),
+    atomic_list_concat(Formes, ' ', A), atom_string(A, Texte).
+
+negation_mots(_, aucune, [], []) :- !.
+negation_mots(fr, N, [ne], [neg(N)]) :- !.
+negation_mots(en, nolonger, [], [no, longer]) :- !.
+negation_mots(en, N, [], [neg(N)]).
+
+position(M, Ms, I) :- nth1(I, Ms, X), subsumes_term(M, X), !.
+
+mot_de(_, _, _, _, IS, det(D), w(D, D, 'DET', [], IS, det)) :- !.
+mot_de(_, Forme, _, IT, _, sujet(N), w(N, N, 'NOUN', [], IT, R)) :- !,
+    ( Forme == passif -> R = 'nsubj:pass' ; R = nsubj ).
+mot_de(_, _, _, IT, _, ne, w(ne, ne, 'ADV', ['Polarity'='Neg'], IT, advmod)) :- !.
+mot_de(_, Forme, _, IT, _, etre(F, L), w(F, L, 'AUX', [], IT, R)) :- !,
+    ( Forme == passif -> R = 'aux:pass' ; R = cop ).
+mot_de(La, _, _, IT, _, neg(N), w(N, N, C, [], IT, advmod)) :- !, ( La == en -> C = 'PART' ; C = 'ADV' ).
+mot_de(_, _, Ms, _, _, no, w(no, no, 'ADV', [], I, advmod)) :- !, position(longer, Ms, I).
+mot_de(_, _, _, IT, _, longer, w(longer, longer, 'ADV', [], IT, advmod)) :- !.
+mot_de(_, _, _, IT, _, adv(A), w(A, A, 'ADV', [], IT, advmod)) :- !.
+mot_de(_, _, _, IT, _, prep(P), w(P, P, 'ADP', [], IT, case)) :- !.
+mot_de(_, Forme, Ms, _, _, titre(T), w(T, L, C, [], 0, root)) :- !,
+    length(Ms, _), downcase_atom(T, L0), ( T == 'Saint', Forme \== objet -> L = T, C = 'PROPN' ; L = L0, forme_titre(Forme, C) ).
+mot_de(_, Forme, _, IT, _, qui(Q), w(Q, Q, 'PROPN', [], IT, R)) :- !, relation_du_nom(Forme, R).
+mot_de(_, _, Ms, _, _, mais(M), w(M, M, 'CCONJ', [], I, cc)) :- !, position(titre2(_), Ms, I).
+mot_de(_, _, Ms, _, _, titre2(T), w(T, L, 'PROPN', [], I, conj)) :- !,
+    position(qui(_), Ms, I), ( T == 'Saint' -> L = T ; L = T ).
+mot_de(_, _, Ms, _, _, autre(Q), w(Q, Q, 'PROPN', [], I, 'flat:name')) :- !, position(titre2(_), Ms, I).
+mot_de(_, _, _, IT, _, point, w('.', '.', 'PUNCT', [], IT, punct)).
+
+forme_titre(copule, 'ADJ').
+forme_titre(passif, 'VERB').
+forme_titre(objet, 'ADJ').
+relation_du_nom(copule, 'flat:name').
+relation_du_nom(passif, xcomp).
+relation_du_nom(objet, obj).
+
+lire_genere(Os, La, Texte, Ws, F) :-
+    phrase_main(Ws, Texte, 0, _, P), lire_analyse(Os, La, description-par_construction, Texte, [P], F).
+
+mot_entites(F, Texte, Mot, Es) :-
+    atom_length(Mot, L),
+    findall(E, ( sub_atom(Texte, D, L, _, Mot), Fin is D + L, member(entite(E, _, P), F), memberchk(passage(P, D2, F2), F),
+                 D2 < Fin, D < F2 ), Es0),
+    sort(Es0, Es).
+
+sans_titre(Fs) :-
+    \+ ( member(propriete(_, _, P, _), Fs), lemme_de_titre(P) ),
+    \+ ( member(evenement(_, P, _), Fs), lemme_de_titre(P) ).
+
+% verifier_i(+Cas) : lève une assertion échouée avec la phrase et les paramètres
+verifier_i(C) :-
+    C = i(La, _, _, _, _, Corr), phrase_i(C, Texte, Ws),
+    lire_genere([], La, Texte, Ws, F0), lire_genere([identites, oeuvre_sujet], La, Texte, Ws, F),
+    ( La == fr -> Su = personnage, Qui = 'Georges', Autre = 'Michel' ; Su = figure, Qui = 'George', Autre = 'Michael' ),
+    mot_entites(F, Texte, Su, Ss), mot_entites(F, Texte, Qui, Gs),
+    verifier_gen(C-Texte-presence, ( Ss = [_|_], Gs = [_|_] )),
+    (   attribut(C)
+    ->  verifier_gen(C-Texte-titre, sans_titre(F)),                                                % I-e
+        (   nie(C)
+        ->  forall(member(G, Gs),                                                                  % I-b
+                   ( qualif(F, G, q(Pol, Mod, Por)), qualif(F0, G, q(Pol0, _, Por0)),
+                     verifier_gen(C-Texte-groupe(G, Mod), Mod == non_affirme),
+                     verifier_gen(C-Texte-polarite(G), Pol-Por == Pol0-Por0),
+                     forall(member(S, Ss), verifier_gen(C-Texte-coref_nie, \+ lies(F, S, G))) )),
+            forall(member(S, Ss), verifier_gen(C-Texte-sujet, figuree(F, S)))                      % I-c
+        ;   ia_attendu(C)
+        ->  forall(member(G, Gs), verifier_gen(C-Texte-affirme(G), figuree(F, G))),                % I-a
+            verifier_gen(C-Texte-coref_ia, ( member(S, Ss), member(G, Gs), lies(F, S, G) ))
+        ;   paires_coref(F0, P0), paires_coref(F, P), subtract(P, P0, Aj),                         % aucun ajout
+            verifier_gen(C-Texte-coref_ajoutee(Aj), Aj == [])
+        ),
+        (   Corr == oui, nie(C)
+        ->  mot_entites(F, Texte, Autre, As),
+            forall(member(A, As), verifier_gen(C-Texte-correction(A), figuree(F, A))),
+            verifier_gen(C-Texte-coref_correction, ( member(S, Ss), member(A, As), lies(F, S, A) ))
+        ;   true )
+    ;   C = i(_, _, _, _, Prep, _),
+        % avec « case » : aucune coréférence ; avec le seul adverbe de lieu, la spécification exige seulement que I-a
+        % n'en ajoute pas
+        (   Prep \== aucune
+        ->  forall(( member(S, Ss), member(G, Gs) ), verifier_gen(C-Texte-coref_avec_case, \+ lies(F, S, G)))
+        ;   paires_coref(F0, R0), paires_coref(F, R), subtract(R, R0, AjL),
+            verifier_gen(C-Texte-coref_ajoutee_lieu(AjL), AjL == [])
+        ),
+        forall(member(G, Gs), ( qualif(F0, G, Q0), qualif(F, G, Q), verifier_gen(C-Texte-groupe_inchange, Q == Q0) ))
+    ),
+    % inclusion : seuls I-c (sujet) et I-a (coréférence) ajoutent
+    appuis(F0, A0), appuis(F, A1), subtract(A1, A0, Nv),
+    ( attribut(C) -> exclude({Ss}/[Ap]>>( \+ appui_de_titre(Ap), entite_de_l_appui(Ap, E), memberchk(E, Ss) ), Nv, Hors) ; Hors = Nv ),
+    verifier_gen(C-Texte-appuis(Hors), Hors == []),
+    paires_coref(F0, Q0s), paires_coref(F, Qs), subtract(Qs, Q0s, AjC),
+    mot_entites(F, Texte, Autre, Autres),
+    exclude({C, F0, Ss, Gs, Corr, Autres}/[X-Y]>>( lies(F0, X, Y)
+                   ; attribut(C), ( ia_attendu(C), Cibles = Gs ; Corr == oui, nie(C), Cibles = Autres ),
+                     ( memberchk(X, Ss), memberchk(Y, Cibles) ; memberchk(Y, Ss), memberchk(X, Cibles) ) ),
+            AjC, HorsC),
+    verifier_gen(C-Texte-corefs(HorsC), HorsC == []).
+
+verifier_gen(Contexte, But) :-
+    (   \+ \+ call(But) -> true ; throw(error(propriete_violee(Contexte), _)) ).
+
+% --- partie III : le sujet d'un verbe de figuration -------------------------------------------------------------------
+% t(Langue, Sujet, Verbe, Negation, Objet)
+tirer_iii(t(La, Su, V, Neg, Obj)) :-
+    random_member(La, [fr, en]),
+    ( La == fr -> random_member(Su, [tableau, gravure, femme, figure]) ; random_member(Su, [painting, engraving, woman, figure]) ),
+    random_member(V, [representer, montrer]),
+    random_member(Neg, [aucune, nie, partitif]),
+    ( La == fr -> random_member(Obj, [lion, livre, navire]) ; random_member(Obj, [lion, book, ship]) ).
+
+% la classe et la garde de personne dans le K minuscule : « figure » a un sens de personne en anglais seulement
+s_applique(t(La, Su, _, _, _)) :- ( memberchk(Su, [tableau, gravure, painting, engraving]) -> true ; La == fr, Su == figure ).
+
+phrase_iii(t(fr, Su, V, Neg, Obj), Texte, Ws) :- !,
+    ( memberchk(Su, [gravure, femme, figure]) -> D = 'La' ; D = 'Le' ),
+    ( V == representer -> Fo = 'représente', Le = 'représenter' ; Fo = montre, Le = montrer ),
+    ( Neg == aucune
+    ->  Ws = [w(D, le, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], 3, nsubj), w(Fo, Le, 'VERB', [], 0, root),
+              w(un, un, 'DET', [], 5, det), w(Obj, Obj, 'NOUN', [], 3, obj)]
+    ;   Neg == nie
+    ->  Ws = [w(D, le, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], 4, nsubj), w(ne, ne, 'ADV', [], 4, advmod),
+              w(Fo, Le, 'VERB', [], 0, root), w(pas, pas, 'ADV', [], 4, advmod), w(un, un, 'DET', [], 7, det),
+              w(Obj, Obj, 'NOUN', [], 4, obj)]
+    ;   Ws = [w(D, le, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], 4, nsubj), w(ne, ne, 'ADV', [], 4, advmod),
+              w(Fo, Le, 'VERB', [], 0, root), w(pas, pas, 'ADV', [], 4, advmod), w(de, de, 'ADP', [], 7, case),
+              w(Obj, Obj, 'NOUN', [], 4, 'obl:arg')]
+    ),
+    texte_des(Ws, Texte).
+phrase_iii(t(en, Su, V, Neg, Obj), Texte, Ws) :-
+    ( V == representer -> Base = depict, S3 = depicts ; Base = show, S3 = shows ),
+    ( Neg == partitif -> Det = any ; Det = a ),
+    ( Neg == aucune
+    ->  Ws = [w('The', the, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], 3, nsubj), w(S3, Base, 'VERB', [], 0, root),
+              w(Det, Det, 'DET', [], 5, det), w(Obj, Obj, 'NOUN', [], 3, obj)]
+    ;   Ws = [w('The', the, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], 5, nsubj), w(does, do, 'AUX', [], 5, aux),
+              w(not, not, 'PART', [], 5, advmod), w(Base, Base, 'VERB', [], 0, root), w(Det, Det, 'DET', [], 7, det),
+              w(Obj, Obj, 'NOUN', [], 5, obj)]
+    ),
+    texte_des(Ws, Texte).
+
+texte_des(Ws, Texte) :-
+    maplist([w(F, _, _, _, _, _), F]>>true, Ws, Fs0), atomic_list_concat(Fs0, ' ', A), atom_string(A, Texte).
+
+verifier_iii(C) :-
+    C = t(La, Su, _, Neg, Obj), phrase_iii(C, Texte, Ws),
+    lire_genere([], La, Texte, Ws, F0), lire_genere([identites, oeuvre_sujet], La, Texte, Ws, F),
+    atom_string(SuA, Su), mot_entites(F, Texte, SuA, [S]), mot_entites(F, Texte, Obj, [O]),
+    qualif(F0, O, QO0), qualif(F, O, QO), verifier_gen(C-Texte-objet(QO0, QO), QO == QO0),
+    (   s_applique(C)
+    ->  qualif(F, S, Q),
+        verifier_gen(C-Texte-sujet(Q), Q = q(pos, affirme, non_ancre)),
+        verifier_gen(C-Texte-oeuvre, \+ member(portee(_, oeuvre), F))
+    ;   verifier_gen(C-Texte-inchange, F == F0)
+    ),
+    verifier_gen(C-Texte-coref, \+ lies(F, S, O)),
+    appuis(F0, A0), appuis(F, A1), subtract(A1, A0, Nv), verifier_gen(C-Neg-Texte-appuis(Nv), Nv == []).
+
+:- begin_tests(portee_generateur, [setup(installer), cleanup(ranger)]).
+
+graine(fixee, G) :- graine_fixee(G).
+graine(variable, G) :- graine_variable(G).
+
+test(identite, [forall(graine(Nom, G))]) :-
+    format(user_error, "générateur I : graine ~w = ~w~n", [Nom, G]),
+    set_random(seed(G)),
+    forall(between(1, 400, _), ( tirer(_, C), verifier_i(C) )).
+test(oeuvre, [forall(graine(Nom, G))]) :-
+    format(user_error, "générateur III : graine ~w = ~w~n", [Nom, G]),
+    set_random(seed(G)),
+    forall(between(1, 200, _), ( tirer_iii(C), verifier_iii(C) )).
+
+% le générateur produit des phrases bien lues par la lecture actuelle (il ne passe pas à vide) : sans option, chaque
+% phrase a son sujet et son groupe
+test(phrases_lues_sans_option, [forall(graine(_, G))]) :-
+    set_random(seed(G)),
+    forall(between(1, 200, _),
+           ( tirer(_, C), C = i(La, _, _, _, _, _), phrase_i(C, T, Ws), lire_genere([], La, T, Ws, F),
+             ( La == fr -> Su = personnage, Q = 'Georges' ; Su = figure, Q = 'George' ),
+             verifier_gen(C-T, ( mot_entites(F, T, Su, [_|_]), mot_entites(F, T, Q, [_|_]) )) )).
+
+:- end_tests(portee_generateur).
+
+% =====================================================================================================================
+% Non-régression : sans les options, les assertions de main
+% =====================================================================================================================
+
+:- dynamic reference_main/3.
+:- prolog_load_context(directory, D),
+   atomic_list_concat([D, '/donnees_portee/lecture_sans_option.pl'], F),
+   (   exists_file(F)
+   ->  setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
+                          ( repeat, read_term(S, T, []),
+                            ( T == end_of_file -> ! ; T = lecture(I, Os, Fs), assertz(reference_main(I, Os, Fs)), fail ) ),
+                          close(S))
+   ;   true ).
+
+lire_avec(Os, Id, Fs) :-
+    cas_de_portee(Id, La, T, Ps),
+    ( memberchk(Id, [rep_fr, rep_en, rep2_en]) -> G = notice-requis ; G = description-par_construction ),
+    lire_analyse(Os, La, G, T, Ps, Fs).
+
+:- begin_tests(portee_non_regression).
+
+test(reference_complete) :-
+    forall(cas_de_portee(Id, _, _, _), assertion(( reference_main(Id, [], _), reference_main(Id, [negations, modalites], _) ))).
+test(sans_les_options, [forall(reference_main(Id, Os, Attendu))]) :-
+    lire_avec(Os, Id, Fs),
+    subtract(Attendu, Fs, Moins), subtract(Fs, Attendu, Plus),
+    assertion(Id-Os-Moins-Plus == Id-Os-[]-[]).
+
+:- end_tests(portee_non_regression).
+
+% =====================================================================================================================
+% Le lexique (docs/LEXIQUE_LECTURE.md 1.4)
+% =====================================================================================================================
+
+classe_ajoutee(fr, copule,            ['être']).
+classe_ajoutee(en, copule,            [be]).
+classe_ajoutee(fr, focalisation,      [seulement, uniquement]).
+classe_ajoutee(en, focalisation,      [only, just, merely]).
+classe_ajoutee(fr, correction,        [mais]).
+classe_ajoutee(en, correction,        [but]).
+classe_ajoutee(en, negation_composee, [longer]).
+classe_ajoutee(fr, adverbe_de_lieu,   ['derrière', devant, 'près', loin]).
+classe_ajoutee(en, adverbe_de_lieu,   [behind, beside, near, far]).
+
+nom_ajoute(C) :- memberchk(C, [copule, focalisation, correction, negation_composee, adverbe_de_lieu]).
+classes_d_avant([negation_det, negation_case, negation_cc, negation_adv, negation_nominale, alternative_cc,
+                 negation_adj, presence, existence, modal_adv, modal_verbe]).
+
+% un mot d'une classe, qu'elle soit écrite en mot_grammatical/3 ou en entree_lexicale/5
+mot(L, C, M) :- lecture_lexique:mot_grammatical(L, C, M).
+mot(L, C, M) :- lecture_lexique:entree_lexicale(L, C, M, _, _).
+
+mots(L, C, Ms) :- findall(M, mot(L, C, M), Ms0), msort(Ms0, Ms).
+
+:- begin_tests(portee_lexique).
+
+test(contenu_exact, [forall(classe_ajoutee(L, C, Attendu))]) :-
+    mots(L, C, Obtenu), msort(Attendu, A), assertion(L-C-Obtenu == L-C-A).
+% négatif : aucun mot de ces classes dans une autre langue ou en plus
+test(aucune_entree_en_plus) :-
+    findall(L-C-M, ( mot(L, C, M), nom_ajoute(C), \+ ( classe_ajoutee(L, C, Ms), memberchk(M, Ms) ) ), En_plus),
+    assertion(En_plus == []).
+% limite : negation_composee n'a pas d'entrée française
+test(pas_de_negation_composee_francaise) :-
+    mots(en, negation_composee, E), assertion(E == [longer]),
+    mots(fr, negation_composee, F), assertion(F == []).
+% « aucune classe n'est close »
+test(non_closes, [forall(classe_ajoutee(L, C, _))]) :-
+    assertion(\+ ( lecture_lexique:classe_grammaticale(L, C, J), J \== non_etablie )),
+    assertion(( mot(L, C, _) )).
+% la provenance declaration(portee_0_5) figure dans la ressource ; toute entrée lexicale de ces classes la porte
+test(provenance) :-
+    fichier_du_lexique(F),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
+                       ( repeat, read_term(S, T, []), ( T == end_of_file -> !, fail ; contient(T, portee_0_5) ) ),
+                       close(S)),
+    !,
+    forall(( lecture_lexique:entree_lexicale(_, C, _, _, P), nom_ajoute(C) ), assertion(P == declaration(portee_0_5))).
+% l'inventaire : les classes du module sont celles d'avant et les cinq nouvelles, rien d'autre
+test(inventaire_des_classes) :-
+    findall(C, mot(_, C, _), Cs0), sort(Cs0, Cs),
+    classes_d_avant(Avant), findall(C, classe_ajoutee(_, C, _), Aj), append(Avant, Aj, T0), sort(T0, T),
+    assertion(Cs == T).
+
+:- end_tests(portee_lexique).
+
+contient(T, A) :- sub_term(S, T), S == A, !.
