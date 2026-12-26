@@ -1,12 +1,14 @@
-# Le sens d'un mot de libellé fixé par l'arbre, puis confronté au texte (note de conception 0.2, 26/12)
+# Le sens d'un mot de libellé fixé par l'arbre, puis confronté au texte (note de conception 0.3, 26/12)
 
-**Statut.** Spécification, écrite par l'architecte formel. Rien n'est implémenté ni branché. Le noyau, le vérificateur,
-l'oracle et l'interpréteur de référence ne changent pas. **Origine.** La PR #137 (`docs/mesures/REJEU_B2_LESK_2512.md`,
+**Statut.** Spécification, écrite par l'architecte formel. Rien n'est implémenté ni branché. Le côté libellé ne change
+ni le noyau, ni le vérificateur, ni l'oracle, ni l'interpréteur de référence ; le côté texte demande **un point du noyau**
+(§ 7.6), le vérificateur restant inchangé. **Origine.** La PR #137 (`docs/mesures/REJEU_B2_LESK_2512.md`,
 § 5, branche `claude/rejeu-lesk-resultat`) montre que, dans une `couverture`, le sens du mot du libellé n'est pas fixé,
 si bien que tout sens du texte convient. *Révision 0.2 (26/12), après la revue indépendante de la PR #137* : les
 couvertures ne sont pas « la moitié des erreurs de sens », mais 9 sur 55 (15 avec les mixtes), et trois des cinq
 exemples de la PR #137 sont des `chemin` depuis un autre mot du texte. Le § 6 compte ce que chaque côté, libellé ou
-texte, peut corriger ; **le côté texte pèse plus, et doit être mené en parallèle**, non après. **Cadre.** Les principes 1.1 et 1.2 (`docs/PRINCIPES_INTERPRETATION.md`, § 3) ;
+texte, peut corriger ; **le côté texte pèse plus, et doit être mené en parallèle**, non après. *Révision 0.3 (26/12)* : le
+côté texte est spécifié au § 7. **Cadre.** Les principes 1.1 et 1.2 (`docs/PRINCIPES_INTERPRETATION.md`, § 3) ;
 les arbitrages Q-A à Q-H (`docs/ETAPE2_SENS_LIBELLES.md`, § 10.1, branche `claude/etape2-sens-libelles`) ; le voisinage N
 du même document (§ 4.9.2), repris tel quel.
 
@@ -243,4 +245,127 @@ et la passe 2 (§ 2.4) accueille un sens du texte comme un sens du libellé.
   donnerait une strate (§ 2.4), lisible et testable.
 - *Ce qui reste à prouver.* Rien ne garantit que ce critère fasse mieux que Lesk : il se mesure, avec un critère fixé
   avant, sur un tirage neuf. Les 195 justes de la mesure de la PR #137 ont déjà servi au diagnostic et ne sont pas
-  aveugles (revue de la PR #137, I3). Sa spécification est à écrire sur le modèle des § 2 et § 4 de cette note.
+  aveugles (revue de la PR #137, I3). Sa spécification est au § 7.
+
+## 7. Le côté texte : le sens d'une occurrence fixé par ses co-arguments (révision 0.3)
+
+Le symétrique du § 2, sur la description. T1 à T4 sont sans rapport avec les théorèmes T1, T2, T2~ de l'étape 2 et le T4
+du § 2.4.
+
+### 7.1 Le contexte : une relation du graphe, non un sac de mots
+
+Soit o une occurrence nominale de la description : une assertion `entite(E, W, P)` du graphe du lecteur
+(`docs/ASSERTIONS.md`), de tête W, de catégorie lue nom ; Ê la classe de E par la clôture de `coref`. Dans une lecture r
+du graphe, **Ctx_r(o)** est l'ensemble des entités E′ de tête W′ ≠ W (même lemme exclu, comme `meme_point`) qui sont :
+- **(c1) coréférentes** : E′ ∈ Ê \ {E} ;
+- **(c2) co-arguments d'une relation** : `relation(_, X, _, X′, _)` ou `relation(_, X′, _, X, _)`, X ∈ Ê, X′ coréférente
+  à E′ ;
+- **(c3) co-arguments d'un événement** : `role(V, _, X)` et `role(V, _, X′)` pour un même V, mêmes conditions.
+
+Soit : **désigner le même référent, ou être argument d'un même prédicat du graphe**. Une lecture r est une valeur des
+choix que rend le lecteur (rattachement, `PRINCIPES_INTERPRETATION`, § 4.2) ; aujourd'hui le graphe est unique. Toutes
+les assertions comptent, quelles que soient polarité, modalité et portée : le sens d'un mot est un fait de la langue,
+non de l'image.
+
+**Non retenus.** *L'arbre UD* : seul le lecteur interprète la syntaxe (ORI-24 ; `SPEC_CONTEXTE_PREFERENCE`, § 3.1) ; le
+graphe a déjà ramené passif, relatives et nominalisations aux rôles, et ses choix donnent les lectures où T1 quantifie.
+*La phrase, le texte* : le sac de Lesk, et la cause de S4. *Le verbe, l'adjectif* : N ne relie que deux sens d'une même
+catégorie ; un lien verbe-nom serait une préférence de sélection (X7.7, non retenue). *La coordination nue* (« A et B »)
+et `alternative/2` ne sont pas des prédicats : des conjoints comptent s'ils partagent un rôle (c3).
+
+### 7.2 Les conditions T1 à T4 et l'hypothèse H_t
+
+V_K(o) est l'inventaire `sens/4` du K de production pour (LT, n, W) (amendement L1, D1) ; celui d'un co-argument est
+pris sans ⊥. sup_r(s) = {(o′, t) : o′ ∈ Ctx_r(o), t ∈ V_K(o′), t ∈ N(s)} ; A_r(o) = {s ∈ V_K(o) : sup_r(s) ≠ ∅}. o est
+**fixé** à s\* si :
+- **T1 (unicité)** : |V_K(o)| ≥ 2, A_r(o) = {s\*} dans **chaque** lecture r, et aucun sens de V_K(o) n'est sans relation
+  dans la base de N (un nœud AAT sans correspondance bloque : D1, ni exclusion par absence d'information, ni repli) ;
+- **T2 (non-séparation des voisins)** : pour tout s′ ∈ V_K(o) \ {s\*}, s′ ∉ N(s\*) ;
+- **T3 (témoin spécifique)** : dans chaque lecture, s\* a un support (o′, t) avec t ∉ H ;
+- **T4 (catégorie)** : o et ses co-arguments sont des noms lus ; seuls les sens de catégorie n comptent.
+
+Ni score, ni seuil, ni liste, ni premier sens par défaut : hors de T1 à T4, rien n'est fixé. **H_t(o) ≡ i(o) ∈ {s\*,
+⊥}**, citée `hyp(lecture_sens, sens_par_contexte(O, W, s*, Temoins, Version))` : une lecture du texte, non une
+convention d'Iconclass comme H_b. `Temoins` donne les supports de s\* et leur sorte (`coref`, `relation(Rel)`,
+`evenement(V)`). H_t ne retire jamais ⊥ ; elle ne dépend que du graphe, de K et des paramètres de N, d'aucun code ni
+libellé (l'analogue de D7) : elle ne peut pas se régler sur un code.
+
+**Le risque, P_texte** : « le bon sens est celui que WordNet relie à un co-argument ». *Contre-modèle minimal* : V_K(o)
+= {s1, s2}, Ctx(o) = {o′}, V_K(o′) = {t}, s2 partie de t (`mp`), s1 relié ailleurs dans la base mais non à t, s1 ∉
+N(s2), s2 et t hors de H. T1 à T4 valent, d'où H_t(o) ≡ i(o) ∈ {s2, ⊥} ; si l'auteur veut dire s1, la fixation est
+fausse. Schéma plausible (« couronne » sur « tête » : « sommet du crâne », cf. 11D353 à l'étape 2), non vérifié sur le K
+de production : la mesure tranche.
+
+### 7.3 Dans le codage : la strate texte
+
+La **passe 2 texte** rappelle le noyau en restreignant le sens témoin d'une occurrence fixée à S0 = s\* ; ⊥ n'ayant
+aucun chemin, ses preuves sont celles qu'admet H_t.
+
+| strate texte | condition |
+|---|---|
+| `sans_objet` | aucune occurrence du document n'a d'hypothèse H_t |
+| `compatible` | une preuve acceptée en passe 2 ; attribut `cite_ht` si la preuve affichée cite une occurrence fixée |
+| `contraire` | une preuve acceptée en passe 1, aucune en passe 2, en calcul complet |
+| `indetermine` | passe 2 incomplète (budget, échéance) : jamais `contraire` par défaut |
+
+Le code `contraire` **reste émis**, au statut de la passe 1, et cite o, W, s\* et le sens S0 ≠ s\* de sa preuve. P1, P3
+et P6 (§ 3) valent tels quels ; P5 devient : un code `contraire` n'a de preuves qu'avec S0(o) ≠ s\*. Les strates libellé
+et texte sont indépendantes, chacune son attribut ; l'ordre partiel de sortie est leur **produit**, sans agrégation.
+**D-1** (§ 5), l'effet de `contraire`, vaut tel quel et **reste une décision de la propriétaire**, avec une option de
+plus à lui soumettre : le trancher **par côté**. Sous (C), le côté texte exclurait par une relation de WordNet, contre
+les principes 1.1.
+
+### 7.4 Ce qui le distingue de Lesk, de C-trad et de « hierarchie »
+
+| | Lesk (PR #137, § 5) | C-trad (§ 1) | « hierarchie » (S4) | côté texte |
+|---|---|---|---|---|
+| contexte | lemmes de la phrase, du texte (un sac) | la traduction | tous les mots de tous les ancêtres | co-arguments d'un prédicat du graphe, coréférents |
+| relation | recouvrement de gloses | identité du synset | ⊑ vers un sens quelconque, sommets compris | N, témoin hors de H (T3), même catégorie (T4) |
+| décision | un score, le plus haut préféré | un retrait | une réduction | unicité dans chaque lecture (T1), voisins non séparés (T2) |
+| ⊥, effet | gardé ; preuve affichée et qualification changées, rien au statut | retiré | retiré | gardé ; une strate citée, statut inchangé |
+
+Contre les deux causes de S4 (18 fausses sur 25 : des mots génériques d'un contexte large comme pivot, la catégorie
+ignorée), le contexte est borné par la syntaxe, T3 ôte les sommets, T4 fixe la catégorie. Reste P_texte.
+
+### 7.5 La mesure, critère à confirmer par l'orchestrateur avant toute mesure
+
+- **Corpus.** Les textes libres de `/mnt/project-files/corpus_dev_campagne_b/LISEZMOI.md` (896 fr, 1 663 en), lus dans
+  un ordre tiré par une graine déclarée avant tout calcul de H_t ; dans chacun, une occurrence fixée à au moins deux
+  sens dans le K de production (amendement L1, D2), d'une classe (langue, lemme, s\*) neuve ; arrêt à 100 par langue ou
+  à un plafond (proposé : 300 textes fr, 600 en). **Tout texte lu est inscrit** dans `TEXTES_CONSOMMES.tsv`, dans le
+  même tour, avant l'annotation.
+- **Jugement.** Deux annotateurs (des modèles), à l'aveugle, indépendants, étrangers au code ; un arbitre sur les
+  désaccords. Chacun voit le texte, l'occurrence marquée et tout V_K(o) glosé (D4) en ordre aléatoire, jamais s\* ni les
+  témoins, et rend J ⊆ V_K(o), « aucun » admis. **Erreur stricte : J ⊄ {s\*, ⊥}** ; l'indulgente (s\* ∉ J) est publiée
+  en complément. Aucun texte n'est publié (licence Joconde).
+- **T-L1 (décisif).** Au plus 4 erreurs strictes sur 200 (borne inférieure unilatérale de Clopper-Pearson à 95 % : 0,955
+  ≥ 0,95 ; niveau A, Q-G). Sous 200, la même borne sur l'effectif atteint (au plus 1 sur 100, 2 sur 150) ; sous 59, pas
+  de qualification. Échec : arrêt, correction par principe, tirage neuf.
+- **T-L2 (descriptif).** Par langue et sorte de témoin : rendement (occurrences fixées par texte lu), part bloquée par
+  D1, part des codes touchés et des `contraire`. **Le côté codage reste descriptif** : ces textes n'ont pas de jugement
+  de codes ; recompter les 31 S1 à `chemin` de l'étape 0 est un diagnostic non aveugle. Un critère conclusif demande un
+  jugement aveugle de codes `contraire` sur textes neufs, à préinscrire.
+
+### 7.6 La réalisation, et le point du noyau
+
+- **Un module pur** (Prolog), nom proposé `oedipamaas/typage/sens_texte.pl` : il construit Ctx_r(o) depuis le graphe et
+  réutilise `typage_sens_arbre:fixer/5` et `typage_voisinage`, en ajoutant à `sorte_connue/1` les sortes `coref`,
+  `relation(Rel)`, `evenement(V)` (hors du noyau). Un vérificateur pur refait T1 à T4 sur le graphe et K ; l'absence de
+  relation se recalcule, elle n'est pas citée.
+- **Une ressource par document**, `hypotheses_texte(Version, [ht(O, W, S*, Temoins)])`, calculée une fois, après le
+  lecteur et avant `coder/5` ; sa version, les paramètres de N et la signature de K entrent dans la clé du cache.
+- **Le noyau : oui, en un point.** Le côté libellé n'en demande aucun (`type(X, s*)` est accepté). Le côté texte, si :
+  le noyau ne rend qu'une sélection par substitution minimale (`solutions_classees/5`, `cert(Classe, Sigma, Selection)`)
+  ; filtrer les preuves de passe 1 serait incomplet, une preuve à S0(o) = s\* pouvant exister sans être affichée : le
+  code serait faussement `contraire`. **Le point** : une option `sens_restreints([O-S])` de `satisfaire/5`,
+  `satisfaire_lot/5` et `solutions_classees/5`, appliquée où un appui positif est admis (`satisfaction:appui_sain/4`,
+  après `lien_s0/3` : un candidat (O, S0), O restreinte et S0 ≠ S, n'est pas produit), à l'identique dans
+  `satisfaction_reference.pl`. **Le vérificateur ne change pas** : une preuve de passe 2 est une preuve de passe 1. H_t
+  est citée dans l'enveloppe de la preuve de passe 2, comme H_b, non dans `preuve/6`, ce qui étendrait la liste fermée
+  des contenus (`verificateur.pl`, `forme_contenu/1` ; `protocole.pl`, `natures_hypotheses/1`). Tests : sans l'option,
+  sorties identiques à l'octet ; certifiables (σ, sélection) de passe 2 inclus dans ceux de passe 1 ; preuves de passe 2
+  acceptées par le vérificateur inchangé ; même vue dans les deux moteurs. Modification critique : implémentation
+  déléguée, revue Opus ciblée.
+- **Écartés** : renommer le mot de o dans le graphe avec un K propre au document (la preuve citerait un mot absent du
+  texte) ; reconstruire hors du noyau une preuve de passe 2 puis la vérifier (incomplet : un rejet ferait un faux
+  `contraire`).
