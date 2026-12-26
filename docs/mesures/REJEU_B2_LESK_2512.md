@@ -139,11 +139,11 @@ Cette analyse s'appuie sur les données ci-dessus et sur les 55 fiches de sens d
    l'inventaire de K, mais une préférence ne pourrait que le faire passer derrière : le défaut est dans le lien, et c'est
    lui qu'il faut corriger.
 
-**Ce qui en découle** (pistes, aucune n'est lancée) :
-- Mener en parallèle la désambiguïsation côté texte, qui porte la plus grande part, et la fixation du sens du libellé
-  par l'arbre (point 2 ; note `docs/SENS_LIBELLE_PAR_L_ARBRE.md`, proposée par la PR #144). Qu'elle serve surtout à la
-  certification est une hypothèse : la note dit seulement que le côté texte pèse plus pour la justesse, et un code
-  compatible reste `conditionnel` (§ 2.4 de la note).
+**Ce qui en découle** (pistes) :
+- Mener la désambiguïsation côté texte, qui porte la plus grande part. La fixation du sens du libellé par l'arbre
+  (point 2), proposée ensuite, a été mesurée le 26/12 et réfutée : 112 erreurs strictes sur 200, pour une limite de 4
+  (`docs/mesures/SENS_PAR_STRUCTURE_ECHECS_2612.md` et note `docs/SENS_LIBELLE_PAR_L_ARBRE.md`, PR #144). Aucune
+  fixation par l'arbre n'est employée.
 - Une sélection anglaise qui ne soit pas le premier sens de WordNet (point 4).
 - Faire agir la désambiguïsation sur la certification par des preuves qui tiennent pour tous les sens admissibles, et
   non par une préférence. Un code reste `conditionnel` quand ses preuves dépendent du sens. C'est déjà la règle. Une
