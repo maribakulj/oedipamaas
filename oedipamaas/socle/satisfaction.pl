@@ -70,6 +70,15 @@
         chaque réfutation documentaire (sortie_noyau.pl). Aucune justification pour les autres fondements (auteur, cite(S), texte,
         négation d'un atome). Même statut d'état global que preuves_interrompues/1.
 
+    temoins_admissibles(+K, +Preuves, -ParPreuve) : LECTURE SEULE, après le calcul. Pour chaque preuve rendue (preuve/6, faite avec K),
+        la liste, dans l'ordre de ses justifications, de ses liens lexicaux (couverture/3, chemin/2) sous la forme
+        temoins(Condition, Atome, Cat, Mot, Type, Genre, Temoin, Temoins) : Genre couverture | chemin ; Temoin, le sens que la
+        preuve montre ; Temoins, triés, les sens témoins que liens_pos/7 rend pour le même mot et le même type (couverture : tous
+        les sens du mot ; chemin : ceux qui ont un chemin). Ce sont les témoins que le lien pourrait montrer, avant le choix
+        conjoint des appuis (ni INC-1 à INC-6, ni la lecture niée ne les filtrent). Ni appui examiné, ni budget, ni preuve, ni ordre :
+        seule liens_pos/7 (et ses tables) est lue. Un témoin montré absent de cette liste est une erreur
+        temoin_hors_admissibles (une preuve faite avec un autre K), jamais une liste vide. Un lien de nom n'est pas un lien lexical.
+
     solutions_classees(+K, +Graphe, +Requete, +Options, -Vue) : la vue que le moteur de référence doit reproduire exactement
         vue(Certifiables, Contradictoires, NonCertifiees, Fausses)
           Certifiables   [cert(Classe, Sigma, Selection)] ; Classe : vraie | sous_hypotheses([hyp(Nature, Contenu), …])
@@ -95,7 +104,7 @@
 :- module(satisfaction, [ satisfaire/5, satisfaire_lot/5, solutions_classees/5, version_noyau/1,
                           budget/1, empreinte/2, oublier_tables/0, noeuds_de_type/5,
                           ouvrir_session/1, signature_de_k/2, preuves_interrompues/1,
-                          justifications_des_refutations/1 ]).
+                          justifications_des_refutations/1, temoins_admissibles/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -797,6 +806,30 @@ solutions_appui(K, M, P, L, A, Genre, Sols) :-
         )
     ;   findall(s(A, Q, Ap), appui_core(K, M, P, L, A, Genre, Q, Ap), Sols)
     ).
+
+% les témoins admissibles des liens lexicaux de preuves rendues (option --temoins-admissibles ; lecture seule, voir l'en-tête)
+temoins_admissibles(K, Preuves, ParPreuve) :-
+    must_be(atom, K), must_be(list, Preuves),
+    ouvrir_session(K),
+    maplist(temoins_d_une_preuve(K), Preuves, ParPreuve).
+temoins_d_une_preuve(K, P, Liens) :-
+    (   P = preuve(_, Versions, _, _, Justifications, _), is_list(Versions), memberchk(langues(LT, LQ), Versions),
+        is_list(Justifications)
+    ->  true
+    ;   domain_error(preuve_du_noyau, P)
+    ),
+    convlist(temoins_d_une_justification(K, LT, LQ), Justifications, Liens).
+temoins_d_une_justification(K, LT, LQ, j(Condition, Atome, appui(_, _, _, Lien)),
+                            temoins(Condition, Atome, Cat, W, T, Genre, S0, Temoins)) :-
+    lien_lexical_cite(Lien, Genre, W, S0),
+    (   categorie(Atome, Cat, T) -> true ; domain_error(atome_d_un_lien_lexical, Atome) ),
+    liens_pos(K, LT, LQ, Cat, W, T, Liens),
+    findall(S, member(l(S, _, _, _), Liens), Ss), sort(Ss, Temoins),
+    (   memberchk(l(S0, Lien, _, _), Liens) -> true
+    ;   throw(error(temoin_hors_admissibles(Atome, W, S0, Temoins), _))
+    ).
+lien_lexical_cite(couverture(W, S0, _), couverture, W, S0).
+lien_lexical_cite(chemin(W, [S0|_]), chemin, W, S0).
 
 % le lien positif d'un mot du texte vers le type d'un atome
 lien_pos(K, M, L, Cat, W, T, Lien) :-

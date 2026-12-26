@@ -777,6 +777,15 @@ sur toutes les lignes et dans le manifeste. À la forme de la 1.6 s'ajoutent `us
 prédicat, tous les rangs valent 1 et `versions.k_rangs` vaut `"absents"`. La 1.0 à la 1.6 restent valides, et les huit versions sont acceptées en
 entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
 
+**Les témoins admissibles : `--temoins-admissibles` (lecture seule, désactivée par défaut ; 1.7 inchangée de forme, champ facultatif).** Avec
+l'option (noyau seulement ; refusée avec la baseline), chaque preuve écrite, y compris dans `diagnostic.preuves_avant_interruption`, porte
+`temoins_admissibles` : une entrée par lien lexical (couverture ou chemin) de la preuve, `{condition, atome, categorie, mot, type, lien, temoin,
+temoins}`. `temoins` est l'ensemble des sens témoins que `satisfaction:liens_pos/7` rend pour ce mot et ce type (couverture : tous les sens du
+mot ; chemin : ceux qui ont un chemin) ; `temoin` est celui que la preuve montre. Ce sont les témoins que le lien pourrait montrer **avant** le
+choix conjoint des appuis : ni les incompatibilités INC-1 à INC-6 ni la lecture niée ne les filtrent. L'accès est `satisfaction:temoins_admissibles/3`,
+lu après la traduction : ni statut, ni preuve, ni ordre, ni verdict du vérificateur, ni budget consommé ne changent. Sans l'option, la sortie est
+identique à l'octet à celle d'avant (hors `couts_ms` et `versions.regles`). Le temps de l'écriture du champ est compté dans la garde dure du document.
+
 ## 4. Les dépendances par catégorie
 
 | catégorie | dépendances | qui en a besoin |

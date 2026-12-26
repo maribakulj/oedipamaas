@@ -684,13 +684,14 @@ c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
 c_preuve(D, Ch, P, E) :-
     (   depuis_1_7(D)
-    ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang], [], E)
+    ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang], [temoins_admissibles], E)
     ;   depuis_1_2(D)
     ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical], [], E)
     ;   objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme], [], E)
     ).
 c_preuve(D, Ch, P, E) :- depuis_1_2(D), enfant(Ch, P, appui_lexical, c_classe_de_preuve, E).
 c_preuve(D, Ch, P, E) :- depuis_1_7(D), enfant(Ch, P, rang, c_rang, E).
+c_preuve(D, Ch, P, E) :- depuis_1_7(D), enfant(Ch, P, temoins_admissibles, t_liste(c_temoins_d_un_lien), E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
@@ -716,6 +717,16 @@ c_preuve(_, Ch, P, E) :-
     noeud(P, certification, Ce), noeud(Ce, negative, true),
     sous(Ch, 'certification/negative', C),
     err(C, "une réfutation va dans ecartes, jamais dans les preuves d'un code (L6)", E).
+% facultatif (option --temoins-admissibles) : les liens lexicaux de la preuve, chacun avec ses témoins admissibles, dont le sien
+c_temoins_d_un_lien(Ch, X, E) :-
+    objet(Ch, X, [condition, atome, categorie, mot, type, lien, temoin, temoins], [], E).
+c_temoins_d_un_lien(Ch, X, E) :- member(K, [condition, atome, mot, type, temoin]), enfant(Ch, X, K, t_chaine, E).
+c_temoins_d_un_lien(Ch, X, E) :- enfant(Ch, X, categorie, t_vocabulaire([n, a, v, r]), E).
+c_temoins_d_un_lien(Ch, X, E) :- enfant(Ch, X, lien, t_vocabulaire([couverture, chemin]), E).
+c_temoins_d_un_lien(Ch, X, E) :- enfant(Ch, X, temoins, t_liste(t_chaine), E).
+c_temoins_d_un_lien(Ch, X, E) :-
+    noeud(X, temoins, Ts), is_list(Ts), noeud(X, temoin, T), \+ memberchk(T, Ts),
+    sous(Ch, temoin, C), err(C, "le témoin de la preuve est l'un de ses témoins admissibles", E).
 c_classe_de_preuve(Ch, X, E) :- classes_d_appui_lexical(Vs), t_vocabulaire(Vs, Ch, X, E).
 c_verdict(Ch, X, E) :- t_vocabulaire_chaines(["accepte", "rejete", "non_verifie"], Ch, X, E).
 c_belnap(Ch, X, E) :- belnap(Bs), t_vocabulaire_chaines(Bs, Ch, X, E).

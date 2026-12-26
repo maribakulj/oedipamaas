@@ -167,6 +167,7 @@ usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
          [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
          [--budget N] [--delai-ms N] [--diagnostic] [--strict] [--experience passe_narratif] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
+         [--temoins-admissibles]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
@@ -203,12 +204,17 @@ usage(Texte) :-
                        narratif » de interpretation.pl). Sans effet, avec mention (lecture.experience.appliquee: false), sur un document au genre qui
                        requiert déjà l'ancrage (cartel, notice, savant, inconnu strict). Quand elle est demandée, chaque ligne dit `lecture.experience` et
                        versions.reglages.experience. Sans l'option, la sortie ne change pas
+  --temoins-admissibles
+                       lecture seule, DÉSACTIVÉE par défaut (le noyau seulement) : chaque preuve écrite porte en plus `temoins_admissibles`,
+                       pour chacun de ses liens lexicaux (couverture, chemin) : condition, atome, catégorie, mot, type, lien, temoin (celui
+                       de la preuve) et temoins (ceux que le noyau pourrait montrer pour ce mot et ce type). Ni statut, ni preuve, ni ordre,
+                       ni vérification, ni budget ne changent. Sans l'option, la sortie ne change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
 options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience]).
-options_booleennes([diagnostic, strict, aide, version, 'k-essai']).
+options_booleennes([diagnostic, strict, aide, version, 'k-essai', 'temoins-admissibles']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
 analyser_argv(Argv, Opts) :-
@@ -261,12 +267,20 @@ valider_options(O) :-
     valider_options_preference(O),
     valider_options_strict(O),
     valider_options_experience(O),
+    valider_options_temoins(O),
     valider_options_k(O).
 
 % --strict : le noyau seulement (la baseline lit sans genre ni ancrage : aucune option sans effet)
 valider_options_strict(O) :-
     (   get_dict(strict, O, true), get_dict(raisonneur, O, 'historique-t1t2')
     ->  throw(usage(format("--strict ne vaut que pour le noyau : la baseline n'a pas de lecture par genre", [])))
+    ;   true
+    ).
+
+% --temoins-admissibles : le noyau seulement (la baseline n'a pas de liens de preuve : aucune option sans effet)
+valider_options_temoins(O) :-
+    (   get_dict('temoins-admissibles', O, true), get_dict(raisonneur, O, 'historique-t1t2')
+    ->  throw(usage(format("--temoins-admissibles ne vaut que pour le noyau : la baseline n'a pas de preuves du noyau", [])))
     ;   true
     ).
 
@@ -360,6 +374,7 @@ executer(Opts, Code) :-
     ( get_dict(diagnostic, Opts, true) -> Diag = true ; Diag = false ),
     ( get_dict(strict, Opts, true) -> Strict = true ; Strict = false ),
     ( get_dict(experience, Opts, Xp) -> true ; Xp = aucune ),
+    ( get_dict('temoins-admissibles', Opts, true) -> Temoins = true ; Temoins = false ),
     ( get_dict(texte, Opts, Texte), Texte \== '' -> Mode = texte(Texte)
     ; get_dict(entree, Opts, E), get_dict(sortie, Opts, S) -> Mode = lot(E, S)
     ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
@@ -371,7 +386,7 @@ executer(Opts, Code) :-
     ( get_dict(preference, Opts, Pref) -> true ; Pref = historique ),
     catch(catch(( preparer_la_preference(Raisonneur, Pref, Base, PrefDesc),
                   Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, strict: Strict, experience: Xp, k: KInfo,
-                            preference: Pref, preference_desc: PrefDesc},
+                            preference: Pref, preference_desc: PrefDesc, temoins_admissibles: Temoins},
                   lancer(Mode, L, Ctx, Code) ),
                 error(existence_error(reglage, Nom), _),
                 echec_d_usage("le réglage ~w est requis (--stanza DOSSIER)", [Nom])),
@@ -1257,8 +1272,13 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         preuves_avant_interruption(K.module, L, Codes, Echeance, Avant0),
         findall(H-V, verdict_preuve(H, V), Verdicts),
         findall(H-V, verdict_preuve_moins(H, V), VerdictsMoins),                       % garde C_E : [] si K n'a aucun alias réfuté
-        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
-        preuves_avant_interruption_json(K.module, Verdicts, Avant0, Avant),
+        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, sortie(Js0, Ecartes, SansSuff, Complet)),
+        preuves_avant_interruption_json(K.module, Verdicts, Avant0, Avant1),
+        % --temoins-admissibles : un champ de plus par preuve, lu après coup ; sans l'option, rien n'est appelé
+        (   get_dict(temoins_admissibles, Ctx, true)
+        ->  avec_temoins_admissibles(K.module, Codes, Js0, Js), avec_temoins_avant_interruption(K.module, Avant0, Avant1, Avant)
+        ;   Js = Js0, Avant = Avant1
+        ),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
         interruption_diagnostique(Codes, EnRetardN, CompletDiag, IntDiag),

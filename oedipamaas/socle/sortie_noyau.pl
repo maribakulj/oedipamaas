@@ -113,7 +113,8 @@
                           qualification_du_noyau/1, kctx_de/3,
                           classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6, usage_d_un_code/7,
                           usage_d_un_code/8, rang_d_une_preuve/3, rang_d_un_code/2, k_rangs/2,
-                          usage_sans_appui_lexical/1, diagnostic_des_codes/3 ]).
+                          usage_sans_appui_lexical/1, diagnostic_des_codes/3,
+                          avec_temoins_admissibles/4, avec_temoins_avant_interruption/4 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -972,6 +973,43 @@ fondements_textes(Fd, Fs) :-
     maplist(terme_texte, Autres, Fs1),
     findall(S, ( member(postulat_de_refutation(Id), Ps), format(string(S), "postulat(~w)", [Id]) ), Ss0), sort(Ss0, Ss),
     append(Fs1, Ss, Fs).
+
+% --- Les témoins admissibles (option --temoins-admissibles de la commande ; lecture seule) ------------------------------------
+% Un champ de plus par preuve, `temoins_admissibles`, ajouté APRÈS la traduction : aucun autre champ, aucun ordre, aucun verdict ne
+% change. Sans l'option, ces prédicats ne sont pas appelés. Les termes (atome, témoins) sont écrits en « ~q » ; condition, mot et
+% type en « ~w ».
+
+% avec_temoins_admissibles(+K, +Codes, +Json0, -Json) : Codes, les codes de codage.pl ; Json0, les codes écrits par codes_vers_json/5
+% (rangés par rang, sans les sans_suffisante) : chacun retrouve son code du noyau par sa notation, unique dans un document
+avec_temoins_admissibles(K, Codes, Js0, Js) :-
+    findall(S-Ps, ( member(code(N, St, Det, _), Codes), format(string(S), "~w", [N]), preuves_du_detail(St, Det, Ps) ), Paires),
+    maplist(temoins_d_un_code_json(K, Paires), Js0, Js).
+temoins_d_un_code_json(K, Paires, J0, J) :-
+    get_dict(notation, J0, N),
+    (   findall(Ps, member(N-Ps, Paires), [Ps0]) -> true ; domain_error(notation_d_un_seul_code, N) ),
+    get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
+    temoins_des_preuves_json(K, Ps0, PJs0, PJs),
+    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).
+
+% avec_temoins_avant_interruption(+K, +Entrees, +Json0, -Json) : la même chose pour diagnostic.preuves_avant_interruption
+avec_temoins_avant_interruption(K, Entrees, Js0, Js) :-
+    must_be(list, Entrees), must_be(list, Js0),
+    ( same_length(Entrees, Js0) -> true ; domain_error(entrees_avant_interruption_traduites, Js0) ),
+    maplist(temoins_d_une_entree_json(K), Entrees, Js0, Js).
+temoins_d_une_entree_json(K, pi(_, Ps), E0, E) :-
+    get_dict(preuves, E0, PJs0), temoins_des_preuves_json(K, Ps, PJs0, PJs), E = E0.put(preuves, PJs).
+
+temoins_des_preuves_json(K, Ps, PJs0, PJs) :-
+    must_be(list, PJs0),
+    ( same_length(Ps, PJs0) -> true ; domain_error(preuves_traduites, PJs0) ),
+    satisfaction:temoins_admissibles(K, Ps, ParPreuve),
+    maplist(avec_temoins_de_la_preuve, ParPreuve, PJs0, PJs).
+avec_temoins_de_la_preuve(Liens, PJ0, PJ) :-
+    maplist(temoins_json, Liens, Ls), PJ = PJ0.put(temoins_admissibles, Ls).
+temoins_json(temoins(C, A, Cat, W, T, Genre, S0, Temoins),
+             _{condition: Cs, atome: As, categorie: Cat, mot: Ws, type: Ts, lien: Genre, temoin: S0s, temoins: Ss}) :-
+    format(string(Cs), "~w", [C]), format(string(As), "~q", [A]), format(string(Ws), "~w", [W]), format(string(Ts), "~w", [T]),
+    format(string(S0s), "~q", [S0]), maplist([S, X]>>format(string(X), "~q", [S]), Temoins, Ss).
 
 % --- Les preuves trouvées avant une interruption (NOYAU 0.4, Q3) ------------------------------------------------------------------
 % preuves_avant_interruption_json(+Verdicts, +Entrees, -Json) : Entrees : [pi(Notation, Preuves)], les preuves du noyau trouvées
