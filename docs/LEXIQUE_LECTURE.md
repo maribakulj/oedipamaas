@@ -1,4 +1,4 @@
-# Le lexique de la négation et de la modalité dans les ressources (spécification 1.2, 26/12)
+# Le lexique de la négation et de la modalité dans les ressources (spécification 1.3, 26/12)
 
 ## 1. Objet
 
@@ -79,6 +79,7 @@ notice, négation avec copule) fait l'objet d'une spécification à part.
 
 ## Historique
 
+- 1.3 (26/12) : classes grammaticales `copule`, `focalisation` et `correction`, pour les options `identites` et `oeuvre_sujet` de `docs/PORTEE_NEGATION_MODALITE.md` 0.4 ; le test d'inventaire exact est étendu à ces seuls mots.
 - 1.2 (26/12, revue de la PR #139) : verbes d'existence déplacés ; lexique dans l'empreinte du chemin historique.
 - 1.1 (26/12, après l'implémentation et les tests de l'étape A, avant toute mesure) : classes grammaticales non
   déclarées closes ; `negation_nominale` ajoutée ; toutes les langues consultées à l'étape A ; forme de la provenance
