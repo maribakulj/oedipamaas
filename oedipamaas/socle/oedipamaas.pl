@@ -1385,9 +1385,16 @@ trace_en_json(figuration(A, R, Av, Ap), _{assertion: AS, regle: RS, avant: AvS, 
 
 marqueurs_sans_portee_du_document(Ctx, Doc, A, N) :-
     (   nb_current(marqueurs_sans_portee, document(Id, N0)), Id == Doc.id -> N = N0
-    ;   A = analyse(Phrases, _), lire_la_figure(Ctx, Doc, Phrases, _, N) -> true
+    ;   A = analyse(Phrases, _), compter_les_marqueurs(Ctx, Doc, Phrases, N) -> true
     ;   throw(error(lecture_sans_compte_de_marqueurs(Doc.id), _))
     ).
+% le compte seul, sous les options de lire_la_figure/5 moins les traits de la désignation relationnelle : ce sont des faits en plus, sans
+% effet sur les marqueurs, et ils demandent WordNet et WOLF
+compter_les_marqueurs(Ctx, Doc, Phrases, N) :-
+    texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
+    options_de_lecture(Ctx, Doc, G, Os0),
+    exclude(==(designation_relationnelle(true)), Os0, Os),
+    interpretation:interpreter(Texte, L, G, 0, Phrases, _, Os, N).
 
 %   assertions_de_figure(+Base, +Document, -Assertions) : les assertions (liste de termes validée par assertions:valider/2) que le chemin du noyau
 %     passe au codage pour ce document : l'analyse du texte de figure (UDPipe, OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES), puis le lecteur, avec
