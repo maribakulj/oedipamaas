@@ -40,6 +40,9 @@
     texte la rattache à l'image) ; `inconnu` est lu comme une description, et, en mode strict, comme un genre non descriptif. Chaque ligne du
     noyau qui a un texte de figure écrit `lecture` {genre, ancrage, strict, marqueurs_sans_portee} (ce dernier : les occurrences d'un marqueur de la liste M qui n'ont ouvert
     aucune portée). Le récit rapporté (marqueurs_recit.pl) est actif pour tous les genres.
+    Ce que le texte figure ou mentionne (docs/FIGURATION_ET_MENTION.md) : --figuration f1,f2,f3,f4,f5 (un sous-ensemble ; le noyau seulement ;
+    DÉSACTIVÉE par défaut : sans elle, la sortie ne change pas). versions.reglages.figuration la dit ; avec --diagnostic (ou l'option de
+    document `diagnostic`), lecture.figuration donne la trace des requalifications.
     (ce module est aussi une bibliothèque : analyser_documents/3 est l'ancien chemin T1/T2, inchangé ; commande.pl n'est
     que le point d'entrée)
 */
@@ -166,7 +169,7 @@ preparer_t1t2 :-
 usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
          [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
-         [--budget N] [--delai-ms N] [--diagnostic] [--strict] [--experience passe_narratif] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
+         [--budget N] [--delai-ms N] [--diagnostic] [--strict] [--experience passe_narratif] [--figuration f1,f2,f3,f4,f5] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
@@ -203,11 +206,17 @@ usage(Texte) :-
                        narratif » de interpretation.pl). Sans effet, avec mention (lecture.experience.appliquee: false), sur un document au genre qui
                        requiert déjà l'ancrage (cartel, notice, savant, inconnu strict). Quand elle est demandée, chaque ligne dit `lecture.experience` et
                        versions.reglages.experience. Sans l'option, la sortie ne change pas
+  --figuration REGLES  les règles de docs/FIGURATION_ET_MENTION.md, séparées par des virgules, parmi f1 à f5 ; DÉSACTIVÉE par défaut (le noyau
+                       seulement). Elle requalifie (portee oeuvre ou source, modalite non_affirme) ce que le texte ne pose pas comme figuré. Quand elle
+                       est demandée, chaque ligne dit versions.reglages.figuration, et, avec le diagnostic, lecture.figuration (la trace). Sans
+                       l'option, la sortie ne change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
-options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience]).
+options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience,
+                     figuration]).
+regle_de_figuration(R) :- memberchk(R, [f1, f2, f3, f4, f5]).
 options_booleennes([diagnostic, strict, aide, version, 'k-essai']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
@@ -261,6 +270,7 @@ valider_options(O) :-
     valider_options_preference(O),
     valider_options_strict(O),
     valider_options_experience(O),
+    valider_options_figuration(O),
     valider_options_k(O).
 
 % --strict : le noyau seulement (la baseline lit sans genre ni ancrage : aucune option sans effet)
@@ -282,6 +292,21 @@ valider_options_experience(O) :-
         )
     ;   true
     ).
+
+% --figuration : des règles connues, sans répétition, le noyau seulement
+valider_options_figuration(O) :-
+    (   get_dict(figuration, O, V)
+    ->  regles_de_l_option(V, Rs),
+        (   Rs \== [], forall(member(R, Rs), regle_de_figuration(R)), sort(Rs, Ss), same_length(Rs, Ss) -> true
+        ;   throw(usage(format("--figuration : des règles parmi f1, f2, f3, f4, f5, séparées par des virgules, sans répétition (reçu : ~w)", [V])))
+        ),
+        (   get_dict(raisonneur, O, 'historique-t1t2')
+        ->  throw(usage(format("--figuration ne vaut que pour le noyau : la baseline n'a pas de lecture par genre", [])))
+        ;   true
+        )
+    ;   true
+    ).
+regles_de_l_option(V, Rs) :- atomic_list_concat(Rs, ',', V).
 
 % la politique de préférence : une politique enregistrée (preference.pl) ; le noyau seulement (la baseline n'a pas de préférence)
 valider_options_preference(O) :-
@@ -360,6 +385,7 @@ executer(Opts, Code) :-
     ( get_dict(diagnostic, Opts, true) -> Diag = true ; Diag = false ),
     ( get_dict(strict, Opts, true) -> Strict = true ; Strict = false ),
     ( get_dict(experience, Opts, Xp) -> true ; Xp = aucune ),
+    ( get_dict(figuration, Opts, Fg0) -> regles_de_l_option(Fg0, Fg1), sort(Fg1, Fg) ; Fg = aucune ),
     ( get_dict(texte, Opts, Texte), Texte \== '' -> Mode = texte(Texte)
     ; get_dict(entree, Opts, E), get_dict(sortie, Opts, S) -> Mode = lot(E, S)
     ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
@@ -370,7 +396,7 @@ executer(Opts, Code) :-
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
     ( get_dict(preference, Opts, Pref) -> true ; Pref = historique ),
     catch(catch(( preparer_la_preference(Raisonneur, Pref, Base, PrefDesc),
-                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, strict: Strict, experience: Xp, k: KInfo,
+                  Ctx = ctx{base: Base, raisonneur: Raisonneur, genre: G, budget: Budget, delai: Delai, diagnostic: Diag, strict: Strict, experience: Xp, figuration: Fg, k: KInfo,
                             preference: Pref, preference_desc: PrefDesc},
                   lancer(Mode, L, Ctx, Code) ),
                 error(existence_error(reglage, Nom), _),
@@ -966,7 +992,8 @@ remettre_couts :-
     forall(member(P, Ps), ( cout_cle(P, K), nb_setval(K, 0.0) )),
     retractall(verdict_preuve(_, _)), retractall(verdict_preuve_moins(_, _)), nb_setval(verdict_moins_en_cours, false),
     nb_setval(ids_en_retard, []), nb_setval(ids_en_retard_necessaires, []), nb_setval(phase_courante, lecture), nb_setval(delai_actif, false),
-    nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false), nb_setval(marqueurs_sans_portee, aucun).
+    nb_setval(verification_limite, aucune), nb_setval(verification_sautee, false), nb_setval(marqueurs_sans_portee, aucun),
+    nb_setval(trace_de_figuration, aucune).
 lire_cout(Phase, S) :- cout_cle(Phase, K), ( nb_current(K, S) -> true ; S = 0.0 ).
 en_ms(S, Ms) :- Ms is round(S * 1000000) / 1000.0.
 
@@ -1021,7 +1048,9 @@ reglages(Ctx, Reglages) :-
     ;   atomic_list_concat(Marques, ' ; ', Marque0), atom_string(Marque0, Marque), Reglages1 = R0.put(index_perime, Marque)
     ),
     % l'expérience du lecteur (--experience), déclarée seulement quand elle est demandée (champ facultatif)
-    (   experience_demandee(Ctx, Xp) -> atom_string(Xp, XpS), Reglages = Reglages1.put(experience, XpS) ; Reglages = Reglages1 ).
+    (   experience_demandee(Ctx, Xp) -> atom_string(Xp, XpS), Reglages2 = Reglages1.put(experience, XpS) ; Reglages2 = Reglages1 ),
+    % les règles de figuration (--figuration), de même
+    (   figuration_demandee(Ctx, Fg) -> maplist(atom_string, Fg, FgS), Reglages = Reglages2.put(figuration, FgS) ; Reglages = Reglages2 ).
 
 % les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
@@ -1033,8 +1062,8 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              connaissances_commun, connaissances_en, connaissances_fr]), Dx = Dir
-                 ; member(X, [adaptateur_historique, connaissances_k]), Dx = DirK ),
+                              connaissances_commun, connaissances_en, connaissances_fr, figuration]), Dx = Dir
+                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     directory_file_path(Base, 'requetes_index.pl', Rq),
@@ -1274,7 +1303,11 @@ lire_la_figure(Ctx, Doc, Phrases, Fs) :- lire_la_figure(Ctx, Doc, Phrases, Fs, _
 lire_la_figure(Ctx, Doc, Phrases, Fs, MarqSansPortee) :-
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
     options_de_lecture(Ctx, Doc, G, Os),
-    interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os, MarqSansPortee).
+    (   memberchk(figuration(_), Os)
+    ->  interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, [figuration_trace(Trace)|Os], MarqSansPortee),
+        nb_setval(trace_de_figuration, document(Doc.id, Trace))
+    ;   interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os, MarqSansPortee)
+    ).
 
 % options_de_lecture(+Ctx, +Doc, -GenreEffectif, -Options) : le genre de lecture et les options du lecteur
 % L'ancrage requis est la v1 (amendement du 19/12) ; OEDIPAMAAS_ANCRAGE=v2 demande la v2 (mondes.pl), réglage de comparaison, déclaré dans
@@ -1286,10 +1319,13 @@ options_de_lecture(Ctx, Doc, G, Os) :-
     (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
     ;   Os0 = [ancrage(A), recit_rapporte(true)]
     ),
-    (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os) ; Os = Os0 ).
+    (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os1) ; Os1 = Os0 ),
+    (   figuration_demandee(Ctx, Fg) -> append(Os1, [figuration(Fg)], Os) ; Os = Os1 ).
 
 % l'expérience du lecteur demandée par la commande (--experience) ; échoue sans elle (le contexte d'un appel sans commande n'en a pas)
 experience_demandee(Ctx, Xp) :- get_dict(experience, Ctx, Xp), Xp \== aucune.
+% les règles de figuration demandées (--figuration) ; échoue sans elles
+figuration_demandee(Ctx, Fg) :- get_dict(figuration, Ctx, Fg), Fg \== aucune.
 
 % le mode strict du document : son option `strict` l'emporte sur celle de la commande (--strict) ; non strict par défaut
 mode_strict(Ctx, Doc, Strict) :-
@@ -1310,9 +1346,24 @@ lecture_du_document(Ctx, Doc, A, Lec) :-
     Lec0 = _{genre: GS, ancrage: AS, strict: Strict, marqueurs_sans_portee: N},
     (   memberchk(experience(Xp), Os)
     ->  atom_string(Xp, XpS), ( An == par_construction -> Appl = true ; Appl = false ),
-        Lec = Lec0.put(experience, _{nom: XpS, appliquee: Appl})
-    ;   Lec = Lec0
+        Lec1 = Lec0.put(experience, _{nom: XpS, appliquee: Appl})
+    ;   Lec1 = Lec0
+    ),
+    (   memberchk(figuration(_), Os), diagnostic_du_document(Ctx, Doc, true)
+    ->  trace_du_document(Ctx, Doc, A, Trace), maplist(trace_en_json, Trace, Js),
+        Lec = Lec1.put(figuration, Js)
+    ;   Lec = Lec1
     ).
+
+% la trace de la lecture du document ; si elle n'a pas abouti (délai), elle est refaite, comme le compte des marqueurs
+trace_du_document(Ctx, Doc, A, Trace) :-
+    (   nb_current(trace_de_figuration, document(Id, Trace0)), Id == Doc.id -> Trace = Trace0
+    ;   A = analyse(Phrases, _), lire_la_figure(Ctx, Doc, Phrases, _, _),
+        nb_current(trace_de_figuration, document(Id2, Trace1)), Id2 == Doc.id -> Trace = Trace1
+    ;   throw(error(lecture_sans_trace_de_figuration(Doc.id), _))
+    ).
+trace_en_json(figuration(A, R, Av, Ap), _{assertion: AS, regle: RS, avant: AvS, apres: ApS}) :-
+    atom_string(A, AS), atom_string(R, RS), atom_string(Av, AvS), atom_string(Ap, ApS).
 
 marqueurs_sans_portee_du_document(Ctx, Doc, A, N) :-
     (   nb_current(marqueurs_sans_portee, document(Id, N0)), Id == Doc.id -> N = N0

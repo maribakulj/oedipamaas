@@ -1,7 +1,8 @@
 :- encoding(utf8).
 /*  Le rang 2 « visible et marqué » du pivot de DBnary : `config(pivot_rang_2, cache | visible_marque)`.
     Source des attentes : docs/PIVOT_SENS_A_SENS.md, précision 0.3 (§ 3 bis, invariants I8, I9, I10), avec les §§ 2, 3 (et 0.2.1),
-    4 et 5 pour la règle 0.2 elle-même ; docs/SPECIFICATION_K.md (§ 6.3 codes de sortie, INV-J1). Aucune attente n'est tirée de la
+    4 et 5 pour la règle 0.2 elle-même, et la précision 0.3.2 pour les jugements ; docs/SPECIFICATION_K.md (§ 6.3 codes de sortie,
+    § 6.4 INV-J1 et INV-Q1, § 3.3 statuts et contestation). Aucune attente n'est tirée de la
     sortie du code testé. Données : toutes synthétiques et inventées. Jeux synthétiques et construction de K repris de
     test_pivot_sens_a_sens.pl (même auteur).
 
@@ -20,7 +21,12 @@
           sont couverts, les autres ouverts), avec SPECIFICATION_K § 7.2 (un sens ouvert n'a aucun pas) ;
       L5  `rang_relation/2` est contrôlé dans k.pl ; la sortie de transformer/3 peut le porter ou non (si elle le porte, exactement) ;
       L6  le manifeste d'une construction `visible_marque` nomme l'option (contrat ; le § 3 bis ne le dit pas) ;
-      L7  avec `visible_marque`, un jugement qui désigne une lexicalisation de rang 2 trouve sa relation ;
+      L7  (0.3.2, qui remplace la lecture « le jugement trouve sa relation de rang 2 ») un sélecteur rel(Id) portant l'identifiant
+          que la relation de rang 2 a en `visible_marque` désigne cette lexicalisation DBnary : erreur de configuration dans les
+          deux modes (« dans les deux modes » : la même configuration a la même issue) ;
+      L9  « avant toute construction » : ni k.pl, ni manifeste.pl, ni violations.pl ; « nommés » : le message porte l'identifiant
+          du jugement, l'IRI de l'entrée et le synset, quelle que soit sa forme ;
+      L10 « un jugement de la configuration » : tout jugement, même d'un autre périmètre ou non recevable (INV-Q1) ;
       L8  « le noyau et le vérificateur ne le lisent pas » : socle/satisfaction.pl, satisfaction_reference.pl, verificateur.pl.
 
     Précision 0.3.1 (ajoutée après l'implémentation) : voir L4. Un nœud ouvert n'a ni relation citée ni pas d'inclusion ; les unités
@@ -607,6 +613,7 @@ options(cache, [config(regle_pivot_dbnary, pivot_sens_a_sens_0_2), config(pivot_
 options(vm, [config(regle_pivot_dbnary, pivot_sens_a_sens_0_2), config(pivot_rang_2, visible_marque)]).
 options(vm_01, [config(regle_pivot_dbnary, pivot_traduction_anglaise_0_1), config(pivot_rang_2, visible_marque)]).
 options(vm_defaut, [config(pivot_rang_2, visible_marque)]).
+options(sans_option, []).
 options(inconnue, [config(regle_pivot_dbnary, pivot_sens_a_sens_0_2), config(pivot_rang_2, visible)]).
 
 :- dynamic k_cache/2.
@@ -806,15 +813,6 @@ test(i10_les_relations_de_rang_2_sont_proposees) :-
     forall(member(R, Rs), memberchk(qualification(R, proposee, _, _, _), Ts)).
 test(les_relations_de_visible_marque_sont_celles_de_la_0_1) :-
     termes_k(principal, v01, A), termes_k(principal, vm, B), couples_rel_k(A, L), couples_rel_k(B, L), L \== [].
-% LECTURE L7 : le jugement trouve sa relation de rang 2, qui reste marquée
-test(un_jugement_sur_un_rang_2_s_applique_et_la_marque_reste, [true(Code-St == 0-attestee)]) :-
-    termes_k(principal, vm, Ts0), concept_n(90000005, C),
-    once(( member(entree(dbnary_fr, _, E, truc, _, A), Ts0), memberchk(langue-fr, A) )),
-    format(string(J), "~q.~n", [jugement(j_truc, lexicalisation(dbnary_fr, E, C), attestee, personne(relectrice_a),
-                                         relecture_de_test, iconographie_fr, guide_0_1, '2026-11-29', 'justification', [])]),
-    construit(principal, vm, J, k(Code, _, _, _, Ts, _, _, _)),
-    once(( member(relation(R, lexicalisation, [e(dbnary_fr, _, E), C], _, _, _), Ts) )),
-    memberchk(qualification(R, St, _, _, _), Ts), memberchk(rang_relation(R, 2), Ts).
 % LECTURE L8
 test(le_noyau_et_le_verificateur_ne_lisent_pas_la_marque,
      [forall(member(F, ['satisfaction.pl', 'satisfaction_reference.pl', 'verificateur.pl']))]) :-
@@ -822,6 +820,219 @@ test(le_noyau_et_le_verificateur_ne_lisent_pas_la_marque,
     \+ sub_string(S, _, _, _, "rang_relation").
 
 :- end_tests(rang2_k_i10).
+
+% =================================================================================================================================
+% Précision 0.3.2 : un jugement qui désigne une lexicalisation DBnary de rang 2 est une erreur de configuration (code 2, rien
+% d'écrit, couple et jugement nommés), dans les deux modes ; rang 1, autres ressources et règle 0.1 inchangés
+
+mode_02(v02).                % option pivot_rang_2 absente : `cache`
+mode_02(cache).
+mode_02(vm).
+statut_juge(attestee).
+statut_juge(rejetee).
+
+iri_entree(M, K, Iri) :- format(atom(Iri), 'http://kaiko.getalp.org/dbnary/fra/~w__nom__~d', [M, K]).
+jugement_texte(Id, Sel, St, Methode, Perimetre, Texte) :-
+    format(string(Texte), "~q.~n", [jugement(Id, Sel, St, personne(relectrice_a), Methode, Perimetre, guide_0_1, '2026-11-29',
+                                             'justification de l essai', [])]).
+jugement_texte(Id, Sel, St, Texte) :- jugement_texte(Id, Sel, St, relecture_de_test, iconographie_fr, Texte).
+% le couple M-K-N : l'entrée K du mot M et le synset N
+selecteur_couple(M-K-N, lexicalisation(dbnary_fr, Iri, C)) :- iri_entree(M, K, Iri), concept_n(N, C).
+relation_du_couple(Ts, M-K-N, R) :-
+    iri_entree(M, K, Iri), concept_n(N, C), once(member(relation(R, lexicalisation, [e(dbnary_fr, _, Iri), C], _, _, _), Ts)).
+
+couple_rang_2(truc-1-90000005).
+couple_rang_2(chose-1-90000001).          % traduction sans sens
+couple_rang_2(mixte-1-90000013).          % WOLF porte aussi ce synset pour ce mot
+couple_rang_2(bip-2-90000001).            % le même (mot, synset) est au rang 1 par l'entrée 1
+couple_rang_2(duo-1-90000003).            % entrée dont un autre couple est au rang 1
+couple_rang_1(machin-1-90000001).
+couple_rang_1(duo-1-90000002).
+couple_rang_1(bip-1-90000001).
+
+manquements_au_refus(k(Code, Err, _, S, _, _, _, _), Id, M-K-N, Ms) :-
+    iri_entree(M, K, Iri), concept_n(N, C),
+    findall(X, manque_au_refus(Code, Err, S, [Id, Iri, C], X), Ms).
+manque_au_refus(Code, _, _, _, code(Code)) :- Code \== 2.
+manque_au_refus(_, _, S, _, ecrit(F)) :- member(F, ['k.pl', 'manifeste.pl', 'violations.pl']), chemin(S, F, P), exists_file(P).
+manque_au_refus(_, Err, _, Noms, non_nomme(X)) :- member(X, Noms), \+ sub_string(Err, _, _, _, X).
+
+% le jugement accepté : code 0, la relation désignée a le statut jugé, et elle n'est pas marquée
+manquements_a_l_accord(k(Code, _, _, _, Ts, _, _, _), Relation, St, Ms) :-
+    findall(X, manque_a_l_accord(Code, Ts, Relation, St, X), Ms).
+manque_a_l_accord(Code, _, _, _, code(Code)) :- Code \== 0.
+manque_a_l_accord(_, Ts, R, St, statut(R, Lus)) :-
+    findall(S, member(qualification(R, S, _, _, _), Ts), Lus), Lus \== [St].
+manque_a_l_accord(_, Ts, R, _, marquee(R)) :- memberchk(rang_relation(R, _), Ts).
+
+violations_de(k(_, _, _, S, _, _, _, _), Vs) :-
+    chemin(S, 'violations.pl', P),
+    setup_call_cleanup(open(P, read, F, [encoding(utf8)]), lire_tout(F, Vs), close(F)).
+lire_tout(F, L) :- read_term(F, T, []), ( T == end_of_file -> L = [] ; L = [T|R], lire_tout(F, R) ).
+
+:- begin_tests(rang2_k_jugements).
+
+% la prémisse des attentes, par le modèle du § 2 : les couples ci-dessus ont bien le rang annoncé
+test(les_couples_juges_ont_le_rang_annonce, [true(Faux == [])]) :-
+    once(jeu_k(principal, jeu(Synsets, Entrees, _))), inventaire_jeu(Synsets, Inv),
+    findall(C-Att,
+            ( ( couple_rang_1(C), Att = 1 ; couple_rang_2(C), Att = 2 ),
+              C = M-K-N,
+              \+ ( memberchk(ent(M, K, Sens, Trs), Entrees), once(couple_de(Synsets, Trs, N)),
+                   ( rang_1_de(Inv, Sens, Trs, N) -> Lu = 1 ; Lu = 2 ), Lu == Att ) ),
+            Faux).
+
+% attesté et rejeté, les deux modes (et l'option absente), cinq couples de rang 2
+test(sur_un_rang_2_erreur_de_configuration,
+     [forall(( mode_02(V), statut_juge(St), couple_rang_2(C) )), true(Ms == [])]) :-
+    selecteur_couple(C, Sel), jugement_texte(j_r2, Sel, St, J),
+    construit(principal, V, J, K), manquements_au_refus(K, j_r2, C, Ms).
+% positif : sur un couple de rang 1 le jugement est accepté et s'applique
+test(sur_un_rang_1_le_jugement_est_accepte,
+     [forall(( mode_02(V), statut_juge(St), couple_rang_1(C) )), true(Ms == [])]) :-
+    selecteur_couple(C, Sel), jugement_texte(j_r1, Sel, St, J),
+    construit(principal, V, J, K), K = k(_, _, _, _, Ts, _, _, _),
+    ( relation_du_couple(Ts, C, R) -> manquements_a_l_accord(K, R, St, Ms) ; Ms = [relation_absente(C)] ).
+% négatif : sous la règle 0.1 (nommée ou par défaut) les mêmes jugements sur les mêmes couples sont acceptés
+test(la_regle_0_1_est_inchangee,
+     [forall(( member(V, [v01, sans_option]), statut_juge(St), couple_rang_2(C) )), true(Ms == [])]) :-
+    selecteur_couple(C, Sel), jugement_texte(j_01, Sel, St, J),
+    construit(principal, V, J, K), K = k(_, _, _, _, Ts, _, _, _),
+    ( relation_du_couple(Ts, C, R) -> manquements_a_l_accord(K, R, St, Ms) ; Ms = [relation_absente(C)] ).
+% négatif : un couple que la 0.1 n'a pas n'est pas un couple de rang 2 ; il reste une INV-J1 (§ 6.4)
+test(un_couple_absent_reste_une_inv_j1, [forall(mode_02(V)), true(Code-N == 1-1)]) :-
+    selecteur_couple(truc-1-90000001, Sel), jugement_texte(j_absent, Sel, attestee, J),
+    construit(principal, V, J, K), K = k(Code, _, _, _, _, _, _, _),
+    violations_de(K, Vs), findall(x, member(violation('INV-J1', primaire, _, _), Vs), Xs), length(Xs, N).
+% négatif : la lexicalisation WOLF du même (mot, synset) qu'un couple DBnary de rang 2 se juge, par couple comme par rel(Id)
+test(une_lexicalisation_wolf_reste_jugeable,
+     [forall(( mode_02(V), statut_juge(St), member(Forme, [couple, rel]) )), true(Ms == [])]) :-
+    termes_k(principal, vm, Ts0), concept_n(90000013, C),
+    once(member(relation(R, lexicalisation, [e(wolf, _, W), C], _, _, _), Ts0)),
+    ( Forme == couple -> Sel = lexicalisation(wolf, W, C) ; Sel = rel(R) ),
+    jugement_texte(j_wolf, Sel, St, J), construit(principal, V, J, K),
+    manquements_a_l_accord(K, R, St, Ms).
+
+% sélecteur rel(Id) : l'identifiant de la relation de rang 2 en `visible_marque` (L7), et celui d'une relation de rang 1
+test(selecteur_rel_d_une_relation_de_rang_2,
+     [forall(( mode_02(V), statut_juge(St), member(C, [truc-1-90000005, bip-2-90000001, mixte-1-90000013]) )), true(Ms == [])]) :-
+    termes_k(principal, vm, Ts0), relation_du_couple(Ts0, C, R), memberchk(rang_relation(R, 2), Ts0),
+    jugement_texte(j_rel2, rel(R), St, J), construit(principal, V, J, K),
+    manquements_au_refus(K, j_rel2, C, Ms).
+test(selecteur_rel_d_une_relation_de_rang_1,
+     [forall(( mode_02(V), statut_juge(St), couple_rang_1(C) )), true(Ms == [])]) :-
+    termes_k(principal, V, Ts0), relation_du_couple(Ts0, C, R),
+    jugement_texte(j_rel1, rel(R), St, J), construit(principal, V, J, K),
+    manquements_a_l_accord(K, R, St, Ms).
+
+% N3 (revue de la PR #133) : une entrée à DEUX couples de rang 2 (duo : 90000003 et 90000004) ; un jugement sur le second est refusé
+% comme sur le premier, par lexicalisation/3 et par rel(Id), et le couple nommé est le sien, pas l'autre. Les deux sont essayés, chacun
+% dans sa configuration : le « second » est couvert quel que soit l'ordre interne des alignements
+test(un_jugement_sur_chacun_des_deux_couples_de_rang_2_d_une_entree,
+     [forall(( mode_02(V), statut_juge(St), member(Forme, [couple, rel]),
+               member(N-Autre, [90000004-90000003, 90000003-90000004]) )), true(Ms == [])]) :-
+    couples_du_jeu(principal, 2, R2), findall(X, member(duo-1-X, R2), [90000003, 90000004]),
+    ( Forme == couple -> selecteur_couple(duo-1-N, Sel)
+    ; termes_k(principal, vm, Ts0), relation_du_couple(Ts0, duo-1-N, R), memberchk(rang_relation(R, 2), Ts0), Sel = rel(R) ),
+    jugement_texte(j_second, Sel, St, J), construit(principal, V, J, K),
+    manquements_au_refus(K, j_second, duo-1-N, Ms0),
+    K = k(_, Err, _, _, _, _, _, _), concept_n(Autre, CAutre),
+    ( sub_string(Err, _, _, _, CAutre) -> Ms = [autre_couple_nomme(CAutre)|Ms0] ; Ms = Ms0 ).
+
+% cas limites : un jugement de rang 1 à côté d'un jugement de rang 2 ; la configuration est refusée et nomme le fautif
+test(un_rang_1_a_cote_ne_fait_pas_passer_la_configuration,
+     [forall(( mode_02(V), member(Ordre, [avant, apres]) )), true(Ms == [])]) :-
+    selecteur_couple(machin-1-90000001, S1), selecteur_couple(truc-1-90000005, S2),
+    jugement_texte(j_bon, S1, attestee, J1), jugement_texte(j_fautif, S2, rejetee, J2),
+    ( Ordre == avant -> string_concat(J2, J1, J) ; string_concat(J1, J2, J) ),
+    construit(principal, V, J, K), manquements_au_refus(K, j_fautif, truc-1-90000005, Ms).
+% L10 : un jugement qui ne s'appliquerait pas (autre périmètre) ou non recevable (méthode `aucune`) désigne pourtant le couple
+test(un_jugement_inapplicable_sur_un_rang_2_est_refuse_aussi,
+     [forall(( mode_02(V), member(Me-Per, [relecture_de_test-perimetre_d_essai, aucune-iconographie_fr]) )), true(Ms == [])]) :-
+    selecteur_couple(truc-1-90000005, Sel), jugement_texte(j_inap, Sel, attestee, Me, Per, J),
+    construit(principal, V, J, K), manquements_au_refus(K, j_inap, truc-1-90000005, Ms).
+% « aucun k.pl écrit » : une sortie déjà présente n'est pas réécrite par la configuration fautive
+test(la_configuration_fautive_ne_reecrit_pas_un_k_present, [forall(member(V, [cache, vm])), true(Code-Change == 2-[])]) :-
+    once(jeu_k(principal, Jeu)), options(V, Os), nouveau_dossier(D), chemin(D, sortie, S),
+    ecrire_config(D, Jeu, Os, "% aucun jugement\n", Config), construire_dans(Config, S, 0, _),
+    Fichiers = ['k.pl', 'manifeste.pl', 'violations.pl'],
+    findall(F-T, ( member(F, Fichiers), chemin(S, F, P), read_file_to_string(P, T, []) ), Avant),
+    selecteur_couple(truc-1-90000005, Sel), jugement_texte(j_apres, Sel, attestee, J),
+    ecrire_config(D, Jeu, Os, J, Config), construire_dans(Config, S, Code, _),
+    findall(F, ( member(F-T, Avant), chemin(S, F, P), \+ ( exists_file(P), read_file_to_string(P, T, []) ) ), Change).
+
+% la raison de 0.3.2 : avec les jugements acceptés, un fait n'est jamais de rang 1 en vue marquée et invisible en `cache`.
+% Rejet de la seule relation de rang 1 (DBnary de bip, WOLF de mixte) : le fait reste visible par le rang 2, donc de rang 2
+test(rejet_de_la_relation_de_rang_1_le_fait_passe_au_rang_2,
+     [forall(member(M-N-Cas, [bip-190000001-dbnary, mixte-190000013-wolf])), true(C-R1-R2 == []-[]-[N])]) :-
+    ( Cas == dbnary -> selecteur_couple(bip-1-90000001, Sel)
+    ; termes_k(principal, vm, Ts0), concept_n(90000013, K13),
+      once(member(relation(_, lexicalisation, [e(wolf, _, W), K13], _, _, _), Ts0)), Sel = lexicalisation(wolf, W, K13) ),
+    jugement_texte(j_rejet, Sel, rejetee, J),
+    construit(principal, cache, J, k(0, _, _, _, _, _, Fc, _)), construit(principal, vm, J, k(0, _, _, _, _, _, Fv, _)),
+    findall(X, ( member(f(fr, _, M, X, _, _), Fc), X == N ), C),
+    findall(X, ( member(f(fr, _, M, X, _, 1), Fv), X == N ), R1),
+    findall(X, ( member(f(fr, _, M, X, _, 2), Fv), X == N ), R2).
+% propriété : des jugements tirés au hasard (attesté, rejeté, ou les deux : contesté) sur des lexicalisations DBnary de rang 1 et
+% WOLF ; I8 et I9 tiennent (§ 3 bis)
+test(propriete_i8_i9_avec_des_jugements_acceptes, [true(Echecs == [])]) :-
+    graines(Gs),
+    % un échec du tirage ou d'une construction est un échec du test, jamais un cas sauté
+    findall(G-E, ( member(G, Gs), ( ecarts_avec_jugements(G, E0) -> E = E0 ; E = echec_de_l_essai ), E \== [] ), Echecs).
+% propriété : sur des couples tirés au hasard des K pseudo-aléatoires, refus au rang 2 et accord au rang 1, par couple et par rel(Id)
+test(propriete_refus_au_rang_2_et_accord_au_rang_1, [true(Echecs == [])]) :-
+    graines(Gs),
+    findall(G-X, ( member(G, Gs),
+                   (   cas_aleatoires(G, Cas)
+                   ->  member(Ca, Cas), ( essai_cas(G, Ca, Ms0) -> Ms = Ms0 ; Ms = echec_de_l_essai ), Ms \== [], X = Ca-Ms
+                   ;   X = tirage_impossible ) ),
+            Echecs).
+
+:- end_tests(rang2_k_jugements).
+
+% les couples de la 0.1 d'un jeu, avec leur rang d'après le modèle
+couples_du_jeu(Jeu, Rang, Cs) :-
+    once(jeu_k(Jeu, jeu(Synsets, Entrees, _))), inventaire_jeu(Synsets, Inv),
+    findall(M-K-N, ( member(ent(M, K, Sens, Trs), Entrees), couple_de(Synsets, Trs, N),
+                     ( rang_1_de(Inv, Sens, Trs, N) -> R = 1 ; R = 2 ), R == Rang ), Cs0),
+    sort(Cs0, Cs).
+prendre(N, L, P) :- random_permutation(L, Q), length(Q, Len), M is min(N, Len), length(P, M), append(P, _, Q).
+
+cas_aleatoires(G, Cas) :-
+    couples_du_jeu(alea(G), 1, R1), couples_du_jeu(alea(G), 2, R2),
+    set_random(seed(G)), prendre(4, R1, P1), prendre(4, R2, P2), length(P1, 4), length(P2, 4),
+    findall(cas(Rg, I, C), ( member(Rg-P, [1-P1, 2-P2]), nth1(I, P, C) ), Cas).
+% mode, statut et forme du sélecteur tournent avec le rang du tirage
+essai_cas(G, cas(Rg, I, C), Ms) :-
+    Iv is (I + Rg) mod 3, nth0(Iv, [v02, cache, vm], V),
+    Is is I mod 2, nth0(Is, [attestee, rejetee], St),
+    (   I =< 2 -> selecteur_couple(C, Sel)
+    ;   termes_k(alea(G), vm, Ts0), relation_du_couple(Ts0, C, R0), Sel = rel(R0) ),
+    jugement_texte(j_alea, Sel, St, J), construit(alea(G), V, J, K),
+    (   Rg == 2 -> manquements_au_refus(K, j_alea, C, Ms)
+    ;   K = k(_, _, _, _, Ts, _, _, _),
+        ( relation_du_couple(Ts, C, R) -> manquements_a_l_accord(K, R, St, Ms) ; Ms = [relation_absente] )
+    ).
+
+ecarts_avec_jugements(G, Ecarts) :-
+    couples_du_jeu(alea(G), 1, R1), termes_k(alea(G), vm, Ts0),
+    findall(lexicalisation(wolf, W, C), member(relation(_, lexicalisation, [e(wolf, _, W), C], _, _, _), Ts0), Ws0),
+    sort(Ws0, Ws),
+    set_random(seed(G)), prendre(6, R1, P1), prendre(6, Ws, Pw), maplist(selecteur_couple, P1, Sd),
+    append(Sd, Pw, Sels),
+    findall(T, ( nth1(I, Sels, Sel), random_member(Sts, [[attestee], [rejetee], [attestee, rejetee]]),
+                 member(St, Sts), format(atom(Id), 'j~d_~w', [I, St]), jugement_texte(Id, Sel, St, T) ), Textes),
+    atomics_to_string(Textes, J),
+    construit(alea(G), v01, J, k(C1, E1, _, _, _, _, F1, _)), exiger_code_0(C1, E1),
+    construit(alea(G), cache, J, k(C2, E2, _, _, _, _, F2, _)), exiger_code_0(C2, E2),
+    construit(alea(G), vm, J, k(C3, E3, _, _, _, _, F3, _)), exiger_code_0(C3, E3),
+    faits_k(alea(G), vm, Sans),
+    findall(X, ecart_juge(F1, F2, F3, Sans, X), Ecarts).
+ecart_juge(F1, _, F3, _, i8(E)) :- avec_nature_concepts(F1, A), avec_nature_concepts(F3, B), ecart(A, B, E), E \== ecart([], []).
+ecart_juge(_, F2, F3, _, i9(E)) :- concepts(F2, A), concepts_de_rang(F3, 1, B), ecart(A, B, E), E \== ecart([], []).
+% témoins de non-vacuité : les jugements changent des natures, et la vue marquée garde du rang 2
+ecart_juge(_, _, F3, Sans, jugements_sans_effet) :- avec_nature_concepts(F3, A), avec_nature_concepts(Sans, A).
+ecart_juge(_, _, F3, _, aucun_rang_2) :- concepts_de_rang(F3, 2, []).
 
 % =================================================================================================================================
 % I8 : la vue de la règle 0.1
