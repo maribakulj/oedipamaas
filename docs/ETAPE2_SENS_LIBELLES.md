@@ -17,6 +17,10 @@
 > révision corrige le § 4.9.5 : **sans clôture d'un inventaire français, aucun code n'est `etabli` pour une description
 > française**, quelle que soit la version du libellé employée (§ 4.9.5, point 4 révisé ; théorème T4 de l'architecture
 > multilingue).
+>
+> **État au 26/12 : Q-H tranchée par la propriétaire** (§ 10.1) : option (A) à titre conservatoire, option (C) comme
+> orientation de fond. La fidélité binaire d'une version est remplacée par une relation typée entre la version et le
+> concept de la notation (`docs/ARCHITECTURE_MULTILINGUE.md`, 0.2, § 3).
 
 Écrite par l'architecte formel, relue par l'orchestrateur. Base des relevés : `main` à 0a6b919e ; base E11
 (`/home/user/donnees/campagnes_2012/c5_suivante/etats/E11/base`). Les sondes sont en lecture seule. Elles sont des
@@ -891,7 +895,7 @@ sans appui positif ni négatif (§ 3.2 : « sous ⊥, aucun lien et aucune néga
 | P_trad (identité) | hypothèse de compilation | Q-A | **écartée** : réfutée (§ 8.1), et la correspondance entre traductions n'est pas une identité |
 | P_trad~ (voisinage, § 4.9.1) | — | — | **hypothèse**, citée par toute exclusion de C-trad ; retraits différés (Q-G) |
 | les arêtes d'appariement (WOLF, DBnary) | `hypothese` | ce qui atteste un lien lexical français | inchangé ; un lien attesté par accord (PR #126) est une équivalence de traduction entre mots, jamais un rattachement au concept (§ 10.1, Q-C) |
-| fidélité d'une version du libellé | implicite (l'anglais) | — | **nouvelle prémisse explicite**, par version, `hypothese` par défaut (`docs/ARCHITECTURE_MULTILINGUE.md`, § 3 ; question Q-H) |
+| fidélité d'une version du libellé | implicite (l'anglais) | — | **nouvelle prémisse explicite**, par version et par cas : une relation typée au concept (équivalente, incomplète, plus générale, plus spécifique, erronée, absente), hypothèse par défaut, attestée sinon (`docs/ARCHITECTURE_MULTILINGUE.md`, § 3 ; Q-H tranchée le 26/12, § 10.1) |
 
 L'étape 2 ne préjuge d'aucune de ces réponses. Elle calcule les domaines et cite les prémisses avec le fondement que K
 leur donne. Le jour où une prémisse devient certaine, les certificats le deviennent, sans recalcul des exclusions.
@@ -1248,7 +1252,8 @@ paires qui passent INV-S1 et INV-S2. Le choix revient à la propriétaire.
 ### 10.1 Les arbitrages de la propriétaire du 25/12, appliqués
 
 Source : `docs/REGISTRE_DECISIONS.md`, E2-25 (texte de la propriétaire, verbatim) et MUL-25 (les réserves de Q-F).
-Chaque décision est datée du 25/12. Pour chacune : ce qu'elle dit, ce qu'elle change ici, ce qui devient caduc.
+Chaque décision est datée du 25/12, sauf Q-H, tranchée le 26/12. Pour chacune : ce qu'elle dit, ce qu'elle change ici,
+ce qui devient caduc.
 
 | question | décision (25/12) | effet principal |
 |---|---|---|
@@ -1259,6 +1264,7 @@ Chaque décision est datée du 25/12. Pour chacune : ce qu'elle dit, ce qu'elle 
 | Q-E | option A | J ⊄ R est la référence principale ; l'indulgente en complément |
 | Q-F | option B, avec les réserves de MUL-25 | architecture multilingue symétrique (`docs/ARCHITECTURE_MULTILINGUE.md`) ; **lecture de l'orchestrateur, à confirmer** |
 | Q-G | option A | qualification de C-trad différée ; critère inchangé |
+| Q-H (26/12) | option A à titre conservatoire, option C comme orientation | relation typée d'une version au concept ; l'absence n'est pas une réfutation (`docs/ARCHITECTURE_MULTILINGUE.md`, § 3, § 9) |
 
 **Q-A. Le statut des prémisses de l'adaptateur.**
 - *Décision.* « Option C, en limitant les postulats aux identités structurelles effectivement garanties. Les conventions
@@ -1377,7 +1383,7 @@ Chaque décision est datée du 25/12. Pour chacune : ce qu'elle dit, ce qu'elle 
     description (T4). La confrontation aux autres versions apporte des cas couverts, des preuves sous hypothèses et des
     divergences représentées ; elle n'apporte aucun `etabli` français en V1.
   - La revue du noyau sur la langue de requête est spécifiée au § 8 de l'architecture : le noyau ne change pas.
-  - Une nouvelle question naît : la fidélité de chaque version (Q-H, § 10.2).
+  - Une nouvelle question naît : la fidélité de chaque version (Q-H, tranchée le 26/12, ci-dessous).
 - *Caduc.* L'option (A) ; la phrase « le libellé français ne sert plus qu'au diagnostic » ; le point 4 du § 4.9.5 dans
   sa forme du 24/12.
 
@@ -1389,6 +1395,27 @@ Chaque décision est datée du 25/12. Pour chacune : ce qu'elle dit, ce qu'elle 
   reste permis comme mesure de réfutation.
 - *Caduc.* Les options (B) et (C). En particulier, aucun critère propre aux petites populations.
 
+**Q-H. La fidélité des versions d'un libellé (arbitrage du 26/12).**
+- *Décision, verbatim.*
+> « Je valide l'option A comme solution conservatoire, puis l'option C comme orientation de fond. Je ne souhaite pas
+> que l'anglais devienne implicitement la langue de référence au seul motif que les ressources lexicales anglaises sont
+> plus riches. Les différentes versions linguistiques doivent être considérées comme des sources de connaissances, dont
+> la fidélité, la provenance et les éventuelles divergences sont représentables. Une version linguistique peut être
+> incomplète, plus générale, plus spécifique ou erronée. Il faut distinguer ces différents cas. L'objectif doit être de
+> formaliser le concept associé à la notation, et non de choisir arbitrairement une traduction qui ferait autorité. Il
+> faut également distinguer une divergence véritable d'une simple absence d'information dans une version linguistique.
+> L'absence d'une information ne constitue pas sa réfutation. »
+- *Effet.* `docs/ARCHITECTURE_MULTILINGUE.md`, 0.2. La fidélité binaire est remplacée par une relation typée entre une
+  version (dans un cas) et le concept de la notation : équivalente, incomplète, plus générale, plus spécifique, erronée,
+  absente (§ 3.1). Le type fixe la portée des preuves que la version peut porter. L'absence d'information contribue N
+  et ne produit jamais de F (§ 3.4). (A) s'applique dès maintenant : aucun type n'est attesté, et un code n'est `etabli`
+  que si chaque version l'établit. (C) demande, pour s'appliquer, une provenance vérifiable par notation ou par branche,
+  et révisable (§ 9).
+- *Point à confirmer.* Le postulat F± (au moins une version de portée positive, au moins une de portée négative), lecture
+  de « F∨ seul » qui rend les réfutations sûres (§ 3.2, O2).
+- *Renvoi.* Le même message (§ 3) refuse toute clôture arbitraire. La règle des clôtures est traitée dans un autre fil.
+- *Caduc.* L'option (B) ; les ensembles Fid_N et Infid_N et la fidélité binaire de la 0.1.
+
 ### 10.2 Questions ouvertes après le 25/12
 
 - **Confirmation de Q-F.** La propriétaire confirme-t-elle la lecture « (B) sans la phrase sur le diagnostic,
@@ -1399,18 +1426,13 @@ Chaque décision est datée du 25/12. Pour chacune : ce qu'elle dit, ce qu'elle 
   clôture justifiée est recevable. Pour le français, les deux ne disent pas la même chose.
   - (a) Lecture stricte : aucun inventaire français n'est clos en V1, même justifié. Par T4, aucun code n'est
     `etabli` pour une description française en V1, et, par T5, aucun code d'une notation qui a un libellé français
-    n'est `etabli` tant qu'aucune version n'est déclarée fidèle (Q-H).
+    n'est `etabli` tant qu'aucun type de version n'est attesté (Q-H, option A).
   - (b) L'option (A) n'exclut que la clôture tirée de l'accord de WOLF et de DBnary. Une clôture française justifiée
     dans un périmètre explicite (relecture humaine par mot, ou règle de clôture qualifiée) est recevable en V1, côté Δ
     et côté D.
   - La lecture (a) s'applique en attendant : c'est la plus prudente. Elle ferme toute certification française en V1.
-- **Q-H. La fidélité des versions d'un libellé.** C'est ce qui décide, quand une notation a plusieurs versions, laquelle
-  peut suffire à établir un code. Les options sont développées dans `docs/ARCHITECTURE_MULTILINGUE.md`, § 9.
-  - (A) Une seule prémisse générale : au moins une version de chaque notation est fidèle. Un code n'est `etabli` que si
-    chaque version l'établit.
-  - (B) Chaque version publiée par Iconclass est fidèle.
-  - (C) La fidélité se déclare par version, d'après une provenance explicite. Par défaut, elle est une hypothèse.
-  - En attendant, l'option (A) s'applique : elle est symétrique, et c'est la plus prudente.
+- **Q-H** est tranchée le 26/12 (§ 10.1). Reste un point à confirmer : le postulat F± (`docs/ARCHITECTURE_MULTILINGUE.md`,
+  § 3.2, O2).
 
 ## 11. Contradictions entre documents, et leur résolution
 
