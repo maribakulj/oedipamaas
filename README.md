@@ -25,14 +25,17 @@ Toutes les commandes se lancent depuis la racine du dépôt.
 Sans l'option `--k`, la commande emploie le **K historique** (WordNet et WOLF par un adaptateur, sans convention). Ce
 n'est pas le K de production. Celui-ci se construit depuis `oedipamaas/k/configs/iconclass_04.pl` (passe 1), et
 `iconclass_04_marque.pl` pour le mode exploratoire (passe 2). On copie la configuration avec son fichier
-`jugements_complet.pl`, on y règle les chemins des ressources (`config(chemins_ressource, …)`, WordNet, WOLF, DBnary,
-AAT, graines), puis :
+`jugements_complet.pl`. On y remplace chaque chemin de `/home/user/donnees` par celui des ressources locales :
+`chemins_ressource`, `empreinte_declaree`, `graines_fichier`, `wordnet_fichier`, `wordnet_autres_fichiers`,
+`wolf_fichier`, `dbnary_dossier` et `aat_zip`. Les ressources doivent être celles que déclare la configuration, aux
+empreintes déclarées. C'est vrai aussi des graines (`outils/k/graines_iconclass.pl`, sur la même base). Sinon le K est
+refusé. Puis :
 
 ```sh
 swipl --stack-limit=3g oedipamaas/k/construire.pl --reserver-pile --config CONFIGS/iconclass_04.pl --sortie K1
 ```
 
-Le dossier `K1` contient `k.pl` et `manifeste.pl`. Comptez une douzaine de minutes et quelques gigaoctets de mémoire. La
+Le dossier `K1` contient `k.pl` et `manifeste.pl`. Comptez une douzaine de minutes. La
 règle employée (`pivot_sens_a_sens_0_2_2`) et la raison des deux passes sont dans
 [docs/PIVOT_SENS_A_SENS.md](docs/PIVOT_SENS_A_SENS.md), § 4.
 
@@ -68,12 +71,15 @@ le mode opérationnel. Le détail est dans [docs/USAGES_SORTIE.md](docs/USAGES_S
 ### Lire la sortie (protocole 1.8)
 
 Chaque ligne est un document. Ses champs principaux sont décrits dans [docs/INTEGRATION_NOYAU.md](docs/INTEGRATION_NOYAU.md), § 3 :
+- `erreur`, `complet` et `interruption` : un document peut être interrompu par le délai (30 s par défaut) ; il
+  garde alors ce qu'il a calculé ;
 - `codes[]` : `notation`, `exploitabilite` (exploitable ou non, et pourquoi), `hypotheses`, `raisons_non_etablissement`,
   `compilation.statut` (la définition du libellé est-elle compilée en entier ?), `satisfaction.preuves[]` (le terme de
   preuve, l'avis du vérificateur) ;
 - `codes[].usage` : `classe` (`certifie`, `appui_lexical_direct`, `exploratoire` ou `hors_usage`), `appui_lexical`,
-  `raison` et `rang` (1 ou 2). Quand `raison` dit « par défaut », la preuve n'a aucun lien lexical : c'est une preuve
-  par nom propre, par alias ou par égalité ;
+  `raison` et `rang` (1 ou 2). Quand `raison` dit « par défaut », aucune preuve acceptée n'a de lien lexical : c'est
+  une preuve par nom propre, par alias ou par égalité. L'inverse n'est pas garanti : d'autres codes sans lien lexical
+  ne portent pas cette mention ;
 - `lecture` : le genre effectif, l'ancrage et le mode strict ;
 - `versions` : le moteur, la base, le K, les règles, les réglages et `second_rang`.
 
@@ -83,7 +89,7 @@ Chaque ligne est un document. Ses champs principaux sont décrits dans [docs/INT
 - `"calcule"` : un document fusionné qui a reçu son second rang ;
 - `"interrompu"` : un document fusionné resté sans second rang, parce qu'une passe a été interrompue ou est en erreur ;
 - `"passage_unique"` : une passe 2 seule, avant la fusion. Ce n'est pas un mode d'usage ;
-- `"sans_objet"` : le K historique, ou un K sans second rang.
+- `"sans_objet"` : le K historique, ou un K compilé à une autre règle de pivot (0.1, où tous les sens sont visibles).
 
 ### Le genre du document
 
@@ -92,14 +98,15 @@ Le genre (`titre`, `cartel`, `notice`, `description`, `savant`, `inconnu`) déci
 - En `cartel`, `notice` et `savant`, une assertion n'appuie un code que si le texte la rattache à l'image.
 - **Genre absent.** Un document sans genre prend le genre donné par `--genre`, sinon `inconnu`. Hors mode strict,
   `inconnu` est lu **comme une description**. Avec `--strict`, il est lu comme un genre non descriptif : l'ancrage est
-  requis. La ligne de sortie le dit dans `lecture` (`genre`, `ancrage`, `strict`). Le mode strict évite de prendre pour
-  figuré ce qu'une notice mentionne seulement. En contrepartie, il perd des codes justes, par exemple une identification
-  affirmée sans rattachement explicite à l'image. Pour un import de collection, déclarez le genre de chaque champ.
+  requis. La ligne de sortie le dit dans `lecture` (`genre`, `ancrage`, `strict`). `--strict` ne change que le genre
+  `inconnu`. Il évite de prendre pour figuré ce qu'un texte non descriptif mentionne seulement, mais il retire beaucoup
+  de codes justes : sur de vraies notices, environ 80 % des codes, sans gain de précision mesuré
+  ([docs/CHANTIER_R.md](docs/CHANTIER_R.md)). Une identification affirmée sans rattachement explicite à l'image est perdue. Pour un import de collection, déclarez le genre de chaque champ.
 - `titre` : le texte est le titre de l'œuvre. Il est rendu dans `declarations`, jamais lu comme une description.
 
 Les autres options sont listées par `swipl oedipamaas/socle/commande.pl --aide`. Elles comprennent `--budget`,
-`--delai-ms`, `--diagnostic`, `--strict`, `--figuration` et `--experience` (expérimentales, désactivées par défaut),
-`--preference`, ainsi que `--raisonneur historique-t1t2` pour la baseline T1/T2.
+`--delai-ms`, `--diagnostic`, `--strict`, `--preference`, `--figuration` et `--experience` (ces deux dernières sont
+expérimentales et désactivées par défaut), ainsi que `--raisonneur historique-t1t2` pour la baseline T1/T2.
 
 ## Tests
 
@@ -114,9 +121,10 @@ Sans données réelles, les tests qui en demandent sont sautés. Leurs variables
 ## Historique : la version 0.2 (baseline figée, ne décrit plus le moteur)
 
 Les commandes ci-dessous sont celles de la **version 0.2**, une baseline historique figée et gardée pour comparaison
-(BM25, règles de noms, vecteurs de phrases facultatifs). Elles ne lancent pas le moteur actuel. Leur extra s'appelle
-`historique-0-2` et leur commande `oedipamaas-historique-0-2`. Leurs formats sont décrits dans
-[CONCEPTION.md](CONCEPTION.md) (§ 8 et § 12), un document historique lui aussi.
+(BM25, règles de noms, vecteurs de phrases facultatifs). Elles ne lancent pas le moteur actuel. Elles demandent Python
+≥ 3.12 et SWI-Prolog ≥ 9.1 (pour le pont Janus). Leur extra s'appelle
+`historique-0-2` et leur commande `oedipamaas-historique-0-2`. Le format des descriptions et des codes
+de cette lignée est décrit dans [CONCEPTION.md](CONCEPTION.md), § 13, un document historique (il décrit la version 1.0).
 
 ```sh
 pip install -e ".[historique-0-2]"
@@ -129,8 +137,9 @@ oedipamaas-historique-0-2 expliquer base/ descriptions/exemple.json 11H(JEROME) 
 
 ## Sources et licences
 
-Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (Getty), Wikidata (CC0),
-SWI-Prolog (BSD-2). Pour la baseline 0.2, des modèles de phrases sous licence Apache-2.0 ou MIT.
+Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (ODC-By 1.0 pour
+`explicit.zip`, CC0 pour l'extraction SPARQL du Getty), Wikidata (CC0), SWI-Prolog (BSD-2). Les modèles d'UDPipe, nécessaires
+au moteur, sont sous CC BY-NC-SA 4.0, une licence non commerciale. Pour la baseline 0.2, des modèles de phrases sous licence Apache-2.0 ou MIT.
 
 Le dépôt est sous licence MIT, **sauf `tests/donnees_ci/`** : ces petits extraits de ressources (Iconclass, WordNet 3.0, WOLF, DBnary,
 AAT) servent à tester la chaîne complète dans la CI et gardent chacun leur licence propre (CC0, licence de Princeton, CeCILL-C,

@@ -456,3 +456,4 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 25/12 | outil de tirage P1 `tirer_codes_qualification.py` : implémentation | python-engineer | Sonnet 5.6 (rapport) | frontmatter | clés du résumé, écriture décimale de π : choix confirmés | — |
 | 25/12 | outil de tirage P1 : tests d'après la spécification, Monte-Carlo, mutants | test-engineer | Sonnet 5.6 (rapport) | frontmatter | — | 111/111 (149 avec une seconde graine) ; chaque mutant tué |
 | 25/12 | outil de tirage P1 : spécification et revue ciblée | orchestrateur | Opus 5.5 | — | — | `SPEC_TIRAGE_CODES_QUALIFICATION.md` |
+| 26/12 | documentation : README (prise en main du moteur actuel), cahier des charges § 12.2 ; première revue indépendante | code-reviewer | Sonnet (frontmatter ; transcription non relue) | — | — | 1 bloquant (couverture « sans seuil en V1 » contraire à QC-4) et remarques, corrigés dans la même PR |
