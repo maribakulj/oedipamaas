@@ -95,7 +95,6 @@ entree_lexicale(fr, negation_adj, manquante, oui, [declaration(lecteur_historiqu
 entree_lexicale(fr, presence, visible, oui, declaration(lecteur_historique)).
 entree_lexicale(en, presence, visible, oui, declaration(lecteur_historique)).
 entree_lexicale(fr, presence, 'présent', oui, declaration(lecteur_historique)).
-entree_lexicale(fr, presence, present, oui, declaration(lecteur_historique)).
 entree_lexicale(en, presence, present, oui, declaration(lecteur_historique)).
 entree_lexicale(fr, presence, 'représenter', oui, declaration(lecteur_historique)).
 entree_lexicale(en, presence, represent, oui, declaration(lecteur_historique)).
