@@ -106,8 +106,8 @@ Cette analyse s'appuie sur les données ci-dessus et sur les 55 fiches de sens d
    **Le problème est bilatéral** : le désambiguïser d'un seul côté ne sert à rien dans ce cas.
 3. **Sur les chemins, Lesk se trompe trop souvent pour classer.** Le classement rétrograde 24 des 31 S1 à `chemin` seul,
    mais aussi 18 à 26 % des codes justes. Avec une précision de départ de 7 à 15 %, rétrograder un quart des justes coûte
-   plus cher en rappel que ce que la précision y gagne. La cause tient à l'A@1 : même avec Lesk, il reste de l'ordre de
-   60 % en français, si bien qu'un sens sur trois ou quatre est mal choisi.
+   plus cher en rappel que ce que la précision y gagne. La cause tient au taux d'erreur du premier sens. Sous B2, N@1 valait 38 % en français sur les pilotes (X7.1,
+   PR #100) ; même avec le gain de Lesk, environ un sens sur trois reste mal choisi.
 4. **En anglais, Lesk n'agit jamais.** B2 n'y laisse aucune égalité (0 mot sur 386), et la préférence anglaise est donc
    le rang de traduction, c'est-à-dire le premier sens de WordNet. Or 57 % des erreurs de sens pondérées sont anglaises
    (PR #127). Le seul mécanisme mesuré ne touche pas la langue qui porte le plus d'erreurs.
