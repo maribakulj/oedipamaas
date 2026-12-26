@@ -28,7 +28,8 @@
     (index | donnee) et sens_restreints (liste, vide sans --sens) ; sans option, le reste de la ligne est celui de la version 1.0.
     Les fichiers sont des JSONL en UTF-8, un objet par ligne avec EXACTEMENT les champs dits (lignes vides ignorées ; une ligne mal
     formée, deux objets sur une ligne ou une clé répétée refusent le lot, code 2). Un terme Prolog est lu par term_string/2 sur un terme
-    UNIQUE et CLOS (un texte vide, un texte qui continue après le terme, une variable ou une quasi-citation : refus ; rien n'est exécuté).
+    UNIQUE et CLOS (un texte vide, un texte qui contient autre chose après le terme, y compris « end_of_file. », une variable ou une
+    quasi-citation : refus ; blancs et commentaires sont admis ; rien n'est exécuté).
     Priorité des statuts : sans_description > inexprimable > graphe_invalide > sans_requete.
     --graphes G      {"id": ID_TEXTE, "faits": "LISTE PROLOG D'ASSERTIONS"} : ce graphe remplace celui de lire_la_figure/5. Un texte des
                      paires sans ligne : refus (pas de repli vers le graphe lu) ; les lignes d'autres textes sont sans effet. Le graphe
@@ -50,19 +51,31 @@
                      Une intersection VIDE (liste vide, ou aucun sens donné présent dans K) refuse le lot (sens_restriction_vide), pour
                      toute ligne du fichier, y compris d'un texte hors des paires : un mot restreint ne passe jamais par le repli sans
                      sens mot(L, W) de satisfaction.pl. Un fichier sans ligne ne restreint rien (dit sur la sortie d'erreur).
+                     FORME DU MOT (refus sens_mot_non_normalise, avec la forme attendue) : M doit être exactement l'atome que le noyau
+                     demande à K:sens/4, c'est-à-dire un mot des assertions du graphe (dans sa langue) ou le terme d'un atome d'une requête
+                     du texte. K cherche un mot sous des clés normalisées (NFC, casse pliée, blancs réduits, « _ » et trait d'union lus
+                     comme des espaces) alors que la restriction ne filtre que l'atome exact : une ligne est donc refusée quand le noyau
+                     demande, pour ce texte, une autre graphie de mêmes clés qu'aucune ligne ne restreint (« Lion » pour « lion » ; si le
+                     noyau demande les deux graphies, chacune a sa ligne). Un mot que le noyau ne demande pas pour le texte (absent, autre
+                     langue, texte hors des paires) doit être canonique (NFC, casse pliée, ni « _ » ni blanc irrégulier ; le trait
+                     d'union est gardé) ; il est alors admis, ne filtre rien, et le manifeste le dit (restrictions_sans_mot, ou
+                     identifiants_hors_des_paires). Ce contrôle suit la lecture du texte : il précède toute écriture.
                      Réalisation : un module dérivé de K par texte, qui délègue toute l'interface de K et ne filtre que sens/4 ; le module
                      K n'est pas modifié, rien n'est écrit. LIMITES :
                        - la restriction porte sur K:sens/4, qui sert aussi au TYPE d'un atome de la requête : si le mot restreint est aussi
-                         le terme d'un atome de même catégorie (dans la langue du texte), les nœuds de ce type sont restreints aussi, et
-                         l'atome reste satisfait par identité de sens. La ligne le dit : aussi_terme_de_la_requete: true (sur la ligne,
+                         le terme d'un atome de même catégorie (dans la langue du texte ; genre(T) est de catégorie n), les nœuds de ce type sont
+                         restreints aussi, et l'atome reste satisfait par identité de sens. La ligne le dit : aussi_terme_de_la_requete: true (sur la ligne,
                          champ absent sinon, et sur le mot concerné dans sens_restreints) ;
                        - exhaustif/1, fondement/2 et les autres prédicats de K sont inchangés (un inventaire déclaré exhaustif le reste) ;
-                       - le mot est l'atome exact que le noyau demande à K (aucune normalisation) ; une ligne (à intersection non vide) pour un
-                         texte hors des paires est sans effet, dite sur la sortie d'erreur et au manifeste ;
+                       - une ligne (à intersection non vide) pour un texte hors des paires est sans effet, dite sur la sortie d'erreur et au
+                         manifeste ;
                        - les tables du noyau sont par module : un texte restreint les recalcule (dans son délai).
-    --ecrire-graphes F   le graphe lu de chaque texte, au format de --graphes (refusé avec --graphes ; fichier existant : --ecraser). Un
-                     texte sans description : faits "[]" ; un texte dont la lecture est interrompue n'a pas de graphe, donc pas de ligne
-                     (dit sur la sortie d'erreur et au manifeste).
+    --ecrire-graphes F   le graphe lu de chaque texte, au format de --graphes (refusé avec --graphes ; fichier existant : --ecraser).
+                     Refusés, même avec --ecraser : un chemin dans le dossier de la base, un fichier d'entrée (paires, entrées,
+                     --requetes, --sens) ou de sortie du lot, liens symboliques suivis. Un fichier qui ne s'ouvre pas refuse le lot
+                     (ecrire_graphes_non_ouvrable) avant toute autre écriture.
+                     Un texte sans description : faits "[]" ; un texte dont la lecture est interrompue n'a pas de graphe, donc pas de
+                     ligne (dit sur la sortie d'erreur et au manifeste).
 
     Ce que l'outil fait, sans refaire aucune règle (hors substitution demandée) :
       - la requête est la suffisante de requete_compilee/8 (BASE/requetes_index.pl), lue telle quelle, jamais recompilée ;
@@ -109,6 +122,7 @@
 :- use_module(library(readutil)).
 :- use_module(library(filesex)).
 :- use_module(library(lists)).
+:- use_module(library(ordsets)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(assoc)).
@@ -117,6 +131,7 @@
 :- use_module(library(time)).
 :- use_module(library(gensym)).
 :- use_module('../noyau/choix_k').
+:- use_module('../../oedipamaas/k/cles', [cle_recherche/2, cles_du_lemme/2]).       % les clés sous lesquelles K cherche un mot
 :- encoding(utf8).
 
 version_outil("requete_fermee 1.1").
@@ -151,8 +166,8 @@ executer(Argv) :-
     lire_paires(Paires0, Paires),
     lire_entrees(Entrees0, Docs),
     documents_des_paires(Paires, Docs, PaireDocs),
-    verifier_ecriture_graphes(Propres, Opts, Sortie, [Paires0, Entrees0]),
     verifier_base(Base0, Base),
+    verifier_ecriture_graphes(Propres, Opts, Sortie, Base, [Paires0, Entrees0]),
     empreinte_dossier(Base, BaseEmp),
     controler_index(Base),
     charger_index(Base),
@@ -162,6 +177,7 @@ executer(Argv) :-
     lire_sens_donnes(Propres, PaireDocs, SensLignes, SensHors),
     valider_et_choisir_k(Opts, KInfo), k_module(KInfo, K), k_mode_json(KInfo, Km),
     restrictions_de_k(K, SensLignes, Sens),
+    forall(( member(Hors, SensHors), get_assoc(Hors, Sens, RsHors) ), controler_formes(Hors, [], RsHors)),
     % --- le moteur --------------------------------------------------------------------------------------------------------
     charger_moteur(Base),
     ( Graphes == aucun -> analyser_textes(Requetes, Analyses) ; empty_assoc(Analyses) ),
@@ -170,7 +186,8 @@ executer(Argv) :-
     substitutions(Propres, Graphes, Sens, SensHors, Subst),
     evaluer_textes(K, Delai, Subst, Requetes, Analyses, Lignes, GraphesLus),
     get_time(T2),
-    ecrire_sorties(Sortie, Paires0, Entrees0, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Subst, GraphesLus, Lignes, t(T0, T1, T2)),
+    restrictions_sans_mot(Sens, Requetes, GraphesLus, SansMot),
+    ecrire_sorties(Sortie, Paires0, Entrees0, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Subst, SansMot, GraphesLus, Lignes, t(T0, T1, T2)),
     length(Lignes, N),
     format("~d paires : ~w~n", [N, Sortie]).
 
@@ -251,7 +268,7 @@ document_de_la_paire(Docs, p(Id, N), pd(Id, N, Doc)) :-
     (   get_assoc(Id, Docs, Doc) -> true ; refus(texte_absent_des_entrees(Id)) ).
 
 % --- les fichiers de substitution : tout refus est levé ici, avant la première écriture ----------------------------------------
-verifier_ecriture_graphes(Propres, Opts, Sortie, Entrees) :-
+verifier_ecriture_graphes(Propres, Opts, Sortie, Base, Entrees) :-
     (   get_dict(ecrire_graphes, Propres, F0)
     ->  (   get_dict(graphes, Propres, _)
         ->  throw(error(usage_incorrect('--ecrire-graphes écrit le graphe LU : refusé avec --graphes'), _))
@@ -259,7 +276,10 @@ verifier_ecriture_graphes(Propres, Opts, Sortie, Entrees) :-
         absolute_file_name(F0, F), absolute_file_name(Sortie, S),
         findall(E, ( ( member(E0, Entrees) ; member(O, [requetes, sens]), get_dict(O, Propres, E0) ), absolute_file_name(E0, E) ), Es),
         findall(R, ( member(N, ['requete_fermee.jsonl', 'MANIFESTE_requete_fermee.json']), directory_file_path(S, N, R) ), Rs),
-        (   ( memberchk(F, Es) ; memberchk(F, Rs) ; F == S ) -> refus(ecrire_graphes_sur_un_autre_fichier_du_lot(F)) ; true ),
+        (   ( F == S ; ( member(A, Es) ; member(A, Rs) ), meme_fichier(F, A) )
+        ->  refus(ecrire_graphes_sur_un_autre_fichier_du_lot(F))
+        ;   true ),
+        (   dans_le_dossier(F, Base) -> refus(ecrire_graphes_dans_la_base(F)) ; true ),
         (   exists_directory(F) -> refus(ecrire_graphes_est_un_dossier(F)) ; true ),
         file_directory_name(F, D),
         (   ( exists_directory(D) ; D == S ) -> true ; refus(ecrire_graphes_dossier_absent(D)) ),
@@ -267,6 +287,27 @@ verifier_ecriture_graphes(Propres, Opts, Sortie, Entrees) :-
         ->  throw(error(permission_error(ecraser, fichier_de_graphes, F), context(_, 'le fichier existe : choisir un nouveau fichier, ou --ecraser')))
         ;   true )
     ;   true ).
+
+% le chemin sans « . », « .. » ni lien symbolique, à aucun niveau (les composants absents sont gardés tels quels)
+chemin_reel(F, R) :-
+    absolute_file_name(F, A),
+    atomic_list_concat(Cs, '/', A),
+    foldl(composant_reel, Cs, '', R).
+composant_reel('', R, R) :- !.
+composant_reel(C, R0, R) :-
+    atomic_list_concat([R0, C], '/', P),
+    (   read_link(P, _, Cible) -> chemin_reel(Cible, R) ; R = P ).
+
+meme_fichier(A, B) :-
+    (   chemin_reel(A, R), chemin_reel(B, R) -> true
+    ;   exists_file(A), exists_file(B), same_file(A, B) ).          % un lien physique
+
+dans_le_dossier(F, Dossier) :-
+    chemin_reel(F, RF), chemin_reel(Dossier, RD), atom_concat(RD, '/', Prefixe),
+    (   sub_atom(RF, 0, _, _, Prefixe) -> true
+    ;   exists_file(F),
+        directory_member(Dossier, G, [recursive(true), file_type(regular), hidden(true)]), same_file(F, G)
+    ->  true ).
 
 % les objets d'un fichier JSONL, chacun avec son numéro de ligne (liste vide pour un fichier sans objet : à l'appelant d'en juger)
 lire_jsonl(Fichier, Genre, Objets) :-
@@ -296,17 +337,18 @@ identifiant_texte(V, Id) :- ( string(V), V \== "" -> Id = V ; integer(V), format
 langue_donnee("fr", fr).
 langue_donnee("en", en).
 
-% un terme Prolog unique et clos (term_string/2 ignore en silence ce qui suit un point final : le reste du texte est donc vérifié ici ;
-% un texte sans terme, où read_term rend end_of_file, est refusé)
+% un terme Prolog unique et clos (term_string/2 ignore en silence ce qui suit un point final : le reste du texte est donc vérifié ici).
+% Une borne est ajoutée après le texte : elle doit être le terme qui suit le premier ET épuiser le flux. La fin du flux ne sert pas de
+% témoin : l'atome end_of_file écrit dans le texte ne s'en distingue pas.
 terme_unique(Texte, T) :-
     string(Texte),
     member(Suffixe, ["", "\n."]),
-    string_concat(Texte, Suffixe, Complet),
+    atomics_to_string([Texte, Suffixe, "\n'$fin_du_texte'."], Complet),
     catch(setup_call_cleanup(open_string(Complet, S),
-                             ( read_term(S, T0, [quasi_quotations(Q)]), read_term(S, Fin, []) ),
+                             ( read_term(S, T0, [quasi_quotations(Q)]), read_term(S, Borne, [quasi_quotations(_)]), peek_code(S, C) ),
                              close(S)),
           error(_, _), fail),
-    Fin == end_of_file, !,
+    Borne == '$fin_du_texte', C == -1, !,
     T0 \== end_of_file, Q == [], ground(T0),
     term_string(T, Texte), T == T0.
 
@@ -414,7 +456,10 @@ restriction_de_k(K, s(Id, L, Cat, W, Donnes), Id-r(L, Cat, W, Retenus, Absents))
     findall(N, K:sens(L, Cat, W, N), Ns0), sort(Ns0, Ns),
     findall(N, ( member(N, Ns), once(( member(D, Donnes), sens_ecrit(N, D) )) ), Retenus),
     findall(D, ( member(D, Donnes), \+ ( member(N, Ns), sens_ecrit(N, D) ) ), Absents),
-    (   Retenus == [] -> refus(sens_restriction_vide(Id, L, Cat, W, absents(Absents))) ; true ).
+    (   Retenus \== [] -> true
+    ;   forme_canonique(W, F), F \== W, K:sens(L, Cat, F, M), member(D, Donnes), sens_ecrit(M, D)
+    ->  refus(sens_mot_non_normalise(Id, L, Cat, W, attendu(F)))             % la forme canonique, elle, se restreindrait
+    ;   refus(sens_restriction_vide(Id, L, Cat, W, absents(Absents))) ).
 sens_ecrit(N, D) :-
     (   integer(D) -> N == D
     ;   format(string(D1), "~w", [N]), ( D1 == D -> true ; format(string(D2), "~q", [N]), D2 == D ) ),
@@ -428,6 +473,52 @@ module_restreint(K, Restrictions, D) :-
            assertz(D:(H :- K:H))),
     forall(member(r(L, C, W, Ok, _), Restrictions), assertz(D:sens_admis(L, C, W, Ok))),
     assertz(D:(sens(L, C, W, N) :- K:sens(L, C, W, N), ( sens_admis(L, C, W, Ok) -> memberchk(N, Ok) ; true ))).
+
+% --- la forme du mot restreint (en-tête) --------------------------------------------------------------------------------------
+% les mots que le noyau demande à K:sens/4 pour un texte : d(Langue, Categorie, Mot), ceux des assertions de son graphe (dans la langue
+% du graphe) et les termes des atomes de ses requêtes (dans la langue du texte)
+mots_demandes(Graphe, Requetes, Demandes) :-
+    findall(D, ( Graphe = graphe(Fs), mot_du_graphe(Fs, D) ; member(R, Requetes), mot_de_requete(R, D) ), Ds),
+    sort(Ds, Demandes).
+mot_du_graphe(Fs, d(L, C, W)) :- memberchk(doc(L, _), Fs), mot_d_assertion(Fs, C, W).
+mot_d_assertion(Fs, n, W) :- member(entite(_, W, _), Fs), W \== nom_propre.
+mot_d_assertion(Fs, a, W) :- member(propriete(_, _, W, _), Fs).
+mot_d_assertion(Fs, v, W) :- member(evenement(_, W, _), Fs).
+mot_d_assertion(Fs, r, W) :- member(relation(_, _, W, _, _), Fs).
+mot_de_requete(pd(_, _, _, L, _, requete(_, F), _, _, _), d(L, C, T)) :-
+    requetes:atomes(F, As), member(_-At, As), terme_de_atome(At, C, T), atom(T).
+
+controler_formes(Id, Demandes, Restrictions) :-
+    forall(member(r(L, C, W, _, _), Restrictions),
+           (   forme_non_filtree(Demandes, Restrictions, L, C, W, Attendu)
+           ->  refus(sens_mot_non_normalise(Id, L, C, W, attendu(Attendu)))
+           ;   true )).
+
+% une autre graphie de W (mêmes clés dans K) que le noyau demande et qu'aucune ligne ne restreint échapperait à la restriction
+forme_non_filtree(Demandes, Restrictions, L, C, W, V) :-
+    member(d(L, C, V), Demandes), V \== W, memes_cles(V, W), \+ memberchk(r(L, C, V, _, _), Restrictions), !.
+% un mot que le noyau ne demande pas : canonique
+forme_non_filtree(Demandes, _, L, C, W, F) :-
+    \+ memberchk(d(L, C, W), Demandes), forme_canonique(W, F), F \== W.
+
+memes_cles(A, B) :- cles_du_lemme(A, As), cles_du_lemme(B, Bs), ord_intersect(As, Bs).
+
+% la clé de recherche de K, « _ » lu comme une espace, sans blanc au bord
+forme_canonique(W, F) :-
+    atomic_list_concat(Ps, '_', W), atomic_list_concat(Ps, ' ', W1),
+    cle_recherche(W1, Cle), atom_string(Cle, S0), split_string(S0, "", " ", [S]), atom_string(F, S).
+
+% les restrictions admises qui ne filtrent rien : le noyau ne demande pas ce mot pour ce texte (graphe connu)
+restrictions_sans_mot(Sens, Requetes, GraphesLus, SansMot) :-
+    findall(s(Id, L, C, W),
+            ( member(Id-graphe(Fs), GraphesLus), get_assoc(Id, Sens, Restrictions),
+              findall(R, ( member(R, Requetes), R = pd(Id, _, _, _, _, _, _, _, _) ), Rs),
+              mots_demandes(graphe(Fs), Rs, Demandes),
+              member(r(L, C, W, _, _), Restrictions), \+ memberchk(d(L, C, W), Demandes) ),
+            Ecartees),
+    (   Ecartees == [] -> true
+    ;   format(user_error, "requete_fermee : --sens : restrictions sans effet (mot que le noyau ne demande pas pour le texte) : ~q~n", [Ecartees]) ),
+    maplist([s(I, L, C, W), _{id: I, langue: L, categorie: C, mot: W}]>>true, Ecartees, SansMot).
 
 substitutions(Propres, Graphes, Sens, SensHors, s(Graphes, GSource, QSource, Sens, SensHors, Propres)) :-
     ( Graphes == aucun -> GSource = "lu" ; GSource = "donne" ),
@@ -540,6 +631,7 @@ evaluer_texte(K, Delai, Subst, Requetes, Analyses, NT, Id, Lignes-Graphe, I, I1)
     ;   module_restreint(K, Restrictions, Kt), satisfaction:ouvrir_session(Kt) ),
     get_time(T0), Echeance is T0 + Delai,
     graphe_du_texte(Graphes, Analyses, Id, Doc, Echeance, Graphe),
+    (   Restrictions == [] -> true ; mots_demandes(Graphe, Rs, Demandes), controler_formes(Id, Demandes, Restrictions) ),
     maplist(evaluer_paire(Kt, Echeance, Graphe, Subst, Restrictions), Rs, Lignes),
     (   I mod 20 =:= 0 -> format(user_error, "textes ~d/~d~n", [I, NT]) ; true ).
 
@@ -593,7 +685,12 @@ marque_substitution(s(_, GS, QS, _, _, _), Langue, Su, Restrictions, L0, L) :-
     ( Manquants == [] -> L = L1 ; L = L1.put(sens_absent_de_k, Manquants) ).
 sens_json(N, J) :- ( integer(N) -> J = N ; atom(N) -> atom_string(N, J) ; q(N, J) ).
 terme_de_la_requete(requete(_, F), Cat, W) :-
-    requetes:atomes(F, As), member(_-At, As), mot_de_atome(At, Cat, T), T == W, !.
+    requetes:atomes(F, As), member(_-At, As), terme_de_atome(At, Cat, T), T == W, !.
+
+% le terme qu'un atome fait chercher dans K, avec sa catégorie : ceux de mot_de_atome/3, et genre(T) (catégorie n). genre(T) reste hors de
+% mot_de_atome/3, dont dépendent les champs d'un atome dans la sortie
+terme_de_atome(genre(T), n, T) :- !.
+terme_de_atome(At, Cat, T) :- mot_de_atome(At, Cat, T).
 
 % la marque de la commande (controler_index_requetes/1), sur chaque ligne ; aucune marque quand l'index est à jour
 marque_index_perime(L0, L) :-
@@ -707,7 +804,7 @@ accessible(K, [N|Fr], Vus, Cibles) :-
     ).
 
 % --- les sorties -----------------------------------------------------------------------------------------------------------
-ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Subst, GraphesLus, Lignes, t(T0, T1, T2)) :-
+ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Delai, Subst, SansMot, GraphesLus, Lignes, t(T0, T1, T2)) :-
     % tout ce qui peut échouer est calculé avant la première écriture
     crypto_file_hash(PairesF, ShaP, [algorithm(sha256), encoding(octet)]),
     crypto_file_hash(EntreesF, ShaE, [algorithm(sha256), encoding(octet)]),
@@ -717,17 +814,17 @@ ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Del
     reglages(Delai, Reglages),
     comptes(Lignes, Comptes),
     Subst = s(_, _, _, _, SensHors, Propres),
-    fichiers_donnes(Propres, SensHors, Donnes),
+    fichiers_donnes(Propres, SensHors, SansMot, Donnes),
     graphes_a_ecrire(Propres, GraphesLus, AEcrire),
     directory_file_path(Sortie, 'requete_fermee.jsonl', FL),
     directory_file_path(Sortie, 'MANIFESTE_requete_fermee.json', FM),
-    ( exists_directory(Sortie) -> true ; make_directory_path(Sortie) ),
+    ( exists_directory(Sortie) -> Creee = false ; make_directory_path(Sortie), Creee = true ),
+    ecrire_graphes(AEcrire, Sortie, Creee, Ecrits),        % en premier : un fichier qui ne s'ouvre pas refuse avant toute autre écriture
     forall(member(F0, [FL, FM]), ( exists_file(F0) -> delete_file(F0) ; true )),
     setup_call_cleanup(open(FL, write, S1, [encoding(utf8), newline(posix)]),
                        forall(member(Li, Lignes), ( json_write_dict(S1, Li, [width(0), null(null)]), nl(S1) )), close(S1)),
     crypto_file_hash(FL, ShaL, [algorithm(sha256), encoding(octet)]),
     length(Lignes, NL),
-    ecrire_graphes(AEcrire, Ecrits),
     get_time(T3), format_time(string(Date), '%FT%T%:z', T3),
     pic_memoire(Pic),
     Duree is T3 - T0, DChg is T1 - T0, DEval is T2 - T1,
@@ -757,13 +854,13 @@ ecrire_sorties(Sortie, PairesF, EntreesF, Opts, Base, BaseEmp, K, Km, KInfo, Del
                        ( json_write_dict(S3, Manifeste, [width(0), null(null)]), nl(S3) ), close(S3)).
 
 % les fichiers de substitution donnés : chemin et sha256 (dict vide sans eux)
-fichiers_donnes(Propres, SensHors, Dict) :-
+fichiers_donnes(Propres, SensHors, SansMot, Dict) :-
+    findall(C-V, ( member(C-V, [identifiants_hors_des_paires-SensHors, restrictions_sans_mot-SansMot]), V \== [] ), Ecarts),
     findall(Cle-Info,
             ( member(O-Cle, [graphes-graphes_jsonl, requetes-requetes_jsonl, sens-sens_jsonl]), get_dict(O, Propres, F),
               absolute_file_name(F, A), atom_string(A, AS), crypto_file_hash(A, H, [algorithm(sha256), encoding(octet)]),
-              (   O == sens, SensHors \== []
-              ->  Info = _{chemin: AS, sha256: H, identifiants_hors_des_paires: SensHors}
-              ;   Info = _{chemin: AS, sha256: H} ) ),
+              ( O == sens -> dict_pairs(Plus, i, Ecarts) ; Plus = i{} ),
+              Info = _{chemin: AS, sha256: H}.put(Plus) ),
             Ps),
     dict_pairs(Dict, d, Ps).
 
@@ -781,9 +878,11 @@ ligne_de_graphe(Id-Fs, _{id: Id, faits: T}) :-
     with_output_to(string(T), write_term(Fs, [quoted(true)])),
     (   terme_unique(T, Fs2), Fs2 == Fs -> true ; throw(error(erreur_interne(graphe_non_relisible(Id)), _)) ).
 
-ecrire_graphes(rien, d{}).
-ecrire_graphes(ecrire(F, Ls, Sans), _{graphes_ecrits: _{chemin: FS, sha256: H, lignes: N, textes_sans_graphe: Sans}}) :-
-    setup_call_cleanup(open(F, write, S, [encoding(utf8), newline(posix)]),
+% le dossier de sortie créé pour ce lot est retiré (il est vide) si le fichier de graphes ne s'ouvre pas
+ecrire_graphes(rien, _, _, d{}).
+ecrire_graphes(ecrire(F, Ls, Sans), Sortie, Creee, _{graphes_ecrits: _{chemin: FS, sha256: H, lignes: N, textes_sans_graphe: Sans}}) :-
+    setup_call_cleanup(catch(open(F, write, S, [encoding(utf8), newline(posix)]), error(E, _),
+                             ( ( Creee == true -> delete_directory(Sortie) ; true ), refus(ecrire_graphes_non_ouvrable(F, E)) )),
                        forall(member(L, Ls), ( json_write_dict(S, L, [width(0)]), nl(S) )), close(S)),
     crypto_file_hash(F, H, [algorithm(sha256), encoding(octet)]),
     length(Ls, N), atom_string(F, FS).
