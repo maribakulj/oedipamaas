@@ -303,7 +303,7 @@ de la propriétaire l'ont remplacé (`docs/REGISTRE_DECISIONS.md`) :
 Les jalons J1 et J2 de QC-4 ne sont pas ceux du § 14, qui datent de novembre. Les jugements sont faits aujourd'hui par
 des modèles, à l'aveugle. Ils sont étiquetés comme tels et ne sont jamais présentés comme validés humainement (QC-1b).
 
-La précision des codes établis se juge **sur ce que le texte soutient**, par jugement à la main, et non par simple
+La précision des codes certifiés se juge **sur ce que le texte soutient**, par jugement à la main, et non par simple
 comparaison au catalogue : les catalogueurs ne s'accordent qu'à moitié, et un code juste absent du catalogue n'est pas
 une erreur.
 

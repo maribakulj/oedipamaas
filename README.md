@@ -33,8 +33,10 @@ empreintes déclarées, sinon le K est refusé (INV-R2). **Limite : les graines.
 graines précis (`graines.pl`, empreinte `483720be…`, 61 598 graines), tiré d'une base du 07/12. Ce fichier n'est pas dans
 le dépôt. `outils/k/graines_iconclass.pl` lancé sur une base actuelle en donne un autre (65 460 graines), que la
 validation refuse. Le K de production ne se reconstruit donc qu'avec ce fichier archivé, conservé dans les archives du
-projet. Sans lui, il n'est pas reconstructible depuis une base actuelle. Avec lui, la commande ci-dessous redonne à
-l'octet le `k.pl` de production. Puis :
+projet. Sans lui, il n'est pas reconstructible depuis une base actuelle. Pour l'AAT, la configuration du dépôt déclare `explicit.zip`, que le Getty ne sert plus. Le K de production a été
+construit avec une extraction du Getty du 17/12 (`explicit_getty202612.zip`), elle aussi archivée par le projet. Le
+`k.pl` inscrit l'empreinte de la configuration lue. Changer un chemin change donc ses octets : seules les configurations
+archivées avec le K de production le redonnent à l'identique. Puis :
 
 ```sh
 swipl --stack-limit=3g oedipamaas/k/construire.pl --reserver-pile --config CONFIGS/iconclass_04.pl --sortie K1
@@ -145,7 +147,8 @@ oedipamaas-historique-0-2 expliquer base/ descriptions/exemple.json '11H(JEROME)
 
 ## Sources et licences
 
-Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (ODC-By 1.0), Wikidata (CC0), SWI-Prolog (BSD-2). Les modèles d'UDPipe, nécessaires
+Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (ODC-By 1.0), Wikidata (CC0), SWI-Prolog (BSD-2). Les liens morphosémantiques de WordNet (Princeton), compilés dans
+la base, ont une licence non vérifiée : ils ne sont pas redistribués ([docs/INSTALLATION.md](docs/INSTALLATION.md)). Les modèles d'UDPipe, nécessaires
 au moteur, sont sous CC BY-NC-SA 4.0, une licence non commerciale. Pour la baseline 0.2, des modèles de phrases sous licence Apache-2.0 ou MIT.
 
 Le dépôt est sous licence MIT, **sauf `tests/donnees_ci/`** : ces petits extraits de ressources (Iconclass, WordNet 3.0, WOLF, DBnary,
