@@ -290,8 +290,8 @@ versions13(_{moteur: "1.3.0", noyau: "0.4", regles: "sha256:ab", base: "iconclas
 versions13_manifeste(V) :- versions13(V0), V = V0.put(langues, _{texte: ["fr"], requete: ["fr"]}).
 % la forme de la 1.5 (D0-b, D-r) : versions.marqueurs_recit {version, empreinte} (la commande l'ajoute) et `lecture` {genre, ancrage, strict} (traiter_un_noyau/6 l'ajoute)
 versions15(V) :- versions13(V0), V = V0.put(marqueurs_recit, _{version: 1, empreinte: "sha256:0000000000000000000000000000000000000000000000000000000000000000"}).
-% la forme de la 1.7 (deux rangs), que la commande écrit : la 1.5 plus versions.k_rangs
-versions17(V) :- versions15(V0), V = V0.put(k_rangs, "absents").
+% la forme de la 1.8 (deux modes), que la commande écrit : la 1.5 plus versions.k_rangs (1.7) et versions.second_rang (1.8)
+versions18(V) :- versions15(V0), V = V0.put(_{k_rangs: "absents", second_rang: "sans_objet"}).
 lecture15(L0, L) :- L = L0.put(lecture, _{genre: "description", ancrage: "par_construction", strict: false, marqueurs_sans_portee: 0}).
 
 doc13(_{protocole: "1.3", document: "d1", raisonneur: "noyau-0.4",
@@ -313,8 +313,8 @@ nomme(Es, Ch) :- member(erreur(Ch, _), Es), !.
 
 :- begin_tests(f27_protocole).
 
-test(la_commande_ecrit_la_1_7_et_les_versions_anterieures_restent_connues) :-          % deux rangs : la 1.7 s'ajoute
-    version_protocole(V), assertion(V == "1.7"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]).
+test(la_commande_ecrit_la_1_8_et_les_versions_anterieures_restent_connues) :-          % deux modes : la 1.8 s'ajoute
+    version_protocole(V), assertion(V == "1.8"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
 
 test(le_document_1_3_conforme_est_accepte) :- doc13(D), valide(D, Es), assertion(Es == []).
 
@@ -433,11 +433,11 @@ test(la_ligne_d_un_document_diagnostiquement_incomplet, [setup(famille_f_justifi
     Codes = [code(f27_e, etabli, [P], annexe(complet, interrompue(incomplet))), code(f27_s, sans_suffisante, [], annexe(complet, interrompue(incomplet)))],
     vers(Codes, [H-"accepte"], Js, sortie(_, Ecartes, SS, Complet)),
     oedipamaas:interruption_diagnostique(Codes, [f27_e], CD, ID),
-    versions17(V0), Vs = V0,
+    versions18(V0), Vs = V0,
     Doc = _{id: "d1", options: _{}},
     oedipamaas:document_du_calcul(_, Vs, Doc, ok(Js, Ecartes, SS, Complet, "budget", "satisfaction", [], CD, ID), 30000, lecture,
                                   _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, true, L),
-    assertion(L.protocole == "1.7"), assertion(L.complet == true), assertion(L.interruption == null),
+    assertion(L.protocole == "1.8"), assertion(L.complet == true), assertion(L.interruption == null),
     assertion(L.complet_diagnostic == false), assertion(L.interruption_diagnostique.cause == "delai"),
     assertion(L.interruption_diagnostique.necessaires_interrompues == 2),
     assertion(L.ecartes == []), assertion(L.diagnostic.sans_suffisante == ["f27_s"]),
@@ -448,7 +448,7 @@ test(la_ligne_d_un_document_decisionnellement_incomplet) :-
     Codes = [code(f27_i, incomplet, [temps_depasse], annexe(incomplet, interrompue(incomplet)))],
     vers(Codes, [], Js, sortie(_, Ecartes, SS, Complet)), assertion(Complet == false),
     oedipamaas:interruption_diagnostique(Codes, [f27_i], CD, ID),
-    Doc = _{id: "d1", options: _{}}, versions17(Vs),
+    Doc = _{id: "d1", options: _{}}, versions18(Vs),
     oedipamaas:document_du_calcul(_, Vs, Doc, ok(Js, Ecartes, SS, Complet, "delai", "satisfaction", [], CD, ID), 30000, satisfaction,
                                   _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, true, L),
     assertion(L.complet == false), assertion(L.interruption.cause == "delai"), assertion(L.interruption.phase == "satisfaction"),
@@ -457,7 +457,7 @@ test(la_ligne_d_un_document_decisionnellement_incomplet) :-
     lecture15(L, L15), oedipamaas:atom_json_dict_ecrit(L15, L1), valide(L1, Es), assertion(Es == []).
 
 test(une_ligne_en_erreur_est_conforme_en_1_3) :-
-    versions17(Vs), Ctx = _{raisonneur: noyau},
+    versions18(Vs), Ctx = _{raisonneur: noyau},
     oedipamaas:ligne_en_erreur(Ctx, Vs, "d1", texte_absent, texte, "aucun texte", L),
     assertion(L.complet == false), assertion(L.complet_diagnostic == false), assertion(L.interruption_diagnostique == null),
     oedipamaas:atom_json_dict_ecrit(L, L1), valide(L1, Es), assertion(Es == []).

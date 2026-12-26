@@ -182,7 +182,40 @@ modifié.
 rang 1 peut venir d'une preuve de rang 2 (point D-J) : un jugement sur une relation de rang 2 peut rendre « mixte », donc de
 rang 1, un fait que seule cette relation fait voir. Seul le document fusionné vaut (§ 3 bis).
 
-## 3 bis. Les deux passes et leur fusion (protocole 1.7)
+## 3 bis. Les deux modes : une passe, ou deux passes fusionnées (protocole 1.8)
+
+**Deux modes (arbitrage de la propriétaire du 26/12).**
+
+- **Mode opérationnel, par défaut** : la passe 1 seule, c'est-à-dire la commande sur le K au rang 2 caché
+  (`pivot_rang_2(cache)` ; en production `oedipamaas/k/configs/iconclass_04.pl`). Ni passe 2 ni fusion. La sortie le déclare :
+  `versions.second_rang` vaut `"non_calcule"`.
+- **Mode exploratoire** : la passe 1, la passe 2 sur le K marqué et la fusion (ci-dessous). La sortie fusionnée porte les codes
+  des deux rangs et `versions.second_rang` vaut `"calcule"` (`"interrompu"` pour un document resté sans rang 2).
+
+`versions.second_rang` (obligatoire en 1.8) se lit dans le manifeste du K chargé (`connaissances_k:manifeste/1`), jamais dans
+une option de la ligne de commande :
+
+| valeur | sens |
+|---|---|
+| `"non_calcule"` | la commande sur un K à la règle 0.2 (`pivot_sens_a_sens_0_2`) et au `pivot_rang_2(cache)`, ou sans terme `pivot_rang_2` (K construit avant ce terme, où le second rang était caché) ; ou une fusion sans passe 2 |
+| `"passage_unique"` | la commande sur un K à la règle 0.2 et `visible_marque` : une passe 2 avant fusion ; ce n'est pas un mode de certification |
+| `"sans_objet"` | une autre règle de pivot (0.1 : tous les sens sont visibles, il n'y a pas de second rang à calculer), pas de terme `regle_pivot_dbnary` au manifeste, ou pas de K compilé (adaptateur historique, référence historique) |
+| `"calcule"` | un document d'une fusion avec une passe 2, qui a reçu son rang 2 |
+| `"interrompu"` | un document d'une fusion avec une passe 2 resté sans rang 2 : interrompu ou en erreur dans l'une des passes (`documents_sans_rang_2`) |
+
+La valeur se lit sur les deux termes : `regle_pivot_dbnary` et `pivot_rang_2`. Le constructeur écrit `pivot_rang_2(cache)` pour
+tout K sans l'option, règle 0.1 comprise : un tel K donne `"sans_objet"`. Une valeur inconnue d'un des deux termes, ou un terme
+répété, est une erreur : il n'y a pas de repli.
+
+Le validateur refuse `"calcule"` sur un document dont `erreur` ou `interruption` est non nulle, ou `complet` faux : un tel
+document fusionné dit `"interrompu"`. Il ne voit que le document fusionné : pour un document propre en passe 1 et interrompu
+en passe 2 seulement, seul le rapport de la fusion (`documents_sans_rang_2`) fait foi.
+
+**Coût mesuré** (25/12, 400 textes de l'étape 0, 4 cœurs, 3 fils, délai 30 s ; `RESULTATS_CONTROLE_RANGS_2512.md`, protocole
+1.7) : mode opérationnel (passe 1) 461 s ; mode exploratoire 1 838 s (passe 1 461 s, passe 2 880 s, fusion 497 s), soit 4,0 fois
+le mode opérationnel. La construction des deux K a pris 762 s et 794 s ; le mode opérationnel n'a besoin que du premier.
+
+**Les deux passes.**
 
 - **Passe 1** : la commande sur le K où les sens de second rang ne sont pas visibles. Tous ses codes sont de rang 1 ; elle
   fait foi.
@@ -205,8 +238,9 @@ vaut `null` sans seconde passe).
 Pour chaque document, dans l'ordre de la passe 1 : les codes de la passe 1 dans leur ordre, puis les codes de rang 2 dans
 l'ordre de la passe 2. Aucun code de la passe 1 n'est retiré ni modifié. Dans `versions.rangs`, `passe_1` et `passe_2` donnent la
 version de K (empreinte comprise) de chaque passe, `passe_2` valant `null` sans seconde passe ; les autres champs de
-`versions` (dont `k`, `k_mode`, `k_rangs`), `couts_ms`, `ecartes` et `diagnostic` sont ceux de la passe 1. Sans `--passe2`,
-la sortie est la passe 1, tous les codes de rang 1. La fusion n'écrit pas de manifeste.
+`versions` (dont `k`, `k_mode`, `k_rangs`), `couts_ms`, `ecartes` et `diagnostic` sont ceux de la passe 1, hors
+`versions.second_rang` : avec `--passe2`, `"calcule"` ou, pour un document resté sans rang 2, `"interrompu"` ;
+`"non_calcule"` sans. Sans `--passe2`, la sortie est la passe 1, tous les codes de rang 1. La fusion n'écrit pas de manifeste.
 
 **Deux comptes de nécessaires interrompues.** `interruption_diagnostique.necessaires_interrompues` reste celui de la passe 1
 (codes non écrits compris). Les codes ajoutés au rang 2 dont la nécessaire est interrompue (`complet_diagnostic: false`)
@@ -232,8 +266,11 @@ chargement) ; le commit, au-delà de `empreinte_code`.
 Contrôles, sans repli : une erreur nommée `fusion_rangs(…)`, code de sortie 1, rien n'est écrit (code 2 pour une erreur
 d'usage ou un fichier illisible).
 
-- Chaque ligne d'entrée est conforme au validateur, en 1.7, du noyau, et pas déjà fusionnée. Une passe n'est pas vide, ne
+- Chaque ligne d'entrée est conforme au validateur, en 1.8, du noyau, et pas déjà fusionnée. Une passe n'est pas vide, ne
   répète pas un identifiant de document, et n'emploie qu'un K.
+- Chaque ligne de la passe 1 a `versions.second_rang = "non_calcule"`, chaque ligne de la passe 2 `"passage_unique"` ; sinon
+  erreur `second_rang_inattendu`. Ce contrôle vient après les autres, pour que chacun garde son erreur propre. Une passe 1 qui
+  porte un rang 2 sous `"non_calcule"` est déjà refusée par le validateur (`ligne_non_conforme`).
 - Le manifeste de chaque passe déclare, une seule fois chacun, `regle_pivot_dbnary(pivot_sens_a_sens_0_2)`, le
   `pivot_rang_2` de sa passe (`cache` en passe 1, `visible_marque` en passe 2), `empreinte_k`, `k_nomme`, `mode` et `usage`.
   `versions.k` de chaque ligne de la passe est égal à la version de K recalculée de ces quatre derniers termes comme la
@@ -261,7 +298,7 @@ d'usage ou un fichier illisible).
 - Avec une passe 2 : le même `versions.k_mode` dans les deux passes, et deux K de versions (empreinte comprise)
   différentes.
 - Mêmes code, base et réglages hors K : `protocole`, `raisonneur`, `qualification` et `versions` hors `k`, `k_mode`,
-  `k_rangs`, `langues`. Le commit n'est pas écrit dans la sortie : `versions.moteur`, `noyau` et `regles` (l'empreinte des
+  `k_rangs`, `second_rang`, `langues`. Le commit n'est pas écrit dans la sortie : `versions.moteur`, `noyau` et `regles` (l'empreinte des
   sources exécutées) en tiennent lieu.
 - Même corpus : mêmes identifiants de document ; pour un document sans erreur des deux côtés, mêmes langue, genre, ancrage,
   mode strict, déclaration et figure.
@@ -271,7 +308,7 @@ d'usage ou un fichier illisible).
   et `diagnostic.preuves_avant_interruption`. Une seule preuve de rang 2 montre qu'une relation de second rang y est visible.
 - Tout code ajouté depuis la passe 2 qui a au moins une preuve acceptée y a `usage.rang = 2` ; sinon erreur
   `code_absent_de_la_passe_1_sans_usage_rang_2`.
-- Chaque document fusionné passe le validateur 1.7.
+- Chaque document fusionné passe le validateur 1.8.
 
 Un document interrompu (`interruption` non nulle) ou en erreur dans l'une des passes garde les seuls codes de la passe 1 ;
 le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une nécessaire interrompue
@@ -287,7 +324,15 @@ le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une n�
 
 ## 4. Le protocole 1.2
 
-**Version 1.7 (les deux rangs, 25/12).** La commande écrit `"protocole": "1.7"`. À la forme de la 1.6 s'ajoutent, tous
+**Version 1.8 (les deux modes, 26/12).** La commande écrit `"protocole": "1.8"`. La forme est celle de la 1.7 plus
+`versions.second_rang`, obligatoire sur chaque ligne (les lignes en erreur et la référence historique comprises) et au
+manifeste : `"non_calcule"`, `"passage_unique"`, `"sans_objet"`, `"calcule"` ou `"interrompu"` (§ 3 bis). Le validateur contrôle
+en 1.8, en plus des règles de la 1.7 : `"calcule"` ou `"interrompu"` si et seulement si `versions.rangs` est présent avec
+`passe_2` non nulle ; un document fusionné sans passe 2 (`passe_2` nulle) vaut `"non_calcule"` ; `"non_calcule"`, `"sans_objet"`
+ou `"interrompu"` : aucun code ni aucune preuve (preuves avant interruption comprises) n'est de rang 2. Les règles 1 à 5 et le rang ne changent pas. Il accepte 1.0 à 1.7 avec
+leurs règles, inchangées (`second_rang` y est refusé). L'entrée accepte `protocole` de « 1.0 » à « 1.8 ».
+
+**Version 1.7 (les deux rangs, 25/12).** La commande écrivait `"protocole": "1.7"`. À la forme de la 1.6 s'ajoutent, tous
 obligatoires : `usage.rang` (1 ou 2) sur chaque code, `rang` (1 ou 2) sur chaque preuve, `versions.k_rangs` (`"publies"` ou
 `"absents"` ; `null` avec la référence historique, et sur une ligne en erreur). Facultatif, écrit par la seule fusion des deux
 passes (§ 3 bis) : `versions.rangs` = `{passe_1, passe_2, necessaires_interrompues_rang_2}` (`passe_2` : chaîne ou `null` ;
@@ -297,8 +342,7 @@ codes de rang 1 précèdent ceux de rang 2 ; à l'intérieur d'un rang, l'ordre 
 1.7 : rang 2 ⇒ classe `exploratoire` ou `hors_usage` ; rang 2 sans preuve acceptée ⇒ `hors_usage` ; rang 2 avec des
 preuves acceptées ⇒ toutes de rang 2 ; rang 1 ⇒ au moins une preuve acceptée de rang 1, ou aucune preuve acceptée.
 Dans un document fusionné, `necessaires_interrompues_rang_2` est le nombre des codes de rang 2 écrits dont la nécessaire est
-interrompue, et les règles de la 1.3 sur `necessaires_interrompues` portent sur la somme des deux comptes. Il accepte 1.0 à 1.6 avec leurs règles, inchangées. L'entrée accepte `protocole` de « 1.0 » à
-« 1.7 ».
+interrompue, et les règles de la 1.3 sur `necessaires_interrompues` portent sur la somme des deux comptes. Il accepte 1.0 à 1.6 avec leurs règles, inchangées.
 
 **Version 1.6 (étape 0 de la V1, 24/12).** La commande écrit `"protocole": "1.6"`. La forme est celle de la 1.5, sans
 champ ajouté ni retiré ; seule une règle de cohérence du validateur change :

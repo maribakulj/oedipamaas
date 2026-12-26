@@ -187,13 +187,14 @@ code_en_1_3(C0, C) :-
         put_dict(necessaire_etat, S0, Et, S), put_dict(satisfaction, C1, S, C)
     ).
 
-% protocole 1.7 (deux rangs) : la traduction écrit usage.rang et le rang des preuves : le document qui la porte est un document 1.7 : la 1.3
-% (en_1_3/2) plus lecture, versions.marqueurs_recit et versions.k_rangs (l'adaptateur ne publie pas rang_relation/2 : « absents ») ; les codes
+% protocole 1.8 (deux modes ; la traduction écrit usage.rang et le rang des preuves depuis la 1.7) : le document qui la porte est un document 1.8 : la 1.3
+% (en_1_3/2) plus lecture, versions.marqueurs_recit, versions.k_rangs (l'adaptateur ne publie pas rang_relation/2 : « absents ») et
+% versions.second_rang (l'adaptateur n'a pas de manifeste : « sans_objet ») ; les codes
 % écrits à la main qui n'ont pas de rang reçoivent le rang 1
-en_1_7(D0, D) :-
-    en_1_3(D0, D1), maj([protocole], "1.7", D1, D2),
+en_1_8(D0, D) :-
+    en_1_3(D0, D1), maj([protocole], "1.8", D1, D2),
     format(string(Zeros), "~`0t~64|", []), string_concat("sha256:", Zeros, E),
-    Vs = D2.versions.put(_{marqueurs_recit: _{version: 1, empreinte: E}, k_rangs: "absents"}),
+    Vs = D2.versions.put(_{marqueurs_recit: _{version: 1, empreinte: E}, k_rangs: "absents", second_rang: "sans_objet"}),
     get_dict(codes, D2, Cs0), maplist(code_en_1_7, Cs0, Cs),
     D = D2.put(_{versions: Vs, codes: Cs, lecture: _{genre: "description", ancrage: "par_construction", strict: false, marqueurs_sans_portee: 0}}).
 code_en_1_7(C0, C) :-
@@ -893,7 +894,7 @@ test(preuves_avant_interruption_vides_dans_un_document_complet) :-
 % --- les refus ---
 
 test(version_inconnue) :-
-    doc_conforme_1_1(D0), maj([protocole], "1.8", D0, D), refuse(D, Es), assertion(nomme(Es, [protocole])).    % protocole 1.7 (deux rangs) : la 1.7 est connue, la 1.8 est la première inconnue
+    doc_conforme_1_1(D0), maj([protocole], "1.9", D0, D), refuse(D, Es), assertion(nomme(Es, [protocole])).    % protocole 1.8 (deux modes) : la 1.8 est connue, la 1.9 est la première inconnue
 
 test(raisonneur_noyau_0_3_avec_protocole_1_1) :-
     doc_conforme_1_1(D0), maj([raisonneur], "noyau-0.3", D0, D), refuse(D, Es), assertion(nomme(Es, [raisonneur])).
@@ -1157,7 +1158,7 @@ test(un_code_rejete_n_est_pas_exploitable) :-
 
 test(le_document_du_code_rejete_est_conforme_au_validateur) :-
     notation_d_essai(N), terme_rejete(N, T), traduit(T, J, sortie(_, Ecartes, _, Complet)),
-    doc_conforme_1_1(D00), maj([codes], [J], D00, D0a), en_1_7(D0a, D0), maj([ecartes], Ecartes, D0, D2),
+    doc_conforme_1_1(D00), maj([codes], [J], D00, D0a), en_1_8(D0a, D0), maj([ecartes], Ecartes, D0, D2),
     maj([complet], Complet, D2, D),
     valide(D, Es), assertion(Es == []).
 
@@ -1213,7 +1214,7 @@ test(une_hypothese_de_connaissance_dit_fait_provenance_conditions) :-
     assertion(J.qualification.connaissances_non_attestees == ["sens(fr,n,lion,1)"]),
     assertion(J.qualification.connaissances_contestees == []),
     assertion(J.qualification.postulats == []),
-    doc_conforme_1_1(D00), maj([codes], [J], D00, D0a), en_1_7(D0a, D0), maj([ecartes], [], D0, D2), maj([complet], Complet, D2, D),
+    doc_conforme_1_1(D00), maj([codes], [J], D00, D0a), en_1_8(D0a, D0), maj([ecartes], [], D0, D2), maj([complet], Complet, D2, D),
     valide(D, Es), assertion(Es == []).
 
 test(une_hypothese_de_lecture_n_ajoute_rien_a_la_qualification) :-
@@ -1252,7 +1253,7 @@ test(preuve_non_verifiee_apres_l_echeance_donne_un_code_incomplet) :-
     doc_interrompu_1_1(D00),
     maj([codes, 1, usage], _{classe: "exploratoire", appui_lexical: "mot_egal_type", raison: "règle 3 : statut conditionnel, au moins une preuve acceptée",
                              nature: "presentation"}, D00, D0b),
-    maj([codes, 1, satisfaction, preuves, 0, appui_lexical], "mot_egal_type", D0b, D0c), maj([codes, 0], J, D0c, D0d), en_1_7(D0d, D0),
+    maj([codes, 1, satisfaction, preuves, 0, appui_lexical], "mot_egal_type", D0b, D0c), maj([codes, 0], J, D0c, D0d), en_1_8(D0d, D0),
     D = D0,
     valide(D, Es), assertion(Es == []).
 
@@ -1430,8 +1431,8 @@ test(une_ligne_en_erreur_n_a_pas_de_codes, [forall(ligne_fautive(I, _, _))]) :-
     sortie_json(I, D), ( get_dict(codes, D, C) -> assertion(( C == null ; C == [] )) ; true ).
 
 test(ligne_valide_n_est_pas_arretee_par_les_fautives, [forall(ligne_valide(I, Id))]) :-
-    % la commande écrit la version 1.7 du protocole (deux rangs), quelle que soit la version déclarée par la ligne d'entrée (1.0 à 1.7)
-    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.7"), assertion(is_list(D.codes)),
+    % la commande écrit la version 1.8 du protocole (deux modes), quelle que soit la version déclarée par la ligne d'entrée (1.0 à 1.8)
+    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.8"), assertion(is_list(D.codes)),
     ( Id == 0 -> assertion(( D.document == 0 ; D.document == "0" )) ; assertion(D.document == Id) ).
 
 test(les_documents_valides_du_lot_sont_conformes, [forall(ligne_valide(I, _))]) :-
