@@ -316,6 +316,18 @@ a4_docs([_{id: "d1", texte: "Le Sacrifice d'Isaac.", langue: "fr", genre: "incon
          _{id: "d5", texte: "Le Sacrifice d'Isaac.", langue: "fr", genre: "description", options: _{strict: true}},
          _{id: "d6", texte: "Le Sacrifice d'Isaac.", langue: "fr"}]).
 
+% Le texte témoin des codes (SPEC_COORD_CLASSES v0.2 R1, amendement v0.3 A10). Les codes que « Le Sacrifice d'Isaac » recevait avaient des
+% libellés à coordination que ce texte ne satisfait pas : 11I6111 « the three patriarchs together: Abraham, Isaac, Jacob », 71C25
+% « Isaac and Abimelech », 71C25212 « Isaac et Rébecca devant Abimélek ». La non-vacuité est mesurée sur un texte qui satisfait la
+% conjonction ; les assertions de vide portent toujours sur les deux textes.
+a4_temoins([_{id: "w1", texte: "Isaac et Rébecca devant Abimélek.", langue: "fr", genre: "inconnu"},
+            _{id: "w2", texte: "Isaac et Rébecca devant Abimélek.", langue: "fr", genre: "inconnu", options: _{strict: true}},
+            _{id: "w3", texte: "Isaac et Rébecca devant Abimélek.", langue: "fr", genre: "inconnu", options: _{strict: false}},
+            _{id: "w4", texte: "Isaac et Rébecca devant Abimélek.", langue: "fr", genre: "notice", options: _{strict: false}},
+            _{id: "w5", texte: "Isaac et Rébecca devant Abimélek.", langue: "fr", genre: "description", options: _{strict: true}},
+            _{id: "w6", texte: "Isaac et Rébecca devant Abimélek.", langue: "fr"}]).
+codes_a_coordination_non_satisfaite(['11I6111', '71C25', '71C25212']).
+
 % (Id, genre, ancrage, strict) attendus sans --strict puis avec --strict
 a4_attendu(sans, d1, inconnu, par_construction, false).
 a4_attendu(sans, d2, inconnu, requis, true).
@@ -331,7 +343,7 @@ a4_attendu(avec, d5, description, par_construction, true).
 a4_attendu(avec, d6, inconnu, requis, true).
 
 a4_lot(Mode, Sorties-M) :-
-    a4_docs(Docs),
+    a4_docs(Ds), a4_temoins(Ws), append(Ds, Ws, Docs),
     (   Mode == sans -> lot(a4_sans, Docs, [], Sorties-M) ; lot(a4_avec, Docs, ['--strict'], Sorties-M) ).
 
 test(a4_option_du_document_l_emporte, [forall(member(Mode, [sans, avec]))]) :-
@@ -345,10 +357,15 @@ test(a4_option_du_document_l_emporte, [forall(member(Mode, [sans, avec]))]) :-
 % les codes suivent le mode effectif : texte sans rattachement, aucun code ≥ conditionnel en mode strict effectif ; des codes (négatif) hors strict
 test(a4_codes_selon_le_mode) :-
     a4_lot(sans, S1-_), a4_lot(avec, S2-_),
-    forall(member(Id, [d2, d4]), ( par_id(S1, Id, S), codes_forts(S, Ns), assertion(Ns == []) )),                  % sans --strict : requis par le document, ou notice
-    forall(member(Id, [d1, d3, d5, d6]), ( par_id(S1, Id, S), codes_forts(S, Ns), assertion(Ns \== []) )),         % lus comme des descriptions
-    forall(member(Id, [d1, d2, d4, d6]), ( par_id(S2, Id, S), codes_forts(S, Ns), assertion(Ns == []) )),          % avec --strict
-    forall(member(Id, [d3, d5]), ( par_id(S2, Id, S), codes_forts(S, Ns), assertion(Ns \== []) )).                 % le document l'emporte / description
+    forall(member(Id, [d2, d4, w2, w4]), ( par_id(S1, Id, S), codes_forts(S, Ns), assertion(Ns == []) )),          % sans --strict : requis par le document, ou notice
+    forall(member(Id, [w1, w3, w5, w6]), ( par_id(S1, Id, S), codes_forts(S, Ns), assertion(Ns \== []) )),         % lus comme des descriptions
+    forall(member(Id, [d1, d2, d4, d6, w1, w2, w4, w6]), ( par_id(S2, Id, S), codes_forts(S, Ns), assertion(Ns == []) )),   % avec --strict
+    forall(member(Id, [w3, w5]), ( par_id(S2, Id, S), codes_forts(S, Ns), assertion(Ns \== []) )),                 % le document l'emporte / description
+    % lu comme une description, le texte sans les autres termes ne reçoit aucun des codes à coordination
+    codes_a_coordination_non_satisfaite(Faux),
+    forall(member(Id, [d1, d3, d5, d6]),
+           ( par_id(S1, Id, S), codes_forts(S, Ns), findall(N, ( member(N0, Ns), atom_string(N, N0), memberchk(N, Faux) ), Recus),
+             assertion(Recus == []) )).
 
 :- end_tests(d0b_a4_commande).
 
