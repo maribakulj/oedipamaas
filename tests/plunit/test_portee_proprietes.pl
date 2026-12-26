@@ -1,5 +1,5 @@
 /*  La portée, parties I et III : les propriétés, la non-régression et le lexique.
-    docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») et
+    docs/PORTEE_NEGATION_MODALITE.md 0.7, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») et
     « Décisions de l'implémentation » ; docs/LEXIQUE_LECTURE.md 1.4, « Classes ajoutées pour la portée ».
 
     1. Inclusion, les deux options ensemble : les appuis d'après, regroupés par classe de coréférence, sont inclus dans
@@ -105,27 +105,25 @@ test(les_options_agissent, [forall(member(Id, [neg_fr, neg_en, this_en, autre_en
 % =====================================================================================================================
 
 % --- partie I : l'attribut d'une copule -------------------------------------------------------------------------------
-% i(Langue, Forme, Negation, Adverbe, Preposition, Correction)
+% i(Langue, Forme, Negation, Adverbe, Preposition, Correction, PlaceAdverbe, PlacePreposition)
+%   Place : naturelle (l'adverbe sur le jeton qui porte la négation, la préposition sur P), ou autre (sur l'autre jeton
+%   du groupe). 0.7 : exclusions et conditions de I-a se lisent sur tout le groupe, les attendus n'en dépendent pas
 %   Forme : copule (nsubj, cop sur la tête du groupe), passif (français : saint en VERB, aux:pass, Georges en xcomp),
 %           objet (anglais : Saint en ADJ, George en obj), epithete (Georges est la racine ; nsubj, cop et la négation
 %           sont sur « saint », son amod : 0.6, les marques de l'attribut se cherchent sur tout le groupe) ; quatre formes
 %           observées chez UDPipe
 
-tirer(_, i(La, Forme, Neg, Adv, Prep, Corr)) :-
+tirer(_, i(La, Forme, Neg, Adv, Prep, Corr, PlA, PlP)) :-
     random_member(La, [fr, en]),
     ( La == fr -> random_member(Forme, [copule, passif, epithete]) ; random_member(Forme, [copule, objet, epithete]) ),
     negations(La, Ns), random_member(Neg, [aucune, aucune|Ns]),
-    adverbes(La, As0),
-    % épithète : un adverbe de lieu porte sur P (la spécification écrit « P a … ») et les conditions de I-a sur les
-    % autres adverbes d'un jeton qui n'est pas P ne sont pas dites : sans négation, seuls les adverbes de focalisation
-    (   Forme == epithete
-    ->  ( Neg == aucune -> include(focalisation, As0, As) ; exclude(lieu, As0, As) )
-    ;   As = As0 ),
+    adverbes(La, As),
     random_member(Adv, [aucun, aucun, aucun|As]),
     % une préposition seule (sans adverbe) sur la forme à copule : « n'est pas avec saint Georges »
     ( random(P), P < 0.2, memberchk(Forme, [copule, epithete]), Neg \== nolonger, Adv == aucun
     -> preposition(La, Prep) ; Prep = aucune ),
-    ( Neg \== aucune, Prep == aucune, random(Q), Q < 0.3 -> Corr = oui ; Corr = non ).
+    ( Neg \== aucune, Prep == aucune, random(Q), Q < 0.3 -> Corr = oui ; Corr = non ),
+    random_member(PlA, [naturelle, autre]), random_member(PlP, [naturelle, autre]).
 
 negations(fr, [pas, pas, plus, jamais]).
 negations(en, [not, not, never, nolonger]).
@@ -138,12 +136,12 @@ focalisation(A) :- memberchk(A, [seulement, uniquement, only, just, merely]).
 lieu(A) :- memberchk(A, ['derrière', devant, 'près', loin, behind, beside, near, far]).
 
 % les attendus, d'après la spécification
-attribut(i(_, _, _, Adv, Prep, _)) :- Prep == aucune, \+ lieu(Adv).
-nie(i(_, _, Neg, Adv, _, _)) :- Neg \== aucune, \+ focalisation(Adv).
-ia_attendu(C) :- C = i(_, _, _, Adv, _, Corr), attribut(C), \+ nie(C), ( Adv == aucun ; focalisation(Adv) ), Corr == non.
+attribut(i(_, _, _, Adv, Prep, _, _, _)) :- Prep == aucune, \+ lieu(Adv).
+nie(i(_, _, Neg, Adv, _, _, _, _)) :- Neg \== aucune, \+ focalisation(Adv).
+ia_attendu(C) :- C = i(_, _, _, Adv, _, Corr, _, _), attribut(C), \+ nie(C), ( Adv == aucun ; focalisation(Adv) ), Corr == non.
 
 % la phrase et ses mots ; L : le préfixe « sujet copule », N : la négation, A : l'adverbe
-phrase_i(i(La, Forme, Neg, Adv, Prep, Corr), Texte, Ws) :-
+phrase_i(i(La, Forme, Neg, Adv, Prep, Corr, PlA, PlP), Texte, Ws) :-
     ( La == fr -> Dem = 'Ce', Nom = personnage, Titre = saint, Qui = 'Georges', Etre = est, LE = 'être', Autre = 'Michel'
     ; Dem = 'This', Nom = figure, Titre = 'Saint', Qui = 'George', Etre = is, LE = be, Autre = 'Michael' ),
     negation_mots(La, Neg, Avant, Apres),
@@ -162,9 +160,16 @@ phrase_i(i(La, Forme, Neg, Adv, Prep, Corr), Texte, Ws) :-
     % IT : le jeton qui porte le sujet, la copule, la négation et les adverbes (« saint » dans toutes les formes) ;
     % IP : la tête du groupe (la racine), « saint » ou, en forme épithète, le nom propre
     IT = IT0, ( Forme == epithete -> IP = IQ ; IP = IT0 ),
-    maplist(mot_de(La, Forme, Ms, IT-IP, IS), Ms, Ws),
+    maplist(mot_de(La, Forme, Ms, IT-IP, IS), Ms, Ws0),
+    % l'autre jeton du groupe : le nom propre (« George » ou « Georges ») hors de l'épithète, « saint » ou P en épithète
+    ( Forme == epithete -> OA = IQ, OP = IT ; OA = IQ, OP = IQ ),
+    ( PlA == autre, Adv \== aucun -> rattacher(Adv, OA, Ws0, Ws1) ; Ws1 = Ws0 ),
+    ( PlP == autre, Prep \== aucune -> rattacher(Prep, OP, Ws1, Ws) ; Ws = Ws1 ),
     maplist([w(F, _, _, _, _, _), F]>>true, Ws, Formes),
     atomic_list_concat(Formes, ' ', A), atom_string(A, Texte).
+
+rattacher(Forme, Tete, Ws0, Ws) :-
+    maplist({Forme, Tete}/[W0, W]>>( W0 = w(F, L, C, T, _, R), F == Forme -> W = w(F, L, C, T, Tete, R) ; W = W0 ), Ws0, Ws).
 
 negation_mots(_, aucune, [], []) :- !.
 negation_mots(fr, N, [ne], [neg(N)]) :- !.
@@ -221,7 +226,7 @@ sans_titre(Fs) :-
 
 % verifier_i(+Cas) : lève une assertion échouée avec la phrase et les paramètres
 verifier_i(C) :-
-    C = i(La, _, _, _, _, Corr), phrase_i(C, Texte, Ws),
+    C = i(La, _, _, _, _, Corr, _, _), phrase_i(C, Texte, Ws),
     lire_genere([], La, Texte, Ws, F0), lire_genere([identites, oeuvre_sujet], La, Texte, Ws, F),
     ( La == fr -> Su = personnage, Qui = 'Georges', Autre = 'Michel' ; Su = figure, Qui = 'George', Autre = 'Michael' ),
     mot_entites(F, Texte, Su, Ss), mot_entites(F, Texte, Qui, Gs),
@@ -231,7 +236,7 @@ verifier_i(C) :-
         (   nie(C)
         ->  forall(member(G, Gs),                                                                  % I-b
                    ( qualif(F, G, q(Pol, Mod, Por)), qualif(F0, G, q(Pol0, Mod0, Por0)),
-                     ( Pol0 == neg -> Attendu = Mod0 ; Attendu = non_affirme ),                    % 0.6 : déjà niée
+                     ( ( Pol0 == neg ; Mod0 \== affirme ) -> Attendu = Mod0 ; Attendu = non_affirme ),  % déjà niée ou déjà modalisée
                      verifier_gen(C-Texte-groupe(G, Mod), Mod == Attendu),
                      verifier_gen(C-Texte-polarite(G), Pol-Por == Pol0-Por0),
                      forall(member(S, Ss), verifier_gen(C-Texte-coref_nie, \+ lies(F, S, G))) )),
@@ -247,7 +252,10 @@ verifier_i(C) :-
             forall(member(A, As), verifier_gen(C-Texte-correction(A), figuree(F, A))),
             verifier_gen(C-Texte-coref_correction, ( member(S, Ss), member(A, As), lies(F, S, A) ))
         ;   true )
-    ;   C = i(_, _, _, _, Prep, _),
+    ;   C = i(_, _, _, _, Prep, _, _, _),
+        % 0.7 : rien n'est ajouté ni requalifié (ni I-b, ni I-c, ni I-e) ; seule la coréférence peut partir
+        subtract(F0, F, Moins0), exclude([X]>>( X = coref(_, _) ), Moins0, Moins), subtract(F, F0, Plus),
+        verifier_gen(C-Texte-lecture_inchangee(Moins, Plus), Moins-Plus == []-[]),
         % avec « case » : aucune coréférence ; avec le seul adverbe de lieu, la spécification exige seulement que I-a
         % n'en ajoute pas
         (   Prep \== aucune
@@ -273,18 +281,56 @@ verifier_gen(Contexte, But) :-
     (   \+ \+ call(But) -> true ; throw(error(propriete_violee(Contexte), _)) ).
 
 % --- partie III : le sujet d'un verbe de figuration -------------------------------------------------------------------
-% t(Langue, Sujet, Verbe, Negation, Objet)
-tirer_iii(t(La, Su, V, Neg, Obj)) :-
+% t(Langue, Sujet, Verbe, Negation, Objet, Complement)
+%   Complement (0.7, III ne regarde plus le destinataire) : aucun, lieu(Locution, Relation), dest(Relation)
+tirer_iii(t(La, Su, V, Neg, Obj, Compl)) :-
     random_member(La, [fr, en]),
     ( La == fr -> random_member(Su, [tableau, gravure, femme, figure]) ; random_member(Su, [painting, engraving, woman, figure]) ),
     random_member(V, [representer, montrer]),
     random_member(Neg, [aucune, nie, partitif]),
-    ( La == fr -> random_member(Obj, [lion, livre, navire]) ; random_member(Obj, [lion, book, ship]) ).
+    ( La == fr -> random_member(Obj, [lion, livre, navire]) ; random_member(Obj, [lion, book, ship]) ),
+    ( La == fr -> Ls = [droite, gauche, premier_plan, arriere_plan] ; Ls = [right, left, foreground, background] ),
+    random_member(Lo, Ls), random_member(Rel, ['obl:arg', 'obl:mod']), random_member(DR, ['obl:arg', iobj]),
+    random_member(Compl, [aucun, lieu(Lo, Rel), lieu(Lo, Rel), dest(DR)]).
+
+complement_mots(_, aucun, []).
+complement_mots(La, lieu(Lo, Rel), Ws) :- lieu_mots(La, Lo, Avant, Nom), oblique(Avant, Nom, Rel, Ws).
+complement_mots(fr, dest(iobj), [w(lui, lui, 'PRON', [], verbe, iobj)]) :- !.
+complement_mots(en, dest(iobj), [w(him, he, 'PRON', [], verbe, iobj)]) :- !.
+complement_mots(fr, dest('obl:arg'), Ws) :- oblique(['à'-'ADP', le-'DET'], roi, 'obl:arg', Ws).
+complement_mots(en, dest('obl:arg'), Ws) :- oblique([to-'ADP', the-'DET'], king, 'obl:arg', Ws).
+lieu_mots(fr, droite, ['à'-'ADP'], droite).
+lieu_mots(fr, gauche, ['à'-'ADP'], gauche).
+lieu_mots(fr, premier_plan, ['à'-'ADP', le-'DET', premier-'ADJ'], plan).
+lieu_mots(fr, arriere_plan, ['à'-'ADP', 'l\''-'DET'], 'arrière-plan').
+lieu_mots(en, Lo, [to-'ADP', the-'DET'], Lo).
+% les têtes sont posées par inserer/3 : « nom » désigne le nom du complément
+oblique(Avant, Nom, Rel, Ws) :-
+    findall(w(F, F, C, [], nom, R), ( member(F-C, Avant), ( C == 'ADP' -> R = case ; C == 'DET' -> R = det ; R = amod ) ), W0),
+    append(W0, [w(Nom, Nom, 'NOUN', [], verbe, Rel)], Ws).
+
+% inserer(+Mots, +Complement, -Mots1) : le complément suit le verbe (le pronom « lui » le précède) ; les têtes sont
+% renumérotées
+inserer(Ws, [], Ws) :- !.
+inserer(Ws, Comp, Ws1) :-
+    nth1(IV, Ws, w(_, _, 'VERB', _, 0, root)), !,
+    length(Comp, K), ( Comp = [w(lui, _, _, _, _, _)] -> Pos = IV ; Pos is IV + 1 ),
+    N0 is Pos - 1, length(Avant, N0), append(Avant, Apres, Ws),
+    decale(Pos, K, IV, IVn),
+    INom is Pos + K - 1,
+    maplist({Pos, K}/[w(F, L, C, T, H, R), w(F, L, C, T, H1, R)]>>decale(Pos, K, H, H1), Avant, Av1),
+    maplist({Pos, K}/[w(F, L, C, T, H, R), w(F, L, C, T, H1, R)]>>decale(Pos, K, H, H1), Apres, Ap1),
+    maplist({IVn, INom}/[w(F, L, C, T, H, R), w(F, L, C, T, H1, R)]>>( H == verbe -> H1 = IVn ; H1 = INom ), Comp, Co1),
+    append([Av1, Co1, Ap1], Ws1).
+decale(Pos, K, H, H1) :- ( H >= Pos -> H1 is H + K ; H1 = H ).
 
 % la classe et la garde de personne dans le K minuscule : « figure » a un sens de personne en anglais seulement
-s_applique(t(La, Su, _, _, _)) :- ( memberchk(Su, [tableau, gravure, painting, engraving]) -> true ; La == fr, Su == figure ).
+s_applique(t(La, Su, _, _, _, _)) :- ( memberchk(Su, [tableau, gravure, painting, engraving]) -> true ; La == fr, Su == figure ).
 
-phrase_iii(t(fr, Su, V, Neg, Obj), Texte, Ws) :- !,
+phrase_iii(t(La, Su, V, Neg, Obj, Compl), Texte, Ws) :-
+    base_iii(t(La, Su, V, Neg, Obj), Ws0), complement_mots(La, Compl, Comp), inserer(Ws0, Comp, Ws), texte_des(Ws, Texte).
+
+base_iii(t(fr, Su, V, Neg, Obj), Ws) :- !,
     ( memberchk(Su, [gravure, femme, figure]) -> D = 'La' ; D = 'Le' ),
     ( V == representer -> Fo = 'représente', Le = 'représenter' ; Fo = montre, Le = montrer ),
     ( Neg == aucune
@@ -297,9 +343,8 @@ phrase_iii(t(fr, Su, V, Neg, Obj), Texte, Ws) :- !,
     ;   Ws = [w(D, le, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], 4, nsubj), w(ne, ne, 'ADV', [], 4, advmod),
               w(Fo, Le, 'VERB', [], 0, root), w(pas, pas, 'ADV', [], 4, advmod), w(de, de, 'ADP', [], 7, case),
               w(Obj, Obj, 'NOUN', [], 4, 'obl:arg')]
-    ),
-    texte_des(Ws, Texte).
-phrase_iii(t(en, Su, V, Neg, Obj), Texte, Ws) :-
+    ).
+base_iii(t(en, Su, V, Neg, Obj), Ws) :-
     ( V == representer -> Base = depict, S3 = depicts ; Base = show, S3 = shows ),
     ( Neg == partitif -> Det = any ; Det = a ),
     ( Neg == aucune
@@ -308,14 +353,13 @@ phrase_iii(t(en, Su, V, Neg, Obj), Texte, Ws) :-
     ;   Ws = [w('The', the, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], 5, nsubj), w(does, do, 'AUX', [], 5, aux),
               w(not, not, 'PART', [], 5, advmod), w(Base, Base, 'VERB', [], 0, root), w(Det, Det, 'DET', [], 7, det),
               w(Obj, Obj, 'NOUN', [], 5, obj)]
-    ),
-    texte_des(Ws, Texte).
+    ).
 
 texte_des(Ws, Texte) :-
     maplist([w(F, _, _, _, _, _), F]>>true, Ws, Fs0), atomic_list_concat(Fs0, ' ', A), atom_string(A, Texte).
 
 verifier_iii(C) :-
-    C = t(La, Su, _, Neg, Obj), phrase_iii(C, Texte, Ws),
+    C = t(La, Su, _, Neg, Obj, _), phrase_iii(C, Texte, Ws),
     lire_genere([], La, Texte, Ws, F0), lire_genere([identites, oeuvre_sujet], La, Texte, Ws, F),
     atom_string(SuA, Su), mot_entites(F, Texte, SuA, [S]), mot_entites(F, Texte, Obj, [O]),
     qualif(F0, O, QO0), qualif(F, O, QO), verifier_gen(C-Texte-objet(QO0, QO), QO == QO0),
@@ -326,7 +370,14 @@ verifier_iii(C) :-
     ;   verifier_gen(C-Texte-inchange, F == F0)
     ),
     verifier_gen(C-Texte-coref, \+ lies(F, S, O)),
+    % seul le sujet (et ce qui le porte) change : toute autre entité, le complément compris, garde ses qualificatifs
+    forall(( member(entite(E, _, _), F0), E \== S ),
+           ( qualif(F0, E, QE0), qualif(F, E, QE), verifier_gen(C-Texte-autre(E, QE0, QE), QE == QE0) )),
     appuis(F0, A0), appuis(F, A1), subtract(A1, A0, Nv), verifier_gen(C-Neg-Texte-appuis(Nv), Nv == []).
+
+sorte_compl(aucun, aucun).
+sorte_compl(dest(R), dest(R)).
+sorte_compl(lieu(_, R), lieu(R)).
 
 :- begin_tests(portee_generateur, [setup(installer), cleanup(ranger)]).
 
@@ -337,6 +388,12 @@ test(identite, [forall(graine(Nom, G))]) :-
     format(user_error, "générateur I : graine ~w = ~w~n", [Nom, G]),
     set_random(seed(G)),
     forall(between(1, 400, _), ( tirer(_, C), verifier_i(C) )).
+% le tirage met bien un destinataire et des lieux devant un sujet de la classe
+test(complements_tires, [forall(graine(_, G))]) :-
+    set_random(seed(G)),
+    findall(K, ( between(1, 200, _), tirer_iii(C), s_applique(C), C = t(_, _, _, _, _, Co), sorte_compl(Co, K) ), L0),
+    sort(L0, L),
+    assertion(L == [aucun, dest(iobj), dest('obl:arg'), lieu('obl:arg'), lieu('obl:mod')]).
 test(oeuvre, [forall(graine(Nom, G))]) :-
     format(user_error, "générateur III : graine ~w = ~w~n", [Nom, G]),
     set_random(seed(G)),
@@ -347,16 +404,26 @@ test(oeuvre, [forall(graine(Nom, G))]) :-
 % les quatre formes, épithète comprise, sortent bien du tirage, chacune avec des cas niés et des cas affirmés
 test(formes_tirees, [forall(graine(_, G))]) :-
     set_random(seed(G)),
-    findall(La-Forme-Nie, ( between(1, 400, _), tirer(_, C), C = i(La, Forme, _, _, _, _),
+    findall(La-Forme-Nie, ( between(1, 400, _), tirer(_, C), C = i(La, Forme, _, _, _, _, _, _),
                             ( nie(C) -> Nie = nie ; Nie = non_nie ) ), L0),
     sort(L0, L),
     forall(( member(La-Forme, [fr-copule, fr-passif, fr-epithete, en-copule, en-objet, en-epithete]),
              member(Nie, [nie, non_nie]) ),
            assertion(memberchk(La-Forme-Nie, L))).
+% et le tirage met bien des adverbes de lieu et des « case » hors de P (0.7)
+test(exclusions_hors_de_p_tirees, [forall(graine(_, G))]) :-
+    set_random(seed(G)),
+    findall(Fo-Quoi,
+            ( between(1, 400, _), tirer(_, C), C = i(_, Fo, _, Adv, Prep, _, PlA, PlP),
+              ( lieu(Adv), ( Fo == epithete -> PlA == naturelle ; PlA == autre ), Quoi = lieu
+              ; Prep \== aucune, ( Fo == epithete -> PlP == autre ; PlP == autre ), Quoi = case ) ),
+            L0),
+    sort(L0, L),
+    forall(( member(Forme, [copule, epithete]), member(Q, [lieu, case]) ), assertion(memberchk(Forme-Q, L))).
 test(phrases_lues_sans_option, [forall(graine(_, G))]) :-
     set_random(seed(G)),
     forall(between(1, 200, _),
-           ( tirer(_, C), C = i(La, _, _, _, _, _), phrase_i(C, T, Ws), lire_genere([], La, T, Ws, F),
+           ( tirer(_, C), C = i(La, _, _, _, _, _, _, _), phrase_i(C, T, Ws), lire_genere([], La, T, Ws, F),
              ( La == fr -> Su = personnage, Q = 'Georges' ; Su = figure, Q = 'George' ),
              verifier_gen(C-T, ( mot_entites(F, T, Su, [_|_]), mot_entites(F, T, Q, [_|_]) )) )).
 

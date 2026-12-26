@@ -1,5 +1,5 @@
 /*  La portée, partie III, sur le vrai K du lecteur (WordNet 3.0 et WOLF de la base) :
-    docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III », option OEDIPAMAAS_SURETE=oeuvre_sujet.
+    docs/PORTEE_NEGATION_MODALITE.md 0.7, § « Mise en œuvre de I et III », option OEDIPAMAAS_SURETE=oeuvre_sujet.
     Demande OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf), comme test_analyse_corrigee_base.pl ; sans elle les tests
     sont SAUTÉS, avec un message. Les analyses sont les arbres réels de donnees_portee/arbres.pl (aucun analyseur).
 
@@ -31,7 +31,14 @@ retire(droite2_en, painting).    retire(vieux_en, painting).     retire(vieux_fr
 retire(mur_en, painting).        retire(mur_fr, tableau).
 retire(gravure_fr, gravure).     retire(engr_en, engraving).
 retire(figure_fr, figure).                            % perte déclarée
-retire(plan3_fr, tableau).       retire(plan4_fr, tableau).   % 0.6 : obl:mod, pas un destinataire
+retire(plan3_fr, tableau).       retire(plan4_fr, tableau).
+% 0.7 : compléments de lieu (obl:mod, obl:arg, nmod), puis destinataires : III ne les regarde plus
+retire(gau1_fr, tableau).        retire(gau2_fr, tableau).        retire(gau3_fr, tableau).
+retire(gau4_fr, tableau).        retire(gau5_fr, gravure).        retire(arr1_fr, tableau).
+retire(arr2_fr, tableau).        retire(arr3_fr, tableau).        retire(arr4_fr, tableau).
+retire(arr5_fr, gravure).        retire(dro1_fr, tableau).        retire(dro2_fr, tableau).
+retire(dro3_fr, tableau).        retire(pla5_fr, tableau).
+retire(dest3_fr, tableau).       retire(dest_lui_fr, tableau).    retire(dest_femme_fr, gravure).
 
 identique(figure_en).            % « figure » a un sens noun.person
 identique(model_en).             % « model » aussi
@@ -40,7 +47,8 @@ identique(mini_fr).              % « miniature » hors de la classe
 identique(affiche_fr).           % « affiche » hors de la classe
 identique(estampe_fr).           % « estampe » hors de la classe
 identique(femmep_fr).            identique(aucun_fr).           identique(rel_en).
-identique(dest3_fr).             % 0.6 : obl:arg « au roi », un destinataire
+identique(femme_dest_fr).        identique(woman_dest_en).        % destinataire, sujet hors de la classe
+identique(seul_dro_fr).          identique(seul_roi_fr).          % aucun objet
 
 :- begin_tests(portee_oeuvre_base, [condition(base_la(_))]).
 

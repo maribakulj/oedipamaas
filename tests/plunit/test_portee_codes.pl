@@ -1,5 +1,5 @@
 /*  La portée, parties I et III, sur les CODES : la commande publique, avec le K de production, passe 1.
-    docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
+    docs/PORTEE_NEGATION_MODALITE.md 0.7, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
     « Propriétés », « Non-régression ») et « Décisions de l'implémentation ». « Au premier rang » veut dire usage.rang 1.
     Les phrases sont celles de donnees_portee/arbres.pl (mêmes textes).
 
@@ -59,9 +59,14 @@ ids_i([ aff_fr, aff_en, rep_fr, rep_en, seul_fr, uniq_fr, seul_en, just_en, mere
         david2_en, davida_fr, davida2_en, ni_fr, ni_en, plus_fr, nolonger_en, vraiment_fr, really_en, reell_fr, actually_en,
         certes_fr, certainly_en, seulfin_fr, onlyfin_en, serait_fr, serait_en, derriere_fr, behind_en, devant_fr,
         near_en, avec_fr, with_en, jerome_fr, jerome_en, luc_fr, luke_en, unsaint_fr, asaint_en, rubens_fr,
-        rubens_en, statue_en, peint_fr, painted_en, arme_fr, armed_en, quiarme_fr, whoarmed_en ]).
+        rubens_en, statue_en, peint_fr, painted_en, arme_fr, armed_en, quiarme_fr, whoarmed_en,
+        ndr_fr, ndrd_fr, npder_fr, npdev_fr, ndr_en, ndrd_en ]).
 ids_iii([ autre_en, autre_fr, nodep_en, nodepfr, anylion_en, partitif_fr, droite_fr, droite2_en, droite3_en, vieux_en,
-          vieux_fr, mur_en, mur_fr, gravure_fr, engr_en, figure_en, figure_fr, model_en, aucun_en, femmep_fr, rel_en ]).
+          vieux_fr, mur_en, mur_fr, gravure_fr, engr_en, figure_en, figure_fr, model_en, aucun_en, femmep_fr, rel_en,
+          gau1_fr, gau2_fr, gau3_fr, gau4_fr, gau5_fr, arr1_fr, arr2_fr, arr3_fr, arr4_fr, arr5_fr,
+          plan3_fr, plan4_fr, pla5_fr, dro1_fr, dro2_fr, dro3_fr,
+          dest_en, dest_her_en, dest3_fr, dest_lui_fr, dest_femme_fr,
+          femme_dest_fr, woman_dest_en, seul_dro_fr, seul_roi_fr ]).
 
 % des phrases à plusieurs énoncés, pour que la propriété sur les hypothèses de doute ne soit pas vide
 doute(doute1, en, "No lion is visible. The painting depicts a lion.").
@@ -190,6 +195,10 @@ saint_apres_preposition(devant_fr, contient("(GEORGE)")).    saint_apres_preposi
 saint_apres_preposition(avec_fr, contient("(GEORGE)")).      saint_apres_preposition(with_en, contient("(GEORGE)")).
 saint_apres_preposition(jerome_fr, contient("(JEROME)")).    saint_apres_preposition(jerome_en, contient("(JEROME)")).
 saint_apres_preposition(luc_fr, contient("(LUKE)")).
+% 0.7 : la préposition ou l'adverbe de lieu hors de P, sous la négation
+saint_apres_preposition(ndr_fr, contient("(GEORGE)")).       saint_apres_preposition(ndrd_fr, contient("(GEORGE)")).
+saint_apres_preposition(npder_fr, contient("(JEROME)")).     saint_apres_preposition(npdev_fr, contient("(JEROME)")).
+saint_apres_preposition(ndr_en, contient("(GEORGE)")).       saint_apres_preposition(ndrd_en, contient("(GEORGE)")).
 
 sortie_inchangee(unsaint_fr).  sortie_inchangee(asaint_en).                                    % I-d
 sortie_inchangee(rubens_fr).   sortie_inchangee(rubens_en).   sortie_inchangee(statue_en).     % hors de I
@@ -214,10 +223,18 @@ cas_de(autre_tableau, c(Id, Su, Obj, C)) :-
 cas_de(nie_plus_de_48c514, c(Id, C)) :- member(Id, [nodep_en, nodepfr, anylion_en]), member(C, [oeuvre, deux]).
 cas_de(sujet_cite_nulle_part, c(Id, Su, C)) :-
     member(Id-Su, [droite_fr-tableau, droite2_en-painting, droite3_en-painting, vieux_en-painting, mur_en-painting,
-                   mur_fr-tableau, gravure_fr-gravure, engr_en-engraving]),
+                   mur_fr-tableau, gravure_fr-gravure, engr_en-engraving,
+                   % 0.7 : « à gauche », « à l'arrière-plan », « au premier plan », « à droite » ; puis les destinataires
+                   gau1_fr-tableau, gau2_fr-tableau, gau3_fr-tableau, gau4_fr-tableau, gau5_fr-gravure,
+                   arr1_fr-tableau, arr2_fr-tableau, arr3_fr-tableau, arr4_fr-tableau, arr5_fr-gravure,
+                   plan3_fr-tableau, plan4_fr-tableau, pla5_fr-tableau,
+                   dro1_fr-tableau, dro2_fr-tableau, dro3_fr-tableau,
+                   dest_en-painting, dest_her_en-painting, dest3_fr-tableau, dest_lui_fr-tableau,
+                   dest_femme_fr-gravure]),
     member(C, [oeuvre, deux]).
 cas_de(contenu_appuie_encore, c(Id, Obj)) :-
-    member(Id-Obj, [droite_fr-lion, mur_en-ship, mur_fr-navire, engr_en-ship]).
+    member(Id-Obj, [droite_fr-lion, mur_en-ship, mur_fr-navire, engr_en-ship, gau1_fr-lion, gau2_fr-lion, arr2_fr-navire,
+                    pla5_fr-navire, dro1_fr-navire, dest_femme_fr-navire]).
 cas_de(figure_fr_perte_declaree, c(figure_fr)).
 
 precondition(individu_absent, c(Id, _, M, _)) :- rang1(sans, Id, M, N), N \== [].
@@ -331,7 +348,8 @@ test(figure_en_inchangee) :-
     sortie(sans, figure_en, D0), sortie(oeuvre, figure_en, D), empreinte(D0, H0), empreinte(D, H), assertion(H == H0),
     codes_citant(oeuvre, figure_en, contient(""), e_1_2, N), assertion(N \== []).
 tests_a_precondition(figure_fr_perte_declaree).
-test(sortie_inchangee, [forall(member(Id, [model_en, aucun_en, femmep_fr, rel_en]))]) :-
+test(sortie_inchangee, [forall(member(Id, [model_en, aucun_en, femmep_fr, rel_en,
+                                            femme_dest_fr, woman_dest_en, seul_dro_fr, seul_roi_fr]))]) :-
     sortie(sans, Id, D0), sortie(oeuvre, Id, D), empreinte(D0, H0), empreinte(D, H), assertion(Id-H == Id-H0).
 
 :- end_tests(portee_codes_oeuvre).
@@ -394,14 +412,46 @@ test(des_doutes_sans_option) :-
 :- end_tests(portee_codes_proprietes).
 
 % --- le chemin historique ----------------------------------------------------------------------------------------------
-% 0.6 : « les deux options ne valent que sur le chemin du noyau. Sur le chemin historique, elles sont sans effet, et la
-% commande le dit (versions.reglages) ». La forme de ce « dit » n'est pas écrite : on exige seulement que les réglages
-% nomment les options demandées (ni repli silencieux, ni champ imposé).
+% 0.7 : « les deux options ne valent que sur le chemin du noyau. Sur le chemin historique, elles sont sans effet.
+% versions.reglages.surete reporte la valeur d'OEDIPAMAAS_SURETE comme aujourd'hui, et le protocole ne change pas :
+% aucun champ nouveau, et protocole.pl n'est pas touché. La présente spécification et l'aide de la commande le disent. »
 
 prerequis_historique :-
     base(_), env('OEDIPAMAAS_UDPIPE', U), access_file(U, execute), env('OEDIPAMAAS_MODELES', Mo), exists_directory(Mo).
 
-ids_historique([aff_fr, neg_fr, neg_en, this_en, nolonger_en, partitif_fr, nodep_en, autre_fr, derriere_fr, rep_fr]).
+ids_historique([aff_fr, neg_fr, neg_en, this_en, nolonger_en, partitif_fr, nodep_en, autre_fr, derriere_fr, rep_fr,
+                gau2_fr, arr2_fr, dest_lui_fr, ndrd_fr, npdev_fr]).
+
+% les réglages que main écrit (protocole.pl de main, c_reglages : les sept obligatoires ; puis ancrage, sans_sens et
+% sens_en, toujours écrits par la commande). index_perime, experience et figuration n'ont pas lieu d'être ici
+reglages_de_main([ancrage, budget, delai_doux, delai_ms, garde_ms, genre_par_defaut, refonte, sans_sens, sens_en, surete]).
+
+% --- un générateur de textes (graine fixée et variable) : « sans effet » est une propriété générale --------------------
+gabarit(fr, "Ce personnage n'est pas ~w ~w.").       gabarit(fr, "Ce personnage est ~w ~w.").
+gabarit(fr, "Le dragon n'est pas derrière ~w ~w.").  gabarit(fr, "Le dragon n'est pas avec ~w ~w.").
+gabarit(en, "This figure is not ~w ~w.").            gabarit(en, "This figure is no longer ~w ~w.").
+gabarit(en, "The dragon is not behind ~w ~w.").
+gabarit_oeuvre(fr, "~w ne représente pas de ~w.", ['Le tableau', 'La gravure'], [lion, navire, cheval]).
+gabarit_oeuvre(fr, "~w montre à gauche un ~w.", ['Le tableau', 'La gravure'], [lion, navire, cheval]).
+gabarit_oeuvre(fr, "~w montre au roi un ~w.", ['Le tableau', 'La gravure'], [lion, navire, cheval]).
+gabarit_oeuvre(en, "~w does not depict a ~w.", ['The painting', 'The engraving'], [lion, ship, horse]).
+gabarit_oeuvre(en, "~w shows him a ~w.", ['The painting', 'The engraving'], [lion, ship, horse]).
+saint(fr, saint, 'Georges'). saint(fr, saint, 'Michel'). saint(fr, saint, 'Jérôme').
+saint(en, 'Saint', 'George'). saint(en, 'Saint', 'Michael'). saint(en, 'Saint', 'Jerome').
+
+tirer_texte(La, T) :-
+    random_member(La, [fr, en]),
+    (   random(P), P < 0.5
+    ->  findall(G, gabarit(La, G), Gs), random_member(G, Gs),
+        findall(Ti-N, saint(La, Ti, N), Ss), random_member(Titre-Nom, Ss), format(string(T), G, [Titre, Nom])
+    ;   findall(o(G1, Su, Ob), gabarit_oeuvre(La, G1, Su, Ob), Os), random_member(o(G2, Sus, Obs), Os),
+        random_member(S, Sus), random_member(O, Obs), format(string(T), G2, [S, O]) ).
+
+docs_generes(Docs) :-
+    findall(Id-La-T,
+            ( member(Nom-Graine, [fixee-G1, variable-G2]), graine_fixee(G1), graine_variable(G2),
+              set_random(seed(Graine)), between(1, 20, I), tirer_texte(La, T), atomic_list_concat([gen, Nom, I], '_', Id) ),
+            Docs).
 
 :- dynamic ligne_h/3, lot_h/1.
 lot_historique(Config) :- lot_h(Config), !.
@@ -410,8 +460,12 @@ lot_historique(Config) :-
     base(B), dossier_du_test(Dir), directory_file_path(Dir, '../../oedipamaas/socle/commande.pl', Cmd),
     tmp_file(portee_hist, Tmp), make_directory(Tmp),
     directory_file_path(Tmp, 'e.jsonl', E), directory_file_path(Tmp, 's.jsonl', S),
+    docs_generes(Generes),
     setup_call_cleanup(open(E, write, W, [encoding(utf8)]),
-                       forall(member(Id, Ids), ( document(Id, J), json_write_dict(W, J, [width(0)]), nl(W) )),
+                       ( forall(member(Id, Ids), ( document(Id, J), json_write_dict(W, J, [width(0)]), nl(W) )),
+                         forall(member(Id2-La-T, Generes),
+                                ( json_write_dict(W, _{id: Id2, description: T, langue: La, genre: description}, [width(0)]),
+                                  nl(W) )) ),
                        close(W)),
     process_create(path(swipl), [Cmd, '--base', B, '--raisonneur', 'historique-t1t2', '--delai-ms', '600000',
                                  '--entree', E, '--sortie', S],
@@ -439,18 +493,67 @@ test(sans_erreur, [forall(( member(C, [sans, deux, identites, oeuvre]), ids_hist
 % sans effet : la ligne, hors versions et coûts, est celle sans option
 test(sans_effet, [forall(( member(C, [deux, identites, oeuvre]), ids_historique(Ids), member(Id, Ids) ))]) :-
     historique(sans, Id, D0), historique(C, Id, D), empreinte(D0, H0), empreinte(D, H), assertion(Id-C-H == Id-C-H0).
-% et la commande le dit : les réglages nomment les options demandées ; rien d'autre des versions ne change
-test(versions_le_disent, [forall(member(C, [deux, identites, oeuvre]))]) :-
-    historique(sans, neg_fr, D0), historique(C, neg_fr, D),
-    atom_json_dict(J, D.versions.reglages, [as(string)]), options_de_nom(C, Os),
-    forall(member(O, Os), assertion(sub_string(J, _, _, _, O))),
-    del_dict(reglages, D.versions, _, V), del_dict(reglages, D0.versions, _, V0),
-    canon(V, K), canon(V0, K0), assertion(K == K0).
+% la même propriété sur des textes tirés (graines 20261226 et OEDIPAMAAS_GRAINE_PORTEE)
+test(sans_effet_genere, [forall(member(C, [deux, identites, oeuvre]))]) :-
+    docs_generes(Docs), assertion(Docs \== []),
+    findall(Id-T,
+            ( member(Id-_-T, Docs), historique(sans, Id, D0), historique(C, Id, D), empreinte(D0, H0), empreinte(D, H),
+              H \== H0 ),
+            Differents),
+    assertion(C-Differents == C-[]).
+% « versions.reglages.surete reporte la valeur d'OEDIPAMAAS_SURETE » : exactement les options demandées, dans l'ordre
+test(surete_reporte_la_variable, [forall(( member(C, [sans, deux, identites, oeuvre]), member(Id, [neg_fr, autre_fr]) ))]) :-
+    historique(C, Id, D), options_de_nom(C, Os), findall(S, ( member(O, Os), atom_string(O, S) ), Attendu),
+    assertion(C-Id-D.versions.reglages.surete == C-Id-Attendu).
+% « rien de plus », « aucun champ nouveau » : les réglages sont ceux de main, sous chaque configuration
+test(aucun_champ_nouveau, [forall(( member(C, [sans, deux, identites, oeuvre]), member(Id, [neg_fr, autre_fr]) ))]) :-
+    historique(C, Id, D), dict_keys(D.versions.reglages, K0), sort(K0, K), reglages_de_main(Attendu),
+    assertion(C-K == C-Attendu).
+% aucun champ « surete_sans_effet » ou analogue, nulle part dans la ligne
+test(aucun_champ_sans_effet, [forall(( member(C, [deux, identites, oeuvre]), ids_historique(Ids), member(Id, Ids) ))]) :-
+    historique(C, Id, D),
+    findall(Cle, ( cle_profonde(D, Cle), atom(Cle), downcase_atom(Cle, Bas),
+                   ( sub_atom(Bas, _, _, _, sans_effet) ; sub_atom(Bas, _, _, _, ignore) ; sub_atom(Bas, _, _, _, inactive) ) ),
+            Cles),
+    assertion(Id-C-Cles == Id-C-[]).
+% le reste de versions et les autres réglages ne bougent pas ; les champs de la ligne sont les mêmes
+test(versions_inchangees_hors_surete, [forall(( member(C, [deux, identites, oeuvre]), member(Id, [neg_fr, autre_fr]) ))]) :-
+    historique(sans, Id, D0), historique(C, Id, D), dict_keys(D, K), dict_keys(D0, K0), assertion(K == K0),
+    del_dict(reglages, D.versions, R, V), del_dict(reglages, D0.versions, R0, V0),
+    canon(V, Cv), canon(V0, Cv0), assertion(C-Cv == C-Cv0),
+    del_dict(surete, R, _, Reste), del_dict(surete, R0, _, Reste0), canon(Reste, Cr), canon(Reste0, Cr0),
+    assertion(C-Cr == C-Cr0).
 % limite : c'est bien le chemin historique qui a tourné (pas de noyau, pas de K)
 test(chemin_historique) :-
     historique(deux, neg_fr, D), assertion(D.versions.noyau == null), assertion(D.versions.k == null).
 
 :- end_tests(portee_codes_historique).
+
+cle_profonde(D, C) :- is_dict(D), !, dict_pairs(D, _, Ps), member(K-V, Ps), ( C = K ; cle_profonde(V, C) ).
+cle_profonde(L, C) :- is_list(L), member(X, L), cle_profonde(X, C).
+
+% « La présente spécification et l'aide de la commande le disent » : l'aide nomme les deux options et dit qu'elles sont
+% sans effet sur le chemin historique. Aucune base : ce groupe ne demande que swipl
+aide(Texte) :-
+    dossier_du_test(Dir), directory_file_path(Dir, '../../oedipamaas/socle/commande.pl', Cmd),
+    process_create(path(swipl), [Cmd, '--aide'],
+                   [stdout(pipe(Out)), stderr(null), process(P), environment(['LANG'='C.UTF-8', 'LC_ALL'='C.UTF-8'])]),
+    set_stream(Out, encoding(utf8)), read_string(Out, _, Texte), close(Out), process_wait(P, _).
+
+:- begin_tests(portee_codes_aide).
+test(aide_non_vide) :- aide(T), assertion(sub_string(T, _, _, _, "historique-t1t2")).
+test(aide_nomme_les_options, [forall(member(Mot, ["OEDIPAMAAS_SURETE", "identites", "oeuvre_sujet"]))]) :-
+    aide(T), assertion(sub_string(T, _, _, _, Mot)).
+% la mention se lit à côté des noms d'options (400 caractères avant et après « oeuvre_sujet ») : un « sans effet » dit
+% ailleurs de l'aide, à propos d'une autre option, ne compte pas
+test(aide_dit_sans_effet_sur_le_chemin_historique) :-
+    aide(T), re_replace("\\s+", " ", T, U, [global(true)]),
+    assertion(sub_string(U, _, _, _, "oeuvre_sujet")),
+    once(sub_string(U, I, _, _, "oeuvre_sujet")),
+    D is max(0, I - 400), string_length(U, N), L is min(N - D, 800), sub_string(U, D, L, _, Voisinage),
+    assertion(re_match("historique", Voisinage, [caseless(true)])),
+    assertion(re_match("(sans effet|aucun effet|pas d.effet|ne valent que|ne vaut que)", Voisinage, [caseless(true)])).
+:- end_tests(portee_codes_aide).
 
 % --- non-régression ------------------------------------------------------------------------------------------------------
 

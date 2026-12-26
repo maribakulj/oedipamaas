@@ -1,5 +1,5 @@
 /*  La portée, partie I : l'identité niée, sur les ASSERTIONS (coref, polarite, modalite, portee ; propriétés et
-    événements du titre). docs/PORTEE_NEGATION_MODALITE.md 0.6, § « Mise en œuvre de I et III » et « Décisions de l'implémentation », option de sûreté
+    événements du titre). docs/PORTEE_NEGATION_MODALITE.md 0.7, § « Mise en œuvre de I et III » et « Décisions de l'implémentation », option de sûreté
     OEDIPAMAAS_SURETE=identites. Tests écrits d'après la spécification seule, avant et sans l'implémentation : ils ne
     dépendent ni d'un K ni d'un analyseur (arbres réels d'UDPipe recopiés dans donnees_portee/arbres.pl).
 
@@ -65,6 +65,14 @@ preposition(jerome_fr,   lion,   'Jérôme').
 preposition(jerome_en,   lion,   'Jerome').
 preposition(luc_fr,      tableau, 'Luc').
 preposition(luke_en,     painting, 'Luke').
+% 0.7 : négatives réelles ; « derrière » (advmod) et « devant » (case) y tiennent à « saint », hors de P = le nom propre
+preposition(ndr_fr,      personnage, 'Georges').
+preposition(ndrd_fr,     dragon, 'Georges').
+preposition(npder_fr,    lion,   'Jérôme').
+preposition(npdev_fr,    moine,  'Jérôme').
+preposition(ndr_en,      figure, 'George').
+preposition(ndrd_en,     dragon, 'George').
+negative_avec_lieu_ou_case(Id) :- memberchk(Id, [ndr_fr, ndrd_fr, npder_fr, npdev_fr, ndr_en, ndrd_en]).
 
 % où la coréférence existante avec « case » apparaît sans l'option (défaut signalé à part par la spécification)
 defaut_case(Id) :- memberchk(Id, [behind_en, devant_fr, near_en, avec_fr, with_en, jerome_fr, jerome_en, luc_fr, luke_en]).
@@ -263,7 +271,7 @@ test(aucun_coref, [forall(preposition(Id, Su, Saint))]) :-
     sans_lien(Fs, Ss, Gs),
     forall(member(G, Gs), ( qualif(Fs, G, Q), assertion(Id-Q == Id-q(pos, affirme, represente)) )).
 % aucune coréférence n'est émise pour un prédicat qui a un « case »
-test(aucun_coref_sur_le_predicat, [forall((preposition(Id, _, Saint), defaut_case(Id)))]) :-
+test(aucun_coref_sur_le_predicat, [forall((preposition(Id, _, Saint), ( defaut_case(Id) ; memberchk(Id, [npdev_fr, ndr_en, ndrd_en]) )))]) :-
     lire(identites, Id, Fs), entites_du_mot(Fs, Id, Saint, Gs),
     forall(member(G, Gs), assertion(\+ ( member(coref(G, _), Fs) ; member(coref(_, G), Fs) ))).
 % sans l'option, le défaut reste (« il est signalé à part »)
@@ -332,6 +340,164 @@ test(sans_option_titre_lu_lecture_actuelle, [forall(member(Id, [aff_fr, neg_fr, 
     lire(sans, Id, Fs), assertion(titre_produit(Fs, _)).
 
 :- end_tests(portee_identite_titre).
+
+% =====================================================================================================================
+% 0.7 : « Les exclusions et les conditions de I-a se lisent aussi sur tout le groupe : case, adverbe de lieu, advmod,
+% modalité, mark. Sur P seul, « n'est pas derrière saint Georges » retirait Georges. »
+% =====================================================================================================================
+
+% la lecture entière : sous l'option, rien n'est ajouté ni requalifié ; seule peut disparaître la coréférence (défaut avec
+% « case », et « aucun coref » des tests prescrits). Cela couvre : pas de non_affirme (I-b), titre gardé (I-e), sujet
+% inchangé (I-c), aucune coréférence ajoutée (I-a)
+seule_la_coreference_peut_partir(Contexte, F0, Fs) :-
+    subtract(F0, Fs, Moins), subtract(Fs, F0, Plus),
+    exclude([X]>>( X = coref(_, _) ), Moins, Autres),
+    assertion(Contexte-Autres-Plus == Contexte-[]-[]).
+
+:- begin_tests(portee_identite_hors_p_reel, [setup(installer_k), cleanup(ranger_k)]).
+
+test(negative_le_saint_n_est_pas_retire,
+     [forall(( preposition(Id, _, Saint), negative_avec_lieu_ou_case(Id), member(O, [identites, deux]) ))]) :-
+    lire(sans, Id, F0), lire(O, Id, Fs),
+    seule_la_coreference_peut_partir(Id-O, F0, Fs),
+    entites_du_mot(Fs, Id, Saint, Gs),
+    forall(member(G, Gs), ( qualif(Fs, G, Q), assertion(Id-O-Q == Id-O-q(pos, affirme, represente)) )).
+% témoin : la même négation sans complément de lieu ni préposition nie bien l'identité (I-b)
+test(temoin_negation_sans_lieu, [forall(member(Id-Saint, [neg_fr-'Georges', neg_en-'George']))]) :-
+    lire(identites, Id, Fs), entites_du_mot(Fs, Id, Saint, Gs),
+    forall(member(G, Gs), ( qualif(Fs, G, q(_, Mod, _)), assertion(Id-Mod == Id-non_affirme) )).
+
+:- end_tests(portee_identite_hors_p_reel).
+
+% --- la matrice, à la main : forme du groupe, marque, polarité --------------------------------------------------------
+% epithete : « saint » (amod) n'est pas P ; nsubj, copule, négation ET marque tiennent à « saint » ; P = Georges (arbre
+%            réel de « n'est pas derrière saint Georges »)
+% plat     : « saint » est P, « Georges » (flat:name) n'est pas P ; la marque tient à « Georges »
+% roi      : « roi » est P, « David » (appos) n'est pas P ; la marque tient à « David »
+forme_hp(Forme) :- member(Forme, [fr-epithete, fr-plat, fr-roi, en-epithete, en-plat, en-roi]).
+
+% marque(Langue, Famille, Mot) ; exclusion : le groupe n'est pas attribut ; condition : I-a ne s'applique pas
+marque(fr, exclusion, case(avec)).
+marque(en, exclusion, case(with)).
+marque(fr, exclusion, lieu(M)) :- member(M, ['derrière', devant, 'près', loin]).
+marque(en, exclusion, lieu(M)) :- member(M, [behind, beside, near, far]).
+marque(fr, condition, adv(M)) :- member(M, [vraiment, certainement, 'peut-être']).
+marque(en, condition, adv(M)) :- member(M, [really, actually, perhaps]).
+marque(fr, condition, modal(peut, pouvoir)).
+marque(en, condition, modal(may, may)).
+marque(fr, condition, mark(si)).
+marque(en, condition, mark(if)).
+marque(fr, condition, cnd(serait)).
+marque(fr, condition, sub(soit)).
+% focalisation : I-a vaut toujours
+marque_focale(fr, adv(seulement)). marque_focale(fr, adv(uniquement)).
+marque_focale(en, adv(only)).      marque_focale(en, adv(just)).      marque_focale(en, adv(merely)).
+
+mots_de_la_langue(fr, 'Ce', personnage, est, 'être', saint, 'Georges', roi, 'David', le).
+mots_de_la_langue(en, 'This', figure, is, be, 'Saint', 'George', king, 'David', the).
+
+% phrase_hp(+Forme, +Marque ou aucune, +Polarité, -Texte, -Mots, -MotsDuGroupe)
+% Jetons : det(1) sujet(2) copule(3) [ne] [pas] [marque] puis le groupe. « avant » : indice du premier mot du groupe
+phrase_hp(La-Forme, Marque, Pol, Texte, Ws, Groupe) :-
+    mots_de_la_langue(La, Dem, Nom, Etre, LEtre, Saint, Qui, Roi, David, LeArt),
+    ( Marque = cnd(FCnd) -> Cop = FCnd, Traits = ['Mood'='Cnd'] ; Marque = sub(FSub) -> Cop = FSub, Traits = ['Mood'='Sub']
+    ; Cop = Etre, Traits = ['Mood'='Ind'] ),
+    ( Pol == nie -> ( La == fr -> NAvant = [ne], NApres = [pas] ; NAvant = [], NApres = [not] ) ; NAvant = [], NApres = [] ),
+    ( ( Marque == aucune ; Marque = cnd(_) ; Marque = sub(_) ) -> MM = [] ; MM = [marque] ),
+    length(NAvant, A), length(NApres, B), length(MM, C),
+    ( Forme == roi -> G0 = 2 ; G0 = 1 ),                        % « le roi » : un déterminant de plus
+    Premier is 3 + A + B + C + G0,
+    Second is Premier + 1,
+    % tete : le jeton qui porte le sujet, la copule et la négation ; p : la racine ; hors : où va la marque
+    (   Forme == epithete -> Tete = Premier, P = Second, Hors = Premier
+    ;   Tete = Premier, P = Premier, Hors = Second ),
+    findall(w(N, N, 'ADV', [], Tete, advmod), member(N, NAvant), W1),
+    findall(w(N, N, 'ADV', [], Tete, advmod), member(N, NApres), W2),
+    (   MM == [] -> W3 = []
+    ;   marque_jeton(Marque, Hors, W), W3 = [W] ),
+    groupe_jetons(Forme, P, Premier, LeArt, Saint, Qui, Roi, David, W4, Groupe),
+    append([[w(Dem, Dem, 'DET', [], 2, det), w(Nom, Nom, 'NOUN', [], Tete, nsubj),
+             w(Cop, LEtre, 'AUX', Traits, Tete, cop)], W1, W2, W3, W4], Ws),
+    maplist([w(F, _, _, _, _, _), F]>>true, Ws, Formes), atomic_list_concat(Formes, ' ', At), atom_string(At, Texte).
+
+marque_jeton(case(M), H, w(M, M, 'ADP', [], H, case)).
+marque_jeton(lieu(M), H, w(M, M, 'ADV', [], H, advmod)).
+marque_jeton(adv(M), H, w(M, M, 'ADV', [], H, advmod)).
+marque_jeton(modal(F, L), H, w(F, L, 'AUX', [], H, aux)).
+marque_jeton(mark(M), H, w(M, M, 'SCONJ', [], H, mark)).
+
+groupe_jetons(epithete, _, I1, _, Saint, Qui, _, _,
+              [w(Saint, Saint, 'ADJ', [], I2, amod), w(Qui, Qui, 'PROPN', [], 0, root)], [Saint, Qui]) :- I2 is I1 + 1.
+groupe_jetons(plat, _, I1, _, Saint, Qui, _, _,
+              [w(Saint, Saint, 'PROPN', [], 0, root), w(Qui, Qui, 'PROPN', [], I1, 'flat:name')], [Saint, Qui]).
+groupe_jetons(roi, _, I1, LeArt, _, _, Roi, David,
+              [w(LeArt, LeArt, 'DET', [], I1, det), w(Roi, Roi, 'NOUN', [], 0, root),
+               w(David, David, 'PROPN', [], I1, appos)], [Roi, David]).
+
+entites_des_mots(Fs, Texte, Mots, Es) :-
+    findall(E, ( member(M, Mots), atom_length(M, L), sub_atom(Texte, D, L, _, M), Fin is D + L,
+                 member(entite(E, _, Pa), Fs), memberchk(passage(Pa, D2, F2), Fs), D2 < Fin, D < F2 ), Es0),
+    sort(Es0, Es).
+
+lire_hp(Forme, Marque, Pol, Texte, Groupe, F0, Fs) :-
+    Forme = La-_, phrase_hp(Forme, Marque, Pol, Texte, Ws, Groupe), phrase_main(Ws, Texte, 0, _, P),
+    lire_analyse([], La, description-par_construction, Texte, [P], F0),
+    lire_analyse([identites], La, description-par_construction, Texte, [P], Fs).
+
+cas_hp(Famille, Forme, Marque, Pol) :-
+    forme_hp(Forme), Forme = La-_, marque(La, Famille, Marque), member(Pol, [affirme, nie]).
+
+sujet_et_groupe(Fs, Texte, Forme, Groupe, Ss, Gs) :-
+    ( Forme = fr-_ -> Su = personnage ; Su = figure ),
+    entites_des_mots(Fs, Texte, [Su], Ss), entites_des_mots(Fs, Texte, Groupe, Gs),
+    assertion(Forme-Ss \== Forme-[]), assertion(Forme-Gs \== Forme-[]).
+
+:- begin_tests(portee_identite_hors_p_matrice).
+
+% case et adverbe de lieu hors de P (ou porté par « saint » épithète) : le groupe n'est pas attribut, affirmé ou nié
+test(exclusion_hors_de_p_rien_de_requalifie, [forall(cas_hp(exclusion, Forme, Marque, Pol))]) :-
+    lire_hp(Forme, Marque, Pol, T, _, F0, Fs),
+    seule_la_coreference_peut_partir(T, F0, Fs).
+% et aucune coréférence entre le sujet et le saint (« case » : défaut écrit ; adverbe de lieu : test prescrit « I,
+% prépositions »)
+test(exclusion_hors_de_p_aucun_coref, [forall(cas_hp(exclusion, Forme, Marque, Pol))]) :-
+    lire_hp(Forme, Marque, Pol, T, Groupe, _, Fs),
+    sujet_et_groupe(Fs, T, Forme, Groupe, Ss, Gs),
+    forall(( member(S, Ss), member(G, Gs), S \== G ), assertion(\+ lies(Fs, S, G))).
+% advmod, modalité, mark, Cnd, Sub hors de P, à l'affirmative : I-a ne s'applique pas
+test(condition_hors_de_p_pas_de_i_a, [forall(cas_hp(condition, Forme, Marque, affirme))]) :-
+    lire_hp(Forme, Marque, affirme, T, Groupe, F0, Fs),
+    sujet_et_groupe(Fs, T, Forme, Groupe, _, Gs),
+    paires_coref(F0, P0), paires_coref(Fs, P), subtract(P, P0, Ajoutees), assertion(T-Ajoutees == T-[]),
+    forall(member(G, Gs), ( qualif(F0, G, Q0), qualif(Fs, G, Q), assertion(T-Q == T-Q0) )).
+% témoin positif : sans marque, la même phrase reçoit I-a (le test précédent ne passe donc pas à vide)
+test(temoin_sans_marque_i_a, [forall(forme_hp(Forme))]) :-
+    lire_hp(Forme, aucune, affirme, T, Groupe, _, Fs),
+    sujet_et_groupe(Fs, T, Forme, Groupe, Ss, Gs),
+    assertion(once(( member(S1, Ss), member(G1, Gs), lies(Fs, S1, G1) ))),
+    forall(member(G2, Gs), ( qualif(Fs, G2, Q), assertion(T-Q == T-q(pos, affirme, represente)) )).
+% limite : « seulement / only » hors de P n'empêche pas I-a
+test(focalisation_hors_de_p_i_a, [forall(( forme_hp(Forme), Forme = La-_, marque_focale(La, Marque) ))]) :-
+    lire_hp(Forme, Marque, affirme, T, Groupe, _, Fs),
+    sujet_et_groupe(Fs, T, Forme, Groupe, Ss, Gs),
+    assertion(once(( member(S, Ss), member(G, Gs), lies(Fs, S, G) ))).
+% témoin de la négative : sans marque, I-b nie l'identité du groupe
+test(temoin_sans_marque_i_b, [forall(forme_hp(Forme))]) :-
+    lire_hp(Forme, aucune, nie, T, Groupe, _, Fs),
+    sujet_et_groupe(Fs, T, Forme, Groupe, Ss, Gs),
+    forall(member(G, Gs), ( qualif(Fs, G, q(_, Mod, _)), assertion(T-Mod == T-non_affirme) )),
+    forall(( member(S, Ss), member(G, Gs), S \== G ), assertion(\+ lies(Fs, S, G))).
+% la négation avec un autre adverbe hors de P reste une identité niée (I-b : « un autre adverbe ne l'empêche pas ») ;
+% « aucune modalité déjà posée autre que affirme n'est écrasée » (« peut-être », « perhaps »)
+test(adverbe_hors_de_p_et_negation_i_b, [forall(( forme_hp(Forme), Forme = La-_, marque(La, condition, adv(M)) ))]) :-
+    lire_hp(Forme, adv(M), nie, T, Groupe, F0, Fs),
+    sujet_et_groupe(Fs, T, Forme, Groupe, _, Gs),
+    forall(member(G, Gs),
+           ( qualif(F0, G, q(_, Mod0, _)), qualif(Fs, G, q(_, Mod, _)),
+             ( Mod0 == affirme -> Attendu = non_affirme ; Attendu = Mod0 ),
+             assertion(T-Mod == T-Attendu) )).
+
+:- end_tests(portee_identite_hors_p_matrice).
 
 % les assertions restent valides (docs/ASSERTIONS.md) sous chaque option
 :- use_module('../../oedipamaas/socle/assertions', []).
