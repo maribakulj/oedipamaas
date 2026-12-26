@@ -57,12 +57,18 @@ couples nominaux de rang 1 du K de production sont dans ce cas ; `/mnt/project-f
   synset, donc `determine(C3, mono(w2))`. **On garde la définition** (décision d'orchestration : aucune clôture tacite de
   l'anglais, dans un sens comme dans l'autre ; le couple gagné n'était au rang 2 qu'à cause d'une détermination que
   l'inventaire complet réfute). La propriété vérifiée est donc, sens par sens :
-  - un couple qui **quitte** le rang 1 avait toutes ses justifications sous 0.2.1 réfutées sur l'inventaire complet ;
-  - un couple qui **entre** au rang 1 avait, sous 0.2.1, `divergence(D)` avec C ∈ D, et au moins une détermination de
-    D ∖ {C} est réfutée sur l'inventaire complet ;
+  - un couple (E, C) qui **quitte** le rang 1 : pour chaque sens S qui le déterminait sous 0.2.1, ou bien C n'est plus
+    déterminé pour S (sa justification est réfutée sur l'inventaire complet), ou bien l'inventaire complet apporte pour S
+    une autre détermination, nécessairement hors de K, qui crée une divergence (exemple réel : « adjudant », où
+    mono(warrant officer) reste vrai mais deux autres traductions désignent des synsets hors de K ; corrigé le 26/12,
+    seconde fois, avant l'implémentation finale ; la première phrase, « toutes ses justifications réfutées », était
+    fausse) ;
+  - un couple qui **entre** au rang 1 avait, sous 0.2.1, `divergence(D)` avec C ∈ D, et **toutes** les déterminations
+    de D ∖ {C} sont réfutées sur l'inventaire complet ;
   - toute justification d'un couple de rang 1 est retrouvée par `accord:determination/3` sur l'inventaire complet.
-  Diagnostic sur le K de passe 1 reconstruit : 319 couples quittent le rang 1, 30 y entrent, 325 déterminations
-  tombent hors de K (3 533 → 3 244).
+  Sur le K Iconclass de passe 1 construit avec la règle (mêmes entrées que la référence 0.2, 61 427 couples) : 315
+  couples quittent le rang 1, 31 y entrent, 302 déterminations tombent hors de K (3 572 → 3 288). Un premier
+  diagnostic, sur un autre K reconstruit (61 174 couples), donnait 319, 30 et 325 (3 533 → 3 244).
 - **La sortie.** `sortie_noyau.pl` et `outils/sortie/fusion_rangs.pl` reconnaissent `pivot_sens_a_sens_0_2_2` comme
   une règle à deux rangs, exactement comme `pivot_sens_a_sens_0_2` (même méthode de rang 2, `pivot_forme_seule_0_2`) ;
   la fusion exige la même règle dans les deux passes. Les méthodes des relations ne changent pas de nom
