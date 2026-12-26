@@ -61,7 +61,7 @@ Une mesure préinscrite de F2 + F3 + F4 sur des textes de développement neufs, 
 critère, et F1 seulement après jugement de ses codes ajoutés. F5 attend une ressource qui atteste les noms d'événement
 et de partie en français.
 
-## Mesure préinscrite de F2 + F3 + F4 (écrite le 25/12 à 22 h 45 UTC, avant toute exécution)
+## Mesure préinscrite de F2 + F3 + F4 (écrite le 25/12 à 22 h 39 UTC, avant toute exécution)
 
 **Estimation de volume.** Sur les 288 textes, 95 % des retraits de F2 à F4 tombent dans les cases d'inclusion, dont la
 précision de référence est de 2,5 %. Là, 20 codes jugés contiennent en moyenne 0,5 juste par hasard : C1 y serait
@@ -106,6 +106,50 @@ choix est fixé ici, avant la mesure.
 vérifié, car ni l'un ni l'autre ne s'ouvre ici. Rien n'y est ajusté : les règles et le critère sont fixés. Si ce
 recouvrement se révèle, la mesure reste valable comme mesure de développement, mais ces textes ne pourront plus servir à
 une qualification. Les textes Joconde restent en conservation privée.
+
+## Résultats de la mesure préinscrite (26/12)
+
+**Exécution.** Les deux bras ont tourné l'un après l'autre, avec deux fils chacun et non trois. Lancés ensemble, ils
+saturaient la mémoire, et le premier essai a été abandonné avant toute lecture des sorties. Quatre fils ont été tués par
+manque de mémoire, deux par bras : chaque document a été relancé avec succès, et aucun n'a été abandonné. Sur 1 200
+textes, 1 043 sont complets et sans erreur dans les deux bras. Les 157 autres sont exclus des deux bras : la référence
+compte 12 erreurs et 137 incomplets, le bras F2 + F3 + F4 compte 11 erreurs et 118 incomplets. Huit textes complets dans
+la référence ne le sont plus avec l'option, et 28 font le chemin inverse.
+
+**Jugements.** 146 éléments (46 retraits de la meilleure case, 30 en français et 16 en anglais ; 100 témoins ; aucun
+ajout dans cette case). Les deux annotateurs s'accordent sur 140 éléments. Les 6 désaccords sont adjugés. Deux d'entre
+eux, un témoin et un retrait, dépendent d'une convention que la consigne ne règle pas : un portrait « en buste »
+justifie-t-il le code du buste ? Les deux conventions sont calculées et donnent le même verdict. Ce sont des
+**jugements par modèle**.
+
+| critère | valeur (convention « fausse » ; « juste ») | tenu |
+|---|---|---|
+| précision de référence de la meilleure case | fr 47,5 % ; 49,2 % · en 30,1 % | — |
+| C3 : retraits jugés | 46 (0 indécidable) | oui |
+| C1 : justes retirés T, attendus E | T = 3 ; 4 · E = 19,1 ; 19,6 | oui (T ≤ 0,5 E) |
+| C2 : justes retirés / justes de la case, en poids | fr 3 / 664 ; 4 / 689 · en 0 / 239 | oui (≤ 5 %) |
+| C4 : erreurs et incomplets | 129 avec l'option contre 149 sans | oui, au total |
+| C5 : codes ajoutés non jugés | 945, toutes hors de la meilleure case | **non** |
+
+Le décompte brut de C2 en français (3 sur 31 justes jugés) n'a pas de sens sous échantillonnage, comme le dit la
+préinscription. L'outil rend donc « à arbitrer » sur C2, et c'est la lecture en poids qui fait foi.
+
+**Verdict : non qualifiée (C5).** F2 + F3 + F4 restent désactivées.
+
+**Ce que la mesure apprend.**
+- **Le retrait est juste.** Sur ces notices réelles, la meilleure case n'est précise qu'à 47 % en français et 30 % en
+  anglais, contre 97 à 100 % sur T-c5. Les règles en retirent 46 codes, dont 42 ou 43 faux. Elles perdent 3 ou 4 justes,
+  soit moins de 1 % des justes de la case.
+- **Les règles ne sont pas purement soustractives.** L'option fait apparaître 945 codes absents de la référence, dans 50
+  textes. 897 sont dans la case partielle × inclusion. Un texte relancé seul reproduit l'effet : ce n'est ni le temps
+  ni la mémoire. 733 des 945 codes, et presque tous les autres, portent la raison de compilation
+  `sujet_du_genre_non_representable` : ce sont des définitions de genre (« X représenté comme Y », « sur un carreau est
+  représenté… »). Hypothèse, à confirmer sur la trace : un référent que les règles font passer au statut de l'œuvre
+  devient une prémisse positive pour ces définitions. Changer `represente` en `oeuvre` n'est pas un retrait. C'est le
+  même phénomène que les 217 codes ajoutés par F1 sur T-c5.
+- **Suite.** Il faut corriger ce point dans la spécification, et faire en sorte qu'un changement de statut ne crée
+  aucune prémisse que la référence n'avait pas. Il faut ensuite refaire cette mesure sur des textes neufs. La correction
+  touche le lecteur commun : elle demande l'accord du fil des rôles.
 
 ## Archives
 
