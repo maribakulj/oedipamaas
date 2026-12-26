@@ -1,8 +1,14 @@
-/*  Le protocole JSON/JSONL, versions 1.0 à 1.6 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0 à 1.7 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Sept versions. La 1.6 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.6 (étape 0 de la V1,
+    Huit versions. La 1.7 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.7 (les propositions en
+    deux rangs ; docs/USAGES_SORTIE.md, §§ 3 et 4) ajoute par preuve `rang` (1 ou 2), par code `usage.rang` (1 ou 2), et
+    `versions.k_rangs` (« publies » ou « absents » ; null pour la baseline) et, facultatif, `versions.rangs` {passe_1, passe_2,
+    necessaires_interrompues_rang_2 (obligatoire, entier >= 0)} (écrit par
+    outils/sortie/fusion_rangs.pl seulement) ; elle contrôle : un code de rang 2 est `exploratoire` ou `hors_usage` ; sans preuve
+    acceptée, il est `hors_usage` (un code que seule la passe 2 rend : fusion) ; avec des preuves acceptées, elles sont toutes de
+    rang 2 ; un code de rang 1 a une preuve acceptée de rang 1 ou aucune preuve acceptée. Les règles de la 1.6 valent aussi pour elle. La 1.6 (étape 0 de la V1,
     24/12 ; docs/USAGES_SORTIE.md, § 4) a la forme de la 1.5, sans champ ajouté, et change une règle de cohérence : un code
     `appui_lexical_direct` a `compilation.statut` « compilee ». Les documents des versions précédentes restent contrôlés selon leur
     version, sans cette règle. La 1.5, la 1.2, la 1.1
@@ -31,6 +37,9 @@
     docs/INTEGRATION_NOYAU.md, « L'expérience du lecteur ») : `lecture.experience` {nom, appliquee} (nom : « passe_narratif » ; appliquee : faux quand le genre requiert déjà l'ancrage,
     l'expérience étant alors ignorée avec mention) et `versions.reglages.experience` (« passe_narratif »), présents seulement quand la commande a reçu `--experience`, et ensemble (sur une ligne qui a une lecture : l'un sans l'autre est refusé ; `appliquee` vrai avec `ancrage` « requis » aussi). Une sortie produite
     avec cette option n'est pas la lecture par défaut et ne doit pas servir à l'entraînement de figure sans décision.
+    Additifs facultatifs de même nature (docs/FIGURATION_ET_MENTION.md ; `--figuration`, désactivée par défaut) : `versions.reglages.figuration`
+    (les règles, parmi f1 à f5, présentes seulement quand la commande a reçu l'option) et `lecture.figuration` (avec le diagnostic seulement : la
+    liste des requalifications {assertion, regle, avant, apres} ; exige `versions.reglages.figuration`).
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
     par document, `declarations` {titre, titre_texte?} (la déclaration de titre, rendue telle quelle ; `titre_texte` : le texte de genre titre
@@ -44,7 +53,7 @@
         Les six codes d'entrée (liste fermée) : ligne_illisible, protocole_inconnu, id_manquant, id_invalide, texte_absent,
         champ_invalide. Une langue, un genre ou une option invalide est champ_invalide, de champ « langue », « genre » ou
         « options.CLE » ; un id vide est id_invalide. Les champs inconnus de l'entrée sont ignorés (semver : un champ ajouté
-        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.6 » (une entrée 1.0 à 1.5 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
+        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.7 » (une entrée 1.0 à 1.6 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
         est champ_invalide (options.usages).
 
     valider_sortie(+Dict, -Erreurs)
@@ -89,8 +98,8 @@
 :- use_module(library(apply)).
 
 % la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
-version_protocole("1.6").
-versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]).
+version_protocole("1.7").
+versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]).
 
 % les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
 % à la pire
@@ -119,6 +128,7 @@ raisonneurs_de("1.3", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.4", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.5", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.6", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.7", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -154,7 +164,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\" ou \"1.6\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\" ou \"1.7\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -326,21 +336,23 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\" ou \"1.6\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\" ou \"1.7\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
 % les ajouts de la 1.1 valent aussi pour la 1.2 et la 1.3 (version mineure) ; ceux de la 1.2 (les usages) valent aussi pour la 1.3
-depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6"]).
-depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6"]).
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]).
+depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]).
 % ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) valent aussi pour la 1.4
-depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6"]).
+depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6", "1.7"]).
 % ceux de la 1.4 (le titre comme déclaration : F-37) valent aussi pour la 1.5 et la 1.6
-depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6"]).
-% ceux de la 1.5 (le genre et le mode strict de la lecture, la liste M du récit rapporté : D0-b, D-r) valent aussi pour la 1.6
-depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6"]).
-% celui de la 1.6 (étape 0 de la V1 : la règle de cohérence sur appui_lexical_direct) ne vaut que pour elle
-depuis_1_6(D) :- version_du(D, "1.6").
+depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6", "1.7"]).
+% ceux de la 1.5 (le genre et le mode strict de la lecture, la liste M du récit rapporté : D0-b, D-r) valent aussi pour la 1.6 et la 1.7
+depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6", "1.7"]).
+% celui de la 1.6 (étape 0 de la V1 : la règle de cohérence sur appui_lexical_direct) vaut aussi pour la 1.7
+depuis_1_6(D) :- version_du(D, V), memberchk(V, ["1.6", "1.7"]).
+% ceux de la 1.7 (les propositions en deux rangs)
+depuis_1_7(D) :- version_du(D, "1.7").
 % un document ou un manifeste du noyau (noyau-0.4) en 1.5 et suivantes
 noyau_1_5(D) :- depuis_1_5(D), is_dict(D), get_dict(raisonneur, D, "noyau-0.4").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
@@ -384,17 +396,21 @@ c_qualification(D, Ch, X, E) :-
 
 % 1.1 : versions.k_mode et versions.langues s'ajoutent (le K choisi et son mode ; la langue du texte et celle des requêtes)
 c_versions(D, Ch, V, E) :-
+    ( depuis_1_7(D) -> Rangs = [k_rangs] ; Rangs = [] ),
+    ( depuis_1_7(D) -> Fusion = [rangs] ; Fusion = [] ),
     (   noyau_1_5(D)
-    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues, marqueurs_recit], [preference], E)
+    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues, marqueurs_recit|Rangs], [preference|Fusion], E)
     ;   depuis_1_1(D), noeud(D, raisonneur, "noyau-0.4")
     ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [preference, marqueurs_recit], E)   % 1.1 à 1.4 : marqueurs_recit toléré (additif)
     ;   depuis_1_1(D)
-    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues], [preference], E)
+    ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues|Rangs], [preference], E)
     ;   objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages], [], E)
     ).
 % 1.5 (D-r) : versions.marqueurs_recit : la liste M du récit rapporté {version, empreinte} ; la baseline n'en a pas (elle ne lit aucun marqueur)
 c_versions(D, Ch, V, E) :- depuis_1_1(D), noeud(D, raisonneur, "noyau-0.4"), enfant(Ch, V, marqueurs_recit, c_marqueurs_recit, E).
 c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, k_mode, c_k_mode(D), E).
+c_versions(D, Ch, V, E) :- depuis_1_7(D), enfant(Ch, V, k_rangs, c_k_rangs(D), E).
+c_versions(D, Ch, V, E) :- depuis_1_7(D), noyau_1_5(D), enfant(Ch, V, rangs, c_rangs_fusionnes, E).
 c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, langues, c_langues(D), E).
 % depuis 1.1 (1.1 et 1.2) : versions.preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique de préférence entre preuves admissibles du lot
 % (le noyau ; absent de la baseline et d'une ligne qui ne la dit pas), sa version, et son index (null sans index)
@@ -420,6 +436,29 @@ c_k_mode(D, Ch, X, E) :-
         sous(Ch, options, C), err(C, "un K compilé n'a pas d'option : seul le K historique en a", E)
     ;   noeud(X, mode, "historique"), noeud(X, usage, "tests"),
         sous(Ch, usage, C), err(C, "le K historique n'est pas un K d'essai", E)
+    ).
+
+% 1.7 : versions.k_rangs : K définit-il rang_relation/2 ? « publies » ou « absents » ; null avec la baseline (elle n'a pas de K)
+c_k_rangs(D, Ch, X, E) :-
+    (   get_dict(raisonneur, D, "historique-t1t2") -> X \== null, err(Ch, "la baseline n'a pas de K : null attendu", E)
+    ;   X == null -> ( get_dict(erreur, D, Er), Er \== null -> fail ; err(Ch, "\"publies\" ou \"absents\" attendu", E) )
+    ;   t_vocabulaire_chaines(["publies", "absents"], Ch, X, E)
+    ).
+
+% 1.7 : versions.rangs (la fusion des deux passes) : {passe_1, passe_2, necessaires_interrompues_rang_2} : la version de K de chaque
+% passe (passe_2 null sans passe 2), et le second compte des nécessaires interrompues (obligatoire : F5)
+c_rangs_fusionnes(Ch, X, E) :-
+    (   objet(Ch, X, [passe_1, passe_2, necessaires_interrompues_rang_2], [], E)
+    ;   enfant(Ch, X, passe_1, t_chaine, E)
+    ;   enfant(Ch, X, passe_2, t_chaine_ou_nul, E)
+    ;   enfant(Ch, X, necessaires_interrompues_rang_2, entier_positif_ou_nul, E)
+    ).
+% le second compte des nécessaires interrompues : 0 pour un document non fusionné (il n'en a qu'un). Dans un document fusionné, celui
+% qu'il écrit ; absent ou mal typé, pas de valeur : le prédicat échoue (c_rangs_fusionnes refuse le document).
+necessaires_du_rang_2(D, N) :-
+    (   noeud(D, versions, V), noeud(V, rangs, R)
+    ->  noeud(R, necessaires_interrompues_rang_2, N), integer(N), N >= 0
+    ;   N = 0
     ).
 
 % langues : null avec la baseline ; {texte, requete} avec noyau-0.4 (deux chaînes dans un document, deux listes dans le manifeste) ;
@@ -485,7 +524,7 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration], E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
@@ -505,6 +544,13 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, sens_en, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, index_perime, t_chaine, E).
 % experience : présent seulement si la commande a reçu --experience (expérience du lecteur, désactivée par défaut) ; le nom de l'expérience
 c_reglages(Ch, R, E) :- enfant(Ch, R, experience, t_vocabulaire_chaines(["passe_narratif"]), E).
+% figuration : présent seulement si la commande a reçu --figuration ; les règles demandées, sans doublon
+c_reglages(Ch, R, E) :- enfant(Ch, R, figuration, c_regles_figuration, E).
+c_regles_figuration(Ch, X, E) :-
+    (   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   t_liste_chaines_distinctes(Ch, X, E)
+    ;   t_liste(t_vocabulaire_chaines(["f1", "f2", "f3", "f4", "f5"]), Ch, X, E)
+    ).
 genre_ch(Ch, X, E) :- genres(Gs), t_vocabulaire(Gs, Ch, X, E).
 % le délai doux : transmis au noyau (échéance de satisfaire_lot/5), ou aucun (la baseline : interruption dure)
 c_delai_doux(Ch, X, E) :- t_vocabulaire_chaines(["noyau", "aucun"], Ch, X, E).
@@ -618,7 +664,7 @@ un_code(D, Ch, C, E) :-
     ;   objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
                       raisons_non_etablissement], [], E)
     ).
-un_code(D, Ch, C, E) :- depuis_1_2(D), enfant(Ch, C, usage, c_usage, E).
+un_code(D, Ch, C, E) :- depuis_1_2(D), enfant(Ch, C, usage, c_usage(D), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, notation, t_chaine, E).
 un_code(D, Ch, C, E) :- enfant(Ch, C, satisfaction, c_satisfaction(D), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, compilation, c_compilation, E).
@@ -647,11 +693,14 @@ c_necessaire_etat(Ch, X, E) :- etats_de_la_necessaire(Vs), t_vocabulaire_chaines
 c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
 c_preuve(D, Ch, P, E) :-
-    (   depuis_1_2(D)
+    (   depuis_1_7(D)
+    ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang], [], E)
+    ;   depuis_1_2(D)
     ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical], [], E)
     ;   objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme], [], E)
     ).
 c_preuve(D, Ch, P, E) :- depuis_1_2(D), enfant(Ch, P, appui_lexical, c_classe_de_preuve, E).
+c_preuve(D, Ch, P, E) :- depuis_1_7(D), enfant(Ch, P, rang, c_rang, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
@@ -763,14 +812,18 @@ c_detail(_, false, Det, Ch, E) :- \+ ( string(Det), Det \== "" ), err(Ch, "une r
 % --- Les usages (1.2 ; docs/USAGES_SORTIE.md, § 4) ---------------------------------------------------------------------------------
 % usage : {classe, appui_lexical, raison, nature} ; la classe est dans la liste fermée, l'appui lexical est une classe ou null, la raison
 % est un texte non vide, la nature vaut toujours « presentation »
-c_usage(Ch, U, E) :-
-    (   objet(Ch, U, [classe, appui_lexical, raison, nature], [], E)
+c_usage(D, Ch, U, E) :-
+    ( depuis_1_7(D) -> Rang = [rang] ; Rang = [] ),
+    (   objet(Ch, U, [classe, appui_lexical, raison, nature|Rang], [], E)
+    ;   depuis_1_7(D), enfant(Ch, U, rang, c_rang, E)
     ;   enfant(Ch, U, classe, c_classe_d_usage, E)
     ;   enfant(Ch, U, appui_lexical, nul_ou(c_classe_de_preuve), E)
     ;   enfant(Ch, U, raison, t_chaine, E)
     ;   enfant(Ch, U, nature, t_vocabulaire_chaines(["presentation"]), E)
     ).
 c_classe_d_usage(Ch, X, E) :- usages_de_sortie(Vs), t_vocabulaire(Vs, Ch, X, E).
+% 1.7 : un rang, l'entier 1 ou 2 (usage.rang et preuves[].rang)
+c_rang(Ch, X, E) :- \+ memberchk(X, [1, 2]), err(Ch, "rang : l'entier 1 ou 2 attendu", E).
 
 % F-37, A1 (1.4) : declarations : {titre, titre_texte?} : la déclaration de titre du document, rendue telle quelle (chaînes non vides) ; titre_texte :
 % le texte de genre titre d'un document qui a aussi un champ titre, seulement s'il en diffère (il n'a pas de sens sans titre). Absent sans titre.
@@ -890,7 +943,28 @@ coherence_code(D, Ch, C, E) :-
     ;   depuis_1_1(D), coherence_k_d_essai(D, Ch, C, E)
     ;   depuis_1_2(D), coherence_usage(D, Ch, C, S, E)
     ;   depuis_1_3(D), coherence_necessaire(Ch, C, E)
+    ;   depuis_1_7(D), coherence_rang(D, Ch, C, E)
     ).
+
+% 1.7 (les propositions en deux rangs) : un code de rang 2 est exploratoire ou hors_usage (ni certifie, ni appui_lexical_direct) ; sans
+% preuve acceptée, il est hors_usage ; avec des preuves acceptées, elles sont toutes de rang 2 ; un code de rang 1 a au moins une preuve
+% acceptée de rang 1 ou aucune preuve acceptée. Hors d'un document fusionné (versions.rangs absent : passage unique, A2), un code sans
+% preuve acceptée est de rang 1 ; dans un document fusionné, le rang est celui de la passe (Révision 2)
+coherence_rang(D, Ch, C, E) :-
+    noeud(C, usage, U), is_dict(U), noeud(U, rang, Rg), memberchk(Rg, [1, 2]),
+    preuves_du(C, Ps), findall(R, ( member(Pr, Ps), noeud(Pr, verificateur, "accepte"), noeud(Pr, rang, R) ), Rs),
+    (   Rg == 2, noeud(U, classe, Cl), \+ memberchk(Cl, ["exploratoire", "hors_usage"])
+    ->  Motif = "un code de rang 2 est exploratoire ou hors_usage", Champ = 'usage/classe'
+    ;   Rg == 2, Rs == [], noeud(U, classe, Cl), Cl \== "hors_usage"
+    ->  Motif = "un code de rang 2 sans preuve acceptée est hors_usage", Champ = 'usage/classe'
+    ;   Rg == 2, Rs == [], \+ ( noeud(D, versions, V), noeud(V, rangs, _) )
+    ->  Motif = "hors d'un document fusionné (versions.rangs), un code sans preuve acceptée est de rang 1", Champ = 'usage/rang'
+    ;   Rg == 2, memberchk(1, Rs)
+    ->  Motif = "les preuves acceptées d'un code de rang 2 sont toutes de rang 2", Champ = 'usage/rang'
+    ;   Rg == 1, Rs \== [], \+ memberchk(1, Rs)
+    ->  Motif = "un code de rang 1 a au moins une preuve acceptée de rang 1, ou aucune preuve acceptée", Champ = 'usage/rang'
+    ),
+    sous(Ch, Champ, P), err(P, Motif, E).
 
 % 1.3 (F-27, invariant I-F27-4) : necessaire_etat « absente » ou « mal_formee » : necessaire null ; « calculee » : necessaire true ou false ;
 % « interrompue » : jamais false (D32 : un calcul interrompu ne conclut jamais négativement) ; complet_diagnostic faux <=> « interrompue ».
@@ -1074,7 +1148,8 @@ coherence_document(D, E) :-
 % 1.3 : la complétude diagnostique du document. Hors erreur : complet_diagnostic vrai <=> interruption_diagnostique null ; un document
 % complet_diagnostic n'a aucun code écrit dont la nécessaire est interrompue ; necessaires_interrompues compte au moins ces codes (les codes
 % non écrits : usages_filtres, sans_suffisante, s'y ajoutent), et au moins un si le document est décisionnellement complet (sa seule
-% incomplétude est alors diagnostique). Un document en erreur n'a pas d'interruption diagnostique.
+% incomplétude est alors diagnostique). Dans un document fusionné (1.7), ces nombres sont la somme de necessaires_interrompues (la passe 1)
+% et de versions.rangs.necessaires_interrompues_rang_2 (les codes ajoutés ; necessaires_du_rang_2/2). Un document en erreur n'a pas d'interruption diagnostique.
 coherence_document(D, E) :-
     depuis_1_3(D), noeud(D, erreur, null), noeud(D, complet_diagnostic, Cd), noeud(D, interruption_diagnostique, Id),
     (   Cd == true, Id \== null
@@ -1085,11 +1160,19 @@ coherence_document(D, E) :-
     ->  atomic_list_concat([codes, I, complet_diagnostic], '/', P),
         err(P, "un code dont la nécessaire est interrompue rend le document incomplet au sens diagnostique", E)
     ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, N), integer(N), noeud(D, codes, Cs), is_list(Cs),
-        findall(x, ( member(C, Cs), noeud(C, complet_diagnostic, false) ), Xs), length(Xs, Nc), N < Nc
+        findall(x, ( member(C, Cs), noeud(C, complet_diagnostic, false) ), Xs), length(Xs, Nc),
+        necessaires_du_rang_2(D, N2), N + N2 < Nc
     ->  E = erreur('interruption_diagnostique/necessaires_interrompues', "au moins autant que les codes écrits dont la nécessaire est interrompue")
-    ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, 0), noeud(D, interruption, null)
+    ;   Cd == false, is_dict(Id), noeud(Id, necessaires_interrompues, 0), necessaires_du_rang_2(D, 0), noeud(D, interruption, null)
     ->  E = erreur('interruption_diagnostique/necessaires_interrompues', "un document complet (décisionnel) incomplet au sens diagnostique a au moins une nécessaire interrompue")
     ).
+% le second compte est celui des codes de rang 2 écrits dont la nécessaire est interrompue (la fusion les écrit tous)
+coherence_document(D, E) :-
+    depuis_1_7(D), noeud(D, erreur, null), noeud(D, versions, V), noeud(V, rangs, R), is_dict(R),
+    noeud(D, codes, Cs), is_list(Cs),
+    findall(x, ( member(C, Cs), noeud(C, usage, U), noeud(U, rang, 2), noeud(C, complet_diagnostic, false) ), Xs), length(Xs, Nc),
+    necessaires_du_rang_2(D, N2), N2 =\= Nc,
+    E = erreur('versions/rangs/necessaires_interrompues_rang_2', "le nombre des codes de rang 2 écrits dont la nécessaire est interrompue").
 coherence_document(D, E) :-
     depuis_1_3(D), noeud(D, erreur, Er), Er \== null, noeud(D, interruption_diagnostique, Id), Id \== null,
     E = erreur(interruption_diagnostique, "un document en erreur n'a pas d'interruption diagnostique").
@@ -1122,7 +1205,10 @@ c_lecture(D, Ch, X, E) :-
     ;   noeud(D, raisonneur, "historique-t1t2") -> err(Ch, "la baseline n'a pas de lecture par genre", E)
     ;   \+ noeud(D, erreur, null) -> err(Ch, "une ligne en erreur n'a pas de lecture : rien n'y a été conclu", E)
     ;   noeud(D, figure, _) -> err(Ch, "un document sans description n'a pas de lecture : rien n'a été lu", E)
-    ;   objet(Ch, X, [genre, ancrage, strict, marqueurs_sans_portee], [experience], E)
+    ;   objet(Ch, X, [genre, ancrage, strict, marqueurs_sans_portee], [experience, figuration], E)
+    ;   enfant(Ch, X, figuration, t_liste(c_requalification), E)
+    ;   is_dict(X), noeud(X, figuration, _), \+ reglage_figuration(D),
+        sous(Ch, figuration, C), err(C, "lecture.figuration sans versions.reglages.figuration", E)
     ;   enfant(Ch, X, genre, t_vocabulaire_chaines(["cartel", "notice", "description", "savant", "inconnu"]), E)
     ;   enfant(Ch, X, ancrage, t_vocabulaire_chaines(["requis", "par_construction"]), E)
     ;   enfant(Ch, X, strict, t_bool, E)
@@ -1140,6 +1226,16 @@ c_lecture(D, Ch, X, E) :-
         sous(Ch, experience, C), err(C, "lecture.experience sans versions.reglages.experience : les deux sont présents ensemble ou absents ensemble", E)
     ;   is_dict(X), \+ noeud(X, experience, _), reglage_experience(D),
         sous(Ch, experience, C), err(C, "champ obligatoire absent : versions.reglages.experience est présent, lecture.experience l'est avec lui", E)
+    ).
+% versions.reglages.figuration est présent (la commande a reçu --figuration)
+reglage_figuration(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, figuration, _).
+% une requalification de la trace de figuration
+c_requalification(Ch, X, E) :-
+    (   objet(Ch, X, [assertion, regle, avant, apres], [], E)
+    ;   enfant(Ch, X, assertion, t_chaine, E)
+    ;   enfant(Ch, X, regle, t_vocabulaire_chaines(["f1", "f2", "f3", "f4", "f5"]), E)
+    ;   enfant(Ch, X, avant, t_chaine, E)
+    ;   enfant(Ch, X, apres, t_vocabulaire_chaines(["oeuvre", "mentionne", "nie_ou_cache", "suppose"]), E)
     ).
 % versions.reglages.experience est présent (la commande a reçu --experience)
 reglage_experience(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, experience, _).

@@ -236,6 +236,9 @@ charger_config(ConfigAbs, DirConfig, CfgJ, JugAbs, JugT) :-
     cfg_typee(CfgT, jugements, atom, JugRel),
     % NOYAU_0_4.md, point 13 : la configuration dit si le périmètre de son K nommé est restreint ; aucune valeur par défaut (clé absente : code 2)
     cfg_typee(CfgT, perimetre_restreint, boolean, _),
+    % la règle du pivot de DBnary et le sort du rang 2 (docs/PIVOT_SENS_A_SENS.md, § 3 bis et § 4) : refusés dès la
+    % configuration, avant les lectures (code 2)
+    pivot_rang_2_config(CfgT, _),
     directory_file_path(DirConfig, JugRel, JugAbs),
     lire_fichier_k(JugAbs, jugements, JugT),
     append([config(redaction_chemin, ConfigAbs), config(jugements_chemin, JugAbs)|CfgT], JugT, CfgJ).
@@ -580,11 +583,14 @@ manifeste(Cfg, KTermes, Annexes, AnomaliesH, Fichiers, JugT, Violations, sortie_
     empreinte_terme(Eff, HCfg),
     empreinte_terme(JugT, HJug),
     empreinte_code(HCode),
+    regle_pivot_config(Cfg, ReglePivot),
+    pivot_rang_2_config(Cfg, Rang2),
     (   member(jugement(_, _, _, Src, _, _, _, _, _, _), JugT), source_d_essai(Src) -> Usage = tests ; Usage = normal ),
     signalements_par_regle(Violations, Sig),
     append([[version_specification(VS), version_constructeur(VC), mode(Mode), usage(Usage)], KNommes, Ress, Lics, Fichiers,
             Index, RStat, RPass,
-            [empreinte_jugements(HJug), empreinte_configuration(HCfg), empreinte_code(HCode),
+            [regle_pivot_dbnary(ReglePivot), pivot_rang_2(Rang2),
+             empreinte_jugements(HJug), empreinte_configuration(HCfg), empreinte_code(HCode),
              sortie('k.pl', ShaK, OctK), sortie('violations.pl', ShaV, OctV)],
             TermesH,
             [violations(P, D, S)],

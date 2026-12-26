@@ -36,6 +36,7 @@
 :- encoding(utf8).
 :- use_module(mondes, []).                 % l'ancrage, version 2
 :- use_module(marqueurs_recit).            % la liste M du récit rapporté (D-r)
+:- use_module(figuration, []).             % figuré ou seulement mentionné (option figuration(_), docs/FIGURATION_ET_MENTION.md)
 :- use_module(satisfaction, []).           % les liens lexicaux de K, pour les options de sûreté (X2)
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
@@ -118,6 +119,10 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %   experience(passe_narratif) : EXPÉRIMENTALE, désactivée par défaut (étude E2, Q-R13 (b) ; section « Le passé narratif » plus bas, qui écrit la règle exacte). Avec
 %       ancrage(par_construction), une proposition au passé fini non rattachée à l'image (ancrage RESTREINT) est `non_ancre`. Sans effet avec ancrage(requis) (déjà
 %       requis). Exige l'option ancrage(_) (le chemin du noyau) ; toute autre valeur que passe_narratif est une erreur. Sans cette option, rien ne change.
+%   figuration(Regles) : DÉSACTIVÉE par défaut (docs/FIGURATION_ET_MENTION.md ; figuration.pl) : Regles ⊆ [f1,f2,f3,f4,f5]. Après les portées et l'ancrage,
+%       le statut des entités est calculé et `portee` et `modalite` sont réécrites (une règle retire un appui, elle n'en crée pas). Sans cette option, rien ne
+%       change. figuration_trace(T), avec elle seulement : T, variable, reçoit la trace du diagnostic (des figuration(Assertion, Regle, Avant, Apres), hors des
+%       assertions).
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
 
 % MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
@@ -125,6 +130,7 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpre
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSansPortee) :-
     must_be(list, Options),
     experience_valide(Options),
+    figuration_valide(Options),
     b_setval(interpretation_langue, Langue),
     b_setval(interpretation_options, Options),
     b_setval(interpretation_texte, Texte),
@@ -139,11 +145,28 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     qualifier(Ts, Ents, Fs0, Fs10),
     recits(Options, Ts, Ents, Rs, MarqueursSansPortee),    % les portées de M sont calculées AVANT l'ancrage (D-r, amendement 2 du 19/12)
     ancrer(Genre, FinTitre, Ts, Ents, Rs, Fs10, Fs11),
-    recit_rapporte(Rs, Ts, Ents, Fs11, Fs1),
+    recit_rapporte(Rs, Ts, Ents, Fs11, Fs12),
+    figurer_si_demande(Options, Langue, Ts, Ents, Fs12, Fs1),             % figuré ou mentionné : après les portées et l'ancrage
     passages(Texte, Ts, Fs1, Ps),
     append([[texte(Texte), doc(Langue, Genre)], Ps, Fs1], Faits0),
     sort(Faits0, Faits1),
     ordonner(Faits1, Faits).
+
+% l'option figuration(_) et sa trace, contrôlées avant tout calcul
+figuration_valide(Options) :-
+    (   figuration:regles_figuration(Options, _) -> true
+    ;   memberchk(figuration_trace(_), Options)
+    ->  throw(error(existence_error(option, figuration), context(interpreter/8, 'figuration_trace(_) exige l\'option figuration(_)')))
+    ;   true
+    ),
+    (   memberchk(figuration_trace(T), Options) -> must_be(var, T) ; true ).
+
+figurer_si_demande(Options, Langue, Ts, Ents, Fs0, Fs) :-
+    (   figuration:regles_figuration(Options, Regles)
+    ->  figuration:figurer(Langue, Regles, Ts, Ents, Fs0, Fs, Trace),
+        (   memberchk(figuration_trace(T), Options) -> T = Trace ; true )
+    ;   Fs = Fs0
+    ).
 
 % deux faits distincts sous le même identifiant (deux prépositions sous un même nom, « à côté de » ; un adjectif
 % épithète et attribut) : le second et les suivants reçoivent un suffixe (r_1_5, r_1_5_2…)

@@ -473,9 +473,9 @@ test(la_raison_est_un_texte_non_vide_et_depend_de_la_regle) :-
 test(la_raison_est_une_chaine_de_caracteres) :-
     usage_de(1, candidat, [direct-accepte], complet, sans_hyp, normal, J), lire(J, [usage, raison], R), assertion(string(R)).
 
-test(l_usage_a_exactement_quatre_champs) :-
+test(l_usage_a_exactement_quatre_champs_et_le_rang_de_la_1_7) :-
     usage_de(1, candidat, [direct-accepte], complet, sans_hyp, normal, J), lire(J, [usage], U),
-    dict_keys(U, Ks), msort(Ks, S), assertion(S == [appui_lexical, classe, nature, raison]).
+    dict_keys(U, Ks), msort(Ks, S), assertion(S == [appui_lexical, classe, nature, raison, rang]).
 
 test(un_code_a_appui_lexical_direct_reste_conditionnel_avec_ses_hypotheses) :-    % § 1
     usage_de(1, conditionnel, [mot_egal_type-accepte], complet, avec_hyp, normal, J),
@@ -579,7 +579,7 @@ sans_ajouts(J0, J) :-
     ( del_dict(necessaire_etat, S0b, _, S0c) -> true ; S0c = S0b ),
     (   get_dict(statut, S0c, "incomplet") -> put_dict(necessaire, S0c, null, S) ; S = S0c ),
     put_dict(satisfaction, J1, S, J).
-sans_al_preuve(P0, P) :- ( del_dict(appui_lexical, P0, _, P) -> true ; P = P0 ).
+sans_al_preuve(P0, P) :- ( del_dict(appui_lexical, P0, _, P1) -> true ; P1 = P0 ), ( del_dict(rang, P1, _, P) -> true ; P = P1 ).   % 1.7 : rang
 
 % L1 (docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter) : la référence 1.1 ne connaît pas la note renforcee(_) ; elle n'est pas régénérée. La sortie courante
 % peut s'en écarter, et SEULEMENT par le champ exploitabilite.raison, pour un code qui porte la note dans ses raisons de compilation. L'exception est
@@ -935,8 +935,8 @@ test(un_document_1_2_interrompu_conforme_est_accepte) :- fx_doc_1_2_interrompu(D
 test(un_document_1_2_sans_code_est_accepte) :-               % limite
     mut([maj([codes], []), maj([ecartes], [])], D), valide(D, Es), assertion(Es == []).
 
-% étape 0 de la V1 : la 1.6 est une version connue (la liste des inconnues passe de 1.6 à 1.7)
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.7", "2.0", "1.12", "1"]))]) :-
+% protocole 1.7 (deux rangs) : la 1.7 est une version connue (la liste des inconnues passe de 1.7 à 1.8)
+test(une_version_inconnue_est_refusee, [forall(member(V, ["1.8", "2.0", "1.12", "1"]))]) :-
     mut(maj([protocole], V), D), refuse(D, Es), assertion(nomme(Es, [protocole])).
 
 test(usage_dans_un_document_1_1_est_refuse) :-               % 1.1 : sa forme n'a pas `usage` (schéma fermé)

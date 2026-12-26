@@ -90,7 +90,7 @@ foncteurs_interroges([ ressource/6, licence/5, fichier/5, entree/6, cle/5, conce
                        qualification/5, jugement/10, postulat/6, k_nomme/6, mode_k/1, mot_retenu_k/5,
                        inclusion_k/5, lexicalisation_k/7, hierarchie_documentaire_k/4, alias_k/5, distincts_k/5, designe_k/4, individu_k/3,
                        distinction_individus_k/5, fondement_k/2, ouvert_k/6, exhaustif_k/4, exhaustif_designe_k/3, lexique_partiel_k/1,
-                       perimetre_restreint_k/1 ]).
+                       perimetre_restreint_k/1, rang_relation/2 ]).
 
 :- dynamic valider_db:hyper_ab/3.
 
@@ -122,6 +122,7 @@ regle(Hist, Decl, Diff, V) :-
     (   r1(V) ; r2(Decl, V) ; id1(V) ; id2(V) ; id3(V) ; a1(V) ; a2(V) ; v1(V) ; v2(V)
     ;   q1(V) ; q2(V) ; p1(V) ; j1(Hist, V) ; n1(V) ; n2(V) ; n3(V) ; c1(V) ; c3(V) ; modes(V) ; k1(V) ; k3(V) ; k4(V) ; k5(V) ; k6(V) ; c3_designe(V) ; x1(V) ; x2(V) ; e1(V) ; e2(V)
     ;   l1(Diff, V)
+    ;   i10(V)
     ).
 
 v(Regle, Nature, Obj, Detail, violation(Regle, Nature, Obj, Detail)).
@@ -263,11 +264,35 @@ a2(V) :-
     ),
     v('INV-A2', Nature, alignement(Id), Det, V).
 
+% --- INV-I10 -----------------------------------------------------------------------------------------------------------
+% le marquage du rang 2 est exact (docs/PIVOT_SENS_A_SENS.md, § 3 bis, I10) : rang_relation(R, 2) existe si et seulement si R est
+% la relation d'un alignement `pivot_forme_seule_0_2` (recalculé à partir des relations et des alignements, indépendamment de la
+% transformation)
+i10(V) :-
+    findall(Id-(E-C),
+            ( t(relation(Id, lexicalisation, [E, C], alignement_automatique(pivot_forme_seule_0_2), _, _)) ),
+            Rels0),
+    sort(Rels0, Rels),
+    findall(Id, member(Id-_, Rels), Ids0), sort(Ids0, Ids),
+    findall(Id, t(rang_relation(Id, _)), Marques0), sort(Marques0, Marques),
+    findall(e(R, Ve, I)-C,
+            t(alignement(_, R, Ve, I, _, _, C, alignement_automatique(pivot_forme_seule_0_2), _, _)),
+            Als0),
+    sort(Als0, Als), findall(A-vrai, member(A, Als), Ps), list_to_assoc(Ps, Alignes),
+    (   ord_subtract(Marques, Ids, SansRelation), member(Id, SansRelation),
+        v('INV-I10', primaire, relation(Id), marque_sans_relation_de_rang_2, V)
+    ;   ord_subtract(Ids, Marques, SansMarque), member(Id, SansMarque),
+        v('INV-I10', primaire, relation(Id), relation_de_rang_2_sans_marque, V)
+    ;   member(Id-K, Rels), \+ get_assoc(K, Alignes, _),
+        v('INV-I10', primaire, relation(Id), relation_sans_alignement_de_rang_2, V)
+    ).
+
 % --- INV-V1 / V2 -------------------------------------------------------------------------------------------------------
-% le vote attendu est recalculé à partir des entrées (clés) et des alignements, indépendamment de la transformation
+% le vote attendu est recalculé à partir des entrées (clés) et des alignements, indépendamment de la transformation ; un alignement de
+% rang 2 (`rang_inferieur`, docs/PIVOT_SENS_A_SENS.md, § 3) n'en donne aucun
 votes_attendus(Attendus) :-
     findall((K-C)-e(R, Ve, I),
-            ( t(alignement(_, R, Ve, I, _, _, C, _, _, _)), t(cle(R, Ve, I, _, K)) ), Ps0),
+            ( t(alignement(_, R, Ve, I, _, _, C, _, S, _)), S \== rang_inferieur, t(cle(R, Ve, I, _, K)) ), Ps0),
     keysort(Ps0, Ps), group_pairs_by_key(Ps, Gs),
     findall(att(K, C, Es, Fs),
             ( member((K-C)-Es0, Gs), sort(Es0, Es),
