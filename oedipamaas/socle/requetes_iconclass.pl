@@ -91,7 +91,9 @@
     coordination_figee). La ligne est aussi partielle quand la conjonction lue n'est pas celle de tous les termes (segments
     juxtaposés ou rattachés sous un conjoint, terme sans lecture : coordination_incomplete) et quand un « et » n'est couvert par
     aucune chaîne conjonctive (coordination_non_analysee). Les conjoints d'une région de fréquence ou de facultatif ne sont
-    jamais exigés. Rien ne s'applique à une ligne non_prise_en_charge ou invalide.
+    jamais exigés : leur segment est juxtaposé à la coordination, et la ligne est partielle (coordination_sous_frequence). Un
+    genre dont la définition a des unités hors de la partie propre (aspects, héritage, parenthèses) est entièrement hors
+    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide.
 */
 :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
                                 corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
@@ -148,6 +150,7 @@ marque_de_coordination(coordination_sous_exception).
 marque_de_coordination(coordination_figee).
 marque_de_coordination(coordination_incomplete).
 marque_de_coordination(coordination_non_analysee).
+marque_de_coordination(coordination_sous_frequence).
 
 % corriger_coordination(+Compilations0, +Coordinations, -Compilations) : la dernière étape d'ensemble : la coordination de
 % chaque ligne, puis C8 et C9 une seconde fois sur les suffisantes changées (docs/RENFORCEMENT_SUFFISANTE.md, § 2, R6 : les
@@ -443,26 +446,27 @@ renommer_terme(Rn, T, T1) :- compound(T), !, T =.. [F|As], maplist(renommer_term
 renommer_terme(_, T, T).
 
 % le genre : la suffisante d'union est « genre(M1) ou genre(M2)… » (la nécessaire) ; les termes d'une coordination sont
-% exigés, comme les groupes de la définition (chaque alternative d'un terme avec tous ses mots de genre) ; les unités hors
-% des termes (aspects, parenthèses, héritage) restent des alternatives
+% exigés, comme les groupes de la définition (chaque alternative d'un terme avec tous ses mots de genre). Un genre dont la
+% définition a des unités hors des termes (aspects, parenthèses, héritage) est entièrement hors domaine (A11)
 coordination_de_genre(N, L, Ex, F, Marqueur) :-
-    libelles_lus:partie(N, L, 1, _, _, _, Ph), definitions:mots(Ph, Ms),
-    definitions:analyser_coordination(L, Ms, Ms, Conjonction, Ra0),
-    suffisante_de_genre(Conjonction, N-L, Ex, F, Suffisante, Ra1),
-    marqueur(Suffisante, Ra0, Ra1, Marqueur).
+    (   definitions:genre_hors_domaine(N, L)
+    ->  Marqueur = []
+    ;   libelles_lus:partie(N, L, 1, _, _, _, Ph), definitions:mots(Ph, Ms),
+        definitions:analyser_coordination(L, Ms, Ms, Conjonction, Ra0),
+        suffisante_de_genre(Conjonction, N-L, Ex, F, Suffisante, Ra1),
+        marqueur(Suffisante, Ra0, Ra1, Marqueur)
+    ).
 
 suffisante_de_genre(aucune, _, _, _, inchangee, []).
 suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
     definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
-    (   append(Groupes, Reste, Ex) -> true
+    (   Groupes == Ex -> true
     ;   throw(error(definition_incoherente(N-L, Ex), context(suffisante_de_genre/6, _)))
     ),
     length(Termes, Nt), length(Groupes, K),
     (   Groupes \== Union, maplist(genres_du_groupe, Groupes, Fss), \+ memberchk([], Fss)
     ->  maplist(ou_ou_un, Fss, Ts),
-        findall(G, ( member(un_de(As), Reste), genre_d_alternatives(As, G) ), Hs0), sort(Hs0, Hs),
-        (   Hs == [] -> Fr = et(Ts) ; ou_ou_un([et(Ts)|Hs], Fr) ),
-        ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) ),
+        ( et(Ts) == F -> Suffisante = inchangee ; Suffisante = renforcee(et(Ts)) ),
         ( K < Nt -> Ra = [coordination_incomplete] ; Ra = [] )
     ;   Suffisante = inchangee, Ra = [coordination_incomplete]
     ).

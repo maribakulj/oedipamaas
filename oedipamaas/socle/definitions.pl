@@ -32,7 +32,8 @@
           personne([Nom…])              la personne du récit ou de l'individu dont la notation fait partie (héritage, § 3.4)
           assertions(Faits)             le graphe d'une scène, assertions du lecteur
         Coordination conjonctive d'une classe ou d'un genre : les premiers groupes d'Exige sont les termes exigés ;
-        exigences_en_union/4 rend les groupes avec l'union de la partie propre.
+        exigences_en_union/4 rend les groupes avec l'union de la partie propre. Un genre dont la définition a des unités
+        hors de la partie propre (aspects, héritage, parenthèses) garde l'union.
         Marques : celles du prétraitement (libelles_iconclass:pretraiter/3) de la partie propre.
 */
 :- module(definitions, [ definition/3, type_libelle/2, exigences_en_union/4 ]).
@@ -76,12 +77,9 @@ definition(N, L, def(Type, Exige, Compatible, Contraintes, Ms)) :-
     libelles_lus:partie(N, L, 1, _, Net, Ms, Ph), !,
     ( conditions(Type, N, L, Net, Ph, Ms, Cs0) -> true ; Cs0 = [] ),
     exigences_propres(Type, L, Ph, Cs0, Ms, E00),
-    coordonner_exigences(Type, L, Ph, E00, E0),
-    exigences_d_aspects(N, L, E1),
-    heritage(Type, N, L, Hs),
-    findall(un_de([[nom(Ks)]]), member(personne(Ks), Hs), E2),
-    exigences_de_parentheses(L, Ms, E3),
-    append([E0, E1, E2, E3], Exige),
+    exigences_hors_partie_propre(Type, N, L, Ms, Autres),
+    coordonner_exigences(Type, L, Ph, Autres, E00, E0),
+    append(E0, Autres, Exige),
     Exige \== [],
     findall(W, member(compatible(_, W), Cs0), Compatible),
     exclude(non_structurel, Cs0, Contraintes).
@@ -90,6 +88,22 @@ definition(N, L, def(Type, Exige, Compatible, Contraintes, Ms)) :-
 % complément « with a child », un porteur « of Cupid », restent : la projection en vérifie la structure)
 non_structurel(C) :- C =.. [F|_], memberchk(F, [compatible, genre, concept, aspect, personne]), !.
 non_structurel(C) :- C =.. [F, r|_], memberchk(F, [tete, nom, propriete]).
+
+% exigences_hors_partie_propre(+Type, +N, +L, +Marques, -Groupes) : les groupes qui ne viennent pas de la partie propre :
+% aspects (parties de gabarit et de « ~ »), personne héritée, parenthèses
+exigences_hors_partie_propre(Type, N, L, Marques, Groupes) :-
+    exigences_d_aspects(N, L, E1),
+    heritage(Type, N, L, Hs),
+    findall(un_de([[nom(Ks)]]), member(personne(Ks), Hs), E2),
+    exigences_de_parentheses(L, Marques, E3),
+    append([E1, E2, E3], Groupes).
+
+% genre_hors_domaine(+N, +L) : la définition du genre (N, L) a des unités hors des termes coordonnés : il est entièrement hors
+% du domaine de la coordination (amendement A11 ; ni conjonction, ni note, ni raison)
+genre_hors_domaine(N, L) :-
+    b_setval(definitions_langue, L),
+    (   libelles_lus:partie(N, L, 1, _, _, Marques, _) -> true ; existence_error(analyse_du_libelle, N-L) ),
+    exigences_hors_partie_propre(genre, N, L, Marques, [_|_]).
 
 % Une parenthèse en minuscules qui n'est ni une alternative, ni un exemple, ni une définition, ni un renvoi peut porter
 % toute la distinction de la notation (« (female) » d'une lettre doublée, « (doctrine on) ») : elle est exigée (sûr
@@ -144,11 +158,13 @@ alternatives_par_segment(Type, L, Ph, Ws0, Ws, Paires) :-
 
 % --- La coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md) --------------------------------------------
 
-% coordonner_exigences(+Type, +L, +Ph, +Union, -Exigences) : classe et genre : une coordination conjonctive donne un groupe
-% exigé par terme (R1), les segments juxtaposés hors de la coordination restant des alternatives de chaque terme (R4). Sinon
-% l'union est inchangée (R2, R4, abstentions de R3, régions de fréquence et de facultatif). Les raisons d'abstention ou
-% d'incomplétude sont données par la compilation en requêtes : une définition n'en a pas.
-coordonner_exigences(Type, L, Ph, [un_de(_)], Exigences) :-
+% coordonner_exigences(+Type, +L, +Ph, +Autres, +Union, -Exigences) : classe et genre : une coordination conjonctive donne un
+% groupe exigé par terme (R1), les segments juxtaposés hors de la coordination restant des alternatives de chaque terme (R4).
+% Sinon l'union est inchangée (R2, R4, abstentions de R3, régions de fréquence et de facultatif ; A11 : un genre qui a des
+% groupes hors de la partie propre, Autres non vide). Les raisons d'abstention ou d'incomplétude sont données par la
+% compilation en requêtes : une définition n'en a pas.
+coordonner_exigences(genre, _, _, [_|_], Exigences, Exigences) :- !.
+coordonner_exigences(Type, L, Ph, _, [un_de(_)], Exigences) :-
     memberchk(Type, [classe, genre]),
     alternatives_par_segment(Type, L, Ph, Ms, Ws, Paires),
     analyser_coordination(L, Ms, Ws, conjonction(Termes, Hors), _),
@@ -156,17 +172,18 @@ coordonner_exigences(Type, L, Ph, [un_de(_)], Exigences) :-
     Gs = [_, _|_], !,
     alternatives_des_segments(Hors, Paires, Juxtaposees),
     findall(un_de(Alts), ( member(G, Gs), append(G, Juxtaposees, Alts) ), Exigences).
-coordonner_exigences(_, _, _, Exigences, Exigences).
+coordonner_exigences(_, _, _, _, Exigences, Exigences).
 
 alternatives_des_segments(Is, Paires, Alts) :- findall(A, ( member(I, Is), memberchk(I-A, Paires) ), Alts).
 
 % groupes_de_la_partie_propre(+N, +L, +Type, -Union, -Coordonnes) : les groupes que la partie propre d'une classe ou d'un
-% genre donne à la définition : Union, lue en union ; Coordonnes, avec la coordination (Union si elle ne change rien)
+% genre donne à la définition : Union, lue en union ; Coordonnes, avec la coordination (Union si elle ne change rien ; la
+% règle A11, qui dépend des autres groupes de la définition, n'est pas appliquée ici : genre_hors_domaine/2)
 groupes_de_la_partie_propre(N, L, Type, Union, Coordonnes) :-
     b_setval(definitions_langue, L),
     (   libelles_lus:partie(N, L, 1, _, _, Ms, Ph) -> true ; existence_error(analyse_du_libelle, N-L) ),
     exigences_propres(Type, L, Ph, [], Ms, Union),
-    coordonner_exigences(Type, L, Ph, Union, Coordonnes).
+    coordonner_exigences(Type, L, Ph, [], Union, Coordonnes).
 
 % exigences_en_union(+N, +L, +Def, -Exigences) : les groupes de la définition Def de (N, L) avec la coordination relue en union,
 % comme avant le renforcement (le typage de K lit les têtes ici : R7). L'union est recalculée depuis la lecture du libellé
@@ -196,7 +213,11 @@ exigences_en_union(N, L, def(Type, Exige, _, _, _), Union) :-
 %   coordination_incomplete    Hors n'est pas vide, ou un terme a plus d'un segment : la conjonction lue n'est pas celle de
 %                              tous les termes de la liste
 %   coordination_non_analysee  un « and », « et », « & » qu'aucune chaîne conjonctive ne couvre des deux côtés
-% Un conjoint d'une région de fréquence ou de facultatif est retiré de sa chaîne : il n'est jamais exigé.
+%   coordination_sous_frequence  une chaîne à coordinateur conjonctif a un conjoint dans une région de fréquence ou de
+%                              facultatif (A13) : retrait seulement, la conjonction des autres termes n'en dépend pas
+% Un conjoint d'une région de fréquence ou de facultatif est retiré de sa chaîne : il n'est jamais exigé. Son segment est
+% juxtaposé à la coordination (Hors), de même qu'un segment qui ne dépend d'un terme qu'à travers lui, quel que soit le
+% rattachement de l'analyse (A12).
 % Les numéros sont ceux des segments de segments_de_base/2, donc de segments_complets/3.
 analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
     segments_de_base(Ws, Ss),
@@ -206,16 +227,29 @@ analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
     include(chaine_entre_segments(Ss), Reduites, Chaines),
     findall(R, ( member(C, Chaines), raison_d_abstention(L, Ms, Ws, C, R) ), Abstentions),
     (   Chaines \== [], Abstentions == []
-    ->  termes_des_chaines(Ms, Ss, Chaines, Termes, Hors), Conjonction = conjonction(Termes, Hors)
+    ->  segments_retires(Ss, Toutes, Facultatifs, Retires),
+        termes_des_chaines(Ms, Ss, Chaines, Retires, Termes, Hors), Conjonction = conjonction(Termes, Hors)
     ;   Conjonction = aucune
     ),
     findall(coordination_incomplete, incomplete(Conjonction), Incompletes),
     findall(coordination_non_analysee, et_non_analyse(Ws, Facultatifs, Toutes), NonAnalyses),
-    append([Abstentions, Incompletes, NonAnalyses], Raisons0), sort(Raisons0, Raisons).
+    findall(coordination_sous_frequence, sous_frequence(Ss, Facultatifs, Toutes), SousFrequence),
+    append([Abstentions, Incompletes, NonAnalyses, SousFrequence], Raisons0), sort(Raisons0, Raisons).
 
 sans_les_facultatifs(Facultatifs, chaine(Membres0, Ks), chaine(Membres, Ks)) :- subtract(Membres0, Facultatifs, Membres).
 
 incomplete(conjonction(Termes, Hors)) :- once(( Hors \== [] ; member([_, _|_], Termes) )).
+
+% A13 : une chaîne conjonctive entre deux segments dont un conjoint est dans une région de fréquence ou de facultatif
+sous_frequence(Ss, Facultatifs, Chaines) :-
+    member(Chaine, Chaines), chaine_entre_segments(Ss, Chaine), Chaine = chaine(Membres, _),
+    member(M, Membres), memberchk(M, Facultatifs), !.
+
+% les segments qui portent un conjoint retiré de sa chaîne par la région (A3, A12)
+segments_retires(Ss, Chaines, Facultatifs, Retires) :-
+    findall(I, ( member(chaine(Membres, _), Chaines), member(M, Membres), memberchk(M, Facultatifs),
+                 segment_du_mot(Ss, M, I) ), Is),
+    sort(Is, Retires).
 
 % un coordinateur conjonctif du texte, hors des régions facultatives, qu'aucune chaîne à coordinateur conjonctif ne couvre :
 % aucune n'a de conjoint avant lui et de conjoint après lui
@@ -273,23 +307,27 @@ chaine_entre_segments(Ss, chaine(Membres, Ks)) :-
 segment_du_mot(Ss, M, I) :- nth1(I, Ss, S), memberchk(mot(M, _, _, _, _, _, _, _, _), S), !.
 
 % R1 et R4 : un terme par segment qui porte un conjoint ; un autre segment va sous le terme dont il dépend (le premier
-% conjoint rencontré en remontant ses têtes), sinon il est juxtaposé à la coordination
-termes_des_chaines(Ms, Ss, Chaines, Termes, Hors) :-
+% conjoint rencontré en remontant ses têtes), sinon il est juxtaposé à la coordination. A12 : un segment retiré (Retires)
+% qui ne porte pas d'autre conjoint est juxtaposé, et la remontée s'arrête à ses mots
+termes_des_chaines(Ms, Ss, Chaines, Retires, Termes, Hors) :-
     findall(M, ( member(chaine(Membres, _), Chaines), member(M, Membres) ), Conjoints0), sort(Conjoints0, Conjoints),
     findall(I, ( member(M, Conjoints), segment_du_mot(Ss, M, I) ), Is0), sort(Is0, Requis),
-    findall(I-T, ( nth1(I, Ss, S), \+ memberchk(I, Requis), terme_englobant(Ms, Ss, Conjoints, S, T) ), Sous),
+    subtract(Retires, Requis, Juxtaposes),
+    findall(M, ( member(I, Juxtaposes), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), Barrieres),
+    findall(I-T, ( nth1(I, Ss, S), \+ memberchk(I, Requis), \+ memberchk(I, Juxtaposes),
+                   terme_englobant(Ms, Ss, Conjoints, Barrieres, S, T) ), Sous),
     findall([J|Js], ( member(J, Requis), findall(I, member(I-J, Sous), Js) ), Termes),
     findall(I, ( nth1(I, Ss, _), \+ memberchk(I, Requis), \+ memberchk(I-_, Sous) ), Hors).
 
-terme_englobant(Ms, Ss, Conjoints, S, J) :-
+terme_englobant(Ms, Ss, Conjoints, Barrieres, S, J) :-
     findall(I, member(mot(I, _, _, _, _, _, _, _, _), S), Is),
     member(mot(_, _, _, C, _, H, _, _, _), S), C \== 'PUNCT', \+ memberchk(H, Is),
-    conjoint_au_dessus(Ms, Conjoints, H, [], M), segment_du_mot(Ss, M, J), !.
+    conjoint_au_dessus(Ms, Conjoints, Barrieres, H, [], M), segment_du_mot(Ss, M, J), !.
 
-conjoint_au_dessus(Ms, Conjoints, H, Vus, M) :-
-    H \== 0, \+ memberchk(H, Vus),
+conjoint_au_dessus(Ms, Conjoints, Barrieres, H, Vus, M) :-
+    H \== 0, \+ memberchk(H, Vus), \+ memberchk(H, Barrieres),
     (   memberchk(H, Conjoints) -> M = H
-    ;   memberchk(mot(H, _, _, _, _, H2, _, _, _), Ms), conjoint_au_dessus(Ms, Conjoints, H2, [H|Vus], M)
+    ;   memberchk(mot(H, _, _, _, _, H2, _, _, _), Ms), conjoint_au_dessus(Ms, Conjoints, Barrieres, H2, [H|Vus], M)
     ).
 
 % R3 : les trois cas d'abstention
