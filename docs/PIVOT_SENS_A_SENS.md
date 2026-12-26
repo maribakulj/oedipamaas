@@ -50,9 +50,23 @@ couples nominaux de rang 1 du K de production sont dans ce cas ; `/mnt/project-f
   sont dans K.
 - **Rien n'est effacé.** Un couple que 0.2.1 mettait au rang 1 et que 0.2.2 n'y met plus passe au rang 2 (statut
   `rang_inferieur` en `cache`, marqué `rang_relation(R, 2)` en `visible_marque`), comme tout couple de rang 2.
-- **Propriété attendue (I8 bis).** Sur les mêmes entrées, rang 1 (0.2.2) ⊆ rang 1 (0.2.1) : l'inventaire complet
-  contient, pour chaque lemme, les synsets de l'extrait ; il ne peut que retirer une détermination ou la déplacer hors
-  de K. Les justifications des couples gardés sont celles que `accord:determination/3` retrouve sur l'inventaire complet.
+- **Ce qui change, exactement (I8 bis, corrigé le 26/12 avant l'implémentation).** La première rédaction affirmait
+  rang 1 (0.2.2) ⊆ rang 1 (0.2.1). C'est faux, et deux agents l'ont montré séparément d'après la seule définition :
+  retirer l'une de deux déterminations divergentes en laisse une, unique. Exemple : un sens traduit par w1 et w2 ;
+  l'extrait donne mono(w1) = C1 et mono(w2) = C3, donc `divergence([C1, C3])` ; WordNet complet donne à w1 un second
+  synset, donc `determine(C3, mono(w2))`. **On garde la définition** (décision d'orchestration : aucune clôture tacite de
+  l'anglais, dans un sens comme dans l'autre ; le couple gagné n'était au rang 2 qu'à cause d'une détermination que
+  l'inventaire complet réfute). La propriété vérifiée est donc, sens par sens :
+  - un couple qui **quitte** le rang 1 avait toutes ses justifications sous 0.2.1 réfutées sur l'inventaire complet ;
+  - un couple qui **entre** au rang 1 avait, sous 0.2.1, `divergence(D)` avec C ∈ D, et au moins une détermination de
+    D ∖ {C} est réfutée sur l'inventaire complet ;
+  - toute justification d'un couple de rang 1 est retrouvée par `accord:determination/3` sur l'inventaire complet.
+  Diagnostic sur le K de passe 1 reconstruit : 319 couples quittent le rang 1, 30 y entrent, 325 déterminations
+  tombent hors de K (3 533 → 3 244).
+- **La sortie.** `sortie_noyau.pl` et `outils/sortie/fusion_rangs.pl` reconnaissent `pivot_sens_a_sens_0_2_2` comme
+  une règle à deux rangs, exactement comme `pivot_sens_a_sens_0_2` (même méthode de rang 2, `pivot_forme_seule_0_2`) ;
+  la fusion exige la même règle dans les deux passes. Les méthodes des relations ne changent pas de nom
+  (`pivot_sens_a_sens_0_2`, `pivot_forme_seule_0_2`) : seule la valeur de `regle_pivot_dbnary` change.
 - **Manifeste.** Le manifeste nomme la règle et l'empreinte du fichier WordNet dont l'inventaire de référence est tiré
   (déjà présente dans `fichier/5`). Avec un K non restreint, 0.2.2 et 0.2.1 donnent le même K, au nom de règle près.
 - **Hors de cette précision.** La règle d'accord (`outils/k/attester_accord.pl`) emploie aussi `determination/3` sur
