@@ -748,8 +748,8 @@ deja_nomme(Texte, Ents, E, K) :-
 %     coordonne(E2)                               le relatum est coordonné (« of Noah and Lot », « of Noah or Lot » ; P-7)
 %     tete_personne(E)                            E, la tête ou l'un de ses coréférents, est un nom de personne (P-6 : « the
 %                                                 wife of Noah's son » ; « study » n'en est pas) : en anglais, le premier sens
-%                                                 nominal du lemme dans WordNet descend de person.n.01 par les seules
-%                                                 hyperonymies (§ 11) ; en français, tous ses sens de WOLF (§ 10, § 11 ouvert)
+%                                                 nominal du lemme descend de person.n.01 par les seules hyperonymies
+%                                                 (§ 11 ; en français, au moins un des synsets nominaux de premier rang, § 12)
 %     nom_incomplet(A)                            le nom du relatum (A, son assertion de nom) ne se lit pas en entier :
 %                                                 il continue (« Dion of Syracuse », « Filippe de Champaigne », « Orion
 %                                                 Smith », « Rose Noah » ; §§ 7.2 à 7.4 de R-P, D-R7), un titre de
@@ -855,15 +855,17 @@ titre_de_personne(t(_, _, Fo, _, _, _, _, _, _, _)) :-
 synset_du_mot(en, W, S) :-
     ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
     wordnet:s(S, _, W, n, _, _).
+% les seuls synsets NOMINAUX (§ 12) : WOLF associe aussi au mot des synsets verbaux et adjectivaux, et la hiérarchie des
+% verbes de WordNet 3.0 a un cycle que la montée des hyperonymes ne finit pas (« porte », « maison »)
 synset_du_mot(fr, W, S) :-
     ( predicate_property(ressources:wolf(_, _), defined) -> true ; throw(error(existence_error(ressource, wolf), _)) ),
-    ressources:wolf(S, W).
+    ressources:wolf(S, W), S // 100000000 =:= 1.
 sous_un_titre(S) :- sous_une_racine(ressources_designation:racine_titre, S).
 
-% un nom de personne (§ 11, anglais) : le PREMIER sens nominal du lemme dans WordNet 3.0 (rang 1) descend de person.n.01.
-% En français, la règle du § 10 reste (TOUS les sens de WOLF) : le § 11 ne dit pas comment départager plusieurs synsets de
-% WOLF de même premier rang, dont les uns sont des personnes et les autres non (« enfant », « roi ») ; escalade ouverte.
-% Un mot sans aucun sens connu n'en est pas un.
+% un nom de personne : le PREMIER sens nominal du lemme descend de person.n.01 (§ 11). En anglais, le sens de rang 1 dans
+% WordNet 3.0. En français (§ 12), le rang d'un synset nominal de WOLF est son rang WordNet pour son mot de tête anglais, le
+% premier rang du mot français est le plus petit de ces rangs, et, en cas d'ex aequo, AU MOINS UN synset de ce rang suffit
+% (« enfant », « roi », « modèle »). Un mot sans aucun sens nominal connu n'en est pas un.
 nom_de_personne(t(_, _, _, L, _, _, _, _, _, _)) :-
     downcase_atom(L, W), b_getval(interpretation_langue, Langue),
     personne_par_le_sens(Langue, W).
@@ -871,8 +873,17 @@ personne_par_le_sens(en, W) :-
     premier_sens_anglais(W, S),
     sous_une_racine(ressources_designation:racine_personne, S).
 personne_par_le_sens(fr, W) :-
-    findall(S, synset_du_mot(fr, W, S), Ss), Ss \== [],
-    forall(member(S, Ss), sous_une_racine(ressources_designation:racine_personne, S)).
+    findall(R-S, ( synset_du_mot(fr, W, S), rang_du_synset(S, R) ), RSs),
+    pairs_keys(RSs, Rs), min_list(Rs, Premier),
+    member(Premier-S1, RSs),
+    sous_une_racine(ressources_designation:racine_personne, S1), !.
+% le rang du synset : celui de son mot de tête (le premier mot, W_num 1, de wn_s.pl) ; un synset de WOLF que WordNet ne
+% connaît pas est une erreur de la ressource, pas un synset à ignorer
+rang_du_synset(S, Rang) :-
+    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    (   wordnet:s(S, 1, _, n, R, _) -> Rang = R
+    ;   throw(error(existence_error(mot_de_tete_wordnet, S), context(interpretation:rang_du_synset/2, _)))
+    ).
 % le rang de WordNet compte les sens d'un lemme sans la casse (« God » est le premier sens de « god ») : la forme en
 % minuscules d'abord, sinon la forme à majuscule qui porte le rang 1
 premier_sens_anglais(W, S) :-

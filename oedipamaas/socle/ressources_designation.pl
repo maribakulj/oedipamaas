@@ -15,8 +15,8 @@
                                leader » et « spiritual leader »), prophète (deux sens). La classe `saint` n'est pas ici :
                                WordNet ne la classe pas ; elle est celle de noms_relationnels:titre/1 (R-P, § 6).
     racine_personne(S)         le synset WordNet 3.0 person.n.01 : un nom de personne est un nom dont le premier sens nominal en
-                               descend (§ 11 ; en français, encore TOUS les sens, § 10) (P-6 amendé : seule une tête
-                               complément d'un nom de personne est écartée).
+                               descend (§ 11 ; en français, au moins un des synsets nominaux de premier rang, § 12) (P-6
+                               amendé : seule une tête complément d'un nom de personne est écartée).
 */
 :- module(ressources_designation, [ marque_relation/2, suffixe_agentif/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2,
                                     racine_titre/1, racine_personne/1 ]).

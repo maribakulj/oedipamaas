@@ -351,11 +351,13 @@ phrase_lue(en, "The ex-wife of Dion.", [nombre(singulier), det(defini), modifieu
 phrase_lue(en, "The sons of Rose Noah.", [nombre(pluriel), det(defini), personne]).
 % le nom continue après lui par une particule et un mot à majuscule : deux relations (la femme de Dion, Dion de Syracuse)
 phrase_lue(en, "The wife of Dion of Syracuse.", [nombre(singulier), nombre(singulier), det(defini), incomplet, personne]).
-% § 10 (« tous les sens nominaux ») sur WOLF : « fils » a le sens « Son » hors de person.n.01, « martyr » deux sens hors
-% d'elle : plus de trait personne sur ces trois phrases
-phrase_lue(fr, "Le fils de Filippe de Champaigne.", [nombre(singulier), det(defini), incomplet]).   % avant le § 10 : …, personne
-phrase_lue(fr, "Les cinq martyrs franciscains du Maroc.", [nombre(pluriel), det(defini), q(numeral)]).   % avant le § 10 : …, personne
-phrase_lue(fr, "Deux des fils de Noé.", [nombre(pluriel), det(defini), q(partitif)]).   % avant le § 10 : …, personne
+% § 12, français : le premier rang WordNet des synsets nominaux de « fils » et de « martyr » est une personne
+phrase_lue(fr, "Le fils de Filippe de Champaigne.", [nombre(singulier), det(defini), incomplet, personne]).   % sous le § 10 : sans personne
+phrase_lue(fr, "Les cinq martyrs franciscains du Maroc.", [nombre(pluriel), det(defini), q(numeral), personne]).   % sous le § 10 : sans personne
+phrase_lue(fr, "Deux des fils de Noé.", [nombre(pluriel), det(defini), q(partitif), personne]).   % sous le § 10 : sans personne
+% « femme » et « fils » sont des noms de personne (la gouvernante de « fils » écarte FILIPPO'S SON)
+phrase_lue(fr, "La femme du fils de Filippo.",
+           [nombre(singulier), nombre(singulier), det(defini), det(defini), personne, personne]).
 % § 9 : une œuvre n'est pas un nom de personne ; « wife » et « son » le sont
 phrase_lue(en, "A painting of the daughters of Orion.",
            [nombre(singulier), nombre(pluriel), det(defini), personne]).
@@ -419,6 +421,26 @@ de_personne(L, W) :-
 test(nom_de_personne, forall(member(W, [wife, son, daughter, mother]))) :- assertion(de_personne(en, W)).
 test(pas_un_nom_de_personne, forall(member(W, [study, figure, head, image, model, subject, painting, zzzz]))) :-
     assertion(\+ de_personne(en, W)).
+
+% § 12, français : au moins un des synsets nominaux de premier rang (ex aequo : enfant, roi, maître, modèle, sujet)
+test(nom_de_personne_fr, forall(member(W, [femme, fils, 'mère', fille, enfant, roi, 'maître', 'modèle', sujet]))) :-
+    assertion(de_personne(fr, W)).
+% « reine » : son premier rang est l'insecte ; limite déclarée, comme « queen »
+test(pas_un_nom_de_personne_fr, forall(member(W, [reine, 'étude', figure, 'tête', image, portrait, porte, maison, zzzz]))) :-
+    assertion(\+ de_personne(fr, W)).
+test(queen, fail) :- de_personne(en, queen).
+% § 12, défaut bloquant : seuls les synsets nominaux de WOLF sont lus (« porte » et « maison » en ont de verbaux, dont la
+% hiérarchie de WordNet 3.0 a un cycle)
+test(synsets_nominaux_seulement, forall(member(W, [porte, maison]))) :-
+    aggregate_all(count, ( ressources:wolf(S, W), S // 100000000 =\= 1 ), NonNominaux), assertion(NonNominaux > 0),
+    findall(S, interpretation:synset_du_mot(fr, W, S), Ss), assertion(Ss \== []),
+    forall(member(S, Ss), assertion(S // 100000000 =:= 1)).
+% non-régression : des compléments emboîtés se lisent (débordement de pile de 13334b76 à b130765c) ; deux relations au moins
+test(complements_emboites, forall(member(L-T-N, [fr-"La porte de la maison de Noé."-2,
+                                                 fr-"La porte de la maison du fils de Noé."-3,
+                                                 en-"The door of the house of Noah."-2,
+                                                 en-"The door of the house of Noah's son."-3]))) :-
+    lire(L, T, Fs), aggregate_all(count, member(relation(_, _, _, _, _), Fs), Nr), assertion(Nr == N).
 
 test(lecteur, forall(phrase_lue(L, T, A))) :- traits(L, T, A).
 test(nom_qui_continue, forall(nom_continue(L, T, X))) :- noms_du_relatum(L, T, Ns), assertion(\+ memberchk(X, Ns)).
