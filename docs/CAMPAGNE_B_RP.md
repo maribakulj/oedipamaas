@@ -187,3 +187,15 @@ le critère du § 6.
   Japheth » sont une apposition, qui ne prolonge pas X.
 - **Limite déclarée** : un nom écrit en minuscules (« noah webster ») ne se reconnaît pas comme nom propre. Les textes de
   catalogue écrivent les noms propres avec une majuscule.
+
+### 7.4 La majuscule prolonge le nom (orchestrateur, 26/12, après l'implémentation de la v3.3)
+
+À la lettre du § 7.3, « The daughters of Orion Smith » désigne la notation, parce que « smith » est un nom commun de
+WordNet. Or l'écriture tranche : un mot à majuscule initiale, de classe ouverte, qui n'est pas en tête de phrase, est
+employé comme nom propre.
+
+- **Règle.** Du côté de X, un mot voisin à majuscule initiale, de classe ouverte, hors tête de phrase et hors titre (les
+  titres du § 6), prolonge le nom même s'il est aussi un nom commun de WordNet (« Orion Smith », « Maroc City »).
+- **Limite déclarée.** « The wife of Dion of Syracuse » n'est plus désignée, car l'épithète de lieu prolonge le nom par
+  la particule. L'épithète relève de la désignation relationnelle générale
+  (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`).
