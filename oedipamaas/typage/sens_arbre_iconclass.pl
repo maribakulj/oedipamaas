@@ -126,9 +126,12 @@ calculer_ana(N, L, ana(Nets, Occs, Comps)) :-
     ;   ( iconclass:libelle(N, L, _) -> ( manque_(N, L) -> true ; assertz(manque_(N, L)) ) ; true ),
         Nets = [], Occs = [], Comps = [] ).
 
+% les jetons d'une partie 2 ou suivante (« ~ ») ont leurs ancres propres (a(r(R), S, I), convention de l'étape 2) : sans
+% cela, le premier mot de chaque partie portait la même ancre, et deux occurrences devenaient un seul point
 lieu_et_jetons(Groupes, _, G, part(R), Js) :-
     nth1(G, Groupes, Ps), member(p(R, _, _, Ph), Ps),
-    typage_adaptateur_iconclass:phrases_jetons(Ph, 1, Js).
+    (   R =:= 1 -> typage_adaptateur_iconclass:phrases_jetons(Ph, 1, Js)
+    ;   typage_adaptateur_iconclass:jetons_du_lieu(Ph, r(R), Js) ).
 lieu_et_jetons(Groupes, As, G, par(R, K, Texte), Js) :-
     nth1(G, Groupes, Ps), member(p(R, _, _, _), Ps),
     ( G =:= 1 -> true ; \+ ( nth1(1, Groupes, P1), memberchk(p(R, _, _, _), P1) ) ),

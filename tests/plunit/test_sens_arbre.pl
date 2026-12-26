@@ -154,8 +154,10 @@ test(sorte_inconnue, [throws(error(domain_error(sorte_de_temoin, voisin), _))]) 
 
 % La famille 91 : ancêtre « nature » (91, sous 9 « nature »), en-tête « birds » (91A), gabarit 91A(...), clé 91A(CRANE)
 % « birds: crane ». crane : animal (110000010), plante, artefact, nourriture, personne ; bird : 110000001.
-base_jouet(Hyps) :-
-    aide_typage_base:installer_base([sans_francais]),
+base_jouet(Hyps) :- base_jouet_avec([], Hyps).
+
+base_jouet_avec(Opts, Hyps) :-
+    aide_typage_base:installer_base([sans_francais|Opts]),
     forall(member(S-P, Hyps), assertz(wordnet:hyp(S, P))),
     typage_sens_arbre_iconclass:indexer_sens_arbre,
     typage_sens_arbre_iconclass:preparer_parentheses(['9', '91', '91A', '91A(...)', '91A(CRANE)']).
@@ -182,6 +184,12 @@ test(sans_relation_rien, [setup(base_jouet([])), E == echec([f1], aucun_soutien)
 % l'en-tête ne se soutient pas lui-même, et les descendants ne sont pas un contexte
 test(point_de_l_entete_sans_contexte_propre, [setup(base_jouet([110000010-110000001])), E == echec([f1], aucun_soutien)]) :-
     typage_sens_arbre_iconclass:calculer_point(p('91A', en, p_1_1), point_arbre(_, bird, _, E, _)).
+
+% un libellé à deux parties (« ~ ») : le premier mot de la seconde n'est pas confondu avec celui de la première
+test(parties_aux_ancres_distinctes,
+     [ setup(base_jouet_avec([partie_sup('91A(CRANE)', en, 2, derrick, [w(derrick, derrick, 'NOUN', root)])], [])),
+       Ps == [p('91A(CRANE)', en, p_1_3), p('91A(CRANE)', en, r2_1_1)] ]) :-
+    typage_sens_arbre_iconclass:points_de('91A(CRANE)', en, Ps).
 
 test(couple_introuvable, [setup(base_jouet([])), C == [echec([introuvable], aucune_occurrence)]]) :-
     typage_sens_arbre_iconclass:cibles('91A(CRANE)', en, zebra, C).
