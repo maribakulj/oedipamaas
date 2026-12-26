@@ -21,6 +21,7 @@
     dont une seule occurrence est perdue) n'a pas pu être reproduite : voir la fin du fichier.  */
 :- use_module(library(yall)).
 :- use_module('../../oedipamaas/socle/analyse_corrigee').
+:- use_module('../../oedipamaas/socle/renforcement', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass').
 :- use_module('../../oedipamaas/socle/interpretation').
 :- use_module('../../oedipamaas/socle/sujets').
@@ -821,6 +822,10 @@ go :-
     atom_concat(~q, \'/ressources.qlf\', RR), load_files(RR, []),
     use_module(socle(requetes_iconclass)), use_module(socle(libelles_iconclass)), use_module(socle(sujets)),
     use_module(socle(conllu)), use_module(socle(definitions)),
+    use_module(socle(renforcement), []),
+    %% SPEC_COORD_CLASSES, § 3 : règle d\'essai tant que l\'entrée n\'est pas inscrite (sinon les lignes renforcées seraient des « echec »)
+    ( renforcement:regle_de_renforcement(coordination_de_classe, _, _) -> true
+    ; assertz(renforcement:regle_de_renforcement(coordination_de_classe, \'docs/preuves/COORDINATION_DE_CLASSE.md\', \'revue d essai du test\')) ),
     findall(N, ( libelles_lus:partie(N, en, 1, _, _, _, Ph), Ph \\== [], analyse_corrigee:corriger_analyse(en, Ph, P1), P1 \\== Ph ), Ch0),
     sort(Ch0, Ch),
     findall(N, libelles_lus:partie(N, en, 1, _, _, _, _), Tous0), sort(Tous0, Tous),
@@ -855,6 +860,8 @@ charger_base_reelle :-
 lire_termes(S, Ts) :- read_term(S, T, []), ( T == end_of_file -> Ts = [] ; Ts = [T|Ts1], lire_termes(S, Ts1) ).
 
 raison_de_statut(R) :- \+ analyse_corrigee:note(R).
+raison_interdite_sur_compilee(Rs) :- member(R, Rs), \+ renforcement:note_de_compilation(R), !.
+raison_interdite_sur_compilee(Rs) :- member(renforcee(Regle), Rs), Regle \== coordination_de_classe, !.
 partielle_forcee(Rs) :-          % construction négative/modale ou forme invalide : un autre statut que partielle
     ( member(R, Rs), ( R = construction_negative(_) ; R = construction_modale(_) ; R = mal_formee(_) ) ), !.
 
@@ -883,9 +890,10 @@ test(propriete_gerondif_reecrit_est_partielle) :-
     Mauvais == [].
 test(propriete_gerondif_reecrit_existe) :-          % la propriété n'est pas vide
     findall(N, ( base_r(N, en, _, Rs), memberchk(gerondif_reecrit(_, _), Rs) ), Ns), Ns \== [].
-% 2. compilee => toutes les raisons sont des notes (lemme_corrige, gerondif_non_reecrit)
+% 2. compilee => toutes les raisons sont des notes : lemme_corrige, gerondif_non_reecrit, et, depuis F-28 (R1 : « la note ne rend pas la
+% compilation partielle »), la note de renforcement ; la seule règle admise ici est coordination_de_classe (SPEC_COORD_CLASSES, R5)
 test(propriete_compilee_ne_porte_que_des_notes) :-
-    findall(N-Rs, ( base_r(N, L, compilee, Rs), memberchk(L, [en, fr]), include(raison_de_statut, Rs, Autres), Autres \== [] ), Mauvais),
+    findall(N-Rs, ( base_r(N, L, compilee, Rs), memberchk(L, [en, fr]), raison_interdite_sur_compilee(Rs) ), Mauvais),
     Mauvais == [].
 % 3. un lemme corrigé sans autre raison de statut => compilee ; et il existe de telles définitions
 test(propriete_lemme_corrige_seul_est_compilee) :-

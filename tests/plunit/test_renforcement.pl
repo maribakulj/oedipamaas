@@ -209,11 +209,13 @@ regle_revue_vide_chaine(regle_de_renforcement(r_sans_revue_c, 'docs/RENFORCEMENT
 
 :- begin_tests(r2_registre).
 
-test(le_registre_est_vide_a_l_introduction) :-
-    % R2 : « Le registre est vide à l'introduction : aucune règle de renforcement n'existe encore. » Ce test date de l'introduction :
-    % le jour où une première règle sera inscrite (conditions de F-4), il échouera A DESSEIN ; la décision de le remplacer par la
-    % vérification de la règle inscrite est celle de la revue de cette inscription, jamais un ajustement d'après le code.
-    findall(R, renforcement:regle_de_renforcement(R, _, _), Rs), assertion(Rs == []).
+test(le_registre_porte_exactement_les_regles_inscrites) :-
+    % Remplace « le_registre_est_vide_a_l_introduction » à la première inscription (coordination_de_classe, 26/12), comme ce test
+    % le prévoyait ; décision de la revue de l'inscription (docs/revues/COORDINATION_DE_CLASSE.md). Toute nouvelle règle change cette
+    % liste à la main, avec sa revue.
+    findall(R, renforcement:regle_de_renforcement(R, _, _), Rs), assertion(Rs == [coordination_de_classe]),
+    renforcement:regle_de_renforcement(coordination_de_classe, P, V),
+    assertion(P == 'docs/preuves/COORDINATION_DE_CLASSE.md'), assertion(( atom(V), V \== '' )).
 test(regle_de_renforcement_3_est_defini_par_le_module) :-
     % la spécification fixe l'interface : le module renforcement porte regle_de_renforcement/3 (un registre vide l'est quand même)
     assertion(predicate_property(renforcement:regle_de_renforcement(_, _, _), defined)).

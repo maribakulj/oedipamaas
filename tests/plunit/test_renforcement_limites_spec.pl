@@ -687,7 +687,7 @@ compte_par_statut(Lignes, N) :-
 
 test(compiler_tout_affiche_les_deux_parts_par_langue_avec_le_total_registre_vide, [condition(outil_disponible)]) :-
     getenv('OEDIPAMAAS_BASE', Base),
-    findall(R, renforcement:regle_de_renforcement(R, _, _), Rs0), assertion(Rs0 == []),   % le registre vide : l'état de l'introduction
+    % le registre n'est plus vide depuis la première inscription (26/12) : la part renforcée est un entier, plus forcément nul
     copie_par_liens(Base, Copie),
     setup_call_cleanup(true, controler_sortie_de_l_outil(Copie), delete_directory_and_contents(Copie)).
 
@@ -700,7 +700,7 @@ controler_sortie_de_l_outil(Copie) :-
     forall(member(L, [en, fr]),
            ( ligne_de_langue(Lignes, L, Ligne),
              assertion(compte_avant(Ligne, "equivalent", _)),
-             assertion(compte_avant(Ligne, "renforc", 0)) )),
+             assertion(( compte_avant(Ligne, "renforc", Re0), integer(Re0), Re0 >= 0 )) )),
     % les deux parts de chaque langue somment le compte « compilee » des statuts (aucune ligne n'est perdue ni comptée deux fois)
     findall(S, ( member(L, [en, fr]), ligne_de_langue(Lignes, L, Li), compte_avant(Li, "equivalent", Eq), compte_avant(Li, "renforc", Re),
                  S is Eq + Re ), Ss),

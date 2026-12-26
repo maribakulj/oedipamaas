@@ -66,6 +66,10 @@
 :- dynamic regle_de_renforcement/3.
 :- discontiguous regle_de_renforcement/3.
 
+% Première règle inscrite (26/12) : la conjonction d'une coordination « and/et/& » d'un libellé de classe ou de genre
+% implique la lecture de langue et la convention d'union (hypothèse Q-A) ; domaine et exclusions dans la preuve.
+regle_de_renforcement(coordination_de_classe, 'docs/preuves/COORDINATION_DE_CLASSE.md', 'docs/revues/COORDINATION_DE_CLASSE.md').
+
 % la racine du dépôt : deux niveaux au-dessus de oedipamaas/socle/ (fixée au chargement)
 :- dynamic racine_du_depot/1.
 :- prolog_load_context(directory, D),

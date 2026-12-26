@@ -36,6 +36,11 @@ Le registre est vide à l'introduction : aucune règle de renforcement n'existe 
 cinq conditions de F-4 (preuve écrite et revue, tests écrits avant, contrôles mécaniques, mesure sur la partition de
 développement, statut au plus `etablissable`).
 
+**Règles inscrites.** `coordination_de_classe` (26/12) : un « and/et/& » d'un libellé de classe ou de genre exige ses
+termes ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md`, revues `docs/revues/COORDINATION_DE_CLASSE.md`, mesures dans
+`docs/mesures/COORDINATION_DE_CLASSE_2612.md`. Plafond `etablissable` (R4). La limite du § 5 bis sur la raison
+d'exploitabilité reste sans effet tant qu'aucune famille n'est justifiée (gel A8).
+
 **R3. Pas de repli silencieux.** Une compilation qui porterait `renforcee(R)` avec `R` absent du registre est une
 erreur du compilateur : elle lève une exception nommée, elle ne devient ni `compilee` ni `partielle` en silence. Un
 contrôle mécanique vérifie que chaque `Preuve` du registre existe dans le dépôt et que chaque `Revue` est non vide.
@@ -95,6 +100,11 @@ Rien n'est implémenté ici. Le contrat, pour la règle à venir :
 - Les lots de récupération qui renforcent (aspects « groupe », rencontres, fusions de variables) : ils demandent chacun
   une règle au registre, donc une preuve, et la mesure sur la partition de développement de la vague 0.
 - Le passage d'une compilation renforcée au-delà d'`etablissable` : qualification indépendante (F-24), puis décision.
+
+- La règle `coordination_de_classe` (D1, étape 0 : un « et » d'un libellé de classe ou de genre exige ses termes) a sa
+  preuve et ses limites dans `docs/preuves/COORDINATION_DE_CLASSE.md`. Limite de la juxtaposition (R4 de cette règle) :
+  les libellés dont les termes ne sont séparés que par des virgules ou des points-virgules restent lus en union
+  (1 800 lignes en anglais, 1 684 en français ; 116 et 91 `compilee`).
 
 ## 5 bis. Limites connues (revue du 15/12)
 

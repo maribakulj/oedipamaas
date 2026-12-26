@@ -38,14 +38,18 @@
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
-    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2 et le lot 3) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
+    renforcée (note renforcee(coordination_de_classe)) et les raisons de la coordination, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
+
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et la coordination) passent par renforcement:controler_compilations/1 AVANT l'ouverture
     de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
-    la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour : aucune sortie ne change.  */
+    la commande s'arrête et aucun fichier de l'index n'est écrit.  */
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
+:- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
@@ -62,7 +66,9 @@ main :-
     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),
     length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
     get_time(T0),
-    concurrent_maplist(compiler_un, Ps, Cs0),
+    concurrent_maplist(compiler_un, Ps, Compilees),
+    % les lignes que la coordination des classes change sont reprises sur l'union : les étapes d'ensemble décident sur elle
+    concurrent_maplist(requetes_iconclass:version_union, Compilees, Cs0, Coordinations),
     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
     % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
     % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
@@ -77,7 +83,10 @@ main :-
     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
-    fidelite:corriger_lot3(Cs2, Cs),
+    fidelite:corriger_lot3(Cs2, Cs3),
+    % la coordination des classes (D1, étape 0), après toutes les étapes d'ensemble, sur la liste complète : la suffisante renforcée,
+    % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee »
+    corriger_coordination(Cs3, Coordinations, Cs),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),

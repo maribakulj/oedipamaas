@@ -1,0 +1,47 @@
+== oedipamaas/socle/definitions.pl : lot 411 lignes ; résolution 411 ; du lot non reprises 2 ; hors du lot 2
+  NON REPRISE +                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a)). Une coordination conjonctive (« and », « et », « & »)
+  NON REPRISE -                15/12, et § 3.3, révision du 16/12 ; décision F-12 (a))
+  HORS LOT    +                (« dead bird » : bird + dead) et ses compléments (« woman with a child »). Une coordination conjonctive (« and », « et », « & »)
+  HORS LOT    -                (« dead bird » : bird + dead) et ses compléments (« woman with a child »)
+== oedipamaas/socle/necessaire_separee.pl : lot 18 lignes ; résolution 18 ; du lot non reprises 0 ; hors du lot 0
+== oedipamaas/socle/requetes_iconclass.pl : lot 277 lignes ; résolution 270 ; du lot non reprises 22 ; hors du lot 15
+  NON REPRISE +
+  NON REPRISE +                statut_apres_corrections(Nv, Rs0, Statut, Raisons1),
+  NON REPRISE +            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0
+  NON REPRISE +            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons1 = Rs0, Suff = S0, Nec = N0
+  NON REPRISE +    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+  NON REPRISE +    appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
+  NON REPRISE +    compiler_brute(N, L, C0),
+  NON REPRISE +    ne rend pas la compilation partielle. La seule règle émise par ce module est coordination_de_classe (ci-dessous) ; si une
+  NON REPRISE +    raison finale porte une règle qui n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
+  NON REPRISE +    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, coordination) : renforcee(R) hors registre = erreur, avant de rendre C
+  NON REPRISE +    renforcement:controler_raisons(Raisons).
+  NON REPRISE +    separer_coordination(C1, Compilation, Coordination),
+  NON REPRISE +    separer_coordination(C1, Compilation, _),      % sur l'union, comme les lignes de l'ensemble : corriger_coordination/3 applique
+  NON REPRISE -                statut_apres_corrections(Nv, Rs0, Statut, Raisons),
+  NON REPRISE -            (   Decision == invalide -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
+  NON REPRISE -            ;   Decision == non_prise_en_charge -> Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+  NON REPRISE -    compiler_brute(N, L, C0),
+  NON REPRISE -    ne rend pas la compilation partielle. Aucune partie de ce module n'émet renforcee/1 (le registre des règles est vide) ; si une
+  NON REPRISE -    necessaire_separee:affiner_compilation(C0, Compilation),
+  NON REPRISE -    necessaire_separee:affiner_compilation(C0, Compilation),        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+  NON REPRISE -    raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
+  NON REPRISE -    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
+  HORS LOT    +                    findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons1)
+  HORS LOT    +                ->  Statut = non_prise_en_charge, Raisons1 = [reference_textuelle], Suff = aucune, Nec = aucune
+  HORS LOT    +                ;   Nv == [] -> Statut = compilee, Raisons1 = Rs0, Suff = S0, Nec = N0
+  HORS LOT    +            (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons1), Suff = S0, Nec = N0
+  HORS LOT    +            ->  Statut = non_prise_en_charge, Raisons1 = Rs0, Suff = S0, Nec = N0
+  HORS LOT    +    appliquer_coordination(Coordination, C0, Compilation).          % docs/preuves/COORDINATION_DE_CLASSE.md
+  HORS LOT    +    separer_coordination(C1, Compilation, Coordination).
+  HORS LOT    +    separer_coordination(C1, Compilation, _).      % sur l'union, comme les lignes de l'ensemble : corriger_coordination/3 applique
+  HORS LOT    -                    findall(Rn, member(nouvelle(Rn), Nv), Rns0), sort(Rns0, Rns), append(Rs0, Rns, Raisons)
+  HORS LOT    -                ->  Statut = non_prise_en_charge, Raisons = [reference_textuelle], Suff = aucune, Nec = aucune
+  HORS LOT    -                ;   Nv == [] -> Statut = compilee, Raisons = Rs0, Suff = S0, Nec = N0
+  HORS LOT    -            (   Ef \== [] -> Statut = invalide, append(Rs0, [mal_formee(Ef)], Raisons), Suff = S0, Nec = N0
+  HORS LOT    -            ->  Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+  HORS LOT    -    necessaire_separee:affiner_compilation(C0, Compilation).
+  HORS LOT    -    necessaire_separee:affiner_compilation(C0, Compilation).        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+== outils/requetes/compiler_tout.pl : lot 17 lignes ; résolution 17 ; du lot non reprises 0 ; hors du lot 0
+== oedipamaas/socle/renforcement.pl : absent de l'arbre de référence ; 4 lignes du lot non reprises (fichier entier)
+== oedipamaas/typage/adaptateur_iconclass.pl : absent de l'arbre de référence ; 6 lignes du lot non reprises (fichier entier)
