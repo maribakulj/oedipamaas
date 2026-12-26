@@ -84,7 +84,9 @@
 
     Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md). Une coordination conjonctive du libellé
     (chaîne « conj » dont un coordinateur est and, et ou &) exige chacun de ses termes dans la suffisante ; la nécessaire reste
-    l'union. La compilation décrite ci-dessus, gardes comprises, se fait sur l'union ; la coordination est appliquée en dernier
+    l'union. Une liste à plusieurs coordinateurs conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations : la
+    suffisante est la disjonction des conjonctions, et la ligne est partielle (coordination_incomplete). La compilation décrite
+    ci-dessus, gardes comprises, se fait sur l'union ; la coordination est appliquée en dernier
     (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après les étapes
     d'ensemble). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
     suffisante est inchangée et la ligne est partielle (portee_coordination_ambigue, coordination_sous_exception,
@@ -427,7 +429,30 @@ suffisante_de_classe(conjonction(Termes, Hors), Paires, Gs, F, Suffisante, Ra) :
         ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) )
     ;   Suffisante = inchangee
     ).
+% A16 : une juxtaposition de coordinations est la disjonction de leurs conjonctions (et des segments juxtaposés) ; rien ne
+% change si aucune n'a deux termes lus
+suffisante_de_classe(juxtaposition(Groupes, Hors), Paires, Gs, F, Suffisante, Ra) :-
+    findall(Fass, ( member(Termes, Groupes),
+                    findall(Fas, ( member(T, Termes), formules_des_segments(T, Paires, Fas), Fas \== [] ), Fass),
+                    Fass \== [] ), Lus),
+    append(Groupes, Tous), append(Lus, TousLus), length(Tous, Nt), length(TousLus, Nl),
+    (   Nl < Nt -> Ra = [coordination_incomplete] ; Ra = [] ),
+    (   once(member([_, _|_], Lus))
+    ->  maplist(maplist(ou_ou_un), Lus, Tss0),
+        append(Tss0, Ts0), termes_separes(Ts0, Ts), decouper(Tss0, Ts, Tss),
+        maplist(et_ou_un, Tss, Conjonctions),
+        formules_des_segments(Hors, Paires, Fh),
+        append(Conjonctions, Fh, Alternatives),
+        ou_ou_un(Alternatives, F0),
+        avec_aspects(F0, Gs, Fr),
+        ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) )
+    ;   Suffisante = inchangee
+    ).
 formules_des_segments(Is, Paires, Fs) :- findall(F, ( member(I, Is), memberchk(I-F, Paires) ), Fs).
+
+% la liste Ts découpée selon les longueurs des listes modèles
+decouper([], [], []).
+decouper([M|Ms], Ts, [G|Gs]) :- same_length(M, G), append(G, Reste, Ts), decouper(Ms, Reste, Gs).
 
 % deux termes d'une coordination sont deux référents, ni identiques ni distincts : une variable que la reprise d'un contexte
 % partagé mettrait dans les deux est renommée dans le second (la personne héritée, v(personne), est la même pour tous)
@@ -470,6 +495,26 @@ suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
         ( K < Nt -> Ra = [coordination_incomplete] ; Ra = [] )
     ;   Suffisante = inchangee, Ra = [coordination_incomplete]
     ).
+% A16 : la disjonction des conjonctions des coordinations juxtaposées, et des segments juxtaposés qui ont des mots de genre
+suffisante_de_genre(juxtaposition(_, _), N-L, Ex, F, Suffisante, Ra) :-
+    definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
+    (   Groupes == Ex -> true
+    ;   throw(error(definition_incoherente(N-L, Ex), context(suffisante_de_genre/6, _)))
+    ),
+    (   Groupes \== Union,
+        definitions:termes_de_la_partie_propre(N, L, genre, Coordinations, Juxtaposees),
+        maplist(maplist(genres_du_terme), Coordinations, Fsss),
+        \+ ( member(Fss, Fsss), memberchk([], Fss) )
+    ->  maplist(maplist(ou_ou_un), Fsss, Tss),
+        maplist(et_ou_un, Tss, Conjonctions),
+        genres_du_terme(Juxtaposees, Fj),
+        append(Conjonctions, Fj, Alternatives),
+        ou_ou_un(Alternatives, Fr),
+        ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) ),
+        Ra = []
+    ;   Suffisante = inchangee, Ra = [coordination_incomplete]
+    ).
+genres_du_terme(Alts, Fs) :- genres_du_groupe(un_de(Alts), Fs).
 % les alternatives d'un terme : chacune, la conjonction de ses mots de genre (celles qui n'en ont pas ne se disent pas)
 genres_du_groupe(un_de(As), Fs) :-
     findall(F, ( member(A, As), findall(G, genre_d_alternatives([A], G), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),

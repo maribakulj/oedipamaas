@@ -2,7 +2,7 @@
 
 Décision D1, étape 0. Spécification : « Un « et » d'un libellé de classe exige ses termes », v0.2, amendée en v0.3
 (amendements A1 à A9, après la revue ciblée du 25/12), puis complétée (A11 à A13, après la seconde revue ciblée du
-26/12). Ce document est la preuve que demande le registre de
+26/12 ; A15 ; A16, après la mesure sur le banc du 26/12). Ce document est la preuve que demande le registre de
 renforcement (`docs/RENFORCEMENT_SUFFISANTE.md`, § 2, R2). La règle n'est inscrite au registre qu'après la revue ciblée
 de cette preuve.
 
@@ -15,8 +15,15 @@ définit pas ; elle sert à reconnaître qu'une liste est coordonnée par « et 
 l'analyse n'en rend pas compte en entier.
 
 - **R1.** Une chaîne `conj` dont un coordinateur (`cc`) a pour lemme `and`, `et` ou `&`, et dont les conjoints sont dans
-  deux segments au moins, donne un terme exigé par segment qui porte un conjoint. Les virgules intérieures à la chaîne
-  prennent son coordinateur.
+  deux segments au moins, donne un terme exigé par segment qui porte un conjoint. Dans une liste à un seul coordinateur,
+  placé avant son dernier terme, les virgules prennent ce coordinateur (A16 borne ainsi R1).
+- **A16, juxtaposition de coordinations.** « father and child, man and child » : chaque coordinateur conjonctif ferme un
+  groupe, et la virgule (ou le point-virgule) qui suit un groupe fermé sépare deux alternatives, sauf si un coordinateur
+  la suit immédiatement (« A, B, and C » reste une liste). Après une telle virgule, un reste qui n'a pas de coordinateur
+  (« A and B, C, D ») est une juxtaposition : un terme par alternative. La suffisante est la disjonction des conjonctions,
+  `(father ∧ child) ∨ (man ∧ child)`, et la ligne est `partielle` (`coordination_incomplete`). Les groupes sont lus dans
+  le texte (`definitions:grouper_les_termes/4`) : qu'UD fasse une chaîne ou plusieurs ne change rien. La même lecture
+  vaut pour un seul coordinateur qui n'est pas devant le dernier terme : « A and B, C » donne `(A ∧ B) ∨ C`.
 - **R2.** `or`, `ou`, `and/or`, `et/ou` : inchangés (une alternative par terme).
 - **R3.** Abstention : la suffisante ne change pas et la ligne est `partielle`, avec une raison nommée, quand
   (a) une même chaîne mêle coordinateurs conjonctif et disjonctif (« and/or » compte pour disjonctif) :
@@ -30,7 +37,9 @@ l'analyse n'en rend pas compte en entier.
 - **R4.** Juxtaposition sans coordinateur : inchangée (convention d'union).
 
 **La condition suffisante.** Soit `X₁, …, Xₙ` (n ≥ 2) les lectures des termes et `H` la disjonction des lectures des
-segments juxtaposés. Avant : `Q_u = H ∨ X₁ ∨ … ∨ Xₙ`. Après : `Q_s = H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)`. Les variables de deux
+segments juxtaposés. Avant : `Q_u = H ∨ X₁ ∨ … ∨ Xₙ`. Après : `Q_s = H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)` ; sous A16, les termes sont
+répartis en groupes `G₁ … Gₘ` (m ≥ 2) et `Q_s = H ∨ ⋁ⱼ ⋀ᵢ∈Gⱼ ∃Xᵢ` (un groupe d'un seul terme lu y est ce terme ; si
+aucun groupe n'a deux termes lus, la suffisante reste l'union). Les variables de deux
 termes sont indépendantes : une variable qu'un contexte partagé mettrait dans les deux est renommée. La personne héritée
 d'un récit (`v(personne)`) reste une seule variable. Pour un genre, chaque alternative d'un terme exige tous ses mots de
 genre.
@@ -55,6 +64,7 @@ La preuve du § 3 (1) vaut pour les lignes qui restent `compilee` avec la note. 
 | **A3, A12** segment marqué : un conjoint, ou tous ses mots pleins de tête (ceux dont la tête est hors du segment), dans une région de fréquence ou de facultatif (`necessaire_separee:regions_facultatives/3`, F-5 a), et aucun conjoint hors de la région | n'est jamais un terme ; juxtaposé à la coordination, de même qu'un segment qui ne dépend d'un terme qu'à travers lui : `91E73` fr donne `sanctuaire ∨ (Deucalion ∧ Pyrrha)`. Le rattachement que l'analyse donne au segment marqué n'y change rien : un « cc » d'une région, ou rattaché à un mot d'un segment marqué, est ignoré, et la liste lit dans le texte le coordinateur écrit devant le segment marqué, hors région (le « ou » de « with or without » et de « or not » est un marqueur, pas un coordinateur). S'il reste deux termes, ils sont exigés ; une liste dont le seul « et » est dans la région reste lue en union | `coordination_incomplete` (A1) quand des termes restent exigés ; voir A13 |
 | **A13** un « et » a un conjoint sous une marque (« X and sometimes Y ») : une chaîne conjonctive entre deux segments en a un dans la région ; ou un « et » est écrit devant ou après un segment marqué ; ou un segment marqué est mis à part d'une coordination lue | retrait seulement : la suffisante est celle que donnent les autres règles | `coordination_sous_frequence` |
 | **A4, A11** genre dont la définition a des unités hors de la partie propre (aspects de gabarit, parenthèses, héritage) | ligne **entièrement hors domaine** : suffisante et définition inchangées, ni conjonction, ni note, ni raison de la coordination | aucune |
+| **A16** juxtaposition de coordinations | disjonction des conjonctions de chaque groupe, ligne `partielle` | `coordination_incomplete` |
 | **R3 a, b, c** | abstention : suffisante inchangée, ligne `partielle` | `portee_coordination_ambigue`, `coordination_sous_exception`, `coordination_figee` |
 | **R4** juxtaposition sans coordinateur | inchangée | aucune |
 | scènes, individus, récits, rubriques, gabarits, contexte avant « : », parenthèses | inchangés | aucune |
@@ -62,7 +72,8 @@ La preuve du § 3 (1) vaut pour les lignes qui restent `compilee` avec la note. 
 **Ce que A1, A2, A11 et A13 garantissent.** Sur une ligne `compilee` qui porte la note, `H` est vide, chaque terme est un
 seul segment porteur d'un conjoint, chaque terme a une lecture, chaque « et » du texte (hors région de A3) est couvert par
 une chaîne conjonctive, aucune chaîne conjonctive n'a de conjoint dans une région de A3, aucun segment marqué n'est mis à
-part, aucun « et » n'est écrit à côté d'un segment marqué, et un genre n'a aucune unité hors de la partie propre. Un segment que l'analyse laisse hors de la chaîne est signalé (A1), de même qu'un « et » qu'aucune
+part, aucun « et » n'est écrit à côté d'un segment marqué, la liste n'est pas une juxtaposition de coordinations (A16), et
+un genre n'a aucune unité hors de la partie propre. Un segment que l'analyse laisse hors de la chaîne est signalé (A1), de même qu'un « et » qu'aucune
 chaîne ne couvre (A2) et qu'une chaîne sous fréquence ou possibilité (A13).
 
 **A11 retire tout, y compris les raisons.** Un genre hors domaine reste tel qu'avant la règle : s'il était `compilee` en
@@ -88,7 +99,9 @@ gabarit, `Q_s = Φ_c ∧ G`, où `G` désigne les aspects, conjoints avant la r�
 et `Φ_u`.
 
 **(2) La suffisante nouvelle implique l'ancienne**, sur le domaine et hors du domaine : `H ∨ (∃X₁ ∧ … ∧ ∃Xₙ)`, même
-quand un terme illisible manque à la conjonction, implique `H ∨ X₁ ∨ … ∨ Xₙ`.
+quand un terme illisible manque à la conjonction, implique `H ∨ X₁ ∨ … ∨ Xₙ`. De même sous A16 : chaque disjonct
+`⋀ᵢ∈Gⱼ ∃Xᵢ` a au moins un terme, donc implique `X₁ ∨ … ∨ Xₙ`. A16 ne garantit rien de plus : `Q_s` n'y implique pas la
+conjonction de tous les termes, et la ligne n'est jamais `compilee` avec la note.
 
 **(3) La nécessaire** n'est pas modifiée. Toute lecture admissible implique `Φ_u`, et `Φ_u` implique la nécessaire de
 l'union, comme avant : la règle n'y exige rien de plus (INV-NEC).
@@ -121,6 +134,21 @@ de la seconde revue : « landscapes and seascapes » avec un aspect « portraits
 
 ## 5. Limites connues
 
+- **A16 ne voit que le texte.** Une coordination emboîtée dans un complément, une suite d'adjectifs ou une phrase ont la
+  même forme qu'une juxtaposition de coordinations et sont lues comme elle. Cas réels de la base : `43C8` « grounds,
+  fields and accomodations for sports, games and physical performances » (jeux et performances sont compléments
+  d'« accomodations ») ; `43A425` fr « décoration et illumination des rues, places, etc. » (`places` devient une
+  alternative) ; `94L4` fr « activités et relations agressives, hostiles d'Hercule » (le nom seul devient une
+  alternative) ; `94A61` fr « Médée et ses douze compagnes, déguisées et portant …, entrent dans Iolcos » (la suffisante
+  redevient l'union) ; `95A(…)4` fr (définitions seules, la requête est un gabarit). La suffisante implique toujours
+  l'union et la ligne est `partielle` ; elle exige moins que la version précédente de la règle.
+- **A16 et les libellés à un seul coordinateur.** « le père avec son enfant, homme et enfant » (`42B741` fr) n'a qu'un
+  coordinateur, placé avant le dernier terme : R1 s'applique, les quatre noms sont exigés. De même `11B22` et `11B23`
+  (« hand, cross and dove »), qu'A16 cite parmi les cas réels : sa règle ne les touche pas.
+- **Segment après la virgule rattaché sous un conjoint** (« Mercury and Herse, daughter of Cecrops » analysé en
+  apposition) : ce n'est pas un terme de la chaîne, il reste une alternative du conjoint qui le porte (A1), et le résultat
+  dépend là du rattachement.
+
 - **Genre hors domaine (A11).** Un genre à aspects, à parenthèses exigées ou à personne héritée garde l'union, sans
   raison : un « et » de sa partie propre y reste une alternative, y compris sur une ligne `compilee`.
 - **R4, à transmettre au coordinateur.** Les libellés de classe et de genre dont les segments ne sont séparés que par des
@@ -146,10 +174,11 @@ de la seconde revue : « landscapes and seascapes » avec un aspect « portraits
 | Lieu | Rôle |
 |---|---|
 | `definitions:analyser_coordination/5` | chaînes, abstentions, régions facultatives, termes, segments juxtaposés, « et » non couverts, « et » sous fréquence |
+| `definitions:grouper_les_termes/4` | A16 : les groupes d'une juxtaposition de coordinations, lus sur les virgules du texte |
 | `definitions:segments_marques/4`, `chaines_hors_des_marques/7` | A12, A13 : les segments marqués ; les chaînes lues sans dépendre de leur rattachement |
 | `definitions:genre_hors_domaine/2` | A11 : les genres qui ont des unités hors de la partie propre |
 | `necessaire_separee:regions_facultatives/3` | les régions de fréquence et de facultatif (lecture seule de la table de F-5 (a)) |
-| `definitions:definition/3` | un groupe exigé par terme |
+| `definitions:definition/3` | un groupe exigé par terme ; sous A16, la forme conjonctive (un groupe par choix d'un terme dans chaque coordination) |
 | `definitions:exigences_en_union/4` | l'union, recalculée, lue par le typage de K (`adaptateur_iconclass:definition_classe/3`) |
 | `requetes_iconclass:compiler/3` | la suffisante, la note, les raisons |
 | `requetes_iconclass:version_union/3` | dans le lot (`compiler_tout.pl`), l'union des lignes que la règle change, pour les étapes d'ensemble |
