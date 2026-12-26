@@ -1,4 +1,4 @@
-changement	lot	document	langue	notation	libelle	raisons_ajoutees	dans_lignes_touchees_v08	terme_sans_temoin	jugement
+changement	lot	document	langue	notation	libelle	raisons_ajoutees	dans_lignes_touchees_v09	terme_sans_temoin	jugement
 retiré	descriptions_ci	en-01	en	31D82	the individual and his name	[renforcee(coordination_de_classe)]	oui	name / nom (un nom propre dans le texte n'est pas le thème « le nom »)	conforme : un terme exigé n'a pas de témoin dans le texte
 retiré	descriptions_ci	en-01	en	32B383	persons of Spanish and indigenous South-American ancestry	[renforcee(coordination_de_classe)]	oui	Spanish and indigenous South-American ancestry	conforme : un terme exigé n'a pas de témoin dans le texte
 retiré	descriptions_ci	en-01	en	34B121	cat and mouse	[renforcee(coordination_de_classe)]	oui	mouse	conforme : un terme exigé n'a pas de témoin dans le texte
@@ -33,7 +33,7 @@ retiré	descriptions_ci	en-04	en	31D82	the individual and his name	[renforcee(co
 retiré	descriptions_ci	en-04	en	32B383	persons of Spanish and indigenous South-American ancestry	[renforcee(coordination_de_classe)]	oui	Spanish and indigenous South-American ancestry	conforme : un terme exigé n'a pas de témoin dans le texte
 retiré	descriptions_ci	en-04	en	34F	man and animal	[renforcee(coordination_de_classe)]	oui	man / homme ou animal	NON : le texte atteste un homme et un animal, mais les connaissances ne donnent pas le type « man » à hermit, Saint Jerome, Saint George ni shepherd (limite de K, masquée par l'union ; pas de la règle)
 retiré	descriptions_ci	en-04	en	45C	equipment and supply	[renforcee(coordination_de_classe)]	oui	supply	conforme : un terme exigé n'a pas de témoin dans le texte
-retiré	descriptions_ci	en-04	en	45C2	military clothing and other equipment	[renforcee(coordination_de_classe)]	oui	military clothing	conforme : un terme exigé n'a pas de témoin dans le texte
+retiré	descriptions_ci	en-04	en	45C2	military clothing and other equipment	[renforcee(coordination_de_classe),partage_non_distribue]	oui	military clothing	conforme : un terme exigé n'a pas de témoin dans le texte
 retiré	descriptions_ci	en-04	en	48C81	the stage and its equipment	[renforcee(coordination_de_classe)]	oui	stage / équipement	conforme : un terme exigé n'a pas de témoin dans le texte
 retiré	descriptions_ci	en-04	en	73F2131	Cornelius the Centurion and the angel	[renforcee(coordination_de_classe)]	oui	Cornelius / Corneille	conforme : un terme exigé n'a pas de témoin dans le texte
 retiré	descriptions_ci	en-05	en	25G4	plants and herbs	[renforcee(coordination_de_classe)]	oui	herbs	conforme : un terme exigé n'a pas de témoin dans le texte

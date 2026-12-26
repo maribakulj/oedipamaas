@@ -4,9 +4,9 @@
       classe    une union de têtes : un référent dont le type est l'une d'elles, avec ses modificateurs exigés
                 (« dead bird » : bird + dead) et ses compléments (« woman with a child »). Une coordination conjonctive (« and », « et », « & »)
                 n'est pas une union : chacun de ses termes est un groupe exigé ; une liste à plusieurs coordinateurs
-                conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations ; un libellé qui porte à la fois un
-                comitatif (« with », « avec ») et une coordination est ambigu et garde l'union
-                (docs/preuves/COORDINATION_DE_CLASSE.md)
+                conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations ; un libellé qui porte une coordination
+                et, après un comitatif (« with », « avec »), une virgule ou un point-virgule sans coordinateur, est ambigu et
+                garde l'union (docs/preuves/COORDINATION_DE_CLASSE.md)
       individu  un nom et ses variantes (« Lucy (Lucia) », le nom français) ; la description biographique (« apostle »,
                 « first bishop of Rome ») n'est qu'une contrainte de compatibilité
       recit     la personne du récit (« (story of) Hercules (Heracles) »)
@@ -237,8 +237,9 @@ exigences_en_union(N, L, def(Type, Exige, _, _, _), Union) :-
 %                              listes de termes (comme ci-dessus), l'une ou l'autre suffit ; Hors, comme ci-dessus
 % Raisons, triées, chacune rend la ligne partielle :
 %   portee_coordination_ambigue, coordination_sous_exception, coordination_figee    R3 : la suffisante ne change pas
-%   coordination_portee_comitative    A21, comme R3 : les mots Definis portent un comitatif (« with », « avec ») et une
-%                              coordination ; le groupement est ambigu, la suffisante ne change pas
+%   coordination_portee_comitative    A21 et A22 (D1), comme R3 : les mots Definis portent une coordination et un comitatif
+%                              (« with », « avec ») après lequel une virgule ou un point-virgule, qu'aucun coordinateur ne
+%                              suit, ouvre un autre segment ; le groupement est ambigu, la suffisante ne change pas
 %   coordination_incomplete    Hors n'est pas vide, un terme a plus d'un segment, ou la liste est une juxtaposition de
 %                              coordinations (A16) : la conjonction lue n'est pas celle de tous les termes de la liste
 %   coordination_non_analysee  un « and », « et », « & » qu'aucune chaîne conjonctive ne couvre des deux côtés
@@ -254,7 +255,7 @@ analyser_coordination(L, Ms, Ws, Conjonction, Raisons) :-
 
 % analyser_les_chaines(+L, +Mots, +Definis, -Conjonction, -Raisons, -Segments, -Chaines, -Facultatifs, -Marques) :
 % analyser_coordination/5, avec ce qu'elle a lu : les segments, les chaînes conjonctives retenues, les régions facultatives et
-% les segments marqués (dependants_partages/4 les lit)
+% les segments marqués (dependants_partages/5 les lit)
 analyser_les_chaines(L, Ms, Ws, Conjonction, Raisons, Ss, Chaines, Facultatifs, Marques) :-
     segments_de_base(Ws, Ss),
     chaines_conjonctives(Ws, Toutes),
@@ -310,24 +311,27 @@ coordinateur_en(Ws, I) :-
 
 % --- A19 : le dépendant placé hors de l'étendue d'une coordination, et rattaché à un seul de ses termes -----------------
 
-% dependants_partages(+L, +Mots, +Definis, -Partages) : pour chaque coordination conjonctive lue (une chaîne, dans un groupe),
+% dependants_partages(+L, +Mots, +Definis, -Partages, -Bloques) : pour chaque coordination conjonctive lue (une chaîne, dans un groupe),
 % un dépendant (amod, nmod, acl, complément prépositionnel) d'un de ses conjoints, écrit avant le premier ou après le
 % dernier, est ambigu entre portée locale et portée partagée : la lecture distribuée le donne à chaque conjoint.
 % Partages, liste triée de partage(J, C, D, Is) : le terme de segment J, de conjoint C, reçoit le dépendant de racine D,
 % dont les mots sont Is. Un dépendant d'une région de fréquence ou de facultatif, d'un segment marqué (A3) ou qui porte
 % une disjonction ne se distribue pas ; sans coordination à exiger (aucune), rien ne se distribue. A20 b) : un conjoint
-% qui a déjà un dépendant direct de même relation UD (étiquette entière) ne le reçoit pas
-dependants_partages(L, Ms, Ws, Partages) :-
+% qui a déjà un dépendant direct de même relation UD (étiquette entière) ne le reçoit pas ; Bloques, les partages refusés
+% pour cette raison, de même forme (A22, D2 : la ligne reçoit partage_non_distribue)
+dependants_partages(L, Ms, Ws, Partages, Bloques) :-
     analyser_les_chaines(L, Ms, Ws, Conjonction, _, Ss, Chaines, Facultatifs, Marques),
     (   coordinations(Conjonction, Groupes, _)
     ->  findall(M, ( member(I, Marques), nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S) ), MotsMarques),
         append(Facultatifs, MotsMarques, Exclus),
-        findall(P, partage(Ms, Ss, Groupes, Chaines, Exclus, P), Ps),
-        sort(Ps, Partages)
-    ;   Partages = []
+        findall(E-P, partage(Ms, Ss, Groupes, Chaines, Exclus, E, P), EPs),
+        findall(P, member(donne-P, EPs), Ps), sort(Ps, Partages),
+        findall(P, member(bloque-P, EPs), Bs), sort(Bs, Bloques)
+    ;   Partages = [], Bloques = []
     ).
 
-partage(Ms, Ss, Groupes, Chaines, Exclus, partage(J, C, D, Is)) :-
+% un partage candidat ; Etat : donne, ou bloque (A20 b)
+partage(Ms, Ss, Groupes, Chaines, Exclus, Etat, partage(J, C, D, Is)) :-
     member(Groupe, Groupes), member(chaine(Membres, _), Chaines),
     findall(M-I, ( member(M, Membres), segment_du_mot(Ss, M, I), memberchk([I|_], Groupe) ), Paires),
     pairs_keys_values(Paires, Conjoints, Segments0), sort(Segments0, [_, _|_]),
@@ -338,7 +342,7 @@ partage(Ms, Ss, Groupes, Chaines, Exclus, partage(J, C, D, Is)) :-
     \+ ( member(X, Sous), memberchk(X, Exclus) ),
     \+ disjonction_parmi(Ms, Sous),
     member(C-J, Paires),
-    \+ porte_deja(Ms, C, H, D),
+    ( porte_deja(Ms, C, H, D) -> Etat = bloque ; Etat = donne ),
     mots_du_dependant(Ss, Chaines, Sous, Is).
 
 % A20 b) : le conjoint C, autre que le porteur H du dépendant D, a déjà un dépendant direct de même étiquette UD que D
@@ -542,18 +546,25 @@ raison_d_abstention(_, Ms, _, chaine(Membres, _), coordination_sous_exception) :
 raison_d_abstention(L, _, Ws, chaine(Membres, Ks), coordination_figee) :-
     coordination_figee(L, Ws, Membres, Ks).
 raison_d_abstention(L, _, Ws, _, coordination_portee_comitative) :-
-    porte_un_comitatif(L, Ws).
+    separateur_apres_un_comitatif(L, Ws).
 
 % A21 : les lemmes comitatifs, une classe grammaticale fermée (deux prépositions, aucun mot plein)
 comitatifs([with, avec]).
 
-% porte_un_comitatif(+L, +Definis) : un des mots lus est un comitatif, quel que soit son rattachement ; le marqueur d'option
-% « with or without » n'en est pas un
-porte_un_comitatif(L, Ws) :-
+% separateur_apres_un_comitatif(+L, +Definis) : A22 (D1), le mécanisme d'A16 : après un comitatif, une virgule ou un
+% point-virgule qu'aucun coordinateur ne suit ouvre un autre segment (un mot qui n'est pas une ponctuation le suit). Lu dans
+% le texte, donc indépendant de tout rattachement
+separateur_apres_un_comitatif(L, Ws) :-
+    comitatif_en(L, Ws, C),
+    member(mot(I, F, _, _, _, _, _, _, _), Ws), I > C, memberchk(F, [',', ';']), \+ coordinateur_en(Ws, I),
+    member(mot(J, _, _, Categorie, _, _, _, _, _), Ws), J > I, Categorie \== 'PUNCT',
+    !.
+
+% un des mots lus est un comitatif, quel que soit son rattachement ; le marqueur d'option « with or without » n'en est pas un
+comitatif_en(L, Ws, I) :-
     comitatifs(Comitatifs),
     member(mot(I, _, Lemme0, _, _, _, _, _, _), Ws), downcase_atom(Lemme0, Lemme), memberchk(Lemme, Comitatifs),
-    \+ marqueur_d_option(L, Ws, I),
-    !.
+    \+ marqueur_d_option(L, Ws, I).
 
 % (b) R3 : les marqueurs d'exception et de comparaison, une classe grammaticale fermée (spécification de la coordination
 % des classes, § 2, R3 b, et amendement A5) ; aucun mot plein. Une locution est écrite avec des espaces
