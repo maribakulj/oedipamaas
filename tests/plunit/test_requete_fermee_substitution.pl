@@ -1,10 +1,12 @@
 /*  Tests d'acceptation des options de substitution de outils/mesure/requete_fermee.pl (--graphes, --requetes, --sens, --ecrire-graphes ;
     version 1.0 -> 1.1). Écrits d'après la spécification seule (SPEC_OUTIL.md du chantier de substitution, 26/12), sans lire l'implémentation
-    des options. Tous les prédicats portent le préfixe `rfss_`.
+    des options. Tous les prédicats portent le préfixe `rfss_`. Révisés d'après l'Amendement 1 de la même spécification (26/12), cité
+    A1 à A6 dans les tests concernés.
 
     Les valeurs attendues viennent :
-      - de la spécification (refus code 2 avant toute écriture, graphe_invalide, inexprimable, allers-retours, restriction de sens, champs,
-        manifeste, non-régression) ;
+      - de la spécification et de son Amendement 1 (refus code 2 avant toute écriture, sens_restriction_vide, graphe_invalide,
+        inexprimable, priorités des statuts, allers-retours, restriction de sens, aussi_terme_de_la_requete, champs, manifeste,
+        non-régression) ;
       - des données du K de CI, lues directement (K:sens/4, K:sous/2 ; le groupe `premisses` les contrôle) ;
       - d'appels DIRECTS au moteur nommé par la spécification (assertions:valider/2, satisfaction:satisfaire/5,
         oedipamaas:assertions_de_figure/3), jamais des sorties de l'outil ;
@@ -19,14 +21,18 @@
       AMB-5  --requetes : un corps fait des seules constructions admises mais mal formé (requetes:bien_formee/2) est refusé (code 2).
       AMB-6  --requetes : deux lignes pour le même couple (notation, langue) refusent le fichier.
       AMB-7  --requetes : une notation absente de l'index reste refusée, même si le fichier donne sa requête.
-      AMB-8  --sens : un fichier illisible ou une ligne mal formée est un refus (code 2) ; la spécification n'en liste aucun.
+      AMB-8  --sens : un fichier illisible ou une ligne mal formée est un refus (code 2) ; tranché par A3.
       AMB-9  --sens : « absent de K » = absent des sens K:sens/4 du mot, même si le nœud existe ailleurs dans K.
-      AMB-10 --sens : un mot sans aucun sens dans K, mais listé, est « restreint » : il ne passe plus par le repli.
+      AMB-10 --sens : un mot sans aucun sens dans K, mais listé, a une intersection vide : tranché par A3 (refus du lot).
       AMB-11 --sens : les grandeurs de l'attribution (atteignant, mots_atteignants) suivent la restriction.
       AMB-12 --sens : un sens qui est un atome ('aat:...') s'écrit en chaîne JSON.
       AMB-13 --ecrire-graphes : un fichier existant n'est pas réécrit sans --ecraser.
       AMB-14 « octet pour octet » (version 1.0) se lit hors les trois champs ajoutés à chaque ligne.
       AMB-15 une option de substitution répétée est refusée (code 2), comme les options existantes.
+      AMB-16 A5 : hors du cas visé (mot restreint qui est aussi le terme d'un atome), aussi_terme_de_la_requete est absent ou false.
+
+    LIMITE : le K de CI n'a que des sens nominaux et aucun mot n'en a dans deux catégories ; la catégorie comme partie de la clé n'est
+    observée que par le refus d'une restriction (categorie v) dont les sens donnés sont ceux du nom.
 
     UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES) est requis pour tout test qui exécute l'outil jusqu'au bout : sans lui, ces groupes sont
     sautés avec un message ; les refus n'en demandent pas. Générateurs : graine 20261226, ou RFSS_GRAINE=<entier>.  */
@@ -158,12 +164,14 @@ rfss_etat(Dir, Etat) :-
 % --- les refus : code 2, rien d'écrit (ni sortie, ni fichier de --ecrire-graphes), base et K intacts --------------------------------
 % le refus ne doit pas venir de l'ignorance de l'option (« arguments_inconnus ») : sinon tout refus passerait sans implémentation
 rfss_refus(Paires, Docs, Extra) :- rfss_refus(Paires, Docs, Extra, sans_ecriture_de_graphes).
-rfss_refus(Paires, Docs, Extra0, Mode) :-
+rfss_refus(Paires, Docs, Extra, Mode) :- rfss_refus(Paires, Docs, Extra, Mode, "").
+% Motif : le nom du refus que la spécification exige sur la sortie d'erreur ("" : aucun)
+rfss_refus(Paires, Docs, Extra0, Mode, Motif) :-
     rfss_paires(Paires, P), rfss_jsonl(Docs, E), rfss_base(B), rfss_k(K), tmp_file(rfss_refus, S), tmp_file(rfss_graphes_refus, G),
     ( Mode == avec_ecriture_de_graphes -> append(Extra0, ['--ecrire-graphes', G], Extra) ; Extra = Extra0 ),
     rfss_etat(B, B0), rfss_etat(K, K0),
     rfss_lancer([P, E, S, '--base', B, '--k', K, '--k-essai'|Extra], [], Code, Err),
-    (   Code == 2, Err \== "", \+ sub_string(Err, _, _, _, "arguments_inconnus"),
+    (   Code == 2, Err \== "", \+ sub_string(Err, _, _, _, "arguments_inconnus"), once(sub_string(Err, _, _, _, Motif)),
         \+ exists_directory(S), \+ exists_file(S), \+ exists_file(G), rfss_etat(B, B0), rfss_etat(K, K0)
     ->  true
     ;   format(user_error, "refus attendu : code=~w sortie=~w graphes_ecrits=~w options=~q~n~s~n", [Code, S, G, Extra, Err]), fail ).
@@ -219,7 +227,7 @@ test(les_sens_de_lion_dans_le_k_de_ci) :-
     forall(member(T, [100015388, 100007846, 100004475, 110737964]), connaissances_k:concept(T)),
     findall(S, connaissances_k:sens(fr, n, lion, S), [102129165]),
     findall(S, connaissances_k:sens(en, n, unicorn, S), U0), sort(U0, [110737964, 'aat:300379595']),
-    \+ connaissances_k:sens(fr, n, dragon, _),
+    \+ connaissances_k:sens(fr, n, dragon, _), \+ connaissances_k:sens(en, v, lion, _), \+ connaissances_k:sens(en, n, zebulonix, _),
     findall(S, connaissances_k:sens(en, n, lion, S), Tous), \+ memberchk(999999999, Tous), \+ memberchk(100007846, Tous), !.
 
 :- end_tests(rfss_premisses).
@@ -281,6 +289,9 @@ rfss_non_analysable("[entite(E, lion, p1)]").
 rfss_non_analysable("[texte(T), doc(fr, description)]").
 rfss_non_analysable("[doc(fr, description)|_]").
 rfss_non_analysable("X").
+rfss_non_analysable("   ").                                                                % A4
+rfss_non_analysable("\n").
+rfss_non_analysable("[]. [].").
 test(faits_non_analysables, [forall(rfss_non_analysable(F))]) :-
     rfss_jsonl([_{id: "a", faits: F}], G), rfss_docs([a], D), rfss_refus(['a'-'99A(LION)'], D, ['--graphes', G]).
 % AMB-2
@@ -298,6 +309,14 @@ test(une_ligne_abimee_n_importe_ou_refuse_tout) :-
              random_member(Mauvaise, ["x", "{\"id\": \"q\"}", "{\"id\": \"q\", \"faits\": \"[entite(\"}", "{\"id\": \"a\", \"faits\": \"[]\"}"]),
              append(Av, [Mauvaise|Ap], Ls), rfss_lignes_texte(Ls, G),
              rfss_refus(['a'-'99A(LION)', 'b'-'99A(LION)'], D, ['--graphes', G]) )).
+
+% A6 : --ecrire-graphes avec --graphes est un refus, dans les deux ordres ; chaque option seule est acceptée (rfss_allers_retours)
+test(ecrire_graphes_avec_graphes, [forall(member(Cas, [apres, avant, fichier_existant_et_ecraser]))]) :-
+    rfss_graphes_ab(G), rfss_docs([a], D), Pa = ['a'-'99A(LION)'],
+    (   Cas == apres -> rfss_refus(Pa, D, ['--graphes', G], avec_ecriture_de_graphes)
+    ;   Cas == avant -> tmp_file(rfss_w, W), rfss_refus(Pa, D, ['--ecrire-graphes', W, '--graphes', G]), \+ exists_file(W)
+    ;   rfss_ecrire("ancien\n", W), rfss_refus(Pa, D, ['--ecrire-graphes', W, '--graphes', G, '--ecraser']),
+        read_file_to_string(W, T, []), T == "ancien\n" ).
 
 % AMB-15
 test(option_repetee, [forall(member(O, ['--graphes', '--requetes', '--sens', '--ecrire-graphes']))]) :-
@@ -330,10 +349,13 @@ rfss_req_mal_formee("{\"notation\": \"99A(LION)\", \"langue\": \"de\", \"requete
 rfss_req_mal_formee("{\"notation\": \"99A(LION)\", \"langue\": \"fr\", \"requete\": 3}").
 rfss_req_mal_formee("{\"notation\": \"99A(LION)\", \"langue\": \"fr\", \"requete\": \"type(v(x), lion)\", \"inexprimable\": \"r\"}").
 rfss_req_mal_formee("{\"notation\": \"99A(LION)\", \"langue\": \"fr\", \"requete\": \"type(v(x), lion)\"").
+% A6 : deux objets sur une ligne
+rfss_req_mal_formee("{\"notation\": \"99A(LION)\", \"langue\": \"fr\", \"requete\": \"type(v(x), lion)\"} {\"notation\": \"99A(LICORNE)\", \"langue\": \"fr\", \"requete\": \"type(v(x), licorne)\"}").
 test(ligne_mal_formee, [forall(rfss_req_mal_formee(L))]) :-
     rfss_lignes_texte([L], R), rfss_docs([a], D), rfss_refus(['a'-'99A(LION)'], D, ['--requetes', R], avec_ecriture_de_graphes).
 
-test(corps_non_analysable, [forall(member(C, ["type(v(x), lion", "", "type(v(x), lion) type(v(x), lion)"]))]) :-
+test(corps_non_analysable, [forall(member(C, ["type(v(x), lion", "", "   ", "\n", "type(v(x), lion) type(v(x), lion)",
+                                             "type(v(x), lion). type(v(x), lion)."]))]) :-
     rfss_refus_corps(C).
 
 test(corps_non_clos,
@@ -367,6 +389,13 @@ rfss_forme_interdite("type(x, lion)").
 rfss_forme_interdite("type(v(x), f(y))").
 rfss_forme_interdite("type(v(x), shell(true))").
 rfss_forme_interdite("nom(v(x), [call(halt)])").
+% A2 : noeud/1 et nombre/2 restent refusés ; type/2 n'admet qu'un atome ou un entier ; rôles : les six seulement
+rfss_forme_interdite("noeud(v(x))").
+rfss_forme_interdite("et([type(v(x), lion), noeud(v(x))])").
+rfss_forme_interdite("nombre(v(x), 2)").
+rfss_forme_interdite("type(v(x), 1.5)").
+rfss_forme_interdite("type(v(x), \"lion\")").
+rfss_forme_interdite("et([evenement(v(e), tenir), role(v(e), possesseur, v(x))])").
 test(forme_non_admise, [forall(rfss_forme_interdite(C))]) :- rfss_refus_corps(C).
 
 % aucune exécution du texte donné
@@ -432,7 +461,54 @@ rfss_sens_mal_forme("{\"id\": \"e\", \"langue\": \"en\", \"categorie\": \"n\", \
 rfss_sens_mal_forme("{\"id\": \"e\", \"langue\": \"en\", \"mot\": \"lion\", \"sens\": [102129165]}").
 rfss_sens_mal_forme("{\"id\": \"e\", \"langue\": \"en\", \"mot\": \"lion\", \"categorie\": \"n\"}").
 rfss_sens_mal_forme("{\"id\": \"e\", \"langue\": \"en\", \"mot\": \"lion\", \"categorie\": \"n\", \"sens\": 102129165}").
+% A6 : deux objets sur une ligne
+rfss_sens_mal_forme("{\"id\": \"e\", \"langue\": \"en\", \"mot\": \"lion\", \"categorie\": \"n\", \"sens\": [102129165]} {\"id\": \"e\", \"langue\": \"en\", \"mot\": \"unicorn\", \"categorie\": \"n\", \"sens\": [110737964]}").
 test(ligne_mal_formee, [forall(rfss_sens_mal_forme(L))]) :- rfss_lignes_texte([L], F), rfss_refus_sens(F).
+
+% A3 : « une restriction dont l'intersection avec K est vide (liste vide ou tous les sens absents) est un REFUS du lot (code 2,
+% sens_restriction_vide), pas un repli » ; « un mot restreint ne passe jamais par le repli sans sens ». Les prémisses sur K (lion, unicorn,
+% dragon sans sens en français) sont contrôlées par le groupe rfss_premisses.
+rfss_refus_vide(Lignes) :-
+    rfss_jsonl(Lignes, F), rfss_docs([e], D),
+    rfss_refus(['e'-'99A(LION)'], D, ['--sens', F], avec_ecriture_de_graphes, "sens_restriction_vide").
+
+rfss_vide(liste_vide,                     "en", "lion",      "n", []).
+rfss_vide(un_sens_absent,                 "en", "lion",      "n", [999999999]).
+rfss_vide(tous_les_sens_absents,          "en", "lion",      "n", [999999999, 888888888, "aat:000"]).
+rfss_vide(noeud_de_k_hors_du_mot,         "en", "lion",      "n", [100007846]).                     % AMB-9
+rfss_vide(sens_d_un_autre_mot,            "en", "lion",      "n", [110737964, "aat:300379595"]).    % AMB-9
+rfss_vide(autre_categorie,                "en", "lion",      "v", [102129165]).
+rfss_vide(autre_langue,                   "fr", "lion",      "n", [110265070]).
+rfss_vide(mot_sans_sens_dans_k,           "fr", "dragon",    "n", [999999999]).                     % AMB-10
+rfss_vide(mot_sans_sens_dans_k_liste_vide,"fr", "dragon",    "n", []).
+rfss_vide(mot_inconnu,                    "en", "zebulonix", "n", [102129165]).
+test(restriction_vide_refusee, [forall(rfss_vide(_, L, M, C, S))]) :-
+    rfss_s("e", L, M, C, S, D), rfss_refus_vide([D]).
+
+% le lot entier est refusé : une bonne ligne ne sauve pas la mauvaise, quelle que soit sa place
+test(une_restriction_vide_parmi_des_bonnes_refuse_le_lot, [forall(member(Place, [avant, apres]))]) :-
+    rfss_s("e", "en", "lion", "n", [102129165], B), rfss_s("e", "en", "unicorn", "n", [999999999], M),
+    ( Place == avant -> Ls = [M, B] ; Ls = [B, M] ), rfss_refus_vide(Ls).
+% AMB-2 : la ligne d'un texte hors des paires est aussi du lot
+test(restriction_vide_d_un_texte_hors_des_paires) :-
+    rfss_s("e", "en", "lion", "n", [102129165], B), rfss_s("z", "en", "lion", "n", [], M), rfss_refus_vide([B, M]).
+
+% générateur : des listes faites seulement de sens absents de lion (dont des nœuds de K et des sens d'un autre mot), à toute place
+test(listes_aleatoires_sans_aucun_sens_present_refusees) :-
+    rfss_semer,
+    Absents = [999999999, 100007846, 110737964, 100015388, "aat:300379595", "aat:000"],
+    forall(between(1, 8, _),
+           ( random_between(0, 4, K), length(S, K), maplist({Absents}/[X]>>random_member(X, Absents), S),
+             rfss_s("e", "en", "lion", "n", S, M), rfss_s("z", "en", "unicorn", "n", [110737964], B),
+             random_permutation([M, B], Ls), rfss_refus_vide(Ls) )).
+
+% A3 : « Deux lignes pour le même (texte, langue, catégorie, mot) : refus. » Les clés voisines sont acceptées (rfss_sens).
+test(deux_lignes_pour_la_meme_cle, [forall(member(Cas, [identiques, differentes, separees, hors_des_paires]))]) :-
+    rfss_s("e", "en", "lion", "n", [102129165], A), rfss_s("e", "en", "lion", "n", [110265070], B),
+    rfss_s("e", "en", "unicorn", "n", [110737964], U), rfss_s("z", "en", "lion", "n", [102129165], Z),
+    (   Cas == identiques -> Ls = [A, A] ; Cas == differentes -> Ls = [A, B] ; Cas == separees -> Ls = [A, U, B]
+    ;   Ls = [A, Z, Z] ),
+    rfss_jsonl(Ls, F), rfss_refus_sens(F).
 
 :- end_tests(rfss_refus_sens).
 
@@ -593,7 +669,7 @@ rfss_graphe_riche(Fs) :-
                  propriete(a1, e1, jeune, p1), polarite(a1, pos), modalite(a1, affirme), portee(a1, represente), enonciateur(a1, auteur),
                  relation(r1, e3, sur, e4, p1), polarite(r1, pos), modalite(r1, affirme), portee(r1, represente), enonciateur(r1, auteur),
                  nom(n1, e1, 'Saint Georges', p1), polarite(n1, pos), modalite(n1, affirme), portee(n1, represente), enonciateur(n1, auteur),
-                 distinct(e1, e2) ], Fs).
+                 distinct(e1, e2), role(v1, theme, e3) ], Fs).
 rfss_admis(type(v(x), lion)).
 rfss_admis(nom(v(x), ['Saint Georges'])).
 rfss_admis(propriete(v(x), jeune)).
@@ -604,6 +680,11 @@ rfss_admis(genre(portrait)).
 rfss_admis(ou([type(v(x), dragon), type(v(x), lion)])).
 rfss_admis(et([type(v(x), lion), type(v(y), licorne), meme(v(x), v(y))])).
 rfss_admis(et([type(v(x), lion), type(v(y), licorne), distincts(v(x), v(y))])).
+% A2 : un concept de K désigné directement ; les six rôles
+rfss_admis(type(v(x), 100007846)).
+rfss_admis(type(v(x), 100015388)).
+rfss_admis(et([evenement(v(e), tenir), role(v(e), R, v(x)), type(v(x), W)])) :-
+    member(R-W, [agent-femme, patient-licorne, theme-lion, instrument-table, destinataire-femme, lieu-table]).
 
 rfss_direct(Fs, Requete, L, St-Co) :-
     satisfaction:satisfaire(connaissances_k, Fs, Requete, [langue_requete(L)], resultat(S, _, C)), atom_string(S, St), atom_string(C, Co).
@@ -655,6 +736,44 @@ test(corps_aleatoires_statuts_de_satisfaire, [true(E == [])]) :-
     rfss_comparer(Cs, E), !.
 
 :- end_tests(rfss_requetes).
+
+% =================================================================================================================================
+% A6 : « Priorités : sans_description > inexprimable > graphe_invalide > sans_requete. »
+:- begin_tests(rfss_priorites, [condition(rfss_udpipe)]).
+
+% a : graphe valide ; b : graphe invalide ; t : titre seul (sans description), graphe invalide
+rfss_graphes_priorites(F) :-
+    rfss_graphe_de("a", fr, 'Une licorne est couchée.', [licorne], A),
+    rfss_jsonl([A, _{id: "b", faits: "[licorne]"}, _{id: "t", faits: "[licorne]"}], F).
+rfss_statuts(Sortie, Paires, Statuts) :-
+    rfss_lignes(Sortie, Ls),
+    findall(I-N-St, ( member(I-N, Paires), rfss_ligne_de(Ls, I, N, L), St = L.statut ), Statuts).
+
+test(sans_requetes, [true(Vus == Attendus)]) :-
+    rfss_graphes_priorites(G), rfss_docs([a, b, t], D),
+    Attendus = [ t-'99A(SANS)'-"sans_description", t-'99A(LICORNE)'-"sans_description",
+                 b-'99A(SANS)'-"graphe_invalide", b-'99A(LICORNE)'-"graphe_invalide",
+                 a-'99A(SANS)'-"sans_requete" ],
+    findall(I-N, member(I-N-_, Attendus), Pa),
+    rfss_outil(Pa, D, ['--graphes', G], S), rfss_statuts(S, Pa, Vus), !.
+
+test(avec_requetes, [true(Vus == Attendus)]) :-
+    rfss_graphes_priorites(G), rfss_docs([a, b, t], D),
+    rfss_jsonl([ _{notation: "99A(LICORNE)", langue: "fr", inexprimable: "r"},
+                 _{notation: "99A(SANS)", langue: "fr", inexprimable: "r"},
+                 _{notation: "99A(LION)", langue: "fr", requete: "type(v(x), lion)"} ], R),
+    Attendus = [ t-'99A(LICORNE)'-"sans_description", t-'99A(LION)'-"sans_description",
+                 b-'99A(LICORNE)'-"inexprimable", b-'99A(SANS)'-"inexprimable", b-'99A(LION)'-"graphe_invalide",
+                 a-'99A(SANS)'-"inexprimable", a-'99A(LION)'-"inconnue" ],
+    findall(I-N, member(I-N-_, Attendus), Pa),
+    rfss_outil(Pa, D, ['--graphes', G, '--requetes', R], S), rfss_statuts(S, Pa, Vus), !.
+
+% limite : sans aucune substitution de graphe, inexprimable ne passe pas devant sans_description
+test(inexprimable_sans_graphes) :-
+    rfss_docs([t], D), rfss_jsonl([_{notation: "99A(LICORNE)", langue: "fr", inexprimable: "r"}], R),
+    rfss_outil(['t'-'99A(LICORNE)'], D, ['--requetes', R], S), rfss_lignes(S, [L]), L.statut == "sans_description", !.
+
+:- end_tests(rfss_priorites).
 
 % =================================================================================================================================
 % --ecrire-graphes ; « Aller-retour graphe et requête : --graphes du graphe lu et --requetes des suffisantes de l'index rendent les mêmes
@@ -773,43 +892,45 @@ test(un_refus_ne_cree_pas_le_fichier_de_graphes) :-
 % =================================================================================================================================
 % --sens : « Pour le texte ID seulement, les sens de K pour (langue, catégorie, mot) sont restreints à la liste donnée (intersection avec
 % K:sens/4 ; un sens donné absent de K est signalé sens_absent_de_k sur la ligne, jamais ajouté). Les mots non listés gardent tous leurs
-% sens. » ; « un mot restreint ne passe jamais par le repli sans sens ».
+% sens. » ; « un mot restreint ne passe jamais par le repli sans sens ». A3 : toute restriction du lot a ici une intersection NON VIDE (les
+% intersections vides sont des refus, groupe rfss_refus_sens) ; A5 : aussi_terme_de_la_requete.
 :- begin_tests(rfss_sens, [condition(rfss_udpipe)]).
 
 rfss_docs_sens([ _{id: "anim", description: "A lion.", langue: "en"},
                  _{id: "pers", description: "A lion.", langue: "en"},
-                 _{id: "absent", description: "A lion.", langue: "en"},
                  _{id: "mixte", description: "A lion.", langue: "en"},
                  _{id: "ajout", description: "A lion.", langue: "en"},
-                 _{id: "cat", description: "A lion.", langue: "en"},
                  _{id: "langue", description: "A lion.", langue: "en"},
                  _{id: "libre", description: "A lion.", langue: "en"},
                  _{id: "deux", description: "A lion and a unicorn.", langue: "en"},
+                 _{id: "paire", description: "A lion and a unicorn.", langue: "en"},
+                 _{id: "bilingue", description: "A lion.", langue: "en"},
                  _{id: "uaat", description: "A unicorn.", langue: "en"},
                  _{id: "usyn", description: "A unicorn.", langue: "en"},
                  _{id: "frlion", description: "Un lion est couché.", langue: "fr"},
-                 _{id: "dragon", description: "Un dragon est couché.", langue: "fr"},
                  _{id: "dlibre", description: "Un dragon est couché.", langue: "fr"} ]).
 rfss_notations_sens(Id, ['99A(LION)', '99A(ANIMAL)', '99A(PERSONNE)', '99A(ORGANISME)']) :-
-    memberchk(Id, ["anim", "pers", "absent", "mixte", "ajout", "cat", "langue", "libre"]).
+    memberchk(Id, ["anim", "pers", "mixte", "ajout", "langue", "libre", "bilingue"]).
 rfss_notations_sens("deux", ['99A(LICORNE)', '99A(CREATURE)', '99A(ANIMAL)']).
+rfss_notations_sens("paire", ['99A(LICORNE)', '99A(CREATURE)', '99A(ANIMAL)']).
 rfss_notations_sens(Id, ['99A(CREATURE)']) :- memberchk(Id, ["uaat", "usyn"]).
 rfss_notations_sens("frlion", ['99A(LION)', '99A(ANIMAL)']).
-rfss_notations_sens(Id, ['99A(DRAGON)']) :- memberchk(Id, ["dragon", "dlibre"]).
+rfss_notations_sens("dlibre", ['99A(DRAGON)']).
 
-rfss_lignes_sens([ S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12 ]) :-
-    rfss_s("anim", "en", "lion", "n", [102129165], S1),
-    rfss_s("pers", "en", "lion", "n", [110265070], S2),
-    rfss_s("absent", "en", "lion", "n", [999999999], S3),
-    rfss_s("mixte", "en", "lion", "n", [102129165, 999999999], S4),
-    rfss_s("ajout", "en", "lion", "n", [100007846], S5),
-    rfss_s("cat", "en", "lion", "v", [999999999], S6),
-    rfss_s("langue", "fr", "lion", "n", [999999999], S7),
-    rfss_s("deux", "en", "lion", "n", [110265070], S8),
-    rfss_s("uaat", "en", "unicorn", "n", ["aat:300379595"], S9),
-    rfss_s("usyn", "en", "unicorn", "n", [110737964], S10),
-    rfss_s("frlion", "fr", "lion", "n", [999999999], S11),
-    rfss_s("dragon", "fr", "dragon", "n", [999999999], S12).
+rfss_ligne_sens("anim",     "en", "lion",    [102129165]).
+rfss_ligne_sens("pers",     "en", "lion",    [110265070]).
+rfss_ligne_sens("mixte",    "en", "lion",    [102129165, 999999999]).
+rfss_ligne_sens("ajout",    "en", "lion",    [100007846, 102129165]).
+rfss_ligne_sens("langue",   "fr", "lion",    [102129165]).
+rfss_ligne_sens("deux",     "en", "lion",    [110265070]).
+rfss_ligne_sens("paire",    "en", "lion",    [110265070]).
+rfss_ligne_sens("paire",    "en", "unicorn", [110737964]).
+rfss_ligne_sens("bilingue", "en", "lion",    [110265070]).
+rfss_ligne_sens("bilingue", "fr", "lion",    [102129165]).
+rfss_ligne_sens("uaat",     "en", "unicorn", ["aat:300379595"]).
+rfss_ligne_sens("usyn",     "en", "unicorn", [110737964]).
+rfss_ligne_sens("frlion",   "fr", "lion",    [999999999, 102129165]).
+rfss_lignes_sens(Ds) :- findall(D, ( rfss_ligne_sens(I, L, M, S), rfss_s(I, L, M, "n", S, D) ), Ds).
 
 rfss_lot_sens(s(Sans, Avec, KAvant, KApres, Paires, SensF)) :-
     rfss_docs_sens(Docs),
@@ -825,7 +946,7 @@ rfss_sans(Id, N, L) :- rfss_sens_courant(S, _), rfss_lignes(S, Ls), rfss_ligne_d
 test(sans_sens_les_deux_sens_satisfont) :-
     forall(member(N, ['99A(LION)', '99A(ANIMAL)', '99A(PERSONNE)', '99A(ORGANISME)']), ( rfss_sans(anim, N, L), rfss_etablie(L) )),
     rfss_sans(frlion, '99A(ANIMAL)', Lf), rfss_etablie(Lf),
-    rfss_sans(dragon, '99A(DRAGON)', Ld), rfss_etablie(Ld),
+    rfss_sans(dlibre, '99A(DRAGON)', Ld), rfss_etablie(Ld),
     rfss_sans(uaat, '99A(CREATURE)', Lu), rfss_etablie(Lu), !.
 
 % un sens exclu ne satisfait plus un atome qu'il satisfaisait ; le sens gardé satisfait toujours
@@ -849,37 +970,70 @@ test(un_mot_non_liste_est_inchange) :-
     forall(member(N, ['99A(LICORNE)', '99A(CREATURE)']),
            ( rfss_avec(deux, N, L), rfss_sans(deux, N, L0), rfss_etablie(L), rfss_essentiel(L, E), rfss_essentiel(L0, E) )),
     rfss_avec(deux, '99A(ANIMAL)', A), rfss_non_satisfaite(A), rfss_sans(deux, '99A(ANIMAL)', A0), rfss_etablie(A0), !.
-% limite : la restriction porte sur (langue, catégorie, mot) : une autre catégorie ou une autre langue ne touche rien
-test(autre_categorie_ou_autre_langue_sans_effet, [forall(member(Id, [cat, langue]))]) :-
-    forall(member(N, ['99A(ANIMAL)', '99A(PERSONNE)']), ( rfss_avec(Id, N, L), rfss_etablie(L) )), !.
+% limite : la restriction porte sur (langue, catégorie, mot) : une restriction française de « lion » ne touche pas le texte anglais (la
+% catégorie : refus, groupe rfss_refus_sens)
+test(autre_langue_sans_effet) :-
+    forall(member(N, ['99A(LION)', '99A(ANIMAL)', '99A(PERSONNE)', '99A(ORGANISME)']),
+           ( rfss_avec(langue, N, L), rfss_etablie(L), rfss_sans(langue, N, L0), rfss_essentiel(L, E), rfss_essentiel(L0, E) )), !.
+% limite : clés voisines acceptées pour un même texte (A3 ne refuse que la même clé) : même mot dans deux langues, deux mots
+test(meme_mot_deux_langues_chacune_la_sienne) :-
+    rfss_avec(bilingue, '99A(PERSONNE)', P), rfss_etablie(P), rfss_avec(bilingue, '99A(ANIMAL)', A), rfss_non_satisfaite(A), !.
+test(deux_mots_restreints_dans_un_texte) :-
+    forall(member(N, ['99A(LICORNE)', '99A(CREATURE)']), ( rfss_avec(paire, N, L), rfss_etablie(L) )),
+    rfss_avec(paire, '99A(ANIMAL)', A), rfss_non_satisfaite(A), !.
 
-% un mot restreint à rien ne passe jamais par le repli sans sens, même pour l'atome qui porte le même mot
-test(restreint_a_rien_aucun_repli) :-
-    forall(member(Id-N, [absent-'99A(LION)', absent-'99A(ANIMAL)', absent-'99A(PERSONNE)', absent-'99A(ORGANISME)',
-                         frlion-'99A(LION)', frlion-'99A(ANIMAL)']),
-           ( rfss_avec(Id, N, L), ( rfss_non_satisfaite(L) -> true ; format(user_error, "~w ~w : ~w~n", [Id, N, L.statut]), fail ) )), !.
-% AMB-10
-test(mot_sans_sens_dans_k_mais_liste_aucun_repli) :-
-    rfss_avec(dragon, '99A(DRAGON)', L), rfss_non_satisfaite(L), !.
+% un mot sans sens et NON listé garde le repli (négatif du refus : rfss_vide(mot_sans_sens_dans_k, ...))
+test(mot_sans_sens_non_liste_garde_le_repli) :-
+    rfss_avec(dlibre, '99A(DRAGON)', L), rfss_etablie(L), L.sens_restreints == [], !.
 
 % un sens absent de K est signalé sur la ligne et jamais ajouté
 rfss_signale(L) :- rfss_q(L, S), sub_string(S, _, _, _, "sens_absent_de_k").
 rfss_ne_signale_rien(L) :-
     ( get_dict(sens_absent_de_k, L, V) -> memberchk(V, [[], null, false]) ; \+ rfss_signale(L) ).
 test(sens_absent_signale_sur_chaque_ligne_du_texte) :-
-    forall(( member(Id, [absent, mixte]), member(N, ['99A(LION)', '99A(ANIMAL)']) ),
+    forall(( member(Id-Ns, [mixte-['99A(LION)', '99A(ANIMAL)', '99A(PERSONNE)', '99A(ORGANISME)'],
+                            frlion-['99A(LION)', '99A(ANIMAL)']]), member(N, Ns) ),
            ( rfss_avec(Id, N, L), rfss_signale(L), rfss_q(L, S), sub_string(S, _, _, _, "999999999") )), !.
 test(sens_presents_rien_de_signale) :-
-    forall(member(Id, [anim, pers, libre]),
+    forall(member(Id, [anim, pers, libre, bilingue]),
            ( rfss_avec(Id, '99A(ANIMAL)', L), ( rfss_ne_signale_rien(L) -> true ; format(user_error, "~q~n", [L]), fail ) )), !.
 test(intersection_le_sens_present_reste_malgre_l_absent) :-
-    rfss_avec(mixte, '99A(ANIMAL)', A), rfss_etablie(A), rfss_avec(mixte, '99A(PERSONNE)', P), rfss_non_satisfaite(P), !.
-% 100007846 est un nœud de K mais pas un sens de « lion » : ajouté, il satisferait « personne »
+    rfss_avec(mixte, '99A(ANIMAL)', A), rfss_etablie(A), rfss_avec(mixte, '99A(PERSONNE)', P), rfss_non_satisfaite(P),
+    forall(member(N, ['99A(LION)', '99A(ANIMAL)']), ( rfss_avec(frlion, N, L), rfss_etablie(L) )), !.
+% 100007846 est un nœud de K mais pas un sens de « lion » : ajouté, il satisferait « personne » ; le sens présent de la liste reste
 test(un_sens_donne_hors_du_mot_n_est_jamais_ajoute) :-
-    forall(member(N, ['99A(LION)', '99A(ANIMAL)', '99A(PERSONNE)']), ( rfss_avec(ajout, N, L), rfss_non_satisfaite(L) )), !.
-% AMB-9
+    rfss_avec(ajout, '99A(PERSONNE)', P), rfss_non_satisfaite(P),
+    forall(member(N, ['99A(LION)', '99A(ANIMAL)', '99A(ORGANISME)']), ( rfss_avec(ajout, N, L), rfss_etablie(L) )), !.
+% AMB-9 (ligne 99A(LION) : son atome ne contient pas 100007846)
 test(un_sens_donne_hors_du_mot_est_signale) :-
-    rfss_avec(ajout, '99A(PERSONNE)', L), rfss_signale(L), !.
+    rfss_avec(ajout, '99A(LION)', L), rfss_signale(L), rfss_q(L, S), sub_string(S, _, _, _, "100007846"), !.
+
+% A5 : « Mot restreint qui est aussi le terme d'un atome de la requête : la restriction porte des deux côtés [...] ; la ligne porte
+% aussi_terme_de_la_requete: true. » L'atome type(v(x), lion) reste satisfait par le sens « personne », restreint des deux côtés.
+rfss_aussi(L) :- get_dict(aussi_terme_de_la_requete, L, true).
+rfss_pas_aussi(L) :- ( get_dict(aussi_terme_de_la_requete, L, V) -> V == false ; true ).
+rfss_exiger(G, L) :- ( call(G, L) -> true ; format(user_error, "~w : ~q~n", [G, L]), fail ).
+test(mot_restreint_aussi_terme_de_la_requete) :-
+    forall(member(Id-N, [anim-'99A(LION)', pers-'99A(LION)', mixte-'99A(LION)', frlion-'99A(LION)', paire-'99A(LICORNE)']),
+           ( rfss_avec(Id, N, L), rfss_exiger(rfss_aussi, L) )),
+    rfss_avec(pers, '99A(LION)', P), rfss_etablie(P), !.
+% négatif (AMB-16) : atome désigné par un concept, mot non listé, atome d'un autre mot
+test(mot_restreint_absent_de_la_requete) :-
+    forall(member(Id-N, [anim-'99A(ANIMAL)', pers-'99A(PERSONNE)', pers-'99A(ORGANISME)', usyn-'99A(CREATURE)', deux-'99A(LICORNE)',
+                         libre-'99A(LION)', dlibre-'99A(DRAGON)']),
+           ( rfss_avec(Id, N, L), rfss_exiger(rfss_pas_aussi, L) )),
+    forall(( member(Id, [anim, libre]), rfss_sans(Id, '99A(LION)', L0) ), rfss_exiger(rfss_pas_aussi, L0)), !.
+% limite (AMB-16) : la même graphie dans une autre langue n'est pas le mot restreint
+test(restriction_d_une_autre_langue_pas_aussi_terme) :-
+    rfss_avec(langue, '99A(LION)', L), rfss_exiger(rfss_pas_aussi, L), !.
+% A5 avec une requête donnée : le mot restreint au fond d'une disjonction ; désigné par un concept, non
+test(aussi_terme_avec_une_requete_donnee) :-
+    rfss_docs([e], D), rfss_s("e", "en", "lion", "n", [110265070], S0), rfss_jsonl([S0], F),
+    rfss_jsonl([ _{notation: "99A(LICORNE)", langue: "en", requete: "ou([type(v(x), dragon), type(v(x), lion)])"},
+                 _{notation: "99A(LION)", langue: "en", requete: "type(v(x), 100007846)"} ], R),
+    rfss_outil(['e'-'99A(LICORNE)', 'e'-'99A(LION)'], D, ['--requetes', R, '--sens', F], S), rfss_lignes(S, Ls),
+    rfss_ligne_de(Ls, e, '99A(LICORNE)', L1), rfss_exiger(rfss_aussi, L1),
+    rfss_ligne_de(Ls, e, '99A(LION)', L2), rfss_etablie(L2), rfss_exiger(rfss_pas_aussi, L2), !.
 % AMB-12
 test(identifiant_de_sens_qui_est_un_atome) :-
     rfss_avec(uaat, '99A(CREATURE)', L1), rfss_non_satisfaite(L1), rfss_ne_signale_rien(L1),
@@ -915,25 +1069,29 @@ test(fichier_de_sens_vide) :-
     rfss_outil(Pa, D, [], S0), rfss_outil(Pa, D, ['--sens', F], S1),
     rfss_essentiels(S0, E), rfss_essentiels(S1, E), rfss_lignes(S1, Ls), forall(member(L, Ls), L.sens_restreints == []), !.
 
-% générateur : des sous-ensembles aléatoires des sens de lion, mêlés à un sens absent ; l'attendu vient de K:sous (groupe rfss_premisses)
+% générateur : un sous-ensemble aléatoire NON VIDE des sens de lion, mêlé à des sens absents (A3 : les tirages sans aucun sens présent sont
+% des refus, rfss_refus_sens:listes_aleatoires_sans_aucun_sens_present_refusees) ; l'attendu vient de K:sous (groupe rfss_premisses)
 rfss_attendu_sens('99A(ANIMAL)', S) :- memberchk(102129165, S).
 rfss_attendu_sens('99A(PERSONNE)', S) :- memberchk(110265070, S).
 rfss_attendu_sens('99A(ORGANISME)', S) :- once(( member(X, S), memberchk(X, [102129165, 110265070]) )).
 rfss_attendu_sens('99A(LION)', S) :- rfss_attendu_sens('99A(ORGANISME)', S).
+rfss_tirage(S, Absents) :-
+    random_permutation([102129165, 110265070], P), random_between(1, 2, K), length(Presents, K), append(Presents, _, P),
+    random_permutation([999999999, 100007846, 110737964], Q), random_between(0, 2, J), length(Absents, J), append(Absents, _, Q),
+    append(Presents, Absents, S0), random_permutation(S0, S).
 test(sous_ensembles_aleatoires, [true(Ecarts == [])]) :-
     rfss_semer,
-    findall(Id-S, ( between(1, 10, I), format(string(Id), "r~d", [I]),
-                    random_permutation([102129165, 110265070, 999999999], P), random_between(1, 3, K), length(S0, K),
-                    append(S0, _, P), S = S0 ), IdS),
-    findall(D-L, ( member(Id-S, IdS), D = _{id: Id, description: "A lion.", langue: "en"}, rfss_s(Id, "en", "lion", "n", S, L) ), DL),
+    findall(Id-S-A, ( between(1, 10, I), format(string(Id), "r~d", [I]), rfss_tirage(S, A) ), Tirages),
+    findall(D-L, ( member(Id-S-_, Tirages), D = _{id: Id, description: "A lion.", langue: "en"}, rfss_s(Id, "en", "lion", "n", S, L) ), DL),
     pairs_keys_values(DL, Docs, Lignes), rfss_jsonl(Lignes, F),
     Ns = ['99A(LION)', '99A(ANIMAL)', '99A(PERSONNE)', '99A(ORGANISME)'],
-    findall(A-N, ( member(Id-_, IdS), atom_string(A, Id), member(N, Ns) ), Paires),
+    findall(A-N, ( member(Id-_-_, Tirages), atom_string(A, Id), member(N, Ns) ), Paires),
     rfss_outil(Paires, Docs, ['--sens', F], Sortie), rfss_lignes(Sortie, Ls),
     length(Ls, 40),
     findall(e(Id, S, N),
-            ( member(Id-S, IdS), member(N, Ns),
-              \+ ( rfss_ligne_de(Ls, Id, N, L), ( rfss_attendu_sens(N, S) -> rfss_etablie(L) ; rfss_non_satisfaite(L) ) ) ),
+            ( member(Id-S-A, Tirages), member(N, Ns),
+              \+ ( rfss_ligne_de(Ls, Id, N, L), ( rfss_attendu_sens(N, S) -> rfss_etablie(L) ; rfss_non_satisfaite(L) ),
+                   ( A == [] -> rfss_ne_signale_rien(L) ; rfss_signale(L) ) ) ),
             Ecarts), !.
 
 % les trois substitutions ensemble : la restriction vaut aussi pour le graphe donné et la requête donnée
