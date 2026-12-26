@@ -2,15 +2,22 @@
 
 > **État au 26/12 : la règle du côté libellé est réfutée par sa mesure L1.** Le tirage comptait 200 fiches neuves,
 > annotées en double et à l'aveugle par modèle. Les deux annotateurs relèvent **112 erreurs strictes**, pour une limite
-> de 4. Le sens fixé est hors des sens admissibles dans 86 cas. La cause probable est le risque P_arbre (§ 1) :
+> de 4. Le sens fixé est hors des sens admissibles dans 86 cas selon l'annotateur 1 (83 selon l'annotateur 2, 81 selon
+> les deux). La population n'est pas celle du § 4 : l'amendement L1 (D2,
+> `/mnt/project-files/sens_arbre_2612/AMENDEMENT_L1_2612.md`) l'a remplacée, avant toute annotation, par les points
+> fixés qui ont **au moins deux sens** dans le K de production, sur toutes les notations (3 728 des 9 495 points fixés).
+> Les 112 sur 200 ne sont donc ni le taux d'erreur de tous les points fixés, ni celui de la famille F1. Le français
+> (23 classes, moins de 59) est descriptif. Limites : gloses anglaises pour les fiches françaises ; convention choisie
+> par les annotateurs pour les verbes. La cause probable est le risque P_arbre (§ 1) :
 > le voisinage de WordNet relie des sens sans rapport avec la notation, comme dans l'échec « hierarchie ».
 > Aucune fixation n'est employée. Le côté texte (§ 7) repose sur la même machine : il n'est pas implémenté en l'état,
 > pas plus que l'option `sens_restreints` du noyau. Le résultat est archivé dans
-> `/mnt/project-files/sens_arbre_2612/RESULTAT_L1.md`. Le code de la ressource reste sur la branche comme
-> infrastructure non branchée.
+> `/mnt/project-files/sens_arbre_2612/RESULTAT_L1.md`. Le code de la ressource et ses tests restent sur la branche
+> non fusionnée `claude/sens-libelle-arbre` (tête 11abf30b), absente de main, comme infrastructure non branchée.
 
-**Statut.** Spécification, écrite par l'architecte formel. Rien n'est implémenté ni branché. Le côté libellé ne change
-ni le noyau, ni le vérificateur, ni l'oracle, ni l'interpréteur de référence ; le côté texte demande **un point du noyau**
+**Statut.** Spécification, écrite par l'architecte formel. Rien n'est branché ni fusionné : le côté libellé est
+implémenté, avec ses tests, sur la branche non fusionnée `claude/sens-libelle-arbre` (tête 11abf30b), absente de main ;
+le côté texte n'est pas implémenté. Le côté libellé ne change ni le noyau, ni le vérificateur, ni l'oracle, ni l'interpréteur de référence ; le côté texte demande **un point du noyau**
 (§ 7.6), le vérificateur restant inchangé. **Origine.** La PR #137 (`docs/mesures/REJEU_B2_LESK_2512.md`,
 § 5, branche `claude/rejeu-lesk-resultat`) montre que, dans une `couverture`, le sens du mot du libellé n'est pas fixé,
 si bien que tout sens du texte convient. *Révision 0.2 (26/12), après la revue indépendante de la PR #137* : les
@@ -24,7 +31,8 @@ du même document (§ 4.9.2), repris tel quel.
 ## 1. En quoi cette voie diffère de C-trad
 
 **La cause de l'échec.** C-trad supposait qu'un mot et sa traduction désignent le même synset : 32 retraits faux sur
-200 (§ 8.1). Dans 4 cas, ⊥ avait été retiré alors que l'inventaire français n'avait pas le bon sens ; dans 28, le sens
+200 (`docs/ETAPE2_SENS_LIBELLES.md`, § 8.1). Dans 4 cas, ⊥ avait été retiré alors que l'inventaire français n'avait
+pas le bon sens ; dans 28, le sens
 retiré était **voisin** d'un sens gardé (hyponyme 17, hyperonyme 5, taxon 3, sœur 2, autre 1). La prémisse était fausse
 de façon **systématique** : une traduction tombe souvent à un niveau voisin.
 
@@ -146,12 +154,21 @@ mesure d'arrêt (`etape2_mesure_2412/`) ; des sondes et du BCE-Δ ; et celles vu
 41A7634, 33A71 (fr) ; 41A7633, 49C17, 31A2211, 45B4, 45C1, 49D124, 41D268, 31B62350, 41A32, 46C24111 (en).
 
 **Côté libellé (décisif).** Population : les points où H_b vaut, dans les couples de
-`cloture_2612/famille_2612/F1_SENS_A_FIXER.tsv` (1 295) ; unité, la classe de décision du § 8 (langue, lemme, s\*, sorte
+`cloture_2612/famille_2612/F1_SENS_A_FIXER.tsv` (1 295) ; unité, la classe de décision de `docs/ETAPE2_SENS_LIBELLES.md`, § 8
+(langue, lemme, s\*, sorte
 du témoin déterminant). Tirage déterministe, graine écrite avant le calcul des hypothèses, 100 classes par langue (une
 strate trop petite est complétée par l'autre). Deux annotateurs (des modèles) à l'aveugle, un arbitre sur les
 désaccords ; chacun voit le libellé, ses ancêtres, ses sœurs, l'occurrence marquée et tout l'inventaire glosé dans un
 ordre aléatoire, jamais s\* ni les témoins, et rend J (« aucun » admis). **Erreur stricte : J ⊄ {s\*, ⊥}**, un sens
 admissible exclu (Q-E). L'erreur indulgente (s\* ∉ J) est publiée en complément.
+
+*Amendé le 26/12, avant toute annotation (amendement L1, D2).* La population mesurée n'est pas celle ci-dessus : ce
+sont les points fixés qui ont **au moins deux sens** dans V_K, les sens du K de production, sur **toutes** les
+notations, avec les mêmes exclusions, soit 3 728 des 9 495 points fixés. Le tirage visait 100 classes par langue
+(graine 20261230) ; il n'y avait que 23 classes françaises, et l'anglais a complété (177 en, 23 fr). Un point à un seul
+sens ne peut pas donner d'erreur stricte : le résultat L1 ne vaut ni pour tous les points fixés, ni pour la famille F1.
+Avec 23 classes, moins de 59, le français est descriptif. Les fiches françaises portent les gloses anglaises de
+WordNet ; pour les verbes face à des sens nominaux, les annotateurs ont choisi seuls une convention.
 
 **Côté codage.** Population : les codes jugés de l'étape 0, hors des 160, dont la requête a un point H_b. Faux évités :
 les faux `contraire` ; justes perdus : les justes `contraire` ; par langue et par type de preuve (`couverture`,
@@ -168,7 +185,7 @@ codes jugés à l'aveugle.
 |---|---|
 | L1, libellé, décisif | au plus 4 erreurs strictes sur 200 (borne inférieure unilatérale de Clopper-Pearson à 95 % ≥ 0,95 : niveau A, inchangé, Q-G) ; moins de 200 classes : recensement au même niveau ; moins de 59 : pas de qualification ; échec : arrêt, correction par principe, tirage neuf |
 | L2, libellé, descriptif | par langue, par sorte de témoin, par division de premier niveau ; part des couples de F1 qui reçoivent une H_b, pondérée par leurs codes |
-| C1, codage (au moins 60 justes) | justes `contraire` ≤ 5 % et borne supérieure unilatérale à 95 % ≤ 10 % (au plus 2 sur 60) ; écart faux − justes `contraire` ≥ 20 points, borne inférieure bootstrap par document > 10 points (méthode de la préinscription du 26/12) |
+| C1, codage (au moins 60 justes) | justes `contraire` ≤ 5 % et borne supérieure unilatérale à 95 % ≤ 10 % (au plus 1 sur 60) ; écart faux − justes `contraire` ≥ 20 points, borne inférieure bootstrap par document > 10 points (méthode de la préinscription du 26/12) |
 
 ## 5. Les décisions de la propriétaire
 
@@ -185,7 +202,9 @@ codes jugés à l'aveugle.
 **(A)** Rien en V1 : H_b reste une hypothèse. **(B)** Une mesure qualifiée au niveau A, par jugements de modèle, sur un
 tirage aveugle de la branche. **(C)** Une contre-annotation humaine (`docs/QUALIFICATION_HUMAINE.md`). Sous (B) ou (C),
 H_b devient certaine dans sa branche, sans donner aucun code `etabli` tant que l'inventaire du libellé n'est pas clos
-dans un périmètre explicite et évalué indépendamment (CLO-26, qui tranche Q-C′) ; aucune clôture n'est déclarée au
+dans un périmètre explicite et évalué indépendamment (CLO-26 ; Q-C′ n'est pas au registre : qu'elle
+soit tranchée par CLO-26 est une lecture du registre, déclarée et à confirmer par la propriétaire,
+`docs/ETAPE2_SENS_LIBELLES.md`, § 10.2, branche `claude/etape2-sens-libelles`) ; aucune clôture n'est déclarée au
 26/12.
 
 Ne relèvent pas de la propriétaire : les seuils du § 4 (orchestrateur) et le dénombrement préalable du côté codage.
@@ -338,7 +357,8 @@ ignorée), le contexte est borné par la syntaxe, T3 ôte les sommets, T4 fixe l
 
 ### 7.5 La mesure, critère à confirmer par l'orchestrateur avant toute mesure
 
-- **Corpus.** Les textes libres de `/mnt/project-files/corpus_dev_campagne_b/LISEZMOI.md` (896 fr, 1 663 en), lus dans
+- **Corpus.** Les textes libres de `/mnt/project-files/corpus_dev_campagne_b/LISEZMOI.md` (696 fr et 1 263 en libres
+  au 26/12 à 6 h UTC, d'après ce fichier ; le compte se refait dans la liste au moment du tirage), lus dans
   un ordre tiré par une graine déclarée avant tout calcul de H_t ; dans chacun, une occurrence fixée à au moins deux
   sens dans le K de production (amendement L1, D2), d'une classe (langue, lemme, s\*) neuve ; arrêt à 100 par langue ou
   à un plafond (proposé : 300 textes fr, 600 en). **Tout texte lu est inscrit** dans `TEXTES_CONSOMMES.tsv`, dans le
@@ -358,7 +378,8 @@ ignorée), le contexte est borné par la syntaxe, T3 ôte les sommets, T4 fixe l
 ### 7.6 La réalisation, et le point du noyau
 
 - **Un module pur** (Prolog), nom proposé `oedipamaas/typage/sens_texte.pl` : il construit Ctx_r(o) depuis le graphe et
-  réutilise `typage_sens_arbre:fixer/5` et `typage_voisinage`, en ajoutant à `sorte_connue/1` les sortes `coref`,
+  réutilise `typage_sens_arbre:fixer/5` et `typage_voisinage` (absents de main : ils sont sur la branche non fusionnée
+  `claude/sens-libelle-arbre`, tête 11abf30b), en ajoutant à `sorte_connue/1` les sortes `coref`,
   `relation(Rel)`, `evenement(V)` (hors du noyau). Un vérificateur pur refait T1 à T4 sur le graphe et K ; l'absence de
   relation se recalcule, elle n'est pas citée.
 - **Une ressource par document**, `hypotheses_texte(Version, [ht(O, W, S*, Temoins)])`, calculée une fois, après le
