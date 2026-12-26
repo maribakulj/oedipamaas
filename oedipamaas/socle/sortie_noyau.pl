@@ -239,6 +239,10 @@ verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
 % un_code/9 : le code du protocole : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code, avec son rang : 1.7) et
 % appui_lexical et rang (1.7) de chaque preuve ; avec la source des témoins (1.9), temoins, type_preuve et sans_lien_lexical de chaque
 % preuve et usage.sans_lien_lexical : rien d'autre ne change (USAGES_SORTIE § 1)
+% un_code/8 : la même sans source de témoins (comme codes_vers_json/5) : la forme d'avant la 1.9, sans temoins ni sans_lien_lexical
+un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
+    un_code(Langue, Reg, DocComplet, K, Kversion, Usage, sans_temoins, Code, J).
+
 un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Code, J) :-
     un_code_1_1(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J0),
     Code = code(_, St, Det, _),
