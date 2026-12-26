@@ -239,15 +239,20 @@ k_definit_les_rangs(K) :-
     predicate_property(K:rang_relation(_, _), defined),
     \+ rangs_herites(K).
 rangs_herites(K) :-
-    predicate_property(K:rang_relation(_, _), implementation_module(Impl)),
-    member(M, [user, system]), M \== K,
-    predicate_property(M:rang_relation(_, _), defined),
-    predicate_property(M:rang_relation(_, _), implementation_module(Impl)), !.
+    herite_de_user_ou_system(K, rang_relation(_, _)).
+
+% Héritage de `user` ou de `system` : la règle de C_E, alias_refutes:herite_de_user_ou_system/2 (une seule copie). Un prédicat
+% que K définit lui-même, ou qu'il importe d'un autre module, est celui de K, même si `user` l'importe depuis K (use_module de
+% connaissances_k sans liste vide) ; avant cette règle, ce K était pris pour un héritier et la sortie disait "sans_objet" et
+% "absents" sans erreur. Limite (celle de C_E) : un K qui importerait EXPLICITEMENT un prédicat que `user` importe aussi, du même
+% module, est tenu pour héritier ; aucun K passé à la sortie ne le fait.
+herite_de_user_ou_system(K, H) :-
+    alias_refutes:herite_de_user_ou_system(K, H), !.
 
 % second_rang(+K, -Valeur) (protocole 1.8) : ce que la sortie d'une passe unique dit du second rang, d'après les termes
-% regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle 0.2 et cache, ou règle 0.2 sans terme
-% pivot_rang_2 (K construit avant ce terme : le second rang y est caché ; Révision 9 ter) -> "non_calcule" (mode opérationnel) ;
-% règle 0.2 et visible_marque -> "passage_unique" ; une autre règle (0.1, qui écrit aussi pivot_rang_2(cache) : tous les sens y
+% regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé (K:manifeste/1). Règle à deux rangs (0.2 ou 0.2.2) et cache, ou
+% sans terme pivot_rang_2 (K construit avant ce terme : le second rang y est caché ; Révision 9 ter) -> "non_calcule" (mode
+% opérationnel) ; règle à deux rangs et visible_marque -> "passage_unique" ; une autre règle (0.1, qui écrit aussi pivot_rang_2(cache) : tous les sens y
 % sont visibles), pas de terme de règle, un K sans manifeste (adaptateur historique) ou K == none -> "sans_objet".
 % Aucun repli : une valeur inconnue d'un des deux termes, ou un terme répété, est une erreur. "calcule" et "interrompu" ne sont
 % écrits que par la fusion des deux passes (fusion_rangs.pl).
@@ -257,7 +262,8 @@ second_rang(K, Valeur) :-
     ->  K:manifeste(Manifeste),
         must_be(list, Manifeste),
         % les valeurs connues sont celles du constructeur (k/transformer.pl), que le chemin de la commande ne charge pas
-        terme_du_pivot(Manifeste, regle_pivot_dbnary, [pivot_traduction_anglaise_0_1, pivot_sens_a_sens_0_2], Regle),
+        terme_du_pivot(Manifeste, regle_pivot_dbnary,
+                       [pivot_traduction_anglaise_0_1, pivot_sens_a_sens_0_2, pivot_sens_a_sens_0_2_2], Regle),
         terme_du_pivot(Manifeste, pivot_rang_2, [cache, visible_marque], Rang2),
         second_rang_des_termes(Regle, Rang2, Valeur)
     ;   Valeur = "sans_objet"
@@ -271,20 +277,20 @@ terme_du_pivot(Manifeste, Nom, Connues, Valeur) :-
     ;   atom_concat(Nom, '_du_manifeste', Domaine), domain_error(Domaine, Xs)
     ).
 second_rang_des_termes(Regle, Rang2, Valeur) :-
-    (   Regle == pivot_sens_a_sens_0_2, memberchk(Rang2, [cache, absent]) -> Valeur = "non_calcule"
-    ;   Regle == pivot_sens_a_sens_0_2, Rang2 == visible_marque -> Valeur = "passage_unique"
+    (   regle_a_deux_rangs(Regle), memberchk(Rang2, [cache, absent]) -> Valeur = "non_calcule"
+    ;   regle_a_deux_rangs(Regle), Rang2 == visible_marque -> Valeur = "passage_unique"
     ;   Valeur = "sans_objet"
     ).
+% les règles du pivot dont le K garde un second rang (docs/PIVOT_SENS_A_SENS.md, précision 0.2.2)
+regle_a_deux_rangs(pivot_sens_a_sens_0_2).
+regle_a_deux_rangs(pivot_sens_a_sens_0_2_2).
 % comme pour rang_relation/2 : un prédicat hérité de `user` ou de `system` n'est pas celui de K
 k_definit_le_manifeste(K) :-
     K \== none,
     predicate_property(K:manifeste(_), defined),
     \+ manifeste_herite(K).
 manifeste_herite(K) :-
-    predicate_property(K:manifeste(_), implementation_module(Impl)),
-    member(M, [user, system]), M \== K,
-    predicate_property(M:manifeste(_), defined),
-    predicate_property(M:manifeste(_), implementation_module(Impl)), !.
+    herite_de_user_ou_system(K, manifeste(_)).
 
 % A1 : rang_d_une_preuve(+K, +Preuve, -Rang) : 2 si au moins une hypothèse de la preuve (les siennes, pas celles du code) porte sur un
 % fait de rang 2 ; 1 sinon. Le rang est celui du fait (docs/PIVOT_SENS_A_SENS.md, § 3 bis), lu dans la provenance prov_k(L, _) de son
