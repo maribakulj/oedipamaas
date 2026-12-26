@@ -2,7 +2,13 @@
     leur contexte dans l'arbre (ascendants, en-tête classifieur, sœurs), l'identité de l'en-tête recopié (P_pref, forme
     stricte) et les lectures admissibles (docs/ETAPE2_SENS_LIBELLES.md, § 4.8 et § 4.9.6). Il réemploie les prédicats de
     l'étape 2 (typage_adaptateur_iconclass, typage_composes, typage_mot_retenu, typage_k_sans_casse,
-    adaptateur_historique) ; il n'en modifie aucun. Suppose la base chargée (charger_base_arbre/1).
+    adaptateur_historique) et l'interface de K (k/connaissances_k) ; il ne change le comportement d'aucun. Suppose la base
+    chargée et le K déclaré (charger_base_arbre/2, ou declarer_k/1).
+
+    V_K (amendement L1_2612, D1 et D4) : les sens/4 du K déclaré. K en donne trois sortes, gardées toutes : un synset (entier) ;
+    un sens ouvert qui est un synset de WordNet (ouvert('wn30:…'), lu comme ce synset) ; un nœud qui n'en est aucun (concept
+    AAT, entrée DBnary sans concept), que N ne relie pas. Aucune correspondance AAT vers WordNet n'est déclarée : le K de
+    production n'en contient aucune (ses alignements ne partent que de WOLF et de DBnary).
 
     Choix d'implémentation, tous du côté de l'abstention :
       - le point d'un jeton est nominal si sa catégorie lue est NOUN, ou PROPN écrit en minuscules (les noms propres sont
@@ -17,7 +23,11 @@
         pas, donc aucune fixation (« un point composé ne reçoit jamais de retrait », § 4.8) ; au contexte, les lectures
         d'un jeton comprennent les inventaires nominaux des composés qui le contiennent.
 
-    charger_base_arbre(+Base)
+    charger_base_arbre(+Base, +K)      K : voir declarer_k/1
+    declarer_k(+K)                     K = compile(Dossier) (le K de production, chargé par connaissances_k, mode complet) |
+                                       module(M) (M:sens/4 et M:fondement/2, énumérable : les tests) | historique
+                                       (adaptateur_historique et typage_k_sans_casse, sur la base synthétique) ; sans
+                                       déclaration, toute lecture d'inventaire lève une erreur
     indexer_sens_arbre                 index et mémoïsations, sur la base déjà chargée (les tests l'appellent seuls)
     preparer_parentheses(+Notations)   analyses (UDPipe) des parenthèses de toutes les notations citées, deux langues
     voisins_de_l_arbre(+N, -Ns)        N, ses ancêtres et ses sœurs : les notations que le calcul de N lit
@@ -25,13 +35,18 @@
     points_de(+N, +L, -Points)         les points nominaux de N qui ne sont pas la recopie d'un autre
     copies_de(+N, +L, -Copies)         meme_point(PCopie, POrigine)
     calculer_point(+P, -Fait)          Fait = point_arbre(P, Mot, Inventaire, Etat, Hyp) ; Etat = fixe(S) |
-                                       echec(Conds, Raison) ; Hyp = aucune | l'hypothèse citée (H_b, ⊥ gardé)
+                                       echec(Conds, Raison) ; Hyp = aucune | l'hypothèse citée (H_b, ⊥ gardé) ; les sens
+                                       sont les nœuds de K. Quand un sens non reliable empêche la fixation :
+                                       echec([f1], sens_non_reliable(Noeuds, Diag)), Diag = seul_obstacle (les autres sens
+                                       seraient fixés) | autre_echec(Conds) : un diagnostic, jamais une décision
+    sorte_de_noeud(+N, -Sorte)         synset | ouvert_wordnet | aat | aat_ouvert | dbnary_ouvert
     marquage_du_point(+P, -M)          M = marque(Texte, D, E) : le texte (partie du libellé ou parenthèse) qui porte le
                                        point, et sa place (caractères, de D inclus à E exclu)
     version_sens_arbre(-V)  */
 :- module(typage_sens_arbre_iconclass,
-          [ charger_base_arbre/1, indexer_sens_arbre/0, preparer_parentheses/1, voisins_de_l_arbre/2, cibles/4, points_de/3, copies_de/3,
-            calculer_point/2, marquage_du_point/2, version_sens_arbre/1, liste_manques/1 ]).
+          [ charger_base_arbre/2, declarer_k/1, indexer_sens_arbre/0, preparer_parentheses/1, voisins_de_l_arbre/2, cibles/4,
+            points_de/3, copies_de/3, calculer_point/2, marquage_du_point/2, sorte_de_noeud/2, version_sens_arbre/1,
+            liste_manques/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -48,17 +63,20 @@
 :- use_module(mot_retenu).
 :- use_module(k_sans_casse, []).
 :- use_module('../k/adaptateur_historique', []).
+:- use_module('../k/connaissances_k', []).
+:- use_module('../k/commun_k', [noeud_wn/2]).
 :- use_module('../socle/arbre', []).
 :- use_module('../socle/udpipe', []).
 :- use_module('../socle/oedipamaas', []).
 
 % mémoïsation (la clé la plus sélective en premier argument, pour l'indexation)
-:- dynamic par_/3, ana_/3, inv_/5, manque_/2, chaine_/2, lemme_/4.
+:- dynamic par_/3, ana_/3, inv_/5, manque_/2, chaine_/2, lemme_/4, k_declare/1.
 
-version_sens_arbre(v(1, P, note('docs/SENS_LIBELLE_PAR_L_ARBRE.md', '0.2'))) :- typage_voisinage:parametres(P).
+version_sens_arbre(v(2, P, note('docs/SENS_LIBELLE_PAR_L_ARBRE.md', '0.2'), amendement('AMENDEMENT_L1_2612'))) :-
+    typage_voisinage:parametres(P).
 
-charger_base_arbre(Base) :-
-    must_be(atom, Base),
+charger_base_arbre(Base, K) :-
+    must_be(atom, Base), must_be(nonvar, K),
     forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf', 'libelles_lus.pl', 'definitions_index.pl']),
            ( directory_file_path(Base, F, C), ( exists_file(C) -> true ; existence_error(file, C) ) )),
     adaptateur_historique:options_actives(Os),
@@ -68,12 +86,40 @@ charger_base_arbre(Base) :-
     directory_file_path(Base, 'ressources.qlf', Res), load_files(Res, [redefine_module(true)]),
     directory_file_path(Base, libelles_lus, Lus), load_files(Lus, []),
     directory_file_path(Base, definitions_index, Defs), load_files(Defs, []),
+    declarer_k(K),
     indexer_sens_arbre.
+
+% le K dont les sens/4 sont V_K. Le changer oublie les inventaires mémorisés
+declarer_k(K) :-
+    must_be(nonvar, K),
+    controler_k(K),
+    retractall(k_declare(_)), assertz(k_declare(K)),
+    retractall(ana_(_, _, _)), retractall(inv_(_, _, _, _, _)), retractall(manque_(_, _)).
+
+controler_k(historique) :- !.
+controler_k(module(M)) :- !, must_be(atom, M).
+controler_k(compile(Dossier)) :- !,
+    must_be(atom, Dossier),
+    connaissances_k:charger(Dossier),
+    connaissances_k:mode(Mode),
+    ( Mode == complet -> true ; domain_error(k_en_mode_complet, Mode) ).
+controler_k(K) :- domain_error(k_des_inventaires, K).
+
+le_k(K) :- ( k_declare(K0) -> K = K0 ; existence_error(k_des_inventaires, declarer_k/1) ).
+
+% les clés de K, pour proposer les composés que WordNet et WOLF ne portent pas. connaissances_k n'exporte pas
+% l'énumération de ses clés : ses faits de sens sont lus, rien n'y est écrit
+cles_de_k(compile(_), L, Cles) :- findall(C, connaissances_k:n_sens(L, _, C, _), Cles).
+cles_de_k(module(M), L, Cles) :- findall(W, M:sens(L, _, W, _), Cles).
+cles_de_k(historique, _, []).
 
 % les index sur la base chargée, et l'oubli des mémoïsations
 indexer_sens_arbre :-
+    le_k(K),
     typage_k_sans_casse:indexer,
-    typage_composes:indexer,
+    cles_de_k(K, en, En), cles_de_k(K, fr, Fr),
+    ( K \== historique, ( En == [] ; Fr == [] ) -> domain_error(ensemble_non_vide, cles_de_k) ; true ),
+    typage_composes:indexer_avec(En, Fr),
     typage_voisinage:indexer(wordnet),
     retractall(par_(_, _, _)), retractall(ana_(_, _, _)), retractall(inv_(_, _, _, _, _)), retractall(manque_(_, _)),
     retractall(chaine_(_, _)), retractall(lemme_(_, _, _, _)).
@@ -178,18 +224,57 @@ exceptions(Forme, Bases) :-
     findall(B, ( member(Cat, [n, v, a, r]), ( G = Mot ; typage_mot_retenu:graphie(Mot, G) ), wordnet:exc(Cat, G, B) ), Bs),
     sort(Bs, Bases).
 
-% les sens d'un mot sous une catégorie, à casse exacte et sans casse
+% les sens d'un mot sous une catégorie, sous leur forme interne (typage_sens_arbre). K historique : à casse exacte et sans
+% casse ; les autres K calculent eux-mêmes leur clé, sans casse
 sens_de(Mode, L, Cat, W, S) :-
     (   inv_(W, Mode, L, Cat, S0) -> S = S0
-    ;   mode_k(Mode, K), findall(X, K:sens(L, Cat, W, X), Xs), sort(Xs, S), assertz(inv_(W, Mode, L, Cat, S)) ).
+    ;   mode_k(Mode, K), findall(I, ( K:sens(L, Cat, W, X), interne(Cat, X, I) ), Is), sort(Is, S),
+        assertz(inv_(W, Mode, L, Cat, S)) ).
+
+modes(Modes) :- le_k(K), modes_de(K, Modes).
+modes_de(historique, [exacte, sans]).
+modes_de(module(_), [k]).
+modes_de(compile(_), [k]).
+
 mode_k(exacte, adaptateur_historique).
 mode_k(sans, typage_k_sans_casse).
+mode_k(k, M) :- le_k(K), ( K = module(M) -> true ; K = compile(_) -> M = connaissances_k ).
+
+% un nœud de K sous la catégorie Cat -> le sens de typage_sens_arbre
+interne(Cat, X, I) :-
+    (   integer(X) -> I = X
+    ;   X = ouvert(Id), noeud_wn(Id, S)
+    ->  ( code_de_categorie(Cat, C), S // 100000000 =:= C -> I = ouvert_wn(S, X)
+        ; domain_error(sens_ouvert_de_la_categorie, Cat-X) )
+    ;   I = hors_wn(Cat, X) ).
+
+code_de_categorie(n, 1).
+code_de_categorie(v, 2).
+code_de_categorie(a, 3).
+
+noeud_de(S, S) :- integer(S), !.
+noeud_de(ouvert_wn(_, N), N) :- !.
+noeud_de(hors_wn(_, N), N) :- !.
+
+nominal_de_k(S) :- integer(S), !, S // 100000000 =:= 1.
+nominal_de_k(ouvert_wn(S, _)) :- !, S // 100000000 =:= 1.
+nominal_de_k(hors_wn(n, _)).
+
+sorte_de_noeud(N, Sorte) :-
+    (   integer(N) -> Sorte = synset
+    ;   N = ouvert(Id), noeud_wn(Id, _) -> Sorte = ouvert_wordnet
+    ;   N = ouvert(Id), atom(Id), atom_concat('aat:', _, Id) -> Sorte = aat_ouvert
+    ;   N = ouvert(Id), atom(Id), atom_concat('http://kaiko.getalp.org/dbnary/', _, Id) -> Sorte = dbnary_ouvert
+    ;   atom(N), atom_concat('aat:', _, N) -> Sorte = aat
+    ;   domain_error(noeud_de_k, N) ).
 
 % Lectures : les inventaires nominaux distincts non vides ; à défaut, ceux d'une autre catégorie (F4) ; à défaut, [[]]
 lectures_d_un_mot(L, Variantes, Lectures, Sources) :-
-    findall(src(Mode, W, A, S), ( member(W-A, Variantes), mode_k(Mode, _), sens_de(Mode, L, n, W, S), S \== [] ), Sources),
+    modes(Modes),
+    findall(src(Mode, W, A, S), ( member(W-A, Variantes), member(Mode, Modes), sens_de(Mode, L, n, W, S), S \== [] ), Sources),
     (   Sources == []
-    ->  findall(S, ( member(W-_, Variantes), member(Cat, [v, a, r]), mode_k(Mode, _), sens_de(Mode, L, Cat, W, S), S \== [] ), Ss0),
+    ->  findall(S, ( member(W-_, Variantes), member(Cat, [v, a, r]), member(Mode, Modes), sens_de(Mode, L, Cat, W, S),
+                     S \== [] ), Ss0),
         sort(Ss0, Ss),
         ( Ss == [] -> Lectures = [[]] ; Lectures = Ss )
     ;   findall(S, member(src(_, _, _, S), Sources), Ss0), sort(Ss0, Ss),
@@ -214,8 +299,9 @@ compose_de_la_suite(L, G, Lieu, Jetons, Refs, Comp) :-
     maplist({Jetons}/[x(I, P, _, _), Mots]>>memberchk(j(P, I, x(I, P, _, _), Mots), Jetons), Refs, Listes),
     findall(M, ( maplist([Ms, X]>>member(X, Ms), Listes, Xs), member(Sep, [' ', '-', '']),
                  atomic_list_concat(Xs, Sep, M) ), M0), sort(M0, Mots),
+    modes(Modes),
     findall(src(Mode, W, sure, S)-Autres,
-            ( member(W, Mots), mode_k(Mode, _), sens_de(Mode, L, n, W, S),
+            ( member(W, Mots), member(Mode, Modes), sens_de(Mode, L, n, W, S),
               ( S \== [] -> Autres = non
               ; member(Cat, [v, a, r]), sens_de(Mode, L, Cat, W, SA), SA \== [] -> Autres = oui ; fail ) ),
             Paires),
@@ -335,14 +421,35 @@ calculer_point(P, point_arbre(P, W, Inventaire, Etat, Hyp)) :-
     ;   existence_error(point, P) ),
     O = occ(G, Lieu, D, E, _, W, _, Lectures0, Sources),
     (   absorbe(Comps, G, Lieu, D, E) -> Lectures = [absente|Lectures0] ; Lectures = Lectures0 ),
-    append(Lectures0, Senses), include([S]>>(S // 100000000 =:= 1), Senses, Noms), sort(Noms, Inventaire),
+    append(Lectures0, Senses), include(nominal_de_k, Senses, Noms0), sort(Noms0, Noms),
+    maplist(noeud_de, Noms, Inv0), sort(Inv0, Inventaire),
     origine(N, L, O, Zone),
     contexte(N, L, G, Lieu, D, Zone, Nets, Contexte, Temoignables),
-    fixer(v(typage_voisinage:soutenus, typage_voisinage:voisin, typage_voisinage:sommet), n, Lectures, Contexte, R),
+    voisinage(V),
+    fixer(V, n, Lectures, Contexte, R),
     (   R = fixe(S, Temoins, Determinant)
-    ->  Etat = fixe(S),
-        hypothese(P, L, N, Inventaire, Sources, S, Temoins, Determinant, Temoignables, Hyp)
-    ;   R = echec(Conds, Raison), Etat = echec(Conds, Raison), Hyp = aucune ).
+    ->  noeud_de(S, SN), Etat = fixe(SN),
+        hypothese(P, L, N, Noms, Sources, S, Temoins, Determinant, Temoignables, Hyp)
+    ;   R = echec(Conds, Raison0), raison_de_k(Raison0, Lectures, Contexte, Raison),
+        Etat = echec(Conds, Raison), Hyp = aucune ).
+
+voisinage(v(typage_voisinage:soutenus, typage_voisinage:voisin, typage_voisinage:sommet)).
+
+% la raison, en nœuds de K ; pour les sens non reliables, le diagnostic : ce que donneraient les autres sens seuls. Une
+% lecture que ce retrait vide disparaît ; une lecture déjà vide reste
+raison_de_k(sens_non_reliable(NR), Lectures, Contexte, sens_non_reliable(Noeuds, Diag)) :- !,
+    maplist(noeud_de, NR, Noeuds0), sort(Noeuds0, Noeuds),
+    convlist(sans_les_sens(NR), Lectures, Autres0), sort(Autres0, Autres),
+    (   Autres == [] -> Diag = autre_echec([f1])
+    ;   voisinage(V), fixer(V, n, Autres, Contexte, R),
+        ( R = fixe(_, _, _) -> Diag = seul_obstacle ; R = echec(Conds, _), Diag = autre_echec(Conds) ) ).
+raison_de_k(plusieurs_sens(Ss), _, _, plusieurs_sens(Ns)) :- !, maplist(noeud_de, Ss, Ns0), sort(Ns0, Ns).
+raison_de_k(voisins_du_sens(S, Vs), _, _, voisins_du_sens(SN, Ns)) :- !,
+    noeud_de(S, SN), maplist(noeud_de, Vs, Ns0), sort(Ns0, Ns).
+raison_de_k(Raison, _, _, Raison) :- atom(Raison).
+
+sans_les_sens(_, absente, absente) :- !.
+sans_les_sens(NR, L, R) :- ord_subtract(L, NR, R), ( R == [] -> L == [] ; true ).
 
 marquage_du_point(p(N, L, Nom), marque(Texte, D, E)) :-
     ana(N, L, ana(Nets, Occs, _)),
@@ -442,19 +549,27 @@ dans_l_entete(_, _, G, part(R), D, Nets, G, part(R), Ec) :-
 hypothese(P, L, N, Inventaire, Sources, S, Temoins, c(So, Src), Temoignables, Hyp) :-
     branche(N, B), version_sens_arbre(V),
     premisses_de(L, Inventaire, Sources, P1),
-    findall(Pr, ( member(temoin(_, Sr, T), Temoins), memberchk(Sr-Srcs, Temoignables), premisses_de(L, [T], Srcs, Prs),
-                  member(Pr, Prs) ), P2),
-    findall(Pr, ( member(temoin(_, Sr, T), Temoins), Sr = point(_, composes(_, _, _)), Pr = compose(Sr, T) ), P3),
+    findall(Sr-T, member(temoin(_, Sr, T), Temoins), SrTs),
+    maplist(premisses_du_temoin(L, Temoignables), SrTs, P2s), append(P2s, P2),
+    findall(compose(Sr, TN), ( member(Sr-T, SrTs), Sr = point(_, composes(_, _, _)), noeud_de(T, TN) ), P3),
     append([P1, P2, P3], P0), sort(P0, Premisses),
+    noeud_de(S, SN),
+    findall(temoin(So1, Sr1, TN1), ( member(temoin(So1, Sr1, T1), Temoins), noeud_de(T1, TN1) ), TemoinsK),
     Hyp = hyp(connaissance_non_attestee,
-              connaissance(sens_par_arbre(P, S, temoins(Temoins, determinant(So, Src)), B, V), prov(arbre, Premisses),
+              connaissance(sens_par_arbre(P, SN, temoins(TemoinsK, determinant(So, Src)), B, V), prov(arbre, Premisses),
                            conditions(L, branche(B)))).
 
-premisses_de(L, Senses, Sources, Prs) :-
-    findall(sens(L, n, W, S)-F,
-            ( member(S, Senses), once(( member(src(Mode, W, _, Ss), Sources), ord_memberchk(S, Ss) )),
-              mode_k(Mode, K), once(K:fondement(sens(L, n, W, S), F)) ),
-            Prs).
+premisses_du_temoin(L, Temoignables, Sr-T, Prs) :-
+    ( memberchk(Sr-Srcs, Temoignables) -> true ; Sr = point(_, composes(_, _, _)) -> Srcs = [] ; existence_error(sources, Sr) ),
+    ( Srcs == [] -> Prs = [] ; premisses_de(L, [T], Srcs, Prs) ).
+
+% le fait sens/4 de chaque sens, et son fondement ; un sens sans source ou sans fondement est une erreur
+premisses_de(L, Senses, Sources, Prs) :- maplist(premisse(L, Sources), Senses, Prs).
+
+premisse(L, Sources, S, sens(L, n, W, N)-F) :-
+    (   member(src(Mode, W, _, Ss), Sources), ord_memberchk(S, Ss) -> true ; existence_error(source_du_sens, S) ),
+    mode_k(Mode, K), noeud_de(S, N),
+    (   K:fondement(sens(L, n, W, N), F) -> true ; existence_error(fondement, sens(L, n, W, N)) ).
 
 % la branche : la division de deux caractères qui contient N (§ 2.3)
 branche(N, B) :- ( sub_atom(N, 0, 2, _, B) -> true ; B = N ).

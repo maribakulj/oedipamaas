@@ -159,6 +159,7 @@ base_jouet(Hyps) :- base_jouet_avec([], Hyps).
 base_jouet_avec(Opts, Hyps) :-
     aide_typage_base:installer_base([sans_francais|Opts]),
     forall(member(S-P, Hyps), assertz(wordnet:hyp(S, P))),
+    typage_sens_arbre_iconclass:declarer_k(historique),
     typage_sens_arbre_iconclass:indexer_sens_arbre,
     typage_sens_arbre_iconclass:preparer_parentheses(['9', '91', '91A', '91A(...)', '91A(CRANE)']).
 
@@ -201,6 +202,143 @@ test(mot_compose_jamais_un_point, [setup(base_jouet([])), C == [echec([f1], poin
     typage_sens_arbre_iconclass:cibles('91A(CRANE)', en, 'birds of paradise', C).
 
 :- end_tests(sens_arbre_iconclass).
+
+% ---- amendement L1_2612, D1 : un sens que N ne relie pas empêche la fixation -------------------------------------------------
+
+% les sens du point : des entiers du jouet, ouvert_wn(N, Noeud) ou hors(Noeud)
+sens_mixtes(Xs, Ss) :- maplist(sens_mixte, Xs, Ss).
+sens_mixte(hors(N), hors_wn(n, N)) :- !.
+sens_mixte(ouvert_wn(N, Noeud), ouvert_wn(S, Noeud)) :- !, s(N, S).
+sens_mixte(N, S) :- s(N, S).
+
+fixe_d1(Point, Contexte, Options, R) :-
+    sens_mixtes(Point, Ss), voisinage(V), fixer(V, n, [Ss], Contexte, Options, R).
+
+corresp(Noeud, N, correspondance(Noeud, S, provenance(essai))) :- s(N, S).
+
+:- begin_tests(sens_arbre_d1, [setup(monde)]).
+
+% 12 est seul soutenu et 41 n'est pas son voisin : sans le nœud AAT, le point serait fixé
+test(temoin_sans_le_noeud, [R = fixe(_, _, _)]) :- c(entete, x, [11], C), fixe_d1([12, 41], [C], [], R).
+test(sens_sans_image_empeche, [R == echec([f1], sens_non_reliable([hors_wn(n, 'aat:1')]))]) :-
+    c(entete, x, [11], C), fixe_d1([12, 41, hors('aat:1')], [C], [], R).
+test(sens_sans_image_empeche_par_fixer_5, [R = echec([f1], sens_non_reliable(_))]) :-
+    c(entete, x, [11], C), sens_mixtes([12, hors(ouvert(url))], Ss), voisinage(V), fixer(V, n, [Ss], [C], R).
+test(seul_sens_non_reliable, [R == echec([f1], sens_non_reliable([hors_wn(n, 'aat:1')]))]) :-
+    c(entete, x, [11], C), fixe_d1([hors('aat:1')], [C], [], R).
+
+% la correspondance n'est employée que si elle est déclarée, et pour ce nœud-là
+test(correspondance_declaree, [true(S == S12), nondet]) :-
+    c(entete, x, [11], C), corresp('aat:1', 41, K), fixe_d1([12, hors('aat:1')], [C], [correspondances([K])], fixe(S, _, _)),
+    s(12, S12).
+test(correspondance_d_un_autre_noeud, [R = echec([f1], sens_non_reliable(_))]) :-
+    c(entete, x, [11], C), corresp('aat:2', 41, K), fixe_d1([12, hors('aat:1')], [C], [correspondances([K])], R).
+test(correspondance_vers_un_voisin, [R = echec([f2], voisins_du_sens(S12, [hors_wn(n, 'aat:1')]))]) :-
+    c(entete, x, [60], C), corresp('aat:1', 51, K), s(12, S12),
+    fixe_d1([12, hors('aat:1')], [C], [correspondances([K])], R).
+test(correspondance_soutenue, [R = echec([f1], plusieurs_sens([_, _]))]) :-
+    c(entete, x, [11], C1), c(soeur(m), y, [21], C2), corresp('aat:1', 22, K),
+    fixe_d1([12, hors('aat:1')], [C1, C2], [correspondances([K])], R).
+test(correspondance_sans_provenance, [throws(error(domain_error(correspondance_avec_provenance, _), _))]) :-
+    s(41, S), fixe_d1([12], [], [correspondances([correspondance('aat:1', S)])], _).
+test(deux_correspondances_du_meme_noeud, [throws(error(domain_error(une_correspondance_par_noeud, _), _))]) :-
+    corresp('aat:1', 41, K1), corresp('aat:1', 22, K2), fixe_d1([12], [], [correspondances([K1, K2])], _).
+
+% un sens ouvert qui est un synset de WordNet est lu comme ce synset
+test(ouvert_wordnet_non_voisin, [R = fixe(_, _, _)]) :-
+    c(entete, x, [11], C), fixe_d1([12, ouvert_wn(41, ouvert(w))], [C], [], R).
+test(ouvert_wordnet_voisin, [R = echec([f2], _)]) :-
+    c(entete, x, [60], C), fixe_d1([12, ouvert_wn(51, ouvert(w))], [C], [], R).
+
+% F4 : un nœud d'une autre catégorie ne compte pas
+test(hors_wn_d_une_autre_categorie, [R = fixe(_, _, _)]) :-
+    c(entete, x, [11], C), s(12, S12), s(41, S41), voisinage(V),
+    fixer(V, n, [[S12, S41, hors_wn(v, 'aat:9')]], [C], R).
+
+% au contexte, un sens sans image ne soutient rien et ne bloque rien
+test(contexte_sans_image_seul, [R == echec([f1], aucun_soutien)]) :-
+    fixe_d1([12, 41], [c(entete, x, [[hors_wn(n, 'aat:2')]])], [], R).
+test(contexte_sans_image_a_cote, [R = fixe(_, [temoin(entete, x, _)], _)]) :-
+    s(11, S11), fixe_d1([12, 41], [c(entete, x, [[S11, hors_wn(n, 'aat:2')]])], [], R).
+
+test(bot_garde_pour_un_noeud, [D == [ouvert(w), bot]]) :- hypothese_de_branche(ouvert(w), D).
+
+:- end_tests(sens_arbre_d1).
+
+% ---- D1 dans l'adaptateur : un K jouet, les sens de la base synthétique et des nœuds de plus ---------------------------------
+
+k_jouet_avec(Extras, Hyps) :-
+    base_jouet(Hyps),
+    k_jouet:retractall(extra(_, _, _, _)),
+    % une clé de plus par langue : les clés d'un K autre qu'historique ne sont pas vides
+    forall(member(E, [extra(en, n, 'egg cup', 'aat:1'), extra(fr, n, 'coquetier', 'aat:1')|Extras]), k_jouet:assertz(E)),
+    typage_sens_arbre_iconclass:declarer_k(module(k_jouet)),
+    typage_sens_arbre_iconclass:indexer_sens_arbre,
+    typage_sens_arbre_iconclass:preparer_parentheses(['9', '91', '91A', '91A(...)', '91A(CRANE)']).
+
+:- k_jouet:dynamic(extra/4).
+k_jouet:sens(L, Cat, W, S) :- atom(W), adaptateur_historique:sens(L, Cat, W, S).
+k_jouet:sens(L, Cat, W, S) :- k_jouet:extra(L, Cat, W, S).
+k_jouet:fondement(F, V) :- F = sens(L, Cat, W, S), k_jouet:extra(L, Cat, W, S) -> V = attestee(prov_k([], [])).
+k_jouet:fondement(F, V) :- adaptateur_historique:fondement(F, V).
+
+point_crane(Inv, E, H) :-
+    typage_sens_arbre_iconclass:calculer_point(p('91A(CRANE)', en, p_1_3), point_arbre(_, crane, Inv, E, H)).
+
+:- begin_tests(sens_arbre_iconclass_d1).
+
+test(noeud_aat_empeche,
+     [ setup(k_jouet_avec([extra(en, n, crane, 'aat:300000001')], [110000010-110000001])), nondet,
+       Inv-E-H == [110000010, 110000011, 110000012, 110000013, 110000014, 'aat:300000001']
+                  -echec([f1], sens_non_reliable(['aat:300000001'], seul_obstacle))-aucune ]) :-
+    point_crane(Inv, E, H).
+
+test(entree_sans_concept_empeche,
+     [ setup(k_jouet_avec([extra(en, n, crane, ouvert('http://kaiko.getalp.org/dbnary/fra/x'))], [110000010-110000001])),
+       nondet, E == echec([f1], sens_non_reliable([ouvert('http://kaiko.getalp.org/dbnary/fra/x')], seul_obstacle)) ]) :-
+    point_crane(_, E, _).
+
+test(diagnostic_autre_echec,
+     [ setup(k_jouet_avec([extra(en, n, crane, 'aat:300000001')], [])), nondet,
+       E == echec([f1], sens_non_reliable(['aat:300000001'], autre_echec([f1]))) ]) :-
+    point_crane(_, E, _).
+
+% 110000099 n'a aucune relation avec 110000010 : le sens ouvert compte, comme synset, et le point reste fixé
+test(ouvert_wordnet_garde_son_noeud,
+     [ setup(k_jouet_avec([extra(en, n, crane, ouvert('wn30:10000099-n'))], [110000010-110000001])), nondet,
+       E == fixe(110000010) ]) :-
+    point_crane(Inv, E, H), memberchk(ouvert('wn30:10000099-n'), Inv),
+    H = hyp(_, connaissance(sens_par_arbre(_, 110000010, _, _, _), prov(arbre, Prem), _)),
+    memberchk(sens(en, n, crane, ouvert('wn30:10000099-n'))-_, Prem).
+
+% le mot du contexte a aussi un nœud AAT : il ne bloque pas le point
+test(noeud_aat_au_contexte,
+     [ setup(k_jouet_avec([extra(en, n, bird, 'aat:300000002')], [110000010-110000001])), nondet, E == fixe(110000010) ]) :-
+    point_crane(_, E, _).
+
+test(sortes_de_noeud, [nondet]) :-
+    maplist(typage_sens_arbre_iconclass:sorte_de_noeud,
+            [110000010, ouvert('wn30:10000099-n'), 'aat:300000001', ouvert('aat:300000001'),
+             ouvert('http://kaiko.getalp.org/dbnary/fra/x')],
+            [synset, ouvert_wordnet, aat, aat_ouvert, dbnary_ouvert]).
+
+test(sans_k_declare, [throws(error(existence_error(k_des_inventaires, _), _)), cleanup(declarer_historique)]) :-
+    retractall(typage_sens_arbre_iconclass:k_declare(_)),
+    typage_sens_arbre_iconclass:indexer_sens_arbre.
+
+test(k_inconnu, [throws(error(domain_error(k_des_inventaires, wolf), _))]) :-
+    typage_sens_arbre_iconclass:declarer_k(wolf).
+
+% les clés d'un autre K proposent des composés que WordNet ne porte pas
+test(composes_des_cles_de_k, [setup(base_jouet([])), Avec-Sans == [[a, b]]-[]]) :-
+    Js = [j(l, 1, a, [egg]), j(l, 2, b, [cup])],
+    typage_composes:suites_composees(en, Js, Sans),
+    typage_composes:indexer_avec(['egg cup'], []),
+    typage_composes:suites_composees(en, Js, Avec).
+
+:- end_tests(sens_arbre_iconclass_d1).
+
+declarer_historique :- typage_sens_arbre_iconclass:declarer_k(historique).
 
 % ---- la sélection du tirage L1 (§ 4) ------------------------------------------------------------------------------------------
 

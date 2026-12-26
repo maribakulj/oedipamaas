@@ -7,19 +7,23 @@
 
     indexer                     (re)construit l'index des lemmes sur le WordNet et le WOLF chargés ; à appeler après tout
                                 (re)chargement ; sans index, suites_composees/3 lève une erreur
+    indexer_avec(+En, +Fr)      le même index, avec en plus les lemmes donnés (les clés d'un autre K)
     suites_composees(+L, +Jetons, -Suites)
         Jetons : [j(Lieu, Rang, Ref, Variantes)] : deux jetons se suivent quand ils ont le même Lieu et des Rang consécutifs ;
         Suites : les listes de Ref (au moins deux) dont la jonction d'une variante par jeton est un lemme, triées  */
-:- module(typage_composes, [ indexer/0, suites_composees/3 ]).
+:- module(typage_composes, [ indexer/0, indexer_avec/2, suites_composees/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(error)).
 
-indexer :-
-    findall(M, wordnet:s(_, _, M, _, _, _), En), indexer_langue(en, En),
-    findall(M, ressources:wolf(_, M), Fr), indexer_langue(fr, Fr).
+indexer :- indexer_avec([], []).
+
+indexer_avec(PlusEn, PlusFr) :-
+    must_be(list(atom), PlusEn), must_be(list(atom), PlusFr),
+    findall(M, wordnet:s(_, _, M, _, _, _), En0), append(En0, PlusEn, En), indexer_langue(en, En),
+    findall(M, ressources:wolf(_, M), Fr0), append(Fr0, PlusFr, Fr), indexer_langue(fr, Fr).
 
 % l'index d'une langue : les clés des lemmes, triées, en arguments d'un terme (recherche dichotomique des préfixes)
 indexer_langue(L, Mots) :-
