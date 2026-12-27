@@ -79,26 +79,32 @@ graine_variable(G) :-
     ;   get_time(T), G is truncate(T * 1000) mod 1000000 ),
     format(user_error, "~N% graine variable : OEDIPAMAAS_GRAINE_I5=~w~n", [G]).
 
-% --- L'oracle de la signature, écrit d'après SPEC § 1 -------------------------------------------------------------------------
-% Deux requêtes ont la même signature si et seulement si leurs formes sans mots sont égales à une bijection des variables et à
-% l'ordre des membres des connecteurs près (énumération de toutes les bijections : réservé à peu de variables).
+% --- L'oracle de la signature, écrit d'après SPEC § 1 et v0.3 (C6) ---------------------------------------------------------------
+% Deux requêtes ont la même signature si et seulement si leurs formes sont égales à une bijection des variables, une bijection des
+% emplacements de mots et l'ordre des membres des connecteurs près (énumération de toutes les bijections : réservé à peu de symboles).
+% v0.3 : un emplacement de mots est un symbole m(Contenu) : deux emplacements de même contenu sont un même symbole (la partition
+% d'égalité est gardée) ; le contenu d'un nom est l'ensemble de ses variantes (v0.2) ; le mot d'une relation reste écrit.
 
 sans_mots(et(Fs), et(Gs)) :- !, maplist(sans_mots, Fs, Gs).
 sans_mots(ou(Fs), ou(Gs)) :- !, maplist(sans_mots, Fs, Gs).
-sans_mots(type(X, _), type(X, w)).
-sans_mots(propriete(X, _), propriete(X, w)).
-sans_mots(evenement(E, _), evenement(E, w)).
-sans_mots(relation(X, _, Y), relation(X, w, Y)).
-sans_mots(nom(X, _), nom(X, w)).            % SPEC v0.2 : la liste de variantes est un seul emplacement, quelle que soit sa longueur
-sans_mots(genre(_), genre(w)).
+sans_mots(type(X, W), type(X, m(W))).
+sans_mots(propriete(X, W), propriete(X, m(W))).
+sans_mots(evenement(E, W), evenement(E, m(W))).
+sans_mots(relation(X, R, Y), relation(X, R, Y)).
+sans_mots(nom(X, Ks), nom(X, m(S))) :- sort(Ks, S).
+sans_mots(genre(W), genre(m(W))).
 sans_mots(role(E, R, X), role(E, R, X)).
 sans_mots(meme(X, Y), meme(X, Y)).
 sans_mots(distincts(X, Y), distincts(X, Y)).
 sans_mots(nombre(X, N), nombre(X, N)).
 
 variables_de(F, Vs) :- findall(V, ( sub_term(V, F), nonvar(V), V = v(_) ), L), sort(L, Vs).
+symboles_de(F, Ss) :- findall(S, ( sub_term(S, F), nonvar(S), ( S = v(_) -> true ; S = m(_) ) ), L), sort(L, Ss).
+generique(v(_), v(x)).
+generique(m(_), m(x)).
 
 substituer(M, v(N), W) :- !, memberchk(v(N)-W, M).
+substituer(M, m(C), W) :- !, memberchk(m(C)-W, M).
 substituer(M, T, U) :- is_list(T), !, maplist(substituer(M), T, U).
 substituer(M, T, U) :- compound(T), !, T =.. [F|As], maplist(substituer(M), As, Bs), U =.. [F|Bs].
 substituer(_, T, T).
@@ -109,7 +115,7 @@ rangee(A, A).
 
 isomorphes(F1, F2) :-
     sans_mots(F1, A1), sans_mots(F2, A2),
-    variables_de(A1, V1), variables_de(A2, V2), same_length(V1, V2),
+    symboles_de(A1, V1), symboles_de(A2, V2), same_length(V1, V2),
     squelette(A1, K), squelette(A2, K),                           % filtres nécessaires, pour élaguer
     maplist(occurrences_de(A1), V1, I1), maplist(occurrences_de(A2), V2, I2),
     msort(I1, M), msort(I2, M),
@@ -120,13 +126,14 @@ isomorphes(F1, F2) :-
 apparier([], _, []).
 apparier([I-V|R], P2, [V-W|S]) :- select(I-W, P2, Reste), apparier(R, Reste, S).
 
-squelette(F, K) :- variables_de(F, Vs), findall(V-v(x), member(V, Vs), M), substituer(M, F, G), rangee(G, K).
-% les atomes où paraît la variable V, V marquée et les autres effacées : invariant sous renommage et réordonnancement
+squelette(F, K) :- symboles_de(F, Ss), findall(S-G0, ( member(S, Ss), generique(S, G0) ), M), substituer(M, F, G), rangee(G, K).
+% les atomes où paraît le symbole V, V marqué et les autres effacés : invariant sous renommage et réordonnancement
 occurrences_de(F, V, Os) :-
-    findall(A, ( sub_term(A, F), compound(A), A \= et(_), A \= ou(_), A \= v(_), \+ is_list(A), occurs_var(V, A) ), As),
+    findall(A, ( sub_term(A, F), compound(A), A \= et(_), A \= ou(_), A \= v(_), A \= m(_), \+ is_list(A), occurs_var(V, A) ), As),
     maplist(marquer(V), As, Bs), msort(Bs, Os).
 occurs_var(V, A) :- once(( sub_term(X, A), X == V )).
-marquer(V, A, B) :- variables_de(A, Vs), maplist({V}/[W, W-N]>>( W == V -> N = v(moi) ; N = v(autre) ), Vs, M), substituer(M, A, B).
+marquer(V, A, B) :- symboles_de(A, Ss), maplist({V}/[S, S-N]>>marque(V, S, N), Ss, M), substituer(M, A, B).
+marque(V, S, N) :- ( S == V -> Q = moi ; Q = autre ), compound_name_arity(S, Nom, 1), compound_name_arguments(N, Nom, [Q]).
 
 % --- Le générateur de requêtes ------------------------------------------------------------------------------------------------
 
@@ -147,7 +154,6 @@ atome_(8, et([type(X, W), type(Y, W2), distincts(X, Y)])) :-
     referent(X), repeat, referent(Y), Y \== X, !, mot(W), mot(W2).
 
 variantes(Ws) :- random_between(1, 4, N), length(Ws, N), maplist([W]>>random_member(W, [lion, agneau, roi, georges, 'saint georges']), Ws).
-variantes_neuves(Ws) :- random_between(1, 6, N), length(Ws, N), maplist([W]>>random_member(W, [chien, 'saint georges', 'épée', w, v1]), Ws).
 
 formule(D, F) :-
     random_between(1, 10, I),
@@ -169,15 +175,32 @@ renommer(F, G) :-
     variables_de(F, Vs), length(Vs, N), findall(J, between(1, N, J), Is), random_permutation(Is, P),
     maplist([V, I, V-v(Nom)]>>atom_concat(z, I, Nom), Vs, P, M), substituer(M, F, G).
 
-remplacer_mots(et(Fs), et(Gs)) :- !, maplist(remplacer_mots, Fs, Gs).
-remplacer_mots(ou(Fs), ou(Gs)) :- !, maplist(remplacer_mots, Fs, Gs).
-remplacer_mots(type(X, _), type(X, W)) :- !, mot_neuf(W).
-remplacer_mots(propriete(X, _), propriete(X, W)) :- !, mot_neuf(W).
-remplacer_mots(evenement(X, _), evenement(X, W)) :- !, mot_neuf(W).
-remplacer_mots(relation(X, _, Y), relation(X, W, Y)) :- !, mot_neuf(W).
-remplacer_mots(nom(X, _), nom(X, Ws)) :- !, variantes_neuves(Ws).     % une clé est un atome ; la longueur change aussi
-remplacer_mots(A, A).
-mot_neuf(W) :- random_member(W, [chien, cheval, 'saint georges', 'épée', 1000, w, v1]).
+% remplacer_mots(+F, -G) : d'autres mots, à partition d'égalité des emplacements gardée (v0.3) : chaque mot distinct devient un mot neuf
+% distinct, chaque ensemble de variantes un ensemble neuf distinct (la longueur change aussi) ; les mots de relation restent.
+remplacer_mots(F, G) :-
+    findall(C, contenu_de(F, C), Cs0), sort(Cs0, Cs),
+    random_permutation([chien, cheval, 'saint georges', 'épée', 1000, w, v1, w1, w2], Reserve),
+    foldl(mot_neuf, Cs, Paires, Reserve-1, _),
+    remplacer(Paires, F, G).
+contenu_de(F, C) :- sub_term(A, F), nonvar(A), mot_ou_nom(A, C).
+mot_ou_nom(type(_, W), mot(W)).
+mot_ou_nom(propriete(_, W), mot(W)).
+mot_ou_nom(evenement(_, W), mot(W)).
+mot_ou_nom(genre(W), mot(W)).
+mot_ou_nom(nom(_, Ks), noms(S)) :- sort(Ks, S).
+% une clé est un atome ; chaque ensemble neuf a un élément propre (cle_I), qui le distingue des autres
+mot_neuf(mot(W), mot(W)-N, R0-I, R-J) :- !, J is I + 1, ( R0 = [N|R] -> true ; R = R0, atom_concat(neuf, I, N) ).
+mot_neuf(noms(S), noms(S)-[Propre|Autres], R-I, R-J) :-
+    J is I + 1, atom_concat(cle_, I, Propre), random_between(0, 5, K), length(Autres, K),
+    maplist([X]>>random_member(X, [chien, 'saint georges', 'épée', w, v1]), Autres).
+remplacer(P, et(Fs), et(Gs)) :- !, maplist(remplacer(P), Fs, Gs).
+remplacer(P, ou(Fs), ou(Gs)) :- !, maplist(remplacer(P), Fs, Gs).
+remplacer(P, type(X, W), type(X, N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, propriete(X, W), propriete(X, N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, evenement(X, W), evenement(X, N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, genre(W), genre(N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, nom(X, Ks), nom(X, N)) :- !, sort(Ks, S), memberchk(noms(S)-N, P).
+remplacer(_, A, A).
 
 % changer une seule occurrence d'une variable (le partage change, à l'alpha-équivalence près ou non : l'oracle décide)
 muter_partage(F, G) :-
@@ -254,12 +277,15 @@ test(les_quatre_exemples_exiges_sont_distincts) :-
     assertion(length(L, 4)), assertion(length(U, 4)).
 test(forme_ecrite_chaine) :- sig(type(v(x), lion), S), assertion(string(S)), assertion(S \== "").
 test(lion_et_chien_meme_signature) :- sig(type(v(x), lion), S1), sig(type(v(x), chien), S2), assertion(S1 == S2).
-test(les_mots_de_tous_les_atomes_sont_abstraits) :-
+test(les_mots_de_tous_les_atomes_sont_abstraits) :-          % v0.3 : sauf le mot de relation, gardé (CE2)
     sig(et([type(v(x), lion), propriete(v(x), rouge), relation(v(x), sur, v(y)), nom(v(y), [georges]), evenement(v(e), tuer),
             role(v(e), agent, v(y))]), S1),
-    sig(et([type(v(x), chien), propriete(v(x), vert), relation(v(x), sous, v(y)), nom(v(y), [michel]), evenement(v(e), porter),
+    sig(et([type(v(x), chien), propriete(v(x), vert), relation(v(x), sur, v(y)), nom(v(y), [michel]), evenement(v(e), porter),
             role(v(e), agent, v(y))]), S2),
-    assertion(S1 == S2).
+    assertion(S1 == S2),
+    sig(et([type(v(x), chien), propriete(v(x), vert), relation(v(x), sous, v(y)), nom(v(y), [michel]), evenement(v(e), porter),
+            role(v(e), agent, v(y))]), S3),
+    assertion(S1 \== S3).
 test(un_mot_qui_ressemble_a_une_variable_ou_a_l_abstraction) :-     % limite : mots « w », « v1 », entier de concept
     sig(type(v(x), lion), S), forall(member(W, [w, v1, v2, 1000, 'v(x)']), ( sig(type(v(x), W), S1), assertion(S1 == S) )).
 test(renommer_les_variables_ne_change_rien) :-
@@ -357,7 +383,7 @@ campagne_noms(Graine, N) :-
 
 test(le_nombre_de_variantes_ne_compte_pas) :-
     sig(nom(v(x), [georges]), S1), sig(nom(v(x), [michel, 'saint michel', michael]), S2),
-    assertion(S1 == S2), assertion(sub_string(S1, _, _, _, "nom(v1,w)")).
+    assertion(S1 == S2), assertion(sub_string(S1, _, _, _, "nom(v1,w1)")).   % v0.3 : w1
 test(longueurs_de_un_a_trente) :-                 % limite
     sig(nom(v(x), [a]), S),
     forall(between(1, 30, N), ( length(Ks, N), maplist(=(georges), Ks), sig(nom(v(x), Ks), S2), assertion(S2 == S) )).
@@ -403,7 +429,7 @@ ordre(commande_puis_codage, [oedipamaas, codage], signature_famille).
 
 test(signature_calculable, [forall(ordre(Nom, Ms, Par))]) :-
     signature_en_processus(Ms, Par, Exit, Sortie),
-    assertion(Nom-Exit-Sortie == Nom-0-"signature(classe,type(v1,w))").
+    assertion(Nom-Exit-Sortie == Nom-0-"signature(classe,type(v1,w1))").      % v0.3 : w1
 
 :- end_tests(signature_chargement).
 
