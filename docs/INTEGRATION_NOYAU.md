@@ -215,7 +215,9 @@ défaut 9.**
       une seconde. Si le noyau retient l'interruption, par exemple avec un `catch` qui avale `time_limit_exceeded`,
       l'endroit est localisé et rapporté. Le noyau n'est pas modifié sans autorisation.
   - **La garde par document** (27/12) : une exception levée hors du calcul d'un document, ou l'impossibilité d'établir sa
-    ligne, met ce seul document en `erreur_interne`, et le lot continue (`docs/AUTOCHARGEMENT_DELAI.md`).
+    ligne, met ce seul document en `erreur_interne`, et le lot continue, en série comme en parallèle. Comme les autres
+    `erreur_interne` du noyau, sa ligne porte les langues du document et la déclaration de son titre
+    (`docs/AUTOCHARGEMENT_DELAI.md`).
   - **Sur la baseline historique,** qui ne rend rien de partiel, `delai_ms` est une interruption dure : à l'expiration,
     le document est en erreur `delai_depasse`, sans codes. Pour `delai_depasse`, `erreur.champ` est nul.
   - **Un document complet** a `interruption` nul. Un code `incomplet` n'a jamais `complet` vrai. Un code

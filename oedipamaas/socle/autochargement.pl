@@ -19,7 +19,8 @@
     Les imports paresseux. Un module chargé, bibliothèque comprise, peut déclarer des imports (:- autoload) que SWI-Prolog ne fait qu'au
     premier appel, donc peut-être sous délai. Après le parcours du dépôt, chaque import déclaré et non fait est résolu comme son premier
     appel, jusqu'au point fixe (un tour peut charger des modules qui en déclarent d'autres), en 20 tours au plus ; ce qui reste est nommé
-    par un avertissement. Les appels d'une bibliothèque à un prédicat qu'elle ne déclare pas ne sont pas vus.
+    par un avertissement, comme toute forme de déclaration que le point fixe ne sait pas lire. Les appels d'une bibliothèque à un
+    prédicat qu'elle ne déclare pas ne sont pas vus.
 
     Le témoin. Un appel à un prédicat non défini fait pendant qu'un délai de document est actif est compté et signalé sur la sortie
     d'erreur (user:exception/3 ci-dessous, qui échoue ensuite : SWI-Prolog traite l'appel comme d'habitude). Une interrogation
@@ -209,7 +210,8 @@ tours_maximum(20).
 
 % le point fixe : à chaque tour, les imports en attente pas encore essayés ; un import essayé qui reste en attente est nommé à la fin
 resoudre_imports_paresseux :-
-    tour_d_imports(1, []).
+    tour_d_imports(1, []),
+    signaler_formes_inconnues.
 
 tour_d_imports(Tour, Essayes) :-
     imports_en_attente(Attente),
@@ -242,12 +244,39 @@ import_en_attente(M, Nom, Arite) :-
     \+ '$get_predicate_attribute'(M:Tete, defined, 1).
 
 % :- autoload/2 donne sa liste ; :- autoload/1 déclare tous les exports du fichier (lus sans le charger)
-import_declare(import(Liste), _, _, PI) :-
-    member(PI, Liste).
-import_declare(all, M:Fichier, Contexte, Nom/Arite) :-
+import_declare(Forme, _, _, PI) :-
+    nonvar(Forme), Forme = import(Liste), is_list(Liste),
+    member(Element, Liste), est_indicateur(Element),
+    PI = Element.
+import_declare(Forme, M:Fichier, Contexte, Nom/Arite) :-
+    Forme == all,
     catch(exports_declares(Fichier, Contexte, Exports), E, exports_illisibles(M:Fichier, E, Exports)),
     member(Export, Exports),
     indicateur(Export, Nom/Arite).
+
+est_indicateur(Terme) :-
+    nonvar(Terme), Terme = Nom/Arite, atom(Nom), integer(Arite), Arite >= 0.
+
+% les formes que import_declare/4 lit en entier
+forme_reconnue(Forme) :- Forme == all, !.
+forme_reconnue(Forme) :- nonvar(Forme), Forme = import(Liste), is_list(Liste), maplist(est_indicateur, Liste).
+
+% Une autre forme (une autre version de SWI-Prolog) n'est jamais ignorée en silence : un avertissement la nomme, une fois par forme, après
+% le point fixe (les modules chargés par ses tours compris)
+signaler_formes_inconnues :-
+    findall(Nom/Arite-declaration(M, Fichier, Forme),
+            ( current_module(M),
+              '$autoload':current_autoload(M:Fichier, _, Forme),
+              \+ forme_reconnue(Forme),
+              functor(Forme, Nom, Arite) ),
+            Paires),
+    sort(1, @<, Paires, UneParForme),
+    maplist(signaler_forme_inconnue, UneParForme).
+
+signaler_forme_inconnue(_-declaration(M, Fichier, Forme)) :-
+    print_message(warning,
+                  format("résolution des autochargements : forme de déclaration d'autochargement non reconnue : ~q (module ~q, ~q) : \
+ce qu'elle déclare n'est pas résolu d'avance", [Forme, M, Fichier])).
 
 exports_declares(Fichier, Contexte, Exports) :-
     (   '$autoload':library_info(Fichier, Contexte, _, _, Exports) -> true ; existence_error(source_sink, Fichier) ).

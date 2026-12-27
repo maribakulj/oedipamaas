@@ -38,6 +38,10 @@ chargé, bibliothèques comprises, et non encore fait est résolu comme son prem
 jusqu'à ne plus rien avoir de nouveau, en 20 tours au plus. Ce qui reste en attente (borne atteinte, import en échec) est
 nommé par un avertissement.
 
+Le point fixe lit deux formes de déclaration : la liste (`import([Nom/Arité, …])`) et `all`. Toute autre forme (une autre
+version de SWI-Prolog) donne un avertissement qui la nomme, une fois par forme, après le point fixe : ce qu'elle déclare
+n'est pas résolu d'avance.
+
 Constaté sur la base de CI (27/12, SWI-Prolog 11.0.3) : 121 imports en attente après le parcours du dépôt, 0 après le point
 fixe et 0 à la fin de la commande ; 848 imports traités en 6 tours. Le prix : **103 modules de plus** dans le processus
 (76 puis 179), dont des bibliothèques que le moteur n'appelle pas (serveur et client HTTP, `pldoc`, et, par les
@@ -46,10 +50,26 @@ forme `:- autoload/1`, le même point fixe en charge 62 de plus et dure environ 
 
 ### La garde par document (`ligne_gardee/5`, `socle/oedipamaas.pl`)
 
-La ligne établie sans exception est rendue telle quelle. Une exception hors du calcul, ou un échec, donne pour ce document
-une ligne `erreur_interne` (message commençant par « exception hors du calcul du document : », ou « la ligne du document n'a
-pas pu être établie (échec sans exception) »), écrite aussi sur la sortie d'erreur ; le lot continue, le code de sortie est 1
-et le manifeste la compte. `unwind(_)` et `'$aborted'` sont relevés tels quels. Jamais une abstention silencieuse.
+La série (`parcourir/7`, `--texte`) et les fils du lot parallèle (`socle/lot_parallele.pl`) passent par la même garde. La
+ligne établie sans exception est rendue telle quelle. Une exception hors du calcul, ou un échec, donne pour ce document une
+ligne `erreur_interne` (message commençant par « exception hors du calcul du document : », ou « la ligne du document n'a pas
+pu être établie (échec sans exception) »), écrite aussi sur la sortie d'erreur ; le lot continue, le code de sortie est 1 et
+le manifeste la compte. `unwind(_)` et `'$aborted'` sont relevés tels quels. Jamais une abstention silencieuse.
+
+- **La ligne suit la convention des autres `erreur_interne`** : sur le chemin du noyau, `versions.langues` est rempli pour
+  le document, et `declarations` est présent s'il a un titre. La déclaration est établie sous sa propre garde : si elle ne
+  peut pas l'être, elle est absente et le message le dit. La baseline n'a ni l'un ni l'autre.
+- **Série et parallèle.** Pour une même faute hors du calcul, la ligne du document est la même à l'octet. En parallèle, une
+  telle exception donne directement cette ligne : le fils n'est pas perdu et le document n'est pas relancé. La ligne d'un
+  document abandonné (deux fils perdus) est établie par le pilote sous la même garde, avec la même convention : une
+  exception là donne la ligne de la garde (les causes de la perte restent alors sur la sortie d'erreur et dans
+  `SORTIE.pertes.json`), jamais la perte du lot.
+- **Le message est reproductible à l'octet** : les variables du terme d'exception sont numérotées (`A`, `B`…), aucune n'est
+  nommée par son adresse. Cela ne vaut que pour la garde. Le message d'une exception **du calcul** (`erreur_du_calcul`,
+  motif antérieur, non modifié) peut encore porter une adresse de variable. Restent aussi variables, dans les deux cas : les
+  références opaques (flux, clauses) et les détails que SWI-Prolog met dans une exception d'épuisement des ressources.
+- **Une limite extérieure à la commande** (par exemple le `timeout` de plunit autour d'une commande lancée dans son
+  processus) lève `time_limit_exceeded`, que la garde rattrape aussi : le lot continue au lieu de s'arrêter. C'est accepté.
 
 ## Le témoin
 
@@ -68,6 +88,11 @@ SWI-Prolog appelle le même crochet, `user:exception(undefined_predicate, …)`,
   interrogations, l'avertissement rappelait le crochet sans fin, dans le cas même qu'il doit signaler.
 
 Conséquence : une interrogation qui autocharge un prédicat sous délai n'est pas comptée.
+
+Le compteur interne ne voit que les appels sous délai. Le critère d'acceptation est plus large et se mesure de l'extérieur,
+sur les autochargements réels : **aucun après la résolution**, pendant tout le lot, délai actif ou non. Mesuré le 27/12
+(base de CI, `descriptions_ci`, entrée avec fautes, lot `docs_delai`) : 0, en série (noyau et baseline) et en parallèle
+(noyau).
 
 ## Ce qui est écarté, et pourquoi
 
@@ -89,8 +114,11 @@ Conséquence : une interrogation qui autocharge un prédicat sous délai n'est p
 - Le point fixe s'appuie sur des prédicats internes de SWI-Prolog (`'$autoload':current_autoload/3`,
   `'$autoload':library_info/5`, `'$get_predicate_attribute'/3`) ; vérifié avec la version 11.0.3 seulement. S'ils manquaient,
   la commande échouerait avec une erreur, sans repli.
-- La ligne écrite par la garde par document n'a ni `declarations` (titre), ni `versions.langues`. Une erreur d'écriture du
-  fichier de sortie, ou une nouvelle exception en établissant la ligne d'erreur, arrête toujours le lot.
+- Une déclaration d'autochargement d'une forme inconnue est signalée, pas résolue. Si `'$autoload'/3` changeait d'arité,
+  aucune déclaration ne serait lue et aucun avertissement ne serait écrit.
+- Une erreur d'écriture du fichier de sortie, ou une nouvelle exception en établissant la ligne d'erreur
+  (`ligne_en_erreur/7`, `valider_ligne/4`), arrête toujours le lot en série. En parallèle, levée dans un fils, c'est une perte
+  du fils (`docs/LOT_PARALLELE.md`, § 3) ; levée dans le pilote, elle arrête le lot.
 
 ## Coût mesuré (27/12, SWI-Prolog 11.0.3, 4 cœurs)
 
