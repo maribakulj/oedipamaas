@@ -178,17 +178,17 @@ test(correction_en_georges_non_affirme) :-
     entites_du_mot(Fs, mais_en, 'George', Gs), entites_du_mot(Fs, mais_en, figure, Ss),
     forall(member(G, Gs), ( qualif(Fs, G, q(_, Mod, _)), assertion(Mod == non_affirme) )),
     sans_lien(Fs, Ss, Gs).
-% I-b : « le conjoint introduit par « mais » / « but » est affirmé, et c'est lui qui reçoit la coréférence ». En anglais,
-% § « Les tests » (0.10) : « … but Saint Michael » garde l'attente prescrite ; l'échec, dû à l'analyse, est une limite
-% déclarée : « Les tests de ce cas, assertions et codes, restent, marqués « échec connu » (fixme de plunit), et leur but
-% échoue vraiment quand l'attente n'est pas tenue ». Buts simples, sans assertion/1 : sous fixme, plunit (SWI 11.0.3)
-% compte « passed » un test dont seule une assertion échoue. Au niveau des codes : michel_present_en
-% (test_portee_codes.pl)
-test(correction_en_michel_affirme,
-     [fixme('limite déclarée, portée § « Les tests » : « … but Saint Michael » mal analysé en anglais ; Michel affirmé reste attendu')]) :-
+% I-b : « le conjoint introduit par « mais » / « but » est affirmé, et c'est lui qui reçoit la coréférence ».
+% En anglais, Michel est bien affirmé : test ordinaire
+test(correction_en_michel_affirme) :-
     lire(identites, mais_en, Fs),
     entites_du_mot(Fs, mais_en, 'Michael', Ms),
-    forall(member(M, Ms), figuree(Fs, M)).
+    forall(member(M, Ms), assertion(figuree(Fs, M))).
+% § « Les tests » : « … but Saint Michael » garde l'attente prescrite ; l'échec, dû à l'analyse, est une limite
+% déclarée : « Les tests de ce cas, assertions et codes, restent, marqués « échec connu » (fixme de plunit), et leur but
+% échoue vraiment quand l'attente n'est pas tenue ». Ici la coréférence ; les codes : michel_present_en
+% (test_portee_codes.pl). But simple, sans assertion/1 : sous fixme, plunit (SWI 11.0.3) compte « passed » un test dont
+% seule une assertion échoue
 test(correction_en_michel_coreference,
      [fixme('limite déclarée, portée § « Les tests » : « … but Saint Michael » mal analysé en anglais ; la coréférence avec Michel reste attendue')]) :-
     lire(identites, mais_en, Fs),

@@ -1,10 +1,12 @@
 /*  La portée, partie I : la particule intérieure au nom propre, sur les ASSERTIONS, sous OEDIPAMAAS_SURETE=identites.
-    docs/PORTEE_NEGATION_MODALITE.md 0.10, § « Mise en œuvre de I et III », « La défaillance de la coréférence existante
-    avec « case » » : « Un « case » intérieur au nom propre ne compte pas (0.10). C'est celui d'un jeton que la grappe du
-    nom rattache à un autre jeton de la grappe par « nmod », comme « de » dans « Antoine de Padoue » : il fait partie du
-    nom, et non du lien entre le groupe et la phrase. La même règle vaut pour la condition « P a un « case » » de
-    « L'attribut ». »  Le reste des attentes : I-a (coréférence), I-b (modalite non_affirme, aucune coréférence), et, pour
-    un « case » ou un adverbe de lieu EXTÉRIEUR au nom, aucune coréférence et aucune requalification (0.9).
+    docs/PORTEE_NEGATION_MODALITE.md 0.11, § « Mise en œuvre de I et III », « La défaillance de la coréférence existante
+    avec « case » » : « Un « case » intérieur au nom propre ne compte pas (0.10). C'est celui d'un jeton de nom propre
+    (« PROPN ») que la grappe rattache par « nmod » à un autre jeton de nom propre de la grappe, comme « de » dans
+    « Antoine de Padoue » […] (0.11). Un nom commun à une extrémité suffit à garder l'effet du « case » : dans « le saint
+    derrière Georges », « saint » est un nom commun, et la phrase situe, sans identifier. »  Le reste des attentes : I-a
+    (coréférence), I-b (modalite non_affirme, aucune coréférence), et, pour un « case » ou un adverbe de lieu EXTÉRIEUR au
+    nom, aucune coréférence et aucune requalification (0.9). La limite déclarée (deux noms propres mal découpés) n'a
+    volontairement aucun test.
 
     Ni analyseur ni base : le lexique des noms joints (R-J, noms_joints_index:nom_joint/1) est fourni par le test, comme
     dans test_noms_joints_impl.pl ; ses clés sont des clés du lexique de production.
@@ -198,3 +200,103 @@ test(particule, [forall(member(Nom, [fixee, variable]))]) :-
     forall(between(1, 80, _), ( tirer_p(C), verifier_p(C) )).
 
 :- end_tests(portee_particule_generateur).
+
+% =====================================================================================================================
+% 0.11 : un nom commun à une extrémité du « nmod » garde l'effet du « case » (« le saint derrière Georges »)
+% =====================================================================================================================
+
+% le nom commun est la tête : « … est le saint derrière Georges » (y compris « près de », lu en adverbe en français)
+situe(sd_fr).     situe(sd2_fr).    situe(sdev_fr).   situe(savec_fr).  situe(sj_fr).    situe(ss_fr).
+situe(spres_fr).  situe(sd_en).     situe(sd2_en).    situe(sdev_en).   situe(savec_en). situe(sj_en).
+situe(ss_en).     situe(spres_en).
+% l'autre extrémité : le nom propre est la tête et le nom commun porte le « case » (« Georges derrière le saint »)
+situe(inv_fr).    situe(inv2_fr).   situe(inv_en).    situe(inv2_en).
+% sous la négation : aucune coréférence non plus
+situe(sdneg_fr).  situe(sdneg_en).
+
+% un nom commun qui n'est pas un titre reste hors de la grappe (nmod) : Id, sujet, nom propre
+non_titre(roi_fr, personnage, 'David').     non_titre(roi_en, figure, 'David').
+non_titre(moine_fr, personnage, 'Jérôme').  non_titre(moine_en, figure, 'Jerome').
+
+% la construction est dans le sujet : « Le saint derrière Georges est Michel »
+dans_le_sujet(nue_fr, 'Michel').            dans_le_sujet(nue_en, 'Michael').
+
+coref_de(Os, Id, Ps) :- lire_id(Os, Id, _, F), paires_coref(F, Ps).
+
+:- begin_tests(portee_particule_nom_commun, [setup(lexique_plein), cleanup(oter_lexique)]).
+
+% la phrase situe, sans identifier : aucune coréférence
+test(situe_aucune_coreference, [forall(situe(Id))]) :-
+    coref_de([identites], Id, Ps), assertion(Id-Ps == Id-[]).
+% le test précédent ne passe pas à vide : « Sans l'option, le défaut reste »
+test(defaut_sans_option, [forall(member(Id, [sd_fr, sd_en, ss_fr, ss_en, inv_fr, inv_en]))]) :-
+    coref_de([], Id, Ps), assertion(Id-Ps \== Id-[]).
+% limite : « roi », « moine » ne sont pas des titres ; le nom propre reste un référent à part, que rien ne relie au sujet
+test(nom_commun_hors_grappe, [forall(non_titre(Id, Su, Nom))]) :-
+    lire_id([identites], Id, T, F), entites_sur(F, T, Su, Ss), entites_sur(F, T, Nom, Gs),
+    assertion(\+ relies(F, Ss, Gs)).
+% limite : le « case » est dans le sujet, pas dans le groupe du prédicat : l'identité affirmée (I-a) est gardée
+test(case_dans_le_sujet, [forall(dans_le_sujet(Id, Nom))]) :-
+    lire_id([identites], Id, T, F), entites_sur(F, T, saint, Ss), entites_sur(F, T, Nom, Gs),
+    assertion(relies(F, Ss, Gs)).
+
+:- end_tests(portee_particule_nom_commun).
+
+% le générateur : langue, sujet, préposition de lieu, nom, côté du nom commun, titre devant le nom, négation
+sujet_c(fr, S) :- member(S, [personnage, dragon, moine]).
+sujet_c(en, S) :- member(S, [figure, man, dragon]).
+prep_c(fr, P) :- member(P, ['derrière', devant, avec]).
+prep_c(en, P) :- member(P, [behind, near, with, beside]).
+nom_c(fr, N) :- member(N, ['Georges', 'Michel', 'Luc', 'David']).
+nom_c(en, N) :- member(N, ['George', 'Michael', 'Luke', 'David']).
+
+tirer_c(c(La, Su, Prep, Nom, Cote, Titre, Neg)) :-
+    random_member(La, [fr, en]),
+    findall(S, sujet_c(La, S), Ss), random_member(Su, Ss),
+    findall(P, prep_c(La, P), Prs), random_member(Prep, Prs),
+    findall(N, nom_c(La, N), Ns), random_member(Nom, Ns),
+    random_member(Cote, [commun_tete, propre_tete]),
+    random_member(Titre, [sans_titre, titre]),
+    random_member(Neg, [affirme, nie]).
+
+phrase_c(c(La, Su, Prep, Nom, Cote, Titre, Neg), Texte, Ws) :-
+    ( La == fr -> Det = 'Le', Le = le, Est = est, Etre = 'être' ; Det = 'The', Le = the, Est = is, Etre = be ),
+    ( Neg == nie -> ( La == fr -> Av = ['n\''], Ap = [pas] ; Av = [], Ap = [not] ) ; Av = [], Ap = [] ),
+    length(Av, NA), length(Ap, NP), K is 3 + NA + NP,            % dernier mot avant le prédicat
+    ( Titre == titre, Cote == commun_tete -> NT = 1 ; NT = 0 ),
+    (   Cote == commun_tete
+    ->  Tete is K + 2                                            % « le saint derrière [saint] Georges »
+    ;   Tete is K + 1 ),                                         % « Georges derrière le saint »
+    findall(w(W, ne, 'ADV', ['Polarity'='Neg'], Tete, advmod), member(W, Av), W1),
+    findall(w(W, W, 'ADV', [], Tete, advmod), member(W, Ap), W2),
+    (   Cote == commun_tete
+    ->  Dep is Tete + 2,
+        (   NT =:= 1
+        ->  GN = [w(saint, saint, 'PROPN', [], Tete, nmod), w(Nom, Nom, 'PROPN', [], Dep, 'flat:name')]
+        ;   GN = [w(Nom, Nom, 'PROPN', [], Tete, nmod)] ),
+        append([w(Le, Le, 'DET', [], Tete, det), w(saint, saint, 'NOUN', [], 0, root),
+                w(Prep, Prep, 'ADP', [], Dep, case)], GN, Suite)
+    ;   Commun is Tete + 3,
+        Suite = [w(Nom, Nom, 'PROPN', [], 0, root), w(Prep, Prep, 'ADP', [], Commun, case),
+                 w(Le, Le, 'DET', [], Commun, det), w(saint, saint, 'NOUN', [], Tete, nmod)]
+    ),
+    append([[w(Det, Le, 'DET', [], 2, det), w(Su, Su, 'NOUN', [], Tete, nsubj)], W1,
+            [w(Est, Etre, 'AUX', ['Mood'='Ind'], Tete, cop)], W2, Suite, [w('.', '.', 'PUNCT', [], Tete, punct)]], Ws),
+    foldl([w(Fo, _, _, _, _, _), A0, A]>>coller(A0, Fo, A), Ws, '', Texte0), atom_string(Texte0, Texte).
+
+verifier_c(C) :-
+    C = c(La, _, _, _, _, _, _), phrase_c(C, Texte, Ws),
+    phrase_main(Ws, Texte, 0, _, P),
+    lire_analyse([], La, description-par_construction, Texte, [P], F0),
+    lire_analyse([identites], La, description-par_construction, Texte, [P], F),
+    paires_coref(F0, Ps0), paires_coref(F, Ps),
+    exiger(C-Texte-temoin_sans_option(Ps0), Ps0 \== []),
+    exiger(C-Texte-aucune_coreference(Ps), Ps == []).
+
+:- begin_tests(portee_particule_nom_commun_generateur, [setup(lexique_plein), cleanup(oter_lexique)]).
+
+test(nom_commun_et_case, [forall(member(Nom, [fixee, variable]))]) :-
+    graine(Nom, G), set_random(seed(G)),
+    forall(between(1, 80, _), ( tirer_c(C), verifier_c(C) )).
+
+:- end_tests(portee_particule_nom_commun_generateur).
