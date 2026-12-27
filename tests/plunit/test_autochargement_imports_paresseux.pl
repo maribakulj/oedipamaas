@@ -9,6 +9,13 @@
     predicate_property(_, meta_predicate(_))) est sous la même garde d'exception (S1.5) : une bibliothèque qui ne se charge pas ne doit
     jamais faire échouer la résolution.
 
+    SPEC, S1.9 (amendement 2) : « Une forme de déclaration d'autochargement que le point fixe ne reconnaît pas donne un
+    avertissement qui la nomme (une fois par forme), jamais un silence. » Les formes reconnues sont celles de `:- autoload/2` (liste
+    d'imports) et de `:- autoload/1`. La forme inconnue est simulée en écrivant soi-même le fait `M:'$autoload'/3` (le même interne
+    que ci-dessous) avec un troisième argument d'une autre forme, comme le ferait une autre version de SWI-Prolog. « Une fois par
+    forme » est vérifié à l'intérieur d'une résolution (plusieurs tours, plusieurs déclarations) ; chaque test prend des noms de forme
+    neufs, et rien n'est exigé d'une résolution à l'autre.
+
     Ce fichier est à part de test_autochargement_resolution.pl parce qu'il demande un processus où les bibliothèques n'ont pas été
     « préchauffées » : rien ici n'appelle une bibliothèque avant le test d'exécution sous délai, qui est le premier.
 
@@ -38,7 +45,7 @@
 % plunit compte les avertissements avec aggregate_all/3, qu'il autocharge au premier besoin : chargé d'avance
 :- @(use_module(library(aggregate)), plunit).
 
-:- dynamic capture/0, avertissement/1, auto_vu/1.
+:- dynamic capture/0, avertissement/1, auto_vu/1, forme_posee/1.
 
 :- multifile user:message_hook/3.
 :- dynamic user:message_hook/3.
@@ -371,6 +378,114 @@ test(pannes_tirees_graine_variable, [condition(getenv('OEDIPAMAAS_GRAINE_AUTOCHA
     graine_variable(G), pannes_tirees(G).
 
 :- end_tests(garde_de_toute_interrogation).
+
+:- begin_tests(forme_de_declaration_inconnue, [timeout(120), cleanup(user:oter_les_formes)]).
+
+% S1.9, positif : la forme inconnue est nommée par un avertissement, et la résolution réussit
+test(une_forme_inconnue_est_nommee, [forall(member(Genre, [compose, atome])), cleanup(user:oter_les_formes)]) :-
+    dossiers(Racine, _),
+    forme_neuve(Genre, Nom, Forme), declarer_forme(Forme),
+    avec_capture(( resoudre_autochargements(Racine) -> Issue = reussite ; Issue = echec )),
+    assertion(Issue == reussite),
+    nombre_d_avertissements(Nom, N), assertion(N =:= 1).
+
+% S1.9, négatif : les deux formes reconnues (liste d'imports ; tous les exports) ne donnent aucun avertissement
+test(les_formes_reconnues_ne_sont_pas_signalees, [cleanup(user:oter_les_formes)]) :-
+    dossiers(Racine, Libs),
+    neuf(connue, Lib), neuf(porteur, Porteur), neuf(porteur_de_tout, Tout),
+    pred(Lib, P),
+    format(string(C), "~q(x).~n", [P]), ecrire(Libs, Lib, [P/1], C),
+    format(string(C1), ":- autoload(~q, [~q/1]).~n", [Lib, P]), ecrire(Libs, Porteur, [], C1), charger(Libs, Porteur),
+    format(string(C2), ":- autoload(~q).~n", [Lib]), ecrire(Libs, Tout, [], C2), charger(Libs, Tout),
+    avec_capture(resoudre_autochargements(Racine)),
+    findall(S, avertissement(S), As), assertion(As == []),
+    assertion(defini_dans(Porteur:P/1)), assertion(defini_dans(Tout:P/1)).
+
+% S1.9, cas limite : « une fois par forme » : la même forme déclarée trois fois (deux modules), sur une résolution de plusieurs tours
+% (chaîne de bibliothèques) : un seul avertissement ; les imports reconnus sont tous faits
+test(un_seul_avertissement_par_forme_sur_plusieurs_tours, [cleanup(user:oter_les_formes)]) :-
+    dossiers(Racine, Libs),
+    chaine(Libs, 4, Noms), Noms = [Tete, B|_], racine_sur(Racine, Libs, Tete, _),
+    forme_neuve(compose, Nom, F1), F1 =.. [Nom|_], F2 =.. [Nom, [autre/2], []], F3 =.. [Nom, [encore/3], []],
+    neuf(inconnu, M1), neuf(inconnu, M2),
+    declarer_forme(M1, F1), declarer_forme(M1, F2), declarer_forme(M2, F3),
+    avec_capture(resoudre_autochargements(Racine)),
+    nombre_d_avertissements(Nom, N), assertion(N =:= 1),
+    assertion(importe(Tete, B)), imports_en_attente(Attente), assertion(Attente == []).
+
+% S1.9 : deux formes inconnues différentes sont toutes deux nommées ; une déclaration reconnue du même module est faite quand même
+test(deux_formes_inconnues_sont_nommees_et_le_reste_est_fait, [cleanup(user:oter_les_formes)]) :-
+    dossiers(Racine, Libs),
+    neuf(voisine, Lib), neuf(mixte, M), pred(Lib, P),
+    format(string(C), "~q(x).~n", [P]), ecrire(Libs, Lib, [P/1], C),
+    atom_concat(Lib, '.pl', F0), directory_file_path(Libs, F0, Chemin),
+    forme_neuve(compose, Nom1, F1), forme_neuve(atome, Nom2, F2),
+    declarer_forme(M, F1), declarer_forme(M, F2),
+    declarer_fait(M, Chemin, import([P/1])),
+    avec_capture(resoudre_autochargements(Racine)),
+    assertion(averti_de_la_forme(Nom1)), assertion(averti_de_la_forme(Nom2)),
+    assertion(defini_dans(M:P/1)).
+
+% S1.9, cas limite : une forme qui RESSEMBLE à une forme reconnue (même nom, autre arité) n'est pas prise pour elle
+test(un_import_d_une_autre_arite_est_signale, [cleanup(user:oter_les_formes)]) :-
+    dossiers(Racine, _),
+    declarer_forme(import([list_to_heap/2], [])),
+    avec_capture(resoudre_autochargements(Racine)),
+    assertion(averti_de_la_forme(import)).
+
+% S1.9, propriété générale, graine fixée : formes, modules et répétitions tirés
+test(formes_tirees_graine_fixee, [cleanup(user:oter_les_formes)]) :-
+    formes_tirees(20261227).
+
+test(formes_tirees_graine_variable, [condition(getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)), cleanup(user:oter_les_formes)]) :-
+    graine_variable(G), formes_tirees(G).
+
+:- end_tests(forme_de_declaration_inconnue).
+
+% --- les formes inconnues --------------------------------------------------------------------------------------------------
+
+% forme_neuve(+Genre, -Nom, -Forme) : une forme de nom jamais employé (le nom se termine par « _fin » : aucun n'est le préfixe d'un autre)
+forme_neuve(Genre, Nom, Forme) :-
+    flag(numero_des_formes, N, N + 1), format(atom(Nom), "forme~w_inconnue_fin", [N]),
+    ( Genre == atome -> Forme = Nom ; Forme =.. [Nom, [list_to_heap/2], []] ).
+
+declarer_forme(Forme) :- neuf(inconnu, M), declarer_forme(M, Forme).
+declarer_forme(M, Forme) :- declarer_fait(M, library(heaps), Forme).
+declarer_fait(M, Fichier, Forme) :- assertz(M:'$autoload'(Fichier, '-', Forme)), assertz(forme_posee(M)).
+% retirées après chaque test : elles seraient signalées par les résolutions suivantes
+oter_les_formes :- forall(retract(forme_posee(M)), ignore(catch(abolish(M:'$autoload'/3), _, true))).
+
+% le nombre d'avertissements qui nomment la forme
+nombre_d_avertissements(Nom, N) :-
+    atom_string(Nom, S), aggregate_all(count, ( avertissement(A), once(sub_string(A, _, _, _, S)) ), N).
+averti_de_la_forme(Nom) :- nombre_d_avertissements(Nom, N), N >= 1.
+
+formes_tirees(Graine) :-
+    set_random(seed(Graine)), nombre_de_cas(Cas),
+    forall(between(1, Cas, K), un_jeu_de_formes(Graine, K)).
+
+% 1 à 4 formes inconnues, chacune déclarée 1 à 3 fois dans des modules tirés, au milieu d'une chaîne de bibliothèques tirée :
+% chaque forme est nommée par un et un seul avertissement, et la chaîne est résolue
+un_jeu_de_formes(Graine, K) :-
+    dossiers(Racine, Libs),
+    random_between(1, 4, Longueur), chaine(Libs, Longueur, Noms), Noms = [Tete|_], racine_sur(Racine, Libs, Tete, _),
+    neuf(inconnu, M1), neuf(inconnu, M2),
+    random_between(1, 4, NF),
+    findall(Nom-Genre, ( between(1, NF, _), random_member(Genre, [compose, atome]), forme_neuve(Genre, Nom, _) ), Formes),
+    forall(member(Nom-Genre, Formes),
+           ( random_between(1, 3, R),
+             forall(between(1, R, I),
+                    ( random_member(M, [M1, M2]), ( Genre == atome -> F = Nom ; F =.. [Nom, [p/I], []] ), declarer_forme(M, F) )) )),
+    avec_capture(( resoudre_autochargements(Racine) -> Issue = reussite ; Issue = echec )),
+    oter_les_formes,
+    findall(Nom-N, ( member(Nom-_, Formes), nombre_d_avertissements(Nom, N) ), Comptes),
+    imports_en_attente(Attente),
+    (   Issue == reussite, forall(member(_-N, Comptes), N =:= 1), Attente == []
+    ->  true
+    ;   format(user_error, "formes en échec : graine ~w, cas ~w, formes ~q, comptes ~q, attente ~q, issue ~w~n",
+               [Graine, K, Formes, Comptes, Attente, Issue]),
+        fail
+    ).
 
 % --- les générateurs -------------------------------------------------------------------------------------------------------
 
