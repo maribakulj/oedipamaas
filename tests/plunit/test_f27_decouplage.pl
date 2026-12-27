@@ -899,8 +899,19 @@ charger_main :-
         remplacer(Src, ":- module(sortie_noyau,", ":- module(sortie_noyau_main,", S1),
         format(string(Use), ":- use_module('~w').", [Proto]),
         remplacer(S1, ":- use_module(protocole).", Use, S2),
+        % SUBSTITUTION DE LA RÈGLE DE JUSTIFICATION DES FAMILLES (I-5, protocole 1.9). La référence bdfba75 sert à F-27 (le découplage
+        % complet / exploitable / nécessaire), pas à la règle qui dit si une famille est justifiée : celle-ci a changé par décision
+        % (signature exacte de la suffisante, dans la langue de la requête ; codage:famille_justifiee/1 n'existe plus). On remplace donc
+        % l'appel de la référence `codage:famille_justifiee(Famille)` (famille/3 de l'index) par la règle COURANTE,
+        % codage:famille_de_requete_justifiee/3, sur la MÊME requête (N, langue) : l'appelant de la référence passe N et la langue, que la
+        % référence a sous la main (compilation/5). Les deux sorties jugent ainsi la famille avec la même règle. Rien d'autre de la
+        % référence n'est touché, et le critère du test (les champs comparés, dont [qualification]) est inchangé.
+        remplacer(S2, "famille_justifiee(Famille, FJ),", "famille_justifiee(N-Langue-Famille, FJ),", S3),
+        remplacer(S3, "famille_justifiee(Famille, Bool) :-\n    (   codage:famille_justifiee(Famille) -> Bool = true ; Bool = false ).",
+                      "famille_justifiee(N-L-Famille, Bool) :-\n    (   requetes_index:requete_compilee(N, L, _, Qs, _, _, _, Famille) -> true ; existence_error(requete_compilee, N-L) ),\n    (   codage:famille_de_requete_justifiee(Famille, Qs, L) -> Bool = true ; Bool = false ).",
+                  S4),
         tmp_file_stream(utf8, F0, St), close(St), file_name_extension(F0, pl, F1), rename_file(F0, F1),
-        setup_call_cleanup(open(F1, write, W, [encoding(utf8)]), write(W, S2), close(W)),
+        setup_call_cleanup(open(F1, write, W, [encoding(utf8)]), write(W, S4), close(W)),
         load_files(F1, [encoding(utf8), must_be_module(true), imports([])]), delete_file(F1)
     ).
 remplacer(S0, De, Par, S) :-
