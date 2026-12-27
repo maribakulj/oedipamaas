@@ -51,6 +51,8 @@ graine(S) :- ( getenv('OEDIPAMAAS_GRAINE_OPTIM', A), atom_number(A, S0) -> S = S
 % la forme normale disjonctive : liste de clauses, le premier conjoint varie le plus lentement
 ref_dnf(et(Fs), Cs) :- !, ref_prod(Fs, Cs).
 ref_dnf(ou(Fs), Cs) :- !, maplist(ref_dnf, Fs, Css), append(Css, Cs).
+% la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 8, Q-5) : la branche est une conjonction
+ref_dnf(relationnelle(_, _, _, Fs), Cs) :- !, ref_prod(Fs, Cs).
 ref_dnf(A, [[A]]).
 ref_prod([], [[]]).
 ref_prod([F|Fs], Cs) :-
