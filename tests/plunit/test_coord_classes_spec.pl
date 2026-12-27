@@ -52,6 +52,12 @@
           raison partage_non_distribue ; aucun mot de métalangage n'est traité à part. C1 : la condition distribuée reprend le terme tel
           qu'il est compilé (mêmes listes de noms, synonymes compris). C2 : quand un terme est une disjonction, elle est posée dans chaque
           branche.
+      A23 (27/12, précise A22). (1) partage_non_distribue est une marque d'information : à elle seule elle ne change pas le statut (une ligne
+          compilee le reste, une autre ne le devient pas). (2) « ouvre un autre segment » : au moins un mot suit le séparateur libre (une
+          ponctuation n'est pas un mot). (3) « X with Y and Z » : le comitatif porte sur la coordination entière, rien n'est redit. (4) 11I4262
+          en reçoit la raison de partage : voulu. (5) 42B113 en ne nomme pas « son » : défaut antérieur de main, limite connue, constatée par un
+          test. (6) C2, dépendant du porteur à côté d'une disjonction (7 lignes) : limite écrite dans la preuve, condition plus faible et sûre ;
+          le texte ne désigne pas ces lignes : aucun attendu ne leur est propre.
     § 1 domaine : classe et genre, partie propre ; le reste (contexte avant « : », parenthèses, marques de fréquence, facultatif, gabarits,
           scènes, individus, récits, rubriques) ne change pas. § 4 : toute suffisante changée implique l'ancienne (inclusion.pl, K d30) ;
           indetermine est signalé ligne par ligne ; une suffisante devenue insatisfaisable est sûre mais signalée comme défaut antérieur.
@@ -86,10 +92,8 @@
 
     NON TRANCHÉ PAR A19 À A22 : un dépendant hors étendue d'une juxtaposition de coordinations (A16) ; les possessifs pronominaux comme
     dépendants à distribuer et les noms composés (compound) ; la raison comitative sous une disjonction, sur une ligne non_prise_en_charge ou
-    à notation à parenthèse (compilation par gabarit), et l'effet des autres règles de retrait sur la même ligne ; ce qu'est un segment « de
-    la coordination » quand la virgule qui suit le comitatif ouvre un titre en apposition, une proposition ou un absolu (11U4, 71D178,
-    73B83211 en : sans attendu) ; si la préposition d'un « X avec Y et Z » se redit sur Z ; le statut et la note d'une ligne compilee à
-    partage bloqué (seul « pas de gain » est demandé) ; une branche d'un terme disjonctif qui ne contient pas le nom du terme et suffit seule
+    à notation à parenthèse (compilation par gabarit), et l'effet des autres règles de retrait sur la même ligne ; les 7 lignes de la limite
+    C2 d'A23 (6) ; une branche d'un terme disjonctif qui ne contient pas le nom du terme et suffit seule
     (lue juxtaposée, A1) ; ce qu'est le « comitatif » quand « with » est instrumental (lu ici : même règle).
 
     GROUPES (préfixe coord_) : registre, registre_compile ; reference ; definition (R1, R2, R4, § 1) ; disjonction (R2) ; requete (R1, R5, R6) ;
@@ -256,10 +260,10 @@ note_coord(renforcee(coordination_de_classe)).
 porte_la_note(Rs) :- note_coord(N), memberchk(N, Rs).
 nombre_de_notes(Rs, K) :- aggregate_all(count, ( member(R, Rs), R = renforcee(_) ), K).
 
-% les raisons de retrait : R3 (a, b, c), A1, A2, A13, A21, A22 (D2)
+% les raisons de retrait : R3 (a, b, c), A1, A2, A13, A21. partage_non_distribue (A22 D2) n'en est pas une : marque d'information (A23 (1))
 raisons_de_retrait([portee_coordination_ambigue, coordination_sous_exception, coordination_figee,
                     coordination_incomplete, coordination_non_analysee, coordination_sous_frequence,
-                    coordination_portee_comitative, partage_non_distribue]).
+                    coordination_portee_comitative]).
 raison_nommee(Nom, Rs) :- member(R, Rs), nonvar(R), functor(R, Nom, _), !.
 une_raison_de_retrait(Rs) :- raisons_de_retrait(Ns), member(Nom, Ns), raison_nommee(Nom, Rs), !.
 
@@ -1752,6 +1756,25 @@ montage_comitatif(L, P, virgule_avant, Coord, [X, Y, Z, W],
                   [j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 3, punct), j(Y, Y, 'NOUN', 1, conj), j(P, P, 'ADP', 5, case),
                    j(Z, Z, 'NOUN', 3, nmod), j(C, C, 'CCONJ', 7, cc), j(W, W, 'NOUN', 1, conj)]) :-
     coordinateur_conjonctif(L, Coord, C).
+% A23 (2) : un seul mot après le séparateur libre suffit (« X prep Y et Z, W ») ; un séparateur final, ou suivi d'une seule ponctuation,
+% n'ouvre aucun segment (« X prep Y et Z, » ; « ... ; » ; « ..., . »)
+montage_comitatif(L, P, Forme, Coord, [X, Y, Z, W],
+                  [j(X, X, 'NOUN', 0, root), j(P, P, 'ADP', 3, case), j(Y, Y, 'NOUN', 1, nmod), j(C, C, 'CCONJ', 5, cc),
+                   j(Z, Z, 'NOUN', H, conj), j(Sep, Sep, 'PUNCT', 7, punct), j(W, W, 'NOUN', 1, conj)]) :-
+    un_mot_apres(Forme, H, Sep),
+    coordinateur_conjonctif(L, Coord, C).
+montage_comitatif(L, P, Forme, Coord, [X, Y, Z|_],
+                  [j(X, X, 'NOUN', 0, root), j(P, P, 'ADP', 3, case), j(Y, Y, 'NOUN', 1, nmod), j(C, C, 'CCONJ', 5, cc),
+                   j(Z, Z, 'NOUN', H, conj)|Fin]) :-
+    separateur_final(Forme, H, Fin),
+    coordinateur_conjonctif(L, Coord, C).
+un_mot_apres(un_mot_dehors, 1, ',').
+un_mot_apres(un_mot_dedans, 3, ',').
+un_mot_apres(un_mot_point_virgule, 1, ';').
+separateur_final(virgule_finale_dehors, 1, [j(',', ',', 'PUNCT', 1, punct)]).
+separateur_final(virgule_finale_dedans, 3, [j(',', ',', 'PUNCT', 1, punct)]).
+separateur_final(point_virgule_final, 1, [j(';', ';', 'PUNCT', 1, punct)]).
+separateur_final(virgule_puis_point, 1, [j(',', ',', 'PUNCT', 1, punct), j('.', '.', 'PUNCT', 1, punct)]).
 % rattachement_comitatif(Forme, Tete de Z, Relation de Z, Tete de W)
 rattachement_comitatif(chaine_de_y, 3, conj, 3).       % 42B741 fr : Z et W conj du nom comitatif
 rattachement_comitatif(chaine_de_x, 1, conj, 1).       % 71M63 : Z et W conj de la tête de liste
@@ -1766,18 +1789,22 @@ separateur_coordonne(point_virgule_coordinateur, ';').
 
 forme_abstention(F) :- rattachement_comitatif(F, _, _, _).
 forme_abstention(point_virgule).
+forme_abstention(F) :- un_mot_apres(F, _, _).
 forme_sans_abstention(F) :- rattachement_trois(F, _).
 forme_sans_abstention(F) :- rattachement_final(F, _).
 forme_sans_abstention(F) :- separateur_coordonne(F, _).
 forme_sans_abstention(virgule_avant).
+forme_sans_abstention(F) :- separateur_final(F, _, _).
 forme_comitative(F) :- forme_abstention(F) ; forme_sans_abstention(F).
 
-% la condition d'A22, lue sur le texte seul (formes et ordre des jetons, aucune tête ni relation, hormis « case » qui désigne la
-% préposition) : après une préposition comitative, une virgule ou un point-virgule que ne suit aucun coordinateur
+% la condition d'A22, lue sur le texte seul (formes, catégories et ordre des jetons, aucune tête ni relation, hormis « case » qui désigne la
+% préposition) : après une préposition comitative, une virgule ou un point-virgule que ne suit aucun coordinateur, puis au moins un mot
+% (A23 (2) ; une ponctuation n'est pas un mot)
 separateur_apres_comitatif(Ms) :-
     member(mot(I, _, Lm, _, _, _, case, _, _), Ms), lemme_comitatif(Lm),
     member(mot(J, F, _, _, _, _, _, _, _), Ms), J > I, memberchk(F, [',', ';']), J1 is J + 1,
-    \+ ( memberchk(mot(J1, F1, _, _, _, _, _, _, _), Ms), downcase_atom(F1, F1d), memberchk(F1d, [and, et, '&', or, ou]) ), !.
+    \+ ( memberchk(mot(J1, F1, _, _, _, _, _, _, _), Ms), downcase_atom(F1, F1d), memberchk(F1d, [and, et, '&', or, ou]) ),
+    member(mot(K, _, _, U, _, _, _, _, _), Ms), K > J, U \== 'PUNCT', !.
 
 % deux analyses du même texte qui ne diffèrent que par le rattachement. memes_requetes : le code d'avant donne aussi la même suffisante et
 % la même nécessaire ; definitions_seules : ses requêtes diffèrent (une apposition ajoute une relation) mais sa définition est la même
@@ -1786,6 +1813,7 @@ paire_de_rattachements(chaine_de_x, chaine_de_y, memes_requetes).
 paire_de_rattachements(appos_de_x, appos_de_y, definitions_seules).
 paire_sans_abstention(dehors, dedans).
 paire_sans_abstention(fin_tete, fin_dernier).
+paire_sans_abstention(virgule_finale_dehors, virgule_finale_dedans).
 
 preposition(comitative, en, with).      preposition(comitative, fr, avec).
 preposition(autre, en, of).             preposition(autre, fr, de).
@@ -1858,8 +1886,8 @@ controle_tous_exiges(Id, L, N, Ds, Fs, RienDePlus, S) :-
     ;   true ).
 
 % controle_sans_abstention(+Ms) : montages m(Langue, Preposition, Forme, Coordinateur, Mots) sans séparateur après le comitatif. L'avant du
-% montage et, pour un dépendant hors étendue (« X et Y avec Z »), de ses lectures réduites, en un seul sous-processus. « dedans » : la
-% spécification ne dit pas si la préposition se redit sur le second nom : « rien de plus » n'y est pas demandé
+% montage et, pour un dépendant hors étendue (« X et Y avec Z »), de ses lectures réduites, en un seul sous-processus. A23 (3) : dans « X
+% avec Y et Z », le comitatif porte sur la coordination entière et rien n'est redit : la suffisante ne demande rien de plus
 controle_sans_abstention(Ms) :-
     jetons_des_cas(Ms, Cas),
     findall(cas(s(I), N, L, Ps), ( member(cas(I, N, L, Parties), Cas), parties_lues(Parties, Ps) ), Pleins),
@@ -1885,8 +1913,7 @@ controle_sans_abstention(Ms) :-
              assertion(\+ raison_nommee(partage_non_distribue, Rs)),
              ( St0 \== compilee -> assertion(St \== compilee) ; true ),
              incluse(L, S, S0, Inc), assertion(Inc == oui),
-             ( Forme == dedans -> RienDePlus = non ; RienDePlus = oui ),
-             controle_tous_exiges(L-Forme-Ts, L, N, Ds, Fs, RienDePlus, S) )).
+             controle_tous_exiges(L-Forme-Ts, L, N, Ds, Fs, oui, S) )).
 
 % autre préposition : pas d'abstention comitative ; « X prep Y, Z et W » (Z et W conj de X) suit R1 : les trois termes
 controle_non_comitatif(Ms) :-
@@ -1937,24 +1964,25 @@ comitatif_abstention('71M63', en).           % meal with his father, mother and 
 comitatif_abstention('71F512', en).          % with his concubine, his servant, and two saddled asses
 comitatif_abstention('71C1311', en).         % Abraham with Isaac, an ass and the servants on their way to Moriah
 comitatif_abstention('71C1311', fr).
+% un seul mot ou plus après le séparateur libre ouvre un segment (A23 (2)), même un titre, une proposition ou un absolu
+comitatif_abstention('11U4', en).            % ... together with the judging Christ, 'Deesis'
+comitatif_abstention('71D178', en).          % back in Canaan with Jacob, empty their sacks and each of them ...
+comitatif_abstention('73B83211', en).        % ... John the Baptist with others, Elisabeth present
 % sans abstention, et tous les termes exigés (cas cités par A22 et par la tâche)
 comitatif_exige_tout('42B113', en).          % father with son and daughter
 comitatif_exige_tout('42B113', fr).          % père avec son fils et sa fille
 comitatif_exige_tout('11I4262', en).         % fabulous animal with four different heads and four different legs
 comitatif_exige_tout('92D192141', en).       % Psyche with Pan and Echo
 comitatif_exige_tout('92D192141', fr).       % rattaché hors « nmod »
+% A23 (3) : « X with Y and Z » en une seule partie, sans marque : rien n'est redit (les autres cas ont une parenthèse ou un contexte)
+rien_de_plus_reel('92D192141', en).
+rien_de_plus_reel('92D192141', fr).
 % sans abstention : la virgule est avant le comitatif, ou suivie d'un coordinateur, ou absente (rien d'autre n'est fixé ici)
 comitatif_libre('73G531', en).
 comitatif_libre('73B8211', fr).              % avec Jean Baptiste, et Élisabeth
 comitatif_libre('71D182', en).               % with Benjamin, and with gifts for Joseph
 comitatif_libre('71S225', en).               % Joshua, the high priest, with the angel of the Lord and Satan
 comitatif_libre('71S226', en).               % with a bowl on top and seven lamps, and an olive-tree
-% la virgule qui suit le comitatif n'ouvre pas clairement un terme de la coordination (titre en apposition, proposition, absolu) : « ouvre
-% un autre segment de la coordination » ne tranche pas ; sans attendu, le résultat est écrit
-comitatif_ambigu('11U4', en).                % ... together with the judging Christ, 'Deesis'
-comitatif_ambigu('71D178', en).              % back in Canaan with Jacob, empty their sacks and each of them ...
-comitatif_ambigu('73B83211', en).            % ... John the Baptist with others, Elisabeth present
-
 % le nom introduit par « with » / « avec » n'est pas un nmod nominal (ADP case sur un autre rattachement)
 comitatif_autrement_rattache('92D192141', fr).
 comitatif_autrement_rattache('73G531', en).
@@ -2029,8 +2057,7 @@ test(temoin_les_analyses_des_cas_nommes_different) :-
              assertion(a_une_preposition_comitative(M1)), assertion(\+ comitatif(M1, _)) )).
 test(temoin_le_separateur_est_lu_sur_les_cas_nommes) :-
     forall(comitatif_abstention(N, L), assertion(abstention_attendue_sur(N, L))),
-    forall(( comitatif_exige_tout(N1, L1) ; comitatif_libre(N1, L1) ), assertion(\+ abstention_attendue_sur(N1, L1))),
-    forall(comitatif_ambigu(N2, L2), assertion(abstention_attendue_sur(N2, L2))).
+    forall(( comitatif_exige_tout(N1, L1) ; comitatif_libre(N1, L1) ), assertion(\+ abstention_attendue_sur(N1, L1))).
 
 test(le_cas_nomme_s_abstient_et_garde_l_union, [forall(comitatif_abstention(N, L))]) :-
     lire_avant([N]), abstient_reel(N-L).
@@ -2041,32 +2068,33 @@ test(le_cas_sans_separateur_exige_tous_les_termes, [forall(comitatif_exige_tout(
     ( St0 \== compilee -> assertion(St \== compilee) ; true ),
     incluse(L, S, S0, Inc), assertion(Inc == oui),
     union_d_avant(S0, Ds),
-    controle_tous_exiges(N-L, L, N, Ds, [], non, S).
+    ( rien_de_plus_reel(N, L) -> RienDePlus = oui ; RienDePlus = non ),
+    controle_tous_exiges(N-L, L, N, Ds, [], RienDePlus, S).
 % R1 sur la définition : un groupe exigé par terme ; aucun terme seul ne la satisfait, ni deux sans le troisième. La parenthèse
 % (« father-love », « amour paternel »), hors de la partie propre, est inchangée : ses unités, lues dans la définition d'avant, sont données
-test(la_definition_exige_chaque_terme_de_42B113, [forall(member(L-Mots, [en-[father, son, daughter], fr-['père', fils, fille]]))]) :-
-    avant_def('42B113', L, def(_, [_|Parenthese], _, _, _)), definition_de('42B113', L, def(_, E, _, _, _)),
-    format(user_error, "  42B113 ~w : ~q~n", [L, E]),
-    findall(mot(W), member(W, Mots), Us),
-    findall(U, ( member(un_de(As), Parenthese), member(A, As), member(U, A) ), Extras),
-    append(Us, Extras, Tout), assertion(satisfait(E, Tout)),
-    forall(select(_, Us, Moins), ( append(Moins, Extras, M2), assertion(\+ satisfait(E, M2)) )).
+test(la_definition_exige_chaque_terme_de_42B113_fr) :- definition_exige('42B113', fr, ['père', fils, fille]).
+% limite connue (A23 (5)) : la définition de 42B113 en ne nomme pas « son », défaut antérieur de main, hors de la règle. Les autres termes
+% restent exigés ; le test échoue si « son » apparaît dans la définition : la limite est alors à revoir. La suffisante, elle, est jugée par
+% le_cas_sans_separateur_exige_tous_les_termes, qui exige chaque terme de l'union d'avant
+test(limite_connue_42B113_en_ne_nomme_pas_son) :-
+    definition_exige('42B113', en, [father, daughter]),
+    avant_def('42B113', en, D0), definition_de('42B113', en, D),
+    assertion(\+ nomme(son, D0)),                                                  % témoin : le défaut est déjà dans main
+    assertion(\+ nomme(son, D)),
+    assertion(nomme(daughter, D)).                                                 % témoin : la recherche trouve un nom présent
 test(le_cas_sans_separateur_n_a_pas_la_raison_comitative, [forall(comitatif_libre(N, L))]) :-
     lire_avant([N]), sans_raison_comitative(N-L), assertion(pas_de_gain(N-L)).
 % exhaustif : toutes les lignes de classe et de genre à « with » / « avec » et « and » / « et » / « & » : avec un séparateur que ne suit
 % aucun coordinateur, l'abstention et la lecture de main ; sans, jamais la raison, ni gain de compilee, ni suffisante plus permissive
 test(toutes_les_lignes_comitatives_a_separateur_s_abstiennent) :-
     lignes_comitatives(Ps),
-    findall(N-L, ( member(N-L, Ps), abstention_attendue_sur(N, L), \+ comitatif_ambigu(N, L), \+ hors_de_l_abstention(N, L, _) ),
-            Dedans),
+    findall(N-L, ( member(N-L, Ps), abstention_attendue_sur(N, L), \+ hors_de_l_abstention(N, L, _) ), Dedans),
     length(Ps, KP), length(Dedans, KD),
     format(user_error, "coord_comitatif_reel : ~d lignes à préposition comitative et « et », ~d sous l'abstention : ~q~n", [KP, KD, Dedans]),
     assertion(forall(comitatif_abstention(N1, L1), memberchk(N1-L1, Dedans))),
     exclude(respecte, Dedans, Faux), length(Faux, KF),
     ( Faux == [] -> true ; afficher_defauts(comitatif, Faux) ),
-    assertion(KF == 0),
-    forall(( comitatif_ambigu(N2, L2), suffisante(N2, L2, _, _, St2, Rs2) ),
-           format(user_error, "  ambigu ~w ~w : ~w ~q~n", [N2, L2, St2, Rs2])).
+    assertion(KF == 0).
 test(les_lignes_comitatives_sans_separateur_n_ont_pas_la_raison) :-
     lignes_comitatives(Ps),
     findall(N-L, ( member(N-L, Ps), \+ abstention_attendue_sur(N, L) ), Sans),
@@ -2079,8 +2107,7 @@ test(les_lignes_comitatives_sans_separateur_n_ont_pas_la_raison) :-
 % la suffisante et la nécessaire d'avant (§ 1, gabarit), sa définition suit R1 (A22)
 test(les_lignes_hors_de_la_regle_a_separateur_gardent_la_lecture_de_main) :-
     lignes_comitatives(Ps),
-    findall(N-L, ( member(N-L, Ps), abstention_attendue_sur(N, L), \+ comitatif_ambigu(N, L),
-                   once(hors_de_l_abstention(N, L, M)), M \== genre_hors_termes ), Hors),
+    findall(N-L, ( member(N-L, Ps), abstention_attendue_sur(N, L), once(hors_de_l_abstention(N, L, M)), M \== genre_hors_termes ), Hors),
     assertion(memberchk('95A(PHRIXUS)31'-en, Hors)),
     exclude(lecture_inchangee, Hors, Faux), assertion(Faux == []).
 test(les_lignes_hors_de_la_regle_sans_separateur_suivent_les_autres_regles) :-
@@ -2096,6 +2123,16 @@ test(le_comitatif_entre_parentheses_ne_compte_pas) :-
     assertion(\+ raison_nommee(coordination_portee_comitative, Rs)).
 
 :- end_tests(coord_comitatif_reel).
+
+definition_exige(N, L, Mots) :-
+    avant_def(N, L, def(_, [_|Parenthese], _, _, _)), definition_de(N, L, def(_, E, _, _, _)),
+    format(user_error, "  ~w ~w : ~q~n", [N, L, E]),
+    findall(mot(W), member(W, Mots), Us),
+    findall(U, ( member(un_de(As), Parenthese), member(A, As), member(U, A) ), Extras),
+    append(Us, Extras, Tout), assertion(satisfait(E, Tout)),
+    forall(select(_, Us, Moins), ( append(Moins, Extras, M2), assertion(\+ satisfait(E, M2)) )).
+% nomme(+Mot, +Terme) : un atome du terme est ce mot, à la casse près
+nomme(W, T) :- sub_term(A, T), atom(A), downcase_atom(A, W), !.
 
 % le nom comitatif porte-t-il lui-même une chaîne conj ?
 nom_comitatif_tete(Ms) :- comitatif(Ms, D), memberchk(mot(_, _, _, _, _, D, conj, _, _), Ms), !.
@@ -2140,6 +2177,15 @@ test(limite_comitatif_et_deux_coordinateurs, [forall(member(L, [en, fr]))]) :-
     assertion(dans_le_domaine(L, Js)),
     lecture_synthetique(L, Js, ( definition_de(N, L, D), suffisante(N, L, S, Ne, St, Rs) )),
     abstention_comitative(N, L, S0-Ne0-St0-Rs0-D0, S-Ne-St-Rs-D).
+% limites d'A23 (2) : exactement un mot après le séparateur libre ; aucun mot après lui
+test(limite_un_seul_mot_apres_le_separateur, [forall(member(L, [en, fr]))]) :-
+    preposition(comitative, L, P), vocabulaire(L, [X, Y, Z, W|_]),
+    findall(m(L, P, F, C, [X, Y, Z, W]), ( un_mot_apres(F, _, _), member(C, [et, esperluette]) ), Ms),
+    controle_comitatif(Ms).
+test(limite_separateur_sans_mot_apres_lui, [forall(member(L, [en, fr]))]) :-
+    preposition(comitative, L, P), vocabulaire(L, [X, Y, Z, W|_]),
+    findall(m(L, P, F, C, [X, Y, Z, W]), ( separateur_final(F, _, _), member(C, [et, esperluette]) ), Ms),
+    controle_sans_abstention(Ms).
 % négatif : « of », « de », « in », « dans » : R1, pas d'abstention comitative
 test(une_autre_preposition_n_abstient_pas, [forall(( member(L, [en, fr]), preposition(autre, L, P) ))]) :-
     vocabulaire(L, Ts0), length(Ts, 4), append(Ts, _, Ts0),
@@ -2227,14 +2273,10 @@ decisions_conformes(N, L, _, D1-S1-Ne1-St1-_, D2-S2-Ne2-St2-_) :-
     hors_de_l_abstention(N, L, _), !,
     D1 =@= D2, S1-Ne1 =@= S2-Ne2, St1 == St2.
 decisions_conformes(N, L, Ms, D1-S1-Ne1-St1-Rs1, D2-S2-Ne2-St2-Rs2) :-
-    separateur_apres_comitatif(Ms), \+ comitatif_ambigu(N, L), !,
+    separateur_apres_comitatif(Ms), !,
     D1 =@= D2, S1-Ne1 =@= S2-Ne2, St1 == St2,
     ( St1 == non_prise_en_charge -> true
     ; raison_nommee(coordination_portee_comitative, Rs1), raison_nommee(coordination_portee_comitative, Rs2), St1 == partielle ).
-decisions_conformes(N, L, _, _-_-_-_-Rs1, _-_-_-_-Rs2) :-
-    comitatif_ambigu(N, L), !,
-    ( raison_nommee(coordination_portee_comitative, Rs1) -> raison_nommee(coordination_portee_comitative, Rs2)
-    ; \+ raison_nommee(coordination_portee_comitative, Rs2) ).
 decisions_conformes(_, _, _, _-_-_-_-Rs1, _-_-_-_-Rs2) :-
     \+ raison_nommee(coordination_portee_comitative, Rs1), \+ raison_nommee(coordination_portee_comitative, Rs2).
 
@@ -2399,12 +2441,11 @@ controle_distribution(R, Echecs) :-
     lecture_synthetique(L, Js, suffisante(N, L, S, Ne, St, Rs)),
     format(user_error, "  ~w ~q : ~w ~q~n    avant ~q~n    S = ~q~n", [L, Id, St, Rs, S0, S]),
     analyse(Js, _, [phrase(Ms)]),
-    % A22 (D2) : un partage bloqué pose la raison partage_non_distribue ; le statut d'une ligne compilee n'est alors pas dit (R5 : pas de gain)
-    ( partages_bloques(Ms, Rangs, Hors, []) -> Bloque = non ; Bloque = oui ),
+    % A23 (1) : un partage bloqué, et sa marque, ne changent pas le statut : une ligne compilee le reste
     (   recus(Ms, Rangs, Hors, [_|_])
     ->  Propres = [ la_locale_seule_ne_suffit_pas-n_implique_pas_formule(L, N, et(Ds), S),
-                    statut_et_note-statut_selon_le_partage(Bloque, St0, St, Rs) ]
-    ;   Propres = [ statut-( Bloque == oui -> pas_de_gain_de_statut(St0, St) ; statut_apres_local(St0, St) ) ] ),  % A20 b
+                    statut_et_note-statut_apres(St0, St, Rs) ]
+    ;   Propres = [ statut-statut_apres_local(St0, St) ] ),                                                        % A20 b
     % A20 b : le dépendant n'est pas exigé du terme qui porte déjà la même relation
     findall(non_distribue_sur_terme_bloque-s_n_implique_pas(L, N, S, FD),
             ( member(H, Hors), member(T, Rangs), \+ recoit(Ms, T, H),
@@ -2419,9 +2460,9 @@ controle_distribution(R, Echecs) :-
 % les couples (terme, dépendant) réellement distribués : un terme qui ne le portait pas le reçoit
 recus(Ms, Rangs, Hors, Cs) :-
     findall(T-H, ( member(H, Hors), member(T, Rangs), \+ memberchk(mot(H, _, _, _, _, T, _, _, _), Ms), recoit(Ms, T, H) ), Cs).
-statut_selon_le_partage(non, St0, St, Rs) :- statut_apres(St0, St, Rs).
-statut_selon_le_partage(oui, St0, St, _) :- pas_de_gain_de_statut(St0, St).
-pas_de_gain_de_statut(St0, St) :- ( St0 \== compilee -> St \== compilee ; true ).
+% A23 (1), sur une ligne réelle : compilee le reste, sauf raison de retrait d'une autre règle ; une autre ne le devient pas
+statut_inchange_par_la_marque(compilee, St, Rs) :- !, ( St == compilee -> true ; une_raison_de_retrait(Rs) ).
+statut_inchange_par_la_marque(_, St, _) :- St \== compilee.
 % R5 et A19 : une ligne compilee le reste, avec la note ; une autre ne le devient pas
 statut_apres(compilee, St, Rs) :- !, St == compilee, porte_la_note(Rs).
 statut_apres(_, St, _) :- St \== compilee.
@@ -2765,9 +2806,7 @@ controle_reel(exacte, j(N, L, _, _, _, _, Fs)) :-
     ;   true ).
 controle_reel(statut_et_necessaire, j(N, L, _, _, _, _, _)) :-
     once(avant_requete(N, L, _, Ne0, St0, _)), suffisante(N, L, _, Ne, St, Rs),
-    once(ligne_a_dependant(N, L, Ms, Termes, Hors)),
-    ( partages_bloques(Ms, Termes, Hors, []) -> Bloque = non ; Bloque = oui ),                     % A22 (D2)
-    (   statut_selon_le_partage(Bloque, St0, St, Rs),
+    (   statut_apres(St0, St, Rs),                                                                 % partage bloqué ou non (A23 (1))
         ( Ne0 = requete(_, _) -> equivalentes(L, Ne, Ne0) ; Ne == aucune )
     ->  true
     ;   format(user_error, "DEFAUT statut ~w ~w : ~w -> ~w ~q~n    Ne0 ~q Ne ~q~n", [N, L, St0, St, Rs, Ne0, Ne]), fail ).
@@ -2791,8 +2830,8 @@ test(statut_note_et_necessaire) :- controle_des_reels(statut_et_necessaire).
 % ================================================================================================================================
 % A22 (D2) : un partage bloqué par A20 (b) reçoit la raison nommée partage_non_distribue (73C841 fr, 11P911 en). Un partage est bloqué quand
 % un dépendant hors étendue ne va pas à un terme qui porte déjà un dépendant direct de même étiquette UD. Sans partage bloqué (tout est
-% distribué, tout est local, disjonction), pas de raison. Aucun mot de métalangage n'est traité à part. Le statut d'une ligne compilee à
-% partage bloqué n'est pas dit : seul « aucune ligne ne gagne compilee » (R5) est demandé.
+% distribué, tout est local, disjonction), pas de raison. Aucun mot de métalangage n'est traité à part. A23 (1) : la marque ne change pas à
+% elle seule le statut : une ligne compilee à partage bloqué le reste, une autre ne le devient pas.
 % ================================================================================================================================
 
 % les couples Dépendant hors étendue - Terme qui ne le reçoit pas
@@ -2806,7 +2845,7 @@ controle_partage(r(Id, L, Js, Rangs, Hors, _, _, St0, _), Echecs) :-
     format(user_error, "  ~w ~q : bloqués ~w, ~w ~q~n", [L, Id, Bs, St, Rs]),
     (   Bs \== [], \+ memberchk(mot(_, or, _, _, _, _, cc, _, _), Ms), \+ memberchk(mot(_, ou, _, _, _, _, cc, _, _), Ms)
     ->  proprietes_en_echec([ raison_de_partage-raison_nommee(partage_non_distribue, Rs),
-                              pas_de_gain-( St0 \== compilee -> St \== compilee ; true ) ], Echecs)
+                              statut_non_change-statut_apres_local(St0, St) ], Echecs)
     ;   proprietes_en_echec([ aucune_raison_de_partage-( \+ raison_nommee(partage_non_distribue, Rs) ) ], Echecs) ).
 
 % complément fait d'un mot de métalangage (« of the name », « de l'histoire ») : traité comme un autre
@@ -2845,7 +2884,9 @@ partage_reel('92B12182', en, non).   % Jupiter and Europa as lovers : distribué
 
 test(un_partage_bloque_recoit_la_raison) :-
     findall(C, cas_partage(bloque, C), Cs), lectures_dep(Cs, Rs),
-    maplist(temoin_partage(bloque), Rs), defauts(controle_partage, Rs, D), assertion(D == []).
+    maplist(temoin_partage(bloque), Rs),
+    assertion(member(r(_, _, _, _, _, _, _, compilee, _), Rs)),                  % témoin : A23 (1) est jugé sur des lignes compilee avant
+    defauts(controle_partage, Rs, D), assertion(D == []).
 test(sans_partage_bloque_pas_de_raison) :-
     findall(C, cas_partage(libre, C), Cs), lectures_dep(Cs, Rs),
     maplist(temoin_partage(libre), Rs), defauts(controle_partage, Rs, D), assertion(D == []).
@@ -2857,21 +2898,24 @@ test(les_lignes_reelles_citees, [forall(partage_reel(N, L, Attendu))]) :-
     lire_avant([N]), avant(N, L, _, _, St0, _), suffisante(N, L, _, _, St, Rs),
     format(user_error, "  ~w ~w : ~w -> ~w ~q~n", [N, L, St0, St, Rs]),
     (   Attendu == oui
-    ->  assertion(raison_nommee(partage_non_distribue, Rs)), ( St0 \== compilee -> assertion(St \== compilee) ; true )
+    ->  assertion(raison_nommee(partage_non_distribue, Rs)), assertion(statut_inchange_par_la_marque(St0, St, Rs))
     ;   assertion(\+ raison_nommee(partage_non_distribue, Rs)) ).
-% à la lettre d'A19 et d'A20 (b) : « four different heads and four different legs », le « different » de « heads » précède le premier terme
-% et « legs » porte déjà un amod
+% à la lettre d'A19 et d'A20 (b), voulu selon A23 (4) : « four different heads and four different legs », le « different » de « heads »
+% précède le premier terme et « legs » porte déjà un amod
 test(la_11I4262_en_a_un_different_bloque) :-
     N = '11I4262', L = en, lire_avant([N]),
     once(libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)])), once(chaine(Ms, Termes)),
     dependants_hors(Ms, Termes, Hors), partages_bloques(Ms, Termes, Hors, Bs), assertion(Bs \== []),       % témoin
-    suffisante(N, L, _, _, _, Rs), format(user_error, "  ~w ~w : bloqués ~w, ~q~n", [N, L, Bs, Rs]),
-    assertion(raison_nommee(partage_non_distribue, Rs)).
+    avant(N, L, _, _, St0, _), suffisante(N, L, _, _, St, Rs),
+    format(user_error, "  ~w ~w : bloqués ~w, ~w -> ~w ~q~n", [N, L, Bs, St0, St, Rs]),
+    assertion(raison_nommee(partage_non_distribue, Rs)), assertion(statut_inchange_par_la_marque(St0, St, Rs)).
 % les lignes réelles du tirage de la distribution : la raison exactement quand un partage y est bloqué
 test(les_lignes_du_tirage_ont_la_raison_quand_un_partage_est_bloque) :-
     tirage_reel(_, Cas), pairs_de(Cas, Ns), lire_avant(Ns),
     findall(N-L-Bs-Rs, ( member(reel(N, L, Ms, Termes, Hors), Cas), partages_bloques(Ms, Termes, Hors, Bs),
                          suffisante(N, L, _, _, St, Rs), St \== non_prise_en_charge ), Vs),
+    findall(N-L-St0-St1, ( member(N-L-[_|_]-_, Vs), once(avant_requete(N, L, _, _, St0, _)), suffisante(N, L, _, _, St1, Rs1),
+                           \+ statut_inchange_par_la_marque(St0, St1, Rs1) ), Changes),                  % A23 (1)
     include([_-_-[_|_]-_]>>true, Vs, Bloques), include([_-_-[]-_]>>true, Vs, Libres),
     length(Bloques, NB), length(Libres, NL),
     findall(N-L, ( member(N-L-_-Rs, Bloques), \+ raison_nommee(partage_non_distribue, Rs) ), Muettes),
@@ -2879,7 +2923,9 @@ test(les_lignes_du_tirage_ont_la_raison_quand_un_partage_est_bloque) :-
     length(Muettes, NbM), length(EnTrop, NbE),
     format(user_error, "coord_partage : tirage, ~d lignes à partage bloqué (~d sans la raison : ~q), ~d sans blocage (~d avec la raison : ~q)~n",
            [NB, NbM, Muettes, NL, NbE, EnTrop]),
-    assertion(NB >= 1), assertion(NL >= 30), assertion(Muettes == []), assertion(EnTrop == []).
+    assertion(NB >= 1), assertion(NL >= 30), assertion(Muettes == []), assertion(EnTrop == []),
+    format(user_error, "coord_partage : statuts changés sur les lignes à partage bloqué : ~q~n", [Changes]),
+    assertion(Changes == []).
 test(partages_tires_au_hasard) :-
     graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
     format(user_error, "coord_partage : graine ~d, ~d cas bloqués ou libres (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
@@ -3212,6 +3258,18 @@ test(la_raison_comitative_n_est_que_sur_un_libelle_a_comitatif_et_coordination) 
 test(la_raison_de_partage_n_est_que_sur_une_ligne_a_coordinateur_conjonctif) :-
     findall(N-L-St, ( balayee(N, L, _, St, Rs, _), raison_nommee(partage_non_distribue, Rs), \+ a_une_conjonction(N, L) ), Ds),
     afficher(a22, Ds), assertion(Ds == []).
+% A23 (1), exhaustif : sur toute ligne marquée, le statut est celui des règles existantes : compilee avant le reste sauf raison de retrait,
+% une autre ne le devient pas
+test(la_marque_de_partage_seule_ne_change_pas_le_statut) :-
+    findall(N-L-St-Rs, ( balayee(N, L, _, St, Rs, _), raison_nommee(partage_non_distribue, Rs) ), Marquees),
+    findall(N, member(N-_-_-_, Marquees), Ns), lire_avant(Ns),
+    findall(N-L-St0-St-Rs, ( member(N-L-St-Rs, Marquees), once(avant_requete(N, L, _, _, St0, _)) ), Vs),
+    length(Marquees, KM), length(Vs, KV),
+    aggregate_all(count, member(_-_-compilee-_-_, Vs), KC),
+    format(user_error, "coord_balayage : ~d lignes à partage_non_distribue, ~d comparées à l'avant, ~d compilee avant~n", [KM, KV, KC]),
+    assertion(KV >= 1),                                                                                   % non vacueux
+    findall(N-L-St0-St-Rs, ( member(N-L-St0-St-Rs, Vs), \+ statut_inchange_par_la_marque(St0, St, Rs) ), Ds),
+    afficher(a23_statut, Ds), assertion(Ds == []).
 
 :- end_tests(coord_balayage).
 
@@ -3320,6 +3378,7 @@ defaut_forme(N-L-_, D) :-
     suffisante(N, L, S, _, St, Rs),
     (   O \== A -> D = definition(A, O)
     ;   une_raison_de_retrait(Rs) -> D = raison_de_retrait(Rs)
+    ;   raison_nommee(partage_non_distribue, Rs) -> D = partage_sans_dependant(Rs)           % des noms seuls : rien à partager
     ;   St0 == compilee, St \== compilee -> D = compilee_perdue(St, Rs)
     ;   St0 \== compilee, St == compilee -> D = compilee_gagnee(St0)
     ;   St0 == compilee, S \=@= S0, \+ porte_la_note(Rs) -> D = renforcee_sans_note(S0, S)
@@ -3518,7 +3577,8 @@ controle(r3(N-L, Rs), D) :-
     ;   D = aucun ).
 controle(hors_termes(N-L, A, B, Rs), D) :-                % A11
     (   genre_hors_termes(N, L)
-    ->  ( B =@= A, nombre_de_notes(Rs, 0), \+ une_raison_de_retrait(Rs) -> D = aucun ; D = genre_hors_termes_change(A, B, Rs) )
+    ->  (   B =@= A, nombre_de_notes(Rs, 0), \+ une_raison_de_retrait(Rs), \+ raison_nommee(partage_non_distribue, Rs) -> D = aucun
+        ;   D = genre_hors_termes_change(A, B, Rs) )
     ;   D = aucun ).
 controle(necessaire(L, Ne0, Ne), D) :-                  % R6
     (   Ne0 == aucune -> ( Ne == aucune -> D = aucun ; D = necessaire_apparue(Ne) )
