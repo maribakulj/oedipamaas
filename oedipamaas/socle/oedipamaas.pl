@@ -1014,10 +1014,15 @@ versions_du_chemin(Ctx, Vs, V0) :-
         % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
         % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
         % protocole 1.1 : preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique, sa version et son index
-        Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
+        % protocole 1.9 (I-3) : politique, l'identité et l'empreinte de la politique d'approbation des familles (codage.pl, chargé ici
+        % aussi quand aucun document n'est valide : la politique ne dépend pas du lot)
+        module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
+        directory_file_path(Dir, codage, Codage), use_module(Codage, []),
+        politique_du_noyau(Politique),
+        Vs = _{politique: Politique, moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
                k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, k_rangs: KRangs, second_rang: SecondRang, langues: null,
                analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc, marqueurs_recit: Mr}
-    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, k_rangs: null,
+    ;   Vs = _{politique: null, moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, k_rangs: null,
                second_rang: "sans_objet", langues: null, analyseur: V0.analyseur, reglages: Rg}      % 1.8 : la baseline n'a pas de K
     ).
 
@@ -1064,7 +1069,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              connaissances_commun, connaissances_en, connaissances_fr, figuration]), Dx = Dir
+                              connaissances_commun, connaissances_en, connaissances_fr, figuration, signature_famille]), Dx = Dir
                  ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
@@ -1288,12 +1293,27 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         preuves_avant_interruption(K.module, L, Codes, Echeance, Avant0),
         findall(H-V, verdict_preuve(H, V), Verdicts),
         findall(H-V, verdict_preuve_moins(H, V), VerdictsMoins),                       % garde C_E : [] si K n'a aucun alias réfuté
-        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
-        preuves_avant_interruption_json(K.module, Verdicts, Avant0, Avant),
+        % la source des témoins (protocole 1.9) : le graphe que le noyau a lu (normalisation:enrichir/3, comme codage.pl) et le champ
+        % du document d'où vient le texte analysé (texte_de_figure/2)
+        source_des_temoins(Doc, L, Fs, Source),
+        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, Source,
+                        sortie(Js, Ecartes, SansSuff, Complet)),
+        preuves_avant_interruption_json(K.module, Verdicts, Avant0, Source, Avant),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
         interruption_diagnostique(Codes, EnRetardN, CompletDiag, IntDiag),
         Res = ok(Js, Ecartes, SansSuff, Complet, Cause, Phase, Avant, CompletDiag, IntDiag)
+    ).
+
+% source_des_temoins(+Doc, +Langue, +Assertions, -Source) : source(Graphe, Champ, TexteDuChamp), ou sans_source sans texte de figure
+% (aucune preuve n'est alors possible). Champ : "description" si le texte de figure en vient, sinon "texte"
+source_des_temoins(Doc, L, Fs, Source) :-
+    (   texte_de_figure(Doc, _)
+    ->  normalisation:enrichir(L, Fs, G),
+        ( champ(Doc, description, _) -> K = description ; K = texte ),
+        atom_string(K, Champ), get_dict(K, Doc, Brut),
+        Source = source(G, Champ, Brut)
+    ;   Source = sans_source
     ).
 
 % La lecture de la figure (D0-b, D-r) : le texte de figure du document, lu avec le genre effectif (genre_de_lecture/3), l'ancrage que ce genre et

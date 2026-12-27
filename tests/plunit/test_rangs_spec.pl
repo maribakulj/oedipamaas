@@ -94,6 +94,7 @@ module_socle(Nom, F) :-
 
 :- module_socle(protocole, F), use_module(F).
 :- module_socle(codage, F), use_module(F, []).
+:- use_module(familles_d_essai, []).
 :- module_socle(sortie_noyau, F), use_module(F, []).
 % l'empreinte d'un manifeste jouet se calcule comme celle d'un vrai K (Révision 8 : connaissances_k:verifier_manifeste/1)
 :- racine_testee(R), atom_concat(R, '/oedipamaas/k/format_k.pl', F), use_module(F, [empreinte_terme/2]).
@@ -140,9 +141,10 @@ p_rang1(I, P) :- hk(I, [rel(r1a)], H), preuve_fx(I, [H], P).
 % (verdict « aucun » : aucune vérification notée)
 
 % la famille des codes d'essai est justifiée, sauf celle des etablissable (un etablissable à famille justifiée demanderait
-% une note renforcee(_) : hors sujet ici)
-famille_d_essai(famille_rangs).
-famille_du_code(St, F) :- ( St == etablissable -> F = famille_non_justifiee ; famille_d_essai(F) ).
+% une note renforcee(_) : hors sujet ici). Protocole 1.9 : la famille est la signature exacte, type du libellé compris : les codes dont la
+% famille est justifiée sont des libellés « classe » (approuvés), les etablissable des libellés « scene » (autre famille, non approuvée)
+type_du_code(St, T) :- ( St == etablissable -> T = scene ; T = classe ).
+approbation_d_essai(Entree) :- familles_d_essai:entree_de_politique(classe, requete(n, type(v(x), a)), fr, Entree).
 
 code_du_noyau(c(N, St, PVs, _), code(N, St, Ps, annexe(Co, Ne))) :-
     pairs_keys(PVs, Ps), ( St == incomplet -> Co = incomplet, Ne = aucune ; Co = complet, Ne = etablie ).
@@ -152,14 +154,14 @@ verdicts(Cs, Vs) :-
 
 installer(c(N, St, _, CompSt)) :-
     ( CompSt == compilee -> Raisons = [] ; Raisons = [detecteur_d_essai] ),
-    famille_du_code(St, Fam),
-    assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, CompSt, Raisons, Fam)).
+    type_du_code(St, Ty), familles_d_essai:famille_de_l_index(Ty, type(v(x), a), Fam),
+    assertz(requetes_index:requete_compilee(N, fr, Ty, requete(N, type(v(x), a)), aucune, CompSt, Raisons, Fam)).
 desinstaller(c(N, _, _, _)) :- retractall(requetes_index:requete_compilee(N, _, _, _, _, _, _, _)).
 
 traduire(Cible, K, Cs, Js) :-
-    maplist(code_du_noyau, Cs, Codes), verdicts(Cs, Vds), famille_d_essai(Fam),
+    maplist(code_du_noyau, Cs, Codes), verdicts(Cs, Vds), approbation_d_essai(Entree),
     setup_call_cleanup(
-        ( maplist(installer, Cs), asserta(codage:familles_justifiees([Fam]), Ref) ),
+        ( maplist(installer, Cs), asserta(codage:familles_justifiees([Entree]), Ref) ),
         (   Cible:codes_vers_json(fr, reglage(300000, 30000, [], Vds), Codes, kctx(K, "rangs-essai", "normal"),
                                   sortie(Js0, _, _, _)) -> true ; throw(traduction_en_echec) ),
         ( erase(Ref), maplist(desinstaller, Cs) )),
@@ -196,7 +198,10 @@ erreur_explicite(G) :-
 
 empreinte_ref('6549af4631586e005fbce8a6b535a8a431248f8608df9504ffdb0cc75f3d167d').
 
+% la copie figée appelle codage:famille_justifiee/1 (la famille de l'index), qui n'existe plus depuis la 1.9 : un adaptateur explicite la
+% pose (familles_d_essai.pl) ; le fichier figé et son empreinte sont inchangés
 charger_ref :-
+    familles_d_essai:adaptateur_des_copies_figees,
     (   ref_chargee -> true
     ;   dossier_des_tests(D),
         absolute_file_name('references/sortie_noyau_1_6.pl.ref', F, [relative_to(D), access(read)]),
@@ -690,9 +695,9 @@ code_sans_preuve(N, Rang, C) :-
 
 :- begin_tests(rangs_validateur).
 
-test(la_commande_ecrit_la_1_8) :- version_protocole(V), assertion(V == "1.8").
+test(la_commande_ecrit_la_1_9) :- version_protocole(V), assertion(V == "1.9").
 test(versions_acceptees) :-
-    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
+    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 
 % témoin : la forme 1.6 des mêmes codes (sans rang) est toujours acceptée
 test(temoin_1_6_sans_rang,

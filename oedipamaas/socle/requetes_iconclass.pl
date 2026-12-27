@@ -90,6 +90,7 @@
 :- use_module(library(pairs)).
 :- use_module(library(yall)).
 :- use_module(requetes).
+:- reexport(signature_famille, [signature/3]).       % la signature exacte d'une famille (I-5), à côté de famille/3
 :- use_module(analyse_corrigee, []).
 :- use_module(renforcement, []).
 :- use_module(definitions, []).

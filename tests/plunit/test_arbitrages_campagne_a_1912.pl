@@ -27,6 +27,7 @@
 
     Un test qui échoue contre le moteur est un résultat : il ne s'ajuste pas.  */
 :- use_module('../../oedipamaas/socle/codage', []).
+:- use_module(familles_d_essai, []).
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/protocole', []).
@@ -64,8 +65,9 @@ installer_index(Cas, LQ, F, sauve(Index, Familles)) :-
     findall(r(A, B, C, D, E, St, Rs, Fa), requetes_index:requete_compilee(A, B, C, D, E, St, Rs, Fa), Index),
     findall(Fs, codage:familles_justifiees(Fs), Familles),
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
-    assertz(requetes_index:requete_compilee(Cas, LQ, classe, requete(Cas, F), aucune, compilee, [], f_ksa)),
-    retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f_ksa])),
+    familles_d_essai:famille_de_l_index(classe, F, Famille),
+    assertz(requetes_index:requete_compilee(Cas, LQ, classe, requete(Cas, F), aucune, compilee, [], Famille)),
+    retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
     codage:reindexer.
 retablir_index(sauve(Index, Familles)) :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),

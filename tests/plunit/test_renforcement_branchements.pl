@@ -53,6 +53,7 @@
 :- use_module('../../outils/bancs/adaptateur_scene', []).
 :- use_module(connaissances_essai, []).
 :- use_module(adaptation_04, [k04/3]).
+:- use_module(familles_d_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -211,9 +212,15 @@ avec_familles(Fs, But) :-
 :- meta_predicate avec_familles(+, 0).
 
 % plafonne(+Statut, +Famille, +Raisons, -S, -Detail) : codage:statut_plafonne/11 sur la lionne, famille f justifiée
+% protocole 1.9 : la famille justifiée est la signature exacte de la suffisante, type du libellé compris ; g est la même formule sous un
+% libellé « scene », une autre famille, non approuvée
+type_de_la_famille(f, classe).
+type_de_la_famille(g, scene).
 plafonne(St, Fa, Rs, S, Detail) :-
     entrees_lionne(K, G, Su, Ss, Els), assertion(Ss == etablie),     % le cas : la suffisante est établie (sinon le test ne dirait rien)
-    avec_familles([f], codage:statut_plafonne(K, G, essai, Su, St, Fa, Ss, Els, Rs, S, Detail)).
+    type_de_la_famille(Fa, Ty), familles_d_essai:famille_de_l_index(Ty, Su, Famille),
+    familles_d_essai:entree_de_politique(classe, Su, essai, Entree),
+    avec_familles([Entree], codage:statut_plafonne(K, G, essai, Su, St, Famille, Ss, Els, Rs, S, Detail)).
 
 :- begin_tests(r4bis_statut).
 
