@@ -351,3 +351,28 @@ La tête d'un nom relationnel est un nom commun : on la cherche dans WOLF **en m
 Une entrée WOLF à majuscule (Jonas, Goliath, Américain) est un nom propre ou un gentilé, et n'est pas la tête. C'est le
 comportement actuel du lecteur. La référence indépendante (`tete_personne_reference.pl`) s'y aligne. Les 364 écarts
 mesurés s'expliquent tous par la casse, et n'ont aucun effet sur les sondes.
+
+## 14. Décisions après la revue ciblée (orchestrateur, 27/12)
+
+La revue ciblée (rapport privé `REVUE_CIBLEE_DR.md`) confirme D-R2 : aucune preuve passant par la branche n'est
+certifiée, quel que soit K. Elle confirme aussi la monotonie dans le noyau. Elle relève deux points bloquants et une
+décision.
+
+- **B-1, § 9 E.** Le moteur est conforme. L'oracle et le vérificateur doivent lire `modifieur_non_subsectif` sur toute
+  la classe de la tête, comme ils le font déjà pour la propriété, et le vérificateur doit refuser une preuve qui l'ignore.
+- **B-2, casse et préfixe.** Le mot d'une propriété est comparé en minuscules. Le préfixe « ex- » d'une propriété ou
+  d'un nom (« ex-wife », « ex-épouse ») annule la branche, comme « former ». Le test est un **prédicat commun**, défini
+  dans les ressources linguistiques (`ressources_designation.pl`) et appelé par les trois composants, pour que le moteur
+  ne produise plus une preuve que le vérificateur refuse. Les trois classes grammaticales que la revue a trouvées écrites
+  dans le code vont dans les ressources.
+- **D-1, nom de la notation nié sur la tête : option (a).** L'hypothèse relationnelle se traite comme la prémisse de
+  `nom(v(p), Ks)` :
+  - une négation certaine de Ks sur la classe de p exclut la branche, et la réfutation de main tient, ou devient
+    `inconnue` comme c3 ;
+  - une négation possible ajoute `negation_autre_designation`, comme sur main.
+  La branche se plie ainsi aux règles de main sur les noms niés.
+- **Mineurs.** Une assertion de nom porte au plus un `nom_sans_titre` (contrat de `docs/ASSERTIONS.md`). L'outil
+  `inclusion:comparer` apprend le constructeur `relationnelle/4`. Les trois échecs de tests qui tiennent à l'analyseur
+  (« fils bien-aimés de Noé » sans relation, « building » lu comme entité, analyse de « Pierre Noé ») sont **hors lot**,
+  comme limites déclarées de l'analyseur. Leurs tests restent en échec et sont marqués comme tels, sans être désactivés.
+- **Référence des titres.** Le critère des titres (P-4) n'a pas de référence indépendante. C'est une limite déclarée.
