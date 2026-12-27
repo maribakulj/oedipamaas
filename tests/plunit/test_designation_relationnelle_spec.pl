@@ -1376,6 +1376,11 @@ base_presente :-
     ( base_dr(_) -> true
     ; format(user_error, "groupes conditionnés à la base de la désignation : SAUTÉS (base apres_dr absente ; OEDIPAMAAS_BASE_DR)~n", []), fail ).
 
+% dit au chargement (plunit capture la sortie des conditions : sans ceci le saut serait silencieux)
+:- ( base_dr(_) -> true
+   ; format(user_error, "ATTENTION : base de la désignation absente (OEDIPAMAAS_BASE_DR) : les groupes dr_lecteur*, dr_compilation* \
+et dr_commande* sont SAUTÉS~n", []) ).
+
 :- dynamic compilee/3, types_de_branche/2.
 charger_compilees :- types_de_branche(_, _), !.
 charger_compilees :-
