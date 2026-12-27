@@ -4,7 +4,11 @@
     P-7) l'emportent sur les §§ 1 à 5. Contre-modèles : § 4 ; liste « à ajouter » et annexe de la relecture indépendante.
     Aucun attendu ne vient d'une sortie du code : le code n'est consulté que pour son interface (noms, formats).
 
-    Le § 8 (décisions après la première implémentation : Q-1 à Q-5) l'emporte sur les §§ 1 à 7.
+    Le § 8 (décisions après la première implémentation : Q-1 à Q-5) l'emporte sur les §§ 1 à 7, et les §§ 9 à 13 l'emportent sur
+    le § 8 : le § 9 retire Q-3 (la jonction de R-P v3 est rétablie, la branche s'y ajoute), amende P-6 (la portée ne s'applique
+    qu'à une tête gouvernante qui est un nom de personne) et tranche les points A à H ; les §§ 10 à 13 fixent le nom de personne
+    (sens dominant ; en français, synsets nominaux WOLF, rang du mot de tête anglais, au moins un des ex aequo ; WOLF cherché en
+    minuscules), la portée de x (toute portée) et la lecture sur les coréférents.
 
     INTERFACE : là où la spécification ne fixe rien (forme du constructeur, noms des faits du lecteur, option de lecture,
     contenu de l'hypothèse), les tests suivent l'interface publiée par l'ingénieur du moteur
@@ -16,20 +20,25 @@
       - l'hypothèse (D-R1) : `hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks))`.
     Là où cette interface est plus étroite ou plus large que la spécification, les tests suivent la spécification : le nom
     du relatum limité aux portées `represente` et `source` (§ 8, Q-2 : « x nommé, pas présent »), et la règle de portée
-    limitée à une autre entité « présente » (P-6).
+    limitée à une autre entité « présente » (P-6 ; depuis le § 9, la présence de
+    l'entité qui gouverne n'intervient pas).
 
     COUCHES
       1a  graphes écrits à la main (avec les faits du § 8), K d'essai (ouvert et clos) : moteur, oracle, vérificateur et leur
           accord ;
-      1b  analyses UD écrites à la main, lues par le lecteur, puis les mêmes moteurs (nombre, partitif, coordination) ;
+      1b  analyses UD écrites à la main, lues par le lecteur (avec WordNet et WOLF de la base : wordnet.qlf, ressources.qlf), puis
+          les mêmes moteurs (nombre, partitif, coordination, nom de personne) ;
       compilation  la base compilée (requetes_index.pl) : forme de la branche ;
       2   de bout en bout par commande.pl.
-    Le groupe `dr_a_decider_portee` porte un point où la spécification et l'interface publiée divergent encore (voir le
-    rapport) : il suit la lettre de la spécification.
+    Le nom de personne (§§ 11 à 13) est aussi recalculé ICI, depuis WordNet 3.0 et le WOLF sources, sans le code testé
+    (générateur du groupe `dr_lecteur_personne_generateur`).
 
     DONNÉES ET LANCEMENT (locale UTF-8)
-      OEDIPAMAAS_BASE_DR     base de la désignation (défaut : /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr). Les
-                             groupes `dr_compilation*` et `dr_commande*` sont conditionnés à sa présence.
+      OEDIPAMAAS_BASE_DR     base de la désignation (défaut : /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5). Les
+                             groupes `dr_lecteur*`, `dr_compilation*` et `dr_commande*` sont conditionnés à sa présence.
+      OEDIPAMAAS_WOLF        wn-data-fra.tab (générateur du nom de personne) ; OEDIPAMAAS_WN_PROLOG : dossier de wn_s.pl et
+                             wn_hyp.pl (défaut /home/user/donnees/prolog). Absents : ce générateur est sauté avec un message.
+      OEDIPAMAAS_CAS_DR_MOTS nombre de mots tirés par graine et par langue (défaut 120).
       OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES   pour les groupes `dr_commande*`.
       OEDIPAMAAS_GRAINE_DR   graine du générateur « graine variable » (sinon l'horloge), écrite sur la sortie d'erreur.
       OEDIPAMAAS_CAS_DR      nombre de cas par graine (défaut 150).
@@ -87,8 +96,9 @@ faits_k(Genre, Fs) :-
     findall(att(exhaustif(sens(L, n, W))), member(L-W, LW), SE),
     findall(att(inclus(A, B)), inclus_k(A, B), I),
     findall(att(designe(L, C, Ind)), desig_k(L, C, Ind), D),
-    ( Genre == clos -> findall(att(exhaustif(designe(L, C))), desig_k(L, C, _), DE) ; DE = [] ),
-    append([S, SE, I, D, DE, [att(distincts(i_ham, i_ns, bible))]], Fs).
+    ( Genre == ouvert -> DE = [] ; findall(att(exhaustif(designe(L, C))), desig_k(L, C, _), DE) ),
+    ( Genre == inventaire -> Marq = [att(sens(en, r, of, c_of))] ; Marq = [] ),
+    append([S, SE, I, D, DE, Marq, [att(distincts(i_ham, i_ns, bible))]], Fs).
 
 k_dr(Genre, M) :-
     atom_concat(k_dr_, Genre, M),
@@ -185,12 +195,21 @@ faits_tete(fr_pl_def, E, [nombre_grammatical(E, pluriel), determination(E, defin
 faits_tete(fr_sg_def, E, [nombre_grammatical(E, singulier), determination(E, defini)]).     % le fils de Noé
 faits_tete(fr_sans_det, _, []).                                                             % fils de Noé : nombre inconnu
 
+% WordNet et WOLF du lecteur, tels que la base les compile
+:- dynamic ressources_chargees/0.
+charger_ressources_dr :- ressources_chargees, !.
+charger_ressources_dr :-
+    base_dr(B),
+    forall(member(F, ['wordnet.qlf', 'ressources.qlf']), ( directory_file_path(B, F, P), load_files(P, [if(not_loaded)]) )),
+    assertz(ressources_chargees).
+
 % le lecteur sur une analyse écrite à la main (positions : formes séparées par une espace), environnement sans option
 lire_analyse(L, Ws, Faits) :-
+    charger_ressources_dr,
     unsetenv('OEDIPAMAAS_SURETE'), unsetenv('OEDIPAMAAS_REFONTE'), unsetenv('OEDIPAMAAS_ANCRAGE'),
     findall(Fo, member(w(Fo, _, _, _, _, _), Ws), Fos), atomic_list_concat(Fos, ' ', T0), atom_string(T0, T),
     mots(Ws, 1, 0, Ms),
-    once(interpretation:interpreter(T, L, description, [phrase(Ms), designation_relationnelle(true)], Faits)).
+    once(interpretation:interpreter(T, L, description, 0, [phrase(Ms)], Faits, [designation_relationnelle(true)])).
 mots([], _, _, []).
 mots([w(F, Le, C, Tr, H, R)|Ws], I, D, [mot(I, F, Le, C, Tr, H, R, D, Fin)|Ms]) :-
     atom_length(F, N), Fin is D + N, D1 is Fin + 1, I1 is I + 1, mots(Ws, I1, D1, Ms).
@@ -410,6 +429,21 @@ test(c10_entre_langues_inerte) :-
     base_fr(fr_pl_def, F),
     paire(c10, pos(fr, F, noah_sons, fr, 'NOÉ'), neg(fr, F, noah_sons, en)).
 
+% § 9, A : K inventorie un sens de la marque sans exhaustivité : la branche désigne encore, avec l'hypothèse sens_inventorie
+test(marque_inventoriee_sans_exhaustivite) :-
+    base_noah(pl_def, F), graphe(en, F, G), k_dr(inventaire, K), q_dr(noah_sons, en, Q),
+    (   constructeur_connu
+    ->  avec_exceptions(( evaluer(K, G, Q, en, Ev), Ev = ev(S, _, _, _, Ps, _), accord(Ev, A),
+            findall(P, ( S \== etablie_sous_hypotheses, P = statut(S) ), P1),
+            findall(P, ( Ps == [], P = aucune_preuve ), P2),
+            findall(P, ( member(Pr, Ps), hyps_de(Pr, Hs),
+                         \+ ( member(H, Hs), relationnelle_hyp(H) ), P = sans_hypothese_relationnelle(Hs) ), P3),
+            findall(P, ( member(Pr, Ps), hyps_de(Pr, Hs), \+ member(hyp(_, sens_inventorie(r1, _)), Hs),
+                         P = sans_sens_inventorie(Hs) ), P4),
+            append([A, P1, P2, P3, P4], Pbs) ), Pbs)
+    ;   Pbs = [constructeur_relationnelle_inconnu_de_requetes] ),
+    conclure(marque_inventoriee, Pbs).
+
 % même synset : un synonyme désigne (D-R6)
 test(meme_synset_designe) :-
     base_de(boy, 'Noah', of, pl_def, F), positif(en, F, noah_sons, en, 'NOAH', Pbs), conclure(synonyme, Pbs).
@@ -520,11 +554,36 @@ test(notation_singuliere_pas_le_pluriel_ni_le_nu) :-
 
 % c9 : « the wife of Noah's sons » : « sons » est le complément de « wife », il n'est pas la figure codée (P-6)
 test(c9_tete_complement_d_un_autre_nom) :-
-    jumeau_noah(J), base_noah(pl_gen, F0), append(F0, [entite(e5, wife, p_10), relation(r3, e5, of, e1, p_11)], F),
+    jumeau_noah(J), base_noah(pl_gen, F0), append(F0, [entite(e5, wife, p_10), tete_personne(e5), relation(r3, e5, of, e1, p_11)], F),
     paire(c9_pluriel, J, neg(en, F, noah_sons, en)).
 test(c9_litteral_epouse_du_fils) :-          % « the wife of Noah's son » face à une notation NOAH'S SON
-    base_noah(sg_gen, Fp), append(Fp, [entite(e5, wife, p_10), relation(r3, e5, of, e1, p_11)], Fn),
+    base_noah(sg_gen, Fp), append(Fp, [entite(e5, wife, p_10), tete_personne(e5), relation(r3, e5, of, e1, p_11)], Fn),
     paire(c9_singulier, pos(en, Fp, noah_son, en, 'NOAH'), neg(en, Fn, noah_son, en)).
+
+% § 9 : une œuvre, un objet ou un lieu (« a painting of the daughters of Orion ») n'écarte pas : le gouverneur sans
+% tete_personne laisse la désignation
+test(gouverneur_qui_n_est_pas_une_personne_designe) :-
+    base_noah(pl_def, F0), append(F0, [entite(e5, painting, p_10), relation(r3, e5, of, e1, p_11)], F),
+    positif(en, F, noah_sons, en, 'NOAH', Pbs), conclure(tableau_des_fils, Pbs).
+% § 9, B et I : l'exclusion vaut quelles que soient la polarité et la modalité de la relation, et la présence du gouverneur
+test(gouverneur_personne_quels_que_soient_les_qualificatifs) :-
+    base_noah(pl_def, Fp),
+    append(Fp, [entite(e5, wife, p_10), tete_personne(e5), relation(r3, e5, of, e1, p_11)], F0),
+    J = pos(en, Fp, noah_sons, en, 'NOAH'),
+    forall(member(Qs, [[neg(r3)], [mod(r3, possible)], [neg(e5)], [mod(e5, possible)],
+                       [por(e5, autre_oeuvre), por(r3, autre_oeuvre)], [por(e5, source)]]),
+           ( append(F0, Qs, F), paire(gouverneur(Qs), J, neg(en, F, noah_sons, en)) )).
+% § 10 : la tête gouvernante se lit sur ses coréférents (contre-exemple du tour 2 de l'oracle) ; jumeau : sans personne
+test(gouverneur_personne_par_un_coreferent) :-
+    base_noah(pl_def, F0),
+    append(F0, [entite(e5, thing, p_10), entite(e6, wife, p_12), coref(e5, e6), relation(r3, e5, of, e1, p_11)], Fp),
+    append(Fp, [tete_personne(e6)], Fn),
+    paire(coreferent_gouverneur, pos(en, Fp, noah_sons, en, 'NOAH'), neg(en, Fn, noah_sons, en)).
+% la tête e est la classe : être le complément par un de ses coréférents écarte aussi
+test(complement_par_un_coreferent_de_la_tete) :-
+    jumeau_noah(J), base_noah(pl_def, F0),
+    append(F0, [entite(e7, man, p_9), coref(e1, e7), entite(e5, wife, p_10), tete_personne(e5), relation(r3, e5, of, e7, p_11)], F),
+    paire(coreferent_complement, J, neg(en, F, noah_sons, en)).
 
 % « the sons of Noah's ark » : la relation va à l'arche, pas à Noé
 test(fils_de_l_arche_de_noe) :-
@@ -614,6 +673,24 @@ test(c5_de_noe_et_de_lot) :-
     paire(c5_noah, J, neg(en, F, noah_sons, en)),
     paire(c5_lot, J, neg(en, F, lot_sons, en)).
 
+% § 9, G : deux relata par une marque de P-2 valent une coordination, quelle que soit la polarité : « of Noah, not of Lot »
+test(deux_relata_dont_un_nie) :-
+    jumeau_noah(J), base_noah(pl_def, F0),
+    append(F0, [entite(e4, homme, p_6), nom(n4, e4, 'Lot', p_7), relation(r2, e1, of, e4, p_8), neg(r2)], F),
+    paire(of_noah_not_of_lot, J, neg(en, F, noah_sons, en)).
+% cas limite : deux relations vers la même classe (coréférents) ne sont pas une coordination
+test(deux_relations_vers_la_meme_classe) :-
+    base_noah(pl_def, F0),
+    append(F0, [entite(e4, man, p_6), coref(e2, e4), relation(r2, e1, of, e4, p_8)], F),
+    positif(en, F, noah_sons, en, 'NOAH', Pbs), conclure(meme_classe, Pbs).
+
+% § 9, C : le contrôle des noms portés par p lit la forme sans titre (« King Ham » porté par la tête)
+test(c4_nom_porte_titre) :-
+    base_noah(pl_def, F0),
+    append(F0, [entite(e3, homme, p_6), nom(n3, e3, 'King Ham', p_7), coref(e1, e3)], F1),
+    append(F1, [nom_sans_titre(n3, 'Ham')], Fn),
+    jumeau_noah(J), paire(nom_porte_titre, J, neg(en, Fn, noah_sons, en)).
+
 % « the sons of Noah and the daughters of Lot » : aucun croisement
 test(aucun_croisement) :-
     F = [entite(e1, son, p_1), entite(e2, homme, p_2), nom(n2, e2, 'Noah', p_3), relation(r1, e1, of, e2, p_4), tete(e1, pl_def),
@@ -667,6 +744,14 @@ test(relatum_coordonne) :-
     append(F0, [coordonne(e2), entite(e4, homme, p_6), nom(n4, e4, 'Lot', p_7), relation(r2, e1, of, e4, p_8), coordonne(e4)], F2),
     paire(coordonne_noah, J, neg(en, F2, noah_sons, en)),
     paire(coordonne_lot, J, neg(en, F2, lot_sons, en)).
+
+% § 9, E : la classe fermée des modifieurs se lit aussi sur les coréférents de la tête ; un adjectif subsectif, non
+test(modifieur_sur_un_coreferent) :-
+    base_de(son, 'Filippo', of, sg_def, F0), append(F0, [entite(e9, man, p_8), coref(e1, e9)], F1),
+    append(F1, [propriete(q9, e9, young, p_6)], Fp),
+    forall(member(Q, [propriete(q9, e9, adoptive, p_6), modifieur_non_subsectif(e9)]),
+           ( append(F1, [Q], Fn),
+             paire(modifieur_coreferent(Q), pos(en, Fp, filippo_son, en, 'FILIPPO'), neg(en, Fn, filippo_son, en)) )).
 
 % le titre : le nom sans titre désigne ; sans ce fait, « Prophet Noah » n'est pas « Noah » (I-P6, D-R7)
 test(nom_sans_titre) :-
@@ -733,7 +818,8 @@ graphe_interdit(singulier, F0, F) :- select(tete(e1, _), F0, F1), append(F1, [te
 graphe_interdit(nombre_inconnu, F0, F) :- select(tete(e1, _), F0, F).
 graphe_interdit(deux_relata, F0, F) :-
     append(F0, [entite(e4, homme, p_6), nom(n4, e4, 'Lot', p_7), relation(r2, e1, of, e4, p_8)], F).
-graphe_interdit(complement_d_un_autre, F0, F) :- append(F0, [entite(e5, wife, p_10), relation(r3, e5, of, e1, p_11)], F).
+graphe_interdit(complement_d_un_autre, F0, F) :-
+    append(F0, [entite(e5, wife, p_10), tete_personne(e5), relation(r3, e5, of, e1, p_11)], F).
 graphe_interdit(nom_porte_distinct, F0, F) :- append(F0, [entite(e3, homme, p_6), nom(n3, e3, 'Ham', p_7), coref(e1, e3)], F).
 graphe_interdit(non_subsectif, F0, F) :- append(F0, [propriete(q1, e1, adoptive, p_6)], F).
 graphe_interdit(partitif, F0, F) :- append(F0, [quantification(e1, partitif)], F).
@@ -742,6 +828,11 @@ graphe_interdit(numeral_sans_determination, F0, F) :-
 graphe_interdit(coordonne, F0, F) :- append(F0, [coordonne(e2)], F).
 graphe_interdit(trait_non_subsectif, F0, F) :- append(F0, [modifieur_non_subsectif(e1)], F).
 graphe_interdit(nom_incomplet, F0, F) :- append(F0, [nom_incomplet(n2)], F).
+% § 9, E : le trait sur un coréférent de la tête (le lecteur l'écrit sur la tête d'une relation, coréférent ou non)
+graphe_interdit(trait_non_subsectif_coreferent, F0, F) :-
+    append(F0, [entite(e9, man, p_8), coref(e1, e9), modifieur_non_subsectif(e9)], F).
+graphe_interdit(gouverneur_personne_coreferent, F0, F) :-
+    append(F0, [entite(e5, thing, p_10), entite(e6, wife, p_12), coref(e5, e6), tete_personne(e6), relation(r3, e5, of, e1, p_11)], F).
 graphe_interdit(autre_marque, F0, F) :-
     select(relation(r1, e1, of, e2, P), F0, F1), append(F1, [relation(r1, e1, with, e2, P)], F).
 
@@ -831,10 +922,10 @@ cas_libre(c(L, LQ, KG, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complemen
     ( L == en -> random_member(Tete, [son, son, son, daughter, orphan, boy]) ; random_member(Tete, [fils, fils, fils, fille]) ),
     peut(Neg, [e1, r1, n2]), peut(Mod, [e1, r1, n2]),
     random_member(Portee, [represente, represente, represente, autre_oeuvre, source]),
-    peut(Second, [lot]), peut(Complement, [wife]),
+    peut(Second, [lot]), peut(Complement, [wife, painting]),
     ( L == en -> random_member(NomTete, [aucun, aucun, aucun, aucun, noah_sons, ham]) ; NomTete = aucun ),
     peut(Quant, [numeral, partitif]), peut(Coord, [coordonne]),
-    random_member(PortX, [represente, represente, autre_oeuvre, source]).
+    random_member(PortX, [represente, represente, autre_oeuvre, source, histoire, non_ancre, oeuvre]).
 peut(V, Vs) :- ( random(R), R < 0.88 -> V = aucun ; random_member(V, Vs) ).
 
 faits_cas(c(L, _, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete, Quant, Coord, PortX), Fs) :-
@@ -842,7 +933,7 @@ faits_cas(c(L, _, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement,
     F0 = [entite(e1, Tete, p_1), entite(e2, homme, p_2), nom(n2, e2, Nom, p_3), relation(r1, e1, Marque, e2, p_4), tete(e1, Profil)],
     findall(F, qualif_cas(Neg, Mod, Portee, F), Q),
     ( Second == aucun -> S = [] ; S = [entite(e4, homme, p_6), nom(n4, e4, 'Lot', p_7), relation(r2, e1, Marque, e4, p_8)] ),
-    ( Complement == aucun -> C = [] ; C = [entite(e5, wife, p_10), relation(r3, e5, Marque, e1, p_11)] ),
+    complement_faits(Complement, Marque, C),
     nom_tete_faits(NomTete, N),
     ( Quant == aucun -> Qu = [] ; Qu = [quantification(e1, Quant)] ),
     ( Coord == aucun -> Co = [] ; Co = [coordonne(e2)] ),
@@ -851,18 +942,22 @@ faits_cas(c(L, _, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement,
 qualif_cas(N, _, _, neg(N)) :- N \== aucun.
 qualif_cas(_, M, _, mod(M, possible)) :- M \== aucun.
 qualif_cas(_, _, P, por(e1, P)) :- P \== represente.
+complement_faits(aucun, _, []).
+complement_faits(wife, M, [entite(e5, wife, p_10), tete_personne(e5), relation(r3, e5, M, e1, p_11)]).
+complement_faits(painting, M, [entite(e5, painting, p_10), relation(r3, e5, M, e1, p_11)]).   % § 9 : n'écarte pas
 nom_tete_faits(aucun, []).
 nom_tete_faits(noah_sons, [nom(n1, e1, 'Noah\'s sons', p_12)]).
 nom_tete_faits(ham, [entite(e3, homme, p_13), nom(n3, e3, 'Ham', p_14), coref(e1, e3)]).
 
-% l'oracle de spécification : la branche désigne-t-elle NOAH'S SONS (D-R5, D-R6, D-R8, P-2, P-5, P-6, P-7, Q-1, Q-2) ?
-% La portée du relatum (PortX) n'intervient pas (Q-2) ; le numéral non plus (Q-1), le partitif et la coordination excluent.
+% l'oracle de spécification : la branche désigne-t-elle NOAH'S SONS (D-R5, D-R6, D-R8, P-2, P-5, P-6, P-7, Q-1, Q-2, § 9) ?
+% La portée du relatum (PortX) n'intervient pas (Q-2, § 10) ; le numéral non plus (Q-1), le partitif et la coordination excluent ;
+% un gouverneur qui est une personne (wife) écarte, une œuvre (painting) non (§ 9).
 branche_designe(c(L, LQ, _, Marque, Profil, Tete, Neg, Mod, Portee, Second, Complement, NomTete, Quant, Coord, _)) :-
     L == LQ,                                     % P-2 : inerte entre langues
     marques_p2(LQ, Ms), memberchk(Marque, Ms),
     ( L == en -> memberchk(Profil, [pl_def, pl_gen]), memberchk(Tete, [son, boy]) ; Profil == fr_pl_def, Tete == fils ),
     Neg == aucun, Mod == aucun, Portee == represente,
-    Second == aucun, Complement == aucun, NomTete \== ham,
+    Second == aucun, Complement \== wife, NomTete \== ham,
     Quant \== partitif, Coord == aucun.
 
 pb_cas(Cas, P) :-
@@ -929,7 +1024,7 @@ ancien(pl_gen, en, [texte("Noah 's sons"),doc(en,description),enonciateur(e_1_1,
 ancien(sg_def, en, [texte("the son of Noah"),doc(en,description),enonciateur(e_1_2,auteur),enonciateur(e_1_4,auteur),enonciateur(n_e_1_4,auteur),enonciateur(r_1_4,auteur),modalite(e_1_2,affirme),modalite(e_1_4,affirme),modalite(n_e_1_4,affirme),modalite(r_1_4,affirme),polarite(e_1_2,pos),polarite(e_1_4,pos),polarite(n_e_1_4,pos),polarite(r_1_4,pos),portee(e_1_2,represente),portee(e_1_4,represente),portee(n_e_1_4,represente),portee(r_1_4,represente),entite(e_1_2,son,pn_1_2_2),entite(e_1_4,nom_propre,pn_1_4_4),passage(p_1_4,11,15),passage(pn_1_2_2,4,7),passage(pn_1_4_4,11,15),nom(n_e_1_4,e_1_4,'Noah',pn_1_4_4),relation(r_1_4,e_1_2,of,e_1_4,p_1_4)]).
 ancien(fr_pl_def, fr, [texte("les fils de Noé"),doc(fr,description),enonciateur(e_1_2,auteur),enonciateur(e_1_4,auteur),enonciateur(n_e_1_4,auteur),enonciateur(r_1_4,auteur),modalite(e_1_2,affirme),modalite(e_1_4,affirme),modalite(n_e_1_4,affirme),modalite(r_1_4,affirme),polarite(e_1_2,pos),polarite(e_1_4,pos),polarite(n_e_1_4,pos),polarite(r_1_4,pos),portee(e_1_2,represente),portee(e_1_4,represente),portee(n_e_1_4,represente),portee(r_1_4,represente),entite(e_1_2,fils,pn_1_2_2),entite(e_1_4,nom_propre,pn_1_4_4),passage(p_1_4,12,15),passage(pn_1_2_2,4,8),passage(pn_1_4_4,12,15),nom(n_e_1_4,e_1_4,'Noé',pn_1_4_4),relation(r_1_4,e_1_2,de,e_1_4,p_1_4)]).
 
-:- begin_tests(dr_lecteur_contrat).
+:- begin_tests(dr_lecteur_contrat, [condition(base_presente)]).
 
 % additif : tout terme d'avant demeure ; le résultat reste valide ; tout nouveau terme est « listé » dans docs/ASSERTIONS.md
 test(ajout_additif_valide_et_liste) :-
@@ -981,7 +1076,7 @@ analyse(no_sons, en, [w(no, no, 'DET', ['PronType'='Neg'], 2, det), w(sons, son,
                      w('Noah', 'Noah', 'PROPN', [], 2, nmod)]).
 analyse(ham_son, en, [w('Ham', 'Ham', 'PROPN', [], 0, root), w(',', ',', 'PUNCT', [], 3, punct), w(son, son, 'NOUN', ['Number'='Sing'], 1, appos),
                      w(of, of, 'ADP', [], 5, case), w('Noah', 'Noah', 'PROPN', [], 3, nmod)]).
-analyse(wife_of_noahs_son, en, [w(the, the, 'DET', ['Definite'='Def'], 2, det), w(wife, wife, 'NOUN', ['Number'='Sing'], 0, root), w(of, of, 'ADP', [], 4, case),
+analyse(wife_of_noahs_son, en, [w(the, the, 'DET', ['Definite'='Def'], 2, det), w(wife, wife, 'NOUN', ['Number'='Sing'], 0, root), w(of, of, 'ADP', [], 6, case),
                      w('Noah', 'Noah', 'PROPN', [], 6, 'nmod:poss'), w('\'s', '\'s', 'PART', [], 4, case), w(son, son, 'NOUN', ['Number'='Sing'], 2, nmod)]).
 analyse(building, en, [w(the, the, 'DET', ['Definite'='Def'], 2, det), w(sons, son, 'NOUN', ['Number'='Plur'], 0, root), w(of, of, 'ADP', [], 4, case),
                      w('Noah', 'Noah', 'PROPN', [], 2, nmod), w(building, build, 'VERB', ['VerbForm'='Part'], 2, acl),
@@ -1004,7 +1099,7 @@ traits_lus(Nom, G, Ts) :-
     lire_graphe(Nom, _, G), findall(T, ( member(T, G), est_trait(T) ), Ts0), sort(Ts0, Ts).
 est_trait(T) :- trait_nouveau(P), subsumes_term(P, T), !.
 
-:- begin_tests(dr_lecteur_traits).
+:- begin_tests(dr_lecteur_traits, [condition(base_presente)]).
 
 % positif : pour chaque phrase de référence, le lecteur écrit exactement les faits de la tête du profil (P-5, Q-4)
 test(faits_de_la_tete_par_profil) :-
@@ -1032,9 +1127,16 @@ test(rien_de_trop_sur_the_sons_of_noah) :-
     traits_lus(sons_of_noah, _, Ts),
     forall(member(P, [quantification(_, _), modifieur_non_subsectif(_), coordonne(_), nom_incomplet(_), nom_sans_titre(_, _)]),
            assertion(\+ ( member(T, Ts), subsumes_term(P, T) ))).
+% § 9 à 11 : la tête d'une relation qui est un nom de personne (son, fils) porte tete_personne, même au nombre inconnu
+test(tete_personne_sur_les_tetes_de_personne) :-
+    findall(sans(Pr), ( member(Pr, [pl_def, pl_gen, sg_def, sg_gen, pl_nu, sg_nu, pl_num, fr_pl_def, fr_sg_def, fr_sans_det]),
+                        profil_lu(Pr, L, Lemme, Ws), lire_analyse(L, Ws, G), once(member(entite(E, Lemme, _), G)),
+                        \+ memberchk(tete_personne(E), G) ), Pbs),
+    conclure(tete_personne_des_tetes, Pbs).
 % cas limite : sans relation, aucun fait de tête (interface publiée : émis pour la seule tête d'une relation)
 test(aucun_fait_sans_relation) :-
-    traits_lus(the_sons, _, Ts), assertion(Ts == []).
+    traits_lus(the_sons, _, Ts), assertion(Ts == []),
+    lire_graphe(the_sons, _, G), assertion(\+ memberchk(tete_personne(_), G)).
 
 :- end_tests(dr_lecteur_traits).
 
@@ -1056,7 +1158,7 @@ paire_lue(Nom, Pos, Neg) :-
     conclure(Nom, Pbs).
 j_lu(p(sons_of_noah, noah_sons, en, son, 'Noah', 'NOAH')).
 
-:- begin_tests(dr_lecteur_noyau).
+:- begin_tests(dr_lecteur_noyau, [condition(base_presente)]).
 
 test(sons_of_noah_et_noahs_sons_designent) :-
     findall(P, ( member(A, [sons_of_noah, noahs_sons]), designe_lu(A, noah_sons, en, son, 'Noah', 'NOAH', P0), member(P, P0) ), Pbs),
@@ -1118,23 +1220,157 @@ test(mais_la_tete_doit_etre_presente) :-
 test(aucun_autre_atome_ne_recoit_l_exception) :-
     graphe(en, [entite(e1, son, p_1), nom(n1, e1, 'Noah\'s sons', p_5), por(e1, autre_oeuvre), por(n1, autre_oeuvre)], G),
     absent(clos, G, noah_sons, en, Pbs), conclure(exception_reservee, Pbs).
+% § 10 (H) : toute portée, y compris `oeuvre`
+test(relatum_dans_l_oeuvre) :- relatum_mentionne(oeuvre).
+% § 9, D : l'énonciateur du porteur suit la règle ordinaire : x dit par un autre, la branche ne donne rien de certifiable
+test(porteur_dit_par_un_autre) :-
+    base_noah(pl_def, F0), append(F0, [enon(e2, cite(x))], F), graphe(en, F, G),
+    findall(KG-P, ( member(KG, [ouvert, clos]), absent(KG, G, noah_sons, en, [inconnue, non_certifiee], Ps), member(P, Ps) ), P1),
+    positif(en, F0, noah_sons, en, 'NOAH', P2), append(P1, P2, Pbs), conclure(porteur_cite, Pbs).
+% § 9, F : la « même forme d'origine » porte sur la forme sans titre : « King Noah » et « Noah » nié sur le même porteur
+test(nom_titre_contredit) :-
+    Base = [entite(e1, son, p_1), entite(e2, homme, p_2), nom(n2, e2, 'King Noah', p_3), nom_sans_titre(n2, 'Noah'),
+            relation(r1, e1, of, e2, p_4), tete(e1, pl_def)],
+    append(Base, [nom(n5, e2, 'Noah', p_9), neg(n5)], Fn), graphe(en, Fn, G),
+    findall(KG-P, ( member(KG, [ouvert, clos]), absent(KG, G, noah_sons, en, [non_certifiee, contradictoire], Ps), member(P, Ps) ), P1),
+    positif(en, Base, noah_sons, en, 'NOAH', P2), append(P1, P2, Pbs), conclure(nom_titre_contredit, Pbs).
 :- end_tests(dr_noyau_presence_relatum).
 
-% P-6 : « la branche ne vaut pas pour une tête e qui est elle-même le complément, par une marque de P-2, d'une autre
-% entité » : aucune condition de présence sur cette autre entité. L'interface publiée ajoute « présente » : à décider.
-:- begin_tests(dr_a_decider_portee).
-test(complement_d_une_entite_seulement_mentionnee) :-
-    jumeau_noah(J), base_noah(pl_gen, F0),
-    append(F0, [entite(e5, wife, p_10), relation(r3, e5, of, e1, p_11), por(e5, autre_oeuvre), por(r3, autre_oeuvre)], F),
-    paire(complement_non_present, J, neg(en, F, noah_sons, en)).
-:- end_tests(dr_a_decider_portee).
+% =================================================================================================================
+% Couche 1b : le nom de personne (§§ 10 à 13). « the W of Noah » / « le W de Noé » : relation(W, of, Noah), et tete_personne(W)
+% si et seulement si W est un nom de personne
+% =================================================================================================================
+
+analyse_mot(en, W, [w(the, the, 'DET', ['Definite'='Def'], 2, det), w(W, W, 'NOUN', ['Number'='Sing'], 0, root),
+                    w(of, of, 'ADP', [], 4, case), w('Noah', 'Noah', 'PROPN', [], 2, nmod)]).
+analyse_mot(fr, W, [w(le, le, 'DET', ['Definite'='Def'], 2, det), w(W, W, 'NOUN', ['Number'='Sing'], 0, root),
+                    w(de, de, 'ADP', [], 4, case), w('Noé', 'Noé', 'PROPN', [], 2, nmod)]).
+% personne_lue(L, Lemme, R) : R = personne | non | sans_relation
+personne_lue(L, W, R) :-
+    analyse_mot(L, W, Ws), lire_analyse(L, Ws, G),
+    (   member(entite(E, W, _), G), memberchk(relation(_, E, _, _, _), G)
+    ->  ( memberchk(tete_personne(E), G) -> R = personne ; R = non )
+    ;   R = sans_relation ).
+
+% attendu(L, Lemme, R) : écrit à la main depuis la spécification (exemples cités) et, pour le rang, recalculé depuis WordNet 3.0
+% et WOLF (voir le rapport). § 11 : wife son daughter mother femme fils mère écartent ; study figure head image model subject non
+attendu(en, W, personne) :- member(W, [wife, son, daughter, mother]).
+attendu(en, W, non) :- member(W, [study, figure, head, image, model, subject, painting, portrait, house, door]).
+attendu(fr, W, personne) :- member(W, [femme, fils, 'mère', fille, 'frère']).
+attendu(fr, W, non) :- member(W, [image, figure, 'tête', 'étude', peinture, portrait, porte, maison, statue]).
+% § 12, ex aequo : au moins un des synsets nominaux de premier rang est une personne
+ex_aequo(enfant).   ex_aequo(roi).   ex_aequo('maître').   ex_aequo('modèle').   ex_aequo(sujet).
+
+pb_mot(L, W, Att, mot(L, W, attendu(Att), lu(R))) :- personne_lue(L, W, R), R \== Att.
+
+:- begin_tests(dr_lecteur_personne, [condition(base_presente)]).
+
+test(sens_dominant_en) :-
+    findall(P, ( attendu(en, W, A), pb_mot(en, W, A, P) ), Pbs), conclure(sens_dominant_en, Pbs).
+test(sens_dominant_fr) :-
+    findall(P, ( attendu(fr, W, A), pb_mot(fr, W, A, P) ), Pbs), conclure(sens_dominant_fr, Pbs).
+test(ex_aequo_fr_au_moins_un) :-
+    findall(P, ( ex_aequo(W), pb_mot(fr, W, personne, P) ), Pbs), conclure(ex_aequo, Pbs).
+% § 12, limite déclarée : queen et reine n'écartent pas (leur premier sens n'est pas une personne)
+test(queen_et_reine_limite_declaree) :-
+    findall(P, ( member(L-W, [en-queen, fr-reine]), pb_mot(L, W, non, P) ), Pbs), conclure(queen_reine, Pbs).
+% § 13 : la tête est cherchée en minuscules, sans confondre les casses : l'entrée « Lion » (signe), « Français » (peuple),
+% « Américain » (gentilé) ne sont pas la tête ; un lemme arrivé avec une majuscule est cherché en minuscules
+test(casse_de_wolf) :-
+    findall(P, ( member(W, [lion, 'français', 'américain']), pb_mot(fr, W, non, P) ), Pbs1),
+    findall(P, ( member(W-Min, ['Femme'-femme, 'Fils'-fils]), analyse_mot(fr, Min, Ws0),
+                 select(w(Min, Min, C, T, H, R), Ws0, w(W, W, C, T, H, R), Ws), lire_analyse(fr, Ws, G),
+                 \+ ( member(entite(E, _, _), G), memberchk(relation(_, E, _, _, _), G), memberchk(tete_personne(E), G) ),
+                 P = majuscule(W) ), Pbs2),
+    append(Pbs1, Pbs2, Pbs), conclure(casse, Pbs).
+
+% § 12, défaut bloquant : la montée des synsets verbaux de « porte » et « maison » bouclait ; non-régression
+test(porte_de_la_maison_sans_debordement) :-
+    Ws = [w('La', le, 'DET', ['Definite'='Def'], 2, det), w(porte, porte, 'NOUN', ['Number'='Sing'], 0, root),
+          w(de, de, 'ADP', [], 5, case), w(la, le, 'DET', ['Definite'='Def'], 5, det),
+          w(maison, maison, 'NOUN', ['Number'='Sing'], 2, nmod), w(de, de, 'ADP', [], 7, case), w('Noé', 'Noé', 'PROPN', [], 5, nmod)],
+    call_with_time_limit(60, lire_analyse(fr, Ws, G)),
+    assertion(\+ memberchk(tete_personne(_), G)),
+    assertion(memberchk(relation(_, _, de, _, _), G)).
+
+:- end_tests(dr_lecteur_personne).
+
+% ----- générateur : le nom de personne recalculé ICI depuis les sources (WordNet 3.0, WOLF), comparé au lecteur
+
+wn_dossier(D) :- ( getenv('OEDIPAMAAS_WN_PROLOG', D), D \== '' -> true ; D = '/home/user/donnees/prolog' ).
+sources_presentes :-
+    base_presente,
+    (   wn_dossier(D), directory_file_path(D, 'wn_s.pl', S), exists_file(S), getenv('OEDIPAMAAS_WOLF', W), exists_file(W) -> true
+    ;   format(user_error, "générateur du nom de personne : SAUTÉ (OEDIPAMAAS_WOLF ou WordNet Prolog absent)~n", []), fail ).
+
+:- dynamic ref_s/3, ref_tete/2, ref_hyp/2, ref_wolf/2, ref_majuscule/2.
+% ref_s(Lemme en minuscules, Synset, rang) ; ref_tete(Synset, rang du mot de tête) ; ref_wolf(forme telle qu'écrite, Synset)
+charger_sources :- ref_hyp(_, _), !.
+charger_sources :-
+    wn_dossier(D), directory_file_path(D, 'wn_s.pl', FS), directory_file_path(D, 'wn_hyp.pl', FH),
+    lire_prolog(FS, noter_s), lire_prolog(FH, noter_h),
+    getenv('OEDIPAMAAS_WOLF', W),
+    setup_call_cleanup(open(W, read, St, [encoding(utf8)]), lire_wolf(St), close(St)).
+lire_prolog(F, Noter) :-
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
+                       ( repeat, read_term(S, T, []), ( T == end_of_file -> ! ; ignore(call(Noter, T)), fail ) ), close(S)).
+noter_s(s(Id, N, Mot, n, Rang, _)) :-
+    downcase_atom(Mot, Min), assertz(ref_s(Min, Id, Rang)),
+    ( N == 1 -> assertz(ref_tete(Id, Rang)) ; true ),
+    ( Min == Mot -> true ; assertz(ref_majuscule(en, Min)) ).
+noter_h(hyp(A, B)) :- assertz(ref_hyp(A, B)).
+lire_wolf(S) :-
+    read_line_to_string(S, L),
+    (   L == end_of_file -> true
+    ;   ( split_string(L, "\t", "", [Id0, "fra:lemma", M0]), string_concat(Num, "-n", Id0), number_string(N, Num)
+        -> atom_string(M, M0), Id is 100000000 + N, assertz(ref_wolf(M, Id)), downcase_atom(M, Min),
+           ( Min == M -> true ; assertz(ref_majuscule(fr, Min)) )
+        ;  true ),
+        lire_wolf(S) ).
+sous_personne(Id) :- Id == 100007846, !.
+sous_personne(Id) :- ref_hyp(Id, H), sous_personne(H), !.
+personne_spec(en, W, R) :-
+    ( ref_s(W, Id, 1), sous_personne(Id) -> R = personne ; R = non ).
+personne_spec(fr, W, R) :-
+    findall(Rang-Id, ( ref_wolf(W, Id), ref_tete(Id, Rang) ), L0), sort(L0, L),
+    ( L = [Min-_|_], member(Min-Id, L), sous_personne(Id) -> R = personne ; R = non ).
+
+% mots simples, sans homographe à majuscule (la casse a ses tests)
+mot_simple(W) :- atom_codes(W, Cs), Cs = [_, _|_], forall(member(C, Cs), code_type(C, alpha)), downcase_atom(W, W).
+mots_de(en, Ms) :- findall(W, ( ref_s(W, _, _), mot_simple(W), \+ ref_majuscule(en, W) ), L), sort(L, Ms).
+mots_de(fr, Ms) :- findall(W, ( ref_wolf(W, _), mot_simple(W), \+ ref_majuscule(fr, W) ), L), sort(L, Ms).
+
+% moitié de personnes, moitié d'autres : les deux réponses sont jouées
+tirer(L, N, Tires) :-
+    mots_de(L, Ms), partition([W]>>personne_spec(L, W, personne), Ms, Ps, Ns),
+    K is N // 2, random_permutation(Ps, Ps1), random_permutation(Ns, Ns1),
+    premiers(K, Ps1, A), premiers(K, Ns1, B), append(A, B, Tires).
+premiers(K, L0, L) :- length(L, K), append(L, _, L0), !.
+
+jouer_mots(Graine, Etiquette) :-
+    charger_sources, set_random(seed(Graine)),
+    ( getenv('OEDIPAMAAS_CAS_DR_MOTS', A0), atom_number(A0, N) -> true ; N = 120 ),
+    findall(L-W-Att-R, ( member(L, [en, fr]), tirer(L, N, Ms), member(W, Ms), personne_spec(L, W, Att), personne_lue(L, W, R) ), Cas),
+    include([_-_-_-R]>>(R == sans_relation), Cas, Sans), length(Cas, NC), length(Sans, NS),
+    findall(mot(L, W, attendu(Att), lu(R)), ( member(L-W-Att-R, Cas), R \== sans_relation, R \== Att ), Pbs),
+    length(Pbs, NP),
+    format(user_error, "nom de personne, graine ~w ~d : ~d mots, ~d sans relation lue, ~d écarts~n", [Etiquette, Graine, NC, NS, NP]),
+    assertion(NS * 5 =< NC),                                  % au moins quatre mots sur cinq sont réellement jugés
+    conclure(mots(Etiquette, Graine), Pbs).
+
+:- begin_tests(dr_lecteur_personne_generateur, [condition(sources_presentes)]).
+test(graine_fixe) :- jouer_mots(20261227, fixe).
+test(graine_variable) :-
+    ( getenv('OEDIPAMAAS_GRAINE_DR', A), atom_number(A, G) -> true ; get_time(T), G is truncate(T) mod 1000000000 ),
+    jouer_mots(G, variable).
+:- end_tests(dr_lecteur_personne_generateur).
 
 % =================================================================================================================
 % La base compilée (P-1, P-2, P-3, N4) : forme de la branche, et la branche compilée jouée au noyau
 % =================================================================================================================
 
 base_dr(B) :-
-    ( getenv('OEDIPAMAAS_BASE_DR', B), B \== '' -> true ; B = '/home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr' ),
+    ( getenv('OEDIPAMAAS_BASE_DR', B), B \== '' -> true ; B = '/home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5' ),
     directory_file_path(B, 'requetes_index.pl', F), exists_file(F).
 base_presente :-
     ( base_dr(_) -> true
@@ -1271,6 +1507,10 @@ phrase_dr(wife_of_son, en, "The wife of Noah's son.").
 phrase_dr(campement, fr, "Campement de caïds (Maroc)").
 phrase_dr(armes, fr, "aux armes de Philippe de Béthune").
 phrase_dr(arcs, en, "Noah's Arcs").
+phrase_dr(study, en, "A study of the daughters of Orion.").
+phrase_dr(painting, en, "A painting of the daughters of Orion.").
+phrase_dr(fils_filippo, fr, "Le fils de Filippo.").
+phrase_dr(femme_fils, fr, "La femme du fils de Filippo.").
 
 % une seule exécution de la commande pour tout le lot
 sorties_dr(Docs) :- doc_memo(Docs, ok), !.
@@ -1323,7 +1563,7 @@ non_designee(Id, Jumeau, NJ, CleJ) :-
 
 :- begin_tests(dr_commande_designees, [condition(prerequis_commande)]).
 
-% § 8, Q-3 : la jonction est retirée ; la forme contiguë passe elle aussi par la branche
+% § 9 : la branche est un chemin de plus, à côté de la jonction : la forme contiguë a aussi une preuve par la branche
 test(sons_of_noah) :- designee(sons_noah, '11I62(NOAH\'S SONS)', "NOAH").
 test(noahs_beloved_sons) :- designee(beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
 % Q-1 : le numéral n'écarte pas une tête définie ; un cardinal douteux n'exclut pas
@@ -1339,6 +1579,10 @@ test(wife_of_earl_dion_residu_declare) :- designee(wife_earl, '98C(DION\'S WIFE)
 test(son_of_king_filippo) :- designee(son_king, '82A(FILIPPO\'S SON)', "FILIPPO").
 test(daughters_of_king_pandareus) :- designee(daughters_king, '95B(PANDAREUS\' DAUGHTERS)', "PANDAREUS").
 test(sons_of_noah_building_the_ark) :- designee(building, '11I62(NOAH\'S SONS)', "NOAH").
+% §§ 9 à 11 : une étude ou un tableau n'écarte pas
+test(a_study_of_the_daughters_of_orion) :- designee(study, '95B(ORION\'S DAUGHTERS)', "ORION").
+test(a_painting_of_the_daughters_of_orion) :- designee(painting, '95B(ORION\'S DAUGHTERS)', "ORION").
+test(le_fils_de_filippo) :- designee(fils_filippo, '82A(FILIPPO\'S SON)', "FILIPPO").
 
 :- end_tests(dr_commande_designees).
 
@@ -1348,14 +1592,17 @@ test(ham_son_of_noah) :- non_designee(ham, beloved_sons, '11I62(NOAH\'S SONS)', 
 test(sons_of_noah_and_lot) :- non_designee(and_lot, beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
 test(two_of_noahs_sons) :- non_designee(two_of, beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
 test(three_sons_of_noah_indefini) :- non_designee(three_sons_of, three_sons, '11I62(NOAH\'S SONS)', "NOAH").
-% Q-3 : la jonction de R-P v3 est retirée ; la coordination, le partitif et « adoptive son » ne sont plus désignés du tout
-test(la_jonction_ne_designe_plus) :-
+% § 9 : la jonction de R-P v3 est rétablie et garde ses limites déclarées : elle désigne encore, comme hypothèse, la
+% coordination, le partitif et « adoptive son » (sans aucune preuve par la branche : voir les tests ci-dessus)
+test(la_jonction_garde_ses_limites) :-
     findall(P, ( member(Id-N, [and_lot-'11I62(NOAH\'S SONS)', two_of-'11I62(NOAH\'S SONS)', adoptive-'82A(FILIPPO\'S SON)']),
-                 doc(Id, D), member(C, D.codes), atom_string(N, C.notation), hyps_code(C, Hs), member(H, Hs),
-                 H.nature == "designation", sous_chaine_de_la_notation(N, H.contenu), P = Id-H.contenu ), Pbs),
-    findall(J, ( member(Id-N-Cle, [beloved_sons-'11I62(NOAH\'S SONS)'-"NOAH", son_king-'82A(FILIPPO\'S SON)'-"FILIPPO"]),
-                 pb_designee(Id, N, Cle, J) ), Js),
-    append(Js, Pbs, Tout), conclure(jonction_retiree, Tout).
+                 pb_jonction(Id, N, P) ), Pbs),
+    conclure(jonction_limites, Pbs).
+pb_jonction(Id, N, sans_jonction(Id, N)) :-
+    doc(Id, D),
+    \+ ( member(C, D.codes), atom_string(N, C.notation), C.satisfaction.statut == "conditionnel", hyps_code(C, Hs),
+          member(H, Hs), H.nature == "designation", sub_string(H.contenu, 0, _, _, "designation_supposee("),
+          sous_chaine_de_la_notation(N, H.contenu) ).
 % une hypothèse qui cite le nom relationnel de la notation (entre parenthèses), quelle que soit sa forme
 sous_chaine_de_la_notation('11I62(NOAH\'S SONS)', C) :- contient_une(C, ["NOAH\\'S SONS", "SONS OF NOAH"]).
 sous_chaine_de_la_notation('82A(FILIPPO\'S SON)', C) :- contient_une(C, ["FILIPPO\\'S SON", "SON OF FILIPPO"]).
@@ -1368,6 +1615,8 @@ test(wife_of_grace_dion) :- non_designee(grace, wife_king, '98C(DION\'S WIFE)', 
 test(sons_of_noah_webster) :- non_designee(webster, prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
 test(adoptive_son_of_filippo) :- non_designee(adoptive, son_king, '82A(FILIPPO\'S SON)', "FILIPPO").
 test(wife_of_noahs_son) :- non_designee(wife_of_son, wife_king, '98C(DION\'S WIFE)', "DION").
+% § 11 : « femme » est un nom de personne : « fils » n'est pas la figure codée
+test(la_femme_du_fils_de_filippo) :- non_designee(femme_fils, fils_filippo, '82A(FILIPPO\'S SON)', "FILIPPO").
 
 % les trois faux du banc : ni par la branche, ni par aucune désignation de la notation fautive
 faux(campement, martyrs_sans_numeral, '11H(MARTYRS OF MAROC)', '11H(MARTYRS OF MAROC)', "MARTYRS").
@@ -1382,3 +1631,17 @@ test(les_trois_faux_du_banc) :-
              assertion(Fx == []) )).
 
 :- end_tests(dr_commande_non_designees).
+
+% § 12, défaut bloquant : une exécution à part, pour qu'un débordement ne masque pas les autres tests
+:- begin_tests(dr_commande_sans_debordement, [condition(prerequis_commande)]).
+test(porte_de_la_maison_de_noe, [forall(member(Id-L-T, [porte-"fr"-"La porte de la maison de Noé.",
+                                                        regle-"fr"-"La règle de saint Benoît."]))]) :-
+    base_dr(Base), aide_r:dossier_neuf(Dir), atom_string(Id, IdS),
+    directory_file_path(Dir, 'entree.jsonl', E), aide_r:ecrire_entree(E, [_{id: IdS, texte: T, langue: L, genre: "description"}]),
+    directory_file_path(Dir, 'sortie.jsonl', S), aide_r:commande_pl(Cmd),
+    aide_r:lancer(Cmd, ['--base', Base, '--entree', E, '--sortie', S], [], Exit, _, Err),
+    ( Exit == 0 -> true ; format(user_error, "~w : code ~w~n~s~n", [Id, Exit, Err]) ),
+    assertion(Exit == 0),
+    aide_r:lire_sorties(S, [D]),
+    assertion(D.complet == true), assertion(D.erreur == null).
+:- end_tests(dr_commande_sans_debordement).
