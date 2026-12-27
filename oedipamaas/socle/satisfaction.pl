@@ -951,7 +951,7 @@ nom_de_l_appui(K, M, O, Lien, Nom) :-
 %   - le nombre de la notation (P-5 amendé, § 8, Q-1) : le Number de la tête est celui de la notation, avec un déterminant
 %     défini ou un génitif, sans partitif (la définitude décide : un numéral donne le cardinal de la somme) ; un trait absent
 %     laisse le nombre inconnu : pas admise ;
-%   - sans modifieur non subsectif (D-R6) ;
+%   - sans modifieur non subsectif (D-R6) : ni trait, ni propriété, ni nom préfixé « ex- », sur toute la classe ;
 %   - sa classe n'est pas le complément, par une marque de P-2, d'une autre classe dont une mention, coréférentes
 %     comprises, est un nom de personne (P-6 amendé, §§ 9 et 10), quelles que soient la polarité de la relation et la
 %     présence de cette classe ;
@@ -973,7 +973,8 @@ nombre_admis(M, E, Nb) :-
 modifiee_non_subsectivement(M, LT, R) :-
     M:classe(E, R),
     (   M:modifieur_non_subsectif(E) -> true
-    ;   M:propriete(_, E, W, _), ressources_designation:modifieur_non_subsectif(LT, W)
+    ;   M:entite(E, N, _), ressources_designation:mot_non_subsectif(nom, LT, N) -> true
+    ;   M:propriete(_, E, W, _), ressources_designation:mot_non_subsectif(propriete, LT, W)
     ),
     !.
 complement_d_une_personne(M, LT, R) :-

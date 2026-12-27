@@ -10,6 +10,14 @@
     modifieur_non_subsectif(L, W)  les modifieurs de la tête qui annulent la branche (D-R6), formes du lemme comprises
                                (masculin et féminin en français).
     prefixe_non_subsectif(L, P)    les mêmes, en préfixe collé (« ex-wife »).
+    mot_non_subsectif(Sorte, L, W) LE test commun des modifieurs non subsectifs (§ 14, B-2), à appeler par le lecteur, le
+                               moteur, l'oracle et le vérificateur, pour qu'aucun ne produise une preuve qu'un autre refuse.
+                               W est comparé en minuscules. Sorte = propriete (le mot d'une propriété, ou d'un modifieur lu
+                               par le lecteur) : W est dans la classe fermée, ou commence par le préfixe « ex- » ;
+                               Sorte = nom (le mot d'une entité, la tête ou un coréférent) : le préfixe « ex- » seulement.
+    article_de_la_notation(A)  les articles (en, fr) qu'on met à part dans un libellé de notation, en majuscules.
+    lien_de_la_notation(M)     les mots qui lient R à X dans un libellé de la forme « R OF X », en majuscules.
+    marque_partitive(L, M)     les marques du complément d'une quantité (« two of », « deux des … de »), en minuscules.
     racine_titre(S)            les synsets WordNet 3.0 (identifiant avec le préfixe de catégorie 1) sous lesquels un sens
                                est un titre de personne (P-4) : souverain, aristocrate, dignitaire, chef religieux (« religious
                                leader » et « spiritual leader »), prophète (deux sens). La classe `saint` n'est pas ici :
@@ -19,8 +27,10 @@
                                amendé : seule une tête complément d'un nom de personne est écartée).
 */
 :- module(ressources_designation, [ marque_relation/2, suffixe_agentif/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2,
+                                    mot_non_subsectif/3, article_de_la_notation/1, lien_de_la_notation/1, marque_partitive/2,
                                     racine_titre/1, racine_personne/1 ]).
 :- encoding(utf8).
+:- use_module(library(error)).
 
 marque_relation(en, '\'s').
 marque_relation(en, '\'').
@@ -49,6 +59,24 @@ modifieur_non_subsectif(fr, W) :-
                   ancien, ancienne, ex, faux, fausse]).
 
 prefixe_non_subsectif(_, 'ex-').
+
+mot_non_subsectif(Sorte, L, W) :-
+    must_be(oneof([propriete, nom]), Sorte), must_be(oneof([en, fr]), L), must_be(atom, W),
+    downcase_atom(W, M),
+    (   Sorte == propriete, modifieur_non_subsectif(L, M) -> true
+    ;   prefixe_non_subsectif(L, P), atom_concat(P, _, M)
+    ),
+    !.
+
+article_de_la_notation(A) :- memberchk(A, ['THE', 'A', 'AN', 'LE', 'LA', 'LES', 'UN', 'UNE']).
+
+lien_de_la_notation('OF').
+lien_de_la_notation('DE').
+
+marque_partitive(en, of).
+marque_partitive(fr, de).
+marque_partitive(fr, 'd\'').
+marque_partitive(fr, 'd’').
 
 racine_titre(110628644).        % sovereign, monarch
 racine_titre(109807754).        % aristocrat

@@ -100,14 +100,12 @@ notation_relationnelle(N, Ks, Kn, Tete) :-
     nom_de_la_notation(A, [Kn]), memberchk(Kn, Ks),
     relationnel(Kn, definitions:cle_d_individu, _, Tete), !.
 
-article(A) :- memberchk(A, ['THE', 'A', 'AN', 'LE', 'LA', 'LES', 'UN', 'UNE']).
-
 % R, dans le segment de Kn qui porte la relation, est le seul mot Tete (article mis à part)
 r_est_un_mot(Kn, Tete) :-
     atomic_list_concat(Segments, ',', Kn),
     member(S, Segments), atomic_list_concat(Ws0, ' ', S), exclude(==(''), Ws0, Ws),
-    (   append(_, [G|R0], Ws), noms_relationnels:genitif(G, _), exclude(article, R0, R), R == [Tete]
-    ;   append(Avant0, [Lien|_], Ws), memberchk(Lien, ['OF', 'DE']), exclude(article, Avant0, Avant), Avant == [Tete]
+    (   append(_, [G|R0], Ws), noms_relationnels:genitif(G, _), exclude(article_de_la_notation, R0, R), R == [Tete]
+    ;   append(Avant0, [Lien|_], Ws), lien_de_la_notation(Lien), exclude(article_de_la_notation, Avant0, Avant), Avant == [Tete]
     ), !.
 
 % le nombre de la notation (P-5) : celui de la tête de R dans Kn, par le lemme et la forme de WordNet

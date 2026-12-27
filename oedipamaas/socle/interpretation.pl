@@ -802,19 +802,18 @@ trait_de_la_tete(Ts, T, E, quantification(E, numeral)) :-
     once(enfant(Ts, S, I, nummod, _)).
 trait_de_la_tete(Ts, T, E, quantification(E, partitif)) :-
     T = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, nmod),
-    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), memberchk(LC, [of, de, 'd\'', 'd’']) )),
+    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), ressources_designation:marque_partitive(_, LC) )),
     once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
 trait_de_la_tete(Ts, T, E, modifieur_non_subsectif(E)) :-
     once(modifie_non_subsectif(Ts, T)).
 
 modifie_non_subsectif(Ts, t(S, I, Fo, L, _, _, _, _, _, _)) :-
     b_getval(interpretation_langue, Langue),
-    (   downcase_atom(Fo, F), ressources_designation:prefixe_non_subsectif(Langue, P), sub_atom(F, 0, _, _, P)
-    ;   downcase_atom(L, Lm), ressources_designation:prefixe_non_subsectif(Langue, P), sub_atom(Lm, 0, _, _, P)
+    (   member(N, [Fo, L]), ressources_designation:mot_non_subsectif(nom, Langue, N)       % « ex-wife » (§ 14)
     ;   enfant(Ts, S, I, C), C = t(_, IC, FoC, LC, _, _, _, RC, _, _), rel_de_base(RC, RB),
         memberchk(RB, [amod, compound, advmod]),
-        ( downcase_atom(FoC, W) ; downcase_atom(LC, W) ; forme_a_trait_d_union(Ts, S, IC, W) ),
-        ressources_designation:modifieur_non_subsectif(Langue, W)
+        ( W = FoC ; W = LC ; forme_a_trait_d_union(Ts, S, IC, W) ),
+        ressources_designation:mot_non_subsectif(propriete, Langue, W)
     ).
 % « so-called », « soi-disant », « would-be » : des mots à trait d'union, que l'analyseur découpe parfois
 forme_a_trait_d_union(Ts, S, I, W) :-

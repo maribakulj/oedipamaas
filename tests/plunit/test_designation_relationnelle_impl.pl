@@ -39,6 +39,12 @@ k(mere, [ att(sens(en, n, 'mother-in-law', c_mil)), att(exhaustif(sens(en, n, 'm
           att(sens(en, n, mother, c_mother)), att(exhaustif(sens(en, n, mother))), att(inclus(c_mil, c_mother)),
           att(designe(en, 'DION', i_dion)), att(exhaustif(designe(en, 'DION'))) ]).
 
+% « ex-wife » a le sens de « wife » : seul le préfixe écarte (§ 14, B-2), pas le lien de sens
+k(epouse, [ att(sens(en, n, wife, c_wife)), att(exhaustif(sens(en, n, wife))),
+            att(sens(en, n, 'ex-wife', c_wife)), att(exhaustif(sens(en, n, 'ex-wife'))),
+            att(sens(en, n, 'Ex-Wife', c_wife)), att(exhaustif(sens(en, n, 'Ex-Wife'))),
+            att(designe(en, 'DION', i_dion)), att(exhaustif(designe(en, 'DION'))) ]).
+
 k(marque_ouverte, Fs) :- k(clos, F0), append(F0, [att(sens(en, r, of, c_of))], Fs).
 k(marque_close, Fs) :- k(marque_ouverte, F0), append(F0, [att(exhaustif(sens(en, r, of)))], Fs).
 
@@ -185,6 +191,33 @@ test(propriete_non_subsective) :-
 test(propriete_subsective) :-
     kmod(clos, K), avec([propriete(a1, e1, young, p_1)], G), q_noe(Q), statut(K, G, Q, en, S),
     assertion(S == etablie_sous_hypotheses).
+
+% § 14, B-2 : le mot d'une propriété est comparé en minuscules, et le préfixe « ex- » écarte comme « former » ; jumeau :
+% une propriété subsective à majuscule
+test(b2_propriete_casse_et_prefixe,
+     forall(member(W, ['Former', 'Adoptive', 'FORMER', 'ex-royal', 'Ex-King']))) :-
+    kmod(clos, K), avec([propriete(a1, e1, W, p_1)], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
+test(b2_propriete_jumeau, forall(member(W, ['Young', 'exiled', 'expert']))) :-
+    kmod(clos, K), avec([propriete(a1, e1, W, p_1)], G), q_noe(Q), statut(K, G, Q, en, S),
+    assertion(S == etablie_sous_hypotheses).
+% le préfixe d'un nom : « ex-wife » (la tête), « Ex-Wife » ; jumeau : « wife »
+q_epouse(Q) :- q_ou(singulier, wife, ['DION\'S WIFE'], ['DION'], Q).
+test(b2_nom_prefixe, forall(member(T, ['ex-wife', 'Ex-Wife']))) :-
+    kmod(epouse, K), dion(T, G), q_epouse(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
+test(b2_nom_jumeau) :-
+    kmod(epouse, K), dion(wife, G), q_epouse(Q), statut(K, G, Q, en, S), assertion(S == etablie_sous_hypotheses).
+% le même préfixe sur le nom d'un coréférent de la tête (§ 9, E)
+test(b2_nom_d_un_coreferent) :-
+    kmod(clos, K), avec([entite(e3, 'ex-son', p_5), coref(e1, e3)], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == inconnue).
+% le prédicat commun (ressources_designation) : un nom n'est écarté que par le préfixe, jamais par la classe fermée
+test(b2_predicat_commun_oui,
+     forall(member(S-L-W, [propriete-en-'Former', propriete-en-'So-Called', propriete-en-'ex-royal', propriete-fr-'PRÉTENDU',
+                           nom-en-'Ex-wife', nom-fr-'ex-épouse']))) :-
+    assertion(ressources_designation:mot_non_subsectif(S, L, W)).
+test(b2_predicat_commun_non,
+     forall(member(S-L-W, [nom-en-former, nom-en-ex, nom-fr-faux, propriete-en-young, propriete-en-exiled, nom-en-wife]))) :-
+    assertion(\+ ressources_designation:mot_non_subsectif(S, L, W)).
 
 % la modalité de la tête suit les règles existantes
 test(tete_possible) :-
