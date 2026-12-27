@@ -160,6 +160,11 @@ suivra, comme à l'étape A.
   aucune coréférence, ni de I-a ni de la règle existante de l'apposition, et ses entités sont `non_affirme` (0.13).
   Limites déclarées : un sujet pronominal à complément (« Aucun des personnages ») et une négation analysée en `cc`
   hors de la classe `negation_cc` ne sont pas couverts.
+  **À corriger avant toute activation par défaut** (seconde revue du code, 27/12) : un prédicat coordonné qui partage
+  le sujet n'hérite ni du modal ni du `mark` de P, si bien que « This figure may not be Saint George but be Saint
+  Michael » et « If … is not Saint George but is Saint Michael » donnent une coréférence affirmée ; un conjoint modal
+  (« and perhaps Saint Michael ») compte comme affirmé et retire la coréférence de P ; « C'est saint Georges, pas saint
+  Michel », analysé en `acl`, laisse Michel affirmé, comme sur main.
   Un conjoint qui porte lui-même un mot de négation de I-b (« but not Saint Michael either ») est nié comme le groupe,
   même s'il est introduit par un mot de `correction`. La coréférence ne vise jamais
   qu'un seul groupe. Elle n'est pas émise si le sujet est pluriel ou coordonné, ni si plusieurs groupes affirmés sont
