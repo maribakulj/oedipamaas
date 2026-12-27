@@ -4,7 +4,8 @@ Décision D1, étape 0. Spécification : « Un « et » d'un libellé de classe 
 (amendements A1 à A9, après la revue ciblée du 25/12), puis complétée (A11 à A13, après la seconde revue ciblée du
 26/12 ; A15 ; A16, après la mesure sur le banc du 26/12 ; A19, après la mesure de la v0.6 ; A20 et A21, qui restreignent A19
 et retirent A18 ; A22, après la revue ciblée de la v0.8, qui restreint A21, nomme les partages bloqués par A20 b) et précise
-la lecture distribuée). Ce document est la preuve que demande le registre de
+la lecture distribuée ; A23, précisions d'A22 ; A24, qui retire A23 (1), `partage_non_distribue` restant une raison
+bloquante, et complète les limites). Ce document est la preuve que demande le registre de
 renforcement (`docs/RENFORCEMENT_SUFFISANTE.md`, § 2, R2). La règle n'est inscrite au registre qu'après la revue ciblée
 de cette preuve.
 
@@ -263,6 +264,12 @@ comitatif est traité comme tout autre : (1) à (5) s'appliquent, avec l'hypoth�
   dit local, si le terme qui le reçoit n'a pas de dépendant de même étiquette (hypothèse 7). La suffisante est alors plus
   forte (un code manqué, jamais un code de plus). Inversement, A20 b) retient un dépendant réellement partagé devant un
   complément propre de même étiquette : la suffisante est alors plus permissive que le libellé.
+- **Troisième exception de (5)** (inscrite, non changée ; A24) : sur les 19 lignes du § 3 (5) (iii) (1 en, 18 fr, toutes
+  `partielle`), l'alternative du terme porteur est ou contient le dépendant et n'en reçoit rien. Elle complète la limite
+  des 7 lignes du (ii) (A23, 6).
+- **`31E113` en** (inscrite, non changée ; A24). « last words and last favours, nuncupate » : « last » est lu dans le nom
+  composé « last word » ; l'alternative « nuncupate » du porteur exige donc le type « last word », condition plus forte que
+  le mot « last ». C'est la différence des deux lectures du segment (hypothèse 6), la même que pour un dépendant reçu.
 - **A19 et dépendant coordonné.** « positions et gestes des bras et des mains » : « des bras » est distribué aux
   positions, « des mains » reste un terme à part (comme avant), sans lien avec les positions.
 - **A19 et l'étendue.** Les conjoints sont ceux de la chaîne : le dépendant d'un gouverneur de la coordination (« head of
