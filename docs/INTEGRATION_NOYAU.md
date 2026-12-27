@@ -814,7 +814,8 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
   vers `conditionnel`.
 - **Une satisfaction établie a au moins une preuve** (CE9) : sous `etablie` comme sous `etablie_sous_hypotheses`, `codage:statut/10`
   exige une liste de preuves non vide, sinon `erreur_interne(etablie_sans_preuve)` (erreur de type pour une non-liste). La voie
-  `conditionnel_par_derivation` ne passe pas par cette règle.
+  `conditionnel_par_derivation` (option `derivations(oui)`) applique la même règle, par le même prédicat, à la suffisante établie sur
+  le graphe augmenté : l'erreur remonte, la notation ne retombe pas en `sans_suffisante`.
 - **Un lot n'a qu'une politique** (R3) : toutes les lignes et le manifeste portent la même `versions.politique`. La commande le vérifie
   avant de renommer la sortie partielle (la sortie et le manifeste d'un lancement précédent restent alors en place), puis de nouveau
   avec le manifeste construit (refus `manifeste_non_conforme` dans les deux cas) ; le validateur l'offre par

@@ -38,6 +38,8 @@
             conditionnel_par_derivation  (option derivations(oui) seulement) la suffisante, inconnue sur le graphe, est
                             établie sur le graphe augmenté d'assertions dérivées par des règles hypothétiques
                             (Detail : derivation(Hypotheses, Preuves), plus bas). NE PAS EXPLOITER AUTOMATIQUEMENT
+                            Établie sur le graphe augmenté, la suffisante a au moins une preuve : sinon une erreur (CE9 ;
+                            exiger_des_preuves/1), jamais un repli vers sans_suffisante
             rejete_par_le_verificateur
             contradictoire  des appuis des deux signes
             non_certifie    vraie selon le graphe, non certifiable
@@ -371,8 +373,11 @@ code_derive(K, L, G0, Gd, Ds, Ob, R1, Rd, N, code(N, conditionnel_par_derivation
     ),
     ( C1 == incomplet -> Complet = incomplet ; Complet = complet ).
 
+% etablie_verifiee(+K, +L, +G, +Q, +Ob, -Preuves, -Completude) : la suffisante est établie sur G et le vérificateur accepte chaque preuve.
+% Établie sans preuve, elle lève une erreur avant la vérification (CE9) : un échec laisserait la notation sans_suffisante en silence.
 etablie_verifiee(K, L, G, Q, Ob, Ps, C) :-
     satisfaction:satisfaire(K, G, Q, [langue_requete(L)|Ob], resultat(St, Ps, C)), memberchk(St, [etablie, etablie_sous_hypotheses]),
+    exiger_des_preuves(Ps),
     forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)).
 
 % les dérivations que citent les preuves : un fait dérivé dont l'identifiant (le premier argument ; un rôle : le rôle
@@ -461,10 +466,11 @@ statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
 
 % exiger_des_preuves(+Preuves) (CE9, v0.3.1) : sous « etablie » et « etablie_sous_hypotheses », les preuves sont une liste non vide. Une
 % vérification vraie à vide ne certifie rien : une liste vide est une incohérence du moteur, une non-liste une erreur de type.
+% Appelé par statut/10 et par etablie_verifiee/7 (voie conditionnel_par_derivation).
 exiger_des_preuves(Preuves) :-
     must_be(list, Preuves),
     (   Preuves == []
-    ->  throw(error(erreur_interne(etablie_sans_preuve), context(codage:statut/10, _)))
+    ->  throw(error(erreur_interne(etablie_sans_preuve), context(codage:exiger_des_preuves/1, _)))
     ;   true
     ).
 

@@ -8,6 +8,7 @@
 :- use_module(library(json)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(prolog_wrap)).
 :- use_module('../../oedipamaas/socle/signature_famille').
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/codage', []).
@@ -411,6 +412,48 @@ test(liste_non_liee_ou_partielle_erreur,
     statut_sans_base(compilee, Ss, Ps, _).
 
 :- end_tests(ce9_etablie_sans_preuve).
+
+% CE9, voie conditionnel_par_derivation : « l'arche flotte » (l'agent n'est pas dit ; R2, hypothétique). Le lot établit la suffisante sur le
+% graphe augmenté ; satisfaire/5, que seule etablie_verifiee/7 appelle ici, est remplacé pour rendre une satisfaction sans preuve.
+:- dynamic requetes_index:requete_compilee/8.
+
+index_arche :-
+    retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+    Q = requete('H', et([type(v(x), arche), evenement(v(e), flotter), role(v(e), agent, v(x))])),
+    assertz(requetes_index:requete_compilee('H', essai, classe, Q, aucune, compilee, [], f)),
+    codage:reindexer.
+vider_index_arche :-
+    retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+    codage:reindexer.
+
+coder_arche(R) :-
+    G = [ texte("x"), doc(fr, inconnu), passage(p_1, 0, 1), passage(p_2, 0, 1),
+          entite(e1, arche, p_1), polarite(e1, pos), modalite(e1, affirme), portee(e1, represente), enonciateur(e1, auteur),
+          evenement(v1, flotter, p_2), polarite(v1, pos), modalite(v1, affirme), portee(v1, represente), enonciateur(v1, auteur),
+          role(v1, theme, e1) ],
+    k04(connaissances_essai, [fr, essai], K),
+    codage:coder(essai, G, indexe, [k(K), derivations(oui)], R).
+
+sans_preuve(Ss, Ps, Goal) :-
+    setup_call_cleanup(
+        wrap_predicate(satisfaction:satisfaire(_, _, _, _, Res), ce9_derivation, _, Res = resultat(Ss, Ps, complet)),
+        once(Goal),
+        unwrap_predicate(satisfaction:satisfaire/5, ce9_derivation)).
+
+:- begin_tests(ce9_derivation_sans_preuve, [setup(index_arche), cleanup(vider_index_arche)]).
+
+% témoin : sans remplacement, la voie dérivée donne son code, avec des preuves
+test(temoin_conditionnel_par_derivation) :-
+    coder_arche(R), assertion(R = [code('H', conditionnel_par_derivation, derivation(_, [_|_]), _)]).
+% l'erreur remonte de coder/5 : ni code sans preuve, ni repli silencieux vers sans_suffisante
+test(liste_vide_leve_une_erreur,
+     [ forall(member(Ss, [etablie, etablie_sous_hypotheses])), throws(error(erreur_interne(etablie_sans_preuve), _)) ]) :-
+    sans_preuve(Ss, [], coder_arche(_)).
+test(non_liste_erreur_de_type,
+     [ forall(member(Ss, [etablie, etablie_sous_hypotheses])), error(type_error(list, pas_une_liste)) ]) :-
+    sans_preuve(Ss, pas_une_liste, coder_arche(_)).
+
+:- end_tests(ce9_derivation_sans_preuve).
 
 % v0.3.1, R3 : un lot à deux politiques est refusé avant le renommage. Le lot est celui de la commande (entrées refusées : ni base ni
 % K compilé) ; la seconde politique est injectée dans la ligne du deuxième document au moment de la compter.
