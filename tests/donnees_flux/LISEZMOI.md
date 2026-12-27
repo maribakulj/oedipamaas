@@ -317,12 +317,12 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
 
 **Provenance, dixième étape : la coordination de classe** (un « et » d'un libellé de classe exige ses termes ;
-`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `ed0d54f126b53f9c8c61660607f762e77ab87213`, qui contient main `c85995ac`). La sortie de la
+`docs/preuves/COORDINATION_DE_CLASSE.md` ; PR #142, branche `claude/project-thread-fg1g4c-coord-classes`, tête `730ef523f7be09667d5f5519710b4670ac685a98`, qui contient main `c85995ac`). La sortie de la
 commande change légitimement avec ce lot : **la règle retire des codes ou en plafonne, elle n'en ajoute aucun**. Même procédure : classes gelées AVANT toute production
-(`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `20c93441…`, cinquième rédaction, gelée avant sa production ; la troisième
+(`provenance_lot_coord/CLASSES_LOT_COORD.md`, sha256 `3802d546…`, sixième rédaction, gelée avant sa production ; la troisième
 avait été gelée après le lancement de la sienne, son texte (commit `f270997f`) le dit) ;
 l'arbre « après » de la neuvième étape (`6dd1c4fb…`, `arbre_apres_lot_etape0.json`, refait à l'identique), **augmenté du seul diff du lot**
-(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac ed0d54f126b53f9c8c61660607f762e77ab87213` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
+(`provenance_lot_coord/lot_coord.diff` : `git diff c85995ac 730ef523f7be09667d5f5519710b4670ac685a98` restreint à `definitions.pl`, `necessaire_separee.pl`, `requetes_iconclass.pl` et `compiler_tout.pl` ;
 ni docs, ni tests), appliqué en trois voies. `renforcement.pl` (F-28) et `typage/adaptateur_iconclass.pl` (R7) n'existent pas dans l'arbre de référence : leurs lignes ne
 sont pas reprises. Chaque écart entre la résolution et le diff du lot est listé ligne par ligne dans `provenance_lot_coord/controle_hunks.txt` :
 
@@ -341,7 +341,7 @@ appels qualifiés (outil refait à cette étape, ses comptes ne se comparent pas
 `definitions.pl`, un module produit dans la base, chargé à l'exécution ; (3) **construction de la base** de la CI dans une copie de chacun des deux arbres ;
 (4) l'arbre AVANT le lot, avec sa base, reproduit les sept références **octet pour octet** ; (5) l'écart est tout entier dans les classes (aucune violation) ; sur les 193
 suffisantes changées de la base de la CI, `inclusion.pl` répond « oui » pour « la nouvelle implique l'ancienne » ; (6) **recoupement** : la base construite depuis
-l'arbre complet de la branche (`ed0d54f126b53f9c8c61660607f762e77ab87213`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
+l'arbre complet de la branche (`730ef523f7be09667d5f5519710b4670ac685a98`) a un `libelles_lus.pl`, un `definitions_index.pl` et un `requetes_index.pl` identiques, octet pour octet, à ceux de
 l'arbre « après ».
 
 Écarts : l'index passe de `7abde957…` à `9e43dab7…`, avec **197 lignes** de `requetes_index.pl` modifiées sur 1 414, toutes de type `classe` (nécessaire et type
@@ -481,8 +481,16 @@ la seule raison `partage_non_distribue` (D2), sur un partage qu'A20 b) bloquait 
 seule alternative « homme » (abstention maintenue : la virgule libre suit « avec ») ; `45C2` en reste retiré (« military clothing » sans témoin) et dit
 maintenant le partage bloqué.
 
+**Correctif d'A22 C2 : ce qui change par rapport à la rédaction avec A22.** La condition distribuée est posée sur le terme de chaque
+alternative (preuve § 1) : elle ne l'était pas quand un mot du dépendant était repris dans le segment d'une alternative, ni quand le terme
+portait lui-même le dépendant. Sur les extraits, **rien ne change** : `libelles_lus.pl`, `definitions_index.pl` et `requetes_index.pl` de la
+base de la CI sont identiques, octet pour octet, à ceux de la rédaction précédente, et les sept références aussi
+(`provenance_lot_coord/contre_cinquieme_etape10.tsv`, vide). Les classes sont réécrites (sixième rédaction, S9) et gelées avant la
+production. Seuls changent la provenance (diff du lot, `requetes_iconclass.pl` résolu, contrôle des écarts, arbre de référence) et la tête
+citée. Sur la base intégrale, cinq lignes diffèrent, toutes `partielle` : `11Q624` en, `31E113` en et fr, `33C89` en, `73C7454` fr.
+
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_coord.json` (l'arbre de la neuvième étape, avec les quatre fichiers du lot) ; arbre résultant
-`e26aa03924431a165fafcc6d886406ce80a99ba8`.
+`ce8cbca5749f517535497d0522bbb08d3da229cf`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_coord.json`).
 
