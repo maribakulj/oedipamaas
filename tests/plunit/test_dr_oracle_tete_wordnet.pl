@@ -9,6 +9,7 @@
 :- use_module('../../oedipamaas/socle/tete_personne_reference').
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
+:- use_module(library(filesex)).
 
 % --- les ressources écrites à la main ----------------------------------------------------------------------------------
 

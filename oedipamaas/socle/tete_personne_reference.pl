@@ -26,6 +26,7 @@
 :- use_module(library(aggregate)).
 :- use_module(library(error)).
 :- use_module(library(readutil)).
+:- use_module(library(filesex)).
 :- use_module(ressources_designation, [marque_relation/2]).
 
 % sens(Mot, Synset, Rang) : noms seulement, mot en minuscules ; rang_tete(Synset, Rang) : rang du mot de tête du synset ;

@@ -47,6 +47,12 @@
 :- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel ; § 7.3 : les mots d'un nom propre
 :- use_module(noms_joints, []).             % § 7.3 : le nom d'un individu d'Iconclass n'est pas un nom commun
 :- use_module(ressources_designation, []).  % les classes fermées de la désignation relationnelle
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(pairs)).
+:- use_module(library(assoc)).
+:- use_module(library(aggregate)).
+:- use_module(library(error)).
 
 % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
 % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
@@ -268,7 +274,8 @@ remonter_tetes(S, I, Tetes, V0, Chemin, Parcourus, V) :-
         )
     ).
 
-marquer(Is, V0, V) :- foldl([I, A0, A]>>put_assoc(I, A0, x, A), Is, V0, V).
+marquer(Is, V0, V) :- foldl(marquer_jeton, Is, V0, V).
+marquer_jeton(I, A0, A) :- put_assoc(I, A0, x, A).
 
 % le lemme en minuscules, sauf pour un nom propre (la forme écrite) ; un nom commun en tête de phrase et en capitale
 % (« Portrait », « Allégorie » : la forme ordinaire d'un titre) prend sa forme en minuscules, l'analyseur le
@@ -304,7 +311,8 @@ est_titre(t(_, _, Fo, L, _, _, _, _, _, _)) :- ( downcase_atom(Fo, F), titre(F) 
 mot_du_nom(Ts, T) :- \+ est_titre(T), \+ elision(T), ( propre(T) -> true ; capitale_liee_a_un_titre(Ts, T) ).
 
 elision(t(_, _, Fo, _, _, _, _, _, _, _)) :-
-    atom_codes(Fo, Cs), include([C]>>code_type(C, alpha), Cs, Ls), length(Ls, N), N < 2.
+    atom_codes(Fo, Cs), include(code_alphabetique, Cs, Ls), length(Ls, N), N < 2.
+code_alphabetique(C) :- code_type(C, alpha).
 
 capitale_liee_a_un_titre(Ts, T) :-
     T = t(S, I, Fo, _, C, _, H, _, _, _), I > 1, memberchk(C, ['ADJ', 'NOUN', 'X']), capitale(Fo),

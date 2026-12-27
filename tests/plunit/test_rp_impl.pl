@@ -25,6 +25,8 @@
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(filesex)).
+:- use_module(library(solution_sequences)).
 
 % le petit WordNet : des noms communs en minuscules (et « john », que WordNet connaît aussi comme nom commun)
 nom_wn(son). nom_wn(wife). nom_wn(daughter). nom_wn(martyr). nom_wn(head). nom_wn(god). nom_wn(table). nom_wn(round).

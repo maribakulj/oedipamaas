@@ -42,6 +42,7 @@
 :- use_module(library(error), [must_be/2]).
 :- use_module(assertions, [valider/2]).
 :- use_module(ressources_designation, [marque_relation/2, mot_non_subsectif/3]).
+:- use_module(library(aggregate)).
 
 % la version du noyau pour laquelle ce vérificateur est écrit
 version_attendue('noyau 0.4').

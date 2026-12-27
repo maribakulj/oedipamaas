@@ -52,6 +52,7 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(aggregate)).
 :- use_module(requetes).
 :- use_module(satisfaction).
 :- use_module(protocole, [langues/1]).

@@ -186,6 +186,10 @@
 :- use_module(libelles_iconclass, []).
 :- use_module(arbre, []).
 :- use_module(interpretation, []).          % lieu_case/1, instrument_case/1 (lot 3 : C20, C21)
+:- use_module(library(aggregate)).
+:- use_module(library(filesex)).
+:- use_module(library(error)).
+:- use_module(library(occurs)).
 
 % --- les mots -------------------------------------------------------------------------------------------------------------
 

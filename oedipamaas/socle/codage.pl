@@ -102,6 +102,7 @@
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(ordsets)).
+:- use_module(library(error)).
 :- use_module(satisfaction).
 :- use_module(verificateur).
 :- use_module('../k/adaptateur_historique', []).

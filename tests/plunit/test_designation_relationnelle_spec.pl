@@ -56,6 +56,9 @@
 :- use_module('../../oedipamaas/socle/assertions').
 :- use_module('../../oedipamaas/socle/requetes').
 :- use_module(aide_r, []).
+:- use_module(library(aggregate)).
+:- use_module(library(filesex)).
+:- use_module(library(time)).
 
 :- dynamic k_fait/2, marques_memo/3, doc_memo/2.
 

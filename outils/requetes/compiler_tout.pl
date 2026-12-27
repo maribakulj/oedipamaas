@@ -47,6 +47,12 @@
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
 :- use_module(socle(designation_relationnelle), [corriger_designation_relationnelle/2]).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(aggregate)).
+:- use_module(library(filesex)).
+:- use_module(library(solution_sequences)).
+:- use_module(library(thread)).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),

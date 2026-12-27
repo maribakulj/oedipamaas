@@ -117,6 +117,8 @@
 :- use_module(assertions, [valider/2]).
 :- use_module(preference, [politique/3]).
 :- use_module(ressources_designation, []).
+:- use_module(library(aggregate)).
+:- use_module(library(modules)).
 
 version_noyau('noyau 0.4').
 budget(300000).                  % appuis examinés par requête

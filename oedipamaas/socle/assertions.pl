@@ -13,6 +13,8 @@
                         contredit/2     % +Faits, ?A
                       ]).
 :- encoding(utf8).
+:- use_module(library(lists)).
+:- use_module(library(aggregate)).
 
 % --- Domaines -------------------------------------------------------------------------------------------------------
 

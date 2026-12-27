@@ -22,6 +22,7 @@
                         ]).
 :- encoding(utf8).
 :- use_module(library(pcre)).
+:- use_module(library(apply)).
 
 particule_de_nom_joint(of). particule_de_nom_joint(de). particule_de_nom_joint('d\''). particule_de_nom_joint('d’').
 particule_de_nom_joint(du). particule_de_nom_joint(des). particule_de_nom_joint(von). particule_de_nom_joint(van).

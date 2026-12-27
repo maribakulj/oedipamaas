@@ -9,6 +9,9 @@
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(noms_joints)).
 :- use_module(library(error)).
+:- use_module(library(lists)).
+:- use_module(library(filesex)).
+:- use_module(library(main)).
 
 main(Argv) :-
     (   Argv = [Base0] -> true

@@ -40,6 +40,7 @@
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(yall)).
+:- use_module(library(error)).
 :- use_module(noms_propres, [normaliser_nom/2]).
 :- use_module(sujets, []).
 

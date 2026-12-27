@@ -8,6 +8,8 @@
 :- use_module(library(json)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(readutil)).
+:- use_module(library(occurs)).
 :- use_module('../../oedipamaas/socle/signature_famille').
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/codage', []).

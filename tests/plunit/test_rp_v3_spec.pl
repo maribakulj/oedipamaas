@@ -57,6 +57,7 @@
 :- use_module(library(process)).
 :- use_module(library(readutil)).
 :- ( exists_source(library(json)) -> use_module(library(json)) ; use_module(library(http/json)) ).
+:- use_module(library(filesex)).
 :- encoding(utf8).
 
 :- dynamic racine_du_code/1.
