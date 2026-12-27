@@ -1,11 +1,11 @@
 /*  La portée, partie I : l'identité niée, sur les ASSERTIONS (coref, polarite, modalite, portee ; propriétés et
-    événements du titre). docs/PORTEE_NEGATION_MODALITE.md 0.8, § « Mise en œuvre de I et III » et « Décisions de l'implémentation », option de sûreté
+    événements du titre). docs/PORTEE_NEGATION_MODALITE.md 0.9, § « Mise en œuvre de I et III » et « Décisions de l'implémentation », option de sûreté
     OEDIPAMAAS_SURETE=identites. Tests écrits d'après la spécification seule, avant et sans l'implémentation : ils ne
     dépendent ni d'un K ni d'un analyseur (arbres réels d'UDPipe recopiés dans donnees_portee/arbres.pl).
 
     Les règles : I-a (attribut affirmé : coref), I-b (attribut nié : modalité non_affirme seulement), I-c (le sujet d'une
     copule garde ses qualificatifs), I-d (la sorte ne change pas), I-e (quand le groupe est attribut, le titre affirmé ne
-    produit rien ; 0.8 : un titre nié reste), et la défaillance de la coréférence avec « case ».
+    produit rien ; 0.8 : un titre nié reste), et la défaillance de la coréférence avec « case » (0.9 : et avec un adverbe de lieu).
 
     Les groupes « *_lecture_actuelle » fixent ce que le lecteur fait SANS l'option et doit continuer de faire.  */
 :- use_module(aide_portee).
@@ -178,13 +178,16 @@ test(correction_en_georges_non_affirme) :-
     entites_du_mot(Fs, mais_en, 'George', Gs), entites_du_mot(Fs, mais_en, figure, Ss),
     forall(member(G, Gs), ( qualif(Fs, G, q(_, Mod, _)), assertion(Mod == non_affirme) )),
     sans_lien(Fs, Ss, Gs).
-% l'attente prescrite reste (0.8, § « Les tests ») : Michel présent, affirmé, et lié au sujet (I-b, « le conjoint
-% introduit par but est affirmé, et c'est lui qui reçoit la coréférence »). Échec connu, limite déclarée
-test(correction_en_michel_present,
-     [fixme('limite déclarée, portée 0.8 § « Les tests » : « … but Saint Michael » mal analysé en anglais (Michael rattaché par flat à George) ; Michel présent reste attendu')]) :-
+% I-b : « le conjoint introduit par « mais » / « but » est affirmé, et c'est lui qui reçoit la coréférence ». En anglais,
+% sur les ASSERTIONS, deux tests ordinaires (pas de « fixme » : plunit, SWI 11.0.3, compte « passed » un test fixme dont seule une
+% assertion/1 échoue). La limite déclarée (§ « Les tests ») porte sur le code : michel_present_en, test_portee_codes.pl
+test(correction_en_michel_affirme) :-
+    lire(identites, mais_en, Fs),
+    entites_du_mot(Fs, mais_en, 'Michael', Ms),
+    forall(member(M, Ms), assertion(figuree(Fs, M))).
+test(correction_en_michel_coreference) :-
     lire(identites, mais_en, Fs),
     entites_du_mot(Fs, mais_en, 'Michael', Ms), entites_du_mot(Fs, mais_en, figure, Ss),
-    forall(member(M, Ms), assertion(figuree(Fs, M))),
     assertion(avec_lien(Fs, Ss, Ms)).
 
 % la négative suivie d'une mention affirmée : la première seule change
@@ -282,20 +285,37 @@ test(qualificatifs_des_entites_inchanges, [forall(sans_ajout(Id))]) :-
 
 :- begin_tests(portee_identite_prepositions).
 
+% Les « aucun coref » de ce groupe suivent la puce de docs/PORTEE_NEGATION_MODALITE.md 0.9, § I, « La défaillance de la
+% coréférence existante avec « case » » : « Sous l'option, aucune coréférence n'est émise pour un prédicat dont un jeton
+% du groupe a un « case » ou un « advmod » de la classe « adverbe_de_lieu » (0.9). Les deux marquent un lieu, et non une
+% identité. » Elle vaut aussi pour la règle existante de la copule
+
 % sous l'option : aucun coref entre le sujet et le saint, et le saint reste affirmé
 test(aucun_coref, [forall(preposition(Id, Su, Saint))]) :-
     lire(identites, Id, Fs), entites_du_mot(Fs, Id, Su, Ss), entites_du_mot(Fs, Id, Saint, Gs),
     sans_lien(Fs, Ss, Gs),
     forall(member(G, Gs), ( qualif(Fs, G, Q), assertion(Id-Q == Id-q(pos, affirme, represente)) )).
-% aucune coréférence n'est émise pour un prédicat qui a un « case »
-test(aucun_coref_sur_le_predicat, [forall((preposition(Id, _, Saint), ( defaut_case(Id) ; memberchk(Id, [npdev_fr, ndr_en, ndrd_en]) )))]) :-
+% 0.9 (puce ci-dessus) : aucune coréférence, « case » ou « advmod » de lieu (derriere_fr, ndr_fr, ndrd_fr, npder_fr)
+test(aucun_coref_sur_le_predicat, [forall(preposition(Id, _, Saint))]) :-
     lire(identites, Id, Fs), entites_du_mot(Fs, Id, Saint, Gs),
     forall(member(G, Gs), assertion(\+ ( member(coref(G, _), Fs) ; member(coref(_, G), Fs) ))).
+% limite de la puce : sans « case » ni adverbe de lieu (autre « advmod », modal, « mark », interrogative), la
+% coréférence de la lecture actuelle n'est pas retirée (I-a : « la lecture actuelle reste, sauf si I-b s'applique »)
+sans_lieu(Id) :-
+    member(Id, [serait_fr, serait_en, peutetre_fr, perhaps_en, peut_fr, may_en, quest_fr, quest_en, quest2_en,
+                adv_fr, adv_en, si_fr, if_en]).
+test(sans_lieu_coreference_gardee, [forall(sans_lieu(Id))]) :-
+    lire(sans, Id, F0), lire(identites, Id, Fs),
+    paires_coref(F0, P0), paires_coref(Fs, P), subtract(P0, P, Retirees), assertion(Id-Retirees == Id-[]).
+% et ce test ne passe pas à vide : sans l'option, certaines de ces phrases portent bien une coréférence
+test(sans_lieu_coreference_non_vide) :-
+    findall(Id, ( sans_lieu(Id), lire(sans, Id, F0), paires_coref(F0, [_|_]) ), L), assertion(L \== []).
 % sans l'option, le défaut reste (« il est signalé à part »)
 test(defaut_case_sans_option_lecture_actuelle, [forall((preposition(Id, Su, Saint), defaut_case(Id)))]) :-
     lire(sans, Id, Fs), entites_du_mot(Fs, Id, Su, Ss), entites_du_mot(Fs, Id, Saint, Gs),
     assertion(avec_lien(Fs, Ss, Gs)).
 % le défaut avec « case » touche aussi la seconde phrase « Saint George is on the left » : sous l'option, aucune
+% (puce ci-dessus ; « gauche » / « left » a un « case », sans nom propre dans son groupe)
 test(a_gauche_pas_de_coref, [forall(member(Id-Mot, [puis_fr-gauche, puis_en-left]))]) :-
     lire(identites, Id, Fs), entites_du_mot(Fs, Id, Mot, Ls),
     forall(member(L, Ls), assertion(\+ ( member(coref(L, _), Fs) ; member(coref(_, L), Fs) ))).
@@ -491,17 +511,31 @@ sujet_et_groupe(Fs, Texte, Forme, Groupe, Ss, Gs) :-
 test(exclusion_hors_de_p_rien_de_requalifie, [forall(cas_hp(exclusion, Forme, Marque, Pol))]) :-
     lire_hp(Forme, Marque, Pol, T, _, F0, Fs),
     seule_la_coreference_peut_partir(T, F0, Fs).
-% et aucune coréférence entre le sujet et le saint (« case » : défaut écrit ; adverbe de lieu : test prescrit « I,
-% prépositions »)
+% 0.9, § I, « La défaillance de la coréférence existante avec « case » » : « aucune coréférence n'est émise pour un
+% prédicat dont un jeton du groupe a un « case » ou un « advmod » de la classe « adverbe_de_lieu » » : ni avec le sujet,
+% ni aucune qui sorte du groupe (la coréférence interne au groupe, « le roi » = « David », n'est pas visée)
 test(exclusion_hors_de_p_aucun_coref, [forall(cas_hp(exclusion, Forme, Marque, Pol))]) :-
     lire_hp(Forme, Marque, Pol, T, Groupe, _, Fs),
     sujet_et_groupe(Fs, T, Forme, Groupe, Ss, Gs),
-    forall(( member(S, Ss), member(G, Gs), S \== G ), assertion(\+ lies(Fs, S, G))).
-% advmod, modalité, mark, Cnd, Sub hors de P, à l'affirmative : I-a ne s'applique pas
+    forall(( member(S, Ss), member(G, Gs), S \== G ), assertion(\+ lies(Fs, S, G))),
+    forall(member(coref(A, B), Fs), assertion(( memberchk(A, Gs) -> memberchk(B, Gs) ; \+ memberchk(B, Gs) ))).
+% le test précédent ne passe pas à vide, pour les adverbes de lieu comme pour « case » : sans l'option, la lecture
+% actuelle relie bien le sujet et le groupe dans certains de ces cas (« Sans l'option, le défaut reste »)
+test(exclusion_hors_de_p_defaut_sans_option, [forall(member(Famille, [lieu, case]))]) :-
+    findall(T,
+            ( cas_hp(exclusion, Forme, Marque, Pol), functor(Marque, Famille, _),
+              lire_hp(Forme, Marque, Pol, T, Groupe, F0, _),
+              sujet_et_groupe(F0, T, Forme, Groupe, Ss, Gs),
+              once(( member(S, Ss), member(G, Gs), S \== G, lies(F0, S, G) )) ),
+            L),
+    assertion(Famille-L \== Famille-[]).
+% advmod, modalité, mark, Cnd, Sub hors de P, à l'affirmative : I-a ne s'applique pas, rien n'est ajouté ; et comme il
+% n'y a ni « case » ni adverbe de lieu (puce 0.9), la coréférence de la lecture actuelle n'est pas retirée
 test(condition_hors_de_p_pas_de_i_a, [forall(cas_hp(condition, Forme, Marque, affirme))]) :-
     lire_hp(Forme, Marque, affirme, T, Groupe, F0, Fs),
     sujet_et_groupe(Fs, T, Forme, Groupe, _, Gs),
     paires_coref(F0, P0), paires_coref(Fs, P), subtract(P, P0, Ajoutees), assertion(T-Ajoutees == T-[]),
+    subtract(P0, P, Retirees), assertion(T-Retirees == T-[]),
     forall(member(G, Gs), ( qualif(F0, G, Q0), qualif(Fs, G, Q), assertion(T-Q == T-Q0) )).
 % témoin positif : sans marque, la même phrase reçoit I-a (le test précédent ne passe donc pas à vide)
 test(temoin_sans_marque_i_a, [forall(forme_hp(Forme))]) :-

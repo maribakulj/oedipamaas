@@ -1,5 +1,5 @@
 /*  La portée, parties I et III : les propriétés, la non-régression et le lexique.
-    docs/PORTEE_NEGATION_MODALITE.md 0.8, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») et
+    docs/PORTEE_NEGATION_MODALITE.md 0.9, § « Mise en œuvre de I et III » (« Propriétés », « Non-régression ») et
     « Décisions de l'implémentation » ; docs/LEXIQUE_LECTURE.md 1.4, « Classes ajoutées pour la portée ».
 
     1. Inclusion, les deux options ensemble : les appuis d'après, regroupés par classe de coréférence, sont inclus dans
@@ -274,7 +274,11 @@ verifier_i(C) :-
         ->  forall(member(G, Gs), verifier_gen(C-Texte-affirme(G), figuree(F, G))),                % I-a
             verifier_gen(C-Texte-coref_ia, ( member(S, Ss), member(G, Gs), lies(F, S, G) ))
         ;   paires_coref(F0, P0), paires_coref(F, P), subtract(P, P0, Aj),                         % aucun ajout
-            verifier_gen(C-Texte-coref_ajoutee(Aj), Aj == [])
+            verifier_gen(C-Texte-coref_ajoutee(Aj), Aj == []),
+            % ni « case » ni adverbe de lieu (attribut) : hors correction, la lecture actuelle n'est pas retirée
+            (   Corr == non
+            ->  subtract(P0, P, Ret), verifier_gen(C-Texte-coref_retiree(Ret), Ret == [])
+            ;   true )
         ),
         (   Corr == oui, nie(C)
         ->  mot_entites(F, Texte, Autre, As),
@@ -285,13 +289,15 @@ verifier_i(C) :-
         % 0.7 : rien n'est ajouté ni requalifié (ni I-b, ni I-c, ni I-e) ; seule la coréférence peut partir
         subtract(F0, F, Moins0), exclude([X]>>( X = coref(_, _) ), Moins0, Moins), subtract(F, F0, Plus),
         verifier_gen(C-Texte-lecture_inchangee(Moins, Plus), Moins-Plus == []-[]),
-        % avec « case » : aucune coréférence ; avec le seul adverbe de lieu, la spécification exige seulement que I-a
-        % n'en ajoute pas
-        (   Prep \== aucune
-        ->  forall(( member(S, Ss), member(G, Gs) ), verifier_gen(C-Texte-coref_avec_case, \+ lies(F, S, G)))
-        ;   paires_coref(F0, R0), paires_coref(F, R), subtract(R, R0, AjL),
-            verifier_gen(C-Texte-coref_ajoutee_lieu(AjL), AjL == [])
-        ),
+        % 0.9, § I, « La défaillance de la coréférence existante avec « case » » : un jeton du groupe a un « case » ou un
+        % adverbe de lieu, donc aucune coréférence n'est émise (ni par I-a, ni par la règle existante)
+        verifier_gen(C-Texte-lieu_ou_case, ( Prep \== aucune ; C = i(_, _, _, Adv, _, _, _, _), lieu(Adv) )),
+        forall(( member(S, Ss), member(G, Gs) ), verifier_gen(C-Texte-coref_sous_lieu_ou_case, \+ lies(F, S, G))),
+        ( La == fr -> Titre = saint ; Titre = 'Saint' ),
+        mot_entites(F, Texte, Titre, Ts), append(Gs, Ts, Groupe),          % aucune coréférence ne sort du groupe
+        forall(member(coref(X1, X2), F),
+               verifier_gen(C-Texte-coref_emise(X1, X2),
+                            ( memberchk(X1, Groupe) -> memberchk(X2, Groupe) ; \+ memberchk(X2, Groupe) ))),
         forall(member(G, Gs), ( qualif(F0, G, Q0), qualif(F, G, Q), verifier_gen(C-Texte-groupe_inchange, Q == Q0) ))
     ),
     % inclusion : seuls I-c (sujet) et I-a (coréférence) ajoutent
@@ -458,6 +464,19 @@ test(exclusions_hors_de_p_tirees, [forall(graine(_, G))]) :-
             L0),
     sort(L0, L),
     forall(( member(Forme, [copule, epithete]), member(Q, [lieu, case]) ), assertion(memberchk(Forme-Q, L))).
+% 0.9 : le tirage met bien des phrases où la lecture actuelle relie le sujet au saint malgré un adverbe de lieu, ou un
+% « case » (le retrait de la coréférence est donc exercé, et pas seulement l'absence d'ajout)
+test(defaut_de_lieu_et_de_case_tire, [forall(graine(_, G))]) :-
+    set_random(seed(G)),
+    findall(Quoi,
+            ( between(1, 400, _), tirer(_, C), C = i(La, _, _, Adv, Prep, _, _, _),
+              ( Prep \== aucune, \+ lieu(Adv) -> Quoi = case ; Prep == aucune, lieu(Adv) -> Quoi = lieu ),
+              phrase_i(C, T, Ws), lire_genere([], La, T, Ws, F0),
+              ( La == fr -> Su = personnage, Qui = 'Georges' ; Su = figure, Qui = 'George' ),
+              mot_entites(F0, T, Su, Ss), mot_entites(F0, T, Qui, Gs),
+              once(( member(S, Ss), member(E, Gs), S \== E, lies(F0, S, E) )) ),
+            L0),
+    sort(L0, L), assertion(L == [case, lieu]).
 test(phrases_lues_sans_option, [forall(graine(_, G))]) :-
     set_random(seed(G)),
     forall(between(1, 200, _),

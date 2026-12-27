@@ -1,5 +1,5 @@
 /*  La portée, parties I et III, sur les CODES : la commande publique, avec le K de production, passe 1.
-    docs/PORTEE_NEGATION_MODALITE.md 0.8, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
+    docs/PORTEE_NEGATION_MODALITE.md 0.9, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
     « Propriétés », « Non-régression ») et « Décisions de l'implémentation ». « Au premier rang » veut dire usage.rang 1.
     Les phrases sont celles de donnees_portee/arbres.pl (mêmes textes).
 
@@ -139,7 +139,7 @@ entite_du_mot(Id, Mot, E) :-
 % des définitions, v(e_1_1), ne sont pas des entités : ils sont retirés du terme avant la recherche.
 preuve_cite(P, E) :-
     (   dict_pairs(P.referents, _, Ps), member(_-V, Ps), atom_string(E, V) -> true
-    ;   re_replace("v\\([A-Za-z0-9_]+\\)", "v", P.terme, T, [global(true)]),
+    ;   re_replace("v\\([A-Za-z0-9_]+\\)"/g, "v", P.terme, T, []),     % /g : « global(true) » est ignoré par library(pcre)
         format(string(Motif), "(?<![A-Za-z0-9_])(n_)?~w(?![A-Za-z0-9_])", [E]),
         re_match(Motif, T)
     ), !.
@@ -206,6 +206,15 @@ sortie_inchangee(peint_fr).    sortie_inchangee(painted_en).                    
 sortie_inchangee(quiarme_fr).  sortie_inchangee(whoarmed_en).                                  % propriété niée
 % « saint Georges n'est pas armé » (arme_fr, armed_en) est hors de I : 0.8, aucun test ne fige sa lecture
 
+% les codes dont une preuve cite l'objet SANS citer le sujet : l'appui propre du contenu montré. Une preuve qui conjoint
+% le sujet et l'objet tombe avec l'appui du sujet (III, et le test « sujet_cite_nulle_part » l'exige)
+codes_du_contenu(Config, Id, O, S, N) :-
+    findall(X,
+            ( code_de(Config, Id, contient(""), C), member(P, C.satisfaction.preuves),
+              preuve_cite(P, O), \+ preuve_cite(P, S), atom_string(X, C.notation) ), N0),
+    sort(N0, N).
+sujet_de(Id, S) :- cas_de(sujet_cite_nulle_part, c(Id, Su, oeuvre)), !, entite_du_mot(Id, Su, S).
+
 % --- les cas à précondition -------------------------------------------------------------------------------------------
 % cas_de(Test, Cas) ; precondition(Test, Cas) : ce que la sortie SANS l'option doit montrer ; corps(Test, Cas)
 
@@ -247,7 +256,7 @@ precondition(nie_plus_de_48c514, c(Id, _)) :- c48(M), propose(sans, Id, M, N), N
 precondition(sujet_cite_nulle_part, c(Id, Su, _)) :-
     entite_du_mot(Id, Su, S), codes_citant(sans, Id, contient(""), S, N), N \== [].
 precondition(contenu_appuie_encore, c(Id, Obj)) :-
-    entite_du_mot(Id, Obj, O), codes_citant(sans, Id, contient(""), O, N), N \== [].
+    entite_du_mot(Id, Obj, O), sujet_de(Id, S), codes_du_contenu(sans, Id, O, S, N), N \== [].
 precondition(figure_fr_perte_declaree, c(Id)) :- codes_citant(sans, Id, contient(""), e_1_2, N), N \== [].
 
 corps(individu_absent, c(Id, _, M, C)) :- rang1(C, Id, M, N), assertion(Id-C-N == Id-C-[]).
@@ -269,7 +278,7 @@ corps(sujet_cite_nulle_part, c(Id, Su, C)) :-
     entite_du_mot(Id, Su, S), codes_citant(C, Id, contient(""), S, N), assertion(Id-C-N == Id-C-[]).
 % le contenu montré garde son appui
 corps(contenu_appuie_encore, c(Id, Obj)) :-
-    entite_du_mot(Id, Obj, O), codes_citant(sans, Id, contient(""), O, N0),
+    entite_du_mot(Id, Obj, O), sujet_de(Id, S), codes_du_contenu(sans, Id, O, S, N0),
     codes_citant(oeuvre, Id, contient(""), O, N), assertion(Id-N == Id-N0).
 % figures : en français la perte est déclarée
 corps(figure_fr_perte_declaree, c(Id)) :- codes_citant(oeuvre, Id, contient(""), e_1_2, N), assertion(N == []).
@@ -297,6 +306,17 @@ test_du_cas(T, Cas, (test(Titre, Options) :- corps(T, Cas))) :-
 term_expansion(tests_a_precondition(T), Tests) :-
     findall(Test, ( cas_de(T, Cas), test_du_cas(T, Cas, Test) ), Tests).
 
+% l'outil lui-même (sans prérequis) : TOUS les noms de variables de définition sont ignorés, pas seulement le premier
+:- begin_tests(portee_codes_outils).
+
+preuve_type(_{terme:"preuve(c,[v(e_1_2)-e_1_7],[type(v(e_1_2),objet),appui(e_1_7,n_e_1_9)])", referents:_{e_1_2:"e_1_7"}}).
+
+test(entite_citee, [forall(member(E, [e_1_7, e_1_9]))]) :- preuve_type(P), preuve_cite(P, E).
+test(variable_de_definition_non_citee, [fail]) :- preuve_type(P), preuve_cite(P, e_1_2).
+test(entite_voisine_non_citee, [fail]) :- preuve_type(P), preuve_cite(P, e_1_70).
+
+:- end_tests(portee_codes_outils).
+
 :- begin_tests(portee_codes_identite, [condition(prerequis)]).
 
 % témoins : « Ce personnage est saint Georges » : 11H(GEORGE) au premier rang, avec et sans
@@ -312,6 +332,13 @@ test(notice_proposee, [forall(( member(Id, [rep_fr, rep_en]), member(C, [identit
     george(M), propose(C, Id, M, N), assertion(Id-C-N \== Id-C-[]).
 test(notice_fr_sans_option_lecture_actuelle) :- george(M), propose(sans, rep_fr, M, N), assertion(N == []).
 test(notice_en_sans_option_lecture_actuelle) :- george(M), propose(sans, rep_en, M, N), assertion(N \== []).
+% § « Les tests » (0.8) : « … but Saint Michael » garde l'attente prescrite, qui veut Michel présent (au premier rang) ;
+% l'échec en anglais, dû à l'analyse, est une limite déclarée : « échec connu » (fixme), exécuté et compté par plunit.
+% Buts simples, sans assertion/1 : sous fixme, plunit compte « passed » un test dont seule une assertion échoue
+test(michel_present_en,
+     [forall(member(C, [identites, deux])),
+      fixme('limite déclarée, portée § « Les tests » : « … but Saint Michael » mal analysé en anglais ; Michel présent reste attendu')]) :-
+    michel(M), rang1(C, mais_en, M, N), N \== [].
 % les cas à précondition (« sans objet » quand le code ne sort pas sans l'option)
 tests_a_precondition(michel_present).
 tests_a_precondition(individu_absent).
@@ -547,7 +574,7 @@ test(aide_nomme_les_options, [forall(member(Mot, ["OEDIPAMAAS_SURETE", "identite
 % la mention se lit à côté des noms d'options (400 caractères avant et après « oeuvre_sujet ») : un « sans effet » dit
 % ailleurs de l'aide, à propos d'une autre option, ne compte pas
 test(aide_dit_sans_effet_sur_le_chemin_historique) :-
-    aide(T), re_replace("\\s+", " ", T, U, [global(true)]),
+    aide(T), re_replace("\\s+"/g, " ", T, U, []),
     assertion(sub_string(U, _, _, _, "oeuvre_sujet")),
     once(sub_string(U, I, _, _, "oeuvre_sujet")),
     D is max(0, I - 400), string_length(U, N), L is min(N - D, 800), sub_string(U, D, L, _, Voisinage),
