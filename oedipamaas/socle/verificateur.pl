@@ -22,12 +22,14 @@
     INV-K5 est contrôlée (raison fondements) ; D26 oppose les noms portés aux noms admissibles ; pas d'alias, I0 et témoin documentaire
     sous leurs formes canoniques.
 
-    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) : le constructeur
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 14) : le constructeur
     relationnelle(P, R, X, Atomes) se lit comme un « et » pour les chemins et la sélection. Avant les contrôles qui lisent les
     appuis, chaque appui d'un atome d'une branche est marqué br(Chemin, R, Appui) (marquer_preuve/3), ce qui lui donne les
     conditions de la branche (section « La désignation relationnelle »). V5 exige en plus, pour chaque branche que la preuve
     traverse, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : aucune preuve passant par la branche
-    n'est acceptée sans elle, donc aucune n'est certifiée. Les négations restent celles des atomes ordinaires (N1).
+    n'est acceptée sans elle, donc aucune n'est certifiée. Les négations restent celles des atomes ordinaires (N1), et la notation
+    de la branche se traite comme la prémisse de nom(P, Ks) (§ 14, D-1) : niée certainement sur la classe de p, la preuve est
+    refusée (V7, pas_d_appui_negatif) ; niée possiblement, elle exige negation_autre_designation(nom(R, Ks)) (V5).
 
     verifier(+K, +Graphe, +Requete, +Preuve, -Verdict)
         L'appel de 0.3 : lève une erreur verificateur_appel_obsolete. Aucune langue de requête n'est devinée ni lue dans
@@ -39,7 +41,7 @@
 :- use_module(library(apply)).
 :- use_module(library(error), [must_be/2]).
 :- use_module(assertions, [valider/2]).
-:- use_module(ressources_designation, [marque_relation/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2]).
+:- use_module(ressources_designation, [marque_relation/2, mot_non_subsectif/3]).
 
 % la version du noyau pour laquelle ce vérificateur est écrit
 version_attendue('noyau 0.4').
@@ -289,10 +291,12 @@ niveau(3, C, S, Hs, Js) :-
     findall(H, ( member(j(_, A, Ap), Js), atome(A), hyp_requise(C, S, A, Ap, H) ), Hr1),
     findall(H, ( member(j(_, Co, contrainte(J)), Js), hyp_de_contrainte(C, S, Co, J, H) ), Hr2),
     findall(H, hyp_de_branche(Js, H), Hr3),                                        % D-R1, D-R2
-    append([Hr1, Hr2, Hr3], Hr0), sort(Hr0, Hr),
+    findall(H, hyp_de_notation(C, S, Js, H), Hr4),                                 % D-1 (§ 14)
+    append([Hr1, Hr2, Hr3, Hr4], Hr0), sort(Hr0, Hr),
     Hs == Hr.
 niveau(4, C, S, _, Js) :-
     C = c(_, _, LT, LQ, _),
+    \+ notation_de_branche_niee(C, S, Js),                                         % D-1 (§ 14)
     \+ ( member(j(_, A, Ap), Js), atome(A), premisse_citee(C, S, A, Ap, B, Es, Vs),
          (   instancie(A, S, Ag), nie_certain(C, LQ, Ag)
          ;   instancie(B, S, Bg), nie_certain(C, LT, Bg)
@@ -708,6 +712,7 @@ inc4(C, S, Js, Hs) :-
          ;   instancie(B, S, Bg), nie_certain(C2, LT, Bg)
          ;   member(E, Es), inexistante(C2, E)
          ;   member(V, Vs), evenement_nie(C2, V) ) ),
+    \+ notation_de_branche_niee(C2, S, Js),                                        % D-1 : prémisse de la branche
     \+ ( member(j(_, _, contrainte(J)), Js), entites_citees(J, Ec), member(E, Ec), inexistante(C2, E) ),
     \+ ( member(hyp(_, negation_non_etablie(L, Ag, Faits)), Hs),
          cible(C, Ag, Cat, T, _, W2), statut(C, L, Cat, T, W2, connaissance(Faits)),
@@ -747,10 +752,8 @@ marquer_preuve(requete(_, F), preuve(Id, Vs, Rg, S, Js, Hs), preuve(Id, Vs, Rg, 
 marquer_j(Bs, j(C, A, Ap), j(C, A, Ap1)) :-
     (   Ap = appui(_, _, _, _), member(Ch-R, Bs), append(Ch, [_|_], C) -> Ap1 = br(Ch, R, Ap) ; Ap1 = Ap ).
 
-% le nom que la branche lit : sans titre de personne s'il y en a un (D-R7) ; au plus un, sinon le contrôle n'est pas établi
-nom_lu_par_la_branche(G, A, Nom0, Nom) :-
-    findall(N, member(nom_sans_titre(A, N), G), L), sort(L, Ns),
-    ( Ns = [] -> Nom = Nom0 ; Ns = [Nom] ).
+% le nom que la branche lit : sans titre de personne s'il y en a un (D-R7) ; au plus un (assertions.pl : graphe_invalide)
+nom_lu_par_la_branche(G, A, Nom0, Nom) :- ( memberchk(nom_sans_titre(A, N), G) -> Nom = N ; Nom = Nom0 ).
 
 % l'appui positif d'un atome de la branche, de l'auteur
 appui_de_branche(C, S, R, type(X, _), appui(E, E, P, _)) :-
@@ -802,14 +805,15 @@ tete_de_branche(C, r(Nb, _, _, Ks), E, Cl) :-
     findall(N, member(nombre_grammatical(E, N), G), Ns0), sort(Ns0, [Nb]),       % P-5 : ce nombre et lui seul
     memberchk(determination(E, _), G),                                            % défini ou génitif ; le numéral est admis (Q-1)
     \+ memberchk(quantification(E, partitif), G),                                 % P-7 : la partie ne désigne pas
-    \+ memberchk(modifieur_non_subsectif(E), G),                                  % D-R6
-    \+ ( member(propriete(_, E2, W, _), G), meme_classe(G, E2, Cl), mot_non_subsectif(C, W) ),
+    \+ ( member(modifieur_non_subsectif(E3), G), meme_classe(G, E3, Cl) ),        % D-R6, § 9, E : toute la classe
+    \+ classe_non_subsective(C, Cl),                                              % D-R6, § 14, B-2
     \+ complement_d_une_personne(C, Cl),                                          % P-6 (§ 9) : la portée
     \+ nom_incompatible_porte(C, Cl, Ks).                                         % D-R2
-mot_non_subsectif(c(_, _, LT, _, _), W0) :-
-    atom(W0), downcase_atom(W0, W),
-    (   modifieur_non_subsectif(LT, W) -> true
-    ;   prefixe_non_subsectif(LT, Pre), atom_concat(Pre, _, W) ), !.
+% une propriété ou une mention de la classe dont le mot est un modifieur non subsectif (le test commun des ressources)
+classe_non_subsective(c(_, G, LT, _, _), Cl) :-
+    member(propriete(_, E, W, _), G), meme_classe(G, E, Cl), mot_non_subsectif(propriete, LT, W), !.
+classe_non_subsective(c(_, G, LT, _, _), Cl) :-
+    member(entite(E, W, _), G), meme_classe(G, E, Cl), mot_non_subsectif(nom, LT, W), !.
 % la classe Cl est le complément d'une autre classe dont une mention, coréférentes comprises, est un nom de personne
 % (tete_personne/1, § 11 : le critère lexical est celui du lecteur) ; ni la polarité de la relation ni la présence de cette
 % classe ne comptent
@@ -821,14 +825,10 @@ complement_d_une_personne(c(_, G, LT, _, _), Cl) :-
 nom_incompatible_porte(C, Cl, Ks) :-
     C = c(K, G, LT, LQ, _),
     member(nom(A, E, Nom0, _), G), meme_classe(G, E, Cl), memberchk(polarite(A, pos), G),
-    formes_lues(G, A, Nom0, Formes), member(Nom, Formes),                  % § 9, C : la forme sans titre
+    nom_lu_par_la_branche(G, A, Nom0, Nom),                               % § 9, C : la forme sans titre
     K:cle_de_nom(Nom, Clef),
     individus(C, LT, Clef, Is), Is \== [], individus_de(C, LQ, Ks, Js), Js \== [],
     \+ ( member(I, Is), member(J, Js), \+ couple_certain(C, I, J, _) ), !.
-
-% la forme sans titre d'un nom porté, sinon le nom écrit ; un graphe qui en donne plusieurs les soumet toutes au contrôle
-formes_lues(G, A, Nom0, Formes) :-
-    findall(N, member(nom_sans_titre(A, N), G), Ns), ( Ns == [] -> Formes = [Nom0] ; Formes = Ns ).
 
 % V5 : une hypothèse par branche que la preuve traverse ; Oe l'entité de l'appui de relation, Ox l'assertion de nom du possesseur
 hyp_de_branche(Js, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks))) :-
@@ -836,6 +836,17 @@ hyp_de_branche(Js, hyp(designation, designation_relationnelle_supposee(Oe, Tete,
     member(Ch-r(Tete, Ks), Bs),
     memberchk(j(_, relation(_, _, _), br(Ch, _, appui(_, Oe, _, _))), Js),
     memberchk(j(_, nom(_, _), br(Ch, _, appui(Ox, _, _, _))), Js).
+
+% § 14 (D-1, option (a)) : l'hypothèse relationnelle se traite comme la prémisse de nom(v(p), Ks), lue dans la langue de la
+% requête. R est la classe de p, Ks les clés de la notation d'une branche que la preuve traverse.
+notation_traversee(S, Js, R, Ks) :-
+    member(j(_, type(X, _), br(_, r(_, _, _, Ks), _)), Js), val(S, X, R).
+% une négation certaine exclut la branche : la preuve est refusée (V7)
+notation_de_branche_niee(C, S, Js) :-
+    C = c(_, _, _, LQ, _), notation_traversee(S, Js, R, Ks), nie_certain(C, LQ, nom(R, Ks)), !.
+% une négation seulement possible demande negation_autre_designation (V5)
+hyp_de_notation(C, S, Js, H) :-
+    C = c(_, _, _, LQ, _), notation_traversee(S, Js, R, Ks), nies_possibles(C, LQ, nom(R, Ks), Hs), member(H, Hs).
 
 % --- La formule ------------------------------------------------------------------------------------------------------
 

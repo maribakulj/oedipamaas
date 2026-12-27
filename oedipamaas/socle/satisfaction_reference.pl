@@ -30,10 +30,12 @@
     statut_reference(+K, +Graphe, +Requete, +Options, -Statut)
     preuves_reference(+K, +Graphe, +Requete, +Options, -Preuves)    une preuve 0.4 par solution certifiable, dans l ordre standard de preuve/6
     satisfaire_reference(+K, +Graphe, +Requete, +Options, -resultat(Statut, Preuves, complet))
-    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11 ; les derniers l'emportent) :
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 14 ; les derniers l'emportent) :
     le constructeur relationnelle(P, R, X, Atomes) est une conjonction dont les atomes portent une marque interne
     dr(Chemin, R, Atome) ; leurs appuis POSITIFS sont restreints (section « La désignation relationnelle »), leurs appuis
-    négatifs sont ceux de l'atome ordinaire (N1). Toute preuve dont la sélection passe par la branche porte, en plus des
+    négatifs sont ceux de l'atome ordinaire (N1). La notation de la branche se traite comme la prémisse de nom(P, Ks) (§ 14, D-1) :
+    une négation certaine de Ks sur la classe de p retire les appuis positifs, une négation possible ajoute
+    negation_autre_designation(nom(R, Ks)). Toute preuve dont la sélection passe par la branche porte, en plus des
     hypothèses ordinaires, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : jamais certifiée (D-R2).
     La marque interne n'apparaît ni dans la vue ni dans la preuve. Les classes fermées (marques du génitif, modifieurs non
     subsectifs) sont celles de ressources_designation.pl, qui est une ressource et non une règle.
@@ -49,7 +51,7 @@
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(error)).
-:- use_module(ressources_designation, [marque_relation/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2]).
+:- use_module(ressources_designation, [marque_relation/2, mot_non_subsectif/3]).
 
 vue_reference(_, _, _, _) :-
     throw(error(options_invalides(langue_requete_obligatoire),
@@ -86,6 +88,7 @@ contexte(K, G, Opts, ctx(K, G, LT, LQ, [])) :-
                             ;   throw(error(options_invalides(option_inconnue(O)), _)) )),
     findall(L, member(doc(L, _), G), Ls),
     (   Ls = [LT] -> true ; throw(error(options_invalides(doc_2_absent_ou_multiple(Ls)), _)) ),
+    au_plus_un_nom_sans_titre(G),
     inv_k5(ctx(K, G, LT, LQ, [])).
 
 % INV-K5 (§ 6), précondition de K : aucun alias certain entre deux individus certainement distincts. Contrôlée à la première
@@ -449,6 +452,10 @@ hyps_neg(C, L, nom(R, Ks), Hs) :- !,                                    % § 6 :
     (   nie_liste(C, L, R, Ks, certaine) -> Hs = []
     ;   nie_liste(C, L, R, Ks, possible) -> Hs = [hyp(designation, negation_autre_designation(nom(R, Ks)))]
     ;   Hs = [] ).
+hyps_neg(C, L, notation(R, Ks), Hs) :- !,                               % § 14 (D-1) : la liste entière de la notation
+    (   nie_liste(C, L, R, Ks, certaine) -> Hs = []
+    ;   nie_liste(C, L, R, Ks, possible) -> Hs = [hyp(designation, negation_autre_designation(nom(R, Ks)))]
+    ;   Hs = [] ).
 hyps_neg(C, L, nom_cite(R, Cl, Nom), Hs) :- !,                           % § 6 : la prémisse, niée possiblement
     (   prem_niee(C, L, R, Cl, Nom, certaine) -> Hs = []
     ;   prem_niee(C, L, R, Cl, Nom, possible) -> Hs = [hyp(designation, negation_autre_designation(nom(R, [Cl])))]
@@ -547,12 +554,12 @@ autre_relatum(G, LT, R1, R2) :-
 nomme(G, Mo, A) :-
     qualifie(G, A, pos, _, Q), ( Mo == auteur -> Q == auteur ; true ), !.            % § 9, H : toute portée
 
-nom_effectif(G, A, Nom0, Nom) :-
-    findall(N, member(nom_sans_titre(A, N), G), Ns0), sort(Ns0, Ns),
-    (   Ns == [] -> Nom = Nom0
-    ;   Ns = [Nom] -> true
-    ;   throw(error(graphe_invalide(nom_sans_titre_multiple(A, Ns)), _))
-    ).
+nom_effectif(G, A, Nom0, Nom) :- ( memberchk(nom_sans_titre(A, N), G) -> Nom = N ; Nom = Nom0 ).   % au plus un (contexte/4)
+
+% le contrat des assertions : au plus un nom_sans_titre par assertion de nom ; un graphe qui en donne deux est refusé
+au_plus_un_nom_sans_titre(G) :-
+    findall(A, member(nom_sans_titre(A, _), G), As0), msort(As0, As),
+    (   append(_, [A1, A2|_], As), A1 == A2 -> throw(error(graphe_invalide(nom_sans_titre_multiple(A1)), _)) ; true ).
 
 % la tête admise (interface § 2.3, Q-1) : E, de classe Cl, a le nombre de la notation et lui seul, un déterminant défini ou un
 % génitif, n'est pas partitive, n'a ni modifieur non subsectif ni propriété de la classe fermée, n'est pas le complément d'une
@@ -563,16 +570,23 @@ tete_admise(C, r(Nb, _, _, Ks), E, Cl) :-
     \+ ( member(nombre_grammatical(E, N2), G), N2 \== Nb ),
     once(member(determination(E, _), G)),
     \+ member(quantification(E, partitif), G),
-    \+ member(modifieur_non_subsectif(E), G),
-    \+ propriete_non_subsective(C, Cl),
+    \+ ( member(modifieur_non_subsectif(E2), G), dans_la_classe(G, E2, Cl) ),     % § 9, E : toute la classe
+    \+ classe_non_subsective(C, Cl),
     \+ complement_d_une_personne(C, Cl),
+    \+ notation_niee_certaine(C, Cl, Ks),
     \+ nom_porte_distinct(C, Cl, Ks).
 
-propriete_non_subsective(C, Cl) :-
+% § 14 (D-1, option (a)) : l'hypothèse relationnelle se traite comme la prémisse de nom(v(p), Ks), lue dans la langue de la
+% requête : une négation certaine de Ks (D24 : chaque clé touchée) sur la classe de p retire à la branche tout appui positif
+% (aucun appui négatif n'est ajouté : N1) ; une négation possible ajoute negation_autre_designation (hyps_des_notations/3)
+notation_niee_certaine(C, Cl, Ks) :- C = ctx(_, _, _, LQ, _), nie_liste(C, LQ, Cl, Ks, certaine).
+
+% § 14, B-2 : le test est celui des ressources (mot_non_subsectif/3 : minuscules, préfixe « ex- »), sur le mot de toute
+% propriété de la classe et sur le mot de toute mention de la classe (« ex-wife », « ex-épouse » : le préfixe seulement)
+classe_non_subsective(C, Cl) :-
     C = ctx(_, G, LT, _, _),
-    member(propriete(_, E, W0, _), G), dans_la_classe(G, E, Cl), atom(W0), downcase_atom(W0, W),
-    (   modifieur_non_subsectif(LT, W) -> true
-    ;   prefixe_non_subsectif(LT, Pre), sub_atom(W, 0, _, _, Pre) ), !.
+    (   member(propriete(_, E, W, _), G), Sorte = propriete ; member(entite(E, W, _), G), Sorte = nom ),
+    dans_la_classe(G, E, Cl), mot_non_subsectif(Sorte, LT, W), !.
 
 % P-6 (§§ 9 et 10) : la classe est le complément, par une marque du génitif ou du complément de nom, d'une autre classe dont
 % une mention, quelle qu'elle soit (coréférentes comprises), est un nom de personne (tete_personne/1) ; quelles que soient la
@@ -985,18 +999,18 @@ lien_de(_, role, _, _, egal, [], nolex).
 
 % les combinaisons de candidats, dans l'ordre lexicographique des atomes ; la première qui satisfait les
 % incompatibilités INC-1 à INC-4 (hypothèses des contraintes comprises)
-choisir_candidats(C, S, Css, Jc, Hc, Co, Hs) :-
+choisir_candidats(C, S, Css, Jc, Hc, Ns, Co, Hs) :-
     findall(Co0, combinaison(Css, Co0), Cos),
     member(Co, Cos),
     findall(H, ( member(cand(_, _, _, Hx), Co), member(H, Hx) ), Hs1), append(Hc, Hs1, Hs2), sort(Hs2, Hs),
-    compatibles(C, S, Co, Jc, Hs), !.
+    compatibles(C, S, Co, Jc, Ns, Hs), !.
 combinaison([], []).
 combinaison([Cs|Css], [Cd|Co]) :- member(_-Cd, Cs), combinaison(Css, Co).
 
 % --- Les incompatibilités, d'après NOYAU 0.4, § 2 --------------------------------------------------------------------
 
-compatibles(C, S, Co, Jc, Hs) :-
-    inc1(Co), inc2(C, S, Co), inc3(C, Hs), inc4(C, S, Co, Jc, Hs), inc5(C, S, Co), inc6(C, S, Co, Jc).
+compatibles(C, S, Co, Jc, Ns, Hs) :-
+    inc1(Co), inc2(C, S, Co), inc3(C, Hs), inc4(C, S, Co, Jc, Ns, Hs), inc5(C, S, Co), inc6(C, S, Co, Jc).
 occurrences(Co, Os) :- findall(Oc, ( member(cand(_, Oc, _, _), Co), Oc = occ(_, _, _, _, _) ), Os).
 % INC-1 : une occurrence, un sens témoin
 inc1(Co) :- occurrences(Co, Os), forall(( member(occ(O, _, _, S1, _), Os), member(occ(O, _, _, S2, _), Os) ), S1 == S2).
@@ -1027,12 +1041,13 @@ inclut_tous(C, Ns, S) :- forall(member(N, Ns), atteint_inclus(C, tout, N, S)).
 % (etablie(distinct(E1, E2)), nombre(E)) ; (b) aucune négation_non_etablie de la preuve ne devient certaine ni possible
 % par lecture (§ 3.3 : des pas inclus certains et des faits de sens certains) ; (c) (B4, tranche 2) K, ces faits tenus pour certains, reste
 % conforme à INV-K5 : aucun fait distincts certain n'a ses extrémités reliées par des alias certains (dont ceux que ces faits promeuvent)
-inc4(C, S, Co, Jc, Hs) :-
+inc4(C, S, Co, Jc, Ns, Hs) :-
     C = ctx(K, G, LT, LQ, Ex),
     findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), append(Ex, Fs0, Fs1), sort(Fs1, Fs),
     C2 = ctx(K, G, LT, LQ, Fs),
     \+ ( Fs \== [], distincts_k(K, A0, B0, Src0), certain(C2, distincts(A0, B0, Src0)), reliees(C2, certain, A0, B0) ),
     forall(member(cand(_, _, prem(A, B, Es, Vs), _), Co), premisses_non_niees(C2, S, A, B, Es, Vs)),
+    forall(member(n(Rn, Ksn), Ns), \+ notation_niee_certaine(C2, Rn, Ksn)),           % D-1 : prémisse de la branche
     forall(( member(_-j(_, J, _), Jc), entites_justifiees(J, Ej), member(E, Ej) ), \+ existence_niee(C2, E)),
     forall(member(hyp(_, negation_non_etablie(L, Ag, Faits)), Hs),
            \+ ( touche(C, Ag, Cat, T, _, W2, _), statut_neg(C, L, Cat, T, W2, connaissance(Faits)),
@@ -1050,10 +1065,19 @@ certifiable(C, Sel, S, Cl, Co, Jc) :-
     forall(member(_-Ct, PCs), ( lies(Ct, S), contrainte_val(C, S, Ct, X), memberchk(X, [v, h]) )),
     findall(P-j(Ct, J, Hx), ( member(P-Ct, PCs), justif_contrainte(C, S, Ct, J, Hx) ), Jc),
     findall(H, ( member(_-j(_, _, Hx), Jc), member(H, Hx) ), Hc0), sort(Hc0, Hc),
-    choisir_candidats(C, S, Css, Jc, Hc, Co, Hs0),
+    notations_de_branches(Sel, S, Ns),
+    choisir_candidats(C, S, Css, Jc, Hc, Ns, Co, Hs0),
     hyps_de_branches(Sel, Co, HsB),                                    % D-R1, D-R2 : jamais certifiée par une branche
-    append(Hs0, HsB, Hs1), sort(Hs1, Hs),
+    hyps_des_notations(C, Ns, HsN),                                    % D-1 : la négation seulement possible de Ks
+    append([Hs0, HsB, HsN], Hs1), sort(Hs1, Hs),
     ( Hs == [] -> Cl = vraie ; Cl = sous_hypotheses(Hs) ).
+
+% n(Classe, Ks) : la notation et la classe de p de chaque branche que la sélection traverse
+notations_de_branches(Sel, S, Ns) :-
+    findall(n(R, Ks), ( member(_-dr(_, r(_, _, _, Ks), type(X, _)), Sel), val(S, X, R) ), Ns0), sort(Ns0, Ns).
+hyps_des_notations(C, Ns, Hs) :-
+    C = ctx(_, _, _, LQ, _),
+    findall(H, ( member(n(R, Ks), Ns), hyps_neg(C, LQ, notation(R, Ks), Hx), member(H, Hx) ), Hs0), sort(Hs0, Hs).
 
 % la justification d'une contrainte certifiable et ses hypothèses : celles de l'existence des entités qu'elle cite
 % (une négation seulement possible), ou la distinction supposée
