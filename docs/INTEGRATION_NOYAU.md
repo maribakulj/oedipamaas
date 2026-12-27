@@ -799,11 +799,29 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
   erreur. `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Le validateur
   recalcule l'identifiant et les empreintes à partir de la liste et refuse une politique dont ils ne dérivent pas, ou dont la liste n'est
   pas triée. Aucune famille n'est approuvée à ce jour.
-- **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante :
-  le type du libellé, l'arbre des `et`/`ou`, les atomes et le partage des variables (renommées `v1`, `v2`… dans une forme canonique)
-  sont gardés. La liste de variantes d'un nom est un seul emplacement de mots, `w`, quelle que soit sa longueur.
-  Une famille n'est approuvée que dans la langue de la requête ; la règle du statut (`etabli`) et
-  `qualification.famille_justifiee` lisent la signature exacte.
+- **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante,
+  en gardant la **partition d'égalité de leurs emplacements** (26-27/12, C6) : les mots de `type`, `propriete`, `evenement` et `genre`
+  deviennent `w1`, `w2`…, deux emplacements de même mot ayant le même indice ; `type(x,homme) ∧ type(y,homme)` et
+  `type(x,homme) ∧ type(y,pomme)` ont deux signatures. La liste de variantes d'un nom est un seul emplacement, quelle que soit sa
+  longueur ; comparée comme ensemble, elle n'a le même indice qu'une liste de mêmes variantes. Le **mot d'une relation** reste écrit
+  (`relation(v1,de,v2)` et `relation(v1,tient,v2)` diffèrent). Sont aussi gardés le type du libellé, l'arbre des `et`/`ou`, les atomes,
+  le rôle, le nombre et le partage des variables (renommées `v1`, `v2`… dans une forme canonique, avec les mots). Une famille n'est
+  approuvée que dans la langue de la requête ; la règle du statut (`etabli`) et `qualification.famille_justifiee` lisent la signature
+  exacte. Liste vide, la signature n'est pas calculée et la langue n'est pas contrôlée. La famille `reference` (les requêtes de
+  référence de `outils/croise/croiser.pl`) n'est jamais justifiée.
+- **Une satisfaction `etablie` est sans hypothèse** (R-1) : `codage:statut/10` le contrôle sur les termes de preuve, sans s'en remettre
+  au moteur ; une preuve qui porte une hypothèse sous ce statut lève `erreur_interne(etablie_avec_hypotheses(...))`, jamais un repli
+  vers `conditionnel`.
+- **Une satisfaction établie a au moins une preuve** (CE9) : sous `etablie` comme sous `etablie_sous_hypotheses`, `codage:statut/10`
+  exige une liste de preuves non vide, sinon `erreur_interne(etablie_sans_preuve)` (erreur de type pour une non-liste). La voie
+  `conditionnel_par_derivation` (option `derivations(oui)`) applique la même règle, par le même prédicat, à la suffisante établie sur
+  le graphe augmenté : l'erreur remonte, la notation ne retombe pas en `sans_suffisante`.
+- **Un lot n'a qu'une politique** (R3) : toutes les lignes et le manifeste portent la même `versions.politique`. La commande le vérifie
+  avant de renommer la sortie partielle (la sortie et le manifeste d'un lancement précédent restent alors en place), puis de nouveau
+  avec le manifeste construit (refus `manifeste_non_conforme` dans les deux cas) ; le validateur l'offre par
+  `protocole:politique_portee/2` (la politique d'une ligne) et `protocole:valider_politique_du_lot/3`. **Limites** : la validation du
+  reste du manifeste vient après le renommage, et un refus à ce stade laisse la nouvelle sortie à côté de l'ancien manifeste ; avec le
+  pilote parallèle, `SORTIE.pertes.json` d'un lancement précédent est déjà supprimé quand le contrôle de la politique refuse.
 - par preuve, `temoins` : un objet par jugement de la preuve (les atomes de la requête satisfaits, contraintes comprises) :
   `atome` (écrit), `referent` (null pour une contrainte), `assertion` (le fait du graphe qui l'appuie), `champ` (`"description"` ou
   `"texte"`), `debut` et `fin` (positions en caractères dans la valeur reçue du champ, fin exclue), `mot` (le texte du passage que le
