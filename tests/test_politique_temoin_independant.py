@@ -436,7 +436,7 @@ def test_saint_georges_meme_signature_en_fr_et_en_en(signatures):
     """SPEC v0.2 : la liste de variantes d'un nom est un seul emplacement : 11H(GEORGE) (trois variantes en anglais, deux en
     français dans la base) a la même signature dans les deux langues."""
     s = signatures["11H(GEORGE)"]
-    assert s["en"] == s["fr"] and "nom(v1,w)" in s["en"], s
+    assert s["en"] == s["fr"] and re.search(r"nom\(v\d+,w\d+\)", s["en"]), s      # v0.3 : mots indicés (w1, w2…)
 
 
 @pytest.fixture(scope="module")
@@ -532,9 +532,9 @@ def test_la_politique_ne_change_ni_statut_ni_preuves(sans, avec, docs):
 
 
 @pytest.mark.parametrize("politique", ["[scene/1/[[type]]]", "[famille_justifiee(classe/1/[[type]], en)]",
-                                       '[famille_justifiee("signature(classe,type(v1,w))", en), classe/1/[[type]]]',
-                                       '[famille_justifiee("signature(classe,type(v1,w))", lang(en))]',      # v0.2 : non atomique
-                                       '[famille_justifiee("signature(classe,type(v1,w))", _)]'],            # v0.2 : non instancié
+                                       '[famille_justifiee("signature(classe,type(v1,w1))", en), classe/1/[[type]]]',
+                                       '[famille_justifiee("signature(classe,type(v1,w1))", lang(en))]',     # v0.2 : non atomique
+                                       '[famille_justifiee("signature(classe,type(v1,w1))", _)]'],           # v0.2 : non instancié
                          ids=["ancienne", "ancienne_enveloppee", "melee", "langue_composee", "langue_libre"])
 def test_commande_refuse_une_entree_invalide(dossier, request, politique):
     """SPEC § 1 et v0.2 : une erreur explicite, pas de repli : aucune ligne réussie, aucun manifeste « aucune », code de sortie non nul."""

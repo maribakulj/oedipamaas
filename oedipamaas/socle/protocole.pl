@@ -72,6 +72,8 @@
         Le document est le JSON relu (chaînes en chaînes, true, false et null en atomes). Le schéma est fermé : tout champ
         hors de la forme est refusé, à chaque niveau.
     valider_manifeste(+Dict, -Erreurs)   le manifeste d'un lot (même forme d'erreurs)
+    valider_politique_du_lot(+Politiques, +Manifeste, -Erreurs)   un lot : toutes les lignes (leurs politique_portee/2) et le manifeste
+                                         portent la même versions.politique (même forme d'erreurs)
 
     Le validateur contrôle la présence et le type de chaque champ, les vocabulaires (dont les deux listes fermées de codes
     d'erreur), et les règles de cohérence du § 3 : statut et preuves, hypothèses (celles de chaque preuve, et leur réunion au
@@ -83,6 +85,8 @@
                        valider_sortie/2,
                        valider_manifeste/2,
                        identite_de_politique/4,
+                       politique_portee/2,
+                       valider_politique_du_lot/3,
                        statuts_noyau/1,
                        statuts_compilation/1,
                        raisonneurs/1,
@@ -247,6 +251,39 @@ valider_sortie(D, Es) :-
     findall(E, racine(D, E), Es0), dedoublonner(Es0, Es).
 valider_manifeste(D, Es) :-
     findall(E, manifeste(D, E), Es0), dedoublonner(Es0, Es).
+
+% Le contrôle d'un lot (I-3 ; spécification v0.3, R3) : une sortie n'a qu'une politique d'approbation.
+% politique_portee(+Dict, -Politique) : la versions.politique d'une ligne ou d'un manifeste sous une forme comparable (chaque objet en
+% paires triées, quel que soit son dictionnaire) ; absente sans ce champ (protocoles avant la 1.9).
+politique_portee(D, P) :-
+    must_be(dict, D),
+    (   get_dict(versions, D, V), is_dict(V), get_dict(politique, V, P0) -> forme_comparable(P0, P) ; P = absente ).
+forme_comparable(X, Y) :-
+    (   is_dict(X) -> dict_pairs(X, _, Ps0), maplist(paire_comparable, Ps0, Ps), Y = objet(Ps)
+    ;   is_list(X) -> maplist(forme_comparable, X, Y)
+    ;   Y = X
+    ).
+paire_comparable(K-X, K-Y) :- forme_comparable(X, Y).
+
+% valider_politique_du_lot(+Politiques, +Manifeste, -Erreurs) : Politiques, la politique_portee/2 de chaque ligne du lot (ou la liste de
+% leurs valeurs distinctes : la commande n'en garde que celles-là). Une erreur par valeur différente de celle du manifeste, et une
+% erreur si le manifeste dit des documents et qu'aucune politique de ligne n'est donnée (rien n'aurait été contrôlé).
+valider_politique_du_lot(Politiques, Manifeste, Es) :-
+    must_be(list, Politiques),
+    politique_portee(Manifeste, DuManifeste),
+    sort(Politiques, Distinctes),
+    findall(E, ecart_de_politique(Distinctes, DuManifeste, Manifeste, E), Es).
+ecart_de_politique(Distinctes, DuManifeste, _, E) :-
+    member(P, Distinctes), P \== DuManifeste,
+    nom_de_politique(P, N), nom_de_politique(DuManifeste, Nm),
+    format(string(M), "une ligne du lot porte la politique « ~w », le manifeste « ~w » : un lot n'a qu'une versions.politique", [N, Nm]),
+    err('versions/politique', M, E).
+ecart_de_politique([], _, Manifeste, E) :-
+    get_dict(documents, Manifeste, N), integer(N), N > 0,
+    format(string(M), "~d document(s) au manifeste et aucune politique de ligne à contrôler", [N]),
+    err('versions/politique', M, E).
+nom_de_politique(objet(Ps), Id) :- memberchk(identifiant-Id, Ps), !.
+nom_de_politique(P, P).
 
 dedoublonner([], []).
 dedoublonner([X|Xs], [X|Ys]) :- exclude(==(X), Xs, Zs), dedoublonner(Zs, Ys).
