@@ -428,20 +428,22 @@ conditions_distribuees(Conjonction, N-L, Net, Ph, Ms, Ws, Ss, Paires, Distribues
     definitions:dependants_partages(L, Ms, Ws, Partages, Bloques),
     ( Bloques == [] -> Raisons = [] ; Raisons = [partage_non_distribue] ),
     termes_de_la_conjonction(Conjonction, Termes),
+    definitions:segments_de_base(Ws, Sb),                  % un à un ceux de Ss, sans les mots repris d'un autre segment
     findall(J, member(partage(J, _, _, _), Partages), Js0), sort(Js0, Js),
     findall(J-F, ( member(J, Js), memberchk([J|Sous], Termes),
-                   formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Paires, F) ), Distribues).
+                   formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, F) ), Distribues).
 
 termes_de_la_conjonction(conjonction(Termes, _), Termes).
 termes_de_la_conjonction(juxtaposition(Groupes, _), Termes) :- append(Groupes, Termes).
 
 % la formule d'un terme (les segments [J|Sous], J celui du conjoint) avec les dépendants qu'il reçoit. Seul ce que le
 % dépendant apporte est ajouté (A22, C1) : le terme est repris tel qu'il est compilé, sans relecture de ses noms. Dans un
-% terme d'un seul segment, l'apport suit le terme. Dans un terme à plusieurs alternatives (A22, C2), un dépendant reçu d'un
-% autre terme est posé dans chaque alternative ; un dépendant que le terme porte lui-même (le porteur est dans le segment J)
-% reste où la compilation le lit, et ce qu'elle n'en lit pas est posé à côté du terme. Un terme dont le segment J n'a pas de
-% condition lue ne reçoit rien
-formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Paires, Formule) :-
+% terme d'un seul segment, l'apport suit le terme. Dans un terme à plusieurs alternatives (A22, C2), la condition est posée
+% sur le terme de chaque alternative : un dépendant reçu d'un autre terme, et ce que la compilation lit, sur le segment J,
+% d'un dépendant que le terme porte lui-même (le porteur est dans le segment J) ; ce qu'elle ne lit pas de ce dernier est
+% posé à côté du terme (A23, 6). Un terme dont le segment J n'a pas de condition lue ne reçoit rien. Ss, les segments dont
+% les alternatives sont lues ; Sb, les mêmes sans les mots repris d'un autre segment (la reprise du contexte partagé)
+formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule) :-
     memberchk(J-FJ, Paires),
     findall(I-F, ( member(I, [J|Sous]), memberchk(I-F, Paires) ), Branches0),
     findall(D-C, member(partage(J, C, D, _), Partages), DCs0), sort(DCs0, DCs1), un_conjoint_par_dependant(DCs1, DCs),
@@ -451,12 +453,33 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Paires, Formule) :-
         exclude(deja_dit(AtomesJ), A, Neufs),
         append(AtomesJ, Neufs, Tous), et_ou_un(Tous, Formule)
     ;   partition(porte_par_le_terme(J, Ms, Ss), DCs, Portes, Recus),
-        apport(Portes, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Ap0, _, _),
-        apport(Recus, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Ar, Cibles, Ids),
-        maplist(branche_distribuee(Ar, Cibles, Ids, Ms, Ss), Branches0, Branches),
-        ou_ou_un(Branches, F0),
-        exclude(deja_dit(AtomesJ), Ap0, Ap),
-        (   Ap == [] -> Formule = F0 ; atomes_de(F0, A0), append(A0, Ap, Tous), et_ou_un(Tous, Formule) )
+        apport(Portes, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Ap, _, _),
+        exclude(deja_dit(AtomesJ), Ap, NonLus),
+        % un dépendant à la fois : chacun a ses mots, et une alternative peut être l'un d'eux sans rien dire des autres
+        foldl(recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires), Recus, Branches0, Branches1),
+        foldl(porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ), Portes, Branches1, Branches),
+        pairs_values(Branches, Alternatives),
+        ou_ou_un(Alternatives, F0),
+        (   NonLus == [] -> Formule = F0 ; atomes_de(F0, A0), append(A0, NonLus, Tous), et_ou_un(Tous, Formule) )
+    ).
+
+% un dépendant reçu d'un autre terme (D-C), posé sur chaque alternative Segment-Formule
+recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, D-C, Bs0, Bs) :-
+    apport([D-C], J, Partages, N-L, Net, Ph, Ms, Ss, Paires, A, Cibles, Ids),
+    maplist(recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb), Bs0, Bs).
+recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb, I-F0, I-F) :- branche_distribuee(A, Cibles, Ids, Ms, Sb, I-F0, F).
+
+% un dépendant que le terme porte lui-même : ce que la compilation en lit est posé sur les autres alternatives
+porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ, D-C, Bs0, Bs) :-
+    lu_du_porteur([D-C], J, Partages, N-L, Net, Ph, Ms, Ss, AtomesJ, Lus, Cibles, Ids),
+    maplist(porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb), Bs0, Bs).
+% une alternative qui est le dépendant ou le contient, ou qui n'a ni le conjoint ni un référent unique, reste telle quelle
+porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb, I-F0, I-F) :-
+    requetes:variables(F0, Vs),
+    (   \+ segment_avec(Sb, I, Ids),
+        ( member(C, Cibles), memberchk(C, Vs) -> true ; referent_du_segment(Ms, Sb, I, Vs, _) )
+    ->  branche_distribuee(Lus, Cibles, Ids, Ms, Sb, I-F0, F)
+    ;   F = F0
     ).
 
 porte_par_le_terme(J, Ms, Ss, D-_) :- memberchk(mot(D, _, _, _, _, H, _, _, _), Ms), definitions:segment_du_mot(Ss, H, J).
@@ -469,16 +492,38 @@ porte_par_le_terme(J, Ms, Ss, D-_) :- memberchk(mot(D, _, _, _, _, H, _, _, _), 
 apport([], _, _, _, _, _, _, _, _, [], [], []) :- !.
 apport(DCs, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Atomes, Cibles, Ids) :-
     rattacher(DCs, Ph, PhJ),
-    findall(I, ( member(D-_, DCs), member(partage(J, _, D, Is), Partages), member(I, Is) ), Ids0), sort(Ids0, Ids),
-    nth1(J, Ss, S), debuts_du_segment(S, Ds0),
-    findall(X, ( member(I, Ids), memberchk(mot(I, _, _, _, _, _, _, X, _), Ms) ), Ds1), append(Ds0, Ds1, Ds),
+    mots_et_cibles(DCs, J, Partages, Ms, Cibles, Ids, Ds1),
+    nth1(J, Ss, S), debuts_du_segment(S, Ds0), append(Ds0, Ds1, Ds),
     graphe(N, L, Net, PhJ, FsJ), graphe_requete(FsJ, PhJ, debuts(Ds), Cs, _),
-    findall(v(E), ( member(_-C, DCs), atomic_list_concat([e, 1, C], '_', E) ), Cibles0), sort(Cibles0, Cibles),
-    findall(A, ( member(V, Cibles), atteint(Cs, [V], [V], Composante), member(A, Cs), atome_dans(A, Composante) ), As0),
+    conditions_liees(Cs, Cibles, As0),
     graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, debuts(Ds0), Cs0, _),
     exclude(decrit_un_mot(Ids), Cs0, Conjoint),
     exclude(deja_dit(Conjoint), As0, As1),
     maplist(avec_les_noms_compiles(Paires), As1, As2), list_to_set(As2, Atomes).
+
+% les mots des dépendants (Ids), leurs débuts, et les variables des conjoints qui les reçoivent (Cibles)
+mots_et_cibles(DCs, J, Partages, Ms, Cibles, Ids, Debuts) :-
+    findall(I, ( member(D-_, DCs), member(partage(J, _, D, Is), Partages), member(I, Is) ), Ids0), sort(Ids0, Ids),
+    findall(X, ( member(I, Ids), memberchk(mot(I, _, _, _, _, _, _, X, _), Ms) ), Debuts),
+    findall(v(E), ( member(_-C, DCs), atomic_list_concat([e, 1, C], '_', E) ), Cibles0), sort(Cibles0, Cibles).
+
+% les conditions liées à l'une des variables
+conditions_liees(Cs, Vars, As) :-
+    findall(A, ( member(V, Vars), atteint(Cs, [V], [V], Composante), member(A, Cs), atome_dans(A, Composante) ), As).
+
+% lu_du_porteur(+Rattachements, +J, +Partages, +Ligne, ..., +AtomesJ, -Lus, -Cibles, -Ids) : des conditions du terme de segment
+% J (AtomesJ), celles que la compilation lit des dépendants que ce segment porte lui-même : les conditions liées au
+% conjoint que la lecture du segment n'a plus quand ces dépendants sont détachés et leurs mots retirés
+lu_du_porteur([], _, _, _, _, _, _, _, _, [], [], []) :- !.
+lu_du_porteur(DCs, J, Partages, N-L, Net, Ph, Ms, Ss, AtomesJ, Lus, Cibles, Ids) :-
+    mots_et_cibles(DCs, J, Partages, Ms, Cibles, Ids, Ds1),
+    nth1(J, Ss, S), debuts_du_segment(S, Ds0), subtract(Ds0, Ds1, Ds),
+    graphe(N, L, Net, Ph, Fs), graphe_requete(Fs, Ph, debuts(Ds0), Cs, _),
+    conditions_liees(Cs, Cibles, As0),
+    findall(D-0, member(D-_, DCs), Detaches), rattacher(Detaches, Ph, Ph0),
+    graphe(N, L, Net, Ph0, Fs0), graphe_requete(Fs0, Ph0, debuts(Ds), Sans, _),
+    exclude(deja_dit(Sans), As0, Apportes),
+    include(deja_dit(Apportes), AtomesJ, Lus).
 
 % une des variables de l'atome est celle d'un des mots Ids
 decrit_un_mot(Ids, A) :-
@@ -502,7 +547,8 @@ avec_les_noms_compiles(_, A, A).
 % branche_distribuee(+Apport, +Cibles, +Ids, +Mots, +Segments, +I-Formule, -Branche) : l'alternative du segment I avec
 % l'apport. Une alternative qui ne parle pas du conjoint (un segment rattaché sous lui) reçoit l'apport sur son propre
 % référent, le mot de tête de son segment. L'apport est posé tel quel à côté d'elle quand le segment contient des mots du
-% dépendant (l'alternative est alors le dépendant lui-même, ou le contient) ou faute d'un référent unique
+% dépendant (l'alternative est alors le dépendant lui-même, ou le contient) ou faute d'un référent unique. Segments : ceux
+% de definitions:segments_de_base/2 ; un mot du dépendant repris d'un autre segment n'en fait pas partie
 branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
     requetes:variables(F, Vs),
     (   Apport == [] -> A = []
