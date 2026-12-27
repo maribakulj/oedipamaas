@@ -1,4 +1,4 @@
-/*  Vérification indépendante du terme tete_personne/1 (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 11 et § 12).
+/*  Vérification indépendante du terme tete_personne/1 (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 11 à § 13).
 
     L'oracle (satisfaction_reference.pl) et le vérificateur (verificateur.pl) LISENT tete_personne(E) dans le graphe : c'est le
     lecteur qui juge le mot. Ce module rejuge le mot depuis les sources brutes (WordNet 3.0 en Prolog : wn_s.pl, wn_hyp.pl ;
@@ -12,6 +12,8 @@
     - français : le rang d'un synset WOLF est le rang WordNet de ce synset pour son mot de tête anglais (mot 1 de wn_s.pl) ;
       le premier rang du mot français est le minimum parmi ses synsets nominaux ; à égalité, au moins un synset de premier
       rang qui descend de person.n.01 suffit (§ 12) ;
+    - français : le mot est cherché dans WOLF en minuscules, sans confondre les casses : une entrée à majuscule (nom propre,
+      gentilé) n'est pas la tête et ne prête ni son sens ni son rang à son homographe en minuscules (§ 13) ;
     - un mot sans sens connu n'est pas un nom de personne. */
 :- module(tete_personne_reference, [
     charger_personnes/2,        % +DossierWordNetProlog, +FichierWolf
@@ -26,7 +28,8 @@
 :- use_module(library(readutil)).
 :- use_module(ressources_designation, [marque_relation/2]).
 
-% sens(Mot, Synset, Rang) : noms seulement, mot en minuscules ; rang_tete(Synset, Rang) : rang du mot de tête du synset
+% sens(Mot, Synset, Rang) : noms seulement, mot en minuscules ; rang_tete(Synset, Rang) : rang du mot de tête du synset ;
+% wolf_synset(Mot, Synset) : mot tel que WOLF l'écrit
 :- dynamic sens/3, rang_tete/2, hyperonyme/2, wolf_synset/2, charge/0.
 
 personne_n_01(100007846).
@@ -76,7 +79,7 @@ lire_lignes(S) :-
 noter_wolf(L) :-
     (   split_string(L, "\t", "", [Code, Type, Mot0]), sub_string(Type, _, _, 0, "lemma"),
         string_concat(Chiffres, "-n", Code), number_string(N, Chiffres)
-    ->  Id is 100000000 + N, string_lower(Mot0, Mot1), atom_string(Mot, Mot1), assertz(wolf_synset(Mot, Id))
+    ->  Id is 100000000 + N, atom_string(Mot, Mot0), assertz(wolf_synset(Mot, Id))
     ;   true ).
 
 % --- le jugement -----------------------------------------------------------------------------------------------------

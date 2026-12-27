@@ -1,4 +1,4 @@
-/*  La vérification indépendante de tete_personne/1 (§ 11 et § 12 de docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) :
+/*  La vérification indépendante de tete_personne/1 (§ 11 à § 13 de docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) :
     oedipamaas/socle/tete_personne_reference.pl. Le premier groupe écrit ses propres ressources minuscules ; le second lit
     WordNet 3.0 et le WOLF intégraux (OEDIPAMAAS_WN_PROLOG, OEDIPAMAAS_WOLF, sinon les chemins des configurations de K) et
     il est sauté avec un message s'ils sont absents.
@@ -34,6 +34,9 @@ mini_wolf("00000002-n\tfra:lemma\tfemme\n00000003-n\tfra:lemma\tfemme\n\c
 00000005-n\tfra:lemma\tsosie\n\c
 00000011-n\tfra:lemma\treine\n00000012-n\tfra:lemma\treine\n\c
 00000009-n\tfra:lemma\tnoé\n\c
+00000002-n\tfra:lemma\tJonas\n\c
+00000003-n\tfra:lemma\tgoliath\n\c00000002-n\tfra:lemma\tGoliath\n\c
+00000008-n\tfra:lemma\tComte\n\c00000012-n\tfra:lemma\tcomte\n\c
 00000002-v\tfra:lemma\tvoir\n").
 
 ecrire(Dir, Nom, Termes) :-
@@ -71,6 +74,15 @@ test(francais_verbe_ignore, J == non) :- jugement_personne(fr, voir, J).
 test(francais_rang_du_mot_de_tete, J == non) :- jugement_personne(fr, image, J).
 % le premier rang seul compte : « reine » a un sens de personne au rang 2, derrière un sens qui n'en est pas un
 test(francais_personne_au_rang_2, J == non) :- jugement_personne(fr, reine, J).
+% § 13 : une entrée à majuscule n'est pas la tête ; le lemme, lui, est cherché en minuscules
+test(entree_a_majuscule_seule, [forall(member(M, [jonas, 'Jonas'])), J == non]) :- jugement_personne(fr, M, J).
+% la personne de « Goliath » ne passe pas à « goliath » (même rang : la casse confondue dirait oui)
+test(majuscule_ne_prete_pas_son_sens, [forall(member(M, [goliath, 'Goliath'])), J == non]) :-
+    jugement_personne(fr, M, J).
+% le premier rang se calcule sur les seules entrées en minuscules : « Comte » (rang 1) ne cache pas « comte » (rang 2)
+test(majuscule_hors_du_premier_rang, J == oui) :- jugement_personne(fr, comte, J).
+test(lemme_en_majuscule_cherche_en_minuscules, J == oui) :- jugement_personne(fr, 'Femme', J).
+
 gouverne(Mot, Extra, [entite(e1, son, p_1), entite(e2, Mot, p_2), relation(r1, e2, of, e1, p_3)|Extra]).
 
 test(graphe_accord, Es == []) :- gouverne(woman, [tete_personne(e2)], G), verifier_tetes_personne(en, G, Es).
@@ -124,5 +136,7 @@ test(francais_non_personne, [forall(member(M, ['étude', figure, portrait, statu
 test(francais_ex_aequo_declares, [forall(member(M, ['modèle', sujet])), J == oui]) :- jugement_personne(fr, M, J).
 % § 12, le défaut du lecteur : « porte » et « maison » ne sont pas des noms de personne, « Noé » n'est qu'une instance
 test(phrase_porte_maison_noe, [forall(member(M, [porte, maison, 'Noé'])), J == non]) :- jugement_personne(fr, M, J).
+% § 13, casse de WOLF : « américain » n'a de nom qu'à majuscule (gentilé)
+test(gentile_a_majuscule, J == non) :- jugement_personne(fr, 'américain', J).
 
 :- end_tests(dr_tete_personne_integrale).
