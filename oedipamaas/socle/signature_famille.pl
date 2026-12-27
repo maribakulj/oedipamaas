@@ -6,19 +6,23 @@
     empreinte_signature(+Sig, -Empreinte)   "sha256:HEX" de la chaîne Sig
     signature_valide(+Sig)              la chaîne Sig se relit en signature(Type, Formule) et c'est la forme que signature/3 écrit
 
-    La signature n'abstrait que les mots : l'argument mot de type/2, propriete/2, evenement/2, relation/3 et genre/1 (un lemme ou un
-    identifiant de concept) devient w ; la liste de variantes de nom/2 est un seul emplacement de mots, qui devient w quelle que soit sa
-    longueur (le nombre de variantes est du lexique, pas du schéma). Tout le reste est
-    gardé : le type du libellé, l'arbre des connecteurs et/1 et ou/1 (imbrications, conjonctions à un élément et répétitions comprises),
-    le foncteur et l'arité de chaque atome et de chaque contrainte, le rôle de role/3, le nombre de nombre/2, le partage des variables.
+    La signature n'abstrait que les mots, et garde la partition d'égalité de leurs emplacements (spécification v0.3, C6) : l'argument mot de
+    type/2, propriete/2, evenement/2 et genre/1 (un lemme ou un identifiant de concept) devient w1, w2…, deux emplacements qui portent le
+    même mot ayant le même indice ; la liste de variantes de nom/2 est un seul emplacement, comparé comme ensemble (l'ordre et les
+    répétitions des variantes ne comptent pas), qui n'est égal qu'à un autre emplacement de nom de mêmes variantes, quelle que soit sa
+    longueur (le nombre de variantes est du lexique, pas du schéma). Le mot de relation/3 (la préposition ou le verbe qui lie) est
+    structurel : il reste écrit tel quel. Tout le reste est aussi gardé : le type du libellé, l'arbre des connecteurs et/1 et ou/1
+    (imbrications, conjonctions à un élément et répétitions comprises), le foncteur et l'arité de chaque atome et de chaque contrainte, le
+    rôle de role/3, le nombre de nombre/2, le partage des variables.
 
-    Forme canonique. L'ordre des membres d'un et/1 ou d'un ou/1 et le nom des variables ne comptent pas. Les membres sont triés d'abord
-    par leur forme sans mots ni variables, puis, à forme égale, par le marquage des variables ; les variables sont alors renommées v1, v2…
-    par première apparition. Quand des variables restent indiscernables par leurs occurrences (raffinement de couleurs), on essaie
-    chacune et on garde la plus petite forme (étiquetage canonique) : deux requêtes qui ne diffèrent que par l'ordre et les noms ont la
-    même signature, et deux requêtes qui diffèrent par le partage d'une variable ont des signatures différentes. Une seule variable par orbite est
-    essayée (des automorphismes vérifiés). Au-delà de feuilles_max/1 marquages
-    essayés, une erreur (resource_error), jamais une forme non canonique.
+    Forme canonique. L'ordre des membres d'un et/1 ou d'un ou/1 et le nom des variables ne comptent pas. Variables et emplacements de mots
+    sont des symboles, étiquetés ensemble : les membres sont triés d'abord par leur forme sans mots abstraits ni variables, puis, à forme
+    égale, par le marquage des symboles ; les variables sont alors renommées v1, v2… et les mots w1, w2… par première apparition. Quand des
+    symboles restent indiscernables par leurs occurrences (raffinement de couleurs), on essaie chacun et on garde la plus petite forme
+    (étiquetage canonique) : deux requêtes qui ne diffèrent que par l'ordre, les noms des variables et les mots (à égalité d'emplacements
+    conservée) ont la même signature ; deux requêtes qui diffèrent par le partage d'une variable ou d'un mot ont des signatures
+    différentes. Un seul symbole par orbite est essayé (des automorphismes vérifiés). Au-delà de feuilles_max/1 marquages essayés, une
+    erreur (resource_error), jamais une forme non canonique.
 */
 :- module(signature_famille, [ signature/3, empreinte_signature/2, signature_valide/1 ]).
 :- encoding(utf8).
@@ -26,6 +30,7 @@
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(assoc)).
+:- use_module(library(aggregate)).
 :- use_module(library(ordsets)).
 :- use_module(library(crypto)).
 :- use_module(library(error)).
@@ -43,8 +48,8 @@ signature(Type, Requete, Sig) :-
     requetes:bien_formee(requete(signature, F), Es),
     ( Es == [] -> true ; throw(error(requete_mal_formee(signature, Es), context(signature_famille:signature/3, _))) ),
     abstraite(F, A),
-    variables_de(A, Vs),
-    canonique(A, Vs, C),
+    symboles_de(A, Ss),
+    canonique(A, Ss, C),
     renommer(C, R),
     with_output_to(string(Sig), write_term(signature(Type, R), [quoted(true), ignore_ops(true)])).
 
@@ -53,10 +58,10 @@ empreinte_signature(Sig, Empreinte) :-
     crypto_data_hash(Sig, H, [algorithm(sha256), encoding(utf8)]),
     string_concat("sha256:", H, Empreinte).
 
-% signature_valide(+Sig) : un point fixe de la canonicalisation. La formule relue, ses w remplacés par un mot quelconque et ses vI
-% par v(vI), doit redonner la même chaîne. Une chaîne illisible, non close, d'une autre forme ou mal formée n'est pas une signature ;
-% les autres erreurs (resource_error) passent. Tabulé : la politique est relue à chaque statut, chaque chaîne n'est re-signée qu'une
-% fois par fil.
+% signature_valide(+Sig) : un point fixe de la canonicalisation. La formule relue, chaque wI pris comme le mot d'un emplacement (une
+% liste à un nom pour nom/2) et chaque vI comme v(vI), doit redonner la même chaîne. Une chaîne illisible, non close, d'une autre forme ou
+% mal formée n'est pas une signature ; les autres erreurs (resource_error) passent. Tabulé : la politique est relue à chaque statut,
+% chaque chaîne n'est re-signée qu'une fois par fil.
 :- table signature_valide/1.
 signature_valide(Sig) :-
     must_be(string, Sig),
@@ -68,31 +73,32 @@ signature_valide(Sig) :-
     catch(signature(Type, G, Sig2), error(requete_mal_formee(signature, _), _), fail),
     Sig2 == Sig.
 
-% l'inverse de abstraite/2, à un mot près ; un atome de requête inconnu échoue
+% l'inverse de abstraite/2, les indices des mots servant de mots ; un atome de requête inconnu échoue
 concrete(et(Fs0), et(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
 concrete(ou(Fs0), ou(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
-concrete(type(X, w), type(v(X), mot)).
-concrete(nom(X, w), nom(v(X), [mot])).
-concrete(propriete(X, w), propriete(v(X), mot)).
-concrete(evenement(E, w), evenement(v(E), mot)).
+concrete(type(X, W), type(v(X), W)).
+concrete(nom(X, W), nom(v(X), [W])).
+concrete(propriete(X, W), propriete(v(X), W)).
+concrete(evenement(E, W), evenement(v(E), W)).
 concrete(role(E, R, X), role(v(E), R, v(X))).
-concrete(relation(X, w, Y), relation(v(X), mot, v(Y))).
-concrete(genre(w), genre(mot)).
+concrete(relation(X, R, Y), relation(v(X), R, v(Y))).
+concrete(genre(W), genre(W)).
 concrete(meme(X, Y), meme(v(X), v(Y))).
 concrete(distincts(X, Y), distincts(v(X), v(Y))).
 concrete(nombre(X, N), nombre(v(X), N)).
 
 % --- L'abstraction des mots --------------------------------------------------------------------------------------------------
 
+% un emplacement de mots devient le symbole m(Contenu) : le mot, ou l'ensemble des variantes d'un nom
 abstraite(et(Fs0), et(Fs)) :- !, maplist(abstraite, Fs0, Fs).
 abstraite(ou(Fs0), ou(Fs)) :- !, maplist(abstraite, Fs0, Fs).
-abstraite(type(X, _), type(X, w)) :- !.
-abstraite(nom(X, _), nom(X, w)) :- !.
-abstraite(propriete(X, _), propriete(X, w)) :- !.
-abstraite(evenement(E, _), evenement(E, w)) :- !.
+abstraite(type(X, W), type(X, m(W))) :- !.
+abstraite(nom(X, Ks0), nom(X, m(Ks))) :- !, sort(Ks0, Ks).
+abstraite(propriete(X, W), propriete(X, m(W))) :- !.
+abstraite(evenement(E, W), evenement(E, m(W))) :- !.
 abstraite(role(E, R, X), role(E, R, X)) :- !.
-abstraite(relation(X, _, Y), relation(X, w, Y)) :- !.
-abstraite(genre(_), genre(w)) :- !.
+abstraite(relation(X, R, Y), relation(X, R, Y)) :- !.
+abstraite(genre(W), genre(m(W))) :- !.
 abstraite(meme(X, Y), meme(X, Y)) :- !.
 abstraite(distincts(X, Y), distincts(X, Y)) :- !.
 abstraite(nombre(X, N), nombre(X, N)) :- !.
@@ -100,14 +106,17 @@ abstraite(G, _) :- domain_error(atome_de_requete, G).
 
 connecteur(T, C, Fs) :- ( T = et(Fs) -> C = et ; T = ou(Fs) -> C = ou ).
 
-variables_de(T, Vs) :- findall(V, sous_variable(T, V), Vs0), sort(Vs0, Vs).
-sous_variable(v(N), v(N)) :- !.
-sous_variable(T, V) :- is_list(T), !, member(X, T), sous_variable(X, V).
-sous_variable(T, V) :- compound(T), arg(_, T, A), sous_variable(A, V).
+% les symboles : les variables v(N) et les emplacements de mots m(Contenu), dont le contenu n'est jamais parcouru
+symbole(T) :- compound(T), ( T = v(_) -> true ; T = m(_) ).
+
+symboles_de(T, Ss) :- findall(S, sous_symbole(T, S), Ss0), sort(Ss0, Ss).
+sous_symbole(T, T) :- symbole(T), !.
+sous_symbole(T, S) :- is_list(T), !, member(X, T), sous_symbole(X, S).
+sous_symbole(T, S) :- compound(T), arg(_, T, A), sous_symbole(A, S).
 
 % --- La forme canonique ------------------------------------------------------------------------------------------------------
 
-% canonique(+Arbre, +Variables, -Ordonne) : l'arbre ordonné (variables d'origine) dont la forme renommée est la plus petite
+% canonique(+Arbre, +Symboles, -Ordonne) : l'arbre ordonné (symboles d'origine) dont la forme renommée est la plus petite
 canonique(A, Vs, Meilleur) :-
     findall(V-0, member(V, Vs), P0), list_to_assoc(P0, Col0),
     raffiner(A, Vs, Col0, Col),
@@ -136,14 +145,14 @@ compter_feuille :-
     feuilles_max(Max),
     ( N =< Max -> true ; throw(error(resource_error(signature_de_famille), context(signature_famille:signature/3, 'trop de variables indiscernables'))) ).
 
-% la première classe (la plus petite couleur) de plusieurs variables
+% la première classe (la plus petite couleur) de plusieurs symboles
 classe_multiple(Vs, Col, Classe) :-
     findall(C-V, ( member(V, Vs), get_assoc(V, Col, C) ), Ps0), keysort(Ps0, Ps), group_pairs_by_key(Ps, Gs),
     member(_-Classe, Gs), Classe = [_, _|_], !.
 
-% une variable par orbite : deux variables qu'un automorphisme de l'arbre (vérifié : l'arbre renommé est identique au tri des
-% membres près, et les couleurs sont gardées) envoie l'une sur l'autre donnent les mêmes feuilles. Les automorphismes essayés : les
-% échanges de deux variables de la classe, et les échanges de deux membres d'un même connecteur (leurs variables appariées dans
+% un symbole par orbite : deux symboles qu'un automorphisme de l'arbre (vérifié : l'arbre renommé est identique au tri des
+% membres près, et les couleurs sont gardées) envoie l'un sur l'autre donnent les mêmes feuilles. Les automorphismes essayés : les
+% échanges de deux symboles de la classe, et les échanges de deux membres d'un même connecteur (leurs symboles appariés dans
 % l'ordre). Seuls ceux qui sont vérifiés élaguent : la recherche reste exacte.
 representants(A, Col, Classe, Reps) :-
     normal(A, N),
@@ -164,12 +173,12 @@ orbite(Sigmas, [X|Xs], O0, O) :-
     findall(Y, ( member(S, Sigmas), memberchk(X-Y, S), \+ ord_memberchk(Y, O0) ), Ys0), sort(Ys0, Ys),
     ord_union(O0, Ys, O1), append(Xs, Ys, Xs1), orbite(Sigmas, Xs1, O1, O).
 
-% automorphisme(+Arbre, +ArbreNormal, +Couleurs, +Sigma) : Sigma (une permutation des variables, en paires) garde l'arbre et les couleurs
+% automorphisme(+Arbre, +ArbreNormal, +Couleurs, +Sigma) : Sigma (une permutation des symboles, en paires) garde l'arbre et les couleurs
 automorphisme(A, N, Col, Sigma) :-
     forall(member(X-Y, Sigma), ( get_assoc(X, Col, C), get_assoc(Y, Col, C) )),
     appliquer(Sigma, A, B), normal(B, M), M == N.
 
-% les échanges de deux membres voisins (même squelette) d'un connecteur : les variables de l'un appariées à celles de l'autre
+% les échanges de deux membres voisins (même squelette) d'un connecteur : les symboles de l'un appariés à ceux de l'autre
 echange_de_membres(T, Col, Sigma) :-
     connecteur(T, _, Fs),
     (   findall(S-F, ( member(F, Fs), squelette(F, S) ), SFs), append(_, [S1-F1|Reste], SFs), member(S2-F2, Reste), S1 == S2,
@@ -177,20 +186,20 @@ echange_de_membres(T, Col, Sigma) :-
         apparier(O1, O2, [], Paires), involution(Paires, Sigma)
     ;   member(F, Fs), echange_de_membres(F, Col, Sigma)
     ).
-apparier(v(X), v(Y), P0, P) :- !, ( memberchk(v(X)-Z, P0) -> Z == v(Y), P = P0 ; P = [v(X)-v(Y)|P0] ).
+apparier(S1, S2, P0, P) :- symbole(S1), !, symbole(S2), ( memberchk(S1-Z, P0) -> Z == S2, P = P0 ; P = [S1-S2|P0] ).
 apparier(T1, T2, P0, P) :-
     (   is_list(T1) -> foldl(apparier, T1, T2, P0, P)
     ;   compound(T1) -> compound_name_arguments(T1, F, A1), compound_name_arguments(T2, F, A2), foldl(apparier, A1, A2, P0, P)
     ;   T1 == T2, P = P0
     ).
-% la permutation qui échange chaque paire ; échoue si les paires ne forment pas une involution (une variable appariée à deux autres)
+% la permutation qui échange chaque paire ; échoue si les paires ne forment pas une involution (un symbole apparié à deux autres)
 involution(Paires, Sigma) :-
     findall(X-Y, ( ( member(X-Y, Paires) ; member(Y-X, Paires) ), X \== Y ), P0), sort(P0, Sigma),
     Sigma \== [],
     pairs_keys(Sigma, Ks), sort(Ks, Ks1), same_length(Ks, Ks1).
 
 appliquer(Sigma, T, S) :-
-    (   T = v(_) -> ( memberchk(T-U, Sigma) -> S = U ; S = T )
+    (   symbole(T) -> ( memberchk(T-U, Sigma) -> S = U ; S = T )
     ;   compound(T) -> compound_name_arguments(T, F, As), maplist(appliquer(Sigma), As, Bs), compound_name_arguments(S, F, Bs)
     ;   S = T
     ).
@@ -201,8 +210,8 @@ individualiser(Vs, Col, V, Col1) :-
     findall(U-C1, ( member(U, Vs), get_assoc(U, Col, C), ( U == V -> C1 is 2 * C ; C1 is 2 * C + 1 ) ), Ps),
     list_to_assoc(Ps, Col1).
 
-% le raffinement des couleurs : deux variables gardent la même couleur tant que leurs occurrences (l'atome, avec les couleurs des
-% autres variables, la position, et les formes des ancêtres) ne les distinguent pas
+% le raffinement des couleurs : deux symboles gardent la même couleur tant que leurs occurrences (l'atome, avec les couleurs des
+% autres symboles, la position, et les formes des ancêtres) ne les distinguent pas
 raffiner(A, Vs, Col0, Col) :-
     occurrences(A, Col0, [], Occs0, []),
     msort(Occs0, Occs), group_pairs_by_key(Occs, Gs), list_to_assoc(Gs, ParVar),
@@ -219,24 +228,24 @@ occurrences(T, Col, Chemin, Occs, Fin) :-
         foldl(occurrences_du_membre(Col, [K|Chemin]), Fs, Occs, Fin)
     ;   T =.. [_|Args],
         forme(T, Col, FA),
-        findall(V-o(Chemin, FA, I), ( nth1(I, Args, V), V = v(_) ), Ici),
+        findall(V-o(Chemin, FA, I), ( nth1(I, Args, V), symbole(V) ), Ici),
         append(Ici, Fin, Occs)
     ).
 
 occurrences_du_membre(Col, Chemin, F, Occs, Fin) :- occurrences(F, Col, Chemin, Occs, Fin).
 
-% la forme d'un nœud sous un marquage : les variables remplacées par leur couleur, les membres des connecteurs triés
+% la forme d'un nœud sous un marquage : les symboles remplacés par leur couleur, les membres des connecteurs triés
 forme(T, Col, F) :-
     (   connecteur(T, C, Fs) -> maplist({Col}/[X, Y]>>forme_(X, Col, Y), Fs, Gs0), msort(Gs0, Gs), F =.. [C, Gs]
     ;   T =.. [N|Args], maplist({Col}/[X, Y]>>argument(X, Col, Y), Args, Bs), F =.. [N|Bs]
     ).
 forme_(T, Col, F) :- forme(T, Col, F).
-argument(X, Col, Y) :- ( X = v(_) -> get_assoc(X, Col, C), Y = c(C) ; Y = X ).
+argument(X, Col, Y) :- ( symbole(X) -> get_assoc(X, Col, C), Y = c(C) ; Y = X ).
 
-% la forme sans mots ni variables (toutes les variables d'une même couleur) : la clé de tri première
+% la forme sans mots abstraits ni variables (tous les symboles d'une même couleur ; les mots de relation restent) : la clé de tri première
 squelette(T, S) :-
     (   connecteur(T, C, Fs) -> maplist(squelette, Fs, Ss0), msort(Ss0, Ss), S =.. [C, Ss]
-    ;   T =.. [N|Args], maplist([X, Y]>>( X = v(_) -> Y = c ; Y = X ), Args, Bs), S =.. [N|Bs]
+    ;   T =.. [N|Args], maplist([X, Y]>>( symbole(X) -> Y = c ; Y = X ), Args, Bs), S =.. [N|Bs]
     ).
 
 % l'arbre dont les membres sont rangés par (squelette, forme marquée) ; sous un marquage discret, deux membres de même clé sont
@@ -248,14 +257,19 @@ ordonner(T, Col, O) :-
     ;   O = T
     ).
 
-% v1, v2… par première apparition
+% v1, v2… pour les variables et w1, w2… pour les mots, par première apparition
 renommer(T, R) :- renommer(T, R, [], _).
-renommer(v(N), V, M0, M) :- !,
-    (   memberchk(N-V, M0) -> M = M0
-    ;   length(M0, L), I is L + 1, atom_concat(v, I, V), M = [N-V|M0]
+renommer(S, A, M0, M) :- symbole(S), !,
+    (   memberchk(S-A, M0) -> M = M0
+    ;   compound_name_arity(S, F, 1), prefixe(F, P),
+        aggregate_all(count, ( member(S0-_, M0), compound_name_arity(S0, F, 1) ), L), I is L + 1,
+        atom_concat(P, I, A), M = [S-A|M0]
     ).
 renommer(T, R, M0, M) :-
     (   is_list(T) -> foldl([X, Y, A, B]>>renommer(X, Y, A, B), T, R, M0, M)
     ;   compound(T) -> T =.. [F|As], foldl([X, Y, A, B]>>renommer(X, Y, A, B), As, Bs, M0, M), R =.. [F|Bs]
     ;   R = T, M = M0
     ).
+
+prefixe(v, v).
+prefixe(m, w).
