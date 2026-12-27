@@ -55,7 +55,11 @@ change. Les références ne s'écrivent que si ce contrôle passe (un écart hor
 
 **Arbre de référence F-5 (a), pour le refaire.**
 - Arbre avant le lot : `0b6067c641d56264296ff91c3f14cd3c70693030`. C'est l'objet arbre git de la fusion `c5f8ca7` ⊕ `c6745e4`, avec les trois
-  fichiers de `ede42b4`.
+  fichiers de `ede42b4`. Il ne contient **pas** le harnais (`tests/test_chaine_ci_flux.py`, `tests/donnees_flux/produire_attendu.py`,
+  `tests/donnees_flux/entree_avec_fautes.jsonl`) : aucun fichier ne manque au tableau ci-dessus, et ajouter ces trois fichiers de `ede42b4`
+  donne un autre objet, `4ae981143bbd4d305e8c9d241dcb7baf701ca1a9`. Le harnais se pose sur l'extraction de l'arbre, après les remplacements
+  et les diffs : les arbres résultants `6dd1c4fb…`, `9a66ef60…` et `9beca166…` des étapes plus bas sont eux aussi sans lui. L'objet
+  `0b6067c6…` est archivé hors du dépôt (bundle git `arbre_0b6067c6.bundle`, pièces du projet, `campagne_b_rp/ref_flux_2712/`).
 - Arbre après le lot : le même arbre, avec cinq fichiers remplacés :
 
 | fichier | source | sha256 |
@@ -322,8 +326,10 @@ et le relatum (`nombre_grammatical`, `determination`, `coordonne`, etc.), donc l
 étapes précédentes (l'arbre de référence augmenté du seul diff du lot) ne suffisait pas : le lot se branche sur du code de main que l'arbre
 n'avait pas (aucun argument d'options au lecteur ; pas de R-J), et la résolution « sans appel à un prédicat absent » aurait laissé la
 désignation inactive. L'étape est donc faite en deux temps, déclarés ; cet élargissement de la procédure (le portage) a été retenu par le
-coordinateur et accepté sous conditions par le fil d'intégration. Elle a été produite par l'implémenteur du lot : aucune revue indépendante de
-cette étape n'est consignée ici à la date de sa production. Départ : l'arbre « après » de la neuvième étape (`6dd1c4fb…`).
+coordinateur et accepté sous conditions par le fil d'intégration. Elle a été produite par l'implémenteur du lot, puis relue par une revue
+ciblée du fil d'intégration, verdict non bloquant, qui a reproduit la référence depuis un arbre reconstruit par elle (pièces du projet,
+`revues_2612/pr132_ref_flux/` ; elle n'a pas vérifié le recoupement avec la base de la tête décrit plus bas).
+Départ : l'arbre « après » de la neuvième étape (`6dd1c4fb…`).
 
 1. **Portage des seules dépendances**, sans le lot : (a) D0-b, la seule transmission des options du lecteur (`interpreter/7`,
    `option_de_lecture/1`, `options_de_lecture([])` dans la commande) et `coref_atteint/3` (commit `0fb526dc` ; aucune règle de D0-b :
@@ -331,8 +337,8 @@ cette étape n'est consignée ici à la date de sa production. Départ : l'arbre
    Fichiers et résolutions : `provenance_lot_pr132/controle_hunks.txt`.
    **Contrôle 1** : l'arbre porté (`9a66ef60…`), avec sa base de la CI, reproduit les sept références précédentes **octet pour octet**.
 2. **Le seul changement du lot** : `git diff 343dbcee e7e1e44d` restreint à 19 fichiers (ni `signature_famille.pl`, ni
-   `outils/mesure/requete_fermee.pl`, ni `outils/noyau/injection.py`), appliqué en trois voies sur l'arbre porté (`9beca166…`). Les seules lignes
-   non reprises sont celles qui touchent du code absent (C14, F-28, D0, D0-b) ; liste dans `controle_hunks.txt`.
+   `outils/mesure/requete_fermee.pl`, ni `outils/noyau/injection.py`), appliqué en trois voies sur l'arbre porté (`9a66ef60…`), ce qui donne
+   l'arbre résultant `9beca166…`. Les seules lignes non reprises sont celles qui touchent du code absent (C14, F-28, D0, D0-b) ; liste dans `controle_hunks.txt`.
 
 Classes d'écart (`provenance_lot_pr132/CLASSES_LOT_DR.md`, sha256 `d1db3719…`) : l'argument `H` des termes `graphe(H)` dans
 `sortie_reference_descriptions_ci.jsonl.gz`, rien d'autre. Elles ont été écrites après l'échec observé de la CI sur la tête, mais avant toute
@@ -346,7 +352,7 @@ porté avec le lot a les mêmes `libelles_lus.pl`, `definitions_index.pl`, `requ
 référence, jamais copiée d'une sortie de la tête ; aucun test ni la projection ne masque `graphe(H)`.
 
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_pr132.json` (les trois diffs résolus de `provenance_lot_pr132/`, à appliquer
-dans l'ordre sur `6dd1c4fb…`, puis le harnais) ; arbre résultant `9beca166cf6d9f6a337ac0c6be4515fec113db39`.
+dans l'ordre sur `6dd1c4fb…`, puis le harnais, posé sur l'extraction) ; arbre résultant `9beca166cf6d9f6a337ac0c6be4515fec113db39`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_pr132.json`).
 

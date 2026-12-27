@@ -21,7 +21,7 @@
    "nom": "lot",
    "diff": "provenance_lot_pr132/lot.diff",
    "sha256": "3cb947fc368de5ece0315cf079941386341344576ad22171bfbc8061113adff0",
-   "origine": "git diff 343dbcee e7e1e44d (PR 132), 19 fichiers",
+   "origine": "diff résolu du lot sur l'arbre porté : 18 fichiers, sans fidelite.pl (source : git diff 343dbcee e7e1e44d, PR 132, restreint à 19 fichiers)",
    "arbre_resultant": "9beca166cf6d9f6a337ac0c6be4515fec113db39"
   }
  ],
