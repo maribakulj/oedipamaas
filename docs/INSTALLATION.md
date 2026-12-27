@@ -356,6 +356,11 @@ swipl outils/base/reconstruire_chaine.pl $B --sans-registre    # requetes_index 
 swipl outils/requetes/defauts_ressource.pl REGISTRE.jsonl $B     # produit $B/defauts_ressource.pl (C14 ; registre des défauts de la ressource)
 ```
 
+**Option `--coordination-classes`** (désactivée par défaut ; `docs/preuves/COORDINATION_DE_CLASSE.md` ; ses critères de mesure ne sont pas
+tenus : `docs/mesures/COORDINATION_DE_CLASSE_2612.md`). `reconstruire_chaine.pl $B --coordination-classes` construit
+`definitions_index.pl` et `requetes_index.pl` avec la règle ; la commande (et `calculer_typage.pl`) demande alors la même option, et
+refuse la base sans elle. Sans l'option, rien ne change.
+
 Le script supprime les dérivés du maillon qu'il refait (`.code.empreinte`, `.qlf`, et le `.pl` si c'est un lien : le fichier vers lequel
 il pointe n'est jamais écrit), lance son programme (une étape qui échoue arrête tout, code 1), puis contrôle la chaîne obtenue comme le
 fait la commande. Durées (4 cœurs) : `requetes_index` 1 à 2 minutes, `definitions_index` quelques minutes, `libelles_lus` des heures avec

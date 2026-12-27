@@ -1,5 +1,9 @@
 # La coordination des classes et des genres : règle et preuve (`coordination_de_classe`)
 
+**État (27/12) : option désactivée par défaut (`--coordination-classes`), aucune activation.** La mesure sur le banc n'a
+tenu ni le critère 1 ni le critère 2 bis (`docs/mesures/COORDINATION_DE_CLASSE_2612.md`). Tout ce qui suit décrit la règle
+telle qu'elle s'applique sous l'option ; sans elle, ni la règle ni son entrée au registre n'existent.
+
 Décision D1, étape 0. Spécification : « Un « et » d'un libellé de classe exige ses termes », v0.2, amendée en v0.3
 (amendements A1 à A9, après la revue ciblée du 25/12), puis complétée (A11 à A13, après la seconde revue ciblée du
 26/12 ; A15 ; A16, après la mesure sur le banc du 26/12 ; A19, après la mesure de la v0.6 ; A20 et A21, qui restreignent A19
