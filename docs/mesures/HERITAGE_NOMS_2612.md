@@ -1,7 +1,12 @@
-# E-H : l'héritage n'élargit plus un nom aux autres individus (26/12)
+# E-H : correction partielle de l'héritage des noms (26-27/12)
 
-Spécification : « l'héritage d'une personne n'élargit pas un nom aux autres individus » (E-H, v0.1). Code :
-`oedipamaas/socle/requetes_iconclass.pl`, `heritage/5`.
+Spécification : « l'héritage d'une personne n'élargit pas un nom aux autres individus » (E-H, v0.2). Code :
+`oedipamaas/socle/requetes_iconclass.pl`, `heritage/5`. Revue ciblée : 26/12, archivée avec ses relevés dans le dossier
+du projet (`heritage_noms_2612/revue_2612/`).
+
+**C'est une correction partielle.** Elle n'exécute pas H-1 (« seules les clés du même individu sont ajoutées ») : la
+ressource actuelle ne permet pas de le décider clé par clé. Des suffisantes admettent encore un autre individu (limite 3).
+Elle est un retrait pur sur les suffisantes : aucune ne devient plus large que sur `main`.
 
 ## La règle
 
@@ -9,19 +14,20 @@ Sur la variable qui porte déjà le nom `K` d'une personne (forme H1), l'hérita
 l'ancêtre. Une liste de noms est une disjonction : « story of David and Goliath » faisait qu'un Goliath seul satisfaisait
 une scène de David.
 
-- **Condition suffisante.** Seules sont ajoutées les clés de l'ancêtre que la ressource déclare être des noms du même
-  individu que `K`, c'est-à-dire la liste des noms d'une notation d'individu ou de récit d'une personne. Les noms propres
-  cités par un libellé « story of X » ne déclarent rien. La liste d'une paire « A & B » est celle de deux individus et ne
-  dit pas quelle clé va à qui. Dans ces deux cas la liste reste `[K]`.
-- **Condition nécessaire.** Elle ne change pas : elle doit rester impliquée par toute lecture, et en retirer des noms la
-  rendrait plus forte, au risque d'écarter un code légitime.
-- **Forme H3** (`nom(v(personne), Ks)`) et raison `personne_heritee_non_liee` : inchangées. La raison reste jugée sur la
-  forme à toutes les clés, y compris là où la suffisante n'en ajoute plus aucune.
+Le choix se fait désormais **par ancêtre** :
+
+- **liste d'une notation d'individu ou de récit** qui n'est ni un libellé « story of X » ni une paire : elle vaut
+  déclaration de variantes et reste entière (D-EH-A) ;
+- **libellé « story of X » ou paire « A & B »** : rien n'est déclaré, la liste reste `[K]` (D-EH-A, D-EH-P).
+
+La condition **nécessaire** ne change pas : elle doit rester impliquée par toute lecture, et en retirer des noms la
+rendrait plus forte, au risque d'écarter un code légitime. La forme H3 (`nom(v(personne), Ks)`) et la raison
+`personne_heritee_non_liee` sont inchangées ; la raison reste jugée sur la forme à toutes les clés.
 
 ## Mesures
 
 Avant : la base de référence de `main` au commit `20bebdf7`. Après : la même base, seul `requetes_index` reconstruit.
-Comparaison des 81 394 lignes (notation, langue).
+Comparaison des 81 394 lignes (notation, langue). La reprise d'un `main` plus récent est mesurée plus bas.
 
 | | en | fr | total |
 |---|---|---|---|
@@ -37,7 +43,7 @@ Comparaison des 81 394 lignes (notation, langue).
   devient `compilee`.
 - **Les 497 lignes `compilee` du diagnostic** restent `compilee`. 107 sont réduites à `[K]`. 390 gardent la liste entière
   d'un individu : 373 ne contiennent que des variantes, 17 contiennent une clé impure (13 nettes, 4 douteuses), à la
-  lecture d'un seul agent.
+  lecture d'un seul agent. Aucune n'est ramenée à une sous-liste de variantes.
 - **Inclusion.** Les 974 formules changées ne diffèrent que par des listes de noms réduites (contrôle structurel,
   0 écart) : la nouvelle suffisante implique l'ancienne, donc aussi la nécessaire, inchangée. `inclusion.pl` rend 526
   `oui`, 0 `non`, 448 `indetermine(cas_non_etabli)` ; sur ces 448, l'inclusion d'une requête dans elle-même est aussi
@@ -47,15 +53,121 @@ Comparaison des 81 394 lignes (notation, langue).
   `main` (des échecs antérieurs à E-H subsistent, inchangés). Aucun test n'est modifié.
 - **CI `chaine-complete-sur-extraits`** rejouée en local : 85 réussis. L'index des extraits est identique à celui de
   `main` : la CI n'exerce pas ce cas et ne prouve rien sur E-H.
-- **Non mesuré :** l'effet sur les codes rendus (banc, notices neuves, codes faux évités, codes justes perdus), prévu par
-  la spécification.
+
+## Reprise de `main` au commit `7c1b3caa` (27/12)
+
+`main` a changé `figuration.pl`, `interpretation.pl`, `oedipamaas.pl` et `sortie_noyau.pl`, qui entrent dans les empreintes
+de code de `definitions_index` et de `requetes_index` : les deux ont été reconstruits (`--depuis=definitions_index`), avec
+le code de `main` d'une part, avec celui de la branche fusionnée d'autre part.
+
+| produit (sha256) | `main` `7c1b3caa` | branche fusionnée | rappel : avant et après E-H sur `20bebdf7` |
+|---|---|---|---|
+| `definitions_index.pl` | `59aed6c9…` | `59aed6c9…` | `59aed6c9…` |
+| `requetes_index.pl` | `c036cf1f…` | `0b4de02a…` | `c036cf1f…` puis `0b4de02a…` |
+
+- **La fusion ne change rien aux mesures :** les deux index sont identiques à l'octet à ceux mesurés plus haut. Les
+  comptes par ligne valent donc sur `7c1b3caa`.
+- Sur l'index fusionné, rejoués : les quatre contre-exemples de la limite 3 (`oui` pour les quatre, comme sur `main`), les
+  729 lignes, les statuts des relevés des 127 et des 217 lignes.
+- **CI `chaine-complete-sur-extraits`** rejouée en local sur la fusion : 85 réussis ; index des extraits identique à
+  celui de `main`.
+- **Tests plunit**, un processus par fichier, deux à la fois au plus ; mêmes codes de sortie, mêmes résumés et mêmes
+  tests signalés sur `main` et sur la fusion :
+
+  | condition | fichiers | réussis | échoués | fichiers en code non nul |
+  |---|---|---|---|---|
+  | sans base | 166 | 8 628 | 25 | 3 (`test_defauts_ressource`, `test_k_verticale`, `test_rangs_modes`) |
+  | avec base (fichiers qui la lisent) | 33 | 3 579 | 160 | 15 |
+
+  Les échecs sont ceux de `main` à l'identique ; ils ne viennent pas d'E-H et ne sont pas corrigés ici. Les 133 autres
+  fichiers ne lisent pas `OEDIPAMAAS_BASE` : leur résultat ne dépend pas de la base et n'a été pris que sans elle. Les
+  tests d'acceptation d'E-H ne sont pas sur cette branche.
 
 ## Limites
 
-- **Listes de noms impures.** Ce défaut vient de la construction des listes des notations d'individu, hors du périmètre
-  de E-H : l'héritage les reprend comme avant, et les notations les portent elles-mêmes. À la lecture des 1 371 listes
-  distinctes, 149 portent au moins une clé qui n'est pas un nom de l'individu. 1 842 lignes de l'index les portent dans
-  leur suffisante, dont 132 `compilee`. Une ligne peut relever de deux catégories.
+### 1. Le choix est fait par ancêtre, pas par clé
+
+La liste de l'ancêtre est gardée entière ou réduite à `[K]` ; aucune clé n'est distinguée à l'intérieur d'une liste. Sur
+8 052 lignes H1, 3 680 gardent une liste d'au moins deux clés (journal de H1 de la revue).
+
+### 2. Les récits sont comptés comme déclarations de variantes
+
+C'est la lecture de « même source » retenue par D-EH-A. Elle garde les synonymes portés par des notations de récit
+(`HERCULES` / `HERACLES`, `JUPITER` / `ZEUS`) ; elle garde aussi les listes de récit impures. La lecture « notations
+d'individu seulement » perdrait environ 1 891 lignes de synonymes (compte du testeur, non refait ici).
+
+### 3. D'autres individus restent ajoutés par H1 : H-1 n'est pas atteint sur ces lignes
+
+La liste d'une notation d'individu ou de récit réunit des noms du libellé, des parenthèses, des mots clés et de l'autre
+langue. Ce n'est pas une déclaration d'identité. Quatre contre-exemples, exécutés par la revue (on remplace la liste par
+le seul nom de l'autre individu : la requête obtenue est incluse dans la suffisante) :
+
+| ligne | statut | situation qui satisfait la suffisante |
+|---|---|---|
+| `98B(DAMON)6` fr | compilee | « souffrances de Damon » est satisfaite par Phintias seul |
+| `11H(NICHOLAS OF TOLENTINO)54` en | compilee | « Nicolas sauve un navire » est satisfaite par Augustin |
+| `98B(CURTIUS, M.)6` fr | compilee | Marcus Curtius y est remplacé par Manlius |
+| `92B2911` fr | partielle | « les Cyclopes forgent » est satisfaite par Vulcain |
+
+Ces lignes sont les mêmes sur `main` : E-H ne crée pas ce défaut, il ne le corrige pas.
+
+Deux comptes, de deux critères différents :
+
+- **Critère des tests d'acceptation** (une liste de récit qui contient un autre individu ou un non-nom) : **45 lignes**,
+  dont 5 `compilee`, toutes françaises.
+
+  | famille | notations (préfixe et suffixes) | lignes | dont `compilee` |
+  |---|---|---|---|
+  | Cyclopes et Vulcain | `92B291` 1, 11, 12, 13, 2, 21, 22, 23 (fr) | 8 | 0 |
+  | Mort et Hypnos | `92N51`, `92N52` (fr) | 2 | 0 |
+  | Curtius et Manlius | `98B(CURTIUS, M.)` 6 (en, fr), 68 (fr), 69 (en, fr) | 5 | 1 |
+  | Damon et Phintias | `98B(DAMON)` 6, 61, 68, 69 (en, fr) | 8 | 1 |
+  | Dion et sa femme | `98C(DION'S WIFE)` 6, 61, 68, 69 (en, fr) | 8 | 1 |
+  | Hasdrubal et sa femme | `98C(HASDRUBAL'S WIFE)` 6, 68, 69 (en, fr) | 6 | 1 |
+  | Femmes romaines | `98C(ROMAN WOMEN)` 5, 51 (en) | 2 | 0 |
+  | La femme de Sestos | `98C(SESTOS, WOMAN OF)` 6, 68, 69 (en, fr) | 6 | 1 |
+
+- **Jugement de l'implémenteur** sur les 1 371 listes distinctes (individu et récit) : **217 lignes** ajoutent encore par
+  H1 une liste impure, dont **14 `compilee`** (les 5 ci-dessus et 9 lignes d'individu), 197 `partielle`,
+  6 `non_prise_en_charge`. Relevé : `revue_2612/h1_impures.tsv`. Ce jugement est celui d'un seul agent.
+
+L'épuration de ces listes relève de D2 (ressources, règles R-C et R-K de `definitions.pl`), hors E-H.
+
+### 4. Des clés du même individu sont perdues : 127 lignes
+
+| famille | exemples | lignes | dont `compilee` |
+|---|---|---|---|
+| paires « A & B » (formes de l'autre langue) | `COSMAS` / `COME`, `GERVASE` / `GERVAIS`, `CYRICUS` / `CYR` | 88 | 0 |
+| `BAPTIST` / `JOHN` (familles 73A et 73C, en) | épithète seule | 34 | 0 |
+| `BABEL` / `TOWER` (`71B42` et sa famille, en) | `TOWER` est lu comme un nom propre : perte discutable | 5 | 3 (`71B42`, `71B422`, `71B42211`) |
+
+Relevé ligne à ligne : `revue_2612/pertes_meme_individu.tsv`. L'appariement des langues tiré de la ressource, pour les
+paires, est un travail à reprendre.
+
+### 5. Une paire n'est reconnue qu'au « & »
+
+Des couples sans « & » passent pour un seul individu : `98B(DAMON)`, les notations « X'S WIFE » ou « WOMAN OF X », dont
+la liste contient le conjoint ou le lieu.
+
+### 6. La forme H3 garde les listes à plusieurs individus
+
+`nom(v(personne), Ks)` reçoit toute la liste de l'ancêtre (H-3).
+
+### 7. L'effet sur les codes rendus n'est pas mesuré
+
+Voir « Mesure prévue ».
+
+### Raison qui ne décrit plus la suffisante
+
+**729 lignes** gardent `personne_heritee_non_liee` alors que leur suffisante ne contient plus aucun nom hérité
+(698 `partielle`, 31 `non_prise_en_charge`). C'est conforme à H-3 et prudent : la raison est jugée sur la forme à toutes
+les clés.
+
+### Listes de noms impures, au-delà de l'héritage
+
+À la lecture des 1 371 listes distinctes, 149 portent au moins une clé qui n'est pas un nom de l'individu. 1 842 lignes de
+l'index les portent dans leur suffisante (héritées ou non), dont 132 `compilee`. Une ligne peut relever de deux
+catégories.
 
 | catégorie | exemples | listes | lignes | dont `compilee` |
 |---|---|---|---|---|
@@ -68,10 +180,21 @@ Comparaison des 81 394 lignes (notation, langue).
 | douteux | `AGRICOLA`, `LEBUIN`, `DONATIEN`, `MARCUS` | 17 | 298 | 20 |
 | libellé français décalé (95B) | `HYPSIPYLE` (Hélène), `AMAZONES` (Alceste) | 38 | 191 | 0 |
 
-  Le jugement est celui d'un seul agent ; il est à vérifier avant toute correction. Les libellés français de la famille
-  95B sont décalés d'une entrée dans la ressource ; le registre des défauts (C14) le connaît, et aucune des lignes
-  concernées n'est `compilee`. Les noms que le lecteur tire directement des libellés (hors listes d'individu) n'ont pas
-  été examinés ; `['STS']` seul et `['STS COME']` seul y apparaissent (18 lignes, aucune `compilee`).
-- **Paires.** La suffisante d'une scène d'une paire perd les équivalences de langue (`COSMAS` ne reçoit plus `COME`). Elle
-  est plus stricte, pas plus juste quand `K` n'est pas un nom (`STS`).
-- **Forme H3** inchangée : `nom(v(personne), Ks)` garde toute la liste de l'ancêtre, plusieurs individus compris.
+Le jugement est celui d'un seul agent ; il est à vérifier avant toute correction. Les libellés français de la famille 95B
+sont décalés d'une entrée dans la ressource ; le registre des défauts (C14) le connaît, et aucune des lignes concernées
+n'est `compilee`. Les noms que le lecteur tire directement des libellés (hors listes d'individu) n'ont pas été examinés ;
+`['STS']` seul et `['STS COME']` seul y apparaissent (18 lignes, aucune `compilee`).
+
+## Mesure prévue (v0.2), non faite
+
+Fixée avant toute lecture de codes. Les références de qualification ne s'ouvrent pas pour elle.
+
+- **Lignes :** changées par langue, statuts, listes avant et après, part des 497 lignes ramenées à des variantes (faite,
+  ci-dessus).
+- **Codes :** sur le banc et des notices neuves hors diagnostic, codes faux évités et codes justes perdus, par case.
+- **Exposition, d'abord :** le nombre d'items du banc et de notices dont un code, avant ou après, établi ou candidat,
+  porte l'une des 974 lignes ; la puissance qui en résulte est écrite avant de lire les codes.
+- **Codes établis et candidats** comptés séparément.
+- **Les 127 lignes** de la limite 4 sont des pertes attendues, vérifiées une par une.
+- **Code juste perdu :** sur une paire ou un `BAPTIST`, c'est une perte de la limite D-EH-P ou D-EH-A, comptée à part ;
+  tout autre code juste perdu que justifie le nom de l'individu est un défaut.
