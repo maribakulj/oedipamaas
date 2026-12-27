@@ -207,9 +207,10 @@ usage(Texte) :-
                        requiert déjà l'ancrage (cartel, notice, savant, inconnu strict). Quand elle est demandée, chaque ligne dit `lecture.experience` et
                        versions.reglages.experience. Sans l'option, la sortie ne change pas
   --figuration REGLES  les règles de docs/FIGURATION_ET_MENTION.md, séparées par des virgules, parmi f1 à f5 ; DÉSACTIVÉE par défaut (le noyau
-                       seulement). Elle requalifie (portee oeuvre ou source, modalite non_affirme) ce que le texte ne pose pas comme figuré. Quand elle
-                       est demandée, chaque ligne dit versions.reglages.figuration, et, avec le diagnostic, lecture.figuration (la trace). Sans
-                       l'option, la sortie ne change pas
+                       seulement). Elle retire l'appui de ce que le texte ne pose pas comme figuré, par trois réécritures seulement : portee
+                       represente en source, portee represente en non_ancre, modalite affirme en non_affirme ; une assertion niée
+                       (polarite neg) n'est pas réécrite. Quand elle est demandée, chaque ligne dit versions.reglages.figuration, et,
+                       avec le diagnostic, lecture.figuration (la trace). Sans l'option, la sortie ne change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
@@ -485,18 +486,19 @@ lancer(lot(E, S), _, Ctx, Code) :-
     % chaque ligne est écrite puis vidée dès qu'elle est établie (flux) : rien de ce qui grossit avec le nombre de documents ne garde
     % les lignes ; le manifeste se calcule sur les comptes cumulés (compte_initial/1, compter_ligne/4)
     % les lignes vont dans S.partiel (même dossier que S : le renommage est atomique), un fichier écrasé au démarrage ; S n'est remplacé
-    % qu'à la fin normale du lot. Sur une exception en plein lot, S et le manifeste d'un lancement précédent restent intacts et
-    % cohérents entre eux (comme avant le flux), et S.partiel reste sur le disque pour le diagnostic
+    % qu'à la fin normale du lot. Sur une exception en plein lot, ou un lot à deux politiques (R3), S et le manifeste d'un lancement
+    % précédent restent intacts et cohérents entre eux (comme avant le flux), et S.partiel reste sur le disque pour le diagnostic
     compte_initial(C0),
     atom_concat(S, '.partiel', Partiel),
     setup_call_cleanup(open(Partiel, write, Out, [encoding(utf8)]),
                        parcourir(Ctx, Vs, Prep, Items, ecrire_et_compter(Out), C0, Compte),
                        close(Out)),
+    verifier_politique_du_lot(Vs, Compte),          % R3 : avant le renommage, un lot refusé ne remplace pas S
     rename_file(Partiel, S),
     get_time(T1), Duree is T1 - T0,
     manifeste_du_lot(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),
     file_name_extension(Racine, _, S), atom_concat(Racine, '.manifeste.json', FM),
-    verifier_manifeste(M),
+    verifier_manifeste(M, Compte.politiques),
     setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_write_dict(Mo, M, [width(80)]), close(Mo)),
     N = Compte.documents, Ne = Compte.erreurs,
     % A1, C3 : la durée par document ne compte pas les documents sans description (rien n'y a été analysé)
@@ -514,8 +516,9 @@ ecrire_et_compter(Out, Ligne-Mes, C0, C) :-
 % Le compte du lot (les seules choses que le manifeste et le résumé lisent des lignes) : documents, erreurs, incomplets, sans_description (A1, C3), codes par
 % statut, couts (par phase, la liste des valeurs mesurées : les agrégats de phase en ont besoin, médiane comprise : un petit nombre par
 % document, jamais une ligne), langues des documents, code de sortie, sans_appui (les codes écrits d'usage appui_lexical_direct sans appui
-% lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3).
-compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, ancrage: [], statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
+% lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3),
+% politiques (les versions.politique distinctes des lignes, pour le contrôle du lot ; protocole:politique_portee/2).
+compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, ancrage: [], statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: [], politiques: []}) :-
     findall(P-[], ( phases_couts(Phs), member(P, Phs) ), Cs).
 
 compter_ligne(L, Mes, C0, C) :-
@@ -537,7 +540,8 @@ compter_ligne(L, Mes, C0, C) :-
     omis_de_ligne(L, C0.omis, Omis),
     (   get_dict(figure, L, "sans_description") -> Nsd is C0.sans_description + 1 ; Nsd = C0.sans_description ),
     (   get_dict(lecture, L, Lec), get_dict(ancrage, Lec, An0), atom_string(An, An0) -> ajouter_statut(An, C0.ancrage, Anc) ; Anc = C0.ancrage ),
-    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, ancrage: Anc, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
+    politique_portee(L, Politique), sort([Politique|C0.politiques], Politiques),
+    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, ancrage: Anc, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis, politiques: Politiques}).
 
 ajouter_statut(S, Ps0, Ps) :-
     (   select(S-N0, Ps0, Ps1) -> N is N0 + 1, Ps = [S-N|Ps1] ; Ps = [S-1|Ps0] ).
@@ -547,8 +551,17 @@ ajouter_couts(L, Mes, P-Vs0, P-Vs) :-
     % A1, C3 : un document sans description (rien n'a été analysé) n'entre pas dans les agrégats de coûts : il est compté à part
     (   Mes = m(Couts, _), get_dict(erreur, L, null), \+ get_dict(figure, L, _), get_dict(P, Couts, V), number(V) -> Vs = [V|Vs0] ; Vs = Vs0 ).
 
-verifier_manifeste(M) :-
-    atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es),
+% verifier_politique_du_lot(+Versions, +Compte) (R3) : toutes les lignes écrites portent la versions.politique que le manifeste portera
+% (celle de Versions)
+verifier_politique_du_lot(Vs, Compte) :-
+    valider_politique_du_lot(Compte.politiques, _{documents: Compte.documents, versions: Vs}, Es),
+    (   Es == [] -> true ; throw(error(manifeste_non_conforme(Es), _)) ).
+
+% le manifeste, puis le lot (R3, de nouveau, sur le manifeste construit) : les lignes écrites et lui portent la même versions.politique
+verifier_manifeste(M, Politiques) :-
+    atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es0),
+    valider_politique_du_lot(Politiques, M, Es1),
+    append(Es0, Es1, Es),
     (   Es == [] -> true ; throw(error(manifeste_non_conforme(Es), _)) ).
 
 % lire_entree_jsonl(+Fichier, +Ctx, -Items, -LignesVides) : Items [item(N, ok(Doc)) | item(N, erreur(Id, Code, Champ, Msg))],
@@ -1009,14 +1022,20 @@ versions_du_chemin(Ctx, Vs, V0) :-
         marqueurs_recit:descripteur_m(Mr),       % protocole 1.5 : la liste M du récit rapporté (version, empreinte du contenu)
         format(string(Bn), "~s ; requetes ~s", [V0.base, Rn.requetes]),
         k_rangs(KI.module, KRangs),              % protocole 1.7 : "publies" ou "absents" (K définit-il rang_relation/2 ?)
+        second_rang(KI.module, SecondRang),      % protocole 1.8 : le mode, lu dans le manifeste du K chargé (règle du pivot, rang 2)
         % protocole 1.1 : k (la version de K, empreinte comprise), k_mode (le mode, ses options, son usage), langues (par document :
         % ici null, la langue du texte et celle des requêtes sont dites par chaque document, traiter_un_noyau/6)
         % protocole 1.1 : preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique, sa version et son index
-        Vs = _{moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
-               k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, k_rangs: KRangs, langues: null,
+        % protocole 1.9 (I-3) : politique, l'identité et l'empreinte de la politique d'approbation des familles (codage.pl, chargé ici
+        % aussi quand aucun document n'est valide : la politique ne dépend pas du lot)
+        module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
+        directory_file_path(Dir, codage, Codage), use_module(Codage, []),
+        politique_du_noyau(Politique),
+        Vs = _{politique: Politique, moteur: V0.moteur, noyau: Vn, regles: Rn.regles, base: Bn, k: KI.version,
+               k_mode: _{mode: KI.mode, options: KI.options, usage: KI.usage}, k_rangs: KRangs, second_rang: SecondRang, langues: null,
                analyseur: V0.analyseur, reglages: Rg, preference: Ctx.preference_desc, marqueurs_recit: Mr}
-    ;   Vs = _{moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, k_rangs: null, langues: null,
-               analyseur: V0.analyseur, reglages: Rg}
+    ;   Vs = _{politique: null, moteur: V0.moteur, noyau: null, regles: V0.regles, base: V0.base, k: null, k_mode: null, k_rangs: null,
+               second_rang: "sans_objet", langues: null, analyseur: V0.analyseur, reglages: Rg}      % 1.8 : la baseline n'a pas de K
     ).
 
 % tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (noyau : v2, la comparaison ; baseline : v1),
@@ -1062,8 +1081,8 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              connaissances_commun, connaissances_en, connaissances_fr, figuration]), Dx = Dir
-                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique]), Dx = DirK ),
+                              connaissances_commun, connaissances_en, connaissances_fr, figuration, signature_famille]), Dx = Dir
+                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     directory_file_path(Base, 'requetes_index.pl', Rq),
@@ -1286,12 +1305,27 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         preuves_avant_interruption(K.module, L, Codes, Echeance, Avant0),
         findall(H-V, verdict_preuve(H, V), Verdicts),
         findall(H-V, verdict_preuve_moins(H, V), VerdictsMoins),                       % garde C_E : [] si K n'a aucun alias réfuté
-        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, sortie(Js, Ecartes, SansSuff, Complet)),
-        preuves_avant_interruption_json(K.module, Verdicts, Avant0, Avant),
+        % la source des témoins (protocole 1.9) : le graphe que le noyau a lu (normalisation:enrichir/3, comme codage.pl) et le champ
+        % du document d'où vient le texte analysé (texte_de_figure/2)
+        source_des_temoins(Doc, L, Fs, Source),
+        codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, Source,
+                        sortie(Js, Ecartes, SansSuff, Complet)),
+        preuves_avant_interruption_json(K.module, Verdicts, Avant0, Source, Avant),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
         interruption_diagnostique(Codes, EnRetardN, CompletDiag, IntDiag),
         Res = ok(Js, Ecartes, SansSuff, Complet, Cause, Phase, Avant, CompletDiag, IntDiag)
+    ).
+
+% source_des_temoins(+Doc, +Langue, +Assertions, -Source) : source(Graphe, Champ, TexteDuChamp), ou sans_source sans texte de figure
+% (aucune preuve n'est alors possible). Champ : "description" si le texte de figure en vient, sinon "texte"
+source_des_temoins(Doc, L, Fs, Source) :-
+    (   texte_de_figure(Doc, _)
+    ->  normalisation:enrichir(L, Fs, G),
+        ( champ(Doc, description, _) -> K = description ; K = texte ),
+        atom_string(K, Champ), get_dict(K, Doc, Brut),
+        Source = source(G, Champ, Brut)
+    ;   Source = sans_source
     ).
 
 % La lecture de la figure (D0-b, D-r) : le texte de figure du document, lu avec le genre effectif (genre_de_lecture/3), l'ancrage que ce genre et
@@ -1773,7 +1807,9 @@ versions(Base, _{moteur: Vm, base: Vb, analyseur: Va, regles: Vr}) :-
     ;   Va = "non configuré"
     ),
     module_property(oedipamaas, file(F)), file_directory_name(F, Dir),
-    findall(C, ( member(X, [assertions, conllu, interpretation, raisonnement, noms_propres, udpipe, oedipamaas, arbre, notation, mondes]),
-                 atom_concat(X, '.pl', Fx), directory_file_path(Dir, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
+    file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
+    findall(C, ( ( member(X, [assertions, conllu, interpretation, raisonnement, noms_propres, udpipe, oedipamaas, arbre, notation, mondes]), Dx = Dir
+                 ; member(X, [lecture_lexique]), Dx = DirK ),         % les mots que le lecteur consulte (LEXIQUE_LECTURE.md, § 3)
+                 atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     string_concat("sha256:", H, Vr).

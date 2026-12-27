@@ -81,8 +81,10 @@ arg_json(L, As) :- is_list(L), !, maplist(arg_json, L, As).
 % Rs : les raisons de la compilation, pour le plafond de renforcement (R4 bis). COMPILEES.json (compiler_vertical.pl) les écrit en une chaîne,
 % le « print » de la liste ; une liste de chaînes (« ~q » de chaque raison) est aussi lue ; renforcement:raison_renforcee/1 reconnaît la note
 % comme protocole.pl. Un champ absent ou qui n'est pas une liste est une erreur (aucun repli).
+% La famille est écrite comme un terme (Type/NA/Formes ; compiler_vertical.pl) : elle se relit par term_string, le type du libellé
+% servant à la signature que la politique approuve (codage:famille_de_requete_justifiee/3).
 requetes_compilee(C, Su, Ne, St, Fa, Rs) :-
-    atom_string(St, C.statut), atom_string(Fa, C.famille), raisons_compilees(C.raisons, Rs),
+    atom_string(St, C.statut), term_string(Fa, C.famille), raisons_compilees(C.raisons, Rs),
     texte_requete(C.suffisante, Su), texte_requete(C.necessaire, Ne).
 requetes_reference(Q, Su, Ne) :-
     texte_requete(Q.suffisante, Su), ( get_dict(necessaire, Q, N0), N0 \== null -> texte_requete(N0, Ne) ; Ne = aucune ).

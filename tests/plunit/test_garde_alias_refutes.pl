@@ -43,6 +43,7 @@
 :- use_module(library(process)).
 :- use_module(library(filesex)).
 :- use_module('../../oedipamaas/socle/codage', []).
+:- use_module(familles_d_essai, []).
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/verificateur', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
@@ -247,8 +248,9 @@ installer_index(Cas, LQ, F, sauve(Index, Familles)) :-
     findall(r(A, B, C, D, E, St, Rs, Fa), requetes_index:requete_compilee(A, B, C, D, E, St, Rs, Fa), Index),
     findall(Fs, codage:familles_justifiees(Fs), Familles),
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
-    assertz(requetes_index:requete_compilee(Cas, LQ, classe, requete(Cas, F), aucune, compilee, [], f_ksa)),
-    retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f_ksa])),
+    familles_d_essai:famille_de_l_index(classe, F, Famille),
+    assertz(requetes_index:requete_compilee(Cas, LQ, classe, requete(Cas, F), aucune, compilee, [], Famille)),
+    retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
     codage:reindexer.
 retablir_index(sauve(Index, Familles)) :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
@@ -474,7 +476,7 @@ test(le_code_reste_accessible_statut_et_preuves_inchanges) :-
     get_dict(hypotheses, J, Hs), assertion(Hs == []),
     get_dict(complet, J, C), assertion(C == true).
 
-% aucun champ nouveau de la garde dans le protocole (document 1.7 : la traduction écrit les rangs) : exploitabilite n'a que `exploitable` et `raison`, et la sortie valide le protocole
+% aucun champ nouveau de la garde dans le protocole (document 1.8 : la traduction écrit les rangs ; adaptateur historique : second_rang « sans_objet ») : exploitabilite n'a que `exploitable` et `raison`, et la sortie valide le protocole
 test(aucun_champ_nouveau_et_le_protocole_valide) :-
     executer(inc6_direct, [], res(Js, _)), Js = [J],
     get_dict(exploitabilite, J, E), dict_keys(E, Ks), assertion(Ks == [exploitable, raison]),
@@ -484,11 +486,11 @@ test(aucun_champ_nouveau_et_le_protocole_valide) :-
 dict_keys(D, Ks) :- dict_pairs(D, _, Ps), pairs_keys(Ps, Ks0), msort(Ks0, Ks).
 document_(Js, Doc) :-
     format(string(Zeros), "~`0t~64|", []), string_concat("sha256:", Zeros, E),
-    Doc = _{protocole: "1.7", document: "d1", raisonneur: "noyau-0.4", qualification: "noyau 0.4, non qualifié pour la production ; une famille justifiée",
+    Doc = _{protocole: "1.8", document: "d1", raisonneur: "noyau-0.4", qualification: "noyau 0.4, non qualifié pour la production ; une famille justifiée",
             versions: _{moteur: "1.3.0", noyau: "0.4", regles: "sha256:ab", base: "iconclass x ; wordnet 3.0", k: "k-04", analyseur: "udpipe 1.4",
                         reglages: _{refonte: false, genre_par_defaut: "inconnu", surete: [], budget: 300000, delai_ms: 30000, garde_ms: 65000, delai_doux: "noyau"},
                         k_mode: _{mode: "complet", options: [], usage: "normal"}, langues: _{texte: "en", requete: "en"},
-                        k_rangs: "absents", marqueurs_recit: _{version: 1, empreinte: E}},
+                        k_rangs: "absents", second_rang: "sans_objet", marqueurs_recit: _{version: 1, empreinte: E}},
             lecture: _{genre: "description", ancrage: "par_construction", strict: false, marqueurs_sans_portee: 0},
             complet: true, complet_diagnostic: true, interruption: null, interruption_diagnostique: null,
             codes: Js, ecartes: [], diagnostic: null, couts_ms: _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, erreur: null}.

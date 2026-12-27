@@ -463,7 +463,7 @@ fondement est INV-NEC (§ 8, `docs/FONDEMENTS_SEMANTIQUES.md`, § 2.8) : Q_n ne 
 une conclusion ; son calcul est diagnostique. Avant la 1.3, l'interruption du calcul de Q_n rendait le code incomplet, puis le document
 (couplage), et `necessaire: null` disait à la fois « aucune », « calcul incomplet » et « mal formée ».
 
-La commande écrivait `"protocole": "1.3"` (elle écrit la 1.7, voir « Protocole 1.4 » à « Protocole 1.7 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
+La commande écrivait `"protocole": "1.3"` (elle écrit la 1.8, voir « Protocole 1.4 » à « Protocole 1.8 » ci-dessous) ; la 1.0, la 1.1 et la 1.2 restent valides pour le validateur, chacune avec sa forme (le schéma reste
 fermé : un champ de la 1.3 dans un document 1.2 est refusé), et les quatre versions sont acceptées en entrée. C'est une version mineure :
 des champs ajoutés ; mais le **sens** de `complet` est précisé, ce qui est la raison d'une nouvelle version et non d'un simple ajout.
 
@@ -626,7 +626,7 @@ le champ `protocole`**, hors `couts_ms` (temps mesurés) et hors `versions.regle
   `\r`. Une déclaration ou un texte de figure peut donc garder un `\r` de bord. Le corriger changerait la sortie de documents sans titre.
 
 **Protocole 1.5 : le genre de lecture, le mode strict et le récit rapporté (chantier R : lots D0-b et D-r ; décisions de la propriétaire du 19/12, Q-R2 (b)
-et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrivait `"protocole": "1.5"` (elle écrit la 1.7, voir « Protocole 1.7 ») sur toutes les lignes et dans le manifeste ; la 1.0
+et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La commande écrivait `"protocole": "1.5"` (elle écrit la 1.8, voir « Protocole 1.8 ») sur toutes les lignes et dans le manifeste ; la 1.0
 à la 1.4 restent valides pour le validateur, chacune avec sa forme (le schéma est fermé : `lecture`, `versions.marqueurs_recit` et
 `documents_par_ancrage` sont refusés hors 1.5), et les six versions sont acceptées en entrée.
 
@@ -768,14 +768,77 @@ et Q-R13 (a) ; spécification : `docs/CHANTIER_R.md`, §§ 4.1 et 4.2).** La com
 obligations). Ce qui change : la règle d'usage 2 (`appui_lexical_direct`) exige une requête `compilee`, et le validateur contrôle en 1.6
 `appui_lexical_direct` ⇒ `compilation.statut == "compilee"`. La 1.0 à la 1.5 restent valides, chacune avec sa forme et ses règles, et les sept
 versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
-(La commande écrit la 1.7, ci-dessous.)
+(La commande écrit la 1.8, ci-dessous.)
 
-**Protocole 1.7 : les propositions en deux rangs (25/12 ; `docs/USAGES_SORTIE.md`, § 3, règle 5, et § 4).** La commande écrit `"protocole": "1.7"`
+**Protocole 1.7 : les propositions en deux rangs (25/12 ; `docs/USAGES_SORTIE.md`, § 3, règle 5, et § 4).** La commande écrivait `"protocole": "1.7"`
 sur toutes les lignes et dans le manifeste. À la forme de la 1.6 s'ajoutent `usage.rang` sur chaque code, `rang` sur chaque preuve et
 `versions.k_rangs` ; les codes de rang 1 précèdent ceux de rang 2. La fusion de deux passes (`outils/sortie/fusion_rangs.pl`,
 `docs/USAGES_SORTIE.md`, § 3 bis) ajoute `versions.rangs`. Le rang vient de K (`rang_relation(R, 2)`) ; avec un K qui ne définit pas ce
 prédicat, tous les rangs valent 1 et `versions.k_rangs` vaut `"absents"`. La 1.0 à la 1.6 restent valides, et les huit versions sont acceptées en
 entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
+
+**Protocole 1.8 : les deux modes (26/12 ; `docs/USAGES_SORTIE.md`, §§ 3 bis et 4).** La commande écrit `"protocole": "1.8"` sur toutes les lignes
+et dans le manifeste. À la forme de la 1.7 s'ajoute `versions.second_rang`, obligatoire : `"non_calcule"` (mode opérationnel, par défaut : K à la
+règle 0.2 et au `pivot_rang_2(cache)` ou sans ce terme), `"passage_unique"` (règle 0.2 et `visible_marque`), `"sans_objet"` (autre règle de pivot, terme de règle absent du
+manifeste, ou pas de K compilé) ; avec une passe 2, la fusion écrit `"calcule"`, ou `"interrompu"` pour un document resté sans rang 2. La valeur
+est lue dans le manifeste du K chargé. La 1.0 à la 1.7 restent valides, chacune avec sa forme, et les neuf
+versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
+(La commande écrit la 1.9, ci-dessous.)
+
+**Protocole 1.9 : la politique d'approbation et le témoin de chaque preuve (26/12 ; `docs/CHEMIN_COMPLET_2612.md`, § 3, I-3 et I-5).** La
+commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste. À la forme de la 1.8 s'ajoutent, obligatoires :
+
+- `versions.politique` (lignes et manifeste) : `{identifiant, empreinte, familles: [{signature, langue, empreinte}]}` ; `null` pour la
+  référence historique. Les familles sont les entrées `famille_justifiee(Signature, Langue)` de `codage:familles_justifiees/1`, triées
+  et sans doublon ; une entrée d'une autre forme (dont l'ancienne, `Type/NA/Formes`) est une erreur, de même qu'une chaîne `Signature`
+  qui n'est pas une signature canonique (elle ne se relit pas en un terme `signature(Type, Formule)` que `signature/3` réécrirait à
+  l'identique : elle n'approuverait jamais rien). `empreinte` : `sha256:` de la forme écrite par `write_canonical` de cette liste triée ;
+  celle de chaque famille, `sha256:` de la forme écrite par `write_canonical` du couple `(Signature, Langue)` (exemple :
+  `','("signature(classe,type(v1,w))",en)`), pour qu'un tiers la recalcule et que deux approbations de langues différentes aient deux
+  empreintes. La langue d'une entrée est un atome quelconque (le moteur n'a pas de liste close) ; une autre forme de terme est une
+  erreur. `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Le validateur
+  recalcule l'identifiant et les empreintes à partir de la liste et refuse une politique dont ils ne dérivent pas, ou dont la liste n'est
+  pas triée. Aucune famille n'est approuvée à ce jour.
+- **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante,
+  en gardant la **partition d'égalité de leurs emplacements** (26-27/12, C6) : les mots de `type`, `propriete`, `evenement` et `genre`
+  deviennent `w1`, `w2`…, deux emplacements de même mot ayant le même indice ; `type(x,homme) ∧ type(y,homme)` et
+  `type(x,homme) ∧ type(y,pomme)` ont deux signatures. La liste de variantes d'un nom est un seul emplacement, quelle que soit sa
+  longueur ; comparée comme ensemble, elle n'a le même indice qu'une liste de mêmes variantes. Le **mot d'une relation** reste écrit
+  (`relation(v1,de,v2)` et `relation(v1,tient,v2)` diffèrent). Sont aussi gardés le type du libellé, l'arbre des `et`/`ou`, les atomes,
+  le rôle, le nombre et le partage des variables (renommées `v1`, `v2`… dans une forme canonique, avec les mots). Une famille n'est
+  approuvée que dans la langue de la requête ; la règle du statut (`etabli`) et `qualification.famille_justifiee` lisent la signature
+  exacte. Liste vide, la signature n'est pas calculée et la langue n'est pas contrôlée. La famille `reference` (les requêtes de
+  référence de `outils/croise/croiser.pl`) n'est jamais justifiée.
+- **Une satisfaction `etablie` est sans hypothèse** (R-1) : `codage:statut/10` le contrôle sur les termes de preuve, sans s'en remettre
+  au moteur ; une preuve qui porte une hypothèse sous ce statut lève `erreur_interne(etablie_avec_hypotheses(...))`, jamais un repli
+  vers `conditionnel`.
+- **Une satisfaction établie a au moins une preuve** (CE9) : sous `etablie` comme sous `etablie_sous_hypotheses`, `codage:statut/10`
+  exige une liste de preuves non vide, sinon `erreur_interne(etablie_sans_preuve)` (erreur de type pour une non-liste). La voie
+  `conditionnel_par_derivation` (option `derivations(oui)`) applique la même règle, par le même prédicat, à la suffisante établie sur
+  le graphe augmenté : l'erreur remonte, la notation ne retombe pas en `sans_suffisante`.
+- **Un lot n'a qu'une politique** (R3) : toutes les lignes et le manifeste portent la même `versions.politique`. La commande le vérifie
+  avant de renommer la sortie partielle (la sortie et le manifeste d'un lancement précédent restent alors en place), puis de nouveau
+  avec le manifeste construit (refus `manifeste_non_conforme` dans les deux cas) ; le validateur l'offre par
+  `protocole:politique_portee/2` (la politique d'une ligne) et `protocole:valider_politique_du_lot/3`. **Limites** : la validation du
+  reste du manifeste vient après le renommage, et un refus à ce stade laisse la nouvelle sortie à côté de l'ancien manifeste ; avec le
+  pilote parallèle, `SORTIE.pertes.json` d'un lancement précédent est déjà supprimé quand le contrôle de la politique refuse.
+- par preuve, `temoins` : un objet par jugement de la preuve (les atomes de la requête satisfaits, contraintes comprises) :
+  `atome` (écrit), `referent` (null pour une contrainte), `assertion` (le fait du graphe qui l'appuie), `champ` (`"description"` ou
+  `"texte"`), `debut` et `fin` (positions en caractères dans la valeur reçue du champ, fin exclue), `mot` (le texte du passage que le
+  graphe porte : pour un rôle ou une relation, ce passage est celui de l'événement ou du terme lié, non le mot de la préposition),
+  `portee` (`{negation, modalite, citation, mention}`, d'après `polarite`, `modalite`, `enonciateur` et `portee` de l'assertion ; un
+  rôle prend celle de son événement ; `null` sans portée dans le graphe), `type_appui` (`mot_egal`, `chemin_de_sens`, `couverture`,
+  `designation`, `alias`, `egalite`, `contrainte`), et `raison` / `raison_type`, qui disent pourquoi les décalages ou le type sont
+  `null`. Une contrainte (`distincts`, `meme`, `nombre`) a le type `contrainte`, des décalages `null` et leur raison. `mot_egal` : un seul nœud,
+  mêmes langues, mot égal (la classe `mot_egal_type`), que le lien soit un chemin ou une couverture ; `alias` : une chaîne de
+  désignation de deux individus ou plus.
+- par preuve, `type_preuve` (le type commun des témoins qui ne sont pas des contraintes, sinon `"mixte"`) et `sans_lien_lexical` (aucun chemin ni couverture, donc aucun
+  témoin `mot_egal`, `chemin_de_sens` ou `couverture`) ;
+- par code, `usage.sans_lien_lexical` : vrai si toutes les preuves acceptées qui donnent la classe `appui_lexical` du code sont sans lien
+  lexical, faux sinon, `null` sans preuve acceptée.
+
+La 1.0 à la 1.8 restent valides, chacune avec sa forme. Aucun statut, classe, preuve, hypothèse ni exploitabilité ne change, et aucun code
+n'est retiré.
 
 ## 4. Les dépendances par catégorie
 

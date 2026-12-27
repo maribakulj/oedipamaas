@@ -1,5 +1,7 @@
 :- encoding(utf8).
-/*  La fusion des deux passes du protocole 1.7 (docs/USAGES_SORTIE.md, § 3 bis). Le rang d'un code est établi par construction :
+/*  La fusion des deux passes, en protocole 1.8 ou 1.9 (la 1.9 est la 1.8 et des champs que la fusion recopie ; les deux passes ont
+    le même protocole, contrôlé avec leurs réglages) (docs/USAGES_SORTIE.md, § 3 bis). C'est le mode exploratoire : la passe 1 seule est
+    le mode opérationnel, qui ne demande ni passe 2 ni fusion (versions.second_rang « non_calcule »). Le rang d'un code est établi par construction :
     la passe 1 (la commande sur le K sans les sens de second rang) fait foi et ses codes sont de rang 1 ; la passe 2 (la commande sur
     le K marqué) n'apporte que les codes absents de la passe 1 pour le même document, de rang 2. Le rang est celui de la passe, que le
     code ait une preuve acceptée ou non (sans preuve acceptée, il est hors_usage, règle 4).
@@ -8,12 +10,15 @@
 
     K1 et K2 sont les dossiers de sortie de oedipamaas/k/construire.pl des K des deux passes (--k2 si et seulement si --passe2) ;
     seul leur manifeste.pl est lu, comme des termes, sans charger K (version_de_k/6 de commun_k recalcule la version de K).
-    Sans --passe2, la sortie est la passe 1, chaque code de rang 1, avec versions.rangs.passe_2 = null.
+    Sans --passe2, la sortie est la passe 1, chaque code de rang 1, avec versions.rangs.passe_2 = null et second_rang
+    « non_calcule ». Avec --passe2, versions.second_rang vaut « calcule » sur chaque document qui reçoit son rang 2, et
+    « interrompu » sur ceux qui gardent les seuls codes de la passe 1 (documents_sans_rang_2).
 
     Aucun repli : chaque contrôle qui échoue est une erreur nommée fusion_rangs(Nom...) (code de sortie 1) et rien n'est écrit ;
     une erreur d'usage ou un fichier illisible donne le code 2 (un dossier de K sans manifeste.pl, ou au manifeste mal formé,
     est une erreur nommée, code 1 : aucun des termes exigés n'y est lu). Les contrôles :
-      - le manifeste de chaque passe déclare, une seule fois chacun, regle_pivot_dbnary(pivot_sens_a_sens_0_2), le
+      - le manifeste de chaque passe déclare, une seule fois chacun, regle_pivot_dbnary (une règle à deux rangs :
+        pivot_sens_a_sens_0_2 ou pivot_sens_a_sens_0_2_2 ; la même dans les deux passes, contrôlé avec les entrées), le
         pivot_rang_2 de sa passe (cache en passe 1, visible_marque en passe 2), empreinte_k, k_nomme, mode et usage ; versions.k de
         chaque ligne de la passe est la version de K recalculée de ces quatre derniers termes, comme la commande la calcule
         (Révision 7, G5) ;
@@ -25,12 +30,12 @@
         version_specification, k_nomme, empreinte_jugements, mode, usage, ressource, licence, regle_passage, regle_statut,
         regle_exhaustivite, regle_pivot_dbnary, index, obligation, historique_aucun et fichier, égaux comme ensembles de termes, sauf le fichier de la
         configuration (voir memes_entrees/2) ; sinon erreur entrees_de_k_differentes ;
-      - chaque ligne d'entrée est conforme au validateur, en protocole 1.7, raisonneur noyau-0.4, non déjà fusionnée ;
+      - chaque ligne d'entrée est conforme au validateur, en protocole 1.8, raisonneur noyau-0.4, non déjà fusionnée ;
       - une passe n'est pas vide ; un identifiant de document n'y est pas répété ; un seul K par passe ;
       - chaque passe, la passe 1 comprise sans seconde passe, a versions.k_rangs = "publies" (Révision 3, F1) ;
       - avec une passe 2, les deux K ont des versions (empreinte comprise) différentes et le même versions.k_mode (F1, F2) ;
       - les deux passes ont le même code, la même base et les mêmes réglages : protocole, raisonneur, qualification et versions hors
-        K (k, k_mode, k_rangs, langues) ; le commit n'est pas écrit dans la sortie : versions.moteur, noyau et regles (l'empreinte
+        K (k, k_mode, k_rangs, second_rang, langues) ; le commit n'est pas écrit dans la sortie : versions.moteur, noyau et regles (l'empreinte
         des sources exécutées) le remplacent ;
       - le même corpus : les mêmes identifiants de document, et, pour un document sans erreur des deux côtés, la même langue, le même
         genre, le même ancrage, le même mode strict, la même déclaration et la même figure ;
@@ -39,13 +44,15 @@
         preuves d'avant interruption ;
       - tout code ajouté de la passe 2 qui a une preuve acceptée y a usage.rang = 2 (sans
         preuve acceptée, la fusion écrit usage.rang = 2 et le rapport compte le code à part) ;
-      - chaque document fusionné est conforme au validateur 1.7.
+      - chaque ligne de la passe 1 a versions.second_rang « non_calcule », chaque ligne de la passe 2 « passage_unique »
+        (protocole 1.8), contrôlé après les autres contrôles des passes, pour que chacun garde son erreur propre ;
+      - chaque document fusionné est conforme au validateur 1.8.
     Un document interrompu (au sens décisionnel : interruption non nulle) ou en erreur dans l'une des passes garde les seuls codes
     de la passe 1 et figure au rapport (documents_sans_rang_2). Une nécessaire interrompue (complet_diagnostic) n'est pas une
     interruption : les codes ajoutés la portent. Deux comptes séparés (Révision 4, F3) : necessaires_interrompues reste celui de la
     passe 1 ; les codes ajoutés dont la nécessaire est interrompue sont comptés dans versions.rangs.necessaires_interrompues_rang_2 ;
     complet_diagnostic et interruption_diagnostique suivent la somme des deux.
-    Condition d'emploi (F4) : la passe 1 est le K de règle 0.2 sans les sens de second rang, la passe 2 le même K marqué. La
+    Condition d'emploi (F4) : la passe 1 est le K de règle 0.2 (ou 0.2.2) sans les sens de second rang, la passe 2 le même K marqué. La
     règle, le sort du rang 2 et les entrées sont contrôlés par les manifestes ; l'outil ne contrôle pas une différence de
     configuration qui ne lit aucun fichier et ne change aucun terme comparé (empreinte_configuration diffère nécessairement).
     Les empreintes ne sont pas une authentification : un manifeste réécrit avec son empreinte recalculée et des sorties accordées
@@ -142,9 +149,12 @@ manifeste_de(Passe, Dossier, m(Fichier, H, Version, Termes)) :-
     ( exists_file(Fichier) -> true ; erreur(manifeste_absent(Passe, Fichier)) ),
     catch(lire_fichier_k(Fichier, manifeste, Termes), error(k_lecture(_, _, Detail), _),
           erreur(manifeste_illisible(Passe, Fichier, Detail))),
-    attendu_du_manifeste(Passe, Regle, Rang2),
+    attendu_du_manifeste(Passe, Rang2),
     valeur_du_manifeste(Passe, Fichier, Termes, regle_pivot_dbnary, Regle0),
-    ( Regle0 == Regle -> true ; erreur(manifeste_inattendu(Passe, Fichier, regle_pivot_dbnary(Regle0), attendu(Regle))) ),
+    % une règle à deux rangs ; que ce soit la même dans les deux passes est contrôlé par memes_entrees/2
+    (   regle_a_deux_rangs(Regle0) -> true
+    ;   erreur(manifeste_inattendu(Passe, Fichier, regle_pivot_dbnary(Regle0), attendu(pivot_sens_a_sens_0_2)))
+    ),
     valeur_du_manifeste(Passe, Fichier, Termes, pivot_rang_2, Rang20),
     ( Rang20 == Rang2 -> true ; erreur(manifeste_inattendu(Passe, Fichier, pivot_rang_2(Rang20), attendu(Rang2))) ),
     valeur_du_manifeste(Passe, Fichier, Termes, empreinte_k, H),
@@ -155,8 +165,10 @@ manifeste_de(Passe, Dossier, m(Fichier, H, Version, Termes)) :-
     manifeste_de_son_empreinte(Passe, Fichier, Termes),
     version_de_k(NomK, H, Mode, Perimetre, Usage, V),
     format(string(Version), "~w", [V]).
-attendu_du_manifeste(passe_1, pivot_sens_a_sens_0_2, cache).
-attendu_du_manifeste(passe_2, pivot_sens_a_sens_0_2, visible_marque).
+attendu_du_manifeste(passe_1, cache).
+attendu_du_manifeste(passe_2, visible_marque).
+regle_a_deux_rangs(pivot_sens_a_sens_0_2).
+regle_a_deux_rangs(pivot_sens_a_sens_0_2_2).
 % Révision 8 : le manifeste est celui de sa propre empreinte, comme le chargeur l'exige
 manifeste_de_son_empreinte(Passe, Fichier, Termes) :-
     catch(connaissances_k:verifier_manifeste(Termes), error(k_lecture(_, manifeste, Detail), _),
@@ -267,18 +279,18 @@ ligne(Passe, N, S, L) :-
     ),
     valider_sortie(L, Es),
     ( Es = [E|_] -> erreur(ligne_non_conforme(Passe, N, E)) ; true ),
-    (   get_dict(protocole, L, "1.7"), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
+    (   get_dict(protocole, L, P), memberchk(P, ["1.8", "1.9"]), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
     ->  true
-    ;   erreur(ligne_hors_protocole_1_7_du_noyau(Passe, N))
+    ;   erreur(ligne_hors_protocole_1_8_du_noyau(Passe, N))
     ),
     ( get_dict(rangs, V, _) -> erreur(passe_deja_fusionnee(Passe, N)) ; true ).
 
 % ce que les contrôles entre les passes lisent d'une ligne
-resume(Pos, L, r{position: Pos, document: Id, hors_k: H, k: K, version: Version, filtree: Filtree, sans_erreur: SansErreur,
-                 entrees: Entrees, rang_2_visible: Non}) :-
+resume(Pos, L, r{position: Pos, document: Id, hors_k: H, k: K, version: Version, second_rang: Second, filtree: Filtree,
+                 sans_erreur: SansErreur, entrees: Entrees, rang_2_visible: Non}) :-
     get_dict(document, L, Id),
     hors_k(L, H), k_de(L, K),
-    get_dict(versions, L, V), get_dict(k, V, Version),
+    get_dict(versions, L, V), get_dict(k, V, Version), get_dict(second_rang, V, Second),
     ( get_dict(usages_filtres, L, _) -> Filtree = true ; Filtree = false ),
     ( get_dict(erreur, L, null) -> SansErreur = true ; SansErreur = false ),
     findall(Champ-X, ( member(Champ, [declarations, figure, lecture_genre, lecture_ancrage, lecture_strict, langues]),
@@ -324,12 +336,22 @@ controler(M1, L1s, M2, L2s) :-
         maplist(non_filtree(passe_1), L1s),
         maplist(non_filtree(passe_2), L2s),
         maplist(meme_document(L2s), L1s)
+    ),
+    % M3 (protocole 1.8), après les contrôles précédents : le mode que chaque passe déclare
+    maplist(second_rang_de_la_passe(passe_1, "non_calcule"), L1s),
+    ( L2s == aucune -> true ; maplist(second_rang_de_la_passe(passe_2, "passage_unique"), L2s) ).
+
+% la passe 1 est le mode opérationnel (K au pivot_rang_2 cache), la passe 2 un passage unique sur le K marqué
+second_rang_de_la_passe(Passe, Attendu, Resume) :-
+    get_dict(second_rang, Resume, S),
+    (   S == Attendu -> true
+    ;   get_dict(document, Resume, Id), erreur(second_rang_inattendu(Passe, Id, second_rang(S), attendu(Attendu)))
     ).
 
 % tout ce qui décrit le chemin hors K (la langue est par document : meme_document/2)
 hors_k(L, H) :-
     get_dict(versions, L, V0),
-    foldl(sans_cle, [k, k_mode, k_rangs, langues], V0, V),
+    foldl(sans_cle, [k, k_mode, k_rangs, second_rang, langues], V0, V),
     get_dict(qualification, L, Q), get_dict(protocole, L, P), get_dict(raisonneur, L, R),
     H = V.put(_{protocole: P, raisonneur: R, qualification: Q}).
 sans_cle(K, D0, D) :- ( del_dict(K, D0, _, D1) -> D = D1 ; D = D0 ).
@@ -447,7 +469,13 @@ fusionner_document(Rangs, I2, L1, L2, L, Sans) :-
         )
     ),
     get_dict(versions, L0, V),
-    L = L0.put(versions, V.put(rangs, Rangs.put(necessaires_interrompues_rang_2, K))).
+    % M3 : sans passe 2, « non_calcule » ; avec, « calcule » si le document reçoit son rang 2, « interrompu » s'il est au rapport
+    % (documents_sans_rang_2 : interrompu ou en erreur dans l'une des passes)
+    (   I2 == aucune -> Second = "non_calcule"
+    ;   Sans == [] -> Second = "calcule"
+    ;   Second = "interrompu"
+    ),
+    L = L0.put(versions, V.put(_{rangs: Rangs.put(necessaires_interrompues_rang_2, K), second_rang: Second})).
 
 % sans jumelle, la ligne est sans identifiant (document null : une ligne d'entrée illisible, en erreur)
 motifs(L1, L2, Ms) :-
@@ -492,7 +520,7 @@ diagnostic_du_fusionne(_, L1, L2, L) :-
     ),
     L = L1.put(_{complet_diagnostic: false, interruption_diagnostique: _{cause: Cause, necessaires_interrompues: N}}).
 
-% le document fusionné, tel que le relira un client, passe le validateur 1.7
+% le document fusionné, tel que le relira un client, passe le validateur 1.8
 controler_fusion(L) :-
     with_output_to(string(S), ( current_output(O), json_write_dict(O, L, [width(0)]) )),
     atom_json_dict(S, L1, []),

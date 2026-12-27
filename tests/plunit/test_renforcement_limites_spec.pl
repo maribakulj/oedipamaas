@@ -34,6 +34,7 @@
 :- use_module('../../oedipamaas/socle/protocole', []).
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/renforcement', []).
+:- use_module(familles_d_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(crypto)).
 :- use_module(library(lists)).
@@ -116,7 +117,12 @@ avec_etat(Lignes, Familles, But) :-
           retractall(codage:familles_justifiees(_)), forall(member(F, Fams0), assertz(codage:F)) )).
 
 % un cas : cas(Notation, StatutDuCode, StatutDeCompilation, RaisonsDeCompilation, Famille)
-ligne_de_cas(cas(N, _, CS, Rs, Fa), requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, CS, Rs, Fa)).
+% protocole 1.9 : la famille est la signature exacte, type du libellé compris : f est un libellé « classe » (approuvé), g la même formule
+% sous un libellé « scene » (autre famille, non approuvée)
+type_de_la_famille(f, classe).
+type_de_la_famille(g, scene).
+ligne_de_cas(cas(N, _, CS, Rs, Fa), requete_compilee(N, fr, Ty, requete(N, type(v(x), a)), aucune, CS, Rs, Famille)) :-
+    type_de_la_famille(Fa, Ty), familles_d_essai:famille_de_l_index(Ty, type(v(x), a), Famille).
 code_de_cas(cas(N, St, _, _, _), code(N, St, Det, annexe(complet, etablie)), Vds) :- detail_l(St, N, Det, Vds).
 
 % sortie_de(+Module, +Cas, -Js) : la sortie JSON du module de traduction (sortie_noyau, ou la référence figée 1.1) ; la famille f est justifiée, g non
@@ -124,7 +130,8 @@ sortie_de(Mod, Cas, Js) :-
     maplist(ligne_de_cas, Cas, Lignes),
     findall(C-V, ( member(Ca, Cas), code_de_cas(Ca, C, V) ), CVs), pairs_keys_values(CVs, Codes, Vss), append(Vss, Vds),
     kc(KC),
-    avec_etat(Lignes, [f],
+    familles_d_essai:entree_de_politique(classe, requete(n, type(v(x), a)), fr, Entree),
+    avec_etat(Lignes, [Entree],
               call(Mod:codes_vers_json, fr, reglage(300000, 30000, [], Vds), Codes, KC, sortie(Js, _, _, _))).
 sortie_un(Mod, St, CS, Rs, Fa, J) :- sortie_de(Mod, [cas(n_1, St, CS, Rs, Fa)], [J]).
 sortie_un(St, CS, Rs, Fa, J) :- sortie_un(sortie_noyau, St, CS, Rs, Fa, J).
@@ -384,7 +391,10 @@ controler_ref(F) :-
     ;   throw(error(domain_error(empreinte_attendue(Attendue), H), context(controler_ref/1, 'référence 1.1 figée altérée')))
     ).
 
+% la copie figée appelle codage:famille_justifiee/1 (la famille de l'index), qui n'existe plus depuis la 1.9 : un adaptateur explicite la
+% pose (familles_d_essai.pl) ; le fichier figé et son empreinte sont inchangés
 charger_ref :-
+    familles_d_essai:adaptateur_des_copies_figees,
     (   ref_chargee -> true
     ;   controler_ref(F), dossier_des_tests(D),
         read_file_to_string(F, S0, [encoding(utf8)]),

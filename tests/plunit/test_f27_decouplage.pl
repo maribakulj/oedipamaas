@@ -38,6 +38,7 @@
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/protocole', []).
+:- use_module(familles_d_essai, []).
 :- use_module('../../oedipamaas/socle/requetes', []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -63,7 +64,7 @@
 % le K de test, une famille justifiée le temps d'un but (un code établi n'est établi que si sa famille l'est : codage.pl, I3)
 :- meta_predicate avec_fj(0).
 avec_fj(Goal) :-
-    setup_call_cleanup(asserta(codage:familles_justifiees([f])), once(Goal), retractall(codage:familles_justifiees(_))).
+    setup_call_cleanup(familles_d_essai:approuver_les_requetes, once(Goal), retractall(codage:familles_justifiees(_))).
 
 % un champ d'un dict, par un chemin ; échoue si le champ est absent (jamais de valeur par défaut)
 val(D, [], D) :- !.
@@ -1169,11 +1170,11 @@ doc_13_diagnostic_interrompu_valide(D) :- doc_13_diagnostic_interrompu(D), valid
 
 :- begin_tests(protocole_1_3).
 
-test(la_version_ecrite_est_la_1_7_et_la_1_3_reste_connue) :-          % deux rangs : la commande écrit la 1.7 ; la 1.3 reste une version connue
-    protocole:version_protocole(V), assertion(V == "1.7"),
-    protocole:versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]).
+test(la_version_ecrite_est_la_1_9_et_la_1_3_reste_connue) :-          % la commande écrit la 1.9 ; la 1.3 reste une version connue
+    protocole:version_protocole(V), assertion(V == "1.9"),
+    protocole:versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 test(le_document_1_3_conforme_est_accepte) :- doc_13(D), valide(D, Es), assertion(Es == []).
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.8", "2.0", "1.12", "1", "1.3.0"]))]) :-
+test(une_version_inconnue_est_refusee, [forall(member(V, ["2.0", "1.12", "1", "1.3.0"]))]) :-
     doc_13_valide(D0), maj([protocole], V, D0, D), valide(D, Es), nomme_oui(Es, protocole, R), assertion(V-R == V-oui).
 
 % --- les champs exigés ---

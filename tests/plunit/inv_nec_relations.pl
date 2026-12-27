@@ -45,6 +45,7 @@
 :- use_module('../../oedipamaas/socle/protocole', []).
 :- use_module('../../oedipamaas/socle/requetes', []).
 :- use_module('../../oedipamaas/socle/assertions', []).
+:- use_module(familles_d_essai, []).
 :- use_module(adaptation_04, [k04/3]).
 :- use_module(connaissances_essai, []).
 :- use_module(connaissances_gen, []).
@@ -116,7 +117,9 @@ ecrire_graine(Qui) :-
 % ================================================================================================================================
 
 % ligne(+N, +Langue, +Fs, +Fn, +Statut, -Ligne) : Fs, Fn : une formule (la requête porte l'identifiant N) ou `aucune`
-ligne(N, L, Fs, Fn, St, rc(N, L, classe, Qs, Qn, St, [], f)) :- requete_de(N, Fs, Qs), requete_de(N, Fn, Qn).
+% la famille de la ligne (8e argument) est celle que l'index porte pour sa suffisante (protocole 1.9 : la règle de statut y lit le type)
+ligne(N, L, Fs, Fn, St, rc(N, L, classe, Qs, Qn, St, [], Famille)) :-
+    requete_de(N, Fs, Qs), requete_de(N, Fn, Qn), familles_d_essai:famille_de_l_index(classe, Qs, Famille).
 requete_de(_, aucune, aucune) :- !.
 requete_de(N, F, requete(N, F)).
 
