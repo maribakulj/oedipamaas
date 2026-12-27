@@ -61,27 +61,23 @@ inventaire(focalisation,   [seulement, uniquement, only, just, merely]).
 inventaire(correction,     [mais, but]).
 inventaire(negation_composee, [longer]).
 inventaire(adverbe_de_lieu, ['derrière', devant, 'près', loin, behind, beside, near, far]).
-% 1.5, classes sorties du code du moteur
-inventaire(partitif,       [de, 'd\'']).
-inventaire(auxiliaire_du_temps, [avoir, have]).
 
 % § 2 et § 3 : les classes grammaticales (non déclarées closes) ; les autres classes sont les classes ouvertes
 classe_de_grammaire(negation_det). classe_de_grammaire(negation_case). classe_de_grammaire(negation_cc).
 classe_de_grammaire(negation_adv). classe_de_grammaire(alternative_cc). classe_de_grammaire(negation_nominale).
 classe_de_grammaire(copule). classe_de_grammaire(focalisation). classe_de_grammaire(correction).
 classe_de_grammaire(negation_composee). classe_de_grammaire(adverbe_de_lieu).
-classe_de_grammaire(partitif). classe_de_grammaire(auxiliaire_du_temps).
 
 % la langue de chaque mot (§ 3, « chaque entrée reçoit sa langue ») ; partages : les graphies des deux langues
 mots_de_langue(fr, [aucun, aucune, nul, nulle, sans, ni, pas, jamais, point, plus, nullement, absente, disparu, disparue,
                     manquant, manquante, 'présent', 'représenter', figurer, montrer, 'apparaître', voir, 'représenté',
                     'peut-être', possiblement, probablement, vraisemblablement, apparemment, traditionnellement,
                     autrefois, anciennement, jadis, pouvoir, sembler, 'paraître', dire, ou, exister,
-                    'être', seulement, uniquement, mais, 'derrière', devant, 'près', loin, de, 'd\'', avoir]).
+                    'être', seulement, uniquement, mais, 'derrière', devant, 'près', loin]).
 mots_de_langue(en, [no, neither, without, nor, not, never, missing, present, represent, show, depict, appear, see,
                     depicted, shown, perhaps, possibly, maybe, probably, likely, apparently, traditionally, formerly,
                     previously, may, might, could, can, seem, call, or, exist,
-                    be, only, just, merely, but, longer, behind, beside, near, far, have]).
+                    be, only, just, merely, but, longer, behind, beside, near, far]).
 mots_partages([absent, invisible, visible]).
 
 % les entrées attendues de chaque classe de la ressource : Forme-Valeur (§ 3 : « oui » hors de la modalité)
@@ -256,8 +252,7 @@ fautes(Cs, Fs) :- tous_les_mots(Mots), findall(C-Ms, ( member(C, Cs), faute(C, M
 % spatiaux) : on ne les cherche que dans les neuf prédicats
 mots_d_autres_listes([montrer, show, 'représenter', figurer, voir, see, 'apparaître', appear, depict, represent, point,
                       present, visible,
-                      'derrière', devant, 'près', behind, beside, near,               % lieu_case/1
-                      de, 'd\'', avoir, have]).              % la lecture de base (D8, R-ANT, noms joints), hors de la portée
+                      'derrière', devant, 'près', behind, beside, near]).              % lieu_case/1
 
 :- begin_tests(lexique_hors_du_moteur).
 
@@ -275,11 +270,6 @@ test(aucun_mot_dans_les_clauses_d_acces) :-
 test(aucun_mot_ailleurs_dans_le_fichier) :-
     clauses_du_lecteur(Cs), tous_les_mots(Tous), mots_d_autres_listes(Autres), subtract(Tous, Autres, Mots),
     mots_dans(Cs, Mots, Restants), assertion(Restants == []).
-% 1.5 : les deux règles de la portée lisent les classes partitif et auxiliaire_du_temps, sans liste écrite
-test(portee_sans_liste_de_mots, [forall(member(N/A, [partitif_nie/2, ni_modal_ni_dependant/2]))]) :-
-    clauses_du_lecteur(Cs),
-    findall(C, ( member(C, Cs), tete_de(C, H), callable(H), functor(H, N, A) ), Ns), assertion(Ns \== []),
-    mots_dans(Ns, [de, 'd\'', avoir, have], Restants), assertion(Restants == []).
 % § 3 : la liste de nie_jeton/4 a quitté le moteur
 test(nie_jeton_sans_liste_de_mots) :-
     clauses_du_lecteur(Cs),
