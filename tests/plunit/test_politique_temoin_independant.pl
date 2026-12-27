@@ -184,7 +184,10 @@ renommer(F, G) :-
 % § 16.1 : la partition porte aussi sur la branche relationnelle(P, r(Nombre, Tete, Tetes, Ks), X, Atomes) : ses atomes, Tete, chaque
 % élément de Tetes (un mot : même image que Tete ou qu'un atome qui porte ce mot) et Ks (l'ensemble de variantes, partagé avec l'atome
 % nom de la notation). Nombre, les marques et les variables restent. Les mots d'un en-tête sont des atomes : pas de concept entier.
-% L'image mot à mot des éléments de Tetes garde la partition, que Tetes se lise élément par élément ou comme un seul ensemble.
+% L'image mot à mot des éléments de Tetes garde la partition quand Tetes se lit élément par élément. Lu comme un seul ensemble (la
+% lecture du code, limite ouverte du § 16.1), elle ne la garde pas toujours : si Tetes égale, comme ensemble, les clés d'un nom (Ks ou
+% nom/2), Tetes va sur des mots et le nom sur un ensemble neuf, et la signature du code change : une fausse alarme du témoin, non une
+% fausse acceptation. Le générateur ne produit pas ce cas (lemmes et clés disjoints).
 remplacer_mots(F, G) :-
     findall(C, contenu_de(F, C), Cs0), sort(Cs0, Cs),
     random_permutation([chien, cheval, 'saint georges', 'épée', 1000, w, v1, w1, w2], Reserve0),
