@@ -330,7 +330,12 @@ le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une n�
 
 ## 4. Le protocole 1.2
 
-**Version 1.8 (les deux modes, 26/12).** La commande écrit `"protocole": "1.8"`. La forme est celle de la 1.7 plus
+**Version 1.9 (la politique d'approbation et le témoin, 26/12).** La commande écrit `"protocole": "1.9"` : la 1.8 et `versions.politique`,
+les champs `temoins`, `type_preuve` et `sans_lien_lexical` de chaque preuve et `usage.sans_lien_lexical` (détail :
+`docs/INTEGRATION_NOYAU.md`, « Protocole 1.9 »). La règle des usages ne change pas. La fusion accepte des passes 1.8 ou 1.9 (le même
+protocole pour les deux). L'entrée accepte `protocole` de « 1.0 » à « 1.9 ».
+
+**Version 1.8 (les deux modes, 26/12).** La commande écrivait `"protocole": "1.8"`. La forme est celle de la 1.7 plus
 `versions.second_rang`, obligatoire sur chaque ligne (les lignes en erreur et la référence historique comprises) et au
 manifeste : `"non_calcule"`, `"passage_unique"`, `"sans_objet"`, `"calcule"` ou `"interrompu"` (§ 3 bis). Le validateur contrôle
 en 1.8, en plus des règles de la 1.7 : `"calcule"` ou `"interrompu"` si et seulement si `versions.rangs` est présent avec

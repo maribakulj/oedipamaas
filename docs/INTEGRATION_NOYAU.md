@@ -783,6 +783,44 @@ règle 0.2 et au `pivot_rang_2(cache)` ou sans ce terme), `"passage_unique"` (r�
 manifeste, ou pas de K compilé) ; avec une passe 2, la fusion écrit `"calcule"`, ou `"interrompu"` pour un document resté sans rang 2. La valeur
 est lue dans le manifeste du K chargé. La 1.0 à la 1.7 restent valides, chacune avec sa forme, et les neuf
 versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploitabilité ne change, et aucun code n'est retiré.
+(La commande écrit la 1.9, ci-dessous.)
+
+**Protocole 1.9 : la politique d'approbation et le témoin de chaque preuve (26/12 ; `docs/CHEMIN_COMPLET_2612.md`, § 3, I-3 et I-5).** La
+commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste. À la forme de la 1.8 s'ajoutent, obligatoires :
+
+- `versions.politique` (lignes et manifeste) : `{identifiant, empreinte, familles: [{signature, langue, empreinte}]}` ; `null` pour la
+  référence historique. Les familles sont les entrées `famille_justifiee(Signature, Langue)` de `codage:familles_justifiees/1`, triées
+  et sans doublon ; une entrée d'une autre forme (dont l'ancienne, `Type/NA/Formes`) est une erreur, de même qu'une chaîne `Signature`
+  qui n'est pas une signature canonique (elle ne se relit pas en un terme `signature(Type, Formule)` que `signature/3` réécrirait à
+  l'identique : elle n'approuverait jamais rien). `empreinte` : `sha256:` de la forme écrite par `write_canonical` de cette liste triée ;
+  celle de chaque famille, `sha256:` de la forme écrite par `write_canonical` du couple `(Signature, Langue)` (exemple :
+  `','("signature(classe,type(v1,w))",en)`), pour qu'un tiers la recalcule et que deux approbations de langues différentes aient deux
+  empreintes. La langue d'une entrée est un atome quelconque (le moteur n'a pas de liste close) ; une autre forme de terme est une
+  erreur. `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Le validateur
+  recalcule l'identifiant et les empreintes à partir de la liste et refuse une politique dont ils ne dérivent pas, ou dont la liste n'est
+  pas triée. Aucune famille n'est approuvée à ce jour.
+- **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante :
+  le type du libellé, l'arbre des `et`/`ou`, les atomes et le partage des variables (renommées `v1`, `v2`… dans une forme canonique)
+  sont gardés. La liste de variantes d'un nom est un seul emplacement de mots, `w`, quelle que soit sa longueur.
+  Une famille n'est approuvée que dans la langue de la requête ; la règle du statut (`etabli`) et
+  `qualification.famille_justifiee` lisent la signature exacte.
+- par preuve, `temoins` : un objet par jugement de la preuve (les atomes de la requête satisfaits, contraintes comprises) :
+  `atome` (écrit), `referent` (null pour une contrainte), `assertion` (le fait du graphe qui l'appuie), `champ` (`"description"` ou
+  `"texte"`), `debut` et `fin` (positions en caractères dans la valeur reçue du champ, fin exclue), `mot` (le texte du passage que le
+  graphe porte : pour un rôle ou une relation, ce passage est celui de l'événement ou du terme lié, non le mot de la préposition),
+  `portee` (`{negation, modalite, citation, mention}`, d'après `polarite`, `modalite`, `enonciateur` et `portee` de l'assertion ; un
+  rôle prend celle de son événement ; `null` sans portée dans le graphe), `type_appui` (`mot_egal`, `chemin_de_sens`, `couverture`,
+  `designation`, `alias`, `egalite`, `contrainte`), et `raison` / `raison_type`, qui disent pourquoi les décalages ou le type sont
+  `null`. Une contrainte (`distincts`, `meme`, `nombre`) a le type `contrainte`, des décalages `null` et leur raison. `mot_egal` : un seul nœud,
+  mêmes langues, mot égal (la classe `mot_egal_type`), que le lien soit un chemin ou une couverture ; `alias` : une chaîne de
+  désignation de deux individus ou plus.
+- par preuve, `type_preuve` (le type commun des témoins qui ne sont pas des contraintes, sinon `"mixte"`) et `sans_lien_lexical` (aucun chemin ni couverture, donc aucun
+  témoin `mot_egal`, `chemin_de_sens` ou `couverture`) ;
+- par code, `usage.sans_lien_lexical` : vrai si toutes les preuves acceptées qui donnent la classe `appui_lexical` du code sont sans lien
+  lexical, faux sinon, `null` sans preuve acceptée.
+
+La 1.0 à la 1.8 restent valides, chacune avec sa forme. Aucun statut, classe, preuve, hypothèse ni exploitabilité ne change, et aucun code
+n'est retiré.
 
 ## 4. Les dépendances par catégorie
 

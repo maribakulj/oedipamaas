@@ -31,6 +31,7 @@
 :- use_module('../../oedipamaas/socle/protocole', []).
 :- use_module('../../oedipamaas/socle/requetes', []).
 :- use_module(inv_nec_relations).
+:- use_module(familles_d_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -281,7 +282,7 @@ controle(a9, Vs) :-
            ), Vs).
 
 avec_familles_justifiees(Goal) :-
-    setup_call_cleanup(asserta(codage:familles_justifiees([f])), once(Goal), retractall(codage:familles_justifiees(_))).
+    setup_call_cleanup(familles_d_essai:approuver_les_requetes, once(Goal), retractall(codage:familles_justifiees(_))).
 
 :- begin_tests(cas_fixes, [setup(sauver_index), cleanup(retablir_index)]).
 
@@ -687,7 +688,7 @@ test(limite_l_index_du_processus_est_retabli) :-
 test(variantes_de_l_index) :-
     ligne(a, essai, type(v(x), homme), type(v(y), lion), compilee, La), ligne(b, essai, type(v(x), femme), aucune, partielle, Lb),
     sans_qn([La, Lb], S), assertion(S = [rc(a, _, _, _, aucune, _, _, _), rc(b, _, _, _, aucune, _, _, _)]),
-    avec_qn_de(b, type(v(z), chat), [La, Lb], V), assertion(V = [La, rc(b, essai, classe, _, requete(b, type(v(z), chat)), partielle, [], f)]),
+    avec_qn_de(b, type(v(z), chat), [La, Lb], V), assertion(V = [La, rc(b, essai, classe, _, requete(b, type(v(z), chat)), partielle, [], classe/1/[[type]])]),
     avec_qn_de(a, aucune, [La, Lb], W), assertion(W = [rc(a, _, _, _, aucune, _, _, _), Lb]).
 
 % tuee/2 : un mutant est tué par une violation, ou par une exception ; il survit si l'oracle ne voit rien

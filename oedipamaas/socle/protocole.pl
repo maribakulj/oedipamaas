@@ -1,8 +1,11 @@
-/*  Le protocole JSON/JSONL, versions 1.0 à 1.8 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0 à 1.9 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Neuf versions. La 1.8 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.8 (les deux modes,
+    Dix versions. La 1.9 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.9 (la politique
+    d'approbation et les témoins ; docs/INTEGRATION_NOYAU.md, « Protocole 1.9 ») est la 1.8 plus `versions.politique` (obligatoire :
+    {identifiant, empreinte, familles : [{signature, langue, empreinte}]} ; null pour la baseline), par preuve `temoins`,
+    `type_preuve` et `sans_lien_lexical`, et par code `usage.sans_lien_lexical`. La 1.8 (les deux modes,
     26/12 ; docs/USAGES_SORTIE.md, § 3 bis) est la 1.7 plus `versions.second_rang`, obligatoire : « non_calcule » (K à la règle
     du pivot 0.2 et au pivot_rang_2 cache ou absent), « passage_unique » (règle 0.2 et visible_marque), « sans_objet » (autre
     règle, pas de terme de règle au manifeste, ou pas de K), « calcule » (document fusionné avec une passe 2 qui a reçu son rang 2), « interrompu »
@@ -79,6 +82,7 @@
                        lire_entree/3,
                        valider_sortie/2,
                        valider_manifeste/2,
+                       identite_de_politique/4,
                        statuts_noyau/1,
                        statuts_compilation/1,
                        raisonneurs/1,
@@ -103,10 +107,11 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(crypto)).
 
 % la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
-version_protocole("1.8").
-versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
+version_protocole("1.9").
+versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 
 % les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
 % à la pire
@@ -137,6 +142,7 @@ raisonneurs_de("1.5", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.6", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.7", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.8", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.9", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -172,7 +178,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\" ou \"1.8\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\" ou \"1.9\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -344,25 +350,27 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\" ou \"1.8\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\" ou \"1.9\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
 % les ajouts de la 1.1 valent aussi pour la 1.2 et la 1.3 (version mineure) ; ceux de la 1.2 (les usages) valent aussi pour la 1.3
-depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
-depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 % ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) valent aussi pour la 1.4
-depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
+depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 % ceux de la 1.4 (le titre comme déclaration : F-37) valent aussi pour la 1.5 et la 1.6
-depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6", "1.7", "1.8"]).
+depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 % ceux de la 1.5 (le genre et le mode strict de la lecture, la liste M du récit rapporté : D0-b, D-r) valent aussi pour la 1.6, la 1.7 et la 1.8
-depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6", "1.7", "1.8"]).
+depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6", "1.7", "1.8", "1.9"]).
 % celui de la 1.6 (étape 0 de la V1 : la règle de cohérence sur appui_lexical_direct) vaut aussi pour la 1.7 et la 1.8
-depuis_1_6(D) :- version_du(D, V), memberchk(V, ["1.6", "1.7", "1.8"]).
+depuis_1_6(D) :- version_du(D, V), memberchk(V, ["1.6", "1.7", "1.8", "1.9"]).
 % ceux de la 1.7 (les propositions en deux rangs) valent aussi pour la 1.8
-depuis_1_7(D) :- version_du(D, V), memberchk(V, ["1.7", "1.8"]).
-% celui de la 1.8 (les deux modes : versions.second_rang)
-depuis_1_8(D) :- version_du(D, "1.8").
+depuis_1_7(D) :- version_du(D, V), memberchk(V, ["1.7", "1.8", "1.9"]).
+% celui de la 1.8 (les deux modes : versions.second_rang) vaut aussi pour la 1.9
+depuis_1_8(D) :- version_du(D, V), memberchk(V, ["1.8", "1.9"]).
+% ceux de la 1.9 (versions.politique, les témoins)
+depuis_1_9(D) :- version_du(D, "1.9").
 % un document ou un manifeste du noyau (noyau-0.4) en 1.5 et suivantes
 noyau_1_5(D) :- depuis_1_5(D), is_dict(D), get_dict(raisonneur, D, "noyau-0.4").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
@@ -406,7 +414,8 @@ c_qualification(D, Ch, X, E) :-
 
 % 1.1 : versions.k_mode et versions.langues s'ajoutent (le K choisi et son mode ; la langue du texte et celle des requêtes)
 c_versions(D, Ch, V, E) :-
-    ( depuis_1_8(D) -> Rangs = [k_rangs, second_rang] ; depuis_1_7(D) -> Rangs = [k_rangs] ; Rangs = [] ),
+    ( depuis_1_9(D) -> Rangs = [k_rangs, second_rang, politique] ; depuis_1_8(D) -> Rangs = [k_rangs, second_rang]
+    ; depuis_1_7(D) -> Rangs = [k_rangs] ; Rangs = [] ),
     ( depuis_1_7(D) -> Fusion = [rangs] ; Fusion = [] ),
     (   noyau_1_5(D)
     ->  objet(Ch, V, [moteur, noyau, regles, base, k, analyseur, reglages, k_mode, langues, marqueurs_recit|Rangs], [preference|Fusion], E)
@@ -423,6 +432,7 @@ c_versions(D, Ch, V, E) :- depuis_1_7(D), enfant(Ch, V, k_rangs, c_k_rangs(D), E
 c_versions(D, Ch, V, E) :- depuis_1_7(D), noyau_1_5(D), enfant(Ch, V, rangs, c_rangs_fusionnes, E).
 c_versions(D, Ch, V, E) :- depuis_1_8(D), enfant(Ch, V, second_rang, c_second_rang, E).
 c_versions(D, Ch, V, E) :- depuis_1_8(D), coherence_second_rang(Ch, V, E).
+c_versions(D, Ch, V, E) :- depuis_1_9(D), enfant(Ch, V, politique, c_politique(D), E).
 c_versions(D, Ch, V, E) :- depuis_1_1(D), enfant(Ch, V, langues, c_langues(D), E).
 % depuis 1.1 (1.1 et 1.2) : versions.preference (facultatif ; docs/POLITIQUE_PREFERENCE.md, § 5) : la politique de préférence entre preuves admissibles du lot
 % (le noyau ; absent de la baseline et d'une ligne qui ne la dit pas), sa version, et son index (null sans index)
@@ -473,6 +483,65 @@ coherence_second_rang(Ch, V, E) :-
     ->  Motif = "un document fusionné sans passe 2 a second_rang « non_calcule »"
     ),
     sous(Ch, second_rang, P), err(P, Motif, E).
+
+% identite_de_politique(+Entrees, -Identifiant, -Empreinte, -EmpreintesDesFamilles) (I-3, 1.9) : Entrees, la liste triée et sans doublon
+% des famille_justifiee(Signature, Langue) (Signature chaîne, Langue atome). Empreinte : « sha256: » de la forme écrite par
+% write_canonical de cette liste (la liste vide comprise) ; celle d'une famille, de la forme écrite par write_canonical du couple
+% (Signature, Langue), qu'un tiers peut recalculer (spécification v0.2.1). Identifiant : « aucune » pour la liste vide, sinon
+% « familles- » et les douze premiers chiffres de l'empreinte. La commande (sortie_noyau) et le validateur emploient ce prédicat.
+identite_de_politique(Entrees, Identifiant, Empreinte, Empreintes) :-
+    must_be(list, Entrees),
+    must_be(ground, Entrees),
+    empreinte_ecrite(Entrees, Empreinte),
+    maplist(empreinte_de_famille, Entrees, Empreintes),
+    identifiant_de_politique(Entrees, Empreinte, Identifiant).
+empreinte_de_famille(famille_justifiee(Sig, LQ), H) :- empreinte_ecrite((Sig, LQ), H).
+empreinte_ecrite(Terme, Empreinte) :-
+    with_output_to(string(S), write_canonical(Terme)),
+    crypto_data_hash(S, H, [algorithm(sha256), encoding(utf8)]),
+    string_concat("sha256:", H, Empreinte).
+identifiant_de_politique([], _, "aucune") :- !.
+identifiant_de_politique([_|_], H, Id) :-
+    sub_string(H, 7, 12, _, Court),
+    string_concat("familles-", Court, Id).
+
+% 1.9 (I-3) : versions.politique : la politique d'approbation des familles : {identifiant, empreinte, familles} ; null avec la baseline
+% (elle n'a pas de familles). Obligatoire pour le noyau, ligne en erreur comprise. L'identifiant et les empreintes sont recalculés à
+% partir de la liste : une politique dont ils ne dérivent pas est refusée.
+c_politique(D, Ch, X, E) :-
+    (   get_dict(raisonneur, D, "historique-t1t2") -> X \== null, err(Ch, "la baseline n'a pas de politique : null attendu", E)
+    ;   objet(Ch, X, [identifiant, empreinte, familles], [], E)
+    ;   enfant(Ch, X, identifiant, t_chaine, E)
+    ;   enfant(Ch, X, empreinte, t_sha256, E)
+    ;   enfant(Ch, X, familles, t_liste(c_famille), E)
+    ;   identite_de_la_politique_lue(Ch, X, E)
+    ).
+% une famille mal formée (déjà dite ci-dessus) interdit le recalcul : l'erreur de forme suffit à refuser le document
+identite_de_la_politique_lue(Ch, X, E) :-
+    noeud(X, familles, Fs), is_list(Fs), maplist(entree_de_famille_lue, Fs, Es),
+    identite_de_politique(Es, Id, H, Hs),
+    (   sort(Es, Triees), Triees \== Es,
+        sous(Ch, familles, C), err(C, "familles triées (signature, puis langue) et sans doublon attendues : la liste que l'empreinte décrit", E)
+    ;   noeud(X, identifiant, Id0), Id0 \== Id,
+        sous(Ch, identifiant, C), format(string(M), "identifiant ~s attendu d'après la liste des familles", [Id]), err(C, M, E)
+    ;   noeud(X, empreinte, H0), H0 \== H,
+        sous(Ch, empreinte, C), format(string(M), "empreinte ~s attendue d'après la liste des familles", [H]), err(C, M, E)
+    ;   nth1(N, Fs, F), nth1(N, Hs, HF), noeud(F, empreinte, HF0), HF0 \== HF,
+        sous(Ch, familles, C0), sous(C0, N, C1), sous(C1, empreinte, C),
+        format(string(M), "empreinte ~s attendue d'après la signature et la langue", [HF]), err(C, M, E)
+    ).
+entree_de_famille_lue(F, famille_justifiee(Sig, LQ)) :-
+    noeud(F, signature, Sig), string(Sig), noeud(F, langue, L), string(L), atom_string(LQ, L).
+c_famille(Ch, X, E) :-
+    (   objet(Ch, X, [signature, langue, empreinte], [], E)
+    ;   enfant(Ch, X, signature, t_chaine, E)
+    ;   enfant(Ch, X, langue, t_chaine, E)
+    ;   enfant(Ch, X, empreinte, t_sha256, E)
+    ).
+t_sha256(Ch, X, E) :-
+    \+ ( string(X), string_concat("sha256:", H, X), string_length(H, 64), string_codes(H, Cs),
+          forall(member(C, Cs), code_type(C, xdigit(_))) ),
+    err(Ch, "empreinte « sha256:HEX » attendue (64 chiffres)", E).
 
 % 1.7 : versions.rangs (la fusion des deux passes) : {passe_1, passe_2, necessaires_interrompues_rang_2} : la version de K de chaque
 % passe (passe_2 null sans passe 2), et le second compte des nécessaires interrompues (obligatoire : F5)
@@ -722,7 +791,10 @@ c_necessaire_etat(Ch, X, E) :- etats_de_la_necessaire(Vs), t_vocabulaire_chaines
 c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
 c_preuve(D, Ch, P, E) :-
-    (   depuis_1_7(D)
+    (   depuis_1_9(D)
+    ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang,
+                      temoins, type_preuve, sans_lien_lexical], [], E)
+    ;   depuis_1_7(D)
     ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang], [], E)
     ;   depuis_1_2(D)
     ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical], [], E)
@@ -730,6 +802,10 @@ c_preuve(D, Ch, P, E) :-
     ).
 c_preuve(D, Ch, P, E) :- depuis_1_2(D), enfant(Ch, P, appui_lexical, c_classe_de_preuve, E).
 c_preuve(D, Ch, P, E) :- depuis_1_7(D), enfant(Ch, P, rang, c_rang, E).
+c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, temoins, t_liste(c_temoin), E).
+c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, type_preuve, nul_ou(c_type_de_preuve), E).
+c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, sans_lien_lexical, t_bool, E).
+c_preuve(D, Ch, P, E) :- depuis_1_9(D), coherence_temoins(Ch, P, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
@@ -755,6 +831,57 @@ c_preuve(_, Ch, P, E) :-
     noeud(P, certification, Ce), noeud(Ce, negative, true),
     sous(Ch, 'certification/negative', C),
     err(C, "une réfutation va dans ecartes, jamais dans les preuves d'un code (L6)", E).
+% 1.9 : un témoin : ce que la preuve cite, ou null avec sa raison ; champ, debut, fin et mot vont ensemble (raison si et seulement s'ils
+% sont null) ; raison_type si et seulement si type_appui est null
+types_d_appui(["mot_egal", "chemin_de_sens", "couverture", "designation", "alias", "egalite"]).
+% « contrainte » est un type d'appui d'un témoin, jamais un type de preuve
+types_d_appui_d_un_temoin(["contrainte"|Ts]) :- types_d_appui(Ts).
+c_type_de_preuve(Ch, X, E) :- types_d_appui(Ts), t_vocabulaire_chaines(["mixte"|Ts], Ch, X, E).
+c_temoin(Ch, X, E) :-
+    (   objet(Ch, X, [atome, referent, assertion, champ, debut, fin, mot, portee, type_appui, raison, raison_type], [], E)
+    ;   enfant(Ch, X, atome, t_chaine, E)
+    ;   member(K, [referent, assertion, mot, raison, raison_type]), enfant(Ch, X, K, nul_ou(t_chaine), E)
+    ;   enfant(Ch, X, champ, nul_ou(t_vocabulaire_chaines(["description", "texte"])), E)
+    ;   member(K, [debut, fin]), enfant(Ch, X, K, nul_ou(entier_positif_ou_nul), E)
+    ;   enfant(Ch, X, portee, nul_ou(c_portee_du_temoin), E)
+    ;   types_d_appui_d_un_temoin(Ts), enfant(Ch, X, type_appui, nul_ou(t_vocabulaire_chaines(Ts)), E)
+    ;   coherence_temoin(Ch, X, E)
+    ).
+coherence_temoin(Ch, X, E) :-
+    is_dict(X), get_dict(champ, X, C), get_dict(debut, X, D), get_dict(fin, X, F), get_dict(mot, X, M), get_dict(raison, X, R),
+    get_dict(type_appui, X, T), get_dict(raison_type, X, RT),
+    (   \+ ( C == null, D == null, F == null, M == null ; C \== null, D \== null, F \== null, M \== null )
+    ->  Motif = "champ, debut, fin et mot sont tous null ou aucun"
+    ;   C == null, R == null -> Motif = "des décalages null portent leur raison"
+    ;   C \== null, R \== null -> Motif = "raison : seulement quand les décalages sont null"
+    ;   integer(D), integer(F), D >= F -> Motif = "debut < fin attendu"
+    ;   T == null, RT == null -> Motif = "un type d'appui null porte sa raison (raison_type)"
+    ;   T \== null, RT \== null -> Motif = "raison_type : seulement quand type_appui est null"
+    ;   T == "contrainte", C \== null -> Motif = "une contrainte n'a pas de passage : décalages null"
+    ),
+    err(Ch, Motif, E).
+c_portee_du_temoin(Ch, X, E) :-
+    (   objet(Ch, X, [negation, modalite, citation, mention], [], E)
+    ;   enfant(Ch, X, negation, nul_ou(t_bool), E)
+    ;   member(K, [modalite, citation, mention]), enfant(Ch, X, K, nul_ou(t_chaine), E)
+    ).
+% type_preuve et sans_lien_lexical se lisent dans les témoins : le type commun des appuis qui ne sont pas des contraintes, sinon « mixte »
+% (null sans un tel appui) ; sans lien lexical si aucun témoin n'est mot_egal, chemin_de_sens ou couverture (les seuls types d'un chemin
+% ou d'une couverture)
+coherence_temoins(Ch, P, E) :-
+    noeud(P, temoins, Ts), is_list(Ts), findall(T, ( member(Tm, Ts), noeud(Tm, type_appui, T) ), T0), same_length(Ts, T0),
+    sort(T0, Types), exclude(==("contrainte"), Types, Appuis),
+    (   noeud(P, type_preuve, TP), \+ type_de_preuve_coherent(Appuis, TP)
+    ->  sous(Ch, type_preuve, C), Motif = "type_preuve : le type commun des témoins hors contraintes, sinon « mixte »"
+    ;   noeud(P, sans_lien_lexical, S),
+        ( member(L, Types), memberchk(L, ["mot_egal", "chemin_de_sens", "couverture"]) -> S \== false ; S \== true ),
+        sous(Ch, sans_lien_lexical, C), Motif = "sans_lien_lexical : vrai si et seulement si aucun témoin n'a de lien lexical"
+    ),
+    err(C, Motif, E).
+type_de_preuve_coherent([], null) :- !.
+type_de_preuve_coherent([T], T) :- !.
+type_de_preuve_coherent([_, _|_], "mixte").
+
 c_classe_de_preuve(Ch, X, E) :- classes_d_appui_lexical(Vs), t_vocabulaire(Vs, Ch, X, E).
 c_verdict(Ch, X, E) :- t_vocabulaire_chaines(["accepte", "rejete", "non_verifie"], Ch, X, E).
 c_belnap(Ch, X, E) :- belnap(Bs), t_vocabulaire_chaines(Bs, Ch, X, E).
@@ -842,8 +969,9 @@ c_detail(_, false, Det, Ch, E) :- \+ ( string(Det), Det \== "" ), err(Ch, "une r
 % usage : {classe, appui_lexical, raison, nature} ; la classe est dans la liste fermée, l'appui lexical est une classe ou null, la raison
 % est un texte non vide, la nature vaut toujours « presentation »
 c_usage(D, Ch, U, E) :-
-    ( depuis_1_7(D) -> Rang = [rang] ; Rang = [] ),
+    ( depuis_1_9(D) -> Rang = [rang, sans_lien_lexical] ; depuis_1_7(D) -> Rang = [rang] ; Rang = [] ),
     (   objet(Ch, U, [classe, appui_lexical, raison, nature|Rang], [], E)
+    ;   depuis_1_9(D), enfant(Ch, U, sans_lien_lexical, nul_ou(t_bool), E)
     ;   depuis_1_7(D), enfant(Ch, U, rang, c_rang, E)
     ;   enfant(Ch, U, classe, c_classe_d_usage, E)
     ;   enfant(Ch, U, appui_lexical, nul_ou(c_classe_de_preuve), E)
