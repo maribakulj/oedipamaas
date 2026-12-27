@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.10, 26/12, projet ; I et III implémentés sur branche, en revue)
+# La portée de la négation et de la modalité (spécification 0.11, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -177,8 +177,11 @@ suivra, comme à l'étape A.
 - **La défaillance de la coréférence existante avec `case`.** Sous l'option, aucune coréférence n'est émise pour un
   prédicat dont un jeton du groupe a un `case` ou un `advmod` de la classe `adverbe_de_lieu` (0.9). Les deux marquent
   un lieu, et non une identité. L'analyseur lit parfois « derrière » comme un adverbe, et c'est le même défaut. Un `case` intérieur au nom propre ne
-  compte pas (0.10). C'est celui d'un jeton que la grappe du nom rattache à un autre jeton de la grappe par `nmod`,
-  comme « de » dans « Antoine de Padoue » : il fait partie du nom, et non du lien entre le groupe et la phrase. La même
+  compte pas (0.10). C'est celui d'un jeton de nom propre (`PROPN`) que la grappe rattache par `nmod` à un autre jeton de nom
+  propre de la grappe, comme « de » dans « Antoine de Padoue » : il fait partie du nom, et non du lien entre le groupe
+  et la phrase (0.11). Un nom commun à une extrémité suffit à garder l'effet du `case` : dans « le saint derrière
+  Georges », « saint » est un nom commun, et la phrase situe, sans identifier. Limite déclarée : un `nmod` de lieu
+  entre deux noms propres mal découpés par l'analyseur serait pris pour une particule du nom. La même
   règle vaut pour la condition « P a un `case` » de « L'attribut ». Sans l'option, le défaut reste, et il est signalé à part.
 
 **III. L'œuvre sujet (option `oeuvre_sujet`).**
@@ -315,6 +318,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.11 (27/12) : la particule intérieure exige deux jetons de nom propre (« le saint derrière Georges » sans coréférence).
 - 0.10 (27/12) : `case` intérieur au nom propre (« Antoine de Padoue ») sans effet ; « but Saint Michael » : échec connu aux deux niveaux, assertions et codes.
 - 0.9 (27/12) : sous `identites`, la coréférence existante est aussi supprimée devant un adverbe de lieu.
 - 0.8 (26/12, contre-vérification de la PR #154) : exemption de I-e retirée ; « but Saint Michael » garde l'attente prescrite (échec connu, déclaré) ; renvoi au destinataire aligné.
