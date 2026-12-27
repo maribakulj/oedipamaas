@@ -49,7 +49,7 @@
 % expériences (aucune option). nombres (X1) ; portees, citations (X2, approche A) ; doute (X2, approche C : « dans le
 % doute, non admissible ») ; certain (exploratoire, défini après la lecture de la validation : l'œuvre seulement par un
 % lien certain dans K, D30).
-% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.14 (sections « I » et « III » plus bas), sur le
+% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.15 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
@@ -538,7 +538,7 @@ referent(Ts, Ents, T, E) :-
         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
     ).
 
-% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.14, « Mise en œuvre de I et III ») ---------
+% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.15, « Mise en œuvre de I et III ») ---------
 
 % Sans les options, aucune des règles de cette section n'agit : la lecture est celle d'avant. Ce que les deux options demandent à tout
 % le document est calculé une fois, avant les faits (preparer_la_portee/2), et gardé dans des variables globales que les prédicats ne
@@ -556,18 +556,20 @@ identites_lues(Id) :- option_de_portee(identites), b_getval(interpretation_ident
 % --- I. L'identité (option identites) --------------------------------------------------------------------------------------------
 
 % identites(+Ts, +Ents, -id(Attributs, DomaineNie, EntitesNiees, Predicats, Titres, EntitesDesMembresNies,
-%                          EntitesDesConjointsNonAffirmes)) :
+%                          EntitesDesConjointsNonAffirmes, EntitesDesGroupesDisjonctifs)) :
 %   Attributs : attribut(Groupe, Nie, Corriges) pour chaque groupe de désignation attribut d'une copule ; Nie : I-b s'applique ;
 %       Corriges : les conjoints introduits par un mot de la classe correction et sans négation propre (groupes niés seulement) ;
 %   DomaineNie : les S-I des jetons des groupes niés, de leurs autres conjoints et de tout conjoint qui porte sa propre négation ;
 %       EntitesNiees : leurs entités ;
 %   Predicats : les S-I des jetons des groupes attributs (I-c) ; Titres : les S-I des titres des groupes attributs, de leurs conjoints
 %       et de leurs membres niés (I-e) ;
-%   EntitesDesMembresNies : les entités des membres (conj, appos ou acl) qui portent leur propre négation : aucune coréférence
-%       (0.13, 0.14) ; leurs jetons sont dans DomaineNie ;
+%   EntitesDesMembresNies : les entités des membres qui portent leur propre négation, de tout groupe de désignation, attribut ou non
+%       (0.15) : aucune coréférence ; leurs jetons sont dans DomaineNie ;
 %   EntitesDesConjointsNonAffirmes : les entités des conjoints du groupe qui portent leur propre adverbe modal ou une autre marque non
-%       affirmative (0.14) : aucune coréférence, modalité non_affirme.
-identites(Ts, Ents, id(Attributs, Domaine, EntitesNiees, Predicats, Titres, EntitesMembres, EntitesNonAffirmees)) :-
+%       affirmative (0.14) : aucune coréférence, modalité non_affirme ;
+%   EntitesDesGroupesDisjonctifs : les entités des membres d'un groupe dont un conjoint est introduit par un mot de la classe
+%       alternative_cc (0.15) : aucune coréférence.
+identites(Ts, Ents, id(Attributs, Domaine, EntitesNiees, Predicats, Titres, EntitesMembres, EntitesNonAffirmees, EntitesDisjointes)) :-
     groupes_de_designation(Ts, Ents, Groupes),
     findall(attribut(G, Nie, Corriges),
             ( member(G, Groupes), groupe_attribut(Ts, Groupes, G),
@@ -582,15 +584,19 @@ identites(Ts, Ents, id(Attributs, Domaine, EntitesNiees, Predicats, Titres, Enti
                  (   conjoint_nie(Ts, Groupes, X) -> true ; Nie == true, \+ conjoint_corrige(Ts, Groupes, X) ),
                  jetons_du_groupe_de(Groupes, X, Ks), member(K, Ks) ),
             D0),
-    findall(K, ( member(attribut(G, _, _), Attributs), membre_nie(Ts, Groupes, G, X),
-                 jetons_du_membre(Ts, Groupes, X, Ks), member(K, Ks) ), M0),
+    findall(G-Ks, ( member(G, Groupes), membre_nie(Ts, Groupes, Attributs, G, X), jetons_du_membre(Ts, Groupes, X, Ks) ), Nies),
+    findall(K, ( member(_-Ks, Nies), member(K, Ks) ), M0),
     sort(M0, Membres),
+    findall(K, ( member(G-Ks, Nies), memberchk(attribut(G, _, _), Attributs), member(K, Ks) ), MembresDesAttributs),
     append(D0, Membres, D00), sort(D00, D1),
     findall(E, ( member(S-I, Membres), jeton(Ts, S, I, X), entite_du_jeton(Ts, Ents, X, E) ), EM0), sort(EM0, EntitesMembres),
     findall(E, ( member(attribut(G, _, _), Attributs), conjoint_du_groupe(Ts, Groupes, G, X),
                  conjoint_non_affirme(Ts, Groupes, X), jetons_du_membre(Ts, Groupes, X, Ks), member(S-I, Ks),
                  jeton(Ts, S, I, Y), entite_du_jeton(Ts, Ents, Y, E) ), EN0),
     sort(EN0, EntitesNonAffirmees),
+    findall(E, ( member(G, Groupes), groupe_disjonctif(Ts, Groupes, G), jeton_de_la_coordination(Ts, Groupes, G, S-I),
+                 jeton(Ts, S, I, Y), entite_du_jeton(Ts, Ents, Y, E) ), ED0),
+    sort(ED0, EntitesDisjointes),
     findall(K, ( member(attribut(_, true, Cs), Attributs), member(S-I, Cs), jeton(Ts, S, I, X),
                  jetons_du_groupe_de(Groupes, X, Ks), member(K, Ks) ), C0),
     sort(C0, C1),
@@ -599,7 +605,7 @@ identites(Ts, Ents, id(Attributs, Domaine, EntitesNiees, Predicats, Titres, Enti
     findall(S-I, ( member(attribut(g(S, _, Is), _, _), Attributs), member(I, Is) ), P0), sort(P0, Predicats),
     findall(S-I, ( (   member(attribut(G, _, _), Attributs), G = g(S, _, Is),
                        ( member(I, Is) ; conjoint_du_groupe(Ts, Groupes, G, C), jetons_du_groupe_de(Groupes, C, Ks), member(S-I, Ks) )
-                   ;   member(S-I, Membres) ),
+                   ;   member(S-I, MembresDesAttributs) ),
                    jeton(Ts, S, I, X), est_titre(X) ),
             T0),
     sort(T0, Titres).
@@ -769,31 +775,50 @@ conjoint_non_affirme(Ts, Groupes, X) :-
     ;   dependant(Ts, T, advmod, A), lemme_du_jeton(A, L), modal_adv(L, _)
     ), !.
 
-% 0.13 : un membre du groupe attribut qui porte sa propre négation : un conjoint nié, ou une apposition niée d'un jeton du groupe ou
-% d'un de ses conjoints (« saint Georges, pas saint Michel ») ; 0.14 (3) : de même un nom rattaché par acl (« C'est saint Georges, pas
-% saint Michel »)
-membre_nie(Ts, Groupes, G, X) :-
+% Un membre du groupe qui porte sa propre négation. Pour un groupe attribut (0.13) : un conjoint qui porte une négation de I-b, ou une
+% apposition niée d'un jeton du groupe ou d'un de ses conjoints (« saint Georges, pas saint Michel »). Pour tout groupe de désignation,
+% attribut ou non (0.14 (3), 0.15) : un nom rattaché par acl, appos ou conj à un jeton du groupe ou d'un de ses conjoints, nié par son
+% propre adverbe (« Le tableau représente saint Georges, pas saint Michel »).
+membre_nie(Ts, Groupes, Attributs, G, X) :-
+    memberchk(attribut(G, _, _), Attributs), membre_nie_d_un_attribut(Ts, Groupes, G, X).
+membre_nie(Ts, Groupes, _, G, X) :-
+    G = g(_, _, Is),
+    jeton_ou_conjoint_du_groupe(Ts, Groupes, G, T),
+    rattache(Ts, T, X), X = t(_, IX, _, _, _, _, _, _, _, _), \+ memberchk(IX, Is),
+    nom_nie(Ts, Groupes, X).
+
+membre_nie_d_un_attribut(Ts, Groupes, G, X) :-
     conjoint_du_groupe(Ts, Groupes, G, X), conjoint_nie(Ts, Groupes, X).
-membre_nie(Ts, Groupes, G, X) :-
+membre_nie_d_un_attribut(Ts, Groupes, G, X) :-
     jeton_ou_conjoint_du_groupe(Ts, Groupes, G, T),
     apposition_de(Ts, T, X), apposition_niee(Ts, X).
-membre_nie(Ts, Groupes, G, X) :-
-    jeton_ou_conjoint_du_groupe(Ts, Groupes, G, t(S, I, _, _, _, _, _, _, _, _)),
-    enfant(Ts, S, I, acl, X), acl_niee(Ts, Groupes, X).
+
+rattache(Ts, T, X) :- apposition_de(Ts, T, X).
+rattache(Ts, t(S, I, _, _, _, _, _, _, _, _), X) :- ( enfant(Ts, S, I, acl, X) ; enfant(Ts, S, I, conj, X) ).
 
 jeton_ou_conjoint_du_groupe(Ts, _, G, T) :- jeton_du_groupe(Ts, G, T).
 jeton_ou_conjoint_du_groupe(Ts, Groupes, G, T) :-
     conjoint_du_groupe(Ts, Groupes, G, C), jetons_du_groupe_de(Groupes, C, Ks), member(S-I, Ks), jeton(Ts, S, I, T).
 
-% un nom (ou un titre, quelle que soit la catégorie que l'analyseur lui donne) rattaché par acl, qui porte lui-même un advmod de la
+% un nom (ou un titre, quelle que soit la catégorie que l'analyseur lui donne) qui porte lui-même un advmod de la
 % classe negation_adv sans particule de focalisation ; une proposition (son sujet ou sa copule : « qui n'est pas un moine ») n'est pas un
 % membre du groupe, comme pour un conj (0.12)
-acl_niee(Ts, Groupes, X) :-
+nom_nie(Ts, Groupes, X) :-
     ( propre(X) -> true ; titre_ou_nom_commun(X) ),
     \+ proposition_coordonnee(Ts, Groupes, X),
     partie_de_la_designation(Ts, X, t(S, I, _, _, _, _, _, _, _, _)),
     enfant(Ts, S, I, advmod, N), N = t(_, IN, _, L, _, _, _, _, _, _), negation_adv(L),
     sans_focalisation_adjacente(Ts, S, IN, IN), !.
+
+% 0.15 (4) : un conjoint du groupe est introduit par un mot de la classe alternative_cc (« saint Georges ou peut-être saint Michel ») :
+% le groupe ne pose aucune identité ; ses membres sont les jetons du groupe et ceux de tous ses conjoints
+groupe_disjonctif(Ts, Groupes, G) :-
+    conjoint_du_groupe(Ts, Groupes, G, t(S, I, _, _, _, _, _, _, _, _)),
+    enfant(Ts, S, I, cc, C), lemme_du_jeton(C, L), alternative_cc(L), !.
+
+jeton_de_la_coordination(_, _, g(S, _, Is), S-I) :- member(I, Is).
+jeton_de_la_coordination(Ts, Groupes, G, K) :-
+    conjoint_du_groupe(Ts, Groupes, G, X), jetons_du_membre(Ts, Groupes, X, Ks), member(K, Ks).
 
 apposition_de(Ts, t(S, I, _, _, _, _, _, _, _, _), X) :-
     enfant(Ts, S, I, appos, A),
@@ -823,7 +848,7 @@ jetons_du_groupe_de(Groupes, t(S, I, _, _, _, _, _, _, _, _), Ks) :-
 % la règle existante de la copule est écartée : le prédicat est dans le domaine d'une identité niée, un jeton de son groupe (le
 % prédicat seul s'il n'est dans aucun groupe) marque un lieu, ou plusieurs groupes affirmés sont coordonnés avec le sien
 copule_ecartee(Ts, Ents, P) :-
-    identites_lues(id(Attributs, Domaine, _, _, _, _, _)),
+    identites_lues(id(Attributs, Domaine, _, _, _, _, _, _)),
     cle(P, K),
     (   memberchk(K, Domaine) -> true
     ;   groupes_de_designation(Ts, Ents, Groupes),
@@ -832,13 +857,13 @@ copule_ecartee(Ts, Ents, P) :-
 
 % I-b : l'assertion est une entité, un nom ou une propriété d'une entité d'un groupe nié, de ses autres conjoints ou d'un conjoint nié
 dans_une_identite_niee(Ents, Fs, A) :-
-    identites_lues(id(_, _, Niees, _, _, _, _)),
+    identites_lues(id(_, _, Niees, _, _, _, _, _)),
     entite_de_l_assertion(Ents, Fs, A, E),
     memberchk(E, Niees).
 
 % 0.14 (2) : l'assertion est une entité, un nom ou une propriété d'une entité d'un conjoint non affirmé
 dans_un_conjoint_non_affirme(Ents, Fs, A) :-
-    identites_lues(id(_, _, _, _, _, _, NonAffirmees)),
+    identites_lues(id(_, _, _, _, _, _, NonAffirmees, _)),
     entite_de_l_assertion(Ents, Fs, A, E),
     memberchk(E, NonAffirmees).
 
@@ -848,25 +873,27 @@ entite_de_l_assertion(Ents, Fs, A, E) :-
     ;   memberchk(propriete(A, E, _, _), Fs)
     ).
 
-% 0.13, 0.14 (2) : un membre nié ou un conjoint non affirmé ne reçoit aucune coréférence, pas même de la règle de l'apposition
+% 0.13, 0.14 (2), 0.15 : un membre nié, un conjoint non affirmé ou un membre d'un groupe disjonctif ne reçoit aucune coréférence, ni
+% de la règle de la copule, ni de I-a, ni de la règle de l'apposition
 coref_d_un_membre_ecarte(E1, E2) :-
-    identites_lues(id(_, _, _, _, _, Membres, NonAffirmees)),
-    (   member(E, [E1, E2]), ( memberchk(E, Membres) -> true ; memberchk(E, NonAffirmees) ) -> true ).
+    identites_lues(id(_, _, _, _, _, Membres, NonAffirmees, Disjointes)),
+    member(Es, [Membres, NonAffirmees, Disjointes]),
+    ( memberchk(E1, Es) -> true ; memberchk(E2, Es) ), !.
 
 % I-c
 predicat_d_identite(t(S, I, _, _, _, _, _, _, _, _)) :-
-    identites_lues(id(_, _, _, Predicats, _, _, _)), memberchk(S-I, Predicats).
+    identites_lues(id(_, _, _, Predicats, _, _, _, _)), memberchk(S-I, Predicats).
 
 % I-e : le titre d'un groupe attribut ne donne ni propriété, ni événement, ni rôle affirmé. Nié, il reste (0.8) : la polarité d'une
 % assertion tirée d'un jeton T (hors nom) est celle de nie_jeton/4 sur ce jeton, qui ne lit ni les entités ni les faits.
 titre_retire(Ts, T) :- titre_d_attribut(T), \+ nie_jeton(Ts, _, _, T).
 
 titre_d_attribut(t(S, I, _, _, _, _, _, _, _, _)) :-
-    identites_lues(id(_, _, _, _, Titres, _, _)), memberchk(S-I, Titres).
+    identites_lues(id(_, _, _, _, Titres, _, _, _)), memberchk(S-I, Titres).
 
 % I-a : l'attribut affirmé, coréférent du sujet ; I-b : le conjoint corrigé, coréférent du sujet. Un seul groupe.
 coref_d_identite(Ts, Ents, E1, E2) :-
-    identites_lues(id(Attributs, Domaine, _, _, _, _, _)),
+    identites_lues(id(Attributs, Domaine, _, _, _, _, _, _)),
     groupes_de_designation(Ts, Ents, Groupes),
     member(attribut(G, Nie, Corriges), Attributs), G = g(S, IP, Is),
     (   Nie == false
@@ -888,7 +915,8 @@ coref_d_identite(Ts, Ents, E1, E2) :-
     sort(1, @<, ETs0, ETs),
     \+ ( member(J, Cible), jeton(Ts, S, J, T), modalite_jeton(Ts, T, _) ),          % condition 4 : tout le groupe (0.7)
     \+ memberchk(E1-_, ETs),
-    member(E2-_, ETs).
+    member(E2-_, ETs),
+    \+ coref_d_un_membre_ecarte(E1, E2).
 
 % les adverbes admis sur le groupe : « ne », une particule de focalisation, et un mot de négation que I-b n'a pas retenu (le groupe n'est
 % pas nié : toute marque de négation y est accompagnée d'une particule de focalisation)
@@ -1115,7 +1143,8 @@ fait(Ts, Ents, coref(E1, E2)) :-
     member(P, Ts), nominal(P), P = t(S, IP, _, _, _, _, _, _, _, _),
     enfant(Ts, S, IP, cop, _), enfant(Ts, S, IP, nsubj, Su),
     \+ copule_ecartee(Ts, Ents, P),
-    entite_du_jeton(Ts, Ents, Su, E1), entite_du_jeton(Ts, Ents, P, E2), E1 \== E2.
+    entite_du_jeton(Ts, Ents, Su, E1), entite_du_jeton(Ts, Ents, P, E2), E1 \== E2,
+    \+ coref_d_un_membre_ecarte(E1, E2).
 % I-a et le conjoint corrigé de I-b (option identites ; section « L'identité » plus bas)
 fait(Ts, Ents, coref(E1, E2)) :- coref_d_identite(Ts, Ents, E1, E2).
 % l'apposition (« a short mantelet, a little cape », « Anna, Dido's sister ») : les deux noms désignent le même
