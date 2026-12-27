@@ -61,11 +61,12 @@ l'analyse n'en rend pas compte en entier.
   Cela vaut pour un dépendant reçu d'un autre terme (son `Δ`) et pour ce que la compilation lit, sur le segment de `C`,
   d'un dépendant que le terme porte lui-même (`requetes_iconclass:lu_du_porteur/12` : les conditions liées à `C` que la
   lecture du segment n'a plus quand `D` est détaché et ses mots retirés). Les dépendants sont posés un à un. Quand le
-  segment contient des mots de `D` qui sont les siens (l'alternative est ou contient le dépendant) ou n'a pas un référent
-  unique : un dépendant reçu est posé tel quel, `C` restant libre dans l'alternative ; l'alternative ne reçoit rien d'un
-  dépendant du porteur. Un mot de `D` que la reprise du contexte partagé a seulement recopié dans le segment n'est pas le
-  sien : ce sont les segments avant la reprise (`definitions:segments_de_base/2`) qui en jugent. Ce que la compilation ne lit pas du dépendant du porteur (son `Δ`, moins ce qu'elle en lit) reste conjoint
-  **à côté de la disjonction** (A23, 6).
+  segment contient des mots de `D` qui sont les siens (l'alternative est le dépendant, le contient ou en fait partie) ou
+  n'a pas un référent unique : un dépendant reçu est posé tel quel, `C` restant libre dans l'alternative ; l'alternative
+  ne reçoit rien d'un dépendant du porteur. Un mot de `D` que la reprise du contexte partagé a seulement recopié dans le
+  segment n'est pas le sien : ce sont les segments avant la reprise (`definitions:segments_de_base/2`) qui en jugent. Ce
+  que la compilation ne lit pas du dépendant du porteur (son `Δ`, moins ce qu'elle en lit) reste conjoint **à côté de la
+  disjonction** (A23, 6).
 - **R2.** `or`, `ou`, `and/or`, `et/ou` : inchangés (une alternative par terme).
 - **R3.** Abstention : la suffisante ne change pas et la ligne est `partielle`, avec une raison nommée, quand
   (a) une même chaîne mêle coordinateurs conjonctif et disjonctif (« and/or » compte pour disjonctif) :
@@ -168,13 +169,20 @@ un autre terme à un seul segment, le terme compilé et ce que `D` apporte à so
 alternatives, porteur ou non, la disjonction des `(Bₖ avec D)`, `D` portant sur le référent de chaque alternative (pour
 le porteur, ce que la compilation ne lit pas de `D` est conjoint à côté de la disjonction). Deux lectures :
 
-    Φ_loc = ∃(T_h avec D) ∧ ⋀_{i ≠ h} ∃Tᵢ          (portée locale, celle de l'analyse)
+    Φ_loc = ∃T_h^loc ∧ ⋀_{i ≠ h} ∃Tᵢ                (portée locale, celle de l'analyse)
     Φ_par = ⋀ᵢ ∃(Tᵢ avec D)                          (portée partagée)
+
+`T_h^loc` est le terme porteur tel que l'analyse le lit. Quand `h` a un seul segment, c'est `T_h avec D`. Quand il a
+plusieurs alternatives, c'est `(B_J avec D) ∨ ⋁_{k ∉ J} Bₖ`, où `J` désigne les alternatives qui parlent du conjoint `C`
+auquel l'analyse rattache `D` : la portée locale ne demande rien de `D` aux autres (ce que la compilation ne lit pas de `D`
+est, là aussi, conjoint à côté de la disjonction). `Φ_par`, elle, porte `D` sur le référent de chaque alternative.
 
 La suffisante distribuée est `Q_d = ⋀_{i ∈ R} ∃(Tᵢ avec D, lu par le moteur) ∧ ⋀_{i ∉ R} ∃Xᵢ`.
 
-- `Q_d ⊑ Φ_loc` : `h ∈ R`, sous l'hypothèse 6. Dans les autres alternatives du porteur, `Q_d` exige `D` là où la portée
-  locale ne l'exige pas : elle n'en est que plus forte.
+- `Q_d ⊑ Φ_loc` : `h ∈ R`, sous l'hypothèse 6. Dans les autres alternatives du porteur, `Q_d` peut exiger `D` là où la
+  portée locale ne l'exige pas (elle ne le fait pas au (iii) ci-dessous) : elle n'en est que plus forte. L'énoncé vaut pour
+  `T_h^loc` ; porter `D` sur chaque alternative du porteur, comme dans `Φ_par`, le rendrait faux sur les lignes du (iii)
+  (`73A622` en).
 - `Q_d` implique la suffisante sans A19, `⋀ᵢ ∃Xᵢ` : chaque formule, ou chaque alternative, est la formule compilée à
   laquelle des conditions sont conjointes, jamais retirées ni remplacées. (1) à (4) valent donc encore, et l'inclusion
   dans la suffisante d'avant la règle aussi.
@@ -185,12 +193,13 @@ La suffisante distribuée est `Q_d = ⋀_{i ∈ R} ∃(Tᵢ avec D, lu par le mo
   unique (`92L714` fr, « … des centaures » : l'alternative « hostiles des centaures » du terme « relations » est le dépendant
   lui-même) ; (ii) le porteur a plusieurs alternatives et la compilation ne lit pas tout `D` : ce reste est posé à côté
   de la disjonction (sur la base : `11P31`, `43A425`, `71F61`, `71U431`, `73F` et `94L3112` en anglais, `94L3112` en
-  français, soit 7 lignes, toutes `partielle`) ; (iii) l'alternative du porteur est ou contient le dépendant, ou n'a pas
-  de référent unique (« … agressives, hostiles de Jupiter » : l'alternative « hostiles de Jupiter » du terme « activités » ;
-  sur la base : 19 lignes, toutes `partielle`, chacune avec une alternative qui est ou contient le dépendant : `73A622`
-  en ; `73C7454`, `91B1114`, `92B14`, `92B24`, `92B34`, `92B44`, `92B54`, `92C44`, `92D14`, `92D414`, `92G44`, `92H14`,
-  `92L14`, `92L251`, `92L54`, `94M4`, `94P4`, `94R4` en français). Un terme à plusieurs alternatives n'existe que sur une
-  ligne `partielle` (A1).
+  français, soit 7 lignes, toutes `partielle`) ; (iii) l'alternative du porteur est le dépendant, le contient ou en fait
+  partie, ou n'a pas de référent unique (« … agressives, hostiles de Jupiter » : l'alternative « hostiles de Jupiter »
+  du terme « activités » ; sur la base : 19 lignes, toutes `partielle`, chacune avec une alternative qui est le
+  dépendant, le contient ou en fait partie (en fait partie : « embracing », membre du dépendant coordonné, dans `73A622`
+  en ; « culte », mot du dépendant « associé à son culte », dans `92L251` fr) : `73A622` en ; `73C7454`, `91B1114`,
+  `92B14`, `92B24`, `92B34`, `92B44`, `92B54`, `92C44`, `92D14`, `92D414`, `92G44`, `92H14`, `92L14`, `92L251`, `92L54`,
+  `94M4`, `94P4`, `94R4` en français). Un terme à plusieurs alternatives n'existe que sur une ligne `partielle` (A1).
 - Sinon (`R` ne contient pas tous les termes) `Q_d` **n'implique pas** `Φ_par` : que la portée partagée ne soit pas une
   lecture pour un terme qui a déjà son propre dépendant de même relation est l'hypothèse 7, non une preuve. La ligne est
   alors `partielle` (`partage_non_distribue`).
@@ -220,13 +229,16 @@ comitatif est traité comme tout autre : (1) à (5) s'appliquent, avec l'hypoth�
    tous requis) ; un terme coupé en deux donne un segment sans conjoint (A1) ou un « et » non couvert (A2).
 5. Les tables fermées (marqueurs de R3 b, régions de A3, comitatifs de A21) et la ressource lexicale (R3 c) couvrent
    les cas qu'elles visent.
-6. La différence entre les deux lectures du segment du conjoint, avec et sans le rattachement de `D`, est ce que la langue
-   attribue à `D` sur ce conjoint. La relecture n'ajoute aucune condition sur le conjoint lui-même : ses conditions et ses
-   noms sont ceux de la compilation ; les noms que `D` apporte prennent les listes compilées. Un mot de `D` que le lecteur
-   ne lie pas au conjoint (ou un autre membre d'un dépendant lui-même coordonné, qui reste un terme à part) n'est pas
-   requis du terme. Pour le porteur, ce que la compilation lit de `D` est la différence entre la lecture du segment avec
-   `D` et sans lui (`D` détaché). Dans une alternative sans le conjoint, le référent sur lequel `D` porte est le mot de
-   tête du segment.
+6. La différence entre les deux lectures du segment du conjoint, avec et sans le rattachement de `D`, est ce que la
+   langue attribue à `D` sur ce conjoint. La relecture n'ajoute aucune condition qui ne vienne que des mots du conjoint
+   : ses conditions et ses noms sont ceux de la compilation ; les noms que `D` apporte prennent les listes compilées.
+   Une condition ajoutée peut en revanche porter un nom composé du lexique que `D` forme avec les mots d'un conjoint :
+   `25G49` en (reçu : « artificial plants and flowers », « flowers » reçoit le type « artificial flower ») et `31E113`
+   en (porté : « last » forme « last word » avec « words », et ce type est posé sur « nuncupate »). Un mot de `D` que le
+   lecteur ne lie pas au conjoint (ou un autre membre d'un dépendant lui-même coordonné, qui reste un terme à part)
+   n'est pas requis du terme. Pour le porteur, ce que la compilation lit de `D` est la différence entre la lecture du
+   segment avec `D` et sans lui (`D` détaché). Dans une alternative sans le conjoint, le référent sur lequel `D` porte
+   est le mot de tête du segment.
 7. (A20 b) Un terme qui a déjà un dépendant direct de même étiquette UD que `D` est en parallèle avec le porteur de `D`,
    qui ne porte pas sur lui. Quand c'est faux (un complément réellement partagé à côté d'un complément propre de même
    étiquette), la suffisante est plus permissive que le libellé. **L'hypothèse est réfutée sur des lignes réelles**
@@ -265,11 +277,14 @@ comitatif est traité comme tout autre : (1) à (5) s'appliquent, avec l'hypoth�
   forte (un code manqué, jamais un code de plus). Inversement, A20 b) retient un dépendant réellement partagé devant un
   complément propre de même étiquette : la suffisante est alors plus permissive que le libellé.
 - **Troisième exception de (5)** (inscrite, non changée ; A24) : sur les 19 lignes du § 3 (5) (iii) (1 en, 18 fr, toutes
-  `partielle`), l'alternative du terme porteur est ou contient le dépendant et n'en reçoit rien. Elle complète la limite
-  des 7 lignes du (ii) (A23, 6).
+  `partielle`), l'alternative du terme porteur est le dépendant, le contient ou en fait partie, et n'en reçoit rien.
+  Elle complète la limite des 7 lignes du (ii) (A23, 6).
 - **`31E113` en** (inscrite, non changée ; A24). « last words and last favours, nuncupate » : « last » est lu dans le nom
   composé « last word » ; l'alternative « nuncupate » du porteur exige donc le type « last word », condition plus forte que
   le mot « last ». C'est la différence des deux lectures du segment (hypothèse 6), la même que pour un dépendant reçu.
+- **`42B113` en** (A23, 5 ; défaut antérieur de `main`, hors de la règle). La définition de « father with son and
+  daughter » (`definitions_index`) ne nomme pas « son » : elle exige « father » et « daughter ». La suffisante et la
+  nécessaire de la requête le nomment.
 - **A19 et dépendant coordonné.** « positions et gestes des bras et des mains » : « des bras » est distribué aux
   positions, « des mains » reste un terme à part (comme avant), sans lien avec les positions.
 - **A19 et l'étendue.** Les conjoints sont ceux de la chaîne : le dépendant d'un gouverneur de la coordination (« head of

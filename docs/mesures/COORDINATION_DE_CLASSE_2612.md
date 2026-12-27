@@ -224,8 +224,11 @@ diffère) ; neuf lignes d'index des extraits diffèrent (`31A254` fr par D1 et D
 `partage_non_distribue`) ; contre l'arbre d'avant le lot, 116 codes retirés, 19 changés, aucun ajouté.
 
 **Défavorable.**
-- **D1 lit la seule ponctuation** : 47 lignes à comitatif quittent l'abstention et exigent tous leurs termes ; `11U4` en et
-  `73B83211` en la gardent parce qu'un autre segment suit la virgule.
+- **D1 lit la seule ponctuation** : 47 lignes à comitatif quittent l'abstention ; 35 exigent tous leurs termes. Les 12
+  autres, lignes à `coordination_incomplete` (A1 : segment juxtaposé ou terme à plusieurs segments), ne les exigent pas
+  tous : `12A431` (en, fr), `23A1` en, `25F952` en, `31D71` fr, `71D178` fr, `71S225` (en, fr), `71S226` fr, `73B8311` en,
+  `73B83111` fr, `94I325` en (contrôle de la revue de la v0.10). Les 47 sont `partielle`. `11U4` en et `73B83211` en
+  gardent l'abstention parce qu'un autre segment suit la virgule.
 - **Cinq lignes hors de la règle retrouvent des définitions renforcées** (`25FF952`, `92BB321` en, `31AA254` fr, lettres
   doublées, `non_prise_en_charge` ; `83(OVID, Metamorphoses XIV:772-804)` en et fr, compilée par gabarit) : leurs requêtes
   ne changent pas, et c'était l'état d'avant A21.
@@ -263,7 +266,7 @@ les trois index des extraits et les sept références sont identiques, octet pou
 « nuncupate » est ce type, plus forte que « last ». Les 7 lignes où ce que la compilation ne lit pas du dépendant du
 porteur reste à côté d'une disjonction (A23, 6) et `92L714` fr, où une alternative est le dépendant lui-même, gardent une
 variable libre dans une alternative : inchangées. Sur 19 lignes (1 en, 18 fr, toutes `partielle`), une alternative du
-terme porteur est ou contient le dépendant et n'en reçoit rien, comme avant (preuve § 3 (5) (iii)) :
+terme porteur est le dépendant, le contient ou en fait partie, et n'en reçoit rien, comme avant (preuve § 3 (5) (iii)) :
 
 - en (1) : `73A622` ;
 - fr (18) : `73C7454`, `91B1114`, `92B14`, `92B24`, `92B34`, `92B44`, `92B54`, `92C44`, `92D14`, `92D414`, `92G44`,
@@ -283,14 +286,16 @@ Repère des tests : « Le Sacrifice d'Isaac » perd trois codes conditionnels (1
   parallélisme sur la seule étiquette UD (ci-dessus).
 - Un dépendant lui-même coordonné n'est distribué que par son premier membre : « positions et gestes des bras et des
   mains » lie les bras aux positions, pas les mains.
-- Sur 19 lignes (1 en, 18 fr, `partielle`), une alternative du terme porteur, qui est ou contient le dépendant, n'en
-  reçoit rien (A24 ; liste ci-dessus).
+- Sur 19 lignes (1 en, 18 fr, `partielle`), une alternative du terme porteur, qui est le dépendant, le contient ou en
+  fait partie, n'en reçoit rien (A24 ; liste ci-dessus).
 - `31E113` en : « last » est fondu dans « last word » ; la condition posée sur « nuncupate » est plus forte que le mot
   (A24 ; ci-dessus).
 - La juxtaposition sans coordinateur (1 800 lignes en, 1 684 fr ; 116 et 91 `compilee`) reste lue en union : la
   conjonction n'implique pas la lecture en identité d'une apposition. C'est encore la convention d'Iconclass, une hypothèse.
 - Une expression figée absente des ressources (« flint and steel ») est lue en conjonction ; la garde C1 en couvre une part.
 - `11L61` fr : défaut de lecture antérieur (suffisante contradictoire), test gardé rouge.
+- `42B113` en (A23, 5) : la définition de « father with son and daughter » ne nomme pas « son » (la suffisante et la
+  nécessaire de la requête le nomment) ; défaut antérieur de `main`, hors de la règle.
 - La règle ne fait que renforcer ou retirer : elle n'ajoute aucun code certifié ; son gain attendu est en précision.
 
 ## Écarts connus au critère (1) du § 5 (26/12, revue v0.6)
