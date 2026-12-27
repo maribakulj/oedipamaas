@@ -236,18 +236,17 @@ test(b2_predicat_commun_non,
 % § 14, D-1 (a) : le nom de la notation nié sur la tête, comme la prémisse de nom(p, Ks). K clos : la négation est
 % certaine pour chaque clé, la branche est exclue (inconnue, comme c3) ; jumeau : c1 sans le nom nié
 nie(Nom, Extra, G) :- avec([nom(n1, e1, Nom, p_5), neg(n1)|Extra], G).
-hyp_nie(C, hyp(designation, negation_autre_designation(nom(e1, [C])))).
 test(d1_nie_certain) :-
     kmod(clos, K), nie('noah\'s sons', [], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
 % la branche contradictoire de Noé (affirmé et nié) laisse la réfutation de main
 test(d1_nie_certain_branche_contradictoire) :-
     kmod(clos, K), nie('noah\'s sons', [nom(n5, e2, 'Noah', p_9), neg(n5)], G), q_noe(Q),
     statut(K, G, Q, en, S), assertion(S == ecartee).
-% K ouvert : la négation est seulement possible ; l'hypothèse s'ajoute, sur la première clé ; jumeau : sans le nom nié
+% K ouvert : la négation est seulement possible ; l'hypothèse s'ajoute, sur la prémisse nom(p, Ks) ; jumeau : sans le nom nié
 test(d1_nie_possible) :-
     kmod(ouvert_deux, K), nie('noah\'s sons', [], G), q_noe(Q), resultat(K, G, Q, en, S, Els),
-    assertion(S == etablie_sous_hypotheses), hyps(Els, Hs), hyp_nie('NOAH\'S SONS', H),
-    assertion(memberchk(H, Hs)), assertion(relationnelle_dans(Hs)).
+    assertion(S == etablie_sous_hypotheses), hyps(Els, Hs), ks_noe(Ks),
+    assertion(memberchk(hyp(designation, negation_autre_designation(nom(e1, Ks))), Hs)), assertion(relationnelle_dans(Hs)).
 test(d1_nie_possible_jumeau) :-
     kmod(ouvert_deux, K), avec([], G), q_noe(Q), resultat(K, G, Q, en, _, Els), hyps(Els, Hs),
     assertion(\+ memberchk(hyp(_, negation_autre_designation(_)), Hs)).

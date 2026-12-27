@@ -1025,14 +1025,14 @@ faits_tenus(Hs, P) :- findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs),
 % L'hypothèse relationnelle « p désigne Ks » se traite comme la prémisse de nom(v(p), Ks) (§ 14, D-1 (a)), par les règles de
 % la négation d'un nom, clé par clé (la liste est la disjonction de ses clés) : une clé niée de façon certaine sur la classe R
 % de p (sous les faits tenus P, INC-4) ne porte pas la prémisse ; aucune clé restante : échec, la branche est exclue. Hs = []
-% si une clé restante n'est pas niée ; sinon negation_autre_designation(nom(R, [Kq])), Kq la première des clés restantes dans
-% l'ordre standard (l'ordre des candidats d'un atome nom)
+% si une clé restante n'est pas niée ; sinon negation_autre_designation(nom(R, Ks)), la prémisse entière, Ks telle que la
+% branche la porte
 premisse_relationnelle(K, M, P, R, Ks, Hs) :-
-    M:langues(LT, LQ), sort(Ks, Cles),
-    exclude(cle_niee(K, M, P, LT, LQ, R, certain), Cles, Restantes),
-    Restantes = [K1|_],
+    M:langues(LT, LQ),
+    exclude(cle_niee(K, M, P, LT, LQ, R, certain), Ks, Restantes),
+    Restantes = [_|_],
     (   member(Kq, Restantes), \+ cle_niee(K, M, P, LT, LQ, R, _, Kq) -> Hs = []
-    ;   Hs = [hyp(designation, negation_autre_designation(nom(R, [K1])))]
+    ;   Hs = [hyp(designation, negation_autre_designation(nom(R, Ks)))]
     ).
 cle_niee(K, M, P, LT, LQ, R, Cl, Kq) :- nom_niee(K, M, P, LT, LQ, R, Kq, _, _, _, _, Cl), !.
 % INC-4 pour la prémisse d'une branche : sous les faits des hypothèses de connaissance des appuis retenus, elle n'est pas
