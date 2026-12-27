@@ -24,7 +24,7 @@ d'une relation. Tous sont uniques dans le document.
 | `propriete(A, E, Prop, P)` | une propriété du référent `E` (`couronne`, `agenouille`, `rouge`) |
 | `nombre(E, N)` | le nombre du référent quand il est dit (entier ≥ 1) |
 | `evenement(V, Predicat, P)` | une action ou une situation (`tuer`, `tenir`, `prier`) |
-| `role(V, Role, E)` | le rôle de `E` dans `V` : `agent`, `patient`, `theme`, `instrument`, `destinataire`, `lieu` ; actif et passif ramenés aux mêmes rôles |
+| `role(V, Role, E)` | le rôle de `E` dans `V` : `agent`, `patient`, `theme`, `instrument`, `destinataire`, `lieu`, `destination`, `source`, `accompagnement`, `beneficiaire`, `sujet` (les cinq derniers : diathèse des compléments, SPEC P3 v0.3, D-R1) ; actif et passif ramenés aux mêmes rôles |
 | `complement(V, L, E)` | `E` est relié à l'événement `V` par la préposition `L`, que le lecteur ne range sous aucun rôle : `L` est un atome non vide, le lemme en minuscules (avec ses mots figés, joints par `_` : `because_of`), les contractions françaises ramenées à la préposition (`au`, `aux` → `à` ; `du`, `des` → `de`). Ni identifiant d'assertion, ni passage, ni qualificatif : il a l'état de son événement (docs/NOYAU.md, § 1) |
 | `relation(A, E1, Rel, E2, P)` | relation orientée : `E1` est le sujet, `E2` l'objet (`tient`, `regarde`, `a_cote_de`, `sur`) |
 | `polarite(A, Pol)` | `pos` (affirmé) ou `neg` (nié) |
@@ -102,6 +102,27 @@ qui a son sujet ou son auxiliaire est lu pour lui-même. Le parfait présent act
 - toute référence (passage, entité, événement, assertion) existe (pour `complement(V, L, E)` : `E` est une entité,
   `V` un événement, `L` un atome non vide) ;
 - chaque assertion a exactement un terme de chaque qualificatif, aux valeurs permises ;
-- rôles et valeurs dans leurs domaines ; alternatives d'au moins deux assertions ; `coref` entre entités.
+- rôles et valeurs dans leurs domaines ; alternatives d'au moins deux assertions ; `coref` entre entités ;
+- la strate des lectures Λ (ci-dessous) : sa forme est celle de `lectures:modele/2` (erreur `lectures(Forme)`), puis
+  `lambda1(Site)` (dimension autre que `relation`), `lambda2(Site, Valeur)`, `lambda3(Fait)` et
+  `lambda3(Site, Role)` (un fait et un seul par valeur `role(R)`), `lambda4(Site)` (deux compléments sur un site),
+  `lambda5(…)` (exclusion de plusieurs sites, site ouvert sous condition), `complement_absent(Fait)` et
+  `aucune_lecture_admissible(Site)`.
+
+## La strate des lectures Λ (noyau 0.5)
+
+Des termes de `lectures.pl`, qui ne portent en 0.5 que des faits `role_de_complement(V, L, E, R)` : dans cette lecture,
+le participant E du complément (V, L, E) a le rôle R.
+
+| Terme | Sens |
+|---|---|
+| `choix(S, relation, Valeurs)` | un site ; `S = site(Passage, Phrase, Rang)`, Rang le jeton « case » du complément ; `Valeurs` : des `role(R)` et éventuellement `bot` |
+| `fait_en([S = role(R)], role_de_complement(V, L, E, R))` | un fait sous une valeur du site |
+| `fait_en([], role_de_complement(V, L, E, R))` | un fait décidé sans choix |
+| `exclu([S = role(R)], justif(Principe, Source, Provenance))` | aucune lecture admissible ne satisfait ce contexte |
+| `prefere(C, J)`, `exclusion_non_attestee(C, J)` | un indice : aucun domaine n'en change |
+
+La sémantique est celle de docs/NOYAU.md (§ 1, § 1.1, § 4.1). Le lecteur ne produit aucun Λ à ce jour (la diathèse
+n'est pas écrite).
 
 Une liste d'assertions invalide n'entre pas dans le raisonnement : le document reçoit une erreur structurée.

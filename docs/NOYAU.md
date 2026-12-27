@@ -14,7 +14,13 @@ est nié comme un mot ; l'alias est clos ; un calcul interrompu ne conclut pas �
 **Extension du 25/12 (spécification P3 v0.2, complément prépositionnel).** Un terme `complement(V, L, E)` dans le
 graphe et un atome `complement(E, L, X)` dans la requête gardent une préposition que le lecteur ne range sous aucun
 rôle (§ 1, § 3). La négation d'un événement et l'entité nue en tiennent compte (§ 1.1). Sur un graphe et une requête
-sans complément, rien ne change. L'identifiant de version rendu dans les preuves reste celui du code (`noyau 0.4`).
+sans complément, rien ne change.
+
+**Version 0.5 (spécification P3 v0.3, rôles des compléments, 27/12).** Le graphe a une strate de lectures Λ (§ 1) ; un
+rôle n'est appuyé par un complément que par un fait décidé (§ 4.1) ; la négation d'un événement regarde toutes les
+lectures, et une négation seulement possible devient une hypothèse (§ 1.1). Noyau 0.5. Une preuve 0.4 reste vérifiable
+si ni elle ni son graphe n'emploient `complement` ni Λ ; sinon la version est incompatible (§ 6). La preuve de la sûreté
+est dans `docs/preuves/P3_V03_ROLES_DE_COMPLEMENT.md`.
 
 **Indépendance.** Le noyau ne connaît ni Iconclass ni WordNet : ni notation, ni arbre, ni libellé, ni ressource de
 langue n'y entre. Ce qui est propre à Iconclass relève des connaissances (le module K), des définitions (les requêtes
@@ -35,6 +41,19 @@ Les assertions de `docs/ASSERTIONS.md` : `entite/3`, `nom/4`, `propriete/4`, `ev
 `enonciateur/2`, `alternative/2`, `passage/3`. Le graphe est validé (`assertions:valider/2`) avant toute évaluation ; un graphe invalide
 donne une erreur structurée, jamais un résultat.
 
+- **La strate des lectures Λ.** Un graphe a une strate de lectures Λ, faite de termes de `lectures.pl` (`choix`,
+  `fait_en`, `exclu`, et `prefere`, `exclusion_non_attestee`, qui n'ôtent rien) qui ne portent que des faits
+  `role_de_complement(V, L, E, R)` : dans cette lecture, le participant E du complément (V, L, E) a le rôle R. Chaque
+  fait a un `complement(V, L, E)` dans le graphe. Un site est `site(Passage, Phrase, Rang)`, de dimension `relation`,
+  de valeurs `role(R)` (R dans le vocabulaire des rôles) et éventuellement `bot` ; une valeur `role(R)` a un fait et un
+  seul sous `[Site = role(R)]` ; un fait sans choix est sous le contexte `[]` ; les faits d'un site portent le même
+  (V, L, E). Un `exclu` ne cite qu'un site, et aucun site n'est ouvert sous condition : les sites sont indépendants.
+  Une **lecture** donne une valeur à chaque site ; elle est **admissible** si elle ne satisfait le contexte d'aucun
+  `exclu`. Le domaine admissible d'un site, dom(S), est l'ensemble de ses valeurs moins celles qu'un `exclu` retire ;
+  un domaine vide invalide le graphe. Un fait est **décidé** s'il est sans contexte, ou si le domaine admissible de son
+  site se réduit à sa seule valeur (sans `bot`). Le graphe sous une lecture i est G₀ (les autres assertions) augmenté
+  des `role(V, R, E)` que donnent les faits de Λ dans i. Aucun autre module que le noyau, le moteur de référence, le
+  vérificateur, l'oracle et l'inclusion ne lit Λ : l'ancrage, la normalisation et les modules hors noyau lisent G₀.
 - **Les référents** sont les classes de coréférence établie (`coref/2`, fermeture réflexive, symétrique,
   transitive) ; le représentant d'une classe est son plus petit identifiant. Un nom, un type, une propriété d'un membre
   valent pour la classe. La coréférence possible n'est pas dans le graphe (C9).
@@ -83,7 +102,7 @@ d'un atome, ou là où la description niée est entièrement couverte :
 | `entite(E, W)` nue, seule dans sa classe | `type(X, T)` pour **tout** référent σ(X), T inclus dans W (« pas de lion » : aucun lion n'est figuré) |
 | `entite(E, W)` nue, dans une classe d'autres membres dont aucun n'est présent | rien |
 | `entite(E, W)` restreinte (« pas de lion mort ») | rien : la description niée n'est pas décomposée |
-| `evenement(N, W)`, ses rôles `role(N, Ro, E)` et ses compléments `complement(N, L, E)`, chaque participant E présent | `evenement(V, P)` pour un **autre** événement V présent qui a, pour chaque rôle de N, le même rôle, et pour chaque complément de N la même préposition, vers un membre de la même classe, P inclus dans W (« il ne donne pas le pain à la foule » ne nie pas « il donne le pain aux apôtres » ; « Marie ne tient pas l'enfant » contredit « Marie tient l'enfant » ; un événement nié sans rôle nie tout événement de ce prédicat : la lecture la plus prudente) |
+| `evenement(N, W)` et ses rôles et compléments, chaque participant E présent | `evenement(V, P)` pour un **autre** événement V présent. V est un **témoin** de N dans une lecture si, dans cette lecture, il a chaque rôle de N et, pour chaque complément de N, la même préposition, vers un membre de la même classe ; la négation est **certaine** si V est un témoin dans toute lecture, **possible** s'il l'est dans une lecture au moins sans l'être dans toutes (voir ci-dessous). P inclus dans W (« il ne donne pas le pain à la foule » ne nie pas « il donne le pain aux apôtres » ; « Marie ne tient pas l'enfant » contredit « Marie tient l'enfant » ; un événement nié sans rôle nie tout événement de ce prédicat : la lecture la plus prudente) |
 | `role(N, …)` d'un événement nié | rien : un rôle n'est pas nié seul |
 | `complement(N, …)` d'un événement nié | rien : un complément n'est pas nié seul |
 | `entite(E, W)` nue de portée `oeuvre` | `genre(T)`, T inclus dans W (« pas un portrait mort » ne nie pas le genre) |
@@ -93,6 +112,18 @@ conjonction de la requête qui couvre exactement une description niée (« la fe
 tient pas l'enfant » quand aucun autre événement n'est dit) n'est pas dérivée (journal, D41) ; c'est une perte dans le
 sens sûr (moins de réfutations, aucune certification de plus).
 
+
+**La négation d'un événement et les lectures** (NOYAU 0.5). Une négation certaine est un appui négatif, comme avant.
+Une négation **possible** n'est jamais un appui négatif : elle est l'hypothèse `lecture_sans_negation(N, V, A)`, de
+nature `lecture(relation)`, où A est une affectation des sites de N et de V, prise dans les domaines admissibles, sous
+laquelle V n'est pas un témoin de N. Le calcul ne développe pas les lectures. Les sites étant indépendants, V est témoin
+dans toute lecture si et seulement si chaque requis de ReqTous(N) est satisfait par RôlesCert(V), et les compléments :
+ReqTous(N) réunit les rôles de G₀ de N, les faits décidés de N (ceux sans choix compris) et toute valeur `role(R)` du
+domaine d'un site de N ; RôlesCert(V) réunit les rôles de G₀ et les faits décidés de V. La possibilité est
+sur-approximée (une sur-approximation n'ajoute que des hypothèses) : chaque requis certain de N est satisfait par un rôle
+de G₀, un fait décidé ou une valeur admissible d'un site de V. Le noyau cite pour A la plus petite affectation des sites
+non décidés de N et de V (ordre standard, sites dans l'ordre) qui n'en fait pas un témoin ; le vérificateur accepte toute
+affectation valide. Sans Λ, c'est la règle de N1 sur les seuls rôles et compléments de G₀.
 ## 2. Les connaissances
 
 Le moteur ne connaît aucun mot : il interroge un module de connaissances K.
@@ -151,7 +182,8 @@ Atome ::= type(X, T)            le référent X a un type égal ou plus spécifi
         | nom(X, [Cle, …])      X porte l'un de ces noms (ou un alias établi)
         | propriete(X, P)       X a la propriété P (ou plus spécifique)
         | evenement(E, P)       E est un événement de prédicat P (ou plus spécifique)
-        | role(E, R, X)         X a le rôle R dans E (agent, patient, theme, instrument, destinataire, lieu)
+        | role(E, R, X)         X a le rôle R dans E (agent, patient, theme, instrument, destinataire, lieu,
+                                destination, source, accompagnement, beneficiaire, sujet)
         | complement(E, L, X)   X est relié à l'événement E par la préposition L (un atome non vide)
         | relation(X, R, Y)     une relation orientée R de X vers Y (ou plus spécifique)
         | genre(T)              l'œuvre est de genre T (ou plus spécifique) : un prédicat de l'œuvre, sans variable
@@ -167,7 +199,8 @@ Contrainte ::= meme(X, Y) | distincts(X, Y) | nombre(X, K)
 - `nombre(X, K)` : le texte dit que X est au nombre de K (`nombre/2`).
 - `complement(E, L, X)` : L est comparée par **égalité stricte**, sans hiérarchie et sans traversée des langues ; le
   lien de l'appui est toujours `egal`. Si la langue du texte diffère de celle de la requête, l'atome n'a aucun appui
-  (une perte, du côté sûr). Il n'a aucun appui négatif. E est de sorte événement, X de sorte référent.
+  (une perte, du côté sûr). Il n'a aucun appui négatif. E est de sorte événement, X de sorte référent. Le
+  vocabulaire des rôles est fermé ; les cinq derniers viennent de la diathèse des compléments (SPEC P3 v0.3, D-R1 (b)).
 - Une requête est **bien formée** si chaque variable apparaît dans au moins un atome (pas seulement dans une
   contrainte), si un `ou` a au moins deux branches et un `et` au moins une, si la sorte de chaque variable est unique
   (référent ou événement : premier argument de `evenement`, de `role` et de `complement`), si, dans chaque sélection qui contient une
@@ -202,6 +235,11 @@ Une contrainte a, comme un atome, un appui positif et un appui négatif, indépe
 | `distincts(X, Y)` | classes différentes, distinction établie ou documentaire ; **supposée** : vraie sous hypothèse (§ 4.4) | aucun (la même classe : une substitution invalide, valeur (0,0), pas une réfutation) |
 | `nombre(X, K)` | un membre **présent** de la classe a le nombre K (certifiable s'il est présent selon l'auteur) | un membre présent a un autre nombre |
 
+**L'atome `role`** a pour appui un terme `role(V, R, E)` du graphe, ou un fait décidé
+`role_de_complement(V, L, E, R)` avec `complement(V, L, E)` dans le graphe. Un complément seul, ou un fait non décidé,
+n'appuie jamais un rôle. La langue n'est pas comparée (un rôle est un terme du moteur, non un mot) ; le complément
+jumeau garde, lui, sa préposition dans la langue du texte. Un rôle n'a aucun appui négatif.
+
 Une contrainte dont une variable n'est pas liée vaut inconnu. Ce qui réfute une contrainte est une assertion du graphe
 ou une distinction documentaire de K (la réfutation de `meme` par K est une conclusion relative à la source de K ;
 journal, D31). **La distinction documentaire** ne repose que sur des noms admissibles (de l'auteur, d'un porteur
@@ -226,7 +264,7 @@ de ses seules variables, telle que chaque atome sélectionné est vrai (1,0) ave
 dont **aucune prémisse n'est niée** : l'atome reformé avec le mot même de l'appui (`type(X, W)` pour une entité de mot
 W, `nom(X, [Clé])` pour un nom, etc. : « une lionne » ne certifie pas « un lion » quand le texte dit aussi « pas de
 lionne ») ; l'existence de chaque entité que l'appui cite (le type de son mot n'est pas nié pour sa classe : « un
-homme nommé Pierre ; il n'y a pas d'homme ») ; pour un rôle ou un complément, son événement (« la femme ne tient pas l'enfant » ôte au
+homme nommé Pierre ; il n'y a pas d'homme ») ; pour un rôle, un complément ou une lecture de rôle, son événement (« la femme ne tient pas l'enfant » ôte au
 rôle de « la femme tient l'enfant » sa prémisse). Chaque contrainte sélectionnée est vraie et certifiable (ou vraie
 sous hypothèse) ; une distinction établie ou un nombre ne sont certifiables que si l'existence de leurs entités n'est
 pas niée de façon certaine ; une négation seulement possible de cette existence en fait une conclusion sous hypothèse
@@ -340,7 +378,9 @@ preuve(Id, Versions, Regime, Sigma, Justifications, Hypotheses)
 ```
 
 L'appui d'un atome `complement` est `appui(complement(V, L, E), E, Passage, egal)`, où Passage est celui de
-l'événement V et E l'entité citée.
+l'événement V et E l'entité citée. L'appui d'un rôle par un fait décidé est
+`appui(role_de_complement(V, L, E, R), E, Passage, egal)`. Les hypothèses comprennent
+`hyp(lecture(relation), lecture_sans_negation(N, V, A))` (§ 1.1), où A est la liste triée des `Site=Valeur`.
 
 L'empreinte est celle du graphe validé (`variant_sha1` de ses assertions triées).
 
@@ -351,7 +391,9 @@ assertions (`assertions.pl`) et les primitives de K. Il **n'accepte qu'après av
 points suivants ; tout terme qu'il ne reconnaît pas est une raison de rejet.
 
 1. La preuve a la forme du § 5 : termes clos, listes, une justification `j/3` par élément.
-2. Les versions sont celles du noyau, de K et du graphe (empreinte recalculée sur le graphe validé).
+2. Les versions sont celles de K et du graphe (empreinte recalculée sur le graphe validé) ; la version du noyau est
+   admise : `noyau 0.5`, ou `noyau 0.4` si ni la preuve ni le graphe n'emploient `complement` ni Λ (sinon le rejet dit
+   `version_incompatible`).
 3. Le régime est celui de la requête.
 4. La sélection justifiée satisfait la formule ; chaque chemin désigne l'atome cité ; aucun n'est justifié deux fois.
 5. σ lie exactement les variables des atomes justifiés, chacune une fois, à une valeur de la bonne sorte
@@ -365,7 +407,10 @@ points suivants ; tout terme qu'il ne reconnaît pas est une raison de rejet.
    portent des noms non contredits, différents, sans alias, même par une chaîne) ; les hypothèses des atomes sont
    exactement celles que demandent les appuis cités (un sens supposé pour un lien qui n'est pas certain, une négation
    seulement possible de l'atome, de l'assertion citée, de l'existence d'une entité citée, de l'événement d'un rôle ou
-   d'un complément).
+   d'un complément). Pour un appui par un fait de Λ, le fait est recalculé décidé à partir du domaine admissible de
+   son site ; pour les hypothèses `lecture_sans_negation(N, V, A)`, il y en a exactement une par couple (N, V) dont V
+   est témoin de N dans une lecture sans l'être dans toutes, et A n'affecte que des sites de N et de V, chacun dans son
+   domaine, affecte chaque site non décidé, et ne fait pas de V un témoin de N.
 8. Aucun atome justifié n'a d'appui négatif sous σ, d'aucun énonciateur (§ 1.1), ni l'assertion qu'il cite, reformée
    avec son propre mot.
 9. Les lectures des appuis cités sont conjointes (§ 2, lot 4) : pour chaque occurrence citée par un appui à lien
