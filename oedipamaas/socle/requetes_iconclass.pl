@@ -339,7 +339,7 @@ compiler_avec_voisins(N, L, C) :-
     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
     fidelite:corriger_lot3(Cs2, Cs3),
     % SPEC P3 v0.3 : les jumeaux et role_non_decide, après la dernière correction d'ensemble
-    fidelite:corriger_roles(ajouter_roles_a_la_ligne, Cs3, Cs),
+    fidelite:corriger_roles(requetes_iconclass:ajouter_roles_a_la_ligne, Cs3, Cs),   % qualifiée : le contexte de fidelite:G est fidelite
     renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
