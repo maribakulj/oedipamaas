@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.8, 26/12, projet ; I et III implémentés sur branche, en revue)
+# La portée de la négation et de la modalité (spécification 0.13, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -150,10 +150,27 @@ suivra, comme à l'étape A.
   « is not by Saint Luke ») ou un `advmod` de la classe `adverbe_de_lieu`. Les autres `advmod` ne l'empêchent pas d'être attribut : ils comptent dans les conditions de I-a, et non pour I-b.
 - **Le sujet et les conjoints.** Le sujet est l'entité du `nsubj` ou du `nsubj:pass` de P. Un relatif est résolu par
   `referent/4`. Si le sujet n'a pas d'entité, ce qui est le cas d'un pronom, aucune coréférence n'est émise, mais I-b
-  s'applique quand même. Les conjoints sont les `conj` de P ou d'un jeton du groupe. La coréférence ne vise jamais
+  s'applique quand même. Les conjoints sont les `conj` de P ou d'un jeton du groupe **qui n'ont ni `nsubj` ni `nsubj:pass` propres,
+  ni `cop` propre** (0.12). Un `conj` qui a son propre sujet ou sa propre copule est une proposition coordonnée
+  (« …, son compagnon est saint Michel », « and the woman is Saint Margaret ») : il n'appartient pas au groupe, I-b ne
+  le touche pas, et il est lu comme un prédicat à part, avec son propre sujet, selon I-a, I-b ou la lecture actuelle.
+  Un `conj` qui a sa propre copule mais pas de sujet partage celui de P (« is not Saint George and is not Saint
+  Michael », « n'est pas saint Georges mais est saint Michel ») : il est lu de même comme un prédicat à part, avec le
+  sujet de P (0.13). Un membre du groupe qui porte sa propre négation (« saint Georges, pas saint Michel ») ne reçoit
+  aucune coréférence, ni de I-a ni de la règle existante de l'apposition, et ses entités sont `non_affirme` (0.13).
+  Limites déclarées : un sujet pronominal à complément (« Aucun des personnages ») et une négation analysée en `cc`
+  hors de la classe `negation_cc` ne sont pas couverts.
+  **À corriger avant toute activation par défaut** (seconde revue du code, 27/12) : un prédicat coordonné qui partage
+  le sujet n'hérite ni du modal ni du `mark` de P, si bien que « This figure may not be Saint George but be Saint
+  Michael » et « If … is not Saint George but is Saint Michael » donnent une coréférence affirmée ; un conjoint modal
+  (« and perhaps Saint Michael ») compte comme affirmé et retire la coréférence de P ; « C'est saint Georges, pas saint
+  Michel », analysé en `acl`, laisse Michel affirmé, comme sur main.
+  Un conjoint qui porte lui-même un mot de négation de I-b (« but not Saint Michael either ») est nié comme le groupe,
+  même s'il est introduit par un mot de `correction`. La coréférence ne vise jamais
   qu'un seul groupe. Elle n'est pas émise si le sujet est pluriel ou coordonné, ni si plusieurs groupes affirmés sont
   coordonnés.
-- **I-a, l'attribut affirmé.** Le lecteur émet `coref(sujet, groupe)` dans les deux langues, à six conditions. P n'a aucun `advmod` hors « ne », `focalisation`, et un mot de négation que I-b n'a pas retenu parce qu'une particule de focalisation l'accompagne (« pas seulement »). Il n'a aucun `cc` ni `det` de négation. Ni P ni sa copule n'ont d'`aux`
+- **I-a, l'attribut affirmé.** Le lecteur émet `coref(sujet, groupe)` dans les deux langues, à six conditions. Le sujet n'a lui-même aucun `det` de la classe `negation_det` (« Aucun personnage n'est saint
+  Georges ») : dans ce cas, aucune coréférence n'est émise et I-b s'applique au groupe (0.12). P n'a aucun `advmod` hors « ne », `focalisation`, et un mot de négation que I-b n'a pas retenu parce qu'une particule de focalisation l'accompagne (« pas seulement »). Il n'a aucun `cc` ni `det` de négation. Ni P ni sa copule n'ont d'`aux`
   modal, de `mark` ou de trait `Mood=Cnd` ou `Mood=Sub`. Aucune modalité autre que `affirme` n'est déjà posée. La
   phrase n'est pas interrogative. Le groupe n'est pas dans le domaine d'une négation (I-b). Dans tous les autres cas
   (« serait saint Georges », « no longer », « ni … ni »), I-a ne s'applique pas, et la lecture actuelle reste, sauf si
@@ -162,7 +179,7 @@ suivra, comme à l'étape A.
   négation. Dans ce cas, toutes les entités des jetons du groupe (« le roi David » en a deux), leurs noms et leurs propriétés reçoivent `modalite non_affirme`, et non `polarite neg`. I-b n'écrit que la modalité et ne change aucune polarité : une assertion déjà niée le reste. Le texte dit que la figure n'est pas Georges, pas que Georges est absent de l'image : nier l'entité
   réfuterait à tort un code appuyé ailleurs. Aucune modalité déjà posée autre que `affirme` n'est écrasée. Aucune
   coréférence n'est émise, y compris par la règle existante de la copule. Le conjoint introduit par un mot de la classe
-  `correction` (« mais saint Michel », « but Saint Michael ») est affirmé, et c'est lui qui reçoit la coréférence. Pour lui, les conditions 1, 2 et 6 de I-a, qui portent sur la négation de P, ne s'appliquent pas ; les conditions 3, 4 et 5, et celles du sujet, restent. Les autres conjoints suivent le groupe nié.
+  `correction` (« mais saint Michel », « but Saint Michael »), et qui ne porte pas de négation propre, est affirmé, et c'est lui qui reçoit la coréférence. Pour lui, les conditions 1, 2 et 6 de I-a, qui portent sur la négation de P, ne s'appliquent pas ; les conditions 3, 4 et 5, et celles du sujet, restent. Les autres conjoints suivent le groupe nié.
 - **I-c, le sujet d'une copule.** Quand le groupe est attribut, le sujet garde ses qualificatifs : une copule n'est
   pas un verbe nié au sens d'`argument_d_un_verbe_nie/2`. Cela ne vaut que pour la copule ainsi définie. Le passif nié
   d'un vrai verbe ne change pas : « saint Georges n'est pas peint ici » reste `non_affirme`, et « saint Georges n'est pas
@@ -175,12 +192,19 @@ suivra, comme à l'étape A.
 - **Hors de I.** La propriété adjectivale niée (« this lion is not black », N2), « il ne s'agit pas de saint Georges »,
   « cannot be identified as », le passif nié d'un vrai verbe, et l'identité supposée (M3).
 - **La défaillance de la coréférence existante avec `case`.** Sous l'option, aucune coréférence n'est émise pour un
-  prédicat qui a un `case`. Sans l'option, le défaut reste, et il est signalé à part.
+  prédicat dont un jeton du groupe a un `case` ou un `advmod` de la classe `adverbe_de_lieu` (0.9). Les deux marquent
+  un lieu, et non une identité. L'analyseur lit parfois « derrière » comme un adverbe, et c'est le même défaut. Un `case` intérieur au nom propre ne
+  compte pas (0.10). C'est celui d'un jeton de nom propre (`PROPN`) que la grappe rattache par `nmod` à un autre jeton de nom
+  propre de la grappe, comme « de » dans « Antoine de Padoue » : il fait partie du nom, et non du lien entre le groupe
+  et la phrase (0.11). Un nom commun à une extrémité suffit à garder l'effet du `case` : dans « le saint derrière
+  Georges », « saint » est un nom commun, et la phrase situe, sans identifier. Limite déclarée : un `nmod` de lieu
+  entre deux noms propres mal découpés par l'analyseur serait pris pour une particule du nom. La même
+  règle vaut pour la condition « P a un `case` » de « L'attribut ». Sans l'option, le défaut reste, et il est signalé à part.
 
 **III. L'œuvre sujet (option `oeuvre_sujet`).**
 - **La règle.** Elle vaut dans tous les genres, après l'ancrage. Elle porte sur le sujet actif (`nsubj`, pas
-  `nsubj:pass`) d'un verbe de `verbe_de_figuration/1` qui a un objet, sans condition de destinataire (0.7, ci-dessous). L'objet est ici un `obj`, un `xcomp` nominal (« représente à droite un lion »), ou, sous un verbe nié,
-  un `obl:arg` introduit par « de ». Si la tête du sujet a un sens dans la classe `support_ou_representation` du K
+  `nsubj:pass`, et chacun de ses `conj` : « la gravure et le dessin représentent un lion », 0.12) d'un verbe de `verbe_de_figuration/1` qui a un objet, sans condition de destinataire (0.7, ci-dessous). L'objet est ici un `obj`, un `xcomp` nominal (« représente à droite un lion »), ou, sous un verbe nié,
+  un `obl:arg` introduit par un mot de la classe `partitif` (« de », « d' », 0.12). Si la tête du sujet a un sens dans la classe `support_ou_representation` du K
   (celle de F1), n'est pas une personne nommée et **n'a aucun sens de personne** (`noun.person`, ce qui exclut
   « figure » et « model »), alors l'entité du sujet, son nom et ses propriétés non niées passent de `represente` à
   `non_ancre`. La règle s'applique que le verbe soit nié ou non. En français, WOLF ne donne à « figure » aucun sens de personne : « une figure montre un livre » passe donc à `non_ancre`, perte déclarée. La garde ne couvre pas non plus « image », « relief », « poster » ; « estampe », « vitrail », « planche », « miniature », « affiche », « œuvre » et « work » ne sont pas dans la classe, et la règle ne les voit pas. Elle ne réécrit aucune assertion niée, hors du partitif ci-dessous, et elle n'écrit
@@ -221,8 +245,8 @@ suivra, comme à l'étape A.
 - **Les tests.** Le test du partitif s'écrit sur ce qui se voit : le tableau n'est pas nié, et 48C514 est absent. Un
   cas dont la précondition ne tient pas (le code ne sort pas déjà sans l'option, comme « neither … nor ») est
   déclaré « sans objet » et ne compte pas comme réussi. Une attente prescrite ne se modifie pas d'après une sortie observée (0.8). « … but Saint Michael » garde l'attente
-  prescrite, qui veut Michel présent. L'échec en anglais, dû à l'analyse, est une **limite déclarée**. Le test reste,
-  marqué « échec connu » (`fixme` de plunit) : il est visible dans le compte rendu et ne fige pas la lecture actuelle.
+  prescrite, qui veut Michel présent. L'échec en anglais, dû à l'analyse, est une **limite déclarée**. Les tests de ce cas, assertions et codes, restent,
+  marqués « échec connu » (`fixme` de plunit), et leur but échoue vraiment quand l'attente n'est pas tenue : il est visible dans le compte rendu et ne fige pas la lecture actuelle.
   « Saint Georges n'est pas armé » est hors de I, et aucun test ne fige sa lecture.
 
 **La notice (question du coordinateur).** En notice, « Ce personnage est saint Georges » ne donne rien. C'est l'effet
@@ -311,6 +335,11 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.13 (27/12) : prédicat coordonné sans sujet propre lu avec le sujet de P ; membre du groupe nié sans coréférence ; limites déclarées.
+- 0.12 (27/12, revue du code) : une proposition coordonnée (avec son sujet ou sa copule) n'est pas un conjoint de l'attribut ; conjoint nié après « mais » nié ; sujet à déterminant négatif sans coréférence ; III étendu aux conjoints du sujet ; classes `partitif` et `auxiliaire_du_temps`.
+- 0.11 (27/12) : la particule intérieure exige deux jetons de nom propre (« le saint derrière Georges » sans coréférence).
+- 0.10 (27/12) : `case` intérieur au nom propre (« Antoine de Padoue ») sans effet ; « but Saint Michael » : échec connu aux deux niveaux, assertions et codes.
+- 0.9 (27/12) : sous `identites`, la coréférence existante est aussi supprimée devant un adverbe de lieu.
 - 0.8 (26/12, contre-vérification de la PR #154) : exemption de I-e retirée ; « but Saint Michael » garde l'attente prescrite (échec connu, déclaré) ; renvoi au destinataire aligné.
 - 0.7 (26/12, implémentation) : III sans condition de destinataire ; exclusions et conditions de I-a lues sur tout le groupe ; aucun champ de protocole nouveau pour le chemin historique.
 - 0.6 (26/12, implémentation) : marques de l'attribut sur tout le groupe ; destinataire limité à `obl:arg` pour III ; I-b ne touche pas les assertions niées ; I-e correction de la lecture de base ; classes sans provenance par entrée ; options sans effet sur le chemin historique ; tests sans objet déclarés.
