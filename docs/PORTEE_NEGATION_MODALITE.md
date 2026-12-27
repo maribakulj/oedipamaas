@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.9, 26/12, projet ; I et III implémentés sur branche, en revue)
+# La portée de la négation et de la modalité (spécification 0.10, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -176,7 +176,10 @@ suivra, comme à l'étape A.
   « cannot be identified as », le passif nié d'un vrai verbe, et l'identité supposée (M3).
 - **La défaillance de la coréférence existante avec `case`.** Sous l'option, aucune coréférence n'est émise pour un
   prédicat dont un jeton du groupe a un `case` ou un `advmod` de la classe `adverbe_de_lieu` (0.9). Les deux marquent
-  un lieu, et non une identité. L'analyseur lit parfois « derrière » comme un adverbe, et c'est le même défaut. Sans l'option, le défaut reste, et il est signalé à part.
+  un lieu, et non une identité. L'analyseur lit parfois « derrière » comme un adverbe, et c'est le même défaut. Un `case` intérieur au nom propre ne
+  compte pas (0.10). C'est celui d'un jeton que la grappe du nom rattache à un autre jeton de la grappe par `nmod`,
+  comme « de » dans « Antoine de Padoue » : il fait partie du nom, et non du lien entre le groupe et la phrase. La même
+  règle vaut pour la condition « P a un `case` » de « L'attribut ». Sans l'option, le défaut reste, et il est signalé à part.
 
 **III. L'œuvre sujet (option `oeuvre_sujet`).**
 - **La règle.** Elle vaut dans tous les genres, après l'ancrage. Elle porte sur le sujet actif (`nsubj`, pas
@@ -222,8 +225,8 @@ suivra, comme à l'étape A.
 - **Les tests.** Le test du partitif s'écrit sur ce qui se voit : le tableau n'est pas nié, et 48C514 est absent. Un
   cas dont la précondition ne tient pas (le code ne sort pas déjà sans l'option, comme « neither … nor ») est
   déclaré « sans objet » et ne compte pas comme réussi. Une attente prescrite ne se modifie pas d'après une sortie observée (0.8). « … but Saint Michael » garde l'attente
-  prescrite, qui veut Michel présent. L'échec en anglais, dû à l'analyse, est une **limite déclarée**. Le test reste,
-  marqué « échec connu » (`fixme` de plunit) : il est visible dans le compte rendu et ne fige pas la lecture actuelle.
+  prescrite, qui veut Michel présent. L'échec en anglais, dû à l'analyse, est une **limite déclarée**. Les tests de ce cas, assertions et codes, restent,
+  marqués « échec connu » (`fixme` de plunit), et leur but échoue vraiment quand l'attente n'est pas tenue : il est visible dans le compte rendu et ne fige pas la lecture actuelle.
   « Saint Georges n'est pas armé » est hors de I, et aucun test ne fige sa lecture.
 
 **La notice (question du coordinateur).** En notice, « Ce personnage est saint Georges » ne donne rien. C'est l'effet
@@ -312,6 +315,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.10 (27/12) : `case` intérieur au nom propre (« Antoine de Padoue ») sans effet ; « but Saint Michael » : échec connu aux deux niveaux, assertions et codes.
 - 0.9 (27/12) : sous `identites`, la coréférence existante est aussi supprimée devant un adverbe de lieu.
 - 0.8 (26/12, contre-vérification de la PR #154) : exemption de I-e retirée ; « but Saint Michael » garde l'attente prescrite (échec connu, déclaré) ; renvoi au destinataire aligné.
 - 0.7 (26/12, implémentation) : III sans condition de destinataire ; exclusions et conditions de I-a lues sur tout le groupe ; aucun champ de protocole nouveau pour le chemin historique.
