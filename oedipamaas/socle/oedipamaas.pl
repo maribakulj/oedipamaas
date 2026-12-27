@@ -497,7 +497,7 @@ lancer(lot(E, S), _, Ctx, Code) :-
     get_time(T1), Duree is T1 - T0,
     manifeste_du_lot(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),
     file_name_extension(Racine, _, S), atom_concat(Racine, '.manifeste.json', FM),
-    verifier_manifeste(M),
+    verifier_manifeste(M, Compte.politiques),
     setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_write_dict(Mo, M, [width(80)]), close(Mo)),
     N = Compte.documents, Ne = Compte.erreurs,
     % A1, C3 : la durée par document ne compte pas les documents sans description (rien n'y a été analysé)
@@ -515,8 +515,9 @@ ecrire_et_compter(Out, Ligne-Mes, C0, C) :-
 % Le compte du lot (les seules choses que le manifeste et le résumé lisent des lignes) : documents, erreurs, incomplets, sans_description (A1, C3), codes par
 % statut, couts (par phase, la liste des valeurs mesurées : les agrégats de phase en ont besoin, médiane comprise : un petit nombre par
 % document, jamais une ligne), langues des documents, code de sortie, sans_appui (les codes écrits d'usage appui_lexical_direct sans appui
-% lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3).
-compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, ancrage: [], statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: []}) :-
+% lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3),
+% politiques (les versions.politique distinctes des lignes, pour le contrôle du lot ; protocole:politique_portee/2).
+compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, ancrage: [], statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: [], politiques: []}) :-
     findall(P-[], ( phases_couts(Phs), member(P, Phs) ), Cs).
 
 compter_ligne(L, Mes, C0, C) :-
@@ -538,7 +539,8 @@ compter_ligne(L, Mes, C0, C) :-
     omis_de_ligne(L, C0.omis, Omis),
     (   get_dict(figure, L, "sans_description") -> Nsd is C0.sans_description + 1 ; Nsd = C0.sans_description ),
     (   get_dict(lecture, L, Lec), get_dict(ancrage, Lec, An0), atom_string(An, An0) -> ajouter_statut(An, C0.ancrage, Anc) ; Anc = C0.ancrage ),
-    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, ancrage: Anc, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis}).
+    politique_portee(L, Politique), sort([Politique|C0.politiques], Politiques),
+    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, ancrage: Anc, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis, politiques: Politiques}).
 
 ajouter_statut(S, Ps0, Ps) :-
     (   select(S-N0, Ps0, Ps1) -> N is N0 + 1, Ps = [S-N|Ps1] ; Ps = [S-1|Ps0] ).
@@ -548,8 +550,11 @@ ajouter_couts(L, Mes, P-Vs0, P-Vs) :-
     % A1, C3 : un document sans description (rien n'a été analysé) n'entre pas dans les agrégats de coûts : il est compté à part
     (   Mes = m(Couts, _), get_dict(erreur, L, null), \+ get_dict(figure, L, _), get_dict(P, Couts, V), number(V) -> Vs = [V|Vs0] ; Vs = Vs0 ).
 
-verifier_manifeste(M) :-
-    atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es),
+% le manifeste, puis le lot (R3) : les lignes écrites et le manifeste portent la même versions.politique
+verifier_manifeste(M, Politiques) :-
+    atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es0),
+    valider_politique_du_lot(Politiques, M, Es1),
+    append(Es0, Es1, Es),
     (   Es == [] -> true ; throw(error(manifeste_non_conforme(Es), _)) ).
 
 % lire_entree_jsonl(+Fichier, +Ctx, -Items, -LignesVides) : Items [item(N, ok(Doc)) | item(N, erreur(Id, Code, Champ, Msg))],

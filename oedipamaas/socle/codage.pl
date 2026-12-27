@@ -25,6 +25,8 @@
                             renforcee(_) (F-28, R4 : une suffisante renforcée est au plus etablissable, même d'une famille
                             justifiée, jusqu'à une qualification indépendante ; renforcement.pl) : un candidat, jamais un code
             candidat        la suffisante est établie, mais la compilation n'est que partielle
+                            Pour ces trois statuts, la suffisante est établie sans hypothèse : une preuve qui en porte une est une
+                            incohérence du moteur et lève une erreur (R-1 ; exiger_preuves_sans_hypothese/1)
             conditionnel    la suffisante n'est établie que sous hypothèses (distinction, sens, négation possible).
                             NE PAS EXPLOITER AUTOMATIQUEMENT (décision du 27/11). Depuis le lot 4, une hypothèse de
                             sens nomme son occurrence et les lectures d'une solution sont conjointes (une occurrence,
@@ -436,6 +438,7 @@ plafond_de_renforcement(Raisons, Statut0, Statut) :-
     ).
 
 statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
+    exiger_preuves_sans_hypothese(Ps),
     (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
     ;   St == compilee, famille_de_requete_justifiee(Fa, Q, L) -> Statut = etabli
     ;   St == compilee -> Statut = etablissable
@@ -451,6 +454,16 @@ statut(_, _, _, _, _, _, ecartee, D, suffisante_ecartee, D) :- !.
 statut(_, _, _, _, _, _, incomplet, D, incomplet, D) :- !.
 statut(_, _, _, _, _, _, inconnue, _, sans_suffisante, []).
 statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
+
+% exiger_preuves_sans_hypothese(+Preuves) (R-1) : sous le statut « etablie », aucune preuve ne porte d'hypothèse. Contrôle fait ici, sur
+% le terme preuve/6 (son dernier argument), sans s'en remettre au moteur : une hypothèse sous ce statut est une incohérence du moteur,
+% une erreur explicite, jamais un repli vers « conditionnel ». Une preuve d'une autre forme n'est pas de son ressort : le vérificateur
+% la rejette.
+exiger_preuves_sans_hypothese(Preuves) :-
+    (   member(preuve(Id, _, _, _, _, Hs), Preuves), Hs \== []
+    ->  throw(error(erreur_interne(etablie_avec_hypotheses(Id, Hs)), context(codage:statut/10, _)))
+    ;   true
+    ).
 
 % les familles de constructions dont la suffisance est justifiée (C3.3 : un échantillon jugé par famille, borne
 % supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour. La politique : chaque clause de
@@ -476,12 +489,14 @@ controler_entree(E) :-
 famille_justifiee(Sig, LQ) :- familles_de_la_politique(Es), memberchk(famille_justifiee(Sig, LQ), Es).
 
 % famille_de_requete_justifiee(+Famille, +Requete, +LQ) : la signature exacte de la suffisante est-elle approuvée dans la langue de la
-% requête ? Famille (Type/NA/Formes, de l'index) donne le type du libellé. Sans suffisante, ou pour une requête mal formée (elle n'a
-% pas de signature et la compilation la dit invalide), non. La signature n'est calculée que si la politique n'est pas vide. LQ est un
-% atome (une langue non liée s'unifierait à toute langue approuvée).
+% requête ? Famille (Type/NA/Formes, de l'index) donne le type du libellé. Sans suffisante, pour une requête mal formée (elle n'a
+% pas de signature et la compilation la dit invalide) ou pour la famille « reference » (les requêtes de référence de outils/croise/ :
+% jamais justifiées), non. La signature n'est calculée et LQ n'est contrôlé que si la politique n'est pas vide (liste vide : échec sans
+% contrôle). LQ est alors un atome (une langue non liée s'unifierait à toute langue approuvée).
 famille_de_requete_justifiee(Famille, Requete, LQ) :-
-    must_be(atom, LQ),
     familles_de_la_politique(Es), Es \== [],
+    must_be(atom, LQ),
+    Famille \== reference,
     Requete \== aucune,
     ( Requete = requete(_, _) -> true ; type_error(requete, Requete) ),
     requetes:bien_formee(Requete, []),
