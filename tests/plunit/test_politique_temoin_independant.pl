@@ -1,4 +1,4 @@
-/*  Tests indépendants, d'après la spécification seule (SPEC_IMPL_I3_I5_TEMOIN.md, notée SPEC, amendements v0.2 compris ;
+/*  Tests indépendants, d'après la spécification seule (SPEC_IMPL_I3_I5_TEMOIN.md, notée SPEC, amendements v0.2, v0.3 et v0.3.1 compris ;
     docs/CHEMIN_COMPLET_2612.md, § 3, invariants I-1 à I-6) : signature exacte des familles (I-5), politique d'approbation (I-3, I-4), témoins des preuves.
     Du code testé, seuls l'interface (noms, arités, formes des termes et des champs) est reprise. Les attendus viennent de SPEC.
 
@@ -79,26 +79,32 @@ graine_variable(G) :-
     ;   get_time(T), G is truncate(T * 1000) mod 1000000 ),
     format(user_error, "~N% graine variable : OEDIPAMAAS_GRAINE_I5=~w~n", [G]).
 
-% --- L'oracle de la signature, écrit d'après SPEC § 1 -------------------------------------------------------------------------
-% Deux requêtes ont la même signature si et seulement si leurs formes sans mots sont égales à une bijection des variables et à
-% l'ordre des membres des connecteurs près (énumération de toutes les bijections : réservé à peu de variables).
+% --- L'oracle de la signature, écrit d'après SPEC § 1 et v0.3 (C6) ---------------------------------------------------------------
+% Deux requêtes ont la même signature si et seulement si leurs formes sont égales à une bijection des variables, une bijection des
+% emplacements de mots et l'ordre des membres des connecteurs près (énumération de toutes les bijections : réservé à peu de symboles).
+% v0.3 : un emplacement de mots est un symbole m(Contenu) : deux emplacements de même contenu sont un même symbole (la partition
+% d'égalité est gardée) ; le contenu d'un nom est l'ensemble de ses variantes (v0.2) ; le mot d'une relation reste écrit.
 
 sans_mots(et(Fs), et(Gs)) :- !, maplist(sans_mots, Fs, Gs).
 sans_mots(ou(Fs), ou(Gs)) :- !, maplist(sans_mots, Fs, Gs).
-sans_mots(type(X, _), type(X, w)).
-sans_mots(propriete(X, _), propriete(X, w)).
-sans_mots(evenement(E, _), evenement(E, w)).
-sans_mots(relation(X, _, Y), relation(X, w, Y)).
-sans_mots(nom(X, _), nom(X, w)).            % SPEC v0.2 : la liste de variantes est un seul emplacement, quelle que soit sa longueur
-sans_mots(genre(_), genre(w)).
+sans_mots(type(X, W), type(X, m(W))).
+sans_mots(propriete(X, W), propriete(X, m(W))).
+sans_mots(evenement(E, W), evenement(E, m(W))).
+sans_mots(relation(X, R, Y), relation(X, R, Y)).
+sans_mots(nom(X, Ks), nom(X, m(S))) :- sort(Ks, S).
+sans_mots(genre(W), genre(m(W))).
 sans_mots(role(E, R, X), role(E, R, X)).
 sans_mots(meme(X, Y), meme(X, Y)).
 sans_mots(distincts(X, Y), distincts(X, Y)).
 sans_mots(nombre(X, N), nombre(X, N)).
 
 variables_de(F, Vs) :- findall(V, ( sub_term(V, F), nonvar(V), V = v(_) ), L), sort(L, Vs).
+symboles_de(F, Ss) :- findall(S, ( sub_term(S, F), nonvar(S), ( S = v(_) -> true ; S = m(_) ) ), L), sort(L, Ss).
+generique(v(_), v(x)).
+generique(m(_), m(x)).
 
 substituer(M, v(N), W) :- !, memberchk(v(N)-W, M).
+substituer(M, m(C), W) :- !, memberchk(m(C)-W, M).
 substituer(M, T, U) :- is_list(T), !, maplist(substituer(M), T, U).
 substituer(M, T, U) :- compound(T), !, T =.. [F|As], maplist(substituer(M), As, Bs), U =.. [F|Bs].
 substituer(_, T, T).
@@ -109,7 +115,7 @@ rangee(A, A).
 
 isomorphes(F1, F2) :-
     sans_mots(F1, A1), sans_mots(F2, A2),
-    variables_de(A1, V1), variables_de(A2, V2), same_length(V1, V2),
+    symboles_de(A1, V1), symboles_de(A2, V2), same_length(V1, V2),
     squelette(A1, K), squelette(A2, K),                           % filtres nécessaires, pour élaguer
     maplist(occurrences_de(A1), V1, I1), maplist(occurrences_de(A2), V2, I2),
     msort(I1, M), msort(I2, M),
@@ -120,13 +126,14 @@ isomorphes(F1, F2) :-
 apparier([], _, []).
 apparier([I-V|R], P2, [V-W|S]) :- select(I-W, P2, Reste), apparier(R, Reste, S).
 
-squelette(F, K) :- variables_de(F, Vs), findall(V-v(x), member(V, Vs), M), substituer(M, F, G), rangee(G, K).
-% les atomes où paraît la variable V, V marquée et les autres effacées : invariant sous renommage et réordonnancement
+squelette(F, K) :- symboles_de(F, Ss), findall(S-G0, ( member(S, Ss), generique(S, G0) ), M), substituer(M, F, G), rangee(G, K).
+% les atomes où paraît le symbole V, V marqué et les autres effacés : invariant sous renommage et réordonnancement
 occurrences_de(F, V, Os) :-
-    findall(A, ( sub_term(A, F), compound(A), A \= et(_), A \= ou(_), A \= v(_), \+ is_list(A), occurs_var(V, A) ), As),
+    findall(A, ( sub_term(A, F), compound(A), A \= et(_), A \= ou(_), A \= v(_), A \= m(_), \+ is_list(A), occurs_var(V, A) ), As),
     maplist(marquer(V), As, Bs), msort(Bs, Os).
 occurs_var(V, A) :- once(( sub_term(X, A), X == V )).
-marquer(V, A, B) :- variables_de(A, Vs), maplist({V}/[W, W-N]>>( W == V -> N = v(moi) ; N = v(autre) ), Vs, M), substituer(M, A, B).
+marquer(V, A, B) :- symboles_de(A, Ss), maplist({V}/[S, S-N]>>marque(V, S, N), Ss, M), substituer(M, A, B).
+marque(V, S, N) :- ( S == V -> Q = moi ; Q = autre ), compound_name_arity(S, Nom, 1), compound_name_arguments(N, Nom, [Q]).
 
 % --- Le générateur de requêtes ------------------------------------------------------------------------------------------------
 
@@ -147,7 +154,6 @@ atome_(8, et([type(X, W), type(Y, W2), distincts(X, Y)])) :-
     referent(X), repeat, referent(Y), Y \== X, !, mot(W), mot(W2).
 
 variantes(Ws) :- random_between(1, 4, N), length(Ws, N), maplist([W]>>random_member(W, [lion, agneau, roi, georges, 'saint georges']), Ws).
-variantes_neuves(Ws) :- random_between(1, 6, N), length(Ws, N), maplist([W]>>random_member(W, [chien, 'saint georges', 'épée', w, v1]), Ws).
 
 formule(D, F) :-
     random_between(1, 10, I),
@@ -169,15 +175,32 @@ renommer(F, G) :-
     variables_de(F, Vs), length(Vs, N), findall(J, between(1, N, J), Is), random_permutation(Is, P),
     maplist([V, I, V-v(Nom)]>>atom_concat(z, I, Nom), Vs, P, M), substituer(M, F, G).
 
-remplacer_mots(et(Fs), et(Gs)) :- !, maplist(remplacer_mots, Fs, Gs).
-remplacer_mots(ou(Fs), ou(Gs)) :- !, maplist(remplacer_mots, Fs, Gs).
-remplacer_mots(type(X, _), type(X, W)) :- !, mot_neuf(W).
-remplacer_mots(propriete(X, _), propriete(X, W)) :- !, mot_neuf(W).
-remplacer_mots(evenement(X, _), evenement(X, W)) :- !, mot_neuf(W).
-remplacer_mots(relation(X, _, Y), relation(X, W, Y)) :- !, mot_neuf(W).
-remplacer_mots(nom(X, _), nom(X, Ws)) :- !, variantes_neuves(Ws).     % une clé est un atome ; la longueur change aussi
-remplacer_mots(A, A).
-mot_neuf(W) :- random_member(W, [chien, cheval, 'saint georges', 'épée', 1000, w, v1]).
+% remplacer_mots(+F, -G) : d'autres mots, à partition d'égalité des emplacements gardée (v0.3) : chaque mot distinct devient un mot neuf
+% distinct, chaque ensemble de variantes un ensemble neuf distinct (la longueur change aussi) ; les mots de relation restent.
+remplacer_mots(F, G) :-
+    findall(C, contenu_de(F, C), Cs0), sort(Cs0, Cs),
+    random_permutation([chien, cheval, 'saint georges', 'épée', 1000, w, v1, w1, w2], Reserve),
+    foldl(mot_neuf, Cs, Paires, Reserve-1, _),
+    remplacer(Paires, F, G).
+contenu_de(F, C) :- sub_term(A, F), nonvar(A), mot_ou_nom(A, C).
+mot_ou_nom(type(_, W), mot(W)).
+mot_ou_nom(propriete(_, W), mot(W)).
+mot_ou_nom(evenement(_, W), mot(W)).
+mot_ou_nom(genre(W), mot(W)).
+mot_ou_nom(nom(_, Ks), noms(S)) :- sort(Ks, S).
+% une clé est un atome ; chaque ensemble neuf a un élément propre (cle_I), qui le distingue des autres
+mot_neuf(mot(W), mot(W)-N, R0-I, R-J) :- !, J is I + 1, ( R0 = [N|R] -> true ; R = R0, atom_concat(neuf, I, N) ).
+mot_neuf(noms(S), noms(S)-[Propre|Autres], R-I, R-J) :-
+    J is I + 1, atom_concat(cle_, I, Propre), random_between(0, 5, K), length(Autres, K),
+    maplist([X]>>random_member(X, [chien, 'saint georges', 'épée', w, v1]), Autres).
+remplacer(P, et(Fs), et(Gs)) :- !, maplist(remplacer(P), Fs, Gs).
+remplacer(P, ou(Fs), ou(Gs)) :- !, maplist(remplacer(P), Fs, Gs).
+remplacer(P, type(X, W), type(X, N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, propriete(X, W), propriete(X, N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, evenement(X, W), evenement(X, N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, genre(W), genre(N)) :- !, memberchk(mot(W)-N, P).
+remplacer(P, nom(X, Ks), nom(X, N)) :- !, sort(Ks, S), memberchk(noms(S)-N, P).
+remplacer(_, A, A).
 
 % changer une seule occurrence d'une variable (le partage change, à l'alpha-équivalence près ou non : l'oracle décide)
 muter_partage(F, G) :-
@@ -254,12 +277,15 @@ test(les_quatre_exemples_exiges_sont_distincts) :-
     assertion(length(L, 4)), assertion(length(U, 4)).
 test(forme_ecrite_chaine) :- sig(type(v(x), lion), S), assertion(string(S)), assertion(S \== "").
 test(lion_et_chien_meme_signature) :- sig(type(v(x), lion), S1), sig(type(v(x), chien), S2), assertion(S1 == S2).
-test(les_mots_de_tous_les_atomes_sont_abstraits) :-
+test(les_mots_de_tous_les_atomes_sont_abstraits) :-          % v0.3 : sauf le mot de relation, gardé (CE2)
     sig(et([type(v(x), lion), propriete(v(x), rouge), relation(v(x), sur, v(y)), nom(v(y), [georges]), evenement(v(e), tuer),
             role(v(e), agent, v(y))]), S1),
-    sig(et([type(v(x), chien), propriete(v(x), vert), relation(v(x), sous, v(y)), nom(v(y), [michel]), evenement(v(e), porter),
+    sig(et([type(v(x), chien), propriete(v(x), vert), relation(v(x), sur, v(y)), nom(v(y), [michel]), evenement(v(e), porter),
             role(v(e), agent, v(y))]), S2),
-    assertion(S1 == S2).
+    assertion(S1 == S2),
+    sig(et([type(v(x), chien), propriete(v(x), vert), relation(v(x), sous, v(y)), nom(v(y), [michel]), evenement(v(e), porter),
+            role(v(e), agent, v(y))]), S3),
+    assertion(S1 \== S3).
 test(un_mot_qui_ressemble_a_une_variable_ou_a_l_abstraction) :-     % limite : mots « w », « v1 », entier de concept
     sig(type(v(x), lion), S), forall(member(W, [w, v1, v2, 1000, 'v(x)']), ( sig(type(v(x), W), S1), assertion(S1 == S) )).
 test(renommer_les_variables_ne_change_rien) :-
@@ -357,7 +383,7 @@ campagne_noms(Graine, N) :-
 
 test(le_nombre_de_variantes_ne_compte_pas) :-
     sig(nom(v(x), [georges]), S1), sig(nom(v(x), [michel, 'saint michel', michael]), S2),
-    assertion(S1 == S2), assertion(sub_string(S1, _, _, _, "nom(v1,w)")).
+    assertion(S1 == S2), assertion(sub_string(S1, _, _, _, "nom(v1,w1)")).   % v0.3 : w1
 test(longueurs_de_un_a_trente) :-                 % limite
     sig(nom(v(x), [a]), S),
     forall(between(1, 30, N), ( length(Ks, N), maplist(=(georges), Ks), sig(nom(v(x), Ks), S2), assertion(S2 == S) )).
@@ -403,7 +429,7 @@ ordre(commande_puis_codage, [oedipamaas, codage], signature_famille).
 
 test(signature_calculable, [forall(ordre(Nom, Ms, Par))]) :-
     signature_en_processus(Ms, Par, Exit, Sortie),
-    assertion(Nom-Exit-Sortie == Nom-0-"signature(classe,type(v1,w))").
+    assertion(Nom-Exit-Sortie == Nom-0-"signature(classe,type(v1,w1))").      % v0.3 : w1
 
 :- end_tests(signature_chargement).
 
@@ -813,3 +839,224 @@ test(generateur_decalages_graine_fixee) :- campagne_temoins(2612, 40).
 test(generateur_decalages_graine_variable) :- graine_variable(G), campagne_temoins(G, 40).
 
 :- end_tests(temoins_construits).
+
+% ==============================================================================================================================
+% Les contre-exemples des revues, en tests fixes (SPEC v0.3 et v0.3.1) : CE1 (partition d'égalité des mots), CE2 (mots de relation),
+% puis R-1 et CE9 (codage:statut/10). CE1, CE2 et CE9 sont les noms de SPEC et de la revue de la PR #156.
+
+% paire_fixe(Nom, F1, F2, Attendu) : « egales » ou « differentes » au sens de la signature. Les attendus sont écrits à la main d'après
+% SPEC : ils contrôlent à la fois le moteur et l'oracle ci-dessus.
+deux_types(W1, W2, et([type(v(x), W1), type(v(y), W2)])).
+
+de_(R, et([type(v(x), homme), type(v(y), arbre), relation(v(x), R, v(y))])).
+
+% CE1 (v0.3, C6)
+paire_fixe(ce1_homme_homme_contre_homme_femme, F1, F2, differentes) :- deux_types(homme, homme, F1), deux_types(homme, femme, F2).
+paire_fixe(ce1_revue_homme_homme_contre_homme_pomme, F1, F2, differentes) :- deux_types(homme, homme, F1), deux_types(homme, pomme, F2).
+paire_fixe(ce1_memes_partitions_egales, F1, F2, egales) :- deux_types(homme, homme, F1), deux_types(lion, lion, F2).
+paire_fixe(ce1_memes_partitions_distinctes, F1, F2, egales) :- deux_types(homme, femme, F1), deux_types(lion, agneau, F2).
+paire_fixe(ce1_ordre_des_mots_sans_effet, F1, F2, egales) :- deux_types(homme, femme, F1), deux_types(femme, homme, F2).
+paire_fixe(ce1_limite_meme_variable, et([type(v(x), homme), type(v(x), homme)]), et([type(v(x), homme), type(v(x), femme)]), differentes).
+paire_fixe(ce1_limite_disjonction, ou([type(v(x), a), type(v(x), a)]), ou([type(v(x), a), type(v(x), b)]), differentes).
+paire_fixe(ce1_limite_trois_emplacements,          % deux égaux sur trois : la place de l'égalité compte, pas seulement leur nombre
+           et([type(v(x), a), type(v(y), a), propriete(v(x), b)]), et([type(v(x), a), type(v(y), b), propriete(v(x), a)]), differentes).
+% v0.3 : « deux emplacements égaux ont le même indice » : vaut aussi quand le mot est un identifiant de concept (un entier)
+paire_fixe(ce1_limite_concepts_egaux_ou_non, F1, F2, differentes) :- deux_types(1000, 1000, F1), deux_types(1000, 2001, F2).
+paire_fixe(ce1_limite_concept_ou_mot_meme_partition, F1, F2, egales) :- deux_types(1000, 1000, F1), deux_types(lion, lion, F2).
+% v0.3.1 : même indice quel que soit le foncteur qui porte le mot
+paire_fixe(foncteurs_type_propriete_egaux, et([type(v(x), rouge), propriete(v(y), rouge)]),
+           et([type(v(x), homme), propriete(v(y), rouge)]), differentes).
+paire_fixe(foncteurs_type_propriete_renommes, et([type(v(x), a), propriete(v(y), a)]),
+           et([type(v(x), b), propriete(v(y), b)]), egales).
+paire_fixe(foncteurs_type_evenement, et([type(v(x), combat), evenement(v(e), combat), role(v(e), agent, v(x))]),
+           et([type(v(x), homme), evenement(v(e), combat), role(v(e), agent, v(x))]), differentes).
+paire_fixe(foncteurs_type_genre, et([genre(portrait), type(v(x), portrait)]), et([genre(portrait), type(v(x), homme)]), differentes).
+% v0.3.1 : deux listes sont égales si elles ont le même ensemble de variantes ; une liste n'est jamais égale à un atome
+paire_fixe(listes_meme_ensemble, et([nom(v(x), [a, b]), nom(v(y), [b, a, a])]), et([nom(v(x), [c]), nom(v(y), [c])]), egales).
+paire_fixe(listes_ensembles_differents, et([nom(v(x), [a, b]), nom(v(y), [a, c])]), et([nom(v(x), [c]), nom(v(y), [c])]), differentes).
+paire_fixe(listes_qui_se_recouvrent, et([nom(v(x), [a, b]), nom(v(y), [a, c])]), et([nom(v(x), [d]), nom(v(y), [e])]), egales).
+paire_fixe(liste_jamais_egale_a_un_atome, et([nom(v(x), [georges]), type(v(y), georges)]),
+           et([nom(v(x), [georges]), type(v(y), lion)]), egales).
+% CE2 (v0.3, C6) : le mot d'une relation reste écrit
+paire_fixe(ce2_de_contre_tient, F1, F2, differentes) :- de_(de, F1), de_(tient, F2).
+paire_fixe(ce2_relation_seule, relation(v(x), de, v(y)), relation(v(x), tient, v(y)), differentes).
+paire_fixe(ce2_meme_relation_autres_mots, F1, et([type(v(x), lion), type(v(y), ange), relation(v(x), de, v(y))]), egales) :- de_(de, F1).
+paire_fixe(ce2_limite_of_et_de, F1, F2, differentes) :- de_(de, F1), de_(of, F2).          % le mot écrit, pas un rôle traduit
+paire_fixe(ce2_limite_deux_relations, et([relation(v(x), de, v(y)), relation(v(y), sur, v(x))]),
+           et([relation(v(x), sur, v(y)), relation(v(y), sur, v(x))]), differentes).
+
+% --- CE1 et CE2 au codage : approuver l'une des deux ne justifie pas l'autre (fonctions publiques du module codage)
+
+justifiee_fr(F) :- codage:famille_de_requete_justifiee(classe/1/[[type]], requete(n, F), fr).
+
+entree_ce1('HH', F) :- deux_types(homme, homme, F).
+entree_ce1('HF', F) :- deux_types(homme, femme, F).
+
+index_ce1 :-
+    retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+    forall(entree_ce1(N, F),
+           assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, F), aucune, compilee, [], classe/1/[[type]]))),
+    codage:reindexer.
+
+coder_ce1(Statuts) :-
+    un_graphe("homme femme", [e(e1, homme, p_1), e(e2, femme, p_2)], [passage(p_1, 0, 5), passage(p_2, 6, 11)], G),
+    k_essai(K), codage:coder(fr, G, indexe, [k(K), normaliser(non)], R),
+    findall(N-S, member(code(N, S, _, _), R), L), msort(L, Statuts).
+
+% --- R-1 et CE9 : codage:statut/10 (K, graphe, langue, requête, statut de compilation, famille, satisfaction, preuves, statut, preuves)
+% Les preuves sont celles que le noyau construit lui-même : « fruit » par mot égal (sans hypothèse), « pomme », mot polysémique (avec).
+
+q_fruit(requete('F', type(v(x), fruit))).
+statut_de_compilation(St) :- member(St, [compilee, partielle, non_prise_en_charge]).    % le vocabulaire du protocole
+
+graphe_fruit(Quoi, G) :-
+    ( Quoi == libre -> Es = [e(e1, fruit, p_1)], Ps = [passage(p_1, 0, 5)]
+    ; Quoi == hypothese -> Es = [e(e2, pomme, p_2)], Ps = [passage(p_2, 6, 11)]
+    ; Es = [e(e1, fruit, p_1), e(e2, pomme, p_2)], Ps = [passage(p_1, 0, 5), passage(p_2, 6, 11)] ),
+    un_graphe("fruit pomme", Es, Ps, G).
+
+preuves_fruit(Quoi, Statut, Ps) :-
+    q_fruit(Q), graphe_fruit(Quoi, G), k_essai(K),
+    setup_call_cleanup(
+        ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+          assertz(requetes_index:requete_compilee('F', fr, classe, Q, aucune, compilee, [], classe/1/[[type]])),
+          codage:reindexer ),
+        codage:coder(fr, G, indexe, [k(K), normaliser(non)], [code('F', Statut, Ps, _)]),
+        vider_index).
+
+% Une preuve nomme l'empreinte du graphe sur lequel elle a été construite. Pour donner à statut/10, sur le seul graphe « les_deux »,
+% les preuves des deux sortes, on y reporte l'empreinte de ce graphe ; les tests positifs vérifient que le vérificateur les accepte.
+preuves_sur_les_deux(Quoi, Ps) :-
+    preuves_fruit(les_deux, _, Ref), once(sub_term(graphe(H), Ref)), preuves_fruit(Quoi, _, Ps0), maplist(reporter(H), Ps0, Ps).
+reporter(H, graphe(_), graphe(H)) :- !.
+reporter(H, T, U) :- is_list(T), !, maplist(reporter(H), T, U).
+reporter(H, T, U) :- compound(T), !, T =.. [F|As], maplist(reporter(H), As, Bs), U =.. [F|Bs].
+reporter(_, T, T).
+
+% l'issue d'un appel : statut(S), echec (échec silencieux) ou erreur(Formel)
+issue_statut(St, Sat, Ps, Issue) :-
+    q_fruit(Q), graphe_fruit(les_deux, G), k_essai(K),
+    catch(( codage:statut(K, G, fr, Q, St, classe/1/[[type]], Sat, Ps, S, _) -> Issue = statut(S) ; Issue = echec ),
+          E, ( E = error(F, _) -> Issue = erreur(F) ; Issue = erreur(E) )).
+
+% la liste vide de familles, puis la famille de la requête approuvée : la règle ne dépend pas de la politique
+politique_fruit([]).
+politique_fruit([famille_justifiee(S, fr)]) :- q_fruit(requete(_, F)), sig(F, S).
+
+exiger_erreur(St, Sat, Ps) :-
+    forall(politique_fruit(Pol),
+           ( avec_politique([Pol], issue_statut(St, Sat, Ps, I)),
+             ( I = erreur(_) -> true ; format(user_error, "~N~w/~w, preuves ~p : ~q au lieu d'une erreur~n", [Sat, St, Ps, I]) ),
+             assertion(I = erreur(_)) )).
+
+exiger_sans_preuve(Sat, Ps, Attendu) :-
+    forall(( statut_de_compilation(St), politique_fruit(Pol) ),
+           ( avec_politique([Pol], issue_statut(St, Sat, Ps, I)), assertion(Sat-St-I == Sat-St-erreur(Attendu)) )).
+
+:- begin_tests(revue_ce_signature).          % SPEC v0.3 et v0.3.1
+
+test(oracle_sur_les_paires_fixes, [forall(paire_fixe(Nom, F1, F2, Att))]) :-
+    ( isomorphes(F1, F2) -> Obs = egales ; Obs = differentes ), assertion(Nom-Obs == Nom-Att).
+test(moteur_sur_les_paires_fixes, [forall(paire_fixe(Nom, F1, F2, Att))]) :-
+    sig(F1, S1), sig(F2, S2), ( S1 == S2 -> Obs = egales ; Obs = differentes ), assertion(Nom-Obs == Nom-Att).
+
+:- end_tests(revue_ce_signature).
+
+:- begin_tests(revue_ce_approbation, [cleanup(vider_index)]).
+
+% positif : l'approbation justifie sa propre requête ; négatif : pas l'autre, dans les deux sens
+test(ce1_approuver_l_une_ne_justifie_pas_l_autre, [forall(member(W1-W2, [homme-femme, femme-homme]))]) :-
+    deux_types(W1, W1, Pareils), deux_types(W1, W2, Autres),
+    forall(member(Approuvee-Autre, [Pareils-Autres, Autres-Pareils]),
+           ( sig(Approuvee, S),
+             avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(Approuvee)), assertion(\+ justifiee_fr(Autre)) )) )).
+test(ce1_au_codage_homme_femme_approuvee, [setup(index_ce1)]) :-
+    coder_ce1(R0), assertion(R0 == ['HF'-etablissable, 'HH'-etablissable]),
+    deux_types(homme, femme, F), sig(F, S),
+    avec_politique([[famille_justifiee(S, fr)]], coder_ce1(R)), assertion(R == ['HF'-etabli, 'HH'-etablissable]).
+test(ce1_au_codage_homme_homme_approuvee, [setup(index_ce1)]) :-
+    deux_types(homme, homme, F), sig(F, S),
+    avec_politique([[famille_justifiee(S, fr)]], coder_ce1(R)), assertion(R == ['HF'-etablissable, 'HH'-etabli]).
+test(ce1_limite_la_partition_approuvee_vaut_pour_d_autres_mots) :-
+    deux_types(homme, femme, F), sig(F, S), deux_types(lion, agneau, G), deux_types(lion, lion, H),
+    avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(G)), assertion(\+ justifiee_fr(H)) )).
+test(ce2_approuver_une_relation_ne_justifie_pas_l_autre, [forall(member(R-R2, [de-tient, tient-de]))]) :-
+    de_(R, F), de_(R2, G), sig(F, S),
+    avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(F)), assertion(\+ justifiee_fr(G)) )).
+test(ce2_limite_meme_relation_autres_mots_justifiee) :-
+    de_(de, F), sig(F, S),
+    avec_politique([[famille_justifiee(S, fr)]],
+                   justifiee_fr(et([type(v(a), lion), type(v(b), ange), relation(v(a), de, v(b))]))).
+
+:- end_tests(revue_ce_approbation).
+
+:- begin_tests(revue_statut_etabli, [cleanup(vider_index)]).       % SPEC v0.3 (R-1) et v0.3.1 (CE9)
+
+% positifs : avec ses preuves, le statut se calcule ; ils attestent que les appels des tests négatifs sont bien formés
+test(preuve_sans_hypothese_sous_etablie) :-
+    preuves_fruit(libre, St0, _), assertion(St0 == etablissable),
+    preuves_sur_les_deux(libre, Ps), assertion(Ps = [_|_]),
+    findall(Pol-I, ( politique_fruit(Pol), avec_politique([Pol], issue_statut(compilee, etablie, Ps, I)) ), L),
+    assertion(L = [[]-statut(etablissable), [_]-statut(etabli)]).
+test(preuve_a_hypothese_sous_etablie_sous_hypotheses) :-     % limite de R-1 : sous ce statut, l'hypothèse est normale
+    preuves_fruit(hypothese, St0, _), assertion(St0 == conditionnel),
+    preuves_sur_les_deux(hypothese, Ps), assertion(Ps = [_|_]),
+    forall(politique_fruit(Pol),
+           ( avec_politique([Pol], issue_statut(compilee, etablie_sous_hypotheses, Ps, I)), assertion(I == statut(conditionnel)) )).
+
+% R-1 : une preuve à hypothèse sous « etablie » : erreur, ni etabli, ni etablissable, ni candidat, ni conditionnel
+test(r1_preuve_a_hypothese_sous_etablie, [forall(statut_de_compilation(St))]) :-
+    preuves_sur_les_deux(hypothese, Ps), exiger_erreur(St, etablie, Ps).
+test(r1_limite_une_seule_preuve_a_hypothese_parmi_d_autres, [forall(statut_de_compilation(St))]) :-
+    preuves_sur_les_deux(libre, Libres), preuves_sur_les_deux(hypothese, Hyps),
+    append(Libres, Hyps, Ps1), append(Hyps, Libres, Ps2),
+    exiger_erreur(St, etablie, Ps1), exiger_erreur(St, etablie, Ps2).
+
+% CE9 : la liste des preuves doit être une liste non vide
+test(ce9_liste_vide, [forall(member(Sat, [etablie, etablie_sous_hypotheses]))]) :-
+    exiger_sans_preuve(Sat, [], erreur_interne(etablie_sans_preuve)).
+test(ce9_non_liste, [forall(( member(Sat, [etablie, etablie_sous_hypotheses]), member(Ps, [aucune, preuve(a), "", [a|b]]) ))]) :-
+    exiger_sans_preuve(Sat, Ps, type_error(list, Ps)).
+test(ce9_limite_liste_non_instanciee, [forall(member(Sat, [etablie, etablie_sous_hypotheses]))]) :-
+    % SPEC ne nomme pas l'erreur pour une variable : une erreur, et surtout pas un statut obtenu en liant la liste
+    exiger_erreur(compilee, Sat, _).
+test(ce9_negatif_la_regle_ne_vise_que_les_satisfactions_etablies) :-
+    issue_statut(compilee, inconnue, [], I), assertion(I == statut(sans_suffisante)).
+
+:- end_tests(revue_statut_etabli).
+
+% --- La partition d'égalité, en négatif (v0.3) : une seule occurrence de mot changée, sans autre changement -----------------------
+% Les paires « mutant » ci-dessus ne changent que le partage des variables ; celles-ci ne changent que celui des mots.
+
+emplacement(T, []) :- nonvar(T), mot_ou_nom(T, _).
+emplacement(T, [I|P]) :- is_list(T), !, nth1(I, T, X), emplacement(X, P).
+emplacement(T, [I|P]) :- compound(T), arg(I, T, X), emplacement(X, P).
+
+autre_mot(nom(X, Ks), nom(X, N)) :- !, sort(Ks, S), repeat, variantes(N), \+ sort(N, S), !.
+autre_mot(A, B) :- A =.. [F, X, W], !, random_member(N, [lion, agneau, roi, chien]), ( N == W -> autre_mot(A, B) ; B =.. [F, X, N] ).
+
+muter_mots(F, G) :-
+    findall(P, emplacement(F, P), Ps), Ps \== [], random_member(P, Ps),
+    sous_terme(P, F, A), autre_mot(A, B), remplacer_a(P, F, B, G0), melanger(G0, G1), renommer(G1, G).
+sous_terme([], T, T) :- !.
+sous_terme([I|P], T, U) :- is_list(T), !, nth1(I, T, X), sous_terme(P, X, U).
+sous_terme([I|P], T, U) :- arg(I, T, X), sous_terme(P, X, U).
+
+campagne_mots(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(Att-D,
+            ( between(1, N, _), requete_aleatoire(F), muter_mots(F, G),
+              ( isomorphes(F, G) -> Att = egales ; Att = differentes ), desaccord(F, G, D) ),
+            Rs),
+    findall(X, ( member(_-Ds, Rs), member(X, Ds) ), Des),
+    aggregate_all(count, member(egales-_, Rs), NE), aggregate_all(count, member(differentes-_, Rs), ND),
+    assertion(NE > N // 20), assertion(ND > N // 10),
+    ( Des = [Premier|_] -> length(Des, K), format(user_error, "~N~d désaccord(s), mots, graine ~w ; premier : ~q~n", [K, Graine, Premier]) ; true ),
+    assertion(Des == []).
+
+:- begin_tests(revue_partition_generateur).
+
+test(un_mot_change_graine_fixee) :- campagne_mots(2612, 600).
+test(un_mot_change_graine_variable) :- graine_variable(G), campagne_mots(G, 600).
+
+:- end_tests(revue_partition_generateur).
