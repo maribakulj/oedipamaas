@@ -58,9 +58,7 @@ noter_evenement(Genre, PI) :-
     E =.. [Genre, Ou, PI],
     noter(E).
 
-noter(E) :-
-    getenv('JOURNAL', J),
-    setup_call_cleanup(open(J, append, S), format(S, "~q.~n", [E]), close(S)).
+:- include(journal_temoin).       % noter/1 : une entrée entière, même quand le délai tombe pendant l'écriture
 
 compteur_du_moteur(N) :-
     (   current_predicate(autochargement:autochargements_sous_delai/1),

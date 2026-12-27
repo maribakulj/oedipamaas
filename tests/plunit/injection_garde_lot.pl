@@ -32,9 +32,7 @@ main :-
     current_prolog_flag(argv, Argv),
     Point:main(Argv).
 
-noter(E) :-
-    getenv('JOURNAL', J),
-    setup_call_cleanup(open(J, append, S, [encoding(utf8)]), format(S, "~q.~n", [E]), close(S)).
+:- include(journal_temoin).       % noter/1
 
 poser(P) :- deja(pose, P), !.
 poser(P) :- assertz(deja(pose, P)), envelopper(P).

@@ -76,7 +76,7 @@ executer(Args0, EnvSup, r(Code, Out, Err, Journal)) :-
         close(ES)),
     ( Statut = exit(Code) -> true ; Code = Statut ),
     read_file_to_string(FE, Err, [encoding(utf8)]),
-    ( exists_file(J) -> read_file_to_terms(J, Journal, []) ; Journal = [] ),
+    ( exists_file(J) -> read_file_to_terms(J, Journal, [encoding(utf8)]) ; Journal = [] ),
     delete_directory_and_contents(Dir).
 
 % lot(+Nom, +Entree, +EnvSup, -r(Code, Lignes, Journal, Stderr, NbDocuments)) : un lot, lancé une fois par nom
@@ -347,3 +347,71 @@ test(un_appel_non_importe_apres_la_resolution_hors_delai_est_vu, [forall(member(
     assertion(memberchk(auto(hors_delai, temoin_sonde_apres:empty_heap/1), Apres)).
 
 :- end_tests(autochargement_chaine_ci).
+
+% --- le journal du témoin lui-même --------------------------------------------------------------------------------------------
+% Non-régression : une échéance tombée pendant l'écriture d'une entrée laissait un début de ligne collé à la suivante (journal
+% illisible, « Syntax error: Operator expected »). Propriété : quelle que soit l'échéance, chaque entrée est entière et aucune ne se
+% perd. Sans base ni prérequis. Les délais sont des fractions de la durée mesurée d'une écriture : l'injection ne dépend pas de la
+% vitesse de la machine. Générateur : graine fixée 20261227, variable OEDIPAMAAS_GRAINE_AUTOCHARGEMENT.
+
+:- include(journal_temoin).
+
+% avec_journal(+But) : But avec JOURNAL sur un fichier neuf, l'environnement rétabli ; call(But, Fichier)
+avec_journal(But) :-
+    dossier_neuf(Dir), directory_file_path(Dir, journal, J),
+    ( getenv('JOURNAL', Avant) -> true ; Avant = aucun ),
+    setup_call_cleanup(setenv('JOURNAL', J), call(But, J),
+                       ( ( Avant == aucun -> unsetenv('JOURNAL') ; setenv('JOURNAL', Avant) ), delete_directory_and_contents(Dir) )).
+
+% l'entrée `gros(L)`, assez longue pour que l'échéance tombe dedans, sous un délai de D secondes, puis une entrée `suivante`
+entree_sous_delai(L, D, Issue, J) :-
+    catch(( call_with_time_limit(D, noter(gros(L))), Issue = fini ), time_limit_exceeded, Issue = echeance),
+    noter(suivante),
+    read_file_to_terms(J, Termes, [encoding(utf8)]),          % lecture stricte : une ligne coupée est une erreur de syntaxe
+    once(append(Gros, [suivante], Termes)),
+    length(Gros, N),
+    assertion(memberchk(N, [1, 2])),                          % deux fois : échéance entre l'écriture et le retour
+    ( Issue == fini -> assertion(N == 1) ; true ),
+    forall(member(T, Gros), assertion(T == gros(L))).
+
+% la plus courte de trois écritures : la première d'un processus est plus lente (agrandissement des piles), et une mesure trop longue
+% ferait tomber l'échéance après la fin
+duree_d_une_ecriture(L, T, _) :-
+    findall(D, ( between(1, 3, _), statistics(walltime, [A, _]), noter(gros(L)), statistics(walltime, [B, _]), D is (B - A) / 1000 ), Ds),
+    min_list(Ds, T).
+
+% tirer(+N, +Fraction, -Issue) : une entrée de N entiers, échéance à cette fraction de sa durée d'écriture (au moins 5 ms)
+tirer(N, Fraction, Issue) :-
+    numlist(1, N, L), avec_journal(duree_d_une_ecriture(L, T)),
+    D is max(0.005, Fraction * T),
+    avec_journal(entree_sous_delai(L, D, Issue)).
+
+tirages_sous_delai(Graine) :-
+    set_random(seed(Graine)),
+    findall(N-F, ( between(1, 8, _), random_between(200000, 600000, N), random_between(5, 95, P), F is P / 100 ), Cas),
+    maplist([N-F, I]>>tirer(N, F, I), Cas, Issues),
+    assertion(memberchk(echeance, Issues)).                  % l'injection a agi
+
+:- begin_tests(journal_des_temoins).
+
+% positif : l'échéance tombe pendant l'écriture
+test(echeance_pendant_l_ecriture, [forall(member(F, [0.1, 0.25, 0.5]))]) :-
+    tirer(500000, F, Issue), assertion(Issue == echeance).
+
+% négatif : sans échéance, l'entrée est écrite une seule fois
+test(sans_echeance) :-
+    numlist(1, 1000, L), avec_journal(entree_sous_delai(L, 60, Issue)), assertion(Issue == fini).
+
+% cas limite : échéance au voisinage de la fin de l'écriture (avant, pendant ou après)
+test(echeance_vers_la_fin_de_l_ecriture, [forall(member(F, [0.95, 1.0, 1.05]))]) :-
+    tirer(500000, F, _).
+
+test(echeances_tirees_graine_fixee) :-
+    tirages_sous_delai(20261227).
+
+test(echeances_tirees_graine_variable, [condition(getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _))]) :-
+    getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', A), atom_number(A, Graine),
+    format(user_error, "journal_des_temoins : graine ~w (OEDIPAMAAS_GRAINE_AUTOCHARGEMENT=~w la rejoue)~n", [Graine, Graine]),
+    tirages_sous_delai(Graine).
+
+:- end_tests(journal_des_temoins).
