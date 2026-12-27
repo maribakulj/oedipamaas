@@ -4,6 +4,7 @@
                                          ou la formule seule. La requête doit être bien formée (requetes:bien_formee/2), sinon une
                                          erreur : jamais une signature de repli.
     empreinte_signature(+Sig, -Empreinte)   "sha256:HEX" de la chaîne Sig
+    signature_valide(+Sig)              la chaîne Sig se relit en signature(Type, Formule) et c'est la forme que signature/3 écrit
 
     La signature n'abstrait que les mots : l'argument mot de type/2, propriete/2, evenement/2, relation/3 et genre/1 (un lemme ou un
     identifiant de concept) devient w ; la liste de variantes de nom/2 est un seul emplacement de mots, qui devient w quelle que soit sa
@@ -19,7 +20,7 @@
     essayée (des automorphismes vérifiés). Au-delà de feuilles_max/1 marquages
     essayés, une erreur (resource_error), jamais une forme non canonique.
 */
-:- module(signature_famille, [ signature/3, empreinte_signature/2 ]).
+:- module(signature_famille, [ signature/3, empreinte_signature/2, signature_valide/1 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -51,6 +52,35 @@ empreinte_signature(Sig, Empreinte) :-
     must_be(string, Sig),
     crypto_data_hash(Sig, H, [algorithm(sha256), encoding(utf8)]),
     string_concat("sha256:", H, Empreinte).
+
+% signature_valide(+Sig) : un point fixe de la canonicalisation. La formule relue, ses w remplacés par un mot quelconque et ses vI
+% par v(vI), doit redonner la même chaîne. Une chaîne illisible, non close, d'une autre forme ou mal formée n'est pas une signature ;
+% les autres erreurs (resource_error) passent. Tabulé : la politique est relue à chaque statut, chaque chaîne n'est re-signée qu'une
+% fois par fil.
+:- table signature_valide/1.
+signature_valide(Sig) :-
+    must_be(string, Sig),
+    catch(term_string(Terme, Sig), error(syntax_error(_), _), fail),
+    ground(Terme),
+    Terme = signature(Type, F),
+    atom(Type),
+    concrete(F, G),
+    catch(signature(Type, G, Sig2), error(requete_mal_formee(signature, _), _), fail),
+    Sig2 == Sig.
+
+% l'inverse de abstraite/2, à un mot près ; un atome de requête inconnu échoue
+concrete(et(Fs0), et(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
+concrete(ou(Fs0), ou(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
+concrete(type(X, w), type(v(X), mot)).
+concrete(nom(X, w), nom(v(X), [mot])).
+concrete(propriete(X, w), propriete(v(X), mot)).
+concrete(evenement(E, w), evenement(v(E), mot)).
+concrete(role(E, R, X), role(v(E), R, v(X))).
+concrete(relation(X, w, Y), relation(v(X), mot, v(Y))).
+concrete(genre(w), genre(mot)).
+concrete(meme(X, Y), meme(v(X), v(Y))).
+concrete(distincts(X, Y), distincts(v(X), v(Y))).
+concrete(nombre(X, N), nombre(v(X), N)).
 
 % --- L'abstraction des mots --------------------------------------------------------------------------------------------------
 

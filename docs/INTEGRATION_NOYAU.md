@@ -789,13 +789,16 @@ versions sont acceptées en entrée. Aucun statut, preuve, hypothèse ni exploit
 commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste. À la forme de la 1.8 s'ajoutent, obligatoires :
 
 - `versions.politique` (lignes et manifeste) : `{identifiant, empreinte, familles: [{signature, langue, empreinte}]}` ; `null` pour la
-  référence historique. Les familles sont les entrées `famille_justifiee(Signature, Langue)` de `codage:familles_justifiees/1`, triées ;
-  une entrée d'une autre forme (dont l'ancienne, `Type/NA/Formes`) est une erreur. `empreinte` : `sha256:` de la forme écrite
-  (`write_term` avec `quoted(true)` et `ignore_ops(true)`) de cette liste triée ; celle de chaque famille, `sha256:` de la forme écrite
-  (mêmes options) du couple `(Signature, Langue)`, pour que deux approbations de langues différentes aient deux empreintes. La langue
-  d'une entrée est un atome quelconque (le moteur n'a pas de liste close) ; une autre forme de terme est une erreur.
-  `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Aucune famille n'est
-  approuvée à ce jour.
+  référence historique. Les familles sont les entrées `famille_justifiee(Signature, Langue)` de `codage:familles_justifiees/1`, triées
+  et sans doublon ; une entrée d'une autre forme (dont l'ancienne, `Type/NA/Formes`) est une erreur, de même qu'une chaîne `Signature`
+  qui n'est pas une signature canonique (elle ne se relit pas en un terme `signature(Type, Formule)` que `signature/3` réécrirait à
+  l'identique : elle n'approuverait jamais rien). `empreinte` : `sha256:` de la forme écrite par `write_canonical` de cette liste triée ;
+  celle de chaque famille, `sha256:` de la forme écrite par `write_canonical` du couple `(Signature, Langue)` (exemple :
+  `','("signature(classe,type(v1,w))",en)`), pour qu'un tiers la recalcule et que deux approbations de langues différentes aient deux
+  empreintes. La langue d'une entrée est un atome quelconque (le moteur n'a pas de liste close) ; une autre forme de terme est une
+  erreur. `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Le validateur
+  recalcule l'identifiant et les empreintes à partir de la liste et refuse une politique dont ils ne dérivent pas, ou dont la liste n'est
+  pas triée. Aucune famille n'est approuvée à ce jour.
 - **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante :
   le type du libellé, l'arbre des `et`/`ou`, les atomes et le partage des variables (renommées `v1`, `v2`… dans une forme canonique)
   sont gardés. La liste de variantes d'un nom est un seul emplacement de mots, `w`, quelle que soit sa longueur.

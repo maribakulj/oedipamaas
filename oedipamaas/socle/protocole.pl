@@ -82,6 +82,7 @@
                        lire_entree/3,
                        valider_sortie/2,
                        valider_manifeste/2,
+                       identite_de_politique/4,
                        statuts_noyau/1,
                        statuts_compilation/1,
                        raisonneurs/1,
@@ -106,6 +107,7 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(crypto)).
 
 % la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
 version_protocole("1.9").
@@ -482,20 +484,54 @@ coherence_second_rang(Ch, V, E) :-
     ),
     sous(Ch, second_rang, P), err(P, Motif, E).
 
-% 1.9 (I-3) : versions.politique : la politique d'approbation des familles : {identifiant, empreinte, familles} ; identifiant « aucune »
-% si et seulement si la liste est vide ; null avec la baseline (elle n'a pas de familles). Obligatoire pour le noyau, ligne en erreur
-% comprise.
+% identite_de_politique(+Entrees, -Identifiant, -Empreinte, -EmpreintesDesFamilles) (I-3, 1.9) : Entrees, la liste triée et sans doublon
+% des famille_justifiee(Signature, Langue) (Signature chaîne, Langue atome). Empreinte : « sha256: » de la forme écrite par
+% write_canonical de cette liste (la liste vide comprise) ; celle d'une famille, de la forme écrite par write_canonical du couple
+% (Signature, Langue), qu'un tiers peut recalculer (spécification v0.2.1). Identifiant : « aucune » pour la liste vide, sinon
+% « familles- » et les douze premiers chiffres de l'empreinte. La commande (sortie_noyau) et le validateur emploient ce prédicat.
+identite_de_politique(Entrees, Identifiant, Empreinte, Empreintes) :-
+    must_be(list, Entrees),
+    must_be(ground, Entrees),
+    empreinte_ecrite(Entrees, Empreinte),
+    maplist(empreinte_de_famille, Entrees, Empreintes),
+    identifiant_de_politique(Entrees, Empreinte, Identifiant).
+empreinte_de_famille(famille_justifiee(Sig, LQ), H) :- empreinte_ecrite((Sig, LQ), H).
+empreinte_ecrite(Terme, Empreinte) :-
+    with_output_to(string(S), write_canonical(Terme)),
+    crypto_data_hash(S, H, [algorithm(sha256), encoding(utf8)]),
+    string_concat("sha256:", H, Empreinte).
+identifiant_de_politique([], _, "aucune") :- !.
+identifiant_de_politique([_|_], H, Id) :-
+    sub_string(H, 7, 12, _, Court),
+    string_concat("familles-", Court, Id).
+
+% 1.9 (I-3) : versions.politique : la politique d'approbation des familles : {identifiant, empreinte, familles} ; null avec la baseline
+% (elle n'a pas de familles). Obligatoire pour le noyau, ligne en erreur comprise. L'identifiant et les empreintes sont recalculés à
+% partir de la liste : une politique dont ils ne dérivent pas est refusée.
 c_politique(D, Ch, X, E) :-
     (   get_dict(raisonneur, D, "historique-t1t2") -> X \== null, err(Ch, "la baseline n'a pas de politique : null attendu", E)
     ;   objet(Ch, X, [identifiant, empreinte, familles], [], E)
     ;   enfant(Ch, X, identifiant, t_chaine, E)
     ;   enfant(Ch, X, empreinte, t_sha256, E)
     ;   enfant(Ch, X, familles, t_liste(c_famille), E)
-    ;   noeud(X, identifiant, I), noeud(X, familles, Fs), is_list(Fs), \+ identifiant_coherent(I, Fs),
-        sous(Ch, identifiant, C), err(C, "identifiant « aucune » si et seulement si la liste des familles est vide", E)
+    ;   identite_de_la_politique_lue(Ch, X, E)
     ).
-identifiant_coherent("aucune", []) :- !.
-identifiant_coherent(I, [_|_]) :- I \== "aucune".
+% une famille mal formée (déjà dite ci-dessus) interdit le recalcul : l'erreur de forme suffit à refuser le document
+identite_de_la_politique_lue(Ch, X, E) :-
+    noeud(X, familles, Fs), is_list(Fs), maplist(entree_de_famille_lue, Fs, Es),
+    identite_de_politique(Es, Id, H, Hs),
+    (   sort(Es, Triees), Triees \== Es,
+        sous(Ch, familles, C), err(C, "familles triées (signature, puis langue) et sans doublon attendues : la liste que l'empreinte décrit", E)
+    ;   noeud(X, identifiant, Id0), Id0 \== Id,
+        sous(Ch, identifiant, C), format(string(M), "identifiant ~s attendu d'après la liste des familles", [Id]), err(C, M, E)
+    ;   noeud(X, empreinte, H0), H0 \== H,
+        sous(Ch, empreinte, C), format(string(M), "empreinte ~s attendue d'après la liste des familles", [H]), err(C, M, E)
+    ;   nth1(N, Fs, F), nth1(N, Hs, HF), noeud(F, empreinte, HF0), HF0 \== HF,
+        sous(Ch, familles, C0), sous(C0, N, C1), sous(C1, empreinte, C),
+        format(string(M), "empreinte ~s attendue d'après la signature et la langue", [HF]), err(C, M, E)
+    ).
+entree_de_famille_lue(F, famille_justifiee(Sig, LQ)) :-
+    noeud(F, signature, Sig), string(Sig), noeud(F, langue, L), string(L), atom_string(LQ, L).
 c_famille(Ch, X, E) :-
     (   objet(Ch, X, [signature, langue, empreinte], [], E)
     ;   enfant(Ch, X, signature, t_chaine, E)

@@ -3,10 +3,18 @@
 :- encoding(utf8).
 :- use_module(library(plunit)).
 :- use_module(library(process)).
+:- use_module(library(crypto)).
+:- use_module(library(zlib)).
+:- use_module(library(json)).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
 :- use_module('../../oedipamaas/socle/signature_famille').
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
+:- use_module('../../oedipamaas/socle/protocole', []).
+:- use_module('../../oedipamaas/socle/marqueurs_recit', []).
+:- use_module('../../oedipamaas/socle/oedipamaas', []).
 
 q(F, requete(n, F)).
 sig(F, S) :- q(F, Q), signature(scene, Q, S).
@@ -72,6 +80,103 @@ test(une_famille_par_langue_a_son_empreinte, [true(H1 \== H2)]) :-
 test(langue_non_atomique_refusee, [throws(error(domain_error(famille_justifiee, _), _)), forall(member(L, [_, f(x), "en", 1]))]) :-
     avec_politique([famille_justifiee("s", L)], sortie_noyau:politique_du_noyau(_)).
 
+% C1 : la forme fixée par la spécification v0.2.1 est celle de write_canonical ; une langue non ASCII la distingue
+sha256_canonique(Terme, H) :-
+    with_output_to(string(S), write_canonical(Terme)),
+    crypto_data_hash(S, H0, [algorithm(sha256), encoding(utf8)]),
+    string_concat("sha256:", H0, H).
+
+test(empreintes_par_write_canonical_langue_non_ascii) :-
+    sig(type(v(x), lion), S),
+    with_output_to(string(Canonique), write_canonical((S, 'é'))),
+    with_output_to(string(Autre), write_term((S, 'é'), [quoted(true), ignore_ops(true)])),
+    assertion(Canonique \== Autre),                                   % le cas discrimine les deux écrivains
+    avec_politique([famille_justifiee(S, 'é')], sortie_noyau:politique_du_noyau(P)),
+    get_dict(familles, P, [F]), get_dict(empreinte, F, HF), get_dict(empreinte, P, H),
+    sha256_canonique((S, 'é'), AttF), sha256_canonique([famille_justifiee(S, 'é')], Att),
+    assertion(HF == AttF), assertion(H == Att).
+
+% C2 : une langue non liée s'unifierait à toute langue approuvée
+test(langue_de_requete_non_atomique_refusee, [forall(member(L, [_, f(x), "en", 1]))]) :-
+    q(type(v(x), lion), Q), signature(scene, Q, S),
+    forall(member(Politique, [[], [famille_justifiee(S, en)]]),
+           avec_politique(Politique,
+                          ( catch(( codage:famille_de_requete_justifiee(scene/1/[[type]], Q, L) -> R = oui ; R = non ),
+                                  error(E, _), R = erreur(E)),
+                            assertion(( R = erreur(E1), ( E1 == instantiation_error ; E1 = type_error(atom, _) ) ))
+                          ))).
+
+% C3 : une chaîne qui n'est pas une signature canonique est refusée ; celles que signature/3 écrit sont acceptées
+test(signature_invalide_refusee,
+     [ forall(member(S, [ "n'importe quoi", "", "signature(classe,type(v1,w)", "signature(classe,type(v1,lion))",
+                          "signature(classe, type(v1,w))", "signature(classe,type(x,w))", "signature(classe,type(v2,w))",
+                          "signature(classe,type(X,w))", "signature(Type,type(v1,w))", "signature(classe,machin(v1))",
+                          "signature(classe,ou([type(v1,w)]))", "signature(classe,nom(v1,[a]))", "famille(classe,type(v1,w))",
+                          "signature(classe,requete(n,type(v1,w)))", "signature(classe,et([type(v1,w),evenement(v1,w)]))" ]))
+     ]) :-
+    avec_politique([famille_justifiee(S, en)],
+                   ( catch(( codage:familles_de_la_politique(_) -> R = oui ; R = non ), error(E, _), R = erreur(E)),
+                     assertion(R == erreur(domain_error(signature_de_famille, famille_justifiee(S, en)))),
+                     catch(( sortie_noyau:politique_du_noyau(_) -> R2 = oui ; R2 = non ), error(E2, _), R2 = erreur(E2)),
+                     assertion(R2 = erreur(domain_error(signature_de_famille, _)))
+                   )).
+test(membres_hors_de_l_ordre_canonique_refuses) :-
+    sig(et([type(v(x), a), propriete(v(x), b)]), S),
+    term_string(signature(T, et([M1, M2])), S),
+    with_output_to(string(Inverse), write_term(signature(T, et([M2, M1])), [quoted(true), ignore_ops(true)])),
+    assertion(Inverse \== S),
+    assertion(signature_valide(S)), assertion(\+ signature_valide(Inverse)).
+test(signatures_ecrites_acceptees) :-
+    findall(type(v(N), a), ( between(1, 12, I), atom_concat(x, I, N) ), Douze),
+    Formules = [ type(v(x), lion), type(v(x), 7), nom(v(x), [a, b]), genre(portrait),
+                 et([type(v(x), a), type(v(x), a)]), et([type(v(x), a)]), et([et([type(v(x), a)]), genre(g)]),
+                 et([type(v(x), a), type(v(y), b), relation(v(x), de, v(y)), distincts(v(x), v(y))]),
+                 et([evenement(v(e), x), role(v(e), agent, v(p)), type(v(p), b), nombre(v(p), 3)]),
+                 et([propriete(v(x), rouge), nom(v(y), [n]), meme(v(x), v(y))]),
+                 ou([type(v(x), a), et([type(v(x), b), ou([type(v(x), c), type(v(x), d)])])]),
+                 et(Douze) ],
+    maplist(sig, Formules, Ss),
+    forall(member(S, Ss), assertion(signature_valide(S))).
+
+% C4 : le validateur recalcule l'identité de la politique à partir de la liste
+ligne_1_9(Politique, L) :-
+    source_file(user:sig(_, _), F), file_directory_name(F, D),
+    atom_concat(D, '/../donnees_flux/sortie_reference_texte.jsonl.gz', Ref),
+    setup_call_cleanup(gzopen(Ref, read, S, [encoding(utf8)]), read_line_to_string(S, L0), close(S)),
+    atom_json_dict(L0, J, []), marqueurs_recit:descripteur_m(Mr),
+    Vs = J.versions.put(marqueurs_recit, Mr).put(k_rangs, "absents").put(second_rang, "sans_objet").put(politique, Politique),
+    oedipamaas:ligne_en_erreur(_{raisonneur: noyau}, Vs, "d1", erreur_interne, null, "essai", L1),
+    oedipamaas:atom_json_dict_ecrit(L1, L).          % la ligne telle qu'écrite en JSON puis relue
+
+erreurs_de_politique(P, Champs) :-
+    ligne_1_9(P, L), protocole:valider_sortie(L, Es), findall(C, member(erreur(C, _), Es), Champs).
+
+deux_familles(P) :-
+    sig(type(v(x), lion), S1), sig(et([type(v(x), a), type(v(x), b)]), S2),
+    avec_politique([famille_justifiee(S1, en), famille_justifiee(S2, 'é')], sortie_noyau:politique_du_noyau(P)).
+
+test(validateur_accepte_la_politique_calculee) :-
+    sortie_noyau:politique_du_noyau(Vide), erreurs_de_politique(Vide, C0), assertion(C0 == []),
+    deux_familles(P), erreurs_de_politique(P, C), assertion(C == []).
+test(validateur_refuse_une_politique_falsifiee) :-
+    deux_familles(P), get_dict(familles, P, [F1, F2]),
+    atom_codes(Zeros, "0000000000000000000000000000000000000000000000000000000000000000"),
+    atomics_to_string(["sha256:", Zeros], Faux),
+    erreurs_de_politique(P.put(empreinte, Faux), C1),
+    assertion(C1 == ['versions/politique/empreinte']),
+    erreurs_de_politique(P.put(familles, [F1, F2.put(empreinte, Faux)]), C2),
+    assertion(C2 == ['versions/politique/familles/2/empreinte']),
+    erreurs_de_politique(P.put(identifiant, "familles-000000000000"), C3),
+    assertion(C3 == ['versions/politique/identifiant']),
+    erreurs_de_politique(P.put(identifiant, "aucune"), C4),
+    assertion(C4 == ['versions/politique/identifiant']),
+    % une entrée changée sans recalculer : l'empreinte de la liste, l'identifiant et celle de la famille ne dérivent plus
+    erreurs_de_politique(P.put(familles, [F1.put(langue, "fr"), F2]), C5),
+    assertion(memberchk('versions/politique/empreinte', C5)),
+    assertion(memberchk('versions/politique/familles/1/empreinte', C5)),
+    erreurs_de_politique(P.put(familles, [F2, F1]), C6),
+    assertion(memberchk('versions/politique/familles', C6)).
+
 :- end_tests(politique_impl).
 
 :- begin_tests(temoins_impl).
@@ -118,5 +223,17 @@ test(contrainte_hors_du_type_de_preuve) :-
     sortie_noyau:avec_temoins(Lu, P, _{}, J), get_dict(temoins, J, [_, C]), get_dict(type_preuve, J, Ty),
     get_dict(type_appui, C, TC), get_dict(debut, C, D), get_dict(raison, C, R), get_dict(raison_type, C, RT),
     assertion(Ty-TC-D-RT == "mot_egal"-"contrainte"-null-null), assertion(string(R)).
+
+% C5 : un passage hors du texte analysé est une erreur qui le nomme
+test(passage_hors_bornes, [forall(member(D-F, [2-99, 10-2, -1-3, 20-25, 11-12]))]) :-
+    graphe("A painting.", G0), exclude([X]>>(X = passage(_, _, _)), G0, G1), G = [passage(p1, D, F)|G1], preuve(G, P),
+    sortie_noyau:lire_la_source(source(G, "texte", "A painting."), Lu),
+    catch(( sortie_noyau:avec_temoins(Lu, P, _{}, _) -> R = oui ; R = non ), error(E, _), R = erreur(E)),
+    assertion(R == erreur(domain_error(passage_hors_bornes, passage(p1, D, F)))).
+test(passage_aux_bornes_du_texte) :-
+    graphe("A painting.", G0), exclude([X]>>(X = passage(_, _, _)), G0, G1), G = [passage(p1, 0, 11)|G1], preuve(G, P),
+    sortie_noyau:lire_la_source(source(G, "texte", "A painting."), Lu),
+    sortie_noyau:avec_temoins(Lu, P, _{}, J), get_dict(temoins, J, [T]), get_dict(mot, T, M),
+    assertion(M == "A painting.").
 
 :- end_tests(temoins_impl).

@@ -108,7 +108,7 @@
 :- use_module(normalisation, []).
 :- use_module(renforcement, []).
 :- use_module(requetes, []).
-:- use_module(signature_famille, [signature/3]).
+:- use_module(signature_famille, [signature/3, signature_valide/1]).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -459,8 +459,8 @@ statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
 % langue, I-4).
 :- dynamic familles_justifiees/1.
 
-% familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes) est une
-% erreur, jamais ignorée
+% familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), ou dont
+% la chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), est une erreur, jamais ignorée
 familles_de_la_politique(Entrees) :-
     findall(Fs, familles_justifiees(Fs), Listes),
     maplist(must_be(list), Listes),
@@ -470,14 +470,17 @@ familles_de_la_politique(Entrees) :-
 controler_entree(E) :-
     (   nonvar(E), E = famille_justifiee(Sig, LQ), string(Sig), atom(LQ) -> true
     ;   domain_error(famille_justifiee, E)
-    ).
+    ),
+    ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) ).
 
 famille_justifiee(Sig, LQ) :- familles_de_la_politique(Es), memberchk(famille_justifiee(Sig, LQ), Es).
 
 % famille_de_requete_justifiee(+Famille, +Requete, +LQ) : la signature exacte de la suffisante est-elle approuvée dans la langue de la
 % requête ? Famille (Type/NA/Formes, de l'index) donne le type du libellé. Sans suffisante, ou pour une requête mal formée (elle n'a
-% pas de signature et la compilation la dit invalide), non. La signature n'est calculée que si la politique n'est pas vide.
+% pas de signature et la compilation la dit invalide), non. La signature n'est calculée que si la politique n'est pas vide. LQ est un
+% atome (une langue non liée s'unifierait à toute langue approuvée).
 famille_de_requete_justifiee(Famille, Requete, LQ) :-
+    must_be(atom, LQ),
     familles_de_la_politique(Es), Es \== [],
     Requete \== aucune,
     ( Requete = requete(_, _) -> true ; type_error(requete, Requete) ),

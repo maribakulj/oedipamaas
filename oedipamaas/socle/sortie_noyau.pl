@@ -128,7 +128,6 @@
 :- use_module(renforcement, []).
 :- use_module(alias_refutes, []).
 :- use_module(satisfaction, []).
-:- use_module(signature_famille, [empreinte_signature/2]).
 
 % la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
 qualification_du_noyau(Q) :-
@@ -139,23 +138,14 @@ qualification_du_noyau(Q) :-
     format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot ; complet est décisionnel (suffisantes et vérification), complet_diagnostic dit la complétude des conditions nécessaires (protocole 1.3)", [F]).
 
 % politique_du_noyau(-Politique) (I-3 ; protocole 1.9, versions.politique) : {identifiant, empreinte, familles}. Les familles sont les
-% entrées de codage.pl, triées ; l'empreinte est le sha256 de la forme écrite de cette liste triée (la liste vide comprise). L'identifiant
-% est "aucune" pour la liste vide, sinon "familles-" et les douze premiers chiffres de l'empreinte : il change avec la liste. L'empreinte
-% d'une famille est le sha256 de la forme écrite de (Signature, Langue) : deux approbations de langues différentes en ont deux.
+% entrées de codage.pl, triées ; l'identifiant et les empreintes sont ceux de protocole:identite_de_politique/4 (write_canonical), que
+% le validateur recalcule. La langue en fait partie : deux approbations de langues différentes ont deux empreintes.
 politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs}) :-
     codage:familles_de_la_politique(Es),
-    with_output_to(string(S), write_term(Es, [quoted(true), ignore_ops(true)])),
-    empreinte_signature(S, H),
-    maplist(famille_de_la_politique, Es, Fs),
-    identifiant_de_politique(Es, H, Id).
-famille_de_la_politique(famille_justifiee(Sig, LQ), _{signature: Sig, langue: L, empreinte: H}) :-
-    atom_string(LQ, L),
-    with_output_to(string(S), write_term((Sig, LQ), [quoted(true), ignore_ops(true)])),
-    empreinte_signature(S, H).
-identifiant_de_politique([], _, "aucune") :- !.
-identifiant_de_politique([_|_], H, Id) :-
-    sub_string(H, 7, 12, _, Court),
-    string_concat("familles-", Court, Id).
+    identite_de_politique(Es, Id, H, Hs),
+    maplist(famille_de_la_politique, Es, Hs, Fs).
+famille_de_la_politique(famille_justifiee(Sig, LQ), H, _{signature: Sig, langue: L, empreinte: H}) :-
+    atom_string(LQ, L).
 
 % kctx_de(+Module, +Usage, -KCtx) : le contexte de K de la traduction : le module, sa version (K:version/1), son usage
 kctx_de(K, Usage, kctx(K, Version, Usage)) :-
@@ -952,7 +942,7 @@ support_json(lu(_, G, Champ, Texte, Avance), _, appui(_, _, P, _), appui(Fait, I
     format(string(Fj), "~q", [Fait]),
     portee_de(G, Id, Po),
     (   memberchk(passage(P, D0, F0), G)
-    ->  must_be(nonneg, D0), must_be(nonneg, F0),
+    ->  controler_le_passage(Texte, passage(P, D0, F0)),
         L is F0 - D0, sub_string(Texte, D0, L, _, M),
         D is D0 + Avance, F is F0 + Avance, Ch = Champ, Rn = null
     ;   Ch = null, D = null, F = null, M = null, Rn = "le graphe ne porte pas le passage de cet appui"
@@ -960,6 +950,12 @@ support_json(lu(_, G, Champ, Texte, Avance), _, appui(_, _, P, _), appui(Fait, I
 support_json(_, _, _, contrainte(Fait), Fj, null, null, null, null, null, "l'assertion ne porte pas de passage") :- !,
     format(string(Fj), "~q", [Fait]).
 support_json(_, _, _, sans(Raison), null, null, null, null, null, null, Raison).
+
+% un passage hors du texte analysé (ou dont la fin précède le début) est une erreur qui le nomme, jamais un échec muet
+controler_le_passage(Texte, passage(P, D, F)) :-
+    must_be(integer, D), must_be(integer, F),
+    string_length(Texte, N),
+    ( 0 =< D, D =< F, F =< N -> true ; domain_error(passage_hors_bornes, passage(P, D, F)) ).
 
 % la portée de l'assertion, telle que le graphe la porte (null : le graphe n'en porte aucune pour elle)
 portee_de(G, Id, Po) :-
