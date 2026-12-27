@@ -49,7 +49,7 @@
 % expériences (aucune option). nombres (X1) ; portees, citations (X2, approche A) ; doute (X2, approche C : « dans le
 % doute, non admissible ») ; certain (exploratoire, défini après la lecture de la validation : l'œuvre seulement par un
 % lien certain dans K, D30).
-% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.9 (sections « I » et « III » plus bas), sur le
+% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.10 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
@@ -536,7 +536,7 @@ referent(Ts, Ents, T, E) :-
         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
     ).
 
-% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.9, « Mise en œuvre de I et III ») ---------
+% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.10, « Mise en œuvre de I et III ») ---------
 
 % Sans les options, aucune des règles de cette section n'agit : la lecture est celle d'avant. Ce que les deux options demandent à tout
 % le document est calculé une fois, avant les faits (preparer_la_portee/2), et gardé dans des variables globales que les prédicats ne
@@ -629,10 +629,16 @@ groupe_attribut(Ts, G) :-
     \+ marque_un_lieu(Ts, Ks).
 
 % Un lieu, et non une identité (0.9) : un des jetons (S-I) a un case, ou un advmod de la classe adverbe_de_lieu (que l'analyseur
-% lit parfois à la place de la préposition).
+% lit parfois à la place de la préposition). Un case intérieur au nom propre ne compte pas (0.10).
 marque_un_lieu(Ts, Ks) :-
     member(S-I, Ks), jeton(Ts, S, I, T),
-    (   dependant(Ts, T, case, _) -> true ; dependant(Ts, T, advmod, A), lemme_du_jeton(A, L), adverbe_de_lieu(L) ), !.
+    (   dependant(Ts, T, case, _), \+ interieur_au_nom(Ts, T) -> true
+    ;   dependant(Ts, T, advmod, A), lemme_du_jeton(A, L), adverbe_de_lieu(L) ), !.
+
+% un jeton que la grappe du nom rattache à un autre jeton de la grappe par nmod : son case (« de » dans « Antoine de
+% Padoue ») fait partie du nom, et non du lien entre le groupe et la phrase (0.10)
+interieur_au_nom(Ts, T) :-
+    T = t(_, _, _, _, _, _, _, R, _, _), rel_de_base(R, nmod), dans_grappe(Ts, T).
 
 jeton_du_groupe(Ts, g(S, _, Is), T) :- member(I, Is), jeton(Ts, S, I, T).
 
