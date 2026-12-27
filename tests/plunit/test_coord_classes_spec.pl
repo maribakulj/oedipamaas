@@ -113,6 +113,7 @@
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/inclusion', []).
 :- use_module(connaissances_essai, []).
+:- use_module(familles_d_essai, []).
 :- use_module(adaptation_04, [k04/3]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -3489,10 +3490,17 @@ avec_familles(Fs, But) :-
 
 % code_de(+Ligne, +Langue, +Mots, -Statut)
 code_de(Ligne, L, Mots, Statut) :-
-    Ligne = requete_compilee(N, _, _, _, _, _, _, Fa),
+    Ligne = requete_compilee(N, _, Ty, Su, _, _, _, _),
     graphe(L, Mots, G), k_essai(K),
-    avec_familles([Fa], avec_ligne(Ligne, coder(L, G, exhaustif, [k(K), normaliser(non)], R))),
+    politique_de_la_ligne(N, L, Ty, Su, Entrees),
+    avec_familles(Entrees, avec_ligne(Ligne, coder(L, G, exhaustif, [k(K), normaliser(non)], R))),
     (   memberchk(code(N, S, _, _), R) -> Statut = S ; Statut = aucun_code ).
+
+% protocole 1.9 : la politique approuve famille_justifiee(Signature, Langue) de la suffisante de la ligne. Sans suffisante, il n'y a rien à
+% approuver ; une signature qui échoue est une erreur (un échec viderait en silence les findall des tests négatifs).
+politique_de_la_ligne(_, _, _, aucune, []) :- !.
+politique_de_la_ligne(N, L, Ty, Su, [Entree]) :-
+    (   familles_d_essai:entree_de_politique(Ty, Su, L, Entree) -> true ; throw(error(signature_echoue(N, L), _)) ).
 
 ligne(N, L, St, Rs, requete_compilee(N, L, Ty, S, Ne, St, Rs, Fa)) :-
     compilation_de(N, L, compilation(N, L, Ty, S, Ne, _, _, Fa)).
