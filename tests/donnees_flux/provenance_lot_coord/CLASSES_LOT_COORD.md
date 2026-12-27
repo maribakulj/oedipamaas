@@ -1,15 +1,14 @@
-# Lot « coordination de classe » : classes d'écarts autorisés (dixième étape, cinquième rédaction, avec A22)
+# Lot « coordination de classe » : classes d'écarts autorisés (dixième étape, sixième rédaction, correctif d'A22 C2)
 
-Sources : `docs/preuves/COORDINATION_DE_CLASSE.md` ; spécification v0.2 (R1 à R7) et amendements A1 à A22. La règle retire
+Sources : `docs/preuves/COORDINATION_DE_CLASSE.md` ; spécification v0.2 (R1 à R7) et amendements A1 à A23. La règle retire
 ou plafonne, elle n'ajoute aucun code (contre l'arbre d'avant le lot).
 
-Ce fichier remplace les classes de la quatrième rédaction (avec A20 et A21). Il est gelé avant toute production de la
-cinquième.
+Ce fichier remplace les classes de la cinquième rédaction (avec A22). Il est gelé avant toute production de la sixième.
 
-Ce que la personne qui écrit ces classes avait déjà vu : les quatre premières rédactions de cette étape ; la revue ciblée de
-la v0.8 ; sur la base intégrale, une sonde de la règle nouvelle sur les 1 655 lignes touchées en v0.8 (95 suffisantes
-changées contre la v0.8 : 47 par la levée de l'abstention comitative, 48 par la condition distribuée). Aucune base de la CI
-construite ni aucune sortie produite avec la règle nouvelle. Les classes viennent des textes ci-dessus.
+Ce que la personne qui écrit ces classes avait déjà vu : les cinq premières rédactions de cette étape ; les échecs des
+tests d'acceptation d'A22 sur des montages synthétiques ; sur la base intégrale, cinq lignes dont la suffisante change
+contre la v0.9 (`11Q624` en, `31E113` en et fr, `33C89` en, `73C7454` fr : une condition posée ou déplacée dans une
+alternative), aucun statut ni aucune raison. Aucune base de la CI construite ni aucune sortie produite avec le correctif.
 
 ## Index de la base de la CI
 - I1. `libelles_lus.pl` : identique, octet pour octet (la règle ne touche pas la lecture des libellés).
@@ -38,6 +37,10 @@ construite ni aucune sortie produite avec la règle nouvelle. Les classes vienne
   règles. Un code n'est retiré en plus que sur une ligne qui perd `coordination_portee_comitative` (A22, D1 : R1 et A19 s'y
   appliquent) ou qui reçoit une condition dans une alternative (C2). Un code ne revient que sur une ligne qui perd un nom
   qui en restreignait un autre (C1). `partage_non_distribue` (D2) ne change que les raisons.
+- S9. Contre la cinquième rédaction (avec A22) : un code ne diffère que si sa ligne d'index diffère entre les deux codes.
+  Seule la suffisante d'un terme à plusieurs alternatives peut différer (une condition y est ajoutée, ou y passe sur le
+  référent de l'alternative) : raisons, statut, nécessaire et définitions sont identiques. Aucun code ne revient ; un code
+  n'est retiré en plus que sur une de ces lignes.
 
 ## Manifestes et récapitulatifs
 - M1. `versions.base`, et les comptes qui découlent exactement des codes retirés ou changés (recalculés depuis les lignes).
