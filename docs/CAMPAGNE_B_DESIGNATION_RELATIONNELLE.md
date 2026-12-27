@@ -414,3 +414,10 @@ avec toute la branche hors partition, sont écartées : elles cassent la règle 
 Le renommage d'un contrôle d'invariance, qui remplace les mots en gardant la partition, doit donc descendre dans
 `relationnelle/4`. Un renommage qui s'arrête à la branche rompt le partage de `Ks` avec l'en-tête, et un tel contrôle
 ne prouve rien sur une requête à branche.
+
+**Limite ouverte (27/12).** L'écriture commitée ne fait pas partager aux éléments de `Tetes` le mot abstrait d'un
+même mot hors de la branche. Avec `Tetes = [son]`, `type(p,son)` et `type(p,homme)` au dehors donnent ainsi la même
+signature. La lettre du premier alinéa demande ce partage, mais l'auteur des tests du témoin y lit aussi une seconde
+lecture possible. La différence est sans effet tant qu'aucune famille à branche n'est approuvée. Elle doit être
+tranchée, et l'implémentation alignée, **avant** toute approbation d'une telle famille. Rapport :
+`lot_rp/final/fusion_652be28/TEMOIN_RELATIONNELLE.md` (données).
