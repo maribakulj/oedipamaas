@@ -486,13 +486,14 @@ lancer(lot(E, S), _, Ctx, Code) :-
     % chaque ligne est écrite puis vidée dès qu'elle est établie (flux) : rien de ce qui grossit avec le nombre de documents ne garde
     % les lignes ; le manifeste se calcule sur les comptes cumulés (compte_initial/1, compter_ligne/4)
     % les lignes vont dans S.partiel (même dossier que S : le renommage est atomique), un fichier écrasé au démarrage ; S n'est remplacé
-    % qu'à la fin normale du lot. Sur une exception en plein lot, S et le manifeste d'un lancement précédent restent intacts et
-    % cohérents entre eux (comme avant le flux), et S.partiel reste sur le disque pour le diagnostic
+    % qu'à la fin normale du lot. Sur une exception en plein lot, ou un lot à deux politiques (R3), S et le manifeste d'un lancement
+    % précédent restent intacts et cohérents entre eux (comme avant le flux), et S.partiel reste sur le disque pour le diagnostic
     compte_initial(C0),
     atom_concat(S, '.partiel', Partiel),
     setup_call_cleanup(open(Partiel, write, Out, [encoding(utf8)]),
                        parcourir(Ctx, Vs, Prep, Items, ecrire_et_compter(Out), C0, Compte),
                        close(Out)),
+    verifier_politique_du_lot(Vs, Compte),          % R3 : avant le renommage, un lot refusé ne remplace pas S
     rename_file(Partiel, S),
     get_time(T1), Duree is T1 - T0,
     manifeste_du_lot(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),
@@ -550,7 +551,13 @@ ajouter_couts(L, Mes, P-Vs0, P-Vs) :-
     % A1, C3 : un document sans description (rien n'a été analysé) n'entre pas dans les agrégats de coûts : il est compté à part
     (   Mes = m(Couts, _), get_dict(erreur, L, null), \+ get_dict(figure, L, _), get_dict(P, Couts, V), number(V) -> Vs = [V|Vs0] ; Vs = Vs0 ).
 
-% le manifeste, puis le lot (R3) : les lignes écrites et le manifeste portent la même versions.politique
+% verifier_politique_du_lot(+Versions, +Compte) (R3) : toutes les lignes écrites portent la versions.politique que le manifeste portera
+% (celle de Versions)
+verifier_politique_du_lot(Vs, Compte) :-
+    valider_politique_du_lot(Compte.politiques, _{documents: Compte.documents, versions: Vs}, Es),
+    (   Es == [] -> true ; throw(error(manifeste_non_conforme(Es), _)) ).
+
+% le manifeste, puis le lot (R3, de nouveau, sur le manifeste construit) : les lignes écrites et lui portent la même versions.politique
 verifier_manifeste(M, Politiques) :-
     atom_json_dict_ecrit(M, M1), valider_manifeste(M1, Es0),
     valider_politique_du_lot(Politiques, M, Es1),

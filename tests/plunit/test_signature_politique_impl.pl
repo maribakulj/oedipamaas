@@ -384,3 +384,100 @@ test(passage_aux_bornes_du_texte) :-
     assertion(M == "A painting.").
 
 :- end_tests(temoins_impl).
+
+% v0.3.1, CE9 : sous « etablie » et « etablie_sous_hypotheses », les preuves sont une liste non vide
+statut_sans_base(St, Ss, Ps, Statut) :-
+    Q = requete(n, type(v(x), lion)),
+    codage:statut_plafonne(aucun_k, [], essai, Q, St, classe/1/[[type]], Ss, Ps, [], Statut, _).
+
+:- begin_tests(ce9_etablie_sans_preuve).
+
+test(liste_vide_leve_une_erreur,
+     [ forall(( member(St, [compilee, non_compilee, partielle]), member(Ss, [etablie, etablie_sous_hypotheses]) )),
+       throws(error(erreur_interne(etablie_sans_preuve), _)) ]) :-
+    statut_sans_base(St, Ss, [], _).
+% le montage de CE9 : la famille approuvée, liste vide ; jamais « etabli »
+test(liste_vide_famille_approuvee,
+     [ forall(member(Ss, [etablie, etablie_sous_hypotheses])), throws(error(erreur_interne(etablie_sans_preuve), _)) ]) :-
+    signature(classe, requete(n, type(v(x), lion)), S),
+    avec_politique([famille_justifiee(S, essai)], statut_sans_base(compilee, Ss, [], _)).
+test(non_liste_erreur_de_type,
+     [ forall(( member(St, [compilee, partielle]), member(Ss, [etablie, etablie_sous_hypotheses]),
+                member(Ps, [pas_une_liste, f(x), "[]"]) )),
+       error(type_error(list, Ps)) ]) :-
+    statut_sans_base(St, Ss, Ps, _).
+test(liste_non_liee_ou_partielle_erreur,
+     [ forall(( member(Ss, [etablie, etablie_sous_hypotheses]), member(Ps, [_, [a|_]]) )), error(instantiation_error) ]) :-
+    statut_sans_base(compilee, Ss, Ps, _).
+
+:- end_tests(ce9_etablie_sans_preuve).
+
+% v0.3.1, R3 : un lot à deux politiques est refusé avant le renommage. Le lot est celui de la commande (entrées refusées : ni base ni
+% K compilé) ; la seconde politique est injectée dans la ligne du deuxième document au moment de la compter.
+:- begin_tests(r3_refus_avant_le_renommage).
+
+socle_de(F, Chemin) :-
+    source_file(user:sig(_, _), Ici), file_directory_name(Ici, D),
+    atomic_list_concat([D, '/../../oedipamaas/socle/', F], Chemin0), absolute_file_name(Chemin0, Chemin).
+
+ecrire_fichier(F, Texte) :-
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]), write(S, Texte), close(S)).
+lire_fichier(F, Texte) :- read_file_to_string(F, Texte, [encoding(utf8)]).
+
+% lot_factice(-Base, -Entree, -Sortie, -Manifeste, -Dossier)
+lot_factice(B, E, S, M, D) :-
+    tmp_file(r3, D), make_directory(D),
+    directory_file_path(D, base, B), make_directory(B),
+    directory_file_path(B, 'requetes_index.pl', R), ecrire_fichier(R, "% vide"),
+    directory_file_path(D, 'entree.jsonl', E), ecrire_fichier(E, "{\"id\": \"a\"}\n{\"id\": \"b\"}\n{\"id\": \"c\"}\n"),
+    directory_file_path(D, 'sortie.jsonl', S), directory_file_path(D, 'sortie.manifeste.json', M).
+
+% chargeur(+Dossier, +Module, +Injecter, -Script) : un point d'entrée de Module (oedipamaas | lot_parallele) ; avec Injecter == oui, la
+% ligne du document « b » porte une autre politique quand elle est comptée
+injection(non, "").
+injection(oui, ":- use_module(library(prolog_wrap)).\n\c
+:- wrap_predicate(oedipamaas:compter_ligne(L, _, _, _), essai_r3, W, ( injecter(L), W )).\n\c
+injecter(L) :- get_dict(document, L, Id), format(atom(A), '~w', [Id]), A == b, !,\n\c
+    get_dict(versions, L, V0), put_dict(politique, V0, _{identifiant: \"autre\", empreinte: \"sha256:0\", familles: []}, V),\n\c
+    b_set_dict(versions, L, V).\n\c
+injecter(_).\n").
+
+chargeur(D, Module, Injecter, Script) :-
+    atom_concat(Module, '.pl', Nom), socle_de(Nom, Source),
+    injection(Injecter, Injection),
+    directory_file_path(D, 'chargeur.pl', Script),
+    format(string(Src), ":- use_module(~q).~n~s:- initialization(main, main).~nmain :- current_prolog_flag(argv, A), ~w:main(A).~n",
+           [Source, Injection, Module]),
+    ecrire_fichier(Script, Src).
+
+lancer_lot(Script, Args, Code, Erreurs) :-
+    process_create(path(swipl), [Script|Args],
+                   [stdout(pipe(O)), stderr(pipe(Er)), process(P), environment(['LANG'='C.UTF-8'])]),
+    set_stream(O, encoding(utf8)), set_stream(Er, encoding(utf8)),
+    read_string(O, _, _), read_string(Er, _, Erreurs), close(O), close(Er),
+    process_wait(P, exit(Code)).
+
+voie(oedipamaas, []).
+voie(lot_parallele, ['--fils', '2']).
+
+% témoin : le même lot, sans injection, réussit et remplace l'ancienne sortie et l'ancien manifeste
+test(lot_a_une_politique_accepte, [forall(voie(Module, Sup))]) :-
+    lot_factice(B, E, S, M, D), ecrire_fichier(S, "ancienne sortie\n"), ecrire_fichier(M, "ancien manifeste\n"),
+    chargeur(D, Module, non, Script),
+    lancer_lot(Script, ['--base', B, '--entree', E, '--sortie', S|Sup], Code, _),
+    assertion(Code == 0),
+    lire_fichier(S, TS), lire_fichier(M, TM),
+    assertion(TS \== "ancienne sortie\n"), assertion(TM \== "ancien manifeste\n"),
+    delete_directory_and_contents(D).
+test(lot_refuse_avant_le_renommage, [forall(voie(Module, Sup))]) :-
+    lot_factice(B, E, S, M, D), ecrire_fichier(S, "ancienne sortie\n"), ecrire_fichier(M, "ancien manifeste\n"),
+    chargeur(D, Module, oui, Script),
+    lancer_lot(Script, ['--base', B, '--entree', E, '--sortie', S|Sup], Code, Err),
+    assertion(Code \== 0),
+    assertion(sub_string(Err, _, _, _, "manifeste_non_conforme")),
+    lire_fichier(S, TS), lire_fichier(M, TM),
+    assertion(TS == "ancienne sortie\n"), assertion(TM == "ancien manifeste\n"),
+    atom_concat(S, '.partiel', Partiel), assertion(exists_file(Partiel)),
+    delete_directory_and_contents(D).
+
+:- end_tests(r3_refus_avant_le_renommage).

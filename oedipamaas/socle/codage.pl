@@ -27,6 +27,8 @@
             candidat        la suffisante est établie, mais la compilation n'est que partielle
                             Pour ces trois statuts, la suffisante est établie sans hypothèse : une preuve qui en porte une est une
                             incohérence du moteur et lève une erreur (R-1 ; exiger_preuves_sans_hypothese/1)
+                            Établie, avec ou sans hypothèses (« conditionnel » compris), la suffisante a au moins une preuve : sinon
+                            une erreur (CE9 ; exiger_des_preuves/1)
             conditionnel    la suffisante n'est établie que sous hypothèses (distinction, sens, négation possible).
                             NE PAS EXPLOITER AUTOMATIQUEMENT (décision du 27/11). Depuis le lot 4, une hypothèse de
                             sens nomme son occurrence et les lectures d'une solution sont conjointes (une occurrence,
@@ -438,6 +440,7 @@ plafond_de_renforcement(Raisons, Statut0, Statut) :-
     ).
 
 statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
+    exiger_des_preuves(Ps),
     exiger_preuves_sans_hypothese(Ps),
     (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
     ;   St == compilee, famille_de_requete_justifiee(Fa, Q, L) -> Statut = etabli
@@ -447,6 +450,7 @@ statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
     ).
 % une conclusion sous hypothèses : conditionnelle, jamais un code établi
 statut(K, G, L, Q, _, _, etablie_sous_hypotheses, Ps, Statut, Ps) :- !,
+    exiger_des_preuves(Ps),
     ( forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = conditionnel ; Statut = rejete_par_le_verificateur ).
 statut(_, _, _, _, _, _, contradictoire, D, contradictoire, D) :- !.
 statut(_, _, _, _, _, _, non_certifiee, D, non_certifie, D) :- !.
@@ -454,6 +458,15 @@ statut(_, _, _, _, _, _, ecartee, D, suffisante_ecartee, D) :- !.
 statut(_, _, _, _, _, _, incomplet, D, incomplet, D) :- !.
 statut(_, _, _, _, _, _, inconnue, _, sans_suffisante, []).
 statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
+
+% exiger_des_preuves(+Preuves) (CE9, v0.3.1) : sous « etablie » et « etablie_sous_hypotheses », les preuves sont une liste non vide. Une
+% vérification vraie à vide ne certifie rien : une liste vide est une incohérence du moteur, une non-liste une erreur de type.
+exiger_des_preuves(Preuves) :-
+    must_be(list, Preuves),
+    (   Preuves == []
+    ->  throw(error(erreur_interne(etablie_sans_preuve), context(codage:statut/10, _)))
+    ;   true
+    ).
 
 % exiger_preuves_sans_hypothese(+Preuves) (R-1) : sous le statut « etablie », aucune preuve ne porte d'hypothèse. Contrôle fait ici, sur
 % le terme preuve/6 (son dernier argument), sans s'en remettre au moteur : une hypothèse sous ce statut est une incohérence du moteur,

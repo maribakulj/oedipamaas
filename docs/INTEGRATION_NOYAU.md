@@ -812,9 +812,15 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
 - **Une satisfaction `etablie` est sans hypothèse** (R-1) : `codage:statut/10` le contrôle sur les termes de preuve, sans s'en remettre
   au moteur ; une preuve qui porte une hypothèse sous ce statut lève `erreur_interne(etablie_avec_hypotheses(...))`, jamais un repli
   vers `conditionnel`.
+- **Une satisfaction établie a au moins une preuve** (CE9) : sous `etablie` comme sous `etablie_sous_hypotheses`, `codage:statut/10`
+  exige une liste de preuves non vide, sinon `erreur_interne(etablie_sans_preuve)` (erreur de type pour une non-liste). La voie
+  `conditionnel_par_derivation` ne passe pas par cette règle.
 - **Un lot n'a qu'une politique** (R3) : toutes les lignes et le manifeste portent la même `versions.politique`. La commande le vérifie
-  avec le manifeste (refus `manifeste_non_conforme` sinon) ; le validateur l'offre par `protocole:politique_portee/2` (la politique
-  d'une ligne) et `protocole:valider_politique_du_lot/3`.
+  avant de renommer la sortie partielle (la sortie et le manifeste d'un lancement précédent restent alors en place), puis de nouveau
+  avec le manifeste construit (refus `manifeste_non_conforme` dans les deux cas) ; le validateur l'offre par
+  `protocole:politique_portee/2` (la politique d'une ligne) et `protocole:valider_politique_du_lot/3`. **Limites** : la validation du
+  reste du manifeste vient après le renommage, et un refus à ce stade laisse la nouvelle sortie à côté de l'ancien manifeste ; avec le
+  pilote parallèle, `SORTIE.pertes.json` d'un lancement précédent est déjà supprimé quand le contrôle de la politique refuse.
 - par preuve, `temoins` : un objet par jugement de la preuve (les atomes de la requête satisfaits, contraintes comprises) :
   `atome` (écrit), `referent` (null pour une contrainte), `assertion` (le fait du graphe qui l'appuie), `champ` (`"description"` ou
   `"texte"`), `debut` et `fin` (positions en caractères dans la valeur reçue du champ, fin exclue), `mot` (le texte du passage que le
