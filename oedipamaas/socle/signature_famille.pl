@@ -12,6 +12,12 @@
     gardé : le type du libellé, l'arbre des connecteurs et/1 et ou/1 (imbrications, conjonctions à un élément et répétitions comprises),
     le foncteur et l'arité de chaque atome et de chaque contrainte, le rôle de role/3, le nombre de nombre/2, le partage des variables.
 
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16) : le constructeur relationnelle/4 et ses
+    atomes sont gardés, les mots abstraits comme ailleurs. Dans r(Nombre, Tete, Tetes, Ks), la tête, les lemmes de son synset et les
+    clés de la notation sont des mots : w chacun (les deux listes, un seul emplacement, comme nom/2) ; le nombre de la notation est
+    gardé. Les marques de relation/3 deviennent w, et leur « ou » garde ses membres (leur nombre dépend de la langue). L'ordre des
+    atomes d'une branche est fixé par la grammaire (requetes.pl) : il n'est pas trié.
+
     Forme canonique. L'ordre des membres d'un et/1 ou d'un ou/1 et le nom des variables ne comptent pas. Les membres sont triés d'abord
     par leur forme sans mots ni variables, puis, à forme égale, par le marquage des variables ; les variables sont alors renommées v1, v2…
     par première apparition. Quand des variables restent indiscernables par leurs occurrences (raffinement de couleurs), on essaie
@@ -71,6 +77,8 @@ signature_valide(Sig) :-
 % l'inverse de abstraite/2, à un mot près ; un atome de requête inconnu échoue
 concrete(et(Fs0), et(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
 concrete(ou(Fs0), ou(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
+concrete(relationnelle(P, r(Nb, w, w, w), X, Fs0), relationnelle(v(P), r(Nb, mot, [mot], [mot]), v(X), Fs)) :- !,
+    is_list(Fs0), maplist(concrete, Fs0, Fs).
 concrete(type(X, w), type(v(X), mot)).
 concrete(nom(X, w), nom(v(X), [mot])).
 concrete(propriete(X, w), propriete(v(X), mot)).
@@ -86,6 +94,7 @@ concrete(nombre(X, N), nombre(v(X), N)).
 
 abstraite(et(Fs0), et(Fs)) :- !, maplist(abstraite, Fs0, Fs).
 abstraite(ou(Fs0), ou(Fs)) :- !, maplist(abstraite, Fs0, Fs).
+abstraite(relationnelle(P, r(Nb, _, _, _), X, Fs0), relationnelle(P, r(Nb, w, w, w), X, Fs)) :- !, maplist(abstraite, Fs0, Fs).
 abstraite(type(X, _), type(X, w)) :- !.
 abstraite(nom(X, _), nom(X, w)) :- !.
 abstraite(propriete(X, _), propriete(X, w)) :- !.
@@ -99,6 +108,8 @@ abstraite(nombre(X, N), nombre(X, N)) :- !.
 abstraite(G, _) :- domain_error(atome_de_requete, G).
 
 connecteur(T, C, Fs) :- ( T = et(Fs) -> C = et ; T = ou(Fs) -> C = ou ).
+% la branche relationnelle n'est pas un connecteur : ses atomes sont parcourus, dans leur ordre
+branche(relationnelle(P, R, X, Fs), P, R, X, Fs).
 
 variables_de(T, Vs) :- findall(V, sous_variable(T, V), Vs0), sort(Vs0, Vs).
 sous_variable(v(N), v(N)) :- !.
@@ -195,7 +206,10 @@ appliquer(Sigma, T, S) :-
     ;   S = T
     ).
 normal(T, N) :-
-    (   connecteur(T, C, Fs) -> maplist(normal, Fs, Ns0), msort(Ns0, Ns), N =.. [C, Ns] ; N = T ).
+    (   connecteur(T, C, Fs) -> maplist(normal, Fs, Ns0), msort(Ns0, Ns), N =.. [C, Ns]
+    ;   branche(T, P, R, X, Fs) -> maplist(normal, Fs, Ns), branche(N, P, R, X, Ns)
+    ;   N = T
+    ).
 
 individualiser(Vs, Col, V, Col1) :-
     findall(U-C1, ( member(U, Vs), get_assoc(U, Col, C), ( U == V -> C1 is 2 * C ; C1 is 2 * C + 1 ) ), Ps),
@@ -217,6 +231,9 @@ occurrences(T, Col, Chemin, Occs, Fin) :-
     (   connecteur(T, _, Fs)
     ->  forme(T, Col, K),
         foldl(occurrences_du_membre(Col, [K|Chemin]), Fs, Occs, Fin)
+    ;   branche(T, _, _, _, Fs)                              % les variables de la branche sont celles de ses atomes
+    ->  forme(T, Col, K),
+        foldl(occurrences_du_membre(Col, [K|Chemin]), Fs, Occs, Fin)
     ;   T =.. [_|Args],
         forme(T, Col, FA),
         findall(V-o(Chemin, FA, I), ( nth1(I, Args, V), V = v(_) ), Ici),
@@ -228,6 +245,8 @@ occurrences_du_membre(Col, Chemin, F, Occs, Fin) :- occurrences(F, Col, Chemin, 
 % la forme d'un nœud sous un marquage : les variables remplacées par leur couleur, les membres des connecteurs triés
 forme(T, Col, F) :-
     (   connecteur(T, C, Fs) -> maplist({Col}/[X, Y]>>forme_(X, Col, Y), Fs, Gs0), msort(Gs0, Gs), F =.. [C, Gs]
+    ;   branche(T, P, R, X, Fs)
+    ->  argument(P, Col, P1), argument(X, Col, X1), maplist({Col}/[A, B]>>forme_(A, Col, B), Fs, Gs), branche(F, P1, R, X1, Gs)
     ;   T =.. [N|Args], maplist({Col}/[X, Y]>>argument(X, Col, Y), Args, Bs), F =.. [N|Bs]
     ).
 forme_(T, Col, F) :- forme(T, Col, F).
@@ -236,6 +255,7 @@ argument(X, Col, Y) :- ( X = v(_) -> get_assoc(X, Col, C), Y = c(C) ; Y = X ).
 % la forme sans mots ni variables (toutes les variables d'une même couleur) : la clé de tri première
 squelette(T, S) :-
     (   connecteur(T, C, Fs) -> maplist(squelette, Fs, Ss0), msort(Ss0, Ss), S =.. [C, Ss]
+    ;   branche(T, _, R, _, Fs) -> maplist(squelette, Fs, Ss), branche(S, c, R, c, Ss)
     ;   T =.. [N|Args], maplist([X, Y]>>( X = v(_) -> Y = c ; Y = X ), Args, Bs), S =.. [N|Bs]
     ).
 
@@ -245,6 +265,8 @@ ordonner(T, Col, O) :-
     (   connecteur(T, C, Fs)
     ->  findall(k(S, F)-M, ( member(M, Fs), squelette(M, S), forme(M, Col, F) ), KMs), keysort(KMs, Tries),
         pairs_values(Tries, Ms0), maplist({Col}/[M, P]>>ordonner(M, Col, P), Ms0, Ms), O =.. [C, Ms]
+    ;   branche(T, P, R, X, Fs)
+    ->  maplist({Col}/[M, N]>>ordonner(M, Col, N), Fs, Ms), branche(O, P, R, X, Ms)
     ;   O = T
     ).
 

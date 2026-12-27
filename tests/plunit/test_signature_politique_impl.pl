@@ -237,3 +237,75 @@ test(passage_aux_bornes_du_texte) :-
     assertion(M == "A painting.").
 
 :- end_tests(temoins_impl).
+
+% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16) ------------------------------------------
+
+% une suffisante à branche, sous la forme de l'index : le nombre, la tête et ses lemmes, les clés de la notation et du possesseur
+avec_branche(Nb, Tete, Tetes, Ks, KsX, ou([nom(v(p), Ks), B])) :- branche(p, dr_x1, Nb, Tete, Tetes, Ks, KsX, B).
+branche(P, X, Nb, Tete, Tetes, Ks, KsX,
+        relationnelle(v(P), r(Nb, Tete, Tetes, Ks), v(X),
+                      [type(v(P), Tete), ou([relation(v(P), '\'s', v(X)), relation(v(P), of, v(X))]), nom(v(X), KsX)])).
+
+% les signatures de main (343dbcee) de requêtes sans branche, écrites par son module
+signature_de_main(classe, type(v(x), lion), "signature(classe,type(v1,w))").
+signature_de_main(scene, et([type(v(q), a), nom(v(p), [b, c]), relation(v(p), of, v(q))]),
+                  "signature(scene,et([nom(v1,w),type(v2,w),relation(v1,w,v2)]))").
+signature_de_main(scene, et([evenement(v(e), x), role(v(e), agent, v(p)), type(v(p), b), nombre(v(p), 3)]),
+                  "signature(scene,et([evenement(v1,w),nombre(v2,3),type(v2,w),role(v1,agent,v2)]))").
+signature_de_main(scene, ou([type(v(x), a), et([propriete(v(x), r), genre(g), meme(v(x), v(y)), type(v(y), b),
+                                                 distincts(v(x), v(y))])]),
+                  "signature(scene,ou([et([genre(w),distincts(v1,v2),meme(v1,v2),propriete(v1,w),type(v2,w)]),type(v1,w)]))").
+
+:- begin_tests(signature_branche).
+
+test(forme_ecrite, [true(S == "signature(individu,ou([nom(v1,w),relationnelle(v1,r(pluriel,w,w,w),v2,[type(v1,w),ou([relation(v1,w,v2),relation(v1,w,v2)]),nom(v2,w)])]))")]) :-
+    avec_branche(pluriel, son, [son], ['SONS OF NOAH'], ['NOAH'], F), q(F, Q), signature(individu, Q, S),
+    assertion(signature_valide(S)).
+test(le_mot_de_la_tete_ne_compte_pas, [true(S1 == S2)]) :-
+    avec_branche(pluriel, son, [son], ['SONS OF NOAH'], ['NOAH'], F1),
+    avec_branche(pluriel, daughter, [daughter, girl], ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS'], ['ORION', 'ORIONE'], F2),
+    sig(F1, S1), sig(F2, S2).
+test(le_nombre_et_la_branche_distinguent, [true(N == 3)]) :-
+    avec_branche(pluriel, son, [son], [k], [x], F1), avec_branche(singulier, son, [son], [k], [x], F2),
+    maplist(sig, [F1, F2, nom(v(p), [k])], Ss), sort(Ss, Distinctes), length(Distinctes, N).
+% deux branches sur deux individus : ni l'ordre des membres ni le nom des variables ne comptent, le partage compte
+test(deux_branches_ordre_et_noms, [true(S1 == S2)]) :-
+    branche(p, dr_x1, pluriel, son, [son], [k], [x], B1), branche(q, dr_x2, singulier, wife, [wife], [l], [y], B2),
+    branche(b, dr_a, singulier, wife, [wife], [m], [z], C1), branche(a, dr_b, pluriel, son, [son], [n], [t], C2),
+    sig(et([ou([nom(v(p), [k]), B1]), ou([nom(v(q), [l]), B2]), relation(v(p), de, v(q))]), S1),
+    sig(et([relation(v(a), de, v(b)), ou([nom(v(b), [m]), C1]), ou([nom(v(a), [n]), C2])]), S2),
+    assertion(signature_valide(S1)),
+    sig(et([ou([nom(v(p), [k]), B1]), ou([nom(v(q), [l]), B2]), relation(v(q), de, v(p))]), S3),
+    assertion(S3 \== S1).
+test(signature_de_branche_non_canonique_refusee,
+     [ forall(member(Avant-Apres, ["r(pluriel,w,w,w)"-"r(pluriel,son,w,w)", "r(pluriel,w,w,w)"-"r(duel,w,w,w)",
+                                   "v2,[type(v1,w)"-"v3,[type(v1,w)", "nom(v2,w)]"-"nom(v2,w),genre(w)]",
+                                   "type(v1,w),ou"-"genre(w),ou"])) ]) :-
+    avec_branche(pluriel, son, [son], [k], [x], F), sig(F, S),
+    atomic_list_concat([A, B], Avant, S), atomics_to_string([A, Apres, B], Faux),
+    assertion(\+ signature_valide(Faux)).
+test(sans_branche_la_signature_de_main, [forall(signature_de_main(T, F, Attendue)), true(S == Attendue)]) :-
+    q(F, Q), signature(T, Q, S).
+
+:- end_tests(signature_branche).
+
+% toutes les suffisantes de l'index qui portent une branche (§ 16 : 386 sur la base du lot) ; sans base, le test est sauté
+index_des_requetes(RI) :-
+    getenv('OEDIPAMAAS_BASE', Base), Base \== '',
+    atom_concat(Base, '/requetes_index', RI), atom_concat(RI, '.pl', Pl), exists_file(Pl).
+index_present :-
+    index_des_requetes(_) -> true
+    ;   format(user_error, "signature_index sauté : OEDIPAMAAS_BASE absent ou sans requetes_index.pl~n", []), fail.
+charger_index :- index_des_requetes(RI), load_files(RI, []).
+
+porte_une_branche(F) :- sub_term(T, F), compound(T), T = relationnelle(_, _, _, _), !.
+
+:- begin_tests(signature_index, [condition(index_present), setup(charger_index)]).
+
+test(les_suffisantes_a_branche_ont_une_signature) :-
+    findall(Type-Q, ( requetes_index:requete_compilee(_, _, Type, Q, _, _, _, _), Q = requete(_, F), porte_une_branche(F) ), Qs),
+    length(Qs, N), assertion(N == 386),
+    findall(S, ( member(Type-Q, Qs), signature(Type, Q, S) ), Ss), length(Ss, NS), assertion(NS == N),
+    sort(Ss, Distinctes), forall(member(S, Distinctes), assertion(signature_valide(S))).
+
+:- end_tests(signature_index).
