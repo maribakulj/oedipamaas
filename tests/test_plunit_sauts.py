@@ -1,11 +1,15 @@
 """La visibilité des sauts plunit (tests/plunit_sauts.pl et tests/test_plunit.py) : un groupe ou un test sauté se lit toujours,
 même quand sa condition n'écrit rien ou que plunit jette ce qu'elle écrit ; un groupe qui tourne n'est pas signalé ; le rapport ne
-change ni les résultats ni le code retour."""
+change ni les résultats ni le code retour. Une condition qui lève une erreur ou appelle un prédicat inexistant n'est pas une
+condition fausse : plunit saute et sort avec 0, tests/test_plunit.py doit échouer. Graine variable : OEDIPAMAAS_GRAINE_CONDITIONS."""
+import os
+import random
 import shutil
 
 import pytest
 
-from test_plunit import lancer_plunit, sauts_annonces
+import test_plunit as lanceur
+from test_plunit import conditions_en_erreur, lancer_plunit, sauts_annonces
 
 pytestmark = pytest.mark.skipif(shutil.which("swipl") is None, reason="swipl absent")
 
@@ -15,10 +19,14 @@ dit_et_refuse :- format(user_error, "~nSAUTÉ : ressource d'essai absente~n", []
 """
 
 
-def jouer(tmp_path, corps):
+def ecrire(tmp_path, corps):
     f = tmp_path / "essai.pl"
     f.write_text(ENTETE + corps, encoding="utf-8")
-    r = lancer_plunit(f, tmp_path)
+    return f
+
+
+def jouer(tmp_path, corps):
+    r = lancer_plunit(ecrire(tmp_path, corps), tmp_path)
     return r.returncode, sauts_annonces(r.stdout + "\n" + r.stderr)
 
 
@@ -75,3 +83,79 @@ test(x) :- true.
     assert code == 0
     assert "SAUTÉ : ressource d'essai absente" in "\n".join(sauts)
     assert any(s.startswith("PLUNIT-SAUT unit(bavard)") for s in sauts)
+
+
+EN_ERREUR = ["predicat_qui_n_existe_pas", "throw(boum)", "atom_length(_, _)"]
+
+
+def fichier_a_condition(niveau, condition):
+    if niveau == "groupe":
+        return f":- begin_tests(a, [condition({condition})]).\ntest(x) :- true.\n:- end_tests(a).\n"
+    options = f"condition({condition})" + (", forall(member(_, [1, 2]))" if niveau == "test_forall" else "")
+    return f":- begin_tests(a).\ntest(x, [{options}]) :- true.\ntest(y) :- true.\n:- end_tests(a).\n"
+
+
+@pytest.mark.parametrize("niveau", ["groupe", "test", "test_forall"])
+@pytest.mark.parametrize("condition", EN_ERREUR)
+def test_une_condition_en_erreur_fait_echouer(tmp_path, niveau, condition):
+    f = ecrire(tmp_path, fichier_a_condition(niveau, condition))
+    with pytest.raises(AssertionError, match="condition plunit en erreur") as echec:
+        lanceur.test_plunit(f)
+    assert "PLUNIT-ERREUR " in str(echec.value)
+    r = lancer_plunit(f, tmp_path)
+    assert r.returncode == 0  # le cas visé : swipl seul ne dit rien par son code retour
+    sortie = r.stdout + "\n" + r.stderr
+    assert any(e.startswith("PLUNIT-ERREUR ") and "en erreur" in e for e in conditions_en_erreur(sortie))
+    assert not any(s.startswith("PLUNIT-SAUT ") for s in sauts_annonces(sortie))
+
+
+@pytest.mark.parametrize("condition", ["fail", "catch(throw(boum), _, fail)", "dit_et_refuse"])
+def test_une_condition_fausse_reste_un_saut(tmp_path, condition):
+    f = ecrire(tmp_path, fichier_a_condition("groupe", condition))
+    with pytest.warns(lanceur.SautPlunit, match="fausse"):
+        lanceur.test_plunit(f)
+
+
+def test_parler_d_une_erreur_de_condition_n_en_est_pas_une(tmp_path):
+    lanceur.test_plunit(ecrire(tmp_path, """
+:- set_test_options([output(always)]).
+:- begin_tests(a).
+test(x) :- format(user_error, "error in condition~n", []).
+:- end_tests(a).
+"""))
+
+
+def test_la_ligne_de_plunit_suffit_sans_celle_du_rapport():
+    # second filet : si le terme du message de plunit changeait, la ligne de plunit resterait repérée
+    for ligne in ["ERROR: [Thread main] PL-Unit: unit a: error in condition: Unknown message: boum",
+                  "ERROR:     error in condition: Unknown message: boum",
+                  "\x1b[1;31mERROR: [Thread main]     error in condition: x\x1b[0m"]:
+        assert len(conditions_en_erreur("% Start unit: a\n" + ligne + "\n")) == 1
+    assert conditions_en_erreur("error in condition\nPLUNIT-SAUT unit(a) : condition fail fausse\n") == []
+
+
+@pytest.mark.parametrize("graine", sorted({1, 20261227, int(os.environ.get("OEDIPAMAAS_GRAINE_CONDITIONS", "1"))}))
+def test_melange_tire_au_sort(tmp_path, graine):
+    hasard = random.Random(graine)
+    conditions = [hasard.choice(["true", "fail"] + EN_ERREUR) for _ in range(hasard.randint(1, 8))]
+    corps = "".join(fichier_a_condition("groupe", c).replace("(a", f"(g{i}") for i, c in enumerate(conditions))
+    r = lancer_plunit(ecrire(tmp_path, corps), tmp_path)
+    sortie = r.stdout + "\n" + r.stderr
+    erreurs = [e for e in conditions_en_erreur(sortie) if e.startswith("PLUNIT-ERREUR ")]
+    sauts = [s for s in sauts_annonces(sortie) if s.startswith("PLUNIT-SAUT ")]
+    assert [e.split()[1] for e in erreurs] == [f"unit(g{i})" for i, c in enumerate(conditions) if c in EN_ERREUR], graine
+    assert [s.split()[1] for s in sauts] == [f"unit(g{i})" for i, c in enumerate(conditions) if c == "fail"], graine
+    assert bool(conditions_en_erreur(sortie)) == any(c in EN_ERREUR for c in conditions), graine
+
+
+@pytest.mark.parametrize("interne", ["condition/3", "capture_output/2"])
+def test_sans_les_predicats_internes_de_plunit_le_code_est_un_echec(tmp_path, interne):
+    f = ecrire(tmp_path, ":- begin_tests(a).\ntest(x) :- true.\n:- end_tests(a).\n")
+    r = lancer_plunit(f, tmp_path, avant=[f"abolish(plunit:{interne})"])
+    assert r.returncode != 0
+    assert "predicat_interne_de_plunit" in r.stderr
+
+
+def test_avec_les_predicats_internes_le_code_est_zero(tmp_path):
+    f = ecrire(tmp_path, ":- begin_tests(a).\ntest(x) :- true.\n:- end_tests(a).\n")
+    assert lancer_plunit(f, tmp_path, avant=["true"]).returncode == 0
