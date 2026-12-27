@@ -238,6 +238,32 @@ diffère) ; neuf lignes d'index des extraits diffèrent (`31A254` fr par D1 et D
 - **A20 b) retire toujours les partages que le libellé dit** (ci-dessous) ; `partage_non_distribue` les nomme.
 - **Les six codes de `42B741` fr restent sans témoin d'enfant** (abstention maintenue).
 
+## Ce que le correctif d'A22 C2 change (27/12, contre l'état avec A22)
+
+Les tests d'acceptation d'A22 ont montré qu'une alternative d'un terme disjonctif pouvait recevoir la condition distribuée
+sur la variable d'une autre alternative, ou ne pas la recevoir (montages sur `43C743` fr). Causes : un mot du dépendant
+recopié dans le segment par la reprise du contexte partagé faisait tenir l'alternative pour le dépendant lui-même ; le
+dépendant que le terme porte lui-même n'était posé nulle part ailleurs ; et les dépendants étaient jugés ensemble, si
+bien qu'une alternative qui en est un retenait les autres.
+
+Base reconstruite, même base de référence : **5 lignes sur 81 394 (3 en, 2 fr), toutes `partielle`, seule la suffisante
+change** ; aucune raison, aucun statut, aucune définition, nécessaire inchangée, typage de K identique. Contre main, les
+comptes du tableau ci-dessus sont inchangés ; inclusion : 1 569 « oui », 0 « non », 2 « indetermine » (les mêmes). Flux :
+les trois index des extraits et les sept références sont identiques, octet pour octet.
+
+| Ligne | Ce que l'alternative reçoit |
+|---|---|
+| `11Q624` en | « staff » : le « pilgrim's » du terme « dress » |
+| `31E113` en | « nuncupate » : le type composé « last word », que la compilation lit de « last » |
+| `31E113` fr | « nuncupation » : « dernier », sur son référent |
+| `33C89` en | « scatological representations » : « sexual » |
+| `73C7454` fr | « porte » : « spacieux », sur son référent |
+
+**Défavorable.** `31E113` en : le dépendant « last » est fondu dans le nom composé « last word » ; la condition posée sur
+« nuncupate » est ce type, plus forte que « last ». Les 7 lignes où ce que la compilation ne lit pas du dépendant du
+porteur reste à côté d'une disjonction (A23, 6) et `92L714` fr, où une alternative est le dépendant lui-même, gardent une
+variable libre dans une alternative : inchangées.
+
 ## Effet sur les codes
 Mesuré par le banc comparatif sur des notices réelles de la campagne B (26/12, avant A16 ;
 `/mnt/project-files/coord_classes_2512/mesure_banc_2612/MESURE_D1_2612.md`) : codes faux évités et codes justes perdus
