@@ -1,0 +1,553 @@
+diff --git a/oedipamaas/socle/definitions.pl b/oedipamaas/socle/definitions.pl
+index c04016a7867a865ad7db4a11540f9022c0489a3e..f05561b7875fb8230f02403d215ec78d44436c58 100644
+--- a/oedipamaas/socle/definitions.pl
++++ b/oedipamaas/socle/definitions.pl
+@@ -40,6 +40,7 @@
+ :- use_module(interpretation, []).
+ :- use_module(libelles_iconclass, []).
+ :- use_module(sujets, []).
++:- use_module(noms_propres, [role_titre_de_saint/1]).
+ 
+ % Le type est recalculé sur la lecture en cache (libelles_iconclass:type_de_libelle/4) : changer la typologie ne
+ % demande pas de relire les libellés
+@@ -600,14 +601,9 @@ mot_cle_nom(Kn, Mcs, K, S, A) :-
+     member(Mc, Mcs), sub_atom(Mc, _, _, _, ' ('),
+     sub_atom(Mc, 0, 1, _, Ini), char_type(Ini, upper(_)),
+     raisonnement:tete_mot_cle(Mc, Nom), raisonnement:normaliser_nom(Nom, K),
+-    ( titre_de_saint(Mc) -> S = saint ; S = autre ),
++    ( role_titre_de_saint(Mc) -> S = saint ; S = autre ),
+     ( nom_de_la_personne(Mc, K, Kn) -> A = adm ; A = non ),
+     ( S == saint ; A == adm ).
+-% le rôle entre parenthèses est un titre de saint : « (St) », « (St.) », « (Ste) », « (Sts) », « (Saint) »… (ceux de
+-% nom_de_la_personne/3, plus le pluriel : « (Sts) », « (Stes) »)
+-titre_de_saint(Mc) :-
+-    sub_atom(Mc, B, _, _, '('), sub_atom(Mc, B, _, 0, R0), downcase_atom(R0, R),
+-    re_match("^\\((sts?\\.?|stes?\\.?|saint|sainte|san|santa|santo|sankt|sv\\.?|s\\.)\\)", R), !.
+ nomme_plusieurs_personnes(Kn, Ks) :-
+     Kn = [K0], \+ paire([K0]),
+     member(A, Ks), member(B, Ks), A @< B, \+ meme_personne([A], B), \+ meme_personne([B], A), !.
+diff --git a/oedipamaas/socle/empreinte_code.pl b/oedipamaas/socle/empreinte_code.pl
+index 28aa7a6557330f3425f59a3edb6661f3a25453ef..f8c10b10bd3f8789a8ea85c1f7dccb5fe031e90c 100644
+--- a/oedipamaas/socle/empreinte_code.pl
++++ b/oedipamaas/socle/empreinte_code.pl
+@@ -26,6 +26,10 @@
+     Les entrées des produits aval comprennent les produits amont : un produit amont reconstruit sans son aval est détecté (entrée
+     modifiée), et le contrôle des trois maillons à chaque lancement vérifie ainsi la chaîne entière.
+ 
++    Un produit annexe, noms_joints_index.pl (le lexique des noms joints, outils/noms_joints/construire_noms_joints.pl), porte la même
++    empreinte : il ne dépend d'aucun maillon, mais definitions_index et requetes_index le lisent (il est dans leurs entrées : le changer
++    les périme), et controler_chaine/3 le contrôle quand il est dans la base.
++
+     controler_produit(+Base, +Racine, +Produit, -Verdict)
+         Verdict : ok | perime(Raison), avec Raison :
+           sans_empreinte_de_code           le produit n'en porte pas (un produit antérieur à ce contrôle) ;
+@@ -35,8 +39,8 @@
+           differences(Liste)               Liste : [Nom-Etat], Etat : modifie | absent ; Nom : « Rel » d'un fichier du dépôt, ou
+                                            « base:Nom » d'une entrée ; triée.
+     controler_chaine(+Base, +Racine, -Maillons)
+-        Maillons : [Produit-Raison] des maillons périmés, dans l'ordre de la chaîne ([] : la chaîne est à jour). Un produit absent de la
+-        base n'est pas un maillon périmé : il n'est pas chargé, et la chaîne s'arrête à lui.  */
++        Maillons : [Produit-Raison] des produits périmés, l'annexe puis les maillons dans l'ordre de la chaîne ([] : tout est à jour).
++        Un produit absent de la base n'est pas un maillon périmé : il n'est pas chargé, et la chaîne s'arrête à lui.  */
+ :- module(empreinte_code, [ racine_du_depot/1,           % -Racine : le dossier du dépôt (celui qui contient oedipamaas/socle)
+                             chaine_de_la_base/1,          % -[Produit] : les maillons, dans l'ordre de production
+                             fichiers_du_code/3,           % +Racine, +Extras, -[Rel-Sha256] : les fichiers du dépôt chargés (source_file/1)
+@@ -68,7 +72,7 @@ chaine_de_la_base([libelles_lus, definitions_index, requetes_index]).
+ % empreinte, mais il n'est PAS un maillon de la chaîne : il n'est contrôlé que par la politique qui le demande (preference.pl), jamais
+ % par controler_chaine/3
+ fichier_empreinte_produit(Base, Produit, F) :-
+-    must_be(oneof([libelles_lus, definitions_index, requetes_index, rangs_sens]), Produit),
++    must_be(oneof([libelles_lus, definitions_index, requetes_index, rangs_sens, noms_joints_index]), Produit),
+     atom_concat(Produit, '.code.empreinte', N), directory_file_path(Base, N, F).
+ 
+ fichier_du_produit(Base, Produit, F) :- atom_concat(Produit, '.pl', N), directory_file_path(Base, N, F).
+@@ -178,10 +182,11 @@ controler_produit(Base, Racine, Produit, Verdict) :-
+     ;   Verdict = perime(empreinte_illisible)
+     ).
+ 
+-% controler_chaine(+Base, +Racine, -Maillons) : les maillons présents dans la base et périmés, dans l'ordre de la chaîne
++% controler_chaine(+Base, +Racine, -Maillons) : les produits présents dans la base et périmés : le lexique des noms joints, puis les
++% maillons dans l'ordre de la chaîne
+ controler_chaine(Base, Racine, Maillons) :-
+     chaine_de_la_base(Chaine),
+-    findall(P-R, ( member(P, Chaine), fichier_du_produit(Base, P, Src), exists_file(Src),
++    findall(P-R, ( member(P, [noms_joints_index|Chaine]), fichier_du_produit(Base, P, Src), exists_file(Src),
+                    controler_produit(Base, Racine, P, perime(R)) ),
+             Maillons).
+ 
+diff --git a/oedipamaas/socle/interpretation.pl b/oedipamaas/socle/interpretation.pl
+index 2f074b6887eb0c2a264df5dfc3f8e634662b09ce..afa64d3a4f15244903a4e4cce76bacab7a60e60c 100644
+--- a/oedipamaas/socle/interpretation.pl
++++ b/oedipamaas/socle/interpretation.pl
+@@ -6,6 +6,8 @@
+ 
+     Couvert au J1 (le reste va dans incompris/2) :
+     - référents : noms communs et noms propres ; un nom propre en plusieurs mots (flat, compound) est un seul nom ;
++      un nom propre complément d'un autre par une particule, attesté par le lexique des noms joints de la base
++      (« Joseph of Arimathaea » ; R-J), est joint à ce nom ;
+       un titre (« saint », « Saint ») rattaché à un nom propre en devient la tête (« Saint Jérôme » : entite saint,
+       nom Jérôme) ;
+     - propriétés : adjectifs épithètes (amod), participes sans complément (« agenouillé », « kneeling »), attributs
+@@ -34,6 +36,7 @@
+ :- use_module(satisfaction, []).           % les liens lexicaux de K, pour les options de sûreté (X2)
+ :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
+ :- use_module(connaissances_fr, []).       % K (WOLF)
++:- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
+ 
+ % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
+ % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
+@@ -101,7 +104,10 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
+     must_be(list, Options),
+     b_setval(interpretation_langue, Langue),
+     b_setval(interpretation_options, Options),
++    b_setval(interpretation_texte, Texte),
+     jetons(Phrases, Ts),
++    jonctions_du_lexique(Ts, Jonctions),     % R-J (noms joints par une particule), calculées une fois, avant les entités
++    b_setval(interpretation_jonctions, Jonctions),
+     entites(Ts, Ents),                       % liste de ent(E, Tete, ToksDuNom, TokTete, TokNom-ou-rien)
+     findall(F, fait(Ts, Ents, F), Fs000),
+     sort(Fs000, Fs00),                       % les doublons exacts (même fait trouvé deux fois) s'effacent
+@@ -191,6 +197,12 @@ lien_de_grappe(R) :- memberchk(R, [flat, compound]).
+ % liaison (« Saint John the Baptist », « Catherine de Sienne ») ; sinon « Saint Lucy, identified by …; Saint Agnes »
+ % ferait un seul nom de trois saintes
+ dans_grappe(Ts, T) :-                    % T dépend d'un autre membre de grappe
++    (   dans_grappe_de_base(Ts, T) -> true
++    ;   T = t(S, I, _, _, _, _, _, _, _, _), b_getval(interpretation_jonctions, Js), memberchk(S-I, Js)   % R-J
++    ).
++
++% la grappe sans le lexique : les liens de la grammaire et les titres
++dans_grappe_de_base(Ts, T) :-
+     ( mot_du_nom(Ts, T) ; est_titre(T) ),
+     T = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, RB),
+     d_un_seul_tenant(Ts, S, I, H),
+@@ -205,6 +217,129 @@ dans_grappe(Ts, T) :-                    % T dépend d'un autre membre de grappe
+         enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), memberchk(LC, [de, of, 'd\''])
+     ).
+ 
++% --- R-J : noms joints par une particule, attestés par le lexique (lot 1 bis, D1c) -----------------------------------
++%
++% Un nom propre T, complément (nmod) d'un nom propre P par une particule (« Joseph of Arimathaea », « Joseph
++% d'Arimathie »), que les règles ci-dessus ne joignent pas (pas de titre de saint sur P), est joint au nom de P si et
++% seulement si la clé (normaliser_nom/2) de la forme de surface « nom de P, particule, [article,] nom de T » est dans le
++% lexique des noms joints (noms_joints_index:nom_joint/1, construit avec la base depuis Iconclass : noms_joints.pl).
++% La règle ne fait que joindre : aucun mot n'est ajouté au nom qui n'était déjà un mot du nom (P et T sont des noms
++% propres ; la particule et l'article restent des mots de liaison).
++
++% jonctions_du_lexique(+Ts, -Js) : les S-I des jetons T joints à leur tête par R-J. Les jetons candidats sont cherchés une
++% fois, puis traités tête par tête, les têtes les moins profondes d'abord (la tête de la tête est alors déjà jugée) ;
++% sans candidat, le lexique n'est pas consulté. Un seul niveau (docs/CAMPAGNE_B_D1C.md, § 7) : seuls les compléments
++% directs de la tête sont examinés, et la plus longue clé qui commence à la tête l'emporte
++jonctions_du_lexique(Ts, Js) :-
++    findall((Prof-S-IP)-(P-T),
++            ( member(T, Ts), candidat_a_joindre(Ts, P, T), P = t(S, IP, _, _, _, _, _, _, _, _), profondeur(Ts, P, Prof) ),
++            Cands0),
++    keysort(Cands0, Cands),                    % stable : les compléments d'une tête restent dans l'ordre du texte
++    group_pairs_by_key(Cands, ParTete),
++    foldl(joindre_a_la_tete(Ts), ParTete, [], Js).
++
++% le nombre de têtes jusqu'à la racine (jetons/2 a refusé les cycles)
++profondeur(Ts, t(S, _, _, _, _, _, H, _, _, _), N) :-
++    (   jeton(Ts, S, H, P) -> profondeur(Ts, P, N0), N is N0 + 1 ; N = 0 ).
++
++% P doit être la racine de sa grappe : ni membre par la grammaire, ni lui-même joint par R-J à sa tête. Parmi les formes
++% « nom de P » suivi d'un, deux… compléments directs consécutifs (pris dans l'ordre du texte, d'un seul tenant), la plus
++% longue qui est au lexique donne les compléments joints ; aucune : rien
++joindre_a_la_tete(Ts, (_-S-IP)-PTs, Js0, Js) :-
++    PTs = [P-_|_], pairs_values(PTs, Xs),
++    (   ( dans_grappe_de_base(Ts, P) ; memberchk(S-IP, Js0) )
++    ->  Js = Js0
++    ;   noms_de_base(Ts, P, NsP),
++        formes_attestees(Ts, Xs, NsP, [], Formes),
++        (   last(Formes, Joints) -> append(Joints, Js0, Js) ; Js = Js0 )
++    ).
++
++% formes_attestees(+Ts, +Compléments, +NsP, +Joints, -Formes) : pour chaque complément d'un seul tenant avec ce qui
++% précède, si la forme qui va jusqu'à lui est au lexique, les S-I des compléments qu'elle couvre (du plus court au plus
++% long) ; la suite s'arrête au premier complément qui n'est pas d'un seul tenant
++formes_attestees(_, [], _, _, []).
++formes_attestees(Ts, [X|Xs], Ns0, Joints0, Formes) :-
++    X = t(S, I, _, _, _, _, _, _, _, _),
++    noms_de_base(Ts, X, NsX),
++    (   d_un_seul_tenant_nomme(Ts, Ns0, NsX)
++    ->  append(Ns0, NsX, Ns1), nom_ordonne(Ns1, Ns), Joints = [S-I|Joints0],
++        (   forme_attestee(Ns) -> Formes = [Joints|Formes1] ; Formes = Formes1 ),
++        formes_attestees(Ts, Xs, Ns, Joints, Formes1)
++    ;   Formes = []
++    ).
++
++% un nom propre T complément (nmod) d'un nom propre P, après lui, avec une particule, et que la grammaire ne joint pas
++candidat_a_joindre(Ts, P, T) :-
++    T = t(S, I, _, _, _, _, H, R, _, _),
++    rel_de_base(R, nmod), propre(T), mot_du_nom(Ts, T),
++    H < I, jeton(Ts, S, H, P), propre(P), mot_du_nom(Ts, P),
++    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), particule_de_nom_joint(LC) )),
++    \+ dans_grappe_de_base(Ts, T).
++
++% les mots du nom de la grappe de R, sans le lexique
++noms_de_base(Ts, R, Ns) :-
++    findall(X, sous_de_base(Ts, R, X), Ms0),
++    nom_ordonne([R|Ms0], Ms),
++    include(mot_du_nom(Ts), Ms, Ns).
++
++% les membres de la grappe de R par la grammaire, de R vers ses dépendants
++sous_de_base(Ts, t(S, I, _, _, _, _, _, _, _, _), X) :-
++    enfant(Ts, S, I, C), dans_grappe_de_base(Ts, C),
++    (   X = C ; sous_de_base(Ts, C, X) ).
++
++% la suite est d'un seul tenant : entre le dernier mot de ce qui précède et le premier du nom du complément, la
++% particule (complément de T) et au plus un article, rien d'autre (un titre compris)
++d_un_seul_tenant_nomme(Ts, NsAvant, NsT) :-
++    last(NsAvant, t(S, IDernier, _, _, _, _, _, _, _, _)),
++    NsT = [t(S, IPremier, _, _, _, _, _, _, _, _)|_],
++    IDernier < IPremier,
++    Min is IDernier + 1, Max is IPremier - 1,
++    findall(K, between(Min, Max, K), Ks),
++    maplist(jeton(Ts, S), Ks, Entre),
++    liaison_de_la_forme(Entre, NsT).
++
++% la clé de la forme est celle du nom qui serait écrit (nom_du_texte/3 : la même graphie de surface)
++forme_attestee(Ns) :-
++    graphie_de_surface(Ns, Nom),
++    normaliser_nom(Nom, Cle),
++    nom_joint_atteste(Cle).
++
++liaison_de_la_forme([C|Article], NsT) :-
++    C = t(_, _, _, LC, _, _, H, R, _, _), rel_de_base(R, case), particule_de_nom_joint(LC),
++    memberchk(t(_, H, _, _, _, _, _, _, _, _), NsT),
++    (   Article == [] -> true ; Article = [D], article(D) ).
++
++article(t(_, _, Fo, _, 'DET', _, _, R, _, _)) :-
++    rel_de_base(R, det), downcase_atom(Fo, F),
++    memberchk(F, [the, le, la, les, 'l\'', 'l’', a, an, un, une, der, den, die, het, del, della]).
++
++% la graphie du texte, du premier au dernier mot du nom (sans point final, comme le nom écrit) ; sans positions
++% (un analyseur sans TokenRange), il n'y a pas de graphie de surface : erreur, jamais une forme reconstituée
++graphie_de_surface(Ns, Nom) :-
++    bornes(passage_nom(Ns), D, F),
++    (   D >= 0, F > D
++    ->  b_getval(interpretation_texte, Texte), L is F - D, sub_atom(Texte, D, L, _, Nom0), sans_point_final(Nom0, Nom)
++    ;   throw(error(existence_error(positions_des_jetons, Ns), context(interpretation:graphie_de_surface/2, 'jeton sans position : la graphie de surface est inconnue')))
++    ).
++
++% le lexique est un module de la base (charger_ressources, ou fourni par un test) : pas de repli, son absence arrête la lecture.
++% Pour cette seule consultation, ’ vaut ' dans la forme du texte comme dans les clés du lexique (docs/CAMPAGNE_B_D1C.md,
++% § 7) : la clé v1 n'est pas changée
++nom_joint_atteste(Cle) :-
++    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
++    ;   throw(error(existence_error(lexique_des_noms_joints, noms_joints_index),
++                    context(interpretation:nom_joint_atteste/1, 'lexique des noms joints absent : charger la base (noms_joints_index.pl ; outils/base/reconstruire_chaine.pl)')))
++    ),
++    variante_d_apostrophe(Cle, Variante),
++    noms_joints_index:nom_joint(Variante), !.
++
++% les écritures de la clé, chaque apostrophe étant ' ou ’ (la clé sans apostrophe est la seule)
++variante_d_apostrophe(Cle, Variante) :-
++    atomic_list_concat(Parts0, '’', Cle), atomic_list_concat(Parts0, '\'', Droite),
++    atomic_list_concat([P|Ps], '\'', Droite),
++    foldl(avec_apostrophe, Ps, P, Variante).
++avec_apostrophe(P, A0, A) :- ( Q = '\'' ; Q = '’' ), atomic_list_concat([A0, Q, P], A).
++
+ d_un_seul_tenant(Ts, S, I, H) :-
+     Min is min(I, H) + 1, Max is max(I, H) - 1,
+     forall(between(Min, Max, K),
+diff --git a/oedipamaas/socle/noms_joints.pl b/oedipamaas/socle/noms_joints.pl
+new file mode 100644
+index 0000000000000000000000000000000000000000..dc91c851515b491fe0cffd5f468decee00a225ad
+--- /dev/null
++++ b/oedipamaas/socle/noms_joints.pl
+@@ -0,0 +1,79 @@
++/*  Le lexique des noms joints par une particule (lot 1 bis, D1c, règle R-J) : une donnée de la ressource, construite une
++    fois avec la base, depuis Iconclass seul (jamais depuis l'index des requêtes : le lexique sert à la compilation des
++    libellés). Le lecteur (interpretation.pl) le consulte pour joindre « Joseph of Arimathaea » en un seul nom.
++
++    Seules les notations d'individu comptent (docs/CAMPAGNE_B_D1C.md, § 7) : une notation à nom propre (son code porte un
++    nom entre parenthèses, libelles_iconclass:nom_de_notation/1) dont le gabarit parle de personnes
++    (libelles_iconclass:gabarit_de_personnes/1 : la clause qui type « individu », qui ne demande pas les libellés analysés ;
++    WordNet classe la tête du gabarit), ou un héros ou une héroïne des légendes grecques (95A(…), 95B(…), que le § 7 cite
++    et que le libellé « … (II): heroes » soustrait à la lecture du gabarit).
++    Sources, les deux :
++      - le nom entre parenthèses de ces notations (11H(JOSEPH OF ARIMATHAEA)) ;
++      - la tête des mots clés en et fr de CES NOTATIONS, de la forme « Nom (rôle) » (noms_propres:tete_mot_cle/2) dont le
++        rôle est un titre de saint (noms_propres:role_titre_de_saint/1, A3). Aucun autre rôle n'est admis.
++    Ne sont gardées que les clés (normaliser_nom/2) qui contiennent, ailleurs qu'en tête, une particule
++    (noms_propres:particule_de_nom_joint/1) : un mot entier entre deux mots, ou une élision d'/d’ collée au mot suivant.
++
++    Demande : iconclass et wordnet chargés, la morphologie indexée (outils/noms_joints/construire_noms_joints.pl).
++
++    Écrit BASE/noms_joints_index.pl : le module noms_joints_index, nom_joint(Cle), trié, sans doublon. Un lexique vide
++    (un Iconclass sans nom à particule) est une donnée valide ; seul un lexique absent est une erreur (au lecteur).  */
++:- module(noms_joints, [ cles_des_noms_joints/1,      % -Cles (triées, sans doublon)
++                         cle_a_particule/1,           % +Cle
++                         ecrire_noms_joints/2         % +Fichier, +Cles
++                       ]).
++:- encoding(utf8).
++:- use_module(library(lists)).
++:- use_module(library(error)).
++:- use_module(noms_propres, [normaliser_nom/2, tete_mot_cle/2, particule_de_nom_joint/1, role_titre_de_saint/1]).
++:- use_module(notation).
++:- use_module(libelles_iconclass, []).
++
++cles_des_noms_joints(Cles) :-
++    findall(N, notation_d_individu(N), Ns),
++    findall(K, ( member(N, Ns), cle_du_nom(N, K) ), Ks1),
++    findall(K, ( member(N, Ns), cle_de_mot_cle(N, K) ), Ks2),
++    append(Ks1, Ks2, Ks),
++    sort(Ks, Cles).
++
++% les notations à nom propre qui désignent une personne (seules celles qui ont un nom ou un mot clé à particule sont
++% typées : le typage du gabarit coûte davantage que le filtre des particules)
++notation_d_individu(N) :-
++    iconclass:n(N),
++    libelles_iconclass:nom_de_notation(N),
++    once(( cle_du_nom(N, _) ; cle_de_mot_cle(N, _) )),
++    once(( libelles_iconclass:gabarit_de_personnes(N) ; heros_de_legende(N) )).
++
++heros_de_legende(N) :-
++    libelles_iconclass:gabarit_ou_soi(N, G), memberchk(G, ['95A(...)', '95B(...)']).
++
++cle_du_nom(N, K) :-
++    notation:analyser(N, Niveaux), Niveaux \= composee(_), last(Niveaux, nom(Nom)),
++    normaliser_nom(Nom, K), cle_a_particule(K).
++
++cle_de_mot_cle(N, K) :-
++    iconclass:mot_cle(N, Langue, Mot), memberchk(Langue, [en, fr]),
++    sub_atom(Mot, _, _, _, ' ('), role_titre_de_saint(Mot), tete_mot_cle(Mot, Nom),
++    normaliser_nom(Nom, K), cle_a_particule(K).
++
++cle_a_particule(K) :-
++    atomic_list_concat([_|Suite], ' ', K),
++    append(_, [Mot|Apres], Suite),
++    (   Apres \== [], mot_particule(Mot) -> true
++    ;   elision_collee(Mot)
++    ),
++    !.
++
++% les clés sont en capitales : les particules aussi
++mot_particule(Mot) :- particule_de_nom_joint(P), upcase_atom(P, Mot), !.
++
++elision_collee(Mot) :-
++    member(Elision, ['D\'', 'D’']), atom_concat(Elision, Reste, Mot), Reste \== '', !.
++
++ecrire_noms_joints(Fichier, Cles) :-
++    must_be(atom, Fichier), must_be(list(atom), Cles),
++    setup_call_cleanup(open(Fichier, write, S, [encoding(utf8)]),
++        ( format(S, ":- module(noms_joints_index, [nom_joint/1]).~n:- encoding(utf8).~n", []),
++          ( Cles == [] -> format(S, ":- dynamic nom_joint/1.~n", []) ; true ),     % vide : défini, et non absent
++          forall(member(K, Cles), format(S, "nom_joint(~q).~n", [K])) ),
++        close(S)).
+diff --git a/oedipamaas/socle/noms_propres.pl b/oedipamaas/socle/noms_propres.pl
+index fde462735cbe7cf0253c3442f8f0ca77acdeed58..1ea9599a87f082ef487c9efea971808ecc51a4d2 100644
+--- a/oedipamaas/socle/noms_propres.pl
++++ b/oedipamaas/socle/noms_propres.pl
+@@ -4,16 +4,34 @@
+     normaliser_nom(+Nom, -K)  un nom normalisé : capitales sans accents, espaces simples (« Jérôme » → JEROME)
+     tete_mot_cle(+Mot, -Nom)  le nom d'un mot clé de la forme « Nom (rôle) » : « Pierre (St) » → « Pierre »
+     sens_de_lieu(+Synset)     le sens WordNet est une instance ou une sorte de « location » (synset 100027167)
++    role_titre_de_saint(+Mot) le rôle entre parenthèses d'un mot clé est un titre de saint (A3) : « (St) », « (Ste) », « (Sts) »…
++    particule_de_nom_joint(?Mot)  les mots de cas qui peuvent joindre deux noms en un seul (règle R-J, lot 1 bis D1c), en minuscules ;
++                              partagés par le lecteur (interpretation.pl) et par le constructeur du lexique (noms_joints.pl)
+ 
+-    Ces trois prédicats viennent de raisonnement.pl, déplacés sans changement (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
++    Les trois premiers prédicats viennent de raisonnement.pl, déplacés sans changement (docs/INTEGRATION_NOYAU.md, § 2, étape 1) ;
++    role_titre_de_saint/1 vient de definitions.pl (titre_de_saint/1), déplacé sans changement pour être partagé avec le
++    constructeur du lexique des noms joints (noms_joints.pl).
+     Ils ne lisent aucun fait dynamique ; seul sens_de_lieu/1 lit WordNet (wordnet:ins/2, wordnet:hyp/2), chargé par la
+     base compilée.
+ */
+ :- module(noms_propres, [ normaliser_nom/2,   % +Nom, -NomNormalisé
+                           tete_mot_cle/2,     % +MotCle, -Nom
+-                          sens_de_lieu/1      % +Synset (tabulé)
++                          sens_de_lieu/1,     % +Synset (tabulé)
++                          role_titre_de_saint/1,   % +MotCle
++                          particule_de_nom_joint/1  % ?Mot
+                         ]).
+ :- encoding(utf8).
++:- use_module(library(pcre)).
++
++particule_de_nom_joint(of). particule_de_nom_joint(de). particule_de_nom_joint('d\''). particule_de_nom_joint('d’').
++particule_de_nom_joint(du). particule_de_nom_joint(des). particule_de_nom_joint(von). particule_de_nom_joint(van).
++particule_de_nom_joint(da). particule_de_nom_joint(di).
++
++% le rôle entre parenthèses est un titre de saint : « (St) », « (St.) », « (Ste) », « (Sts) », « (Saint) »… (ceux de
++% definitions:nom_de_la_personne/3, plus le pluriel : « (Sts) », « (Stes) »)
++role_titre_de_saint(Mc) :-
++    sub_atom(Mc, B, _, _, '('), sub_atom(Mc, B, _, 0, R0), downcase_atom(R0, R),
++    re_match("^\\((sts?\\.?|stes?\\.?|saint|sainte|san|santa|santo|sankt|sv\\.?|s\\.)\\)", R), !.
+ 
+ tete_mot_cle(Mot, Nom) :- ( sub_atom(Mot, B, _, _, ' (') -> sub_atom(Mot, 0, B, _, Nom) ; Nom = Mot ).
+ 
+diff --git a/oedipamaas/socle/oedipamaas.pl b/oedipamaas/socle/oedipamaas.pl
+index ce995ec04fbbd7884ee89b56c4834a39b44ef426..245caf96ed7e5bfa6f8cfb4ca41ba39291a25c37 100644
+--- a/oedipamaas/socle/oedipamaas.pl
++++ b/oedipamaas/socle/oedipamaas.pl
+@@ -85,13 +85,34 @@ charger_base(Base) :-
+     ),
+     preparer_t1t2.
+ 
+-% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass et WordNet. Ni la
++% charger_ressources(+Base) : ce que le lecteur et le noyau demandent de la base : Iconclass, WordNet et, s'il y est, le
++% lexique des noms joints. Ni la
+ % morphologie, ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
+ % raisonnement n'est pas nécessaire (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
+ charger_ressources(Base) :-
+     (   current_predicate(iconclass:n/1) -> true
+     ;   forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
+                ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
++    ),
++    charger_noms_joints(Base).
++
++% le lexique des noms joints par une particule (R-J, interpretation.pl) : chargé s'il est dans la base. Absent, rien n'est
++% mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
++% commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
++% présent (un test qui le fournit) est gardé.
++charger_noms_joints(Base) :-
++    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
++    ;   directory_file_path(Base, 'noms_joints_index.pl', F),
++        (   exists_file(F) -> load_files(F, [redefine_module(true)]) ; true )
++    ).
++
++% la commande : le lexique est demandé au chargement, avant tout document
++exiger_noms_joints(Base) :-
++    charger_noms_joints(Base),
++    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
++    ;   directory_file_path(Base, 'noms_joints_index.pl', F),
++        throw(error(existence_error(file, F),
++                    context(exiger_noms_joints/1, 'lexique des noms joints absent de la base : swipl outils/base/reconstruire_chaine.pl BASE (docs/INSTALLATION.md)')))
+     ).
+ 
+ % la morphologie (T1/T2 et outils de compilation) : après WordNet, son index se construit au chargement
+@@ -433,10 +454,12 @@ traiter(Ctx, Items, Vs, Lignes, ChargementMs) :-
+     ;   traiter_historique(Ctx, Vs, V0, Items, Lignes)
+     ).
+ 
++% le lexique des noms joints est exigé après le chargement : la péremption de l'index des requêtes est dite d'abord
+ charger_chemin(Ctx, Langues) :-
+     (   Ctx.raisonneur == noyau -> charger_noyau(Ctx.base, Langues, Ctx.k)
+     ;   charger_base(Ctx.base), echauffer_historique(Langues)
+-    ).
++    ),
++    exiger_noms_joints(Ctx.base).
+ 
+ mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
+ 
+diff --git a/outils/base/reconstruire_chaine.pl b/outils/base/reconstruire_chaine.pl
+index 36245f20b4d7426ac38a225ba35baf7e42b8bd42..95ebe2d0b8f31475cf5e4d2a5dc358d110614f72 100644
+--- a/outils/base/reconstruire_chaine.pl
++++ b/outils/base/reconstruire_chaine.pl
+@@ -3,6 +3,9 @@
+           (outils/definitions/lire_libelles.pl, outils/definitions/compiler_definitions.pl, outils/requetes/compiler_tout.pl)
+     puis vérifie que la chaîne obtenue est acceptée par le contrôle de la commande (socle/empreinte_code.pl).
+ 
++    Avant eux, le lexique des noms joints, noms_joints_index.pl (outils/noms_joints/construire_noms_joints.pl), que definitions_index et
++    requetes_index lisent : il est (re)construit s'il est périmé, s'il manque alors qu'un maillon est à refaire, ou avec --tout.
++
+         swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--controle] [--rangs]
+ 
+     BASE        le dossier de la base : il doit contenir iconclass.qlf, wordnet.qlf et ressources.qlf (compilés avant : docs/INSTALLATION.md,
+@@ -40,6 +43,7 @@
+ programme(libelles_lus, 'outils/definitions/lire_libelles.pl').
+ programme(definitions_index, 'outils/definitions/compiler_definitions.pl').
+ programme(requetes_index, 'outils/requetes/compiler_tout.pl').
++programme(noms_joints_index, 'outils/noms_joints/construire_noms_joints.pl').
+ programme(rangs_sens, 'outils/preference/construire_rangs.pl').
+ 
+ main(Argv) :-
+@@ -59,7 +63,12 @@ main(Argv) :-
+     (   Analyses == aucune -> true ; must_be(atom, Analyses), ( exists_file(Analyses) -> true ; existence_error(file, Analyses) ) ),
+     must_be(boolean, Tout), must_be(boolean, Controle), must_be(boolean, Udpipe),
+     (   Depuis \== auto -> must_be(oneof(Chaine), Depuis) ; true ),
+-    controler_chaine(Base, Racine, Maillons0),
++    controler_chaine(Base, Racine, MaillonsAvant),
++    (   Controle \== true, lexique_a_construire(Base, Chaine, Tout, Depuis, MaillonsAvant)
++    ->  reconstruire(noms_joints_index, Base, Racine, Udpipe, Analyses),
++        controler_chaine(Base, Racine, Maillons0)                                         % un lexique changé périme ses avals
++    ;   Maillons0 = MaillonsAvant
++    ),
+     rangs_perimes(Rangs, Base, Racine, RangsPerime),
+     append(Maillons0, RangsPerime, Maillons),
+     (   Tout == true -> Debut = libelles_lus
+@@ -70,7 +79,8 @@ main(Argv) :-
+     (   Controle == true
+     ->  (   Maillons == [] , Debut == aucun -> format(user_error, "chaîne à jour : ~w~n", [Base])
+         ;   texte_ou_absent(Base, Chaine, Maillons0, T), rangs_en_texte(RangsPerime, TR),
+-            format(user_error, "chaîne à refaire à partir de ~w : ~s~s~n", [Debut, T, TR]), halt(1)
++            ( Debut == aucun, memberchk(noms_joints_index-_, Maillons0) -> Depart = noms_joints_index ; Depart = Debut ),
++            format(user_error, "chaîne à refaire à partir de ~w : ~s~s~n", [Depart, T, TR]), halt(1)
+         )
+     ;   Debut == aucun, ( Rangs == false ; RangsPerime == [], Tout \== true )
+     ->  format(user_error, "chaîne à jour : rien à reconstruire (~w)~n", [Base])
+@@ -89,6 +99,18 @@ main(Argv) :-
+         )
+     ).
+ 
++% le lexique des noms joints est à construire : --tout ; périmé ; ou absent alors qu'un maillon est à refaire
++lexique_a_construire(Base, Chaine, Tout, Depuis, Maillons) :-
++    (   Tout == true -> true
++    ;   memberchk(noms_joints_index-_, Maillons) -> true
++    ;   \+ present(Base, noms_joints_index), chaine_a_refaire(Base, Chaine, Tout, Depuis, Maillons)
++    ).
++chaine_a_refaire(Base, Chaine, Tout, Depuis, Maillons) :-
++    (   Tout == true -> true
++    ;   Depuis \== auto -> true
++    ;   premier_a_refaire(Base, Chaine, Maillons, _)
++    ).
++
+ % l'index des rangs (avec --rangs seulement) : [rangs_sens-Raison] s'il est absent de la base ou périmé, [] sinon
+ rangs_perimes(false, _, _, []) :- !.
+ rangs_perimes(true, Base, Racine, Maillons) :-
+diff --git a/outils/ci/construire_base_ci.sh b/outils/ci/construire_base_ci.sh
+index ed7acd8224b80406ea2f671aa4a636e93e52cc5d..d3f64ed386cb6e0f6ebefe1678fd9b20d163244f 100755
+--- a/outils/ci/construire_base_ci.sh
++++ b/outils/ci/construire_base_ci.sh
+@@ -11,7 +11,8 @@
+ #     (compiler_ressources.py --sans-morphosemantique ; morphosem/5 échoue) ;
+ #   - les libellés d'Iconclass sont lus par UDPipe 1 (OEDIPAMAAS_LIBELLES_UDPIPE=1) et non par Stanza, le lecteur de la base
+ #     intégrale (D18) : la CI n'a pas les modèles de Stanza ;
+-#   - les trois maillons dérivés du code (libelles_lus.pl, definitions_index.pl, requetes_index.pl) sont produits par
++#   - les trois maillons dérivés du code (libelles_lus.pl, definitions_index.pl, requetes_index.pl), et avant eux le lexique des
++#     noms joints (noms_joints_index.pl), sont produits par
+ #     outils/base/reconstruire_chaine.pl (avec --udpipe) puis contrôlés (--controle : « chaîne à jour ») ; chacun porte donc son
+ #     PRODUIT.code.empreinte, sans quoi la commande refuserait la base (`index_perime`, code 2) ;
+ #   - tout vient d'extraits : peu de notations, un WordNet restreint.
+@@ -47,7 +48,7 @@ swipl outils/base/reconstruire_chaine.pl "$BASE" --tout --udpipe
+ CONTROLE="$(swipl outils/base/reconstruire_chaine.pl "$BASE" --controle 2>&1)" || { echo "base de la CI : chaîne périmée : $CONTROLE" >&2; exit 1; }
+ case "$CONTROLE" in *"chaîne à jour"*) ;; *) echo "base de la CI : le contrôle n'a pas dit « chaîne à jour » : $CONTROLE" >&2; exit 1;; esac
+ 
+-for f in iconclass.qlf wordnet.qlf ressources.qlf libelles_lus.pl libelles_lus.code.empreinte definitions_index.pl definitions_index.code.empreinte \
++for f in iconclass.qlf wordnet.qlf ressources.qlf noms_joints_index.pl noms_joints_index.code.empreinte libelles_lus.pl libelles_lus.code.empreinte definitions_index.pl definitions_index.code.empreinte \
+          requetes_index.pl requetes_index.code.empreinte; do
+   test -s "$BASE/$f" || { echo "base de la CI : $f manquant" >&2; exit 1; }
+ done
+diff --git a/outils/noms_joints/construire_noms_joints.pl b/outils/noms_joints/construire_noms_joints.pl
+new file mode 100644
+index 0000000000000000000000000000000000000000..78d5856ace3120bf4a20da5e50af56cb55911c2b
+--- /dev/null
++++ b/outils/noms_joints/construire_noms_joints.pl
+@@ -0,0 +1,27 @@
++/*  Construit le lexique des noms joints par une particule (oedipamaas/socle/noms_joints.pl ; règle R-J, lot 1 bis D1c) :
++        swipl outils/noms_joints/construire_noms_joints.pl BASE
++    BASE contient iconclass.qlf et wordnet.qlf. Écrit BASE/noms_joints_index.pl, puis BASE/noms_joints_index.code.empreinte
++    (le code chargé et les fichiers de la base lus : socle/empreinte_code.pl ; la commande refuse un lexique que le code chargé
++    n'a pas produit). Le lexique est lu par la compilation des définitions et des requêtes : il est une entrée de ces deux
++    maillons, et le reconstruire avec un autre contenu les périme (outils/base/reconstruire_chaine.pl).  */
++:- initialization(main, main).
++:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
++:- use_module(socle(empreinte_code)).
++:- use_module(socle(noms_joints)).
++:- use_module(library(error)).
++
++main(Argv) :-
++    (   Argv = [Base0] -> true
++    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : construire_noms_joints.pl BASE')))
++    ),
++    absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
++    forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
++           ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) )),
++    use_module(socle(morphologie)),              % après WordNet : son index se construit à la demande
++    morphologie:indexer,
++    cles_des_noms_joints(Cles),
++    length(Cles, N),
++    directory_file_path(Base, 'noms_joints_index.pl', Sortie),
++    ecrire_noms_joints(Sortie, Cles),
++    format(user_error, "~d noms joints~n", [N]),
++    ecrire_empreinte_du_programme(Base, noms_joints_index, [], []).

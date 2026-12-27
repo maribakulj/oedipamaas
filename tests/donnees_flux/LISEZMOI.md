@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -315,6 +315,40 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_etape0.json` ; arbre résultant `6dd1c4fb89b9957a4611c875e2db11fca60339d6`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
+
+**Provenance, dixième étape : R-P v3.4 et désignation relationnelle** (PR 132 ; `docs/CAMPAGNE_B_RP.md`,
+`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`). La sortie change légitimement : le lecteur ajoute au graphe d'un document des faits sur la tête
+et le relatum (`nombre_grammatical`, `determination`, `coordonne`, etc.), donc l'empreinte `graphe(H)` portée par les preuves. La procédure des
+étapes précédentes (l'arbre de référence augmenté du seul diff du lot) ne suffisait pas : le lot se branche sur du code de main que l'arbre
+n'avait pas (aucun argument d'options au lecteur ; pas de R-J), et la résolution « sans appel à un prédicat absent » aurait laissé la
+désignation inactive. L'étape est donc faite en deux temps, déclarés ; cet élargissement de la procédure (le portage) a été retenu par le
+coordinateur et accepté sous conditions par le fil d'intégration. Elle a été produite par l'implémenteur du lot : aucune revue indépendante de
+cette étape n'est consignée ici à la date de sa production. Départ : l'arbre « après » de la neuvième étape (`6dd1c4fb…`).
+
+1. **Portage des seules dépendances**, sans le lot : (a) D0-b, la seule transmission des options du lecteur (`interpreter/7`,
+   `option_de_lecture/1`, `options_de_lecture([])` dans la commande) et `coref_atteint/3` (commit `0fb526dc` ; aucune règle de D0-b :
+   ni ancrage requis, ni récit rapporté) ; (b) R-J (D1c, PR 107 : `git diff 0ed963ac^1 0ed963ac`, restreint à `oedipamaas/` et `outils/`).
+   Fichiers et résolutions : `provenance_lot_pr132/controle_hunks.txt`.
+   **Contrôle 1** : l'arbre porté (`9a66ef60…`), avec sa base de la CI, reproduit les sept références précédentes **octet pour octet**.
+2. **Le seul changement du lot** : `git diff 343dbcee e7e1e44d` restreint à 19 fichiers (ni `signature_famille.pl`, ni
+   `outils/mesure/requete_fermee.pl`, ni `outils/noyau/injection.py`), appliqué en trois voies sur l'arbre porté (`9beca166…`). Les seules lignes
+   non reprises sont celles qui touchent du code absent (C14, F-28, D0, D0-b) ; liste dans `controle_hunks.txt`.
+
+Classes d'écart (`provenance_lot_pr132/CLASSES_LOT_DR.md`, sha256 `d1db3719…`) : l'argument `H` des termes `graphe(H)` dans
+`sortie_reference_descriptions_ci.jsonl.gz`, rien d'autre. Elles ont été écrites après l'échec observé de la CI sur la tête, mais avant toute
+production depuis l'arbre de référence. Résultat : six fichiers identiques octet pour octet ; dans `sortie_reference_descriptions_ci.jsonl.gz`,
+**613 termes `graphe(H)` sur 663** changent, dans 9 documents sur 10, et chaque ligne est identique une fois `H` masqué.
+**Contrôle 2** (chaque terme expliqué) : la commande est rejouée dans l'arbre porté avec le lot, chaque graphe dont l'empreinte est calculée
+est relevé ; privé des faits du lot, il redonne l'ancienne empreinte à la même place, pour les 613 termes (0 sans explication ; R-P n'ajoute
+aucun nom dans ces extraits). `en-03` ne reçoit aucun fait et garde ses 50 empreintes. **Recoupement** : la base construite depuis l'arbre
+porté avec le lot a les mêmes `libelles_lus.pl`, `definitions_index.pl`, `requetes_index.pl` (`7abde957…`, inchangé par le lot) et
+`noms_joints_index.pl` que celle de la tête `e7e1e44d` de la branche. La référence est produite par `produire_attendu.py` dans l'arbre de
+référence, jamais copiée d'une sortie de la tête ; aucun test ni la projection ne masque `graphe(H)`.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_pr132.json` (les trois diffs résolus de `provenance_lot_pr132/`, à appliquer
+dans l'ordre sur `6dd1c4fb…`, puis le harnais) ; arbre résultant `9beca166cf6d9f6a337ac0c6be4515fec113db39`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_pr132.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`

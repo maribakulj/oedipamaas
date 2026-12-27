@@ -1,0 +1,50 @@
+{
+ "nom": "lot_pr132",
+ "arbre": "6dd1c4fb89b9957a4611c875e2db11fca60339d6",
+ "rejeu": "git read-tree ARBRE, puis, dans l'ordre, git apply --cached DIFF et git write-tree (arbre_resultant de chaque étape) ; harnais posé ensuite",
+ "etapes": [
+  {
+   "nom": "portage_1_d0b",
+   "diff": "provenance_lot_pr132/portage_1_d0b.diff",
+   "sha256": "7753fd823ecfa8e7e811271f977153ac5825e2289d4d75f7971c17c47b0c411b",
+   "origine": "0fb526dc (main) : le seul mécanisme des options du lecteur, et coref_atteint/3",
+   "arbre_resultant": "2e2400cb196d7b62a3567c99ca788a08d95bbf18"
+  },
+  {
+   "nom": "portage_2_rj",
+   "diff": "provenance_lot_pr132/portage_2_rj.diff",
+   "sha256": "8de6d3fd5c11b527c6309edfb81ba3b40cdf0c3fc21120919714f68ee4505876",
+   "origine": "git diff 0ed963ac^1 0ed963ac (PR 107, D1c)",
+   "arbre_resultant": "9a66ef603461200855cfcfa128484f17a0efaf6d"
+  },
+  {
+   "nom": "lot",
+   "diff": "provenance_lot_pr132/lot.diff",
+   "sha256": "3cb947fc368de5ece0315cf079941386341344576ad22171bfbc8061113adff0",
+   "origine": "git diff 343dbcee e7e1e44d (PR 132), 19 fichiers",
+   "arbre_resultant": "9beca166cf6d9f6a337ac0c6be4515fec113db39"
+  }
+ ],
+ "avant": {
+  "arbre_resultant": "9a66ef603461200855cfcfa128484f17a0efaf6d",
+  "note": "arbre porté sans le lot : il reproduit les sept références précédentes octet pour octet"
+ },
+ "harnais": [
+  {
+   "fichier": "tests/test_chaine_ci_flux.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "5db43a235309dd9f3ed2c5ba00774a5dc341ddfdeee9ac25959d4e4c62d59b84"
+  },
+  {
+   "fichier": "tests/donnees_flux/produire_attendu.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "ea8bb89141c33119af8246f87b3f48bd1beda2b2d29bc6969a60ac9659247e66"
+  },
+  {
+   "fichier": "tests/donnees_flux/entree_avec_fautes.jsonl",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
+  }
+ ],
+ "arbre_resultant": "9beca166cf6d9f6a337ac0c6be4515fec113db39"
+}
