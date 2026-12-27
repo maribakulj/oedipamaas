@@ -3,7 +3,7 @@
 Cause D1 des 160 codes faux de l'étape 0 (29 fiches sur 160, environ 10 % des erreurs pondérées, `CAUSES_FAUX_ETAPE0_2512.md`) :
 un « and/et » d'un libellé de classe était compilé en disjonction (`un_de`), selon la convention « une classe est l'union de
 ses têtes », qui n'est qu'une hypothèse depuis la décision Q-A (option C) du 25/12. Spécification et amendements :
-`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A22) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
+`/mnt/project-files/coord_classes_2512/` (SPEC v0.2, AMENDEMENTS A1 à A24 ; A24 retire A23 (1)) ; preuve `docs/preuves/COORDINATION_DE_CLASSE.md` ;
 revues `docs/revues/COORDINATION_DE_CLASSE.md`.
 
 ## Règle
@@ -263,7 +263,11 @@ les trois index des extraits et les sept références sont identiques, octet pou
 « nuncupate » est ce type, plus forte que « last ». Les 7 lignes où ce que la compilation ne lit pas du dépendant du
 porteur reste à côté d'une disjonction (A23, 6) et `92L714` fr, où une alternative est le dépendant lui-même, gardent une
 variable libre dans une alternative : inchangées. Sur 19 lignes (1 en, 18 fr, toutes `partielle`), une alternative du
-terme porteur est ou contient le dépendant et n'en reçoit rien, comme avant (preuve § 3 (5) (iii)).
+terme porteur est ou contient le dépendant et n'en reçoit rien, comme avant (preuve § 3 (5) (iii)) :
+
+- en (1) : `73A622` ;
+- fr (18) : `73C7454`, `91B1114`, `92B14`, `92B24`, `92B34`, `92B44`, `92B54`, `92C44`, `92D14`, `92D414`, `92G44`,
+  `92H14`, `92L14`, `92L251`, `92L54`, `94M4`, `94P4`, `94R4`.
 
 ## Effet sur les codes
 Mesuré par le banc comparatif sur des notices réelles de la campagne B (26/12, avant A16 ;
@@ -279,6 +283,10 @@ Repère des tests : « Le Sacrifice d'Isaac » perd trois codes conditionnels (1
   parallélisme sur la seule étiquette UD (ci-dessus).
 - Un dépendant lui-même coordonné n'est distribué que par son premier membre : « positions et gestes des bras et des
   mains » lie les bras aux positions, pas les mains.
+- Sur 19 lignes (1 en, 18 fr, `partielle`), une alternative du terme porteur, qui est ou contient le dépendant, n'en
+  reçoit rien (A24 ; liste ci-dessus).
+- `31E113` en : « last » est fondu dans « last word » ; la condition posée sur « nuncupate » est plus forte que le mot
+  (A24 ; ci-dessus).
 - La juxtaposition sans coordinateur (1 800 lignes en, 1 684 fr ; 116 et 91 `compilee`) reste lue en union : la
   conjonction n'implique pas la lecture en identité d'une apposition. C'est encore la convention d'Iconclass, une hypothèse.
 - Une expression figée absente des ressources (« flint and steel ») est lue en conjonction ; la garde C1 en couvre une part.
