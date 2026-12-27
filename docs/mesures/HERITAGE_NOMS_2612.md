@@ -54,34 +54,41 @@ Comparaison des 81 394 lignes (notation, langue). La reprise d'un `main` plus r�
 - **CI `chaine-complete-sur-extraits`** rejouée en local : 85 réussis. L'index des extraits est identique à celui de
   `main` : la CI n'exerce pas ce cas et ne prouve rien sur E-H.
 
-## Reprise de `main` au commit `7c1b3caa` (27/12)
+## Reprise de `main` (27/12)
 
-`main` a changé `figuration.pl`, `interpretation.pl`, `oedipamaas.pl` et `sortie_noyau.pl`, qui entrent dans les empreintes
-de code de `definitions_index` et de `requetes_index` : les deux ont été reconstruits (`--depuis=definitions_index`), avec
-le code de `main` d'une part, avec celui de la branche fusionnée d'autre part.
+`main` a avancé deux fois : `7c1b3caa`, puis `343dbcee` (PR #156, politique d'approbation et témoins), qui ajoute une
+ligne à `requetes_iconclass.pl` et un module. Chaque fois, des fichiers qui entrent dans les empreintes de code de
+`definitions_index` et de `requetes_index` changent : les deux index ont été reconstruits
+(`--depuis=definitions_index`), avec le code de `main` d'une part, avec celui de la branche fusionnée d'autre part.
 
-| produit (sha256) | `main` `7c1b3caa` | branche fusionnée | rappel : avant et après E-H sur `20bebdf7` |
+| produit (sha256) | `main` (`7c1b3caa` et `343dbcee`) | branche fusionnée (les deux fois) | avant puis après E-H sur `20bebdf7` |
 |---|---|---|---|
-| `definitions_index.pl` | `59aed6c9…` | `59aed6c9…` | `59aed6c9…` |
-| `requetes_index.pl` | `c036cf1f…` | `0b4de02a…` | `c036cf1f…` puis `0b4de02a…` |
+| `definitions_index.pl` | `59aed6c9…` | `59aed6c9…` | `59aed6c9…`, inchangé |
+| `requetes_index.pl` | `c036cf1f…` | `0b4de02a…` | `c036cf1f…`, puis `0b4de02a…` |
 
-- **La fusion ne change rien aux mesures :** les deux index sont identiques à l'octet à ceux mesurés plus haut. Les
-  comptes par ligne valent donc sur `7c1b3caa`.
-- Sur l'index fusionné, rejoués : les quatre contre-exemples de la limite 3 (`oui` pour les quatre, comme sur `main`), les
-  729 lignes, les statuts des relevés des 127 et des 217 lignes.
-- **CI `chaine-complete-sur-extraits`** rejouée en local sur la fusion : 85 réussis ; index des extraits identique à
+- **La fusion ne change rien aux mesures :** les index sont identiques à l'octet à ceux mesurés plus haut. Les comptes
+  par ligne valent donc sur `343dbcee`. Aucune base de référence n'est régénérée : les reconstructions sont des copies de
+  travail.
+- Sur l'index fusionné à `7c1b3caa` (mêmes octets qu'à `343dbcee`), rejoués : les quatre contre-exemples de la limite 3
+  (`oui` pour les quatre, comme sur `main`), les 729 lignes, les statuts des relevés des 127 et des 217 lignes.
+- **CI `chaine-complete-sur-extraits`** rejouée en local sur chaque fusion : 85 réussis ; index des extraits identique à
   celui de `main`.
-- **Tests plunit**, un processus par fichier, deux à la fois au plus ; mêmes codes de sortie, mêmes résumés et mêmes
-  tests signalés sur `main` et sur la fusion :
+- **Tests plunit** sur la fusion à `343dbcee`, un processus par fichier, deux à la fois au plus ; mêmes codes de sortie,
+  mêmes résumés et mêmes tests signalés que sur `main` `343dbcee` :
 
   | condition | fichiers | réussis | échoués | fichiers en code non nul |
   |---|---|---|---|---|
-  | sans base | 166 | 8 628 | 25 | 3 (`test_defauts_ressource`, `test_k_verticale`, `test_rangs_modes`) |
-  | avec base (fichiers qui la lisent) | 33 | 3 579 | 160 | 15 |
+  | sans base | 168 | 8 813 | 30 | 4 |
+  | avec base (fichiers qui la lisent) | 34 | 3 656 | 160 | 15 |
 
-  Les échecs sont ceux de `main` à l'identique ; ils ne viennent pas d'E-H et ne sont pas corrigés ici. Les 133 autres
+  Les échecs sont ceux de `main` à l'identique ; ils ne viennent pas d'E-H et ne sont pas corrigés ici. Les 134 autres
   fichiers ne lisent pas `OEDIPAMAAS_BASE` : leur résultat ne dépend pas de la base et n'a été pris que sans elle. Les
   tests d'acceptation d'E-H ne sont pas sur cette branche.
+  - Un fichier (`test_defauts_ressource_dev`, avec base, sur `main`) a d'abord donné 10 échecs : des dossiers temporaires
+    d'un processus antérieur de même numéro existaient déjà. Rejoué seul : 18 sur 18. Le premier journal est gardé.
+  - `test_f27_decouplage` échoue (5 tests, groupe `vue_1_2`) sur `main` `343dbcee` comme sur la fusion, et passait à
+    `7c1b3caa` : le groupe charge `sortie_noyau.pl` du commit `bdfba75`, qui appelle `codage:famille_justifiee/1`,
+    disparu avec la PR #156. Sans ce commit (dépôt sans historique), le groupe est sauté.
 
 ## Limites
 
