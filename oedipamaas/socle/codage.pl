@@ -497,7 +497,9 @@ exiger_preuves_sans_hypothese(Preuves) :-
 :- dynamic familles_justifiees/1.
 
 % familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), ou dont
-% la chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), est une erreur, jamais ignorée
+% la chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), est une erreur, jamais ignorée. Aucune famille à
+% branche n'est approuvable (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2) tant que la limite du § 16.1 n'est pas tranchée :
+% une chaîne qui contient « relationnelle( » lève domain_error(famille_sans_branche, Entree)
 familles_de_la_politique(Entrees) :-
     findall(Fs, familles_justifiees(Fs), Listes),
     maplist(must_be(list), Listes),
@@ -508,6 +510,7 @@ controler_entree(E) :-
     (   nonvar(E), E = famille_justifiee(Sig, LQ), string(Sig), atom(LQ) -> true
     ;   domain_error(famille_justifiee, E)
     ),
+    ( sub_string(Sig, _, _, _, "relationnelle(") -> domain_error(famille_sans_branche, E) ; true ),
     ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) ).
 
 famille_justifiee(Sig, LQ) :- familles_de_la_politique(Es), memberchk(famille_justifiee(Sig, LQ), Es).
