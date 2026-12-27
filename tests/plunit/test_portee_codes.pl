@@ -1,5 +1,5 @@
 /*  La portée, parties I et III, sur les CODES : la commande publique, avec le K de production, passe 1.
-    docs/PORTEE_NEGATION_MODALITE.md 0.9, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
+    docs/PORTEE_NEGATION_MODALITE.md 0.10, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
     « Propriétés », « Non-régression ») et « Décisions de l'implémentation ». « Au premier rang » veut dire usage.rang 1.
     Les phrases sont celles de donnees_portee/arbres.pl (mêmes textes).
 
@@ -207,7 +207,11 @@ sortie_inchangee(quiarme_fr).  sortie_inchangee(whoarmed_en).                   
 % « saint Georges n'est pas armé » (arme_fr, armed_en) est hors de I : 0.8, aucun test ne fige sa lecture
 
 % les codes dont une preuve cite l'objet SANS citer le sujet : l'appui propre du contenu montré. Une preuve qui conjoint
-% le sujet et l'objet tombe avec l'appui du sujet (III, et le test « sujet_cite_nulle_part » l'exige)
+% le sujet et l'objet tombe avec l'appui du sujet. § III, puce « La règle » : « l'entité du sujet, son nom et ses
+% propriétés non niées passent de « represente » à « non_ancre » » ; et « La relation de représentation est récursive » :
+% « Un atome de contenu ne tire son appui que d'un référent figuré ». Exemple : 47G6 (« instruments et machines ~
+% construction ») sur « Le tableau montre … un navire », prouvé sans l'option par le tableau (machine) ET le navire
+% (construction) : sa perte est conforme. Un code qui garde une preuve sans le sujet doit rester.
 codes_du_contenu(Config, Id, O, S, N) :-
     findall(X,
             ( code_de(Config, Id, contient(""), C), member(P, C.satisfaction.preuves),
@@ -332,8 +336,9 @@ test(notice_proposee, [forall(( member(Id, [rep_fr, rep_en]), member(C, [identit
     george(M), propose(C, Id, M, N), assertion(Id-C-N \== Id-C-[]).
 test(notice_fr_sans_option_lecture_actuelle) :- george(M), propose(sans, rep_fr, M, N), assertion(N == []).
 test(notice_en_sans_option_lecture_actuelle) :- george(M), propose(sans, rep_en, M, N), assertion(N \== []).
-% § « Les tests » (0.8) : « … but Saint Michael » garde l'attente prescrite, qui veut Michel présent (au premier rang) ;
-% l'échec en anglais, dû à l'analyse, est une limite déclarée : « échec connu » (fixme), exécuté et compté par plunit.
+% § « Les tests » (0.10) : « … but Saint Michael » garde l'attente prescrite, qui veut Michel présent (au premier rang) ;
+% l'échec en anglais, dû à l'analyse, est une limite déclarée : « échec connu » (fixme), aux deux niveaux (assertions :
+% test_portee_identite.pl), et le but échoue vraiment quand l'attente n'est pas tenue.
 % Buts simples, sans assertion/1 : sous fixme, plunit compte « passed » un test dont seule une assertion échoue
 test(michel_present_en,
      [forall(member(C, [identites, deux])),
