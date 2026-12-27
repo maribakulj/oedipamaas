@@ -122,3 +122,29 @@ sortie_main(doute2,'44b8f3a28707814b36bd45b9c88099eef2de38eb').
 sortie_main(doute3,d9e408263bdadc43a2de0a693b35b9461b4f6155).
 sortie_main(doute4,'0b2fe6f9cd0de4838a44b1aa3bd79de9b4240960').
 sortie_main(doute5,'140785f6f842a6100a8cadfd576c9794395e13d0').
+% Phrases ajoutées en 0.12 : commande de main 343dbcee, même K et même base (chaîne acceptée périmée, les 118 phrases
+% précédentes rendant alors des empreintes identiques à la référence ci-dessus).
+sortie_main(coord_virg_fr,'862689b63e66a55b92186b24d6a65bc154804edb').
+sortie_main(coord_et_fr,b3505dca5b928c0dd22d27a7ae740303a5b40876).
+sortie_main(coord_mais_fr,'840080af9bf8b4eb69350332d07228ea4430a087').
+sortie_main(coord_neg2_fr,'2d8ed32148bca9e60958bace24bd0f09e39234b6').
+sortie_main(coord_et_en,'5363844003192b870f0ae79305395eff12cae43a').
+sortie_main(coord_et2_en,a23d9640b774638872df3ee23e705e38f4635988).
+sortie_main(coord_mais_en,'1b2530709b5a21c7b725a4c1ab30a4cde1a949ff').
+sortie_main(virg3_en,d71c94f4e3de6a602982a56c7881bd4bcfdead71).
+sortie_main(coord_aff_fr,'8266af1c8acf9497a063b31c54485ac75108c74a').
+sortie_main(coord_aff_en,'1fed8a64f1034f5739d94fe2a055198e8fcca643').
+sortie_main(marg_seule_fr,'39d04990d268d12942bd60380e08aa4c4ad4005d').
+sortie_main(marg_seule_en,da8f75d2b3ea0c8074d8090dea8fca74b18545c8).
+sortie_main(michel_seul_fr,'54bda087ad855232cedcd60db8aec96ec082e0d6').
+sortie_main(michel_seul_en,'584a10ebf937eec2e1497c5c45872860ba5ae0c5').
+sortie_main(either_en,f8fce63b5c054b91bb0c664dbdbbf91af7d15725).
+sortie_main(either2_en,d8043fd3ec92458aa3561fec8e44af61132fe909).
+sortie_main(nonplus_fr,'1886a30e8dd14ab0cdc37dd368717c67ea7c3e6f').
+sortie_main(nonplus2_fr,'4edf0560df7073a1b21e9e1cb124e7279d9a9c7f').
+sortie_main(aucunp_fr,'8db7b78bc6d7785af8f3fdce5f4aa549c40027f4').
+sortie_main(aucunp_en,'1b78e250379aa4a47584f86f502deffbd7781a81').
+sortie_main(coords3_fr,'8a7b799a333dc8a2c17ce4c025b49e7e9b26509f').
+sortie_main(coords3_en,f28bbb0570ad77c4180379d82165e188eded2a20).
+sortie_main(coords4_fr,d1f34343163222f33063d846c111483caab45f13).
+sortie_main(coords4_en,'1ced6917f66262fcfe9594620a1c3ef5c76f702b').

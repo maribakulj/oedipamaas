@@ -1,7 +1,7 @@
 /*  La portée, partie III, sur le vrai K du lecteur (WordNet 3.0 et WOLF de la base) :
     docs/PORTEE_NEGATION_MODALITE.md 0.7, § « Mise en œuvre de I et III », option OEDIPAMAAS_SURETE=oeuvre_sujet.
     Demande OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf), comme test_analyse_corrigee_base.pl ; sans elle les tests
-    sont SAUTÉS, avec un message. Les analyses sont les arbres réels de donnees_portee/arbres.pl (aucun analyseur).
+    sont SAUTÉS, avec un message. Les analyses sont les arbres réels de donnees_portee/arbres.pl et arbres_012.pl.
 
     La spécification nomme ces faits : « figure » et « model » exclus par leur sens de personne en anglais ; « une figure
     montre un livre » passe à non_ancre en français (perte déclarée) ; « estampe », « vitrail », « planche »,
@@ -38,6 +38,13 @@ retire(gau4_fr, tableau).        retire(gau5_fr, gravure).        retire(arr1_fr
 retire(arr2_fr, tableau).        retire(arr3_fr, tableau).        retire(arr4_fr, tableau).
 retire(arr5_fr, gravure).        retire(dro1_fr, tableau).        retire(dro2_fr, tableau).
 retire(dro3_fr, tableau).        retire(pla5_fr, tableau).
+% 0.12 : « la gravure et le dessin représentent un lion » : le sujet et chacun de ses conj
+retire(coords3_fr, gravure).     retire(coords3_fr, dessin).
+retire(coords3_en, engraving).   retire(coords3_en, drawing).
+retire(coords4_fr, tableau).     retire(coords4_fr, gravure).
+retire(coords4_en, painting).    retire(coords4_en, engraving).
+retire(coordm2_fr, gravure).     retire(coordm4_en, engraving).     % la tête du sujet (« femme », « woman ») reste
+retire(partd_fr, tableau).       retire(partd2_fr, gravure).        % « d' »
 retire(dest3_fr, tableau).       retire(dest_lui_fr, tableau).    retire(dest_femme_fr, gravure).
 
 identique(figure_en).            % « figure » a un sens noun.person
@@ -49,6 +56,7 @@ identique(estampe_fr).           % « estampe » hors de la classe
 identique(femmep_fr).            identique(aucun_fr).           identique(rel_en).
 identique(femme_dest_fr).        identique(woman_dest_en).        % destinataire, sujet hors de la classe
 identique(seul_dro_fr).          identique(seul_roi_fr).          % aucun objet
+identique(coordp_fr).            identique(coordsans_fr).          identique(partd3_fr).           % 0.12
 
 :- begin_tests(portee_oeuvre_base, [condition(base_la(_))]).
 
