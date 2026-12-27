@@ -16,6 +16,11 @@
         son premier appel.
     Les modules de données de la base (hors du dépôt) ne sont pas parcourus.
 
+    Les imports paresseux. Un module chargé, bibliothèque comprise, peut déclarer des imports (:- autoload) que SWI-Prolog ne fait qu'au
+    premier appel, donc peut-être sous délai. Après le parcours du dépôt, chaque import déclaré et non fait est résolu comme son premier
+    appel, jusqu'au point fixe (un tour peut charger des modules qui en déclarent d'autres), en 20 tours au plus ; ce qui reste est nommé
+    par un avertissement. Les appels d'une bibliothèque à un prédicat qu'elle ne déclare pas ne sont pas vus.
+
     Le témoin. Un appel à un prédicat non défini fait pendant qu'un délai de document est actif est compté et signalé sur la sortie
     d'erreur (user:exception/3 ci-dessous, qui échoue ensuite : SWI-Prolog traite l'appel comme d'habitude). Une interrogation
     predicate_property/2 sur un prédicat non défini passe par le même crochet mais n'est pas un appel : elle n'est pas comptée.
@@ -31,12 +36,13 @@
 :- use_module(library(apply)).
 :- use_module(library(error)).
 :- use_module(library(lists)).
+:- use_module(library(ordsets)).
 :- use_module(empreinte_code, [racine_du_depot/1]).
 
 :- dynamic deja_resolu/0.        % resoudre_autochargements/0 a abouti dans ce processus
-:- dynamic resolu/3.             % resolu(M, Nom, Arite) : les prédicats déjà résolus par le parcours en cours
+:- dynamic resolu/4.             % resolu(M, Nom, Arite, Meta) : les prédicats déjà résolus par le parcours en cours
 
-% resoudre_autochargements : le parcours du dépôt, une fois par processus
+% resoudre_autochargements : le parcours du dépôt puis les imports paresseux, une fois par processus
 resoudre_autochargements :-
     (   deja_resolu -> true
     ;   racine_du_depot(Racine),
@@ -46,7 +52,7 @@ resoudre_autochargements :-
                         context(resoudre_autochargements/0, 'aucun prédicat chargé depuis le dépôt : rien n''a été résolu')))
         ;   true
         ),
-        resoudre_predicats(Predicats),
+        resoudre_tout(Predicats),
         assertz(deja_resolu)
     ).
 
@@ -56,7 +62,7 @@ resoudre_autochargements(Racine) :-
     (   is_absolute_file_name(Racine) -> true ; domain_error(dossier_absolu, Racine) ),
     (   exists_directory(Racine) -> true ; existence_error(directory, Racine) ),
     predicats_sous(Racine, Predicats),
-    resoudre_predicats(Predicats).
+    resoudre_tout(Predicats).
 
 % les prédicats définis localement (ni importés, ni étrangers, au moins une clause) dont le fichier source est sous Racine
 predicats_sous(Racine, Predicats) :-
@@ -71,10 +77,11 @@ predicat_sous(Prefixe, M, H) :-
     \+ predicate_property(M:H, foreign),
     predicate_property(M:H, number_of_clauses(N)), N > 0.
 
-resoudre_predicats(Predicats) :-
-    setup_call_cleanup(retractall(resolu(_, _, _)),
+resoudre_tout(Predicats) :-
+    setup_call_cleanup(retractall(resolu(_, _, _, _)),
                        maplist(parcourir_predicat, Predicats),
-                       retractall(resolu(_, _, _))).
+                       retractall(resolu(_, _, _, _))),
+    resoudre_imports_paresseux.
 
 parcourir_predicat(M:H) :-
     forall(clause(M:H, Corps), parcourir_clause(M, H, Corps)).
@@ -88,7 +95,7 @@ parcourir_clause(M, Tete, Corps) :-
 but(But, _) :- var(But), !.
 but(M2:But, _) :- !, ( atom(M2) -> but(But, M2) ; true ).
 but(But, M) :- lambda(But, Corps, Ajoutes), !, resoudre_operateur(M, But), fermeture(Corps, Ajoutes, M).
-but(But, M) :- ( atom(But) ; compound(But), \+ is_dict(But) ), !, resoudre_but(M, But), meta_arguments(M, But).
+but(But, M) :- ( atom(But) ; compound(But), \+ is_dict(But) ), !, resoudre_but(M, But).
 but(_, _).
 
 % fermeture(+Fermeture, +N, +Module) : la fermeture appelée avec N arguments de plus
@@ -104,16 +111,10 @@ etendre(F, N, But) :-
     ;   compound_name_arguments(F, Nom, Args0), append(Args0, Nouveaux, Args), compound_name_arguments(But, Nom, Args)
     ).
 
-meta_arguments(M, But) :-
-    (   compound(But),
-        compound_name_arity(But, Nom, Arite),
-        compound_name_arity(Tete, Nom, Arite),
-        predicate_property(M:Tete, meta_predicate(Specification))
-    ->  compound_name_arguments(But, _, Args),
-        compound_name_arguments(Specification, _, Specs),
-        maplist(meta_argument(M), Specs, Args)
-    ;   true
-    ).
+meta_arguments(aucune, _, _).
+meta_arguments(meta(Specification), Args, M) :-
+    compound_name_arguments(Specification, _, Specs),
+    maplist(meta_argument(M), Specs, Args).
 
 meta_argument(M, Spec, Arg) :-
     (   integer(Spec) -> fermeture(Arg, Spec, M)
@@ -167,26 +168,100 @@ lambdas_dans(M, T) :- lambdas_du_terme(T, M).
 resoudre_operateur(M, Terme) :-
     compound_name_arity(Terme, Nom, Arite),
     (   ( Nom == '>>' ; Nom == (/) )
-    ->  forall(between(2, 9, A), resoudre(M, Nom, A))
-    ;   resoudre(M, Nom, Arite)
+    ->  forall(between(2, 9, A), resoudre(M, Nom, A, _))
+    ;   resoudre(M, Nom, Arite, _)
     ).
 
+% résout le prédicat du but, puis parcourt ses méta-arguments
 resoudre_but(M, But) :-
-    (   atom(But) -> Nom = But, Arite = 0 ; compound_name_arity(But, Nom, Arite) ),
-    resoudre(M, Nom, Arite).
-
-% resoudre(+M, +Nom, +Arite) : ce que ferait le premier appel (autochargement d'un prédicat non défini), une fois par parcours
-resoudre(M, Nom, Arite) :-
-    (   resolu(M, Nom, Arite) -> true
-    ;   assertz(resolu(M, Nom, Arite)),
-        functor(Tete, Nom, Arite),
-        catch(ignore(predicate_property(M:Tete, defined)), E, resolution_impossible(M:Nom/Arite, E))
+    (   atom(But)
+    ->  resoudre(M, But, 0, _)
+    ;   compound_name_arguments(But, Nom, Args),
+        length(Args, Arite),
+        resoudre(M, Nom, Arite, Meta),
+        meta_arguments(Meta, Args, M)
     ).
+
+% resoudre(+M, +Nom, +Arite, -Meta) : ce que ferait le premier appel (autochargement d'un prédicat non défini), une fois par parcours ;
+% Meta est meta(Specification) pour un méta-prédicat, aucune sinon ou si la résolution a échoué sur une erreur
+resoudre(M, Nom, Arite, Meta) :-
+    (   resolu(M, Nom, Arite, Connue)
+    ->  Meta = Connue
+    ;   functor(Tete, Nom, Arite),
+        catch(interroger(M:Tete, Lue), E, ( resolution_impossible(M:Nom/Arite, E), Lue = aucune )),
+        assertz(resolu(M, Nom, Arite, Lue)),
+        Meta = Lue
+    ).
+
+% toute interrogation qui peut autocharger est faite ici, sous la garde d'exception de l'appelant
+interroger(Predicat, Meta) :-
+    ignore(predicate_property(Predicat, defined)),
+    (   predicate_property(Predicat, meta_predicate(Specification)) -> Meta = meta(Specification) ; Meta = aucune ).
 
 % une erreur de résolution n'est jamais silencieuse : elle nomme le prédicat, et le parcours continue
 resolution_impossible(_, E) :- ( E = unwind(_) ; E == '$aborted' ), !, throw(E).
 resolution_impossible(PI, E) :-
     print_message(warning, format("résolution des autochargements : ~q non résolu : ~q", [PI, E])).
+
+% --- Les imports paresseux des modules chargés ---------------------------------------------------------------------------
+
+tours_maximum(20).
+
+% le point fixe : à chaque tour, les imports en attente pas encore essayés ; un import essayé qui reste en attente est nommé à la fin
+resoudre_imports_paresseux :-
+    tour_d_imports(1, []).
+
+tour_d_imports(Tour, Essayes) :-
+    imports_en_attente(Attente),
+    ord_subtract(Attente, Essayes, Nouveaux),
+    tours_maximum(Maximum),
+    (   ( Nouveaux == [] ; Tour > Maximum )
+    ->  signaler_imports_restants(Attente)
+    ;   maplist(resoudre_import, Nouveaux),
+        ord_union(Essayes, Nouveaux, Essayes1),
+        Tour1 is Tour + 1,
+        tour_d_imports(Tour1, Essayes1)
+    ).
+
+signaler_imports_restants([]) :- !.
+signaler_imports_restants(Restants) :-
+    length(Restants, N),
+    print_message(warning, format("résolution des autochargements : ~d imports paresseux non faits : ~q", [N, Restants])).
+
+% imports_en_attente(-Imports) : les M:Nom/Arite déclarés par :- autoload dans un module chargé et pas encore définis dans M
+imports_en_attente(Imports) :-
+    findall(M:Nom/Arite, import_en_attente(M, Nom, Arite), Liste),
+    sort(Liste, Imports).
+
+% l'interrogation de '$get_predicate_attribute'/3 ne charge rien
+import_en_attente(M, Nom, Arite) :-
+    current_module(M),
+    '$autoload':current_autoload(M:Fichier, Contexte, Forme),
+    import_declare(Forme, M:Fichier, Contexte, Nom/Arite),
+    functor(Tete, Nom, Arite),
+    \+ '$get_predicate_attribute'(M:Tete, defined, 1).
+
+% :- autoload/2 donne sa liste ; :- autoload/1 déclare tous les exports du fichier (lus sans le charger)
+import_declare(import(Liste), _, _, PI) :-
+    member(PI, Liste).
+import_declare(all, M:Fichier, Contexte, Nom/Arite) :-
+    catch(exports_declares(Fichier, Contexte, Exports), E, exports_illisibles(M:Fichier, E, Exports)),
+    member(Export, Exports),
+    indicateur(Export, Nom/Arite).
+
+exports_declares(Fichier, Contexte, Exports) :-
+    (   '$autoload':library_info(Fichier, Contexte, _, _, Exports) -> true ; existence_error(source_sink, Fichier) ).
+
+indicateur(Nom/Arite, Nom/Arite).
+indicateur(Nom//Arite0, Nom/Arite) :- Arite is Arite0 + 2.
+
+exports_illisibles(_, E, _) :- ( E = unwind(_) ; E == '$aborted' ), !, throw(E).
+exports_illisibles(M:Fichier, E, []) :-
+    print_message(warning, format("résolution des autochargements : exports de ~q (déclaré par ~q) illisibles : ~q", [Fichier, M, E])).
+
+resoudre_import(M:Nom/Arite) :-
+    functor(Tete, Nom, Arite),
+    catch(ignore(predicate_property(M:Tete, defined)), E, resolution_impossible(M:Nom/Arite, E)).
 
 % --- Le témoin -----------------------------------------------------------------------------------------------------------
 

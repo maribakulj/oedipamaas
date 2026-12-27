@@ -26,6 +26,24 @@ Les modules de données de la base ne sont pas parcourus. Ce n'est pas fait au c
 bibliothèques à ce moment pourrait changer la compilation des fichiers chargés ensuite (l'expansion de yall est globale).
 Aucun import n'est ajouté fichier par fichier.
 
+Toute interrogation du parcours qui peut autocharger (`defined` comme `meta_predicate`) est sous la même garde : une
+bibliothèque qui ne se charge pas donne un avertissement qui nomme le prédicat, et le parcours continue.
+
+### Les imports paresseux des modules chargés (point fixe)
+
+Une bibliothèque déclare des imports (`:- autoload`) que SWI-Prolog ne fait qu'au premier appel, donc peut-être sous délai
+(`aggregate:mkconj/3`, `yall:must_be/2`…), et le parcours ne lit que le dépôt. Après lui, chaque import déclaré par un module
+chargé, bibliothèques comprises, et non encore fait est résolu comme son premier appel : la liste de `:- autoload/2`, et pour
+`:- autoload/1` tous les exports du fichier. Un tour peut charger des modules qui en déclarent d'autres : on recommence
+jusqu'à ne plus rien avoir de nouveau, en 20 tours au plus. Ce qui reste en attente (borne atteinte, import en échec) est
+nommé par un avertissement.
+
+Constaté sur la base de CI (27/12, SWI-Prolog 11.0.3) : 121 imports en attente après le parcours du dépôt, 0 après le point
+fixe et 0 à la fin de la commande ; 848 imports traités en 6 tours. Le prix : **103 modules de plus** dans le processus
+(76 puis 179), dont des bibliothèques que le moteur n'appelle pas (serveur et client HTTP, `pldoc`, et, par les
+`:- autoload/1` de `prolog_pack`, celles des paquets : `git`, `ssl`, outils de construction) et leurs parties en C. Sans la
+forme `:- autoload/1`, le même point fixe en charge 62 de plus et dure environ 400 ms au lieu de 600 (une passe de chaque).
+
 ### La garde par document (`ligne_gardee/5`, `socle/oedipamaas.pl`)
 
 La ligne établie sans exception est rendue telle quelle. Une exception hors du calcul, ou un échec, donne pour ce document
@@ -60,25 +78,33 @@ Conséquence : une interrogation qui autocharge un prédicat sous délai n'est p
 
 ## Limites
 
-- **Les imports paresseux des bibliothèques ne sont pas faits.** Une bibliothèque déclare des imports (`:- autoload`) que
-  SWI-Prolog ne fait qu'au premier appel, et le parcours ne lit que le dépôt. Après la résolution (base de CI), 121 restent
-  en attente dans les modules chargés, par exemple `aggregate:mkconj/3` ou `yall:type_error/2`. Aucun n'a été atteint sous
-  délai sur les lots essayés. Les faire tous, jusqu'au point fixe, a été essayé hors dépôt (455 imports, 7 tours, 0,4 à
-  0,8 s, sorties inchangées sur `descriptions_ci`) et n'est pas retenu ici : à décider.
+- **Restent hors d'atteinte les appels qu'aucune déclaration n'annonce** : une bibliothèque qui appelle un prédicat
+  autochargeable sans le déclarer, un import déclaré par un module chargé après la résolution.
 - Ne sont pas vus : les buts construits à l'exécution, les corps ajoutés par `assertz`, les arguments d'un prédicat d'ordre
   supérieur du dépôt sans `meta_predicate`, un module du dépôt chargé après la résolution (aucun sur les lots essayés).
 - Un prédicat multifichier est retenu ou non d'après le fichier que SWI-Prolog donne au prédicat.
-- Le témoin ne compte que sous `delai_actif` : ni la baseline historique (qui ne le pose pas), ni la traduction et les
+- Le témoin ne compte que les **appels** (pas les interrogations `predicate_property/2`, voir plus haut), et seulement
+  sous `delai_actif` : ni la baseline historique (qui ne le pose pas), ni la traduction et les
   preuves avant interruption (sous la garde, drapeau baissé).
+- Le point fixe s'appuie sur des prédicats internes de SWI-Prolog (`'$autoload':current_autoload/3`,
+  `'$autoload':library_info/5`, `'$get_predicate_attribute'/3`) ; vérifié avec la version 11.0.3 seulement. S'ils manquaient,
+  la commande échouerait avec une erreur, sans repli.
 - La ligne écrite par la garde par document n'a ni `declarations` (titre), ni `versions.langues`. Une erreur d'écriture du
   fichier de sortie, ou une nouvelle exception en établissant la ligne d'erreur, arrête toujours le lot.
 
 ## Coût mesuré (27/12, SWI-Prolog 11.0.3, 4 cœurs)
 
+La résolution entière (parcours du dépôt, puis point fixe), une fois par processus :
+
 | Mesure | Durée de la résolution | Inférences |
 |---|---|---|
-| La commande sur la base de CI, `descriptions_ci`, 7 passes | 72 à 132 ms (médiane 99) | 1,41 million |
-| La résolution seule, avec les données de la base intégrale chargées (3 623 342 clauses), 3 passes | 71 à 74 ms | 1,42 million |
+| La commande sur la base de CI, `descriptions_ci`, 7 passes | 0,67 à 0,93 s (médiane 0,76), dont point fixe 0,61 à 0,82 s (médiane 0,65) | 5,33 millions, dont point fixe 4,06 |
+| La résolution seule, avec les données de la base intégrale chargées (3 623 361 clauses), 3 passes | 0,66 à 0,68 s | 5,34 millions |
+
+Une autre série de 7 passes sur la base de CI, le même jour, a donné 0,68 à 1,17 s (médiane 0,74).
+
+Mesures précédentes, avant le point fixe (parcours du dépôt seul) : 72 à 132 ms (médiane 99) et 1,41 million d'inférences
+sur la base de CI ; 71 à 74 ms avec les données de la base intégrale.
 
 La base intégrale présente sur la machine n'a ni `ressources.qlf` ni `requetes_index.pl` : la commande n'a pas pu y être
 lancée ; la seconde ligne charge ses modules de données et les index présents, puis mesure la résolution seule.
