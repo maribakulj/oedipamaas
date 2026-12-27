@@ -1,5 +1,6 @@
 :- encoding(utf8).
-/*  La fusion des deux passes, en protocole 1.8 (docs/USAGES_SORTIE.md, § 3 bis). C'est le mode exploratoire : la passe 1 seule est
+/*  La fusion des deux passes, en protocole 1.8 ou 1.9 (la 1.9 est la 1.8 et des champs que la fusion recopie ; les deux passes ont
+    le même protocole, contrôlé avec leurs réglages) (docs/USAGES_SORTIE.md, § 3 bis). C'est le mode exploratoire : la passe 1 seule est
     le mode opérationnel, qui ne demande ni passe 2 ni fusion (versions.second_rang « non_calcule »). Le rang d'un code est établi par construction :
     la passe 1 (la commande sur le K sans les sens de second rang) fait foi et ses codes sont de rang 1 ; la passe 2 (la commande sur
     le K marqué) n'apporte que les codes absents de la passe 1 pour le même document, de rang 2. Le rang est celui de la passe, que le
@@ -278,7 +279,7 @@ ligne(Passe, N, S, L) :-
     ),
     valider_sortie(L, Es),
     ( Es = [E|_] -> erreur(ligne_non_conforme(Passe, N, E)) ; true ),
-    (   get_dict(protocole, L, "1.8"), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
+    (   get_dict(protocole, L, P), memberchk(P, ["1.8", "1.9"]), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
     ->  true
     ;   erreur(ligne_hors_protocole_1_8_du_noyau(Passe, N))
     ),

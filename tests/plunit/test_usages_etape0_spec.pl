@@ -17,6 +17,7 @@
       etape0_validateur  US § 4, SPEC A4 : la règle 1.6, les versions antérieures inchangées ; IN pour certifie ;
       etape0_generatif   les deux règles sur des cas tirés au hasard.
     Graine : OEDIPAMAAS_GRAINE_ETAPE0 (défaut 20261224) ; nombre de cas : OEDIPAMAAS_CAS_ETAPE0 (défaut 2000).  */
+:- use_module(familles_d_essai, []).
 :- use_module('../../oedipamaas/socle/protocole').
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau').
@@ -197,15 +198,18 @@ traduit(St, Hs, CompSt, J) :-
                [j(c, type(r, a), appui(e, e, p, chemin(a, [s1])))], Hs),
     variant_sha1(P, H),
     ( CompSt == compilee -> Raisons = [] ; Raisons = [detecteur_d_essai] ),
-    famille_d_essai(Fam),
+    Q = requete(N, type(v(x), a)),
+    famille_d_essai(Q, Fam, Entree),
     setup_call_cleanup(
-        ( assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, CompSt, Raisons, Fam)),
-          asserta(codage:familles_justifiees([Fam]), Ref) ),
+        ( assertz(requetes_index:requete_compilee(N, fr, classe, Q, aucune, CompSt, Raisons, Fam)),
+          asserta(codage:familles_justifiees([Entree]), Ref) ),
         ( kc(KC),
           sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], [H-"accepte"]),
                                        [code(N, St, [P], annexe(complet, etablie))], KC, sortie([J], _, _, _)) ),
         ( erase(Ref), retractall(requetes_index:requete_compilee(N, _, _, _, _, _, _, _)) )).
-famille_d_essai(famille_etape0).
+% la famille de la requête d'essai, telle que l'index la porte, et son approbation (protocole 1.9 : la signature exacte, dans sa langue)
+famille_d_essai(Q, Fam, Entree) :-
+    familles_d_essai:famille_de_l_index(classe, Q, Fam), familles_d_essai:entree_de_politique(classe, Q, fr, Entree).
 
 hyp_essai([hyp(lecture_sens, x(1))]).
 
@@ -372,13 +376,13 @@ test(statut_de_compilation_inconnu_refuse_en_1_6, [forall(member(CS, ["inconnue"
     [C0] = D0.codes, C = C0.put(compilation/statut, CS), D = D0.put(codes, [C]),
     valider_sortie(D, Es), assertion(Es \== []), assertion(erreur_sur_le_code(Es)).
 
-test(la_commande_ecrit_la_1_8) :-                             % SPEC A4 ; deux modes : la 1.8
-    version_protocole(V), assertion(V == "1.8").
+test(la_commande_ecrit_la_1_9) :-                             % SPEC A4 ; la 1.9 (politique et témoins)
+    version_protocole(V), assertion(V == "1.9").
 
 test(entree_acceptee_de_1_0_a_1_6, [forall(member(V, ["1.0", "1.5", "1.6"]))]) :-
     lire_entree(_{protocole: V, id: "a", texte: "Un lion."}, R, inconnu), assertion(R = ok(_)).
-test(entree_1_8_refusee) :-
-    lire_entree(_{protocole: "1.9", id: "a", texte: "Un lion."}, R, inconnu), assertion(R = erreur(protocole_inconnu, _, _)).
+test(entree_de_version_inconnue_refusee) :-
+    lire_entree(_{protocole: "2.0", id: "a", texte: "Un lion."}, R, inconnu), assertion(R = erreur(protocole_inconnu, _, _)).
 
 :- end_tests(etape0_validateur).
 

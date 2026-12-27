@@ -21,6 +21,7 @@
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module(connaissances_gen, []).
 :- use_module(connaissances_essai).
+:- use_module(familles_d_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -49,8 +50,9 @@ index_f27 :- index_avec([]).
 index_avec(Subst) :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
     forall(entree(N, Su, Ne0),
-           (   memberchk(Mod, Subst), Mod = nec(Fn) -> call(Fn, N, Ne), assertz(requetes_index:requete_compilee(N, essai, classe, Su, Ne, compilee, [], f))
-           ;   assertz(requetes_index:requete_compilee(N, essai, classe, Su, Ne0, compilee, [], f)) )),
+           ( familles_d_essai:famille_de_l_index(classe, Su, Fam),
+             (   memberchk(Mod, Subst), Mod = nec(Fn) -> call(Fn, N, Ne) ; Ne = Ne0 ),
+             assertz(requetes_index:requete_compilee(N, essai, classe, Su, Ne, compilee, [], Fam)) )),
     codage:reindexer.
 
 nec_aucune(_, aucune).
@@ -194,7 +196,8 @@ kc(kctx(k_f27, "f27-essai", "normal")).
 
 inscrire(N) :-
     (   requetes_index:requete_compilee(N, fr, _, _, _, _, _, _) -> true
-    ;   assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, compilee, [], f))
+    ;   familles_d_essai:famille_de_l_index(classe, type(v(x), a), Fam),
+        assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, compilee, [], Fam))
     ).
 preuve_f27(Id, preuve(Id, [noyau(n), connaissances(c), graphe(g), langues(fr, fr)], r, [v(x)-Id], [], [])).
 
@@ -202,6 +205,11 @@ vers(Codes, Vds, Js, Res) :-
     forall(member(code(N, _, _, _), Codes), inscrire(N)),
     kc(KC), sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], Vds), Codes, KC, Res), Res = sortie(Js, _, _, _).
 vers1(Code, Vds, J) :- vers([Code], Vds, [J], _).
+% les lignes écrites sont en 1.9 : la traduction avec la source des témoins, celle de la commande
+source_f27(G, source(G, "texte", "a")) :- G = [texte("a"), doc(fr, description)].
+vers19(Codes, Vds, Res) :-
+    forall(member(code(N, _, _, _), Codes), inscrire(N)),
+    kc(KC), source_f27(_, Source), sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], Vds), Codes, KC, Source, Res).
 
 :- begin_tests(f27_sortie).
 
@@ -292,6 +300,8 @@ versions13_manifeste(V) :- versions13(V0), V = V0.put(langues, _{texte: ["fr"], 
 versions15(V) :- versions13(V0), V = V0.put(marqueurs_recit, _{version: 1, empreinte: "sha256:0000000000000000000000000000000000000000000000000000000000000000"}).
 % la forme de la 1.8 (deux modes), que la commande écrit : la 1.5 plus versions.k_rangs (1.7) et versions.second_rang (1.8)
 versions18(V) :- versions15(V0), V = V0.put(_{k_rangs: "absents", second_rang: "sans_objet"}).
+% la forme de la 1.9, que la commande écrit : la 1.8 plus versions.politique (la politique chargée, empreinte calculée)
+versions19(V) :- versions18(V0), sortie_noyau:politique_du_noyau(P), V = V0.put(politique, P).
 lecture15(L0, L) :- L = L0.put(lecture, _{genre: "description", ancrage: "par_construction", strict: false, marqueurs_sans_portee: 0}).
 
 doc13(_{protocole: "1.3", document: "d1", raisonneur: "noyau-0.4",
@@ -313,8 +323,8 @@ nomme(Es, Ch) :- member(erreur(Ch, _), Es), !.
 
 :- begin_tests(f27_protocole).
 
-test(la_commande_ecrit_la_1_8_et_les_versions_anterieures_restent_connues) :-          % deux modes : la 1.8 s'ajoute
-    version_protocole(V), assertion(V == "1.8"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]).
+test(la_commande_ecrit_la_1_9_et_les_versions_anterieures_restent_connues) :-          % la 1.9 (politique, témoins) s'ajoute
+    version_protocole(V), assertion(V == "1.9"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
 
 test(le_document_1_3_conforme_est_accepte) :- doc13(D), valide(D, Es), assertion(Es == []).
 
@@ -429,15 +439,19 @@ test(interruption_diagnostique_de_la_commande) :-
 % la ligne écrite d'un document complet au sens décisionnel dont une nécessaire est interrompue : complet vrai, interruption nulle,
 % interruption_diagnostique dite, ecartes et sans_suffisante non nuls ; et la ligne est conforme au validateur
 test(la_ligne_d_un_document_diagnostiquement_incomplet, [setup(famille_f_justifiee), cleanup(retirer_famille_f)]) :-
-    preuve_f27(p1, P), variant_sha1(P, H),
+    % la ligne écrite est en 1.9 : ses preuves portent leurs témoins (la traduction avec source, celle de la commande) ; la preuve
+    % d'essai cite donc l'empreinte du graphe de cette source
+    source_f27(G, _), satisfaction:empreinte(G, HG),
+    preuve_f27(p1, preuve(Id, [N1, K1, graphe(g), Lg], Rg, S, Js0, Hs)), P = preuve(Id, [N1, K1, graphe(HG), Lg], Rg, S, Js0, Hs),
+    variant_sha1(P, H),
     Codes = [code(f27_e, etabli, [P], annexe(complet, interrompue(incomplet))), code(f27_s, sans_suffisante, [], annexe(complet, interrompue(incomplet)))],
-    vers(Codes, [H-"accepte"], Js, sortie(_, Ecartes, SS, Complet)),
+    vers19(Codes, [H-"accepte"], sortie(Js, Ecartes, SS, Complet)),
     oedipamaas:interruption_diagnostique(Codes, [f27_e], CD, ID),
-    versions18(V0), Vs = V0,
+    versions19(V0), Vs = V0,
     Doc = _{id: "d1", options: _{}},
     oedipamaas:document_du_calcul(_, Vs, Doc, ok(Js, Ecartes, SS, Complet, "budget", "satisfaction", [], CD, ID), 30000, lecture,
                                   _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, true, L),
-    assertion(L.protocole == "1.8"), assertion(L.complet == true), assertion(L.interruption == null),
+    assertion(L.protocole == "1.9"), assertion(L.complet == true), assertion(L.interruption == null),
     assertion(L.complet_diagnostic == false), assertion(L.interruption_diagnostique.cause == "delai"),
     assertion(L.interruption_diagnostique.necessaires_interrompues == 2),
     assertion(L.ecartes == []), assertion(L.diagnostic.sans_suffisante == ["f27_s"]),
@@ -446,9 +460,9 @@ test(la_ligne_d_un_document_diagnostiquement_incomplet, [setup(famille_f_justifi
 % la ligne d'un document décisionnellement interrompu : interruption et listes nulles, comme avant ; sa nécessaire reste dite
 test(la_ligne_d_un_document_decisionnellement_incomplet) :-
     Codes = [code(f27_i, incomplet, [temps_depasse], annexe(incomplet, interrompue(incomplet)))],
-    vers(Codes, [], Js, sortie(_, Ecartes, SS, Complet)), assertion(Complet == false),
+    vers19(Codes, [], sortie(Js, Ecartes, SS, Complet)), assertion(Complet == false),
     oedipamaas:interruption_diagnostique(Codes, [f27_i], CD, ID),
-    Doc = _{id: "d1", options: _{}}, versions18(Vs),
+    Doc = _{id: "d1", options: _{}}, versions19(Vs),
     oedipamaas:document_du_calcul(_, Vs, Doc, ok(Js, Ecartes, SS, Complet, "delai", "satisfaction", [], CD, ID), 30000, satisfaction,
                                   _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, true, L),
     assertion(L.complet == false), assertion(L.interruption.cause == "delai"), assertion(L.interruption.phase == "satisfaction"),
@@ -457,7 +471,7 @@ test(la_ligne_d_un_document_decisionnellement_incomplet) :-
     lecture15(L, L15), oedipamaas:atom_json_dict_ecrit(L15, L1), valide(L1, Es), assertion(Es == []).
 
 test(une_ligne_en_erreur_est_conforme_en_1_3) :-
-    versions18(Vs), Ctx = _{raisonneur: noyau},
+    versions19(Vs), Ctx = _{raisonneur: noyau},
     oedipamaas:ligne_en_erreur(Ctx, Vs, "d1", texte_absent, texte, "aucun texte", L),
     assertion(L.complet == false), assertion(L.complet_diagnostic == false), assertion(L.interruption_diagnostique == null),
     oedipamaas:atom_json_dict_ecrit(L, L1), valide(L1, Es), assertion(Es == []).
@@ -472,6 +486,6 @@ installer_retards_et_mock :-
     mock_lot_diagnostique(interrompre_sans_conclusion),
     wrap_predicate(satisfaction:satisfaire_lot(_, _, _, _, Rs), retards_requetes, W, oedipamaas:noter_retards(Rs, W)).
 retirer_retards_et_mock :- retirer_retards, retirer_mock.
-% la famille `f` des requêtes d'essai est déclarée justifiée le temps du test : un code établi n'écrit alors aucune erreur de cohérence (I3)
-famille_f_justifiee :- retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])).
+% les requêtes d'essai installées sont approuvées le temps du test : un code établi n'écrit alors aucune erreur de cohérence (I3)
+famille_f_justifiee :- retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes.
 retirer_famille_f :- retractall(codage:familles_justifiees(_)).

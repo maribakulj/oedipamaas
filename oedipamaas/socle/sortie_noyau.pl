@@ -108,11 +108,15 @@
     définit pas rang_relation/2 n'a aucune relation de rang 2 : la sortie le dit (`versions.k_rangs`, k_rangs/2).
     Le protocole 1.8 : les deux modes (docs/USAGES_SORTIE.md, § 3 bis). La sortie dit si le second rang a été calculé
     (`versions.second_rang`, second_rang/2), d'après les termes regle_pivot_dbnary et pivot_rang_2 du manifeste du K chargé.
+    Le protocole 1.9 (docs/CHEMIN_COMPLET_2612.md, I-3, I-5) : chaque preuve porte `temoins` (un par jugement : atome, référent,
+    assertion du graphe, champ, décalages, mot, portée, type d'appui), `type_preuve` et `sans_lien_lexical` ; `usage.sans_lien_lexical`
+    dit si les preuves acceptées qui donnent la classe sont toutes sans lien lexical ; la politique d'approbation (les familles) a une
+    identité et une empreinte (politique_du_noyau/1). Aucun statut, classe ni terme de preuve ne change.
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
-:- module(sortie_noyau, [ codes_vers_json/5, preuves_avant_interruption_json/3, preuves_avant_interruption_json/4,
-                          qualification_du_noyau/1, kctx_de/3,
+:- module(sortie_noyau, [ codes_vers_json/5, codes_vers_json/6, preuves_avant_interruption_json/3, preuves_avant_interruption_json/4,
+                          preuves_avant_interruption_json/5, qualification_du_noyau/1, politique_du_noyau/1, kctx_de/3,
                           classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6, usage_d_un_code/7,
                           usage_d_un_code/8, rang_d_une_preuve/3, rang_d_un_code/2, k_rangs/2, second_rang/2,
                           usage_sans_appui_lexical/1, diagnostic_des_codes/3 ]).
@@ -123,14 +127,25 @@
 :- use_module(protocole).
 :- use_module(renforcement, []).
 :- use_module(alias_refutes, []).
+:- use_module(satisfaction, []).
 
 % la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
 qualification_du_noyau(Q) :-
-    (   current_predicate(codage:familles_justifiees/1), codage:familles_justifiees(Fs), is_list(Fs), Fs \== []
+    (   current_predicate(codage:familles_de_la_politique/1), codage:familles_de_la_politique(Fs), Fs \== []
     ->  length(Fs, N), format(string(F), "~d famille(s) justifiée(s)", [N])
     ;   F = "aucune famille justifiée"
     ),
     format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot ; complet est décisionnel (suffisantes et vérification), complet_diagnostic dit la complétude des conditions nécessaires (protocole 1.3)", [F]).
+
+% politique_du_noyau(-Politique) (I-3 ; protocole 1.9, versions.politique) : {identifiant, empreinte, familles}. Les familles sont les
+% entrées de codage.pl, triées ; l'identifiant et les empreintes sont ceux de protocole:identite_de_politique/4 (write_canonical), que
+% le validateur recalcule. La langue en fait partie : deux approbations de langues différentes ont deux empreintes.
+politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs}) :-
+    codage:familles_de_la_politique(Es),
+    identite_de_politique(Es, Id, H, Hs),
+    maplist(famille_de_la_politique, Es, Hs, Fs).
+famille_de_la_politique(famille_justifiee(Sig, LQ), H, _{signature: Sig, langue: L, empreinte: H}) :-
+    atom_string(LQ, L).
 
 % kctx_de(+Module, +Usage, -KCtx) : le contexte de K de la traduction : le module, sa version (K:version/1), son usage
 kctx_de(K, Usage, kctx(K, Version, Usage)) :-
@@ -142,7 +157,15 @@ kctx(kctx(K, V, U), K, V, U) :- !.
 kctx(V, none, S, "normal") :- ( string(V) ; atom(V) ), !, format(string(S), "~w", [V]).
 kctx(KCtx, _, _, _) :- domain_error(contexte_de_k, KCtx).
 
-codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Complet)) :-
+% codes_vers_json/5 : la forme d'avant la 1.9, sans témoins (elle ne connaît ni le graphe ni le texte) ; la commande emploie
+% codes_vers_json/6 (protocole 1.9), avec source(Graphe, Champ, TexteDuChamp) (avec_temoins/4)
+codes_vers_json(Langue, Reglage, Codes, KCtx, Res) :- codes_vers_json_(Langue, Reglage, Codes, KCtx, sans_temoins, Res).
+
+codes_vers_json(Langue, Reglage, Codes, KCtx, Source, Res) :-
+    lire_la_source(Source, Lu),
+    codes_vers_json_(Langue, Reglage, Codes, KCtx, Lu, Res).
+
+codes_vers_json_(Langue, Reglage, Codes, KCtx0, Lu, sortie(Js, Ecartes, SansSuff, Complet)) :-
     reglage_complet(Reglage, Reg),
     kctx(KCtx0, K, Version, Usage),
     controler_les_rangs(K, Version),
@@ -156,7 +179,7 @@ codes_vers_json(Langue, Reglage, Codes, KCtx0, sortie(Js, Ecartes, SansSuff, Com
     % la complétude du document est DÉCISIONNELLE (F-27) : l'annexe Complet de chaque code ne dit que sa suffisante et sa vérification
     (   forall(member(code(_, _, _, annexe(Co, _)), Codes1), Co == complet) -> Complet = true ; Complet = false ),
     include(garder, Codes1, Gardes),
-    maplist(un_code(Langue, Reg, Complet, K, Version, Usage), Gardes, Js0),
+    maplist(un_code(Langue, Reg, Complet, K, Version, Usage, Lu), Gardes, Js0),
     rang_1_puis_rang_2(Js0, Js),
     findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), fondements_des_refutations(K, N, suffisante_ecartee, Det, Det1),
                  member(R, Det1), un_ecarte(N, R, E) ), Ecartes).
@@ -203,22 +226,34 @@ verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
 
 % --- Un code -----------------------------------------------------------------------------------------------------------
 
-% un_code/8 : le code du protocole : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code, avec son rang : 1.7) et
-% appui_lexical et rang (chaque preuve) : rien d'autre ne change (USAGES_SORTIE § 1)
+% un_code/9 : le code du protocole : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code, avec son rang : 1.7) et
+% appui_lexical et rang (1.7) de chaque preuve ; avec la source des témoins (1.9), temoins, type_preuve et sans_lien_lexical de chaque
+% preuve et usage.sans_lien_lexical : rien d'autre ne change (USAGES_SORTIE § 1)
+% un_code/8 : la même sans source de témoins (comme codes_vers_json/5) : la forme d'avant la 1.9, sans temoins ni sans_lien_lexical
 un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
+    un_code(Langue, Reg, DocComplet, K, Kversion, Usage, sans_temoins, Code, J).
+
+un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Code, J) :-
     un_code_1_1(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J0),
     Code = code(_, St, Det, _),
     preuves_du_detail(St, Det, Ps),
     get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
     maplist(avec_appui_lexical, Ps, PJs0, PJs1),
-    maplist(avec_rang(K), Ps, PJs1, PJs),
+    maplist(avec_rang(K), Ps, PJs1, PJs2),
+    preuves_temoignees(Lu, Ps, PJs2, PJs),
     rang_du_code_json(PJs, Rang),
     classe_du_code_json(PJs, ClasseCode),
     sans_appui_lexical_accepte(Ps, PJs, SansAppui),
     get_dict(exploitabilite, J0, Expl), get_dict(exploitable, Expl, Exploitable), get_dict(complet, J0, CodeComplet),
     get_dict(compilation, J0, Compilation), get_dict(statut, Compilation, CompStS), atom_string(CompSt, CompStS),
     usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, Rang, UsageDuCode),
-    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageDuCode).
+    usage_temoigne(Lu, PJs, ClasseCode, UsageDuCode, UsageJ),
+    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageJ).
+
+preuves_temoignees(sans_temoins, _, PJs, PJs) :- !.
+preuves_temoignees(Lu, Ps, PJs0, PJs) :- maplist(avec_temoins(Lu), Ps, PJs0, PJs).
+usage_temoigne(sans_temoins, _, _, U, U) :- !.
+usage_temoigne(_, PJs, Classe, U0, U) :- sans_lien_lexical_du_code(PJs, Classe, Sans), U = U0.put(sans_lien_lexical, Sans).
 
 % avec_appui_lexical(+PreuveDuNoyau, +PreuveJson, -PreuveJson) : la classe de la preuve (USAGES_SORTIE § 2)
 avec_appui_lexical(P, PJ0, PJ) :-
@@ -348,8 +383,8 @@ rang_du_code_json(PJs, Rang) :-
 un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComplet, K, Kversion, Usage, code(N, St, Det, annexe(Co, Ne)), J) :-
     ( St \== conditionnel_par_derivation -> true ; domain_error(statut_du_protocole_1_1, St) ),
     format(string(Notation), "~w", [N]),
-    compilation(N, Langue, CompSt, CompRs, Famille, CompRaw),
-    famille_justifiee(Famille, FJ),
+    compilation(N, Langue, CompSt, CompRs, _, CompRaw),
+    famille_justifiee(N-Langue, FJ),
     preuves_du_detail(St, Det, Ps),
     maplist(preuve_json(Verdicts), Ps, PJs),
     hypotheses_des_preuves(Ps, Hs),
@@ -574,9 +609,13 @@ compilation(N, L, St, Rs, Famille, Raw) :-
     ),
     maplist(terme_texte, Raw, Rs).
 
-% I3 : la famille de constructions de la requête est-elle justifiée ? codage.pl l'affirme (familles_justifiees/1), ou non
-famille_justifiee(Famille, Bool) :-
-    (   codage:famille_justifiee(Famille) -> Bool = true ; Bool = false ).
+% I3, I-5 : la signature exacte de la suffisante est-elle approuvée dans la langue de la requête ? La règle est celle du statut
+% (codage:famille_de_requete_justifiee/3)
+famille_justifiee(N-L, Bool) :-
+    requetes_index:requete_compilee(N, L, _, Qs, _, _, _, Famille),
+    !,
+    (   codage:famille_de_requete_justifiee(Famille, Qs, L) -> Bool = true ; Bool = false ).
+famille_justifiee(N-L, _) :- existence_error(requete_compilee, N-L).
 
 terme_texte(T, S) :- format(string(S), "~q", [T]).
 
@@ -815,6 +854,172 @@ usage_sans_appui_lexical(Usage) :-
     get_dict(classe, Usage, "appui_lexical_direct"), get_dict(raison, Usage, R),
     raison_sans_appui_lexical(M), sub_string(R, _, _, 0, M).
 
+% --- Les témoins (protocole 1.9 ; docs/CHEMIN_COMPLET_2612.md, I-3, I-5) ------------------------------------------------------------
+% Un témoin par jugement j(...) de la preuve (les atomes de la requête satisfaits, contraintes comprises) : ce que la preuve cite, lu
+% dans le graphe, jamais reconstruit. La source : source(Graphe, Champ, TexteDuChamp) : le graphe des preuves (celui que le noyau a lu :
+% son empreinte est celle de chaque preuve, vérifiée), le champ du document d'où vient le texte analysé ("description" | "texte") et sa
+% valeur telle que reçue ; les décalages sont ceux de passage/3, reportés dans ce champ (qui peut commencer par des blancs que la
+% lecture retire). Une preuve qui ne correspond pas au graphe (empreinte, assertion absente ou multiple) est une erreur, jamais un
+% null. sans_source : un document sans texte de figure ; aucune preuve n'y est possible (une preuve est alors une erreur).
+lire_la_source(sans_source, sans_source) :- !.
+lire_la_source(source(G, Champ, Brut), lu(H, G, Champ, Texte, Avance)) :- !,
+    must_be(list, G), must_be(string, Champ), must_be(string, Brut),
+    ( memberchk(texte(Texte), G) -> true ; existence_error(assertion, texte/1) ),
+    decalage_du_champ(Brut, Texte, Avance),
+    satisfaction:empreinte(G, H).
+lire_la_source(S, _) :- domain_error(source_des_temoins, S).
+
+% le texte analysé est le champ sans ses blancs de bord (oedipamaas:champ/3) : le nombre de caractères qui le précèdent dans le champ
+decalage_du_champ(Brut, Texte, Avance) :-
+    (   sub_string(Brut, Avance, _, Apres, Texte),
+        sub_string(Brut, 0, Avance, _, Tete), blancs(Tete),
+        sub_string(Brut, _, Apres, 0, Queue), blancs(Queue)
+    ->  true
+    ;   domain_error(champ_du_texte_analyse, Brut)
+    ).
+blancs(S) :- split_string(S, "", " \t\n", [""]).
+
+% avec_temoins(+Lu, +PreuveDuNoyau, +PreuveJson, -PreuveJson) : temoins, type_preuve et sans_lien_lexical (aucun chemin ni couverture)
+avec_temoins(Lu, P, PJ0, PJ) :-
+    temoins(Lu, P, Ts),
+    type_de_la_preuve(Ts, Type),
+    classes_des_appuis_lexicaux(P, Cs), ( Cs == [] -> Sans = true ; Sans = false ),
+    PJ = PJ0.put(_{temoins: Ts, type_preuve: Type, sans_lien_lexical: Sans}).
+
+temoins(Lu, preuve(_, Vs, _, _, Js, _), Ts) :-
+    must_be(list, Js),
+    controler_le_graphe(Lu, Vs),
+    maplist(temoin(Lu, Vs), Js, Ts).
+controler_le_graphe(sans_source, Vs) :- !, domain_error(preuve_sans_texte_de_figure, Vs).
+controler_le_graphe(lu(H, _, _, _, _), Vs) :-
+    (   Vs = [_, _, graphe(H1), _], H1 == H -> true ; domain_error(graphe_de_la_preuve, Vs) ).
+
+temoin(Lu, Vs, j(_, A, Appui), _{atome: As, referent: R, assertion: Fj, champ: Ch, debut: D, fin: F, mot: M, portee: Po,
+                                 type_appui: Ty, raison: Rn, raison_type: Rt}) :-
+    !,
+    format(string(As), "~q", [A]),
+    referent_de_l_appui(Appui, R),
+    type_d_appui(Appui, Vs, A, Ty, Rt),
+    assertion_de_l_appui(Lu, A, Appui, Support),
+    support_json(Lu, A, Appui, Support, Fj, Ch, D, F, M, Po, Rn).
+temoin(_, _, J, _) :- domain_error(jugement_d_une_preuve, J).
+
+referent_de_l_appui(appui(_, E, _, _), R) :- !, format(string(R), "~w", [E]).
+referent_de_l_appui(contrainte(_), null) :- !.
+referent_de_l_appui(A, _) :- domain_error(appui_du_noyau, A).
+
+% assertion_de_l_appui(+Lu, +Atome, +Appui, -Support) : appui(Fait, Id) | sans(Raison)
+assertion_de_l_appui(lu(_, G, _, _, _), A, appui(O, _, _, _), appui(Fait, Id)) :- !,
+    findall(Fait0-Id0, fait_de_l_atome(A, O, G, Fait0, Id0), Fs0),
+    sort(Fs0, Fs),
+    ( Fs = [Fait-Id] -> true ; domain_error(assertion_unique_de_l_appui, A-O-Fs) ).
+assertion_de_l_appui(lu(_, G, _, _, _), A, contrainte(J), Support) :-
+    support_de_contrainte(J, A, G, Support).
+
+% l'assertion que porte l'appui d'un atome, et son identifiant (celui qui porte la portée ; un rôle prend celle de son événement)
+fait_de_l_atome(type(_, _), O, G, entite(O, W, P), O) :- !, member(entite(O, W, P), G).
+fait_de_l_atome(genre(_), O, G, entite(O, W, P), O) :- !, member(entite(O, W, P), G).
+fait_de_l_atome(nom(_, _), O, G, nom(O, E, N, P), O) :- !, member(nom(O, E, N, P), G).
+fait_de_l_atome(propriete(_, _), O, G, propriete(O, E, W, P), O) :- !, member(propriete(O, E, W, P), G).
+fait_de_l_atome(evenement(_, _), O, G, evenement(O, W, P), O) :- !, member(evenement(O, W, P), G).
+fait_de_l_atome(relation(_, _, _), O, G, relation(O, E1, W, E2, P), O) :- !, member(relation(O, E1, W, E2, P), G).
+fait_de_l_atome(role(_, _, _), role(V, Ro, E), G, role(V, Ro, E), V) :- !, member(role(V, Ro, E), G).
+fait_de_l_atome(A, _, _, _, _) :- domain_error(atome_d_un_appui, A).
+
+support_de_contrainte(etablie(distinct(E1, E2)), _, G, contrainte(Fait)) :- !,
+    ( memberchk(distinct(E1, E2), G) -> Fait = distinct(E1, E2)
+    ; memberchk(distinct(E2, E1), G) -> Fait = distinct(E2, E1)
+    ; domain_error(assertion_de_la_distinction, distinct(E1, E2)) ).
+support_de_contrainte(nombre(E), nombre(_, N), G, contrainte(nombre(E, N))) :- !,
+    ( memberchk(nombre(E, N), G) -> true ; domain_error(assertion_du_nombre, nombre(E, N)) ).
+support_de_contrainte(documentaire(_, _, _, _, _), _, _, sans("contrainte justifiée par des désignations de K, non par une assertion du graphe")) :- !.
+support_de_contrainte(egalite, _, _, sans("égalité des référents : aucune assertion du graphe")) :- !.
+support_de_contrainte(hypothese, _, _, sans("contrainte supposée : aucune assertion du graphe")) :- !.
+support_de_contrainte(J, _, _, _) :- domain_error(justification_de_contrainte, J).
+
+% le passage d'un appui est celui de l'appui (celui de l'événement pour un rôle) ; une contrainte n'en a pas
+support_json(lu(_, G, Champ, Texte, Avance), _, appui(_, _, P, _), appui(Fait, Id), Fj, Ch, D, F, M, Po, Rn) :- !,
+    format(string(Fj), "~q", [Fait]),
+    portee_de(G, Id, Po),
+    (   memberchk(passage(P, D0, F0), G)
+    ->  controler_le_passage(Texte, passage(P, D0, F0)),
+        L is F0 - D0, sub_string(Texte, D0, L, _, M),
+        D is D0 + Avance, F is F0 + Avance, Ch = Champ, Rn = null
+    ;   Ch = null, D = null, F = null, M = null, Rn = "le graphe ne porte pas le passage de cet appui"
+    ).
+support_json(_, _, _, contrainte(Fait), Fj, null, null, null, null, null, "l'assertion ne porte pas de passage") :- !,
+    format(string(Fj), "~q", [Fait]).
+support_json(_, _, _, sans(Raison), null, null, null, null, null, null, Raison).
+
+% un passage hors du texte analysé (ou dont la fin précède le début) est une erreur qui le nomme, jamais un échec muet
+controler_le_passage(Texte, passage(P, D, F)) :-
+    must_be(integer, D), must_be(integer, F),
+    string_length(Texte, N),
+    ( 0 =< D, D =< F, F =< N -> true ; domain_error(passage_hors_bornes, passage(P, D, F)) ).
+
+% la portée de l'assertion, telle que le graphe la porte (null : le graphe n'en porte aucune pour elle)
+portee_de(G, Id, Po) :-
+    valeur_de_portee(G, Id, polarite, Pol),
+    valeur_de_portee(G, Id, modalite, Mod),
+    valeur_de_portee(G, Id, enonciateur, Qui),
+    valeur_de_portee(G, Id, portee, Por),
+    (   [Pol, Mod, Qui, Por] == [absent, absent, absent, absent] -> Po = null
+    ;   negation_json(Pol, Neg), texte_de_portee(Mod, ModJ), texte_de_portee(Qui, Cit), texte_de_portee(Por, Men),
+        Po = _{negation: Neg, modalite: ModJ, citation: Cit, mention: Men}
+    ).
+valeur_de_portee(G, Id, Nom, Valeur) :-
+    T =.. [Nom, Id, X],
+    findall(X, member(T, G), Xs0), sort(Xs0, Xs),
+    (   Xs == [] -> Valeur = absent ; Xs = [V] -> Valeur = v(V) ; domain_error(portee_unique, Nom-Id-Xs) ).
+negation_json(absent, null).
+negation_json(v(Pol), Neg) :- ( Pol == neg -> Neg = true ; Pol == pos -> Neg = false ; domain_error(polarite, Pol) ).
+texte_de_portee(absent, null).
+texte_de_portee(v(V), S) :- format(string(S), "~q", [V]).
+
+% le type d'appui d'un jugement. Une contrainte (distincts, meme, nombre…) est « contrainte », quelle que soit sa justification. Le même
+% mot (un seul nœud, mêmes langues, mot égal : la classe mot_egal_type) est « mot_egal » que son lien soit un chemin ou une couverture ;
+% une désignation dont une chaîne passe par un alias (deux individus ou plus) est « alias ». Un lien non lexical d'un autre genre n'a
+% aucun type de la liste : null, dit.
+type_d_appui(appui(_, _, _, L), Vs, A, Ty, Rt) :- !, type_du_lien(L, Vs, A, Ty, Rt).
+type_d_appui(contrainte(_), _, _, "contrainte", null).
+
+type_du_lien(L, Vs, A, Ty, null) :-
+    lien_lexical(L, W, Ch), !,
+    ( Vs = [_, _, _, langues(LT, LQ)] -> true ; domain_error(versions_de_la_preuve, Vs) ),
+    type_de_l_atome(A, T),
+    classe_d_un_appui(Ch, LT, LQ, W, T, Classe),
+    (   Classe == mot_egal_type -> Ty = "mot_egal"
+    ;   L = chemin(_, _) -> Ty = "chemin_de_sens"
+    ;   Ty = "couverture"
+    ).
+type_du_lien(designation(_, _, Chs), _, _, Ty, null) :- !,
+    ( member([_, _|_], Chs) -> Ty = "alias" ; Ty = "designation" ).
+type_du_lien(designation_chaine(_, Ch), _, _, Ty, null) :- !,
+    ( Ch = [_, _|_] -> Ty = "alias" ; Ty = "designation" ).
+type_du_lien(designation_par_cle(_), _, _, "designation", null) :- !.
+type_du_lien(egal, _, _, "egalite", null) :- !.
+type_du_lien(L, _, _, null, Rt) :-
+    lien_sans_type(L), !,
+    format(string(Rt), "lien ~q : aucun type d'appui de la liste", [L]).
+type_du_lien(L, _, _, _, _) :- domain_error(lien_d_un_appui, L).
+lien_sans_type(cle(_)).
+lien_sans_type(alias(_, _)).
+lien_sans_type(negation_nom(_)).
+lien_sans_type(negation(_, _, _, _, _, _)).
+
+% le type d'une preuve : celui de tous ses appuis qui ne sont pas des contraintes, sinon « mixte » (null compris) ; null sans un tel appui
+type_de_la_preuve(Ts, Type) :-
+    findall(T, ( member(Tm, Ts), get_dict(type_appui, Tm, T), T \== "contrainte" ), Ty0), sort(Ty0, Ty),
+    (   Ty == [] -> Type = null ; Ty = [Type] -> true ; Type = "mixte" ).
+
+% usage.sans_lien_lexical : vrai si toutes les preuves acceptées qui donnent la classe du code sont sans lien lexical ; null sans classe
+sans_lien_lexical_du_code(_, null, null) :- !.
+sans_lien_lexical_du_code(PJs, Classe, Bool) :-
+    atom_string(Classe, C),
+    findall(S, ( member(PJ, PJs), get_dict(verificateur, PJ, "accepte"), get_dict(appui_lexical, PJ, C), get_dict(sans_lien_lexical, PJ, S) ), Ss),
+    (   Ss == [] -> domain_error(preuves_de_la_classe, Classe) ; true ),
+    (   forall(member(S, Ss), S == true) -> Bool = true ; Bool = false ).
+
 % --- L'exploitabilité (§ 3 : les quatre dimensions) ----------------------------------------------------------------------
 % jamais exploitable : un statut autre qu'établi (un conditionnel, un établissable : la famille n'est pas justifiée), une
 % hypothèse (une connaissance non attestée ou contestée, ou un sens supposé), une compilation partielle, un code ou un document
@@ -1039,6 +1244,15 @@ preuves_avant_interruption_json(K, Verdicts, Entrees, Json) :-
     must_be(atom, K),
     preuves_avant_interruption_json(Verdicts, Entrees, Json0),
     maplist(entree_avec_rangs(K), Entrees, Json0, Json).
+
+% preuves_avant_interruption_json(+K, +Verdicts, +Entrees, +Source, -Json) (protocole 1.9, que la commande écrit) : la forme /4, chaque
+% preuve avec ses témoins (avec_temoins/4)
+preuves_avant_interruption_json(K, Verdicts, Entrees, Source, Json) :-
+    lire_la_source(Source, Lu),
+    preuves_avant_interruption_json(K, Verdicts, Entrees, Json0),
+    maplist(entree_avec_temoins(Lu), Entrees, Json0, Json).
+entree_avec_temoins(Lu, pi(_, Ps), E0, E) :-
+    get_dict(preuves, E0, PJs0), maplist(avec_temoins(Lu), Ps, PJs0, PJs), E = E0.put(preuves, PJs).
 entree_avec_rangs(K, pi(_, Ps), E0, E) :-
     get_dict(preuves, E0, PJs0), maplist(avec_rang(K), Ps, PJs0, PJs), E = E0.put(preuves, PJs).
 

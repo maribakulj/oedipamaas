@@ -1,6 +1,10 @@
-"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), à la 1.5 (D0-b, D-r), à la 1.6 (étape 0 de la V1), à la 1.7 (deux rangs) et à la 1.8 (les deux modes), pour comparer la sortie à des références ÉCRITES EN 1.2.
+"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), à la 1.5 (D0-b, D-r), à la 1.6 (étape 0 de la V1), à la 1.7 (deux rangs), à la 1.8 (les deux modes) et à la 1.9 (politique d'approbation et témoins), pour comparer la sortie à des références ÉCRITES EN 1.2.
 
-LA 1.8 (les deux modes). La commande écrit le protocole 1.8 : la 1.7 plus `versions.second_rang`. La projection le retire après contrôle, comme les
+LA 1.9 (la politique d'approbation et les témoins, 26/12). La commande écrit le protocole 1.9 : la 1.8 plus `versions.politique` (lignes et manifeste),
+par preuve `temoins`, `type_preuve`, `sans_lien_lexical` (aussi dans les preuves de `diagnostic.preuves_avant_interruption`) et par code
+`usage.sans_lien_lexical`. La projection les retire après contrôle de présence et de forme et traite le reste comme une 1.8.
+
+LA 1.8 (les deux modes). La commande écrivait le protocole 1.8 : la 1.7 plus `versions.second_rang`. La projection le retire après contrôle, comme les
 autres champs de rang : "non_calcule", "passage_unique" ou "sans_objet" (un seul passage ; « calcule » est un document fusionné, sans projection), et
 jamais un rang 2 (contrôle de la 1.7). Le reste est traité comme une 1.7.
 
@@ -81,7 +85,10 @@ PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérific
 
 # La liste fermée de ce que la 1.3 ajoute à une ligne (§ 4), par niveau ; les autres changements sont des réécritures (protocole, qualification,
 # valeurs dérivées par la vue couplée), dites dans le docstring.
-VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6", "1.7", "1.8")
+VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9")
+CLES_AJOUTEES_PAR_LA_1_9 = {"document": ("versions.politique",), "code": ("usage.sans_lien_lexical",),
+                            "preuve": ("temoins", "type_preuve", "sans_lien_lexical"), "manifeste": ("versions.politique",)}
+CLES_POLITIQUE = {"identifiant", "empreinte", "familles"}
 CLES_AJOUTEES_PAR_LA_1_8 = {"document": ("versions.second_rang",), "manifeste": ("versions.second_rang",)}
 SECONDS_RANGS_NON_FUSIONNES = ("non_calcule", "passage_unique", "sans_objet")
 CLES_AJOUTEES_PAR_LA_1_7 = {"document": ("versions.k_rangs",), "code": ("usage.rang",), "preuve": ("rang",), "manifeste": ("versions.k_rangs",)}
@@ -253,10 +260,51 @@ def _retirer_ajouts_1_5(ligne):
     return ligne
 
 
+def _retirer_politique(versions):
+    """`versions` sans `politique` : obligatoire en 1.9 ; null (référence historique) ou {identifiant, empreinte, familles}."""
+    _exiger(isinstance(versions, dict) and "politique" in versions, "versions.politique : champ obligatoire en 1.9")
+    v = versions["politique"]
+    _exiger(v is None or (isinstance(v, dict) and set(v) == CLES_POLITIQUE and isinstance(v["identifiant"], str)
+                          and isinstance(v["empreinte"], str) and isinstance(v["familles"], list)),
+            f"versions.politique : null ou {sorted(CLES_POLITIQUE)} attendu, obtenu {v!r}")
+    return {k: x for k, x in versions.items() if k != "politique"}
+
+
+def _retirer_temoins(preuve, ou):
+    """La preuve sans `temoins`, `type_preuve` et `sans_lien_lexical`, obligatoires en 1.9."""
+    ajouts = CLES_AJOUTEES_PAR_LA_1_9["preuve"]
+    _exiger(isinstance(preuve, dict) and all(k in preuve for k in ajouts), f"{ou} : {ajouts} obligatoires en 1.9")
+    _exiger(isinstance(preuve["temoins"], list) and all(isinstance(t, dict) for t in preuve["temoins"]), f"{ou}.temoins : liste d'objets attendue")
+    _exiger(preuve["type_preuve"] is None or isinstance(preuve["type_preuve"], str), f"{ou}.type_preuve : null ou chaîne attendu")
+    _bool(preuve, "sans_lien_lexical", ou)
+    return {k: x for k, x in preuve.items() if k not in ajouts}
+
+
+def _retirer_ajouts_1_9(ligne):
+    """Vérifie les champs ajoutés par la 1.9 (présence et forme), puis rend la ligne sans eux (copie)."""
+    ligne = copy.deepcopy(ligne)
+    ligne["versions"] = _retirer_politique(ligne.get("versions"))
+    for i, c in enumerate(ligne.get("codes") or []):
+        usage = c.get("usage")
+        _exiger(isinstance(usage, dict) and "sans_lien_lexical" in usage
+                and (usage["sans_lien_lexical"] is None or isinstance(usage["sans_lien_lexical"], bool)),
+                f"codes[{i}].usage.sans_lien_lexical : booléen ou null obligatoire en 1.9")
+        del usage["sans_lien_lexical"]
+        c["satisfaction"]["preuves"] = [_retirer_temoins(p, f"codes[{i}].satisfaction.preuves[{j}]")
+                                        for j, p in enumerate(c["satisfaction"]["preuves"])]
+    diagnostic = ligne.get("diagnostic")
+    if isinstance(diagnostic, dict):
+        for e in diagnostic.get("preuves_avant_interruption") or []:
+            e["preuves"] = [_retirer_temoins(p, "diagnostic.preuves_avant_interruption") for p in e["preuves"]]
+    return ligne
+
+
 def projeter_ligne(ligne, *, vue_couplee=False):
-    """La ligne de sortie 1.3, 1.4, 1.5, 1.6, 1.7 ou 1.8 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
+    """La ligne de sortie 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 ou 1.9 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
     _exiger(isinstance(ligne, dict) and ligne.get("protocole") in VERSIONS_PROJETABLES,
             f"protocole : {VERSIONS_PROJETABLES} attendu, obtenu {ligne.get('protocole') if isinstance(ligne, dict) else ligne!r}")
+    if ligne["protocole"] == "1.9":
+        ligne = {**_retirer_ajouts_1_9(ligne), "protocole": "1.8"}                                       # la 1.9 = la 1.8 + politique et témoins
     if ligne["protocole"] == "1.8":
         ligne = {**ligne, "protocole": "1.7", "versions": _retirer_second_rang(ligne.get("versions"))}   # la 1.8 = la 1.7 + second_rang
     if ligne["protocole"] == "1.7":
@@ -308,10 +356,12 @@ def projeter_ligne(ligne, *, vue_couplee=False):
 
 
 def projeter_manifeste(m, *, vue_couplee=False):
-    """Le manifeste 1.3, 1.4, 1.5, 1.6, 1.7 ou 1.8 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
+    """Le manifeste 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 ou 1.9 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
     `incomplets` couplé (somme)."""
     _exiger(isinstance(m, dict) and m.get("protocole") in VERSIONS_PROJETABLES,
             f"manifeste : protocole {VERSIONS_PROJETABLES} attendu, obtenu {m.get('protocole') if isinstance(m, dict) else m!r}")
+    if m["protocole"] == "1.9":
+        m = {**m, "protocole": "1.8", "versions": _retirer_politique(m.get("versions"))}
     if m["protocole"] == "1.8":
         m = {**m, "protocole": "1.7", "versions": _retirer_second_rang(m.get("versions"))}
     if m["protocole"] == "1.7":

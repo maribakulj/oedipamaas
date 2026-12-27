@@ -142,6 +142,25 @@ sortie_de_figure(Sortie, Figure) :-
 % sortie_sans_id(+Sortie, -Reste) : pour {texte X, genre titre} contre {titre X}, tout est comparé, déclaration comprise
 sortie_sans_id(Sortie, Reste) :- del(document, Sortie, S1), del(couts_ms, S1, Reste).
 
+% sans_champ_du_temoin(+Attendu, +L0, -L) : protocole 1.9, `temoins[].champ` nomme le champ d'entrée d'où vient le texte analysé ("description" ou
+% "texte" ; null pour une contrainte, sans passage). Deux écritures équivalentes d'un même document diffèrent donc là, et là seulement : la valeur est
+% contrôlée (une autre que Attendu est un échec) puis retirée avant la comparaison.
+sans_champ_du_temoin(Attendu, L0, L) :-
+    (   get_dict(codes, L0, Cs0), is_list(Cs0) -> maplist(code_sans_champ(Attendu), Cs0, Cs), L1 = L0.put(codes, Cs) ; L1 = L0 ),
+    (   get_dict(diagnostic, L1, D0), is_dict(D0), get_dict(preuves_avant_interruption, D0, Es0)       % les preuves d'un calcul interrompu
+    ->  maplist(entree_sans_champ(Attendu), Es0, Es), L = L1.put(diagnostic, D0.put(preuves_avant_interruption, Es))
+    ;   L = L1
+    ).
+entree_sans_champ(Attendu, E0, E) :-
+    get_dict(preuves, E0, Ps0), maplist(preuve_sans_champ(Attendu), Ps0, Ps), E = E0.put(preuves, Ps).
+code_sans_champ(Attendu, C0, C) :-
+    get_dict(satisfaction, C0, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_champ(Attendu), Ps0, Ps),
+    C = C0.put(satisfaction, S0.put(preuves, Ps)).
+preuve_sans_champ(Attendu, P0, P) :-
+    get_dict(temoins, P0, Ts0), Ts0 \== [], maplist(temoin_sans_champ(Attendu), Ts0, Ts), P = P0.put(temoins, Ts).
+temoin_sans_champ(Attendu, T0, T) :-
+    get_dict(champ, T0, C), ( C == Attendu -> true ; C == null, get_dict(type_appui, T0, "contrainte") ), del(champ, T0, T).
+
 % cles_ecart(+A, +B, -Cles) : les clés de premier niveau dont les valeurs diffèrent (pour dire où est l'écart)
 cles_ecart(A, B, Cles) :-
     dict_pairs(A, _, PA), dict_pairs(B, _, PB), pairs_keys(PA, KA), pairs_keys(PB, KB), union(KA, KB, Ks),
@@ -500,7 +519,8 @@ test(texte_de_genre_titre_equivaut_a_titre) :-
 
 % R6 : {titre: T, texte: D} équivaut à {titre: T, description: D} (le texte, de genre non titre, est la description : R1).
 % V2 (A1) : {texte: T, genre: "titre", description: D} équivaut aussi à {titre: T, description: D} : le genre `titre` qualifie le champ texte, jamais la
-% lecture de la description ; même graphe (le graphe porte doc(L, Genre)), donc tout est identique hors l'identifiant et les durées, déclaration comprise.
+% lecture de la description ; même graphe (le graphe porte doc(L, Genre)), donc tout est identique hors l'identifiant et les durées, déclaration comprise
+% (depuis la 1.9, hors aussi le nom du champ source de chaque témoin : sans_champ_du_temoin/3).
 docs_titre_description(Docs) :-
     findall(Doc, ( member(L, [fr, en]), titre_seul(L, T), description_exemple(L, D), chaine(L, LS),
                    ( format(string(I), "tgd|~w", [L]), Doc = _{id: I, texte: T, genre: "titre", description: D, langue: LS}
@@ -513,7 +533,8 @@ test(titre_et_texte_equivaut_a_titre_et_description) :-
             ( member(L, [fr, en]),
               format(string(I2), "td|~w", [L]), format(string(I3), "tx|~w", [L]),
               par_id(Sorties, I2, S2), par_id(Sorties, I3, S3),
-              sortie_sans_id(S2, F2), sortie_sans_id(S3, F3), F3 \== F2, cles_ecart(F3, F2, Cles) ),
+              sortie_sans_id(S2, E2), sortie_sans_id(S3, E3),
+              sans_champ_du_temoin("description", E2, F2), sans_champ_du_temoin("texte", E3, F3), F3 \== F2, cles_ecart(F3, F2, Cles) ),
             Ecarts),
     rapporter(Ecarts), assertion(Ecarts == []),
     % cas limite : ces documents ont bien des codes (la description est analysée) et portent la déclaration
@@ -969,7 +990,8 @@ derniere_ligne_json(Out, D) :-
 
 % ------------------------------------------------------------------------------------------------------------------
 % A1 (C4, côté CI) : test DIFFÉRENTIEL, sans empreinte figée. Pour des documents sans titre, plusieurs écritures équivalentes d'après la doc (R1 : le texte d'un
-% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.8.
+% genre autre que titre est la description ; le genre par défaut est `inconnu`) ont la même sortie, aucun champ additif, et le protocole est la 1.9
+% (hors le nom du champ source de chaque témoin, contrôlé variante par variante).
 
 docs_differentiel(Docs) :-
     donnees_ci_descriptions(Ds), findall(T, member(d(fr, T), Ds), TFr), findall(T, member(d(en, T), Ds), TEn),
@@ -985,18 +1007,25 @@ variante_sans_titre(c, Id, L, D, O, _{id: Id, description: D, genre: "inconnu", 
 variante_sans_titre(d, Id, L, D, O, _{id: Id, texte: D, genre: "inconnu", langue: L, options: O}).
 variante_sans_titre(e, Id, L, D, O, _{id: Id, titre: "   ", description: D, langue: L, options: O}).      % un champ titre blanc n'est pas un titre
 
+champ_de_la_variante(a, "description").
+champ_de_la_variante(b, "texte").
+champ_de_la_variante(c, "description").
+champ_de_la_variante(d, "texte").
+champ_de_la_variante(e, "description").
+
 :- begin_tests(sans_titre_differentiel, [condition(chaine_ou_saut(sans_titre_differentiel))]).
 
 test(des_ecritures_equivalentes_sans_titre_ont_la_meme_sortie_sans_champ_additif) :-
     docs_differentiel(Docs), lot(differentiel, Docs, [], Sorties),
     findall(Pb,
             ( member(N, [1, 2, 3, 4]), member(B, [aucun, 5]),
-              format(string(Ia), "diff|~w|a|~w", [N, B]), par_id(Sorties, Ia, Sa), sortie_sans_id(Sa, Fa),
-              member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv),
+              format(string(Ia), "diff|~w|a|~w", [N, B]), par_id(Sorties, Ia, Sa), sortie_sans_id(Sa, Ea), sans_champ_du_temoin("description", Ea, Fa),
+              member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv), champ_de_la_variante(V, Champ),
               (   get_dict(erreur, Sv, E), E \== null -> Pb = erreur(Iv)
               ;   champs_additifs(Sv, Cs), Cs \== [] -> Pb = champ_additif(Iv, Cs)
-              ;   get_dict(protocole, Sv, P), P \== "1.8" -> Pb = protocole(Iv, P)
-              ;   sortie_sans_id(Sv, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
+              ;   get_dict(protocole, Sv, P), P \== "1.9" -> Pb = protocole(Iv, P)
+              ;   sortie_sans_id(Sv, Ev), \+ sans_champ_du_temoin(Champ, Ev, _) -> Pb = champ_du_temoin(Iv, Champ)
+              ;   sortie_sans_id(Sv, Ev), sans_champ_du_temoin(Champ, Ev, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
             Problemes),
     rapporter(Problemes), assertion(Problemes == []).
 
@@ -1016,12 +1045,25 @@ test(le_differentiel_n_est_pas_vide) :-
 % la 1.3 se déduit de la 1.4 en retirant ses champs additifs ; la 1.2 en retirant en plus les champs de la 1.3 (docs/INTEGRATION_NOYAU.md, « Protocole 1.3 ») ;
 % la 1.1 en retirant en plus ceux de la 1.2 (usage par code, appui_lexical par preuve)
 en_version(L14, "1.3", L) :-                % `lecture` est un champ de la 1.5 ; versions.k_rangs, usage.rang et le rang des preuves, de la 1.7 ; versions.second_rang, de la 1.8
-    sans_additifs(L14, L00), del(lecture, L00, L01), sans_champs_1_7(L01, L0), L = L0.put(protocole, "1.3").
+    sans_champs_1_9(L14, L19),              % versions.politique, temoins, type_preuve, sans_lien_lexical (preuve et usage), de la 1.9
+    sans_additifs(L19, L00), del(lecture, L00, L01), sans_champs_1_7(L01, L0), L = L0.put(protocole, "1.3").
 en_version(L14, "1.2", L) :-
     en_version(L14, "1.3", L0), del(complet_diagnostic, L0, L1), del(interruption_diagnostique, L1, L2),
     sur_codes(retirer_1_3, L2, L3), L = L3.put(protocole, "1.2").
 en_version(L14, "1.1", L) :-
     en_version(L14, "1.2", L0), sur_codes(retirer_1_2, L0, L1), L = L1.put(protocole, "1.1").
+
+% sans_champs_1_9(+L0, -L) : la ligne sans ce que la 1.9 ajoute ; chaque champ est exigé présent avant d'être retiré
+sans_champs_1_9(L0, L) :-
+    get_dict(versions, L0, V0), get_dict(politique, V0, _), del(politique, V0, V),
+    sur_codes(sans_temoins_1_9, L0.put(versions, V), L).
+sans_temoins_1_9(C0, C) :-
+    get_dict(usage, C0, U0), get_dict(sans_lien_lexical, U0, _), del(sans_lien_lexical, U0, U),
+    get_dict(satisfaction, C0, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_temoins_1_9, Ps0, Ps),
+    C = C0.put(usage, U).put(satisfaction, S0.put(preuves, Ps)).
+preuve_sans_temoins_1_9(P0, P) :-
+    get_dict(temoins, P0, _), get_dict(type_preuve, P0, _), get_dict(sans_lien_lexical, P0, _),
+    del(temoins, P0, P1), del(type_preuve, P1, P2), del(sans_lien_lexical, P2, P).
 
 % sans_champs_1_7(+L0, -L) : la ligne sans ce que la 1.7 et la 1.8 ajoutent (le rang vaut 1 ici : ces K ne publient aucun second rang)
 sans_champs_1_7(L0, L) :-
@@ -1072,10 +1114,10 @@ mentionne(Es, Champ) :- member(erreur(Champ, _), Es), !.
 
 :- begin_tests(protocole_1_4, [condition(chaine_ou_saut(protocole_1_4))]).
 
-% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.8 (version écrite depuis les deux modes)
-test(toute_ligne_porte_le_protocole_1_8) :-
+% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.9 (version écrite depuis la politique et les témoins)
+test(toute_ligne_porte_le_protocole_1_9) :-
     lot_declaration(S1), lot_equivalence(S2), docs_differentiel(_), append(S1, S2, Toutes),
-    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.8", get_dict(document, S, Id) ), Pbs),
+    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.9", get_dict(document, S, Id) ), Pbs),
     rapporter(Pbs), assertion(Pbs == []),
     assertion(Toutes \== []).
 
