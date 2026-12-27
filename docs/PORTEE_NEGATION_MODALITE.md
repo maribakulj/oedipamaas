@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.12, 26/12, projet ; I et III implémentés sur branche, en revue)
+# La portée de la négation et de la modalité (spécification 0.13, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -154,6 +154,12 @@ suivra, comme à l'étape A.
   ni `cop` propre** (0.12). Un `conj` qui a son propre sujet ou sa propre copule est une proposition coordonnée
   (« …, son compagnon est saint Michel », « and the woman is Saint Margaret ») : il n'appartient pas au groupe, I-b ne
   le touche pas, et il est lu comme un prédicat à part, avec son propre sujet, selon I-a, I-b ou la lecture actuelle.
+  Un `conj` qui a sa propre copule mais pas de sujet partage celui de P (« is not Saint George and is not Saint
+  Michael », « n'est pas saint Georges mais est saint Michel ») : il est lu de même comme un prédicat à part, avec le
+  sujet de P (0.13). Un membre du groupe qui porte sa propre négation (« saint Georges, pas saint Michel ») ne reçoit
+  aucune coréférence, ni de I-a ni de la règle existante de l'apposition, et ses entités sont `non_affirme` (0.13).
+  Limites déclarées : un sujet pronominal à complément (« Aucun des personnages ») et une négation analysée en `cc`
+  hors de la classe `negation_cc` ne sont pas couverts.
   Un conjoint qui porte lui-même un mot de négation de I-b (« but not Saint Michael either ») est nié comme le groupe,
   même s'il est introduit par un mot de `correction`. La coréférence ne vise jamais
   qu'un seul groupe. Elle n'est pas émise si le sujet est pluriel ou coordonné, ni si plusieurs groupes affirmés sont
@@ -324,6 +330,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.13 (27/12) : prédicat coordonné sans sujet propre lu avec le sujet de P ; membre du groupe nié sans coréférence ; limites déclarées.
 - 0.12 (27/12, revue du code) : une proposition coordonnée (avec son sujet ou sa copule) n'est pas un conjoint de l'attribut ; conjoint nié après « mais » nié ; sujet à déterminant négatif sans coréférence ; III étendu aux conjoints du sujet ; classes `partitif` et `auxiliaire_du_temps`.
 - 0.11 (27/12) : la particule intérieure exige deux jetons de nom propre (« le saint derrière Georges » sans coréférence).
 - 0.10 (27/12) : `case` intérieur au nom propre (« Antoine de Padoue ») sans effet ; « but Saint Michael » : échec connu aux deux niveaux, assertions et codes.
