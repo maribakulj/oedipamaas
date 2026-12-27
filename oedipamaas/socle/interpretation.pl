@@ -670,11 +670,15 @@ sujet_du_groupe(Ts, Groupes, G, Su) :-
 sujet_propre(Ts, G, Su) :- jeton_du_groupe(Ts, G, T), dependant(Ts, T, nsubj, Su).
 
 sujet_partage(Ts, Groupes, G, Su) :-
+    groupe_partageur(Ts, Groupes, G, P),
+    sujet_du_groupe(Ts, Groupes, P, Su).
+
+% le groupe auquel un groupe en conj, qui a sa propre copule, est coordonné
+groupe_partageur(Ts, Groupes, G, P) :-
     G = g(S, IP, _),
     jeton(Ts, S, IP, t(_, _, _, _, _, _, H, R, _, _)), rel_de_base(R, conj),
     copule_du_groupe(Ts, G, _),
-    member(P, Groupes), P = g(S, _, Is), memberchk(H, Is),
-    sujet_du_groupe(Ts, Groupes, P, Su).
+    member(P, Groupes), P = g(S, _, Is), memberchk(H, Is).
 
 copule_du_groupe(Ts, G, C) :-
     G = g(S, IP, _),
@@ -779,13 +783,15 @@ jetons_du_groupe_de(Groupes, t(S, I, _, _, _, _, _, _, _, _), Ks) :-
     findall(S-J, ( member(g(S, _, Is), Groupes), memberchk(I, Is), member(J, Is) ), Ks0),
     (   Ks0 == [] -> Ks = [S-I] ; sort(Ks0, Ks) ).
 
-% la règle existante de la copule est écartée : le prédicat est dans le domaine d'une identité niée, ou un jeton de son groupe (le
-% prédicat seul s'il n'est dans aucun groupe) marque un lieu
+% la règle existante de la copule est écartée : le prédicat est dans le domaine d'une identité niée, un jeton de son groupe (le
+% prédicat seul s'il n'est dans aucun groupe) marque un lieu, ou plusieurs groupes affirmés sont coordonnés avec le sien
 copule_ecartee(Ts, Ents, P) :-
-    identites_lues(id(_, Domaine, _, _, _, _)),
+    identites_lues(id(Attributs, Domaine, _, _, _, _)),
     cle(P, K),
     (   memberchk(K, Domaine) -> true
-    ;   groupes_de_designation(Ts, Ents, Groupes), jetons_du_groupe_de(Groupes, P, Ks), marque_un_lieu(Ts, Ks) ).
+    ;   groupes_de_designation(Ts, Ents, Groupes),
+        (   jetons_du_groupe_de(Groupes, P, Ks), marque_un_lieu(Ts, Ks) -> true
+        ;   plusieurs_groupes_affirmes(Ts, Groupes, Attributs, Domaine, K) ) ).
 
 % I-b : l'assertion est une entité, un nom ou une propriété d'une entité d'un groupe nié, de ses autres conjoints ou d'un conjoint nié
 dans_une_identite_niee(Ents, Fs, A) :-
@@ -820,7 +826,7 @@ coref_d_identite(Ts, Ents, E1, E2) :-
     (   Nie == false
     ->  \+ memberchk(S-IP, Domaine),                                               % I-a, condition 6
         affirmative_simple(Ts, G),                                                  % conditions 1 et 2
-        \+ autre_groupe_coordonne(Ts, Groupes, Attributs, G),
+        \+ autre_groupe_au_meme_predicat(Attributs, G),
         Cible = Is
     ;   Corriges = [S-IX], jeton(Ts, S, IX, X),                                     % le conjoint corrigé, s'il est seul
         once(( member(g(S, _, IsX), Groupes), memberchk(IX, IsX) )),                  % et s'il est un groupe de désignation
@@ -828,6 +834,7 @@ coref_d_identite(Ts, Ents, E1, E2) :-
         jetons_du_groupe_de(Groupes, X, Ks), findall(J, member(S-J, Ks), Cible),
         \+ marque_un_lieu(Ts, Ks)                                                  % 0.9 : le conjoint corrigé aussi
     ),
+    \+ plusieurs_groupes_affirmes(Ts, Groupes, Attributs, Domaine, S-IP),          % la coréférence ne vise qu'un seul groupe
     ni_modal_ni_dependant(Ts, G),                                                   % condition 3
     \+ interrogative(Ts, S),                                                        % condition 5
     sujet_d_identite(Ts, Ents, Groupes, G, E1),
@@ -858,12 +865,35 @@ mode_non_affirme(T) :- trait(T, 'Mood', M), memberchk(M, ['Cnd', 'Sub']), !.
 
 interrogative(Ts, S) :- member(t(S, _, '?', _, _, _, _, _, _, _), Ts), !.
 
-% plusieurs groupes affirmés coordonnés (ou partageant le même P) : aucune coréférence
-autre_groupe_coordonne(Ts, Groupes, Attributs, G) :-
+% plusieurs groupes attributs partagent le même P : aucune coréférence
+autre_groupe_au_meme_predicat(Attributs, G) :-
     G = g(S, IP, _),
-    (   groupe_affirme_coordonne(Ts, Groupes, G) -> true
-    ;   member(attribut(g(S, IP, Is2), _, _), Attributs), g(S, IP, Is2) \== G
-    ).
+    member(attribut(g(S, IP, Is2), _, _), Attributs), g(S, IP, Is2) \== G, !.
+
+% plusieurs groupes affirmés coordonnés : le jeton est dans un groupe attribut, et la coordination de ce groupe (les prédicats qui
+% partagent son sujet, avec leurs conjoints) en compte au moins deux ; aucune coréférence n'est alors émise, ni pour l'un ni pour l'autre
+plusieurs_groupes_affirmes(Ts, Groupes, Attributs, Domaine, S-I) :-
+    member(attribut(G, _, _), Attributs), G = g(S, _, Is), memberchk(I, Is), !,
+    racine_de_coordination(Ts, Groupes, G, R),
+    findall(K, ( member(A, Attributs), A = attribut(H, _, _), racine_de_coordination(Ts, Groupes, H, RH), RH == R,
+                 groupe_affirme(Ts, Groupes, Domaine, A, K) ), Ks0),
+    sort(Ks0, [_, _|_]).
+
+% le groupe qui porte le sujet : le groupe lui-même, ou celui dont il le partage
+racine_de_coordination(Ts, Groupes, G, R) :-
+    (   \+ sujet_propre(Ts, G, _), groupe_partageur(Ts, Groupes, G, P)
+    ->  racine_de_coordination(Ts, Groupes, P, R)
+    ;   R = G ).
+
+% les groupes affirmés d'un attribut : le sien, s'il n'est ni nié ni modal, et ses conjoints nominaux affirmés ; nié, ses seuls conjoints
+% corrigés
+groupe_affirme(Ts, Groupes, Domaine, attribut(G, false, _), K) :-
+    G = g(S, IP, _),
+    (   K = S-IP, \+ memberchk(K, Domaine), ni_modal_ni_dependant(Ts, G),
+        \+ ( jeton_du_groupe(Ts, G, T), modalite_jeton(Ts, T, _) )
+    ;   conjoint_du_groupe(Ts, Groupes, G, X), groupal(Ts, Groupes, X), \+ conjoint_nie(Ts, Groupes, X), cle(X, K) ).
+groupe_affirme(Ts, Groupes, _, attribut(_, true, Corriges), S-I) :-
+    member(S-I, Corriges), jeton(Ts, S, I, X), groupal(Ts, Groupes, X).
 
 % un conjoint groupal du groupe, affirmé : un conjoint nié n'est pas un second groupe affirmé
 groupe_affirme_coordonne(Ts, Groupes, G) :-
