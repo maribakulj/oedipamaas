@@ -8,6 +8,8 @@
       de la classe correction [...] est affirmé, et c'est lui qui reçoit la coréférence ».
     - « Un membre du groupe qui porte sa propre négation [...] ne reçoit aucune coréférence, ni de I-a ni de la règle
       existante de l'apposition, et ses entités sont non_affirme. »
+    - « La coréférence ne vise jamais qu'un seul groupe. Elle n'est pas émise [...] si plusieurs groupes affirmés sont
+      coordonnés » : un prédicat coordonné qui partage le sujet est l'un de ces groupes.
 
     Les limites déclarées par la 0.13 (« Aucun des personnages », négation analysée en cc hors de negation_cc) n'ont
     aucun test : rien ne les fige. En particulier « Saint George, not Saint Michael » (not en cc chez UDPipe) n'est pas
@@ -116,6 +118,25 @@ test(temoin_affirme, [forall(( member(Id-S-N, [cp_seul_fr-personnage-'Michel', c
     affirmes(Fs, Id-O, Es), avec_lien(Fs, Id-O, Ss, Es).
 
 :- end_tests(portee013_predicat_coordonne).
+
+% deux_affirmes(Id, Sujet, Nom1, Nom2) : « is X and is Y », deux groupes affirmés coordonnés sur un même sujet
+deux_affirmes(cp_deux_fr, personnage, 'Georges', 'Michel').
+deux_affirmes(cp_deux_en, figure,     'George',  'Michael').
+
+:- begin_tests(portee013_groupes_affirmes_coordonnes, [setup(installer), cleanup(ranger)]).
+
+% positif : sans négation, le sujet et les deux groupes restent affirmés
+test(deux_affirmes_affirmes, [forall(( deux_affirmes(Id, S, N1, N2), option_i(O) ))]) :-
+    lire(O, Id, Fs), entites_du_mot(Fs, Id, S, Ss), entites_du_mot(Fs, Id, N1, E1), entites_du_mot(Fs, Id, N2, E2),
+    affirmes(Fs, Id-O, Ss), affirmes(Fs, Id-O, E1), affirmes(Fs, Id-O, E2).
+% négatif : aucune coréférence, ni du sujet vers l'un ou l'autre groupe, ni entre les deux groupes
+test(deux_affirmes_sans_coreference, [forall(( deux_affirmes(Id, S, N1, N2), option_i(O) ))]) :-
+    lire(O, Id, Fs), entites_du_mot(Fs, Id, S, Ss), entites_du_mot(Fs, Id, N1, E1), entites_du_mot(Fs, Id, N2, E2),
+    sans_lien(Fs, Id-O-premier, Ss, E1), sans_lien(Fs, Id-O-second, Ss, E2), sans_lien(Fs, Id-O-entre, E1, E2).
+% limite : un seul groupe affirmé (l'autre nié, ou pas d'autre) garde sa coréférence : corrige_coreferent et
+% temoin_affirme ci-dessus.
+
+:- end_tests(portee013_groupes_affirmes_coordonnes).
 
 % =====================================================================================================================
 % 2. Le membre du groupe qui porte sa propre négation : « saint Georges, pas saint Michel »
@@ -252,6 +273,30 @@ verifier_cp(C) :-
              ;   affirmes(Fs, C-T-O-second, E2),
                  ( Ss == [] -> true ; avec_lien(Fs, C-T-O-second, Ss, E2) ) ) )).
 
+% -- 3 a bis. deux prédicats affirmés, un seul sujet (« est X et est Y ») : aucune coréférence
+tirer_ca(ca(La, Su, Fo1, Fo2, T1-N1, T2-N2)) :-
+    random_member(La, [fr, en]), findall(S, sujet(La, S), Ss), random_member(Su, Ss),
+    forme(La, Fo1), forme(La, Fo2), paire(La, T1, N1, T2, N2).
+
+phrase_ca(ca(La, Su, Fo1, Fo2, S1, S2), Ws) :-
+    ( Fo1 == passif -> RS = 'nsubj:pass' ; RS = nsubj ),
+    jetons_sujet(La, Su, La, RS, Sj),
+    coordonnant(La, nie, F, L), Lien = [j(cc, F, L, 'CCONJ', p2, cc)],
+    predicat(La, 1, Fo1, affirme, S1, racine-root, [], P1),
+    predicat(La, 2, Fo2, affirme, S2, p1-conj, Lien, P2),
+    append([Sj, P1, P2, [j(pt, '.', '.', 'PUNCT', p1, punct)]], Js), numeroter(Js, Ws).
+
+verifier_ca(C) :-
+    C = ca(La, Su, _, _, _-N1, _-N2),
+    phrase_ca(C, Ws), texte_de(Ws, T),
+    forall(option_i(O),
+           ( options_de_nom(O, Os), lire_w(Os, La, Ws, T, Fs),
+             es_de(Fs, T, N1, E1), es_de(Fs, T, N2, E2),
+             ( Su = nom(_, S) -> es_de(Fs, T, S, Ss), affirmes(Fs, C-T-O-sujet, Ss) ; Ss = [] ),
+             affirmes(Fs, C-T-O-premier, E1), affirmes(Fs, C-T-O-second, E2),
+             sans_lien(Fs, C-T-O-premier, Ss, E1), sans_lien(Fs, C-T-O-second, Ss, E2),
+             sans_lien(Fs, C-T-O-entre, E1, E2) )).
+
 % -- 3 b. un membre du groupe, avec ou sans sa propre négation
 %    fr : « Ce personnage est saint X [,] [et] pas|jamais saint Y » (conj, advmod) ; en : « and not », « never »
 %    (« , not » est un cc chez UDPipe : limite déclarée, non tirée) ; adv = aucun : témoin, apposition sans négation
@@ -309,6 +354,9 @@ graine(variable, G) :- graine_variable(G).
 test(predicats_coordonnes, [forall(graine(Nom, G))]) :-
     format(user_error, "générateur 0.13, prédicats : graine ~w = ~w~n", [Nom, G]),
     set_random(seed(G)), forall(between(1, 150, _), ( tirer_cp(C), verifier_cp(C) )).
+test(predicats_affirmes, [forall(graine(Nom, G))]) :-
+    format(user_error, "générateur 0.13, prédicats affirmés : graine ~w = ~w~n", [Nom, G]),
+    set_random(seed(G)), forall(between(1, 150, _), ( tirer_ca(C), verifier_ca(C) )).
 test(membres_nies, [forall(graine(_, G))]) :-
     set_random(seed(G)), forall(between(1, 150, _), ( tirer_mb(C), verifier_mb(C) )).
 test(tirages_non_vides, [forall(graine(_, G))]) :-
@@ -317,6 +365,9 @@ test(tirages_non_vides, [forall(graine(_, G))]) :-
             L0), sort(L0, L),
     forall(( member(La1, [fr, en]), member(S1, [nie, corrige]), member(P1, [nom, pronom]) ),
            assertion(memberchk(La1-S1-P1, L))),
+    findall(La4-P4, ( between(1, 150, _), tirer_ca(ca(La4, Su4, _, _, _, _)),
+                      ( Su4 == pronom -> P4 = pronom ; P4 = nom ) ), A0), sort(A0, As),
+    assertion(As == [en-nom, en-pronom, fr-nom, fr-pronom]),
     findall(La2-A, ( between(1, 150, _), tirer_mb(mb(La2, _, _, _, A, _, _)) ), M0), sort(M0, M),
     forall(( member(La3, [fr, en]), member(A3, [pas, jamais, aucun]) ), assertion(memberchk(La3-A3, M))).
 
