@@ -392,3 +392,11 @@ décision.
   le fait qu'une preuve de branche refusée retire le code entier : c'est un risque structurel relevé par la revue.
 - **Tests hors lot.** Les trois tests qui échouent par l'analyseur (§ 14) sont marqués `fixme`, avec leur raison. Ils
   s'exécutent et restent signalés, sans être désactivés.
+
+## 16. Signature des familles (orchestrateur, 27/12, après la fusion de main)
+
+`signature_famille.pl`, venu de main (protocole 1.9), lève une erreur sur `relationnelle/4`. Option (a) retenue : la
+signature garde le constructeur et ses atomes, avec des mots abstraits comme pour les autres atomes. Une approbation
+ne vaut alors que pour son schéma, branche comprise (I-4). La branche ne certifiant jamais (D-R2), cette approbation ne
+peut pas ouvrir de certification par elle. L'option (b), qui rendrait non approuvable toute requête à branche, bloquerait
+à tort le chemin par les clés de 386 requêtes.
