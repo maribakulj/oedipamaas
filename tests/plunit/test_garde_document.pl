@@ -12,6 +12,16 @@
     Le document reste présent dans la sortie (code de sortie 1, compté au manifeste) ; le lot continue ; le chemin historique passe par
     la même garde.
 
+    AMENDEMENT 2 (il précise S2, et l'attendu de ligne_d_erreur_conforme_a_la_spec/3 le suit) :
+      - S2.2 : « La ligne de remplacement de la garde suit la convention des autres `erreur_interne` : `versions.langues` rempli comme
+        pour le document, et `declarations` présent si le document a un titre (calculé sous sa propre garde ; si ce calcul échoue,
+        absent et le message le dit). » « Comme pour le document » : {texte: L, requete: L}, L la langue du document, sur le chemin du
+        noyau. Les déclarations sont celles de docs/INTEGRATION_NOYAU.md (protocole 1.4, « Déclaration de titre » : le champ `titre`,
+        sinon le `texte` de genre titre ; `titre_texte` quand les deux existent et diffèrent ; espaces de bord retirés) ; la baseline
+        historique ne porte ni langues ni déclarations (même section) ; une erreur d'entrée n'a pas de document.
+      - S2.3 : « Le message de la garde est reproductible à l'octet : aucune variable libre nommée par son adresse (copie du terme
+        puis numérotation des variables avant l'écriture). »
+
     FAUTES INJECTÉES, de l'extérieur, par wrap_predicate/4 (library(prolog_wrap)) sur `oedipamaas:une_ligne/5`, `preparer/5` et sur les
     prédicats que D2 nomme comme hors du `catch` du calcul (`avec_lecture/5`, `avec_declaration/3`, `usages_du_document/4`,
     `valider_ligne/4`). Le code de production n'a aucun crochet. Les documents « sains » sont des documents à titre seul (sans texte de
@@ -46,7 +56,8 @@
            faute/2,           % faute(Numero, Action) : ce que l'enveloppe fait pour l'item de ce numéro
            message_erreur/1,  % les messages de niveau error émis pendant une capture
            capture/0,
-           etat_a_l_appel/3.  % etat_a_l_appel(Numero, DelaiActif, VerificationLimite) : l'état à l'entrée de une_ligne/5
+           etat_a_l_appel/3,  % etat_a_l_appel(Numero, DelaiActif, VerificationLimite) : l'état à l'entrée de une_ligne/5
+           terme_courant/1.   % le terme à variables en cours de levée (générateur de S2.3)
 
 :- multifile user:message_hook/3.
 :- dynamic user:message_hook/3.
@@ -61,7 +72,9 @@ versions_de_reference(Vs) :-
     dossier_garde(D), atom_concat(D, '/../donnees_flux/sortie_reference_texte.jsonl.gz', F),
     setup_call_cleanup(gzopen(F, read, S, [encoding(utf8)]), read_line_to_string(S, L), close(S)),
     atom_json_dict(L, J, []), marqueurs_recit:descripteur_m(Mr), sortie_noyau:politique_du_noyau(Politique),
-    Vs = J.versions.put(marqueurs_recit, Mr).put(k_rangs, "absents").put(second_rang, "sans_objet").put(politique, Politique).
+    % les versions d'un lot, avant tout document : `langues` est nul (il est rempli ligne par ligne)
+    Vs = J.versions.put(marqueurs_recit, Mr).put(k_rangs, "absents").put(second_rang, "sans_objet").put(politique, Politique)
+              .put(langues, null).
 
 % la baseline historique n'a ni noyau, ni K, ni politique, ni marqueurs : la forme de ses versions (versions_du_chemin/3)
 versions_pour(noyau, Vs) :- versions_de_reference(Vs).
@@ -74,14 +87,25 @@ versions_pour(historique, Vs) :-
 ctx(Raisonneur, ctx{base: '', raisonneur: Raisonneur, genre: description, budget: 1000, delai: 30000, diagnostic: false, strict: false,
                     experience: [], figuration: [], k: aucun, preference: historique, preference_desc: aucune}).
 
-% item_sain(+Genre, +Numero, +Id, -Item) : un item dont la ligne s'établit sans base
-item_sain(titre, N, Id, item(N, ok(Doc))) :-
-    oedipamaas:lire_entree(_{id: Id, titre: "Saint Jérôme et le lion", langue: "fr"}, ok(Doc), inconnu).
+% item_sain(+Forme, +Numero, +Id, -Item) : un item dont la ligne s'établit sans base
+item_sain(titre, N, Id, Item) :- item_document(_{titre: "Saint Jérôme et le lion", langue: "fr"}, N, Id, Item).
 item_sain(entree, N, Id, item(N, erreur(Id, texte_absent, texte, Msg))) :-
     format(string(Msg), "ligne ~d : texte absent", [N]).
 
-id_de_l_item(item(_, ok(Doc)), Id) :- Id = Doc.id.
-id_de_l_item(item(_, erreur(Id, _, _, _)), Id).
+% item_document(+Champs, +Numero, +Id, -Item) : l'item d'un document lu par la commande elle-même
+item_document(Champs, N, Id, item(N, ok(Doc))) :- oedipamaas:lire_entree(Champs.put(id, Id), ok(Doc), inconnu).
+
+% formes de documents : Forme, Champs d'entrée, Déclarations attendues (aucune : pas de champ)
+forme(titre_seul,      _{titre: "Saint Georges et le dragon", langue: "fr"}, _{titre: "Saint Georges et le dragon"}).
+forme(titre_anglais,   _{titre: "The Judgement of Paris", langue: "en"}, _{titre: "The Judgement of Paris"}).
+forme(titre_decrit,    _{titre: "La Vierge", description: "Une femme assise tient un enfant.", langue: "fr"}, _{titre: "La Vierge"}).
+forme(titre_avec_bords, _{titre: "  Le Berger \t", langue: "fr"}, _{titre: "Le Berger"}).
+forme(genre_titre,     _{texte: "Vanitas", genre: "titre", langue: "en"}, _{titre: "Vanitas"}).
+forme(titre_et_texte,  _{titre: "Judith", texte: "Judith et Holopherne", genre: "titre", langue: "fr"},
+                       _{titre: "Judith", titre_texte: "Judith et Holopherne"}).
+forme(titre_et_meme_texte, _{titre: "Judith", texte: " Judith ", genre: "titre", langue: "en"}, _{titre: "Judith"}).
+forme(sans_titre,      _{description: "Two men fight with swords.", langue: "en"}, aucune).
+forme(titre_blanc,     _{titre: "   ", description: "Une femme tient une lyre.", langue: "fr"}, aucune).
 
 % la préparation du noyau : sans_description pour un document sans texte de figure, sinon une analyse en échec (jamais d'analyseur)
 prep_factice(Items, noyau(Analyses)) :-
@@ -127,7 +151,8 @@ preparer_etat :-
 
 nettoyer :-
     forall(member(P-Nom, [une_ligne/5-injection_garde, preparer/5-preparation_factice, avec_lecture/5-injection_point,
-                          avec_declaration/3-injection_point, usages_du_document/4-injection_point, valider_ligne/4-injection_point]),
+                          avec_declaration/3-injection_point, usages_du_document/4-injection_point, valider_ligne/4-injection_point,
+                          declaration_de_titre/2-injection_point]),
            ignore(catch(unwrap_predicate(oedipamaas:P, Nom), _, true))),
     retractall(capture), preparer_etat.
 
@@ -154,9 +179,32 @@ conforme(Ligne) :- oedipamaas:atom_json_dict_ecrit(Ligne, J), oedipamaas:valider
 message_attendu_d_une_exception(E, Prefixe) :-
     oedipamaas:message_texte(E, M), string_concat("exception hors du calcul du document : ", M, Prefixe).
 
-% ligne_d_erreur_conforme_a_la_spec(+Raisonneur, +Id, +Recu) : la ligne du document en faute, telle que S2 la prescrit : erreur_interne,
-% champ nul, l'id du document, la ligne de ligne_en_erreur/7 passée par valider_ligne/4, mesures m(erreur), et l'état par document remis
-ligne_d_erreur_conforme_a_la_spec(Raisonneur, Id, r(L, Mes, Delai, Limite)) :-
+% ce que S2.2 attend d'un item : les versions et les déclarations de la ligne de remplacement
+attendu_de_l_item(noyau, item(_, ok(Doc)), Vs0, Vs, Decl) :- !,
+    atom_string(Doc.langue, L), Vs = Vs0.put(langues, _{texte: L, requete: L}),
+    declarations_de_la_spec(Doc, Decl).
+attendu_de_l_item(_, _, Vs, Vs, aucune).
+
+% docs/INTEGRATION_NOYAU.md, « Déclaration de titre » (écrit ici, sans appeler le moteur)
+declarations_de_la_spec(Doc, Decl) :-
+    ( chaine_non_vide(Doc, titre, Titre) -> true ; Titre = aucun ),
+    ( genre_titre(Doc), chaine_non_vide(Doc, texte, Texte) -> true ; Texte = aucun ),
+    (   Titre == aucun, Texte == aucun -> Decl = aucune
+    ;   Titre == aucun -> Decl = _{titre: Texte}
+    ;   ( Texte == aucun ; Texte == Titre ) -> Decl = _{titre: Titre}
+    ;   Decl = _{titre: Titre, titre_texte: Texte}
+    ).
+genre_titre(Doc) :- get_dict(genre, Doc, G), ( G == titre ; G == "titre" ), !.
+chaine_non_vide(Doc, K, V) :- get_dict(K, Doc, V0), split_string(V0, "", " \t\n", [V]), V \== "".
+
+id_de_l_item(item(_, ok(Doc)), Id) :- get_dict(id, Doc, Id).
+id_de_l_item(item(_, erreur(Id, _, _, _)), Id).
+
+% ligne_d_erreur_conforme_a_la_spec(+Raisonneur, +Item, +Recu) : la ligne du document en faute, telle que S2 et S2.2 la prescrivent :
+% erreur_interne, champ nul, l'id du document, la ligne de ligne_en_erreur/7 (avec les langues du document) complétée de ses
+% déclarations et passée par valider_ligne/4, mesures m(erreur), et l'état par document remis
+ligne_d_erreur_conforme_a_la_spec(Raisonneur, Item, r(L, Mes, Delai, Limite)) :-
+    id_de_l_item(Item, Id),
     assertion(Mes == m(erreur)),
     assertion(Delai == false),
     assertion(Limite == aucune),
@@ -166,9 +214,11 @@ ligne_d_erreur_conforme_a_la_spec(Raisonneur, Id, r(L, Mes, Delai, Limite)) :-
     assertion(L.erreur.code == "erreur_interne"),
     assertion(L.erreur.champ == null),
     assertion(conforme(L)),
-    ctx(Raisonneur, Ctx), versions_pour(Raisonneur, Vs),
+    ctx(Raisonneur, Ctx), versions_pour(Raisonneur, Vs0),
+    attendu_de_l_item(Raisonneur, Item, Vs0, Vs, Decl),
     oedipamaas:ligne_en_erreur(Ctx, Vs, Id, erreur_interne, null, L.erreur.message, L0),
-    oedipamaas:valider_ligne(Ctx, Vs, L0, Attendue),
+    ( Decl == aucune -> L1 = L0 ; L1 = L0.put(declarations, Decl) ),
+    oedipamaas:valider_ligne(Ctx, Vs, L1, Attendue),
     assertion(L =@= Attendue).
 
 commence_par(Msg, Prefixe) :- sub_string(Msg, 0, _, _, Prefixe).
@@ -208,7 +258,7 @@ test(exception_ligne_gardee_rend_la_ligne_d_erreur, [setup(preparer_etat), clean
     item_sain(titre, 1, "d1", I), ctx(noyau, Ctx), versions_de_reference(Vs), noyau_des([I], Prep),
     proteger(oedipamaas:ligne_gardee(Prep, Ctx, Vs, I, L-Mes)),
     nb_getval(delai_actif, D), nb_getval(verification_limite, V), nb_setval(delai_actif, false),
-    ligne_d_erreur_conforme_a_la_spec(noyau, "d1", r(L, Mes, D, V)),
+    ligne_d_erreur_conforme_a_la_spec(noyau, I, r(L, Mes, D, V)),
     message_attendu_d_une_exception(E, P), assertion(commence_par(L.erreur.message, P)).
 
 % A2 : une exception pour UN document sur trois : trois lignes, celle-ci erreur_interne avec son id et le début de message prescrit,
@@ -221,7 +271,7 @@ test(exception_pour_un_document_sur_trois, [setup(preparer_etat), cleanup(nettoy
     Recus = [r(L1, _, _, _), Faute, r(L3, _, _, _)],
     assertion(L1 =@= R1), assertion(L3 =@= R3),
     assertion(L1.erreur == null), assertion(L3.erreur.code == "texte_absent"),
-    ligne_d_erreur_conforme_a_la_spec(noyau, "d2", Faute),
+    Items = [_, I2, _], ligne_d_erreur_conforme_a_la_spec(noyau, I2, Faute),
     Faute = r(L2, _, _, _),
     message_attendu_d_une_exception(E, P), assertion(commence_par(L2.erreur.message, P)),
     % jamais silencieux : un message de niveau error
@@ -238,7 +288,7 @@ test(exception_au_premier_au_dernier_et_partout, [setup(preparer_etat), cleanup(
              parcourir_les(noyau, Prep, Items, Recus), assertion(length(Recus, 3)),
              forall(nth1(N, Recus, R),
                     (   memberchk(N, Fautifs)
-                    ->  nth1(N, Items, It), id_de_l_item(It, Id), ligne_d_erreur_conforme_a_la_spec(noyau, Id, R),
+                    ->  nth1(N, Items, It), ligne_d_erreur_conforme_a_la_spec(noyau, It, R),
                         R = r(L, _, _, _), message_attendu_d_une_exception(E, P), assertion(commence_par(L.erreur.message, P))
                     ;   R = r(L, _, _, _), ( L.erreur == null -> true ; assertion(L.erreur.code == "texte_absent") )
                     )) )).
@@ -250,7 +300,7 @@ test(toute_exception_ordinaire_est_gardee, [setup(preparer_etat), cleanup(nettoy
                                                               error(representation_error(max_arity), context(injection/0, x))]))]) :-
     trois_items(Items), noyau_des(Items, Prep), envelopper_une_ligne, poser_faute(1, lever(E)),
     parcourir_les(noyau, Prep, Items, [Faute, _, _]),
-    ligne_d_erreur_conforme_a_la_spec(noyau, "d1", Faute),
+    Items = [I1|_], ligne_d_erreur_conforme_a_la_spec(noyau, I1, Faute),
     Faute = r(L, _, _, _), message_attendu_d_une_exception(E, P), assertion(commence_par(L.erreur.message, P)).
 
 % S2, échec sans exception : même traitement, message prescrit EXACT
@@ -259,7 +309,7 @@ test(echec_sans_exception, [setup(preparer_etat), cleanup(nettoyer)]) :-
     envelopper_une_ligne, poser_faute(2, echouer),
     noyau_des(Items, Prep), parcourir_les(noyau, Prep, Items, [r(L1, _, _, _), Faute, r(L3, _, _, _)]),
     assertion(L1 =@= R1), assertion(L3 =@= R3),
-    ligne_d_erreur_conforme_a_la_spec(noyau, "d2", Faute),
+    Items = [_, I2, _], ligne_d_erreur_conforme_a_la_spec(noyau, I2, Faute),
     Faute = r(L2, _, _, _),
     assertion(L2.erreur.message == "la ligne du document n'a pas pu être établie (échec sans exception)"),
     assertion(message_erreur(_)),
@@ -271,7 +321,7 @@ test(un_item_en_erreur_d_entree_garde_son_id, [setup(preparer_etat), cleanup(net
     I = item(1, erreur(Id, ligne_illisible, '', "ligne 1 : JSON invalide")),
     noyau_des([I], Prep), envelopper_une_ligne, poser_faute(1, Action),
     parcourir_les(noyau, Prep, [I], [Faute]),
-    ligne_d_erreur_conforme_a_la_spec(noyau, Id, Faute).
+    ligne_d_erreur_conforme_a_la_spec(noyau, I, Faute).
 
 % S2 : le chemin historique passe par la même garde
 test(le_chemin_historique_passe_par_la_garde, [setup(preparer_etat), cleanup(nettoyer)]) :-
@@ -279,7 +329,7 @@ test(le_chemin_historique_passe_par_la_garde, [setup(preparer_etat), cleanup(net
     Prep = historique(aucune, [], []),
     envelopper_une_ligne, erreur_injectee(E), poser_faute(1, lever(E)),
     parcourir_les(historique, Prep, Items, [Faute, r(L2, _, _, _)]),
-    ligne_d_erreur_conforme_a_la_spec(historique, "h1", Faute),
+    ligne_d_erreur_conforme_a_la_spec(historique, I1, Faute),
     Faute = r(L1, _, _, _), assertion(L1.raisonneur == "historique-t1t2"),
     assertion(L2.erreur.code == "texte_absent"), assertion(L2.document == "h2").
 
@@ -297,7 +347,7 @@ test(les_interruptions_de_controle_sont_relevees_telles_quelles,
     assertion(Etat == exception(U)),
     findall(R, vu(R), Recus),
     assertion(Recus = [_]),
-    Recus = [Premiere], ligne_d_erreur_conforme_a_la_spec(noyau, "d1", Premiere),
+    Recus = [Premiere], Items = [I1|_], ligne_d_erreur_conforme_a_la_spec(noyau, I1, Premiere),
     assertion(\+ etat_a_l_appel(3, _, _)),
     nombre_de_messages_d_erreur(N1), assertion(N1 =:= 1),
     % ligne_gardee/5 seule : même chose
@@ -320,7 +370,7 @@ test(exception_aux_points_hors_du_calcul, [setup(preparer_etat), cleanup(nettoye
     parcourir_les(noyau, Prep, Items, Recus),
     assertion(\+ faute(point, _)),            % l'injection a bien eu lieu
     Recus = [Faute, r(L2, _, _, _)],
-    ligne_d_erreur_conforme_a_la_spec(noyau, "d1", Faute),
+    ligne_d_erreur_conforme_a_la_spec(noyau, I1, Faute),
     Faute = r(L1, _, _, _), message_attendu_d_une_exception(E, P), assertion(commence_par(L1.erreur.message, P)),
     assertion(L2 =@= R2).
 
@@ -341,6 +391,7 @@ test(le_lot_de_la_commande_continue_code_1, [setup(preparer_etat), cleanup(netto
     atom_json_dict(B2, D2, []),
     assertion(D2.document == "d2"), assertion(D2.erreur.code == "erreur_interne"),
     message_attendu_d_une_exception(E, P), assertion(commence_par(D2.erreur.message, P)),
+    langues_et_declarations(D2, "fr", _{titre: "Saint Georges et le dragon"}),
     assertion(oedipamaas:valider_sortie(D2, [])).
 
 % S2, `lancer(texte(...))` : la même garde ; la ligne est écrite, code 1
@@ -353,6 +404,7 @@ test(le_mode_texte_est_garde, [setup(preparer_etat), cleanup(nettoyer)]) :-
     assertion(Code == 1),
     assertion(D.document == "texte"), assertion(D.erreur.code == "erreur_interne"),
     message_attendu_d_une_exception(E, P), assertion(commence_par(D.erreur.message, P)),
+    langues_et_declarations(D, "fr", aucune),                                        % --texte d'une description : pas de titre
     assertion(oedipamaas:valider_sortie(D, [])),
     oter_les_fautes, poser_faute(1, echouer),
     lancer_texte(CodeE, DE),
@@ -369,6 +421,221 @@ test(lots_tires_graine_variable, [condition(getenv('OEDIPAMAAS_GRAINE_GARDE', _)
     lots_tires(Graine).
 
 :- end_tests(garde_document).
+
+% --- amendement 2 : S2.2 et S2.3 ----------------------------------------------------------------------------------------
+
+:- begin_tests(garde_document_amendement_2, [setup(user:preparer_etat), cleanup(user:nettoyer), timeout(120)]).
+
+% S2.2, positif et limites (titre seul, genre titre, titre et texte, espaces de bord, deux langues) : la ligne de remplacement porte
+% versions.langues et les déclarations du document, pour une exception comme pour un échec sans exception
+test(ligne_de_remplacement_avec_langues_et_declarations,
+     [setup(preparer_etat), cleanup(nettoyer),
+      forall(( member(F, [titre_seul, titre_anglais, titre_decrit, titre_avec_bords, genre_titre, titre_et_texte,
+                          titre_et_meme_texte]),
+               member(A, [lever(un_atome), echouer]) ))]) :-
+    forme(F, Champs, Decl), item_document(Champs, 1, "d1", I),
+    ligne_en_faute(I, A, L),
+    atom_string(Champs.langue, Langue),
+    langues_et_declarations(L, Langue, Decl).
+
+% S2.2, négatif : un document sans titre (ou au titre blanc) a ses langues et AUCUN champ declarations
+test(document_sans_titre_sans_declarations, [setup(preparer_etat), cleanup(nettoyer),
+                                             forall(member(F, [sans_titre, titre_blanc]))]) :-
+    forme(F, Champs, _), item_document(Champs, 1, "d1", I),
+    ligne_en_faute(I, lever(un_atome), L),
+    atom_string(Champs.langue, Langue),
+    langues_et_declarations(L, Langue, aucune).
+
+% S2.2, négatif : une erreur d'entrée n'a pas de document (ni langues ni déclarations) ; la baseline n'en porte pas non plus
+test(erreur_d_entree_et_baseline_sans_langues_ni_declarations, [setup(preparer_etat), cleanup(nettoyer)]) :-
+    item_sain(entree, 1, "e1", I),
+    ligne_en_faute(I, lever(un_atome), L),
+    assertion(L.versions.langues == null), assertion(\+ get_dict(declarations, L, _)),
+    preparer_etat, nettoyer, envelopper_une_ligne, poser_faute(1, lever(un_atome)),
+    item_sain(titre, 1, "h1", IT),
+    parcourir_les(historique, historique(aucune, [], []), [IT], [r(H, _, _, _)]),
+    assertion(H.erreur.code == "erreur_interne"),
+    assertion(H.versions.langues == null), assertion(\+ get_dict(declarations, H, _)),
+    assertion(conforme(H)).
+
+% S2.2, cas limite : « calculé sous sa propre garde ; si ce calcul échoue, absent et le message le dit » : le calcul de la
+% déclaration du document d1 lève ; la ligne est rendue sans declarations, son message le dit, les autres documents sont intacts
+test(le_calcul_de_la_declaration_echoue, [setup(preparer_etat), cleanup(nettoyer),
+                                          forall(member(E, [error(domain_error(injection, calcul), context(injection/0, x)),
+                                                            error(resource_error(memory), context(injection/0, x)),
+                                                            un_atome]))]) :-
+    item_sain(titre, 1, "d1", I1), item_sain(titre, 2, "d2", I2), Items = [I1, I2],
+    sans_faute(Items, [_, R2]), preparer_etat,
+    noyau_des(Items, Prep),
+    wrap_predicate(oedipamaas:declaration_de_titre(Doc, _), injection_point, W, user:titre_en_panne(Doc, E, W)),
+    flag(calculs_en_panne, _, 0),
+    parcourir_les(noyau, Prep, Items, Recus),
+    flag(calculs_en_panne, N, N), assertion(N >= 1),                                % l'injection a bien eu lieu
+    assertion(Recus = [_, _]),
+    Recus = [r(L1, M1, D1, V1), r(L2, _, _, _)],
+    assertion(M1 == m(erreur)), assertion(D1 == false), assertion(V1 == aucune),
+    assertion(L1.erreur.code == "erreur_interne"),
+    assertion(commence_par(L1.erreur.message, "exception hors du calcul du document : ")),
+    assertion(\+ get_dict(declarations, L1, _)),
+    assertion(mentionne_la_declaration(L1.erreur.message)),
+    langues_du_texte(L1, "fr"),
+    assertion(conforme(L1)),
+    assertion(L2 =@= R2).
+
+% S2.2 et S2 : l'arrêt demandé PENDANT le calcul de la déclaration de la ligne de remplacement n'est pas avalé par sa garde
+test(un_arret_pendant_le_calcul_de_la_declaration_est_releve, [setup(preparer_etat), cleanup(nettoyer),
+                                                             forall(member(U, [unwind(injection_de_test), '$aborted']))]) :-
+    item_sain(titre, 1, "d1", I), noyau_des([I], Prep), ctx(noyau, Ctx), versions_de_reference(Vs),
+    envelopper_une_ligne, poser_faute(1, lever(un_atome)),
+    wrap_predicate(oedipamaas:declaration_de_titre(Doc, _), injection_point, W, user:titre_en_panne(Doc, U, W)),
+    flag(calculs_en_panne, _, 0),
+    dans_un_fil(oedipamaas:ligne_gardee(Prep, Ctx, Vs, I, _), Etat),
+    assertion(Etat == exception(U)).
+
+% S2.3 : le message est le même à l'octet sur deux exécutions d'une exception dont le terme contient une variable libre ; la seconde
+% exécution a des piles occupées autrement (les adresses des variables changent). Il nomme encore le terme et garde le début prescrit
+test(message_reproductible_avec_des_variables_libres, [setup(preparer_etat), cleanup(nettoyer),
+                                                       forall(terme_a_variables(Nom, Foncteur, _))]) :-
+    message_de_la_garde(Nom, 0, M1),
+    message_de_la_garde(Nom, 200000, M2),
+    assertion(M1 == M2),
+    assertion(sans_adresse_de_variable(M1)), assertion(sans_adresse_de_variable(M2)),
+    assertion(commence_par(M1, "exception hors du calcul du document : ")),
+    assertion(sub_string(M1, _, _, _, Foncteur)).
+
+% S2.3, négatif : la numérotation ne confond pas des variables distinctes et ne sépare pas une variable partagée
+test(le_partage_des_variables_reste_lisible, [setup(preparer_etat), cleanup(nettoyer)]) :-
+    message_de_la_garde(partage_xxy, 0, XXY), message_de_la_garde(partage_xyy, 0, XYY),
+    message_de_la_garde(partage_xyz, 0, XYZ), message_de_la_garde(partage_xxx, 0, XXX),
+    sort([XXY, XYY, XYZ, XXX], Distincts),
+    assertion(length(Distincts, 4)).
+
+% S2.3, négatif : un terme clos qui RESSEMBLE à des variables (atomes, chaînes) est écrit tel quel
+test(les_atomes_qui_ressemblent_a_des_variables_sont_intacts, [setup(preparer_etat), cleanup(nettoyer)]) :-
+    E = g('_123', "_G4567", '_'),
+    message_de_l_exception(E, 0, M), message_attendu_d_une_exception(E, P), assertion(commence_par(M, P)).
+
+% S2.3 et A2, à l'octet sur la sortie de la commande : deux lancements du même lot écrivent la même ligne d'erreur
+test(la_ligne_ecrite_est_reproductible_a_l_octet, [setup(preparer_etat), cleanup(nettoyer)]) :-
+    envelopper_preparer, envelopper_une_ligne,
+    poser_faute(2, lever(error(type_error(integer, _), _))),
+    lancer_lot(C1, Lignes1, _, _),
+    occuper_les_piles(200000, Garde), lancer_lot(C2, Lignes2, _, _), assertion(length(Garde, 200000)),
+    assertion(C1 == 1), assertion(C2 == 1),
+    Lignes1 = [_, B1|_], Lignes2 = [_, B2|_],
+    assertion(sub_string(B2, _, _, _, "erreur_interne")),
+    assertion(B1 == B2).
+
+% S2.3, propriété générale, graine fixée : termes tirés contenant des variables (partagées ou non)
+test(termes_tires_graine_fixee, [setup(preparer_etat), cleanup(nettoyer)]) :-
+    termes_tires(20261227).
+
+test(termes_tires_graine_variable, [condition(getenv('OEDIPAMAAS_GRAINE_GARDE', _)), setup(preparer_etat), cleanup(nettoyer)]) :-
+    getenv('OEDIPAMAAS_GRAINE_GARDE', A), atom_number(A, Graine),
+    format(user_error, "test_garde_document : graine ~w (OEDIPAMAAS_GRAINE_GARDE=~w la rejoue)~n", [Graine, Graine]),
+    termes_tires(Graine).
+
+:- end_tests(garde_document_amendement_2).
+
+% --- les aides de l'amendement 2 -----------------------------------------------------------------------------------------
+
+% la ligne de remplacement d'un item seul, contrôlée par l'attendu complet de S2 et S2.2
+ligne_en_faute(Item, Action, L) :-
+    preparer_etat, nettoyer, envelopper_une_ligne, Item = item(N, _), poser_faute(N, Action),
+    noyau_des([Item], Prep), parcourir_les(noyau, Prep, [Item], [R]),
+    ligne_d_erreur_conforme_a_la_spec(noyau, Item, R), R = r(L, _, _, _).
+
+langues_du_texte(L, Langue) :-
+    get_dict(versions, L, Vs),
+    ( get_dict(langues, Vs, Lg), is_dict(Lg), get_dict(texte, Lg, T), get_dict(requete, Lg, Q) -> Vu = T-Q ; Vu = non_rempli ),
+    assertion(Vu == Langue-Langue).
+
+langues_et_declarations(L, Langue, Attendues) :-
+    langues_du_texte(L, Langue),
+    ( get_dict(declarations, L, D) -> true ; D = aucune ),
+    paires(D, Vu), paires(Attendues, Attendu),                 % une ligne relue du JSON n'a pas la même étiquette de dictionnaire
+    assertion(Vu == Attendu).
+paires(D, Ps) :- ( is_dict(D) -> dict_pairs(D, _, Ps) ; Ps = D ).
+
+% « le message le dit » : il parle de la déclaration (déclaration, declarations…)
+mentionne_la_declaration(M) :- string_lower(M, B), sub_string(B, _, _, _, "claration"), !.
+
+titre_en_panne(Doc, E, W) :-
+    ( get_dict(id, Doc, "d1") -> flag(calculs_en_panne, N, N + 1), throw(E) ; call(W) ).
+
+% les termes à variables libres : Nom, foncteur attendu dans le message, terme (variables neuves à chaque appel)
+terme_a_variables(erreur_de_type, "type_error", error(type_error(integer, a), _)).
+terme_a_variables(erreur_sans_formel, "error", error(_, context(injection/0, _))).
+terme_a_variables(existence, "existence_error", error(existence_error(procedure, injection:absente/2), context(injection:appelant/1, _))).
+terme_a_variables(ressource, "resource_error", error(resource_error(memory), _)).
+terme_a_variables(terme_quelconque, "terme", terme(_, [_|_], "chaine", 'Atome')).
+terme_a_variables(partage_xxy, "p", p(X, X, _)).
+terme_a_variables(partage_xyy, "p", p(_, Y, Y)).
+terme_a_variables(partage_xyz, "p", p(_, _, _)).
+terme_a_variables(partage_xxx, "p", p(Z, Z, Z)).
+% une variable à attribut est une variable libre
+terme_a_variables(avec_contrainte, "gelee", gelee(X)) :- freeze(X, true).
+terme_a_variables(avec_attribut, "attribuee", attribuee(X, X, _)) :- put_attr(X, injection_de_test, valeur).
+
+% des piles occupées de N cellules de liste : les variables créées ensuite sont ailleurs
+occuper_les_piles(0, []) :- !.
+occuper_les_piles(N, L) :- numlist(1, N, L).
+
+message_de_la_garde(Nom, Occupation, M) :-
+    once(terme_a_variables(Nom, _, _)),
+    message_de(Occupation, ( once(terme_a_variables(Nom, _, E)), throw(E) ), M).
+message_de_l_exception(E, Occupation, M) :- message_de(Occupation, throw(E), M).
+
+% message_de(+Occupation, +Lanceur, -Message) : le message de la ligne de ligne_gardee/5 quand Lanceur lève dans une_ligne/5 ; le terme
+% est construit au moment de la levée, au-dessus des piles occupées
+:- meta_predicate message_de(+, 0, -).
+message_de(Occupation, Lanceur, M) :-
+    nettoyer,
+    occuper_les_piles(Occupation, Garde),
+    item_sain(titre, 1, "d1", I), ctx(noyau, Ctx), versions_de_reference(Vs), noyau_des([I], Prep),
+    wrap_predicate(oedipamaas:une_ligne(_, _, _, _, _), injection_garde, _, user:Lanceur),
+    avec_capture(oedipamaas:ligne_gardee(Prep, Ctx, Vs, I, L-_)),
+    assertion(length(Garde, Occupation)),
+    assertion(L.erreur.code == "erreur_interne"),
+    M = L.erreur.message.
+
+% une variable nommée par son adresse s'écrit « _ » suivi de chiffres, ou « _G », « _L » et des chiffres
+sans_adresse_de_variable(M) :-
+    string_codes(M, Cs), \+ adresse(Cs).
+adresse(Cs) :- append(_, [0'_|R], Cs), ( R = [C|_] ; R = [0'G, C|_] ; R = [0'L, C|_] ), code_type(C, digit), !.
+
+% --- le générateur de termes à variables ---------------------------------------------------------------------------------
+
+termes_tires(Graine) :-
+    set_random(seed(Graine)),
+    forall(between(1, 40, K), un_terme_tire(Graine, K)).
+
+% le terme est tiré une fois, gardé comme clause (chaque levée en prend une copie aux variables neuves)
+un_terme_tire(Graine, K) :-
+    terme_tire(3, [_, _, _], T0),
+    term_variables(T0, V0), ( V0 == [] -> T = v(_, T0) ; T = T0 ),
+    retractall(terme_courant(_)), assertz(terme_courant(T)),
+    message_de(0, ( terme_courant(E1), throw(E1) ), M1),
+    message_de(150000, ( terme_courant(E2), throw(E2) ), M2),
+    (   M1 == M2, sans_adresse_de_variable(M1) -> true
+    ;   format(user_error, "terme en échec : graine ~w, cas ~w : ~q~n  ~s~n  ~s~n", [Graine, K, T, M1, M2]), fail
+    ).
+
+terme_tire(P, Vars, T) :-
+    (   P =:= 0 -> feuille(Vars, T)
+    ;   random_between(1, 6, K),
+        (   K =< 2 -> feuille(Vars, T)
+        ;   P1 is P - 1,
+            (   K =:= 3 -> terme_tire(P1, Vars, A), terme_tire(P1, Vars, B), T = [A|B]
+            ;   K =:= 4 -> terme_tire(P1, Vars, A), T = error(A, _)
+            ;   random_member(F, [f, type_error, context, 'Foncteur']), random_between(1, 3, N),
+                length(As, N), maplist(terme_tire(P1, Vars), As), T =.. [F|As]
+            )
+        )
+    ).
+feuille(Vars, T) :-
+    random_between(1, 6, K),
+    ( K =< 2 -> random_member(T, Vars) ; K =:= 3 -> T = _ ; random_member(T, [a, 17, "texte é", [], 'Atome blanc']) ).
 
 % --- les points de D2 ----------------------------------------------------------------------------------------------------
 
@@ -435,8 +702,15 @@ action_tiree(A) :-
 lot_tire(Items, Actions) :-
     random_between(1, 7, N),
     findall(I, between(1, N, I), Ns),
-    maplist([I, It, A]>>( random_member(G, [titre, entree]), format(string(Id), "doc-~d", [I]), item_sain(G, I, Id, It), action_tiree(A) ),
-            Ns, Items, Actions).
+    maplist(document_tire, Ns, Items, Actions).
+
+% une erreur d'entrée, ou un document d'une forme tirée (titre, genre titre, description sans titre, deux langues)
+document_tire(I, Item, Action) :-
+    format(string(Id), "doc-~d", [I]),
+    findall(F, forme(F, _, _), Formes),
+    random_member(G, [entree|Formes]),
+    ( G == entree -> item_sain(entree, I, Id, Item) ; forme(G, Champs, _), item_document(Champs, I, Id, Item) ),
+    action_tiree(Action).
 
 lots_tires(Graine) :-
     set_random(seed(Graine)),
@@ -459,8 +733,8 @@ verifier_lot(Items, Actions, Refs, Recus) :-
 
 verifier_document(_, aucune, Ref, r(L, _, _, _)) :- L =@= Ref.
 verifier_document(It, lever(E), _, R) :-
-    id_de_l_item(It, Id), ligne_d_erreur_conforme_a_la_spec(noyau, Id, R),
+    ligne_d_erreur_conforme_a_la_spec(noyau, It, R),
     R = r(L, _, _, _), message_attendu_d_une_exception(E, P), commence_par(L.erreur.message, P).
 verifier_document(It, echouer, _, R) :-
-    id_de_l_item(It, Id), ligne_d_erreur_conforme_a_la_spec(noyau, Id, R),
+    ligne_d_erreur_conforme_a_la_spec(noyau, It, R),
     R = r(L, _, _, _), L.erreur.message == "la ligne du document n'a pas pu être établie (échec sans exception)".
