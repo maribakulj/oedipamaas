@@ -400,3 +400,17 @@ signature garde le constructeur et ses atomes, avec des mots abstraits comme pou
 ne vaut alors que pour son schéma, branche comprise (I-4). La branche ne certifiant jamais (D-R2), cette approbation ne
 peut pas ouvrir de certification par elle. L'option (b), qui rendrait non approuvable toute requête à branche, bloquerait
 à tort le chemin par les clés de 386 requêtes.
+
+### 16.1 Branche et partition des mots (C6), décision de l'orchestrateur du 27/12, après la fusion de la PR 157
+
+La partition C6 des mots porte sur **tous** les emplacements de mot d'une requête, branche comprise. Cela vaut pour les
+atomes de `relationnelle/4` et pour les mots de son en-tête `r(Nombre, Tete, Tetes, Ks)` : `Tete`, les éléments de
+`Tetes` et ceux de `Ks`. Deux emplacements qui portent le même mot reçoivent le même mot abstrait, que l'un soit dans la
+branche et l'autre au dehors, comme `Ks` partagé avec l'atome `nom` du disjoint. Les listes `Tetes` et `Ks` se comparent
+comme des ensembles. Les marques du génitif et le mot de relation restent écrits, comme les autres mots fonctionnels
+de C6. C'est l'écriture B du rapport de fusion. L'écriture A, avec un en-tête abstrait hors partition, et l'écriture C,
+avec toute la branche hors partition, sont écartées : elles cassent la règle commune de C6 pour une seule construction.
+
+Le renommage d'un contrôle d'invariance, qui remplace les mots en gardant la partition, doit donc descendre dans
+`relationnelle/4`. Un renommage qui s'arrête à la branche rompt le partage de `Ks` avec l'en-tête, et un tel contrôle
+ne prouve rien sur une requête à branche.
