@@ -271,6 +271,8 @@ test(abandon_sans_autre_faute) :-
 
 % S2.1 : « le pilote garde aussi la construction de ligne_abandonnee/5 (dont avec_declaration/3) : une exception là donne une ligne
 % erreur_interne du document, jamais la perte du lot »
+% La faute de `declaration` peut être absorbée par la garde propre à la déclaration : ce test ne prouve pas à lui seul la garde de la
+% construction entière, prouvée par le suivant.
 test(abandon_et_faute_dans_le_pilote, [forall(member(Id, ["t3", "t1", "t6"]))]) :-
     docs(titres, Docs), F = [faute(fils, Id, lever), faute(declaration, Id, lever)],
     lancer(Docs, parallele(2), F, R), lot_complet(abandon_et_faute, Docs, 1, R),
@@ -282,6 +284,26 @@ test(abandon_et_faute_dans_le_pilote, [forall(member(Id, ["t3", "t1", "t6"]))]) 
         forall(( member(A, L0), \+ get_dict(document, A, Id) ), inchangee(A, Ls) ),
         % pour un document à titre, la construction de la ligne abandonnée passe par la déclaration : la faute a agi dans le pilote
         ( memberchk(Id, ["t1", "t3"]) -> assertion(memberchk(injecte(declaration, Id, Pilote), Injections)) ; true )
+    ;   assertion(presente(Id, Ls))
+    ).
+
+% S2.1 (point K1 de la revue de contrôle) : la faute est propre au document, perd ses fils et fait aussi lever, ou échouer, la
+% validation de sa ligne abandonnée dans le pilote : ligne erreur_interne du document, lot complet, code 1. La faute de `validation`
+% n'agit qu'une fois par processus : les fils sont tués avant de coder, elle agit dans le pilote, et la ligne de remplacement passe.
+% Hors propriété : une faute qui casse aussi la ligne de remplacement (perte visible, code 2). Cas limites : premier document (t1),
+% dernier (t6, sans titre), document du milieu (t3, à titre).
+test(abandon_et_validation_dans_le_pilote,
+     [forall(( member(Id, ["t3", "t1", "t6"]), member(Action, [lever, echouer]) ))]) :-
+    docs(titres, Docs), F = [faute(fils, Id, lever), faute(validation, Id, Action)],
+    lancer(Docs, parallele(2), F, R), lot_complet(abandon_et_validation-Id-Action, Docs, 1, R),
+    R = r(_, _, Ls, Injections, Pilote, _),
+    assertion(memberchk(injecte(fils, Id, _), Injections)),
+    assertion(memberchk(injecte(validation, Id, Pilote), Injections)),
+    (   ligne_de(Ls, Id, _)
+    ->  ligne_en_faute(Docs, Ls, Id, Action),
+        declarations_attendues(Docs, Ls, Id),
+        lancer(Docs, serie, [], r(_, _, L0, _, _, _)),
+        forall(( member(A, L0), \+ get_dict(document, A, Id) ), inchangee(A, Ls))
     ;   assertion(presente(Id, Ls))
     ).
 
