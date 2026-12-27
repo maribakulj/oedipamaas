@@ -578,7 +578,7 @@ tete_admise(C, r(Nb, _, _, Ks), E, Cl) :-
 
 % § 14 (D-1, option (a)) : l'hypothèse relationnelle se traite comme la prémisse de nom(v(p), Ks), lue dans la langue de la
 % requête : une négation certaine de Ks (D24 : chaque clé touchée) sur la classe de p retire à la branche tout appui positif
-% (aucun appui négatif n'est ajouté : N1) ; une négation possible ajoute negation_autre_designation (hyps_de_branches/4)
+% (aucun appui négatif n'est ajouté : N1) ; une négation possible ajoute negation_autre_designation (hyps_des_notations/3)
 notation_niee_certaine(C, Cl, Ks) :- C = ctx(_, _, _, LQ, _), nie_liste(C, LQ, Cl, Ks, certaine).
 
 % § 14, B-2 : le test est celui des ressources (mot_non_subsectif/3 : minuscules, préfixe « ex- »), sur le mot de toute
