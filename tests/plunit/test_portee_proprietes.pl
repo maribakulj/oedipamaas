@@ -12,7 +12,7 @@
        attendus sont calculés des paramètres de la phrase, d'après les règles de la spécification.
     3. Non-régression : sans les options, les assertions sont celles de main (donnees_portee/lecture_sans_option.pl,
        calculées avec le lecteur de main 4149b221).
-    4. Le contenu exact des cinq classes ajoutées au lexique.
+    4. Le contenu exact des sept classes ajoutées au lexique (1.3 à 1.5).
 
     K minuscule (aide_portee) pour la partie III ; aucune base, aucun analyseur.  */
 :- use_module(aide_portee).
@@ -47,6 +47,16 @@ ic(seulfin_fr, personnage).   ic(onlyfin_en, figure).
 ic(mais_fr, personnage).      ic(mais_en, figure).
 ic(puis_fr, personnage).      ic(puis_en, figure).
 ic(second2_fr, saint).        ic(second2_en, saint).
+% 0.12 : le sujet d'une proposition au groupe attribut nié (les deux sujets quand les deux propositions sont niées)
+ic(coord_virg_fr, personnage).   ic(coord_et_fr, personnage).    ic(coord_mais_fr, personnage).
+ic(coord_marg_fr, personnage).   ic(coord_neg2_fr, personnage).  ic(coord_neg2_fr, compagnon).
+ic(coord_et2_en, figure).        ic(coord_mais_en, figure).      ic(coord_neg2_en, figure).
+ic(coord_neg2_en, woman).        ic(coord_cop_fr, personnage).   ic(coord_cop_en, figure).
+ic(coord_cop2_fr, personnage).   ic(virg3_en, figure).           ic(virg4_en, figure).
+ic(either_en, figure).           ic(either2_en, figure).         ic(nonplus_fr, personnage).
+ic(nonplus2_fr, personnage).     ic(nonplus3_fr, personnage).
+ic(tempsneg_fr, personnage).     ic(tempsneg_en, figure).        ic(tempsnp_fr, personnage).
+ic(tempsnp_en, figure).
 
 % ia(Id, MotDuSujet, MotsDuGroupe) : I-a, la coréférence entre le sujet et le groupe affirmé peut apparaître
 ia(aff_fr, personnage, ['Georges']).          ia(aff_en, figure, ['George']).
@@ -58,6 +68,20 @@ ia(seul_fr, personnage, ['Georges']).         ia(uniq_fr, personnage, ['Georges'
 ia(seul_en, figure, ['George']).              ia(just_en, figure, ['George']).
 ia(merely_en, figure, ['George']).
 ia(mais_fr, personnage, ['Michel']).          ia(mais_en, figure, ['Michael']).
+% 0.12 : la seconde proposition affirmée reçoit sa propre coréférence ; témoins ; « mais est saint Michel » (conjoint
+% introduit par « mais ») ; auxiliaire du temps (1.5)
+ia(coord_virg_fr, compagnon, ['Michel']).     ia(coord_et_fr, femme, ['Marguerite']).
+ia(coord_pt_fr, femme, ['Marguerite']).       ia(coord_mais_fr, femme, ['Marguerite']).
+ia(coord_marg_fr, femme, ['Marguerite']).     ia(coord_et_en, woman, ['Margaret']).
+ia(coord_et2_en, woman, ['Margaret']).        ia(coord_mais_en, woman, ['Margaret']).
+ia(virg2_en, companion, ['Michael']).         ia(virg3_en, companion, ['Michael']).
+ia(virg4_en, man, ['Michael']).
+ia(coord_aff_fr, personnage, ['Georges']).    ia(coord_aff_fr, compagnon, ['Michel']).
+ia(coord_aff_en, woman, ['Margaret']).        ia(coord_cop_fr, personnage, ['Michel']).
+ia(marg_seule_fr, femme, ['Marguerite']).     ia(marg_seule_en, woman, ['Margaret']).
+ia(michel_seul_fr, compagnon, ['Michel']).    ia(michel_seul_en, companion, ['Michael']).
+ia(autre_aucun2_fr, personnage, ['Georges']). ia(autre_aucun2_en, figure, ['George']).
+ia(temps_fr, personnage, ['Georges']).        ia(temps_en, figure, ['George']).
 
 % en notice, la coréférence de I-a rattache le groupe à l'image : ses appuis apparaissent
 ia_appuis(rep_fr, 'Georges').                 ia_appuis(rep2_en, 'George').
@@ -105,8 +129,8 @@ test(appuis_inclus, [forall(cas_de_portee(Id, _, _, _))]) :-
     assertion(Id-Appuis-Corefs == Id-[]-[]).
 
 % 0.8 : les assertions niées d'avant restent, avec leurs qualificatifs (ce qui porte les réfutations) ; seule exception,
-% le sujet du partitif nié corrigé
-test(assertions_niees_incluses, [forall(( cas_de_portee(Id, _, _, _), Id \== partitif_fr ))]) :-
+% le sujet du partitif nié corrigé (« de », et « d' » depuis 0.12)
+test(assertions_niees_incluses, [forall(( cas_de_portee(Id, _, _, _), \+ memberchk(Id, [partitif_fr, partd_fr, partd2_fr]) ))]) :-
     lire(sans, Id, F0), lire(deux, Id, F),
     nies(F0, N0), nies(F, N), subtract(N0, N, Perdues),
     assertion(Id-Perdues == Id-[]).
@@ -517,7 +541,7 @@ test(sans_les_options, [forall(reference_main(Id, Os, Attendu))]) :-
 :- end_tests(portee_non_regression).
 
 % =====================================================================================================================
-% Le lexique (docs/LEXIQUE_LECTURE.md 1.4)
+% Le lexique (docs/LEXIQUE_LECTURE.md 1.5)
 % =====================================================================================================================
 
 classe_ajoutee(fr, copule,            ['être']).
@@ -529,8 +553,12 @@ classe_ajoutee(en, correction,        [but]).
 classe_ajoutee(en, negation_composee, [longer]).
 classe_ajoutee(fr, adverbe_de_lieu,   ['derrière', devant, 'près', loin]).
 classe_ajoutee(en, adverbe_de_lieu,   [behind, beside, near, far]).
+classe_ajoutee(fr, partitif,          [de, 'd\'']).                        % 1.5
+classe_ajoutee(fr, auxiliaire_du_temps, [avoir]).
+classe_ajoutee(en, auxiliaire_du_temps, [have]).
 
-nom_ajoute(C) :- memberchk(C, [copule, focalisation, correction, negation_composee, adverbe_de_lieu]).
+nom_ajoute(C) :- memberchk(C, [copule, focalisation, correction, negation_composee, adverbe_de_lieu, partitif,
+                               auxiliaire_du_temps]).
 classes_d_avant([negation_det, negation_case, negation_cc, negation_adv, negation_nominale, alternative_cc,
                  negation_adj, presence, existence, modal_adv, modal_verbe]).
 
@@ -567,7 +595,7 @@ test(pas_de_declaration_vide, [forall(( lecture_lexique:classe_grammaticale(L, C
 test(commentaire_renvoie_a_la_specification) :-
     fichier_du_lexique(F), read_file_to_string(F, Texte, [encoding(utf8)]),
     assertion(sub_string(Texte, _, _, _, "PORTEE_NEGATION_MODALITE")).
-% l'inventaire : les classes du module sont celles d'avant et les cinq nouvelles, rien d'autre
+% l'inventaire : les classes du module sont celles d'avant et les sept nouvelles (1.3 à 1.5), rien d'autre
 test(inventaire_des_classes) :-
     findall(C, mot(_, C, _), Cs0), sort(Cs0, Cs),
     classes_d_avant(Avant), findall(C, classe_ajoutee(_, C, _), Aj), append(Avant, Aj, T0), sort(T0, T),

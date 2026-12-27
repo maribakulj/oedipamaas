@@ -1,6 +1,6 @@
 /*  Outils communs des tests de la portée, parties I (identité niée) et III (œuvre sujet) :
     docs/PORTEE_NEGATION_MODALITE.md 0.5, § « Mise en œuvre de I et III ». Aucune valeur attendue ici : des accesseurs
-    sur les assertions (docs/ASSERTIONS.md), les analyses (donnees_portee/arbres.pl), et un K minuscule pour la partie III
+    sur les assertions (docs/ASSERTIONS.md), les analyses (donnees_portee/arbres.pl, arbres_012.pl), et un K minuscule pour la partie III
     (mêmes faits injectés que tests/plunit/test_figuration.pl).  */
 :- module(aide_portee, [ cas_de_portee/4, avec_surete/2, lire/3, lire_analyse/6, options_de_nom/2,
                          sur_mot/4, entites_du_groupe/4, entites_du_mot/4, qualif/3, admissible/2, figuree/2,
@@ -17,11 +17,13 @@
 
 :- dynamic cas_de_portee/4.
 :- prolog_load_context(directory, D),
-   atomic_list_concat([D, '/donnees_portee/arbres.pl'], F),
-   setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
-                      ( repeat, read_term(S, T, []),
-                        ( T == end_of_file -> ! ; T = cas(I, La, Tx, Ps), assertz(cas_de_portee(I, La, Tx, Ps)), fail ) ),
-                      close(S)).
+   forall(member(Nom, ['arbres.pl', 'arbres_012.pl']),           % arbres_012 : les phrases de la spécification 0.12
+          ( atomic_list_concat([D, '/donnees_portee/', Nom], F),
+            setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
+                               ( repeat, read_term(S, T, []),
+                                 ( T == end_of_file -> !
+                                 ; T = cas(I, La, Tx, Ps), assertz(cas_de_portee(I, La, Tx, Ps)), fail ) ),
+                               close(S)) )).
 
 % --- les options --------------------------------------------------------------------------------------------------
 
@@ -136,6 +138,7 @@ n(100000010, 'noun.artifact', [], [representation], ['représentation']).
 n(100000101, 'noun.artifact', [100000010], [painting, picture], [tableau]).
 n(100000102, 'noun.artifact', [100000010], [engraving], [gravure]).
 n(100000103, 'noun.artifact', [100000010], [frame], [cadre]).
+n(100000104, 'noun.artifact', [100000010], [drawing], [dessin]).        % 0.12 : sujets coordonnés
 n(100000120, 'noun.artifact', [100000010], [figure], [figure]).
 n(100000121, 'noun.artifact', [100000010], [model], []).
 n(100000007, 'noun.Tops', [], [person], [personne]).

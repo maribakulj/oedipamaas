@@ -1,7 +1,7 @@
 /*  La portée, parties I et III, sur les CODES : la commande publique, avec le K de production, passe 1.
     docs/PORTEE_NEGATION_MODALITE.md 0.10, § « Mise en œuvre de I et III » (« Tests prescrits », « Conditions des tests »,
     « Propriétés », « Non-régression ») et « Décisions de l'implémentation ». « Au premier rang » veut dire usage.rang 1.
-    Les phrases sont celles de donnees_portee/arbres.pl (mêmes textes).
+    Les phrases sont celles de donnees_portee/arbres.pl et arbres_012.pl (mêmes textes).
 
     SANS OBJET (0.6 : « un cas dont la précondition ne tient pas est déclaré "sans objet" et ne compte pas comme
     réussi »). La précondition (le code sort sans l'option) est évaluée au CHARGEMENT, à chaque exécution, sur la sortie
@@ -60,13 +60,18 @@ ids_i([ aff_fr, aff_en, rep_fr, rep_en, seul_fr, uniq_fr, seul_en, just_en, mere
         certes_fr, certainly_en, seulfin_fr, onlyfin_en, serait_fr, serait_en, derriere_fr, behind_en, devant_fr,
         near_en, avec_fr, with_en, jerome_fr, jerome_en, luc_fr, luke_en, unsaint_fr, asaint_en, rubens_fr,
         rubens_en, statue_en, peint_fr, painted_en, arme_fr, armed_en, quiarme_fr, whoarmed_en,
-        ndr_fr, ndrd_fr, npder_fr, npdev_fr, ndr_en, ndrd_en ]).
+        ndr_fr, ndrd_fr, npder_fr, npdev_fr, ndr_en, ndrd_en,
+        % 0.12 : propositions coordonnées, témoins, conjoint nié, sujet à déterminant négatif
+        coord_virg_fr, coord_et_fr, coord_mais_fr, coord_neg2_fr, coord_et_en, coord_et2_en, coord_mais_en, virg3_en,
+        coord_aff_fr, coord_aff_en, marg_seule_fr, marg_seule_en, michel_seul_fr, michel_seul_en,
+        either_en, either2_en, nonplus_fr, nonplus2_fr, aucunp_fr, aucunp_en ]).
 ids_iii([ autre_en, autre_fr, nodep_en, nodepfr, anylion_en, partitif_fr, droite_fr, droite2_en, droite3_en, vieux_en,
           vieux_fr, mur_en, mur_fr, gravure_fr, engr_en, figure_en, figure_fr, model_en, aucun_en, femmep_fr, rel_en,
           gau1_fr, gau2_fr, gau3_fr, gau4_fr, gau5_fr, arr1_fr, arr2_fr, arr3_fr, arr4_fr, arr5_fr,
           plan3_fr, plan4_fr, pla5_fr, dro1_fr, dro2_fr, dro3_fr,
           dest_en, dest_her_en, dest3_fr, dest_lui_fr, dest_femme_fr,
-          femme_dest_fr, woman_dest_en, seul_dro_fr, seul_roi_fr ]).
+          femme_dest_fr, woman_dest_en, seul_dro_fr, seul_roi_fr,
+          coords3_fr, coords3_en, coords4_fr, coords4_en ]).                      % 0.12 : sujets coordonnés
 
 % des phrases à plusieurs énoncés, pour que la propriété sur les hypothèses de doute ne soit pas vide
 doute(doute1, en, "No lion is visible. The painting depicts a lion.").
@@ -185,6 +190,16 @@ nie(mais_fr, M) :- george(M).         nie(mais_en, M) :- george(M).
 nie(ni_fr, M) :- michel(M).
 nie(ni_en, M) :- george(M).
 nie(ni_en, M) :- michel(M).
+% 0.12 : Georges nié dans la première proposition ; le conjoint qui porte sa négation ; le sujet à déterminant négatif
+nie(coord_virg_fr, M) :- george(M).   nie(coord_et_fr, M) :- george(M).    nie(coord_mais_fr, M) :- george(M).
+nie(coord_neg2_fr, M) :- george(M).   nie(coord_neg2_fr, M) :- michel(M).
+nie(coord_et_en, M) :- george(M).     nie(coord_et2_en, M) :- george(M).   nie(coord_mais_en, M) :- george(M).
+nie(virg3_en, M) :- george(M).
+nie(either_en, M) :- george(M).       nie(either_en, M) :- michel(M).
+nie(either2_en, M) :- george(M).      nie(either2_en, M) :- michel(M).
+nie(nonplus_fr, M) :- george(M).      nie(nonplus_fr, M) :- michel(M).
+nie(nonplus2_fr, M) :- george(M).     nie(nonplus2_fr, M) :- michel(M).
+nie(aucunp_fr, M) :- george(M).       nie(aucunp_en, M) :- george(M).
 
 present(aff_fr).  present(aff_en).
 present(seul_fr). present(seul_en). present(uniq_fr). present(just_en). present(merely_en).
@@ -250,6 +265,37 @@ cas_de(contenu_appuie_encore, c(Id, Obj)) :-
     member(Id-Obj, [droite_fr-lion, mur_en-ship, mur_fr-navire, engr_en-ship, gau1_fr-lion, gau2_fr-lion, arr2_fr-navire,
                     pla5_fr-navire, dro1_fr-navire, dest_femme_fr-navire]).
 cas_de(figure_fr_perte_declaree, c(figure_fr)).
+% 0.12 : la seconde proposition garde ses codes ; second(Id, LaMêmePropositionÉcriteSeule)
+cas_de(second_conserve, c(Id, Seule, C)) :- second(Id, Seule), member(C, [identites, deux]).
+cas_de(temoin_personnage, c(Id, Qui, M, C)) :- temoin_012(Id, M), individu(M, Qui), member(C, [identites, deux]).
+cas_de(sujet_cite_nulle_part, c(Id, Su, C)) :- sujet_coordonne(Id, Su), member(C, [oeuvre, deux]).
+cas_de(contenu_des_sujets_coordonnes, c(Id, C)) :- member(Id, [coords3_fr, coords3_en, coords4_fr, coords4_en]),
+    member(C, [oeuvre, deux]).
+
+second(coord_virg_fr, michel_seul_fr).    second(coord_et_fr, marg_seule_fr).    second(coord_mais_fr, marg_seule_fr).
+second(coord_et_en, marg_seule_en).       second(coord_et2_en, marg_seule_en).   second(coord_mais_en, marg_seule_en).
+second(virg3_en, michel_seul_en).
+
+% témoins affirmés qui ont, sans l'option, un code portant le nom (avec ce K, aucun pour Margaret ni pour « Michael »)
+temoin_012(michel_seul_fr, M) :- michel(M).
+temoin_012(coord_aff_fr, M) :- george(M).         temoin_012(coord_aff_fr, M) :- michel(M).
+temoin_012(coord_aff_en, M) :- george(M).
+
+sujet_coordonne(coords3_fr, gravure).      sujet_coordonne(coords3_fr, dessin).
+sujet_coordonne(coords3_en, engraving).    sujet_coordonne(coords3_en, drawing).
+sujet_coordonne(coords4_fr, tableau).      sujet_coordonne(coords4_fr, gravure).
+sujet_coordonne(coords4_en, painting).     sujet_coordonne(coords4_en, engraving).
+
+% les codes proposés à la fois par la phrase coordonnée et par sa seconde proposition écrite seule
+communs(Config, Id, Seule, N) :-
+    propose(Config, Id, contient(""), N1), propose(Config, Seule, contient(""), N2), ord_intersection(N1, N2, N).
+% les codes dont une preuve cite un jeton de Des et aucun jeton de Sans
+codes_des_jetons(Config, Id, Des, Sans, N) :-
+    findall(X,
+            ( code_de(Config, Id, contient(""), C), member(P, C.satisfaction.preuves),
+              once(( member(E, Des), preuve_cite(P, E) )), \+ ( member(F, Sans), preuve_cite(P, F) ),
+              atom_string(X, C.notation) ), N0),
+    sort(N0, N).
 
 precondition(individu_absent, c(Id, _, M, _)) :- rang1(sans, Id, M, N), N \== [].
 precondition(michel_present, c(Id, _)) :- michel(M), rang1(sans, Id, M, N), N \== [].
@@ -262,6 +308,14 @@ precondition(sujet_cite_nulle_part, c(Id, Su, _)) :-
 precondition(contenu_appuie_encore, c(Id, Obj)) :-
     entite_du_mot(Id, Obj, O), sujet_de(Id, S), codes_du_contenu(sans, Id, O, S, N), N \== [].
 precondition(figure_fr_perte_declaree, c(Id)) :- codes_citant(sans, Id, contient(""), e_1_2, N), N \== [].
+precondition(second_conserve, c(Id, Seule, _)) :- communs(sans, Id, Seule, N), N \== [].
+precondition(temoin_personnage, c(Id, _, M, _)) :- rang1(sans, Id, M, N), N \== [].
+precondition(contenu_des_sujets_coordonnes, c(Id, _)) :- contenu_hors_sujets(sans, Id, N), N \== [].
+
+% les codes prouvés par le contenu montré (« lion ») sans aucun des sujets coordonnés
+contenu_hors_sujets(Config, Id, N) :-
+    entite_du_mot(Id, lion, O), findall(S, ( sujet_coordonne(Id, Su), entite_du_mot(Id, Su, S) ), Ss),
+    codes_des_jetons(Config, Id, [O], Ss, N).
 
 corps(individu_absent, c(Id, _, M, C)) :- rang1(C, Id, M, N), assertion(Id-C-N == Id-C-[]).
 % « … n'est pas saint Georges mais saint Michel » : Michel présent (seul le français propose sans l'option un code qui
@@ -286,6 +340,22 @@ corps(contenu_appuie_encore, c(Id, Obj)) :-
     codes_citant(oeuvre, Id, contient(""), O, N), assertion(Id-N == Id-N0).
 % figures : en français la perte est déclarée
 corps(figure_fr_perte_declaree, c(Id)) :- codes_citant(oeuvre, Id, contient(""), e_1_2, N), assertion(N == []).
+% 0.12, § « Le sujet et les conjoints » : la proposition coordonnée « est lu[e] comme un prédicat à part, avec son propre
+% sujet ». Ce qu'elle donnait avec la phrase écrite seule, et que la phrase seule donne encore sous l'option, la phrase
+% coordonnée le donne encore : au premier rang comme avant, et sans être écarté
+corps(second_conserve, c(Id, Seule, C)) :-
+    communs(sans, Id, Seule, K), propose(C, Seule, contient(""), NS), ord_intersection(K, NS, Attendus),
+    assertion(Id-C-attendus-Attendus \== Id-C-attendus-[]),
+    propose(C, Id, contient(""), N), ord_subtract(Attendus, N, Perdus), assertion(Id-C-perdus-Perdus == Id-C-perdus-[]),
+    rang1(sans, Id, contient(""), R0), ord_intersection(Attendus, R0, A1),
+    rang1(C, Id, contient(""), R), ord_subtract(A1, R, P1), assertion(Id-C-rang1-P1 == Id-C-rang1-[]),
+    ecartes(C, Id, contient(""), E), ord_intersection(E, Attendus, E1), assertion(Id-C-ecartes-E1 == Id-C-ecartes-[]).
+% témoins positifs : le code qui porte le nom est au premier rang sous l'option comme sans elle
+corps(temoin_personnage, c(Id, _, M, C)) :-
+    rang1(sans, Id, M, N0), rang1(C, Id, M, N), ord_subtract(N0, N, Perdus), assertion(Id-C-Perdus == Id-C-[]).
+corps(contenu_des_sujets_coordonnes, c(Id, C)) :-
+    contenu_hors_sujets(sans, Id, N0), contenu_hors_sujets(C, Id, N), ord_subtract(N0, N, Perdus),
+    assertion(Id-C-Perdus == Id-C-[]).
 
 % au chargement : la précondition, évaluée sur la sortie sans option. Une erreur ne bloque pas le test : il s'exécute et
 % échoue (pas de repli silencieux)
@@ -347,6 +417,8 @@ test(michel_present_en,
 % les cas à précondition (« sans objet » quand le code ne sort pas sans l'option)
 tests_a_precondition(michel_present).
 tests_a_precondition(individu_absent).
+tests_a_precondition(second_conserve).
+tests_a_precondition(temoin_personnage).
 
 % « serait saint Georges » : la lecture actuelle reste
 test(serait_inchange, [forall(member(Id, [serait_fr, serait_en]))]) :-
@@ -376,6 +448,7 @@ test(partitif_aucun_48c514, [forall(member(C, [oeuvre, deux]))]) :-
     c48(M), propose(C, partitif_fr, M, N), ecartes(C, partitif_fr, M, E), assertion(N-E == []-[]).
 tests_a_precondition(sujet_cite_nulle_part).
 tests_a_precondition(contenu_appuie_encore).
+tests_a_precondition(contenu_des_sujets_coordonnes).
 % figures : en anglais la figure garde son appui ; en français la perte est déclarée
 test(figure_en_inchangee) :-
     sortie(sans, figure_en, D0), sortie(oeuvre, figure_en, D), empreinte(D0, H0), empreinte(D, H), assertion(H == H0),
