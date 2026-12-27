@@ -277,7 +277,7 @@ erreurs_sans_titre(Extra, Es) :-
     avec(Extra, G), assertions:valider(G, Es0), include([E]>>(E = nom_sans_titre(_, _)), Es0, Es).
 test(nom_sans_titre_unique) :-
     erreurs_sans_titre([nom_sans_titre(n2, 'Noah'), nom_sans_titre(n2, 'Ham')], Es),
-    assertion(Es == [nom_sans_titre(n2, plusieurs)]).
+    assertion(Es == [nom_sans_titre(n2, plusieurs(2))]).
 test(nom_sans_titre_unique_jumeau) :- erreurs_sans_titre([nom_sans_titre(n2, 'Noah')], Es), assertion(Es == []).
 
 % § 14, mineurs : inclusion connaît relationnelle/4. La branche n'établit rien (D-R2) : ou([A, B]) et A sont équivalentes ;
