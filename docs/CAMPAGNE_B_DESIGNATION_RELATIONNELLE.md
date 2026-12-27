@@ -376,3 +376,19 @@ décision.
   (« fils bien-aimés de Noé » sans relation, « building » lu comme entité, analyse de « Pierre Noé ») sont **hors lot**,
   comme limites déclarées de l'analyseur. Leurs tests restent en échec et sont marqués comme tels, sans être désactivés.
 - **Référence des titres.** Le critère des titres (P-4) n'a pas de référence indépendante. C'est une limite déclarée.
+
+## 15. Derniers points (orchestrateur, 27/12)
+
+- **Hypothèse de négation de la branche.** La branche a pour prémisse `nom(v(p), Ks)` entière. Son hypothèse de
+  négation porte donc la liste entière (`negation_autre_designation(nom(R, Ks))`), alors que sur main elle porte une clé.
+  Cette forme est propre à la branche. Le moteur, l'oracle et le vérificateur s'y accordent : elle est retenue.
+- **Transition déclarée (D-R3).** Sous K clos, quand le nom de la notation est affirmé et nié sur la tête, main donne
+  `contradictoire` et la branche `non_certifiee`. C'est une conséquence de la disjonction de Belnap, et non de D-1. Sous
+  K ouvert, `non_certifiee` devient `etablie_sous_hypotheses`, comme pour une autre forme affirmée sur main.
+- **Une forme de Ks sans désignation connue de K** n'est pas touchée par la négation d'une autre forme. C'est la règle des
+  listes de noms de main, gardée.
+- **Limites déclarées.** « foster » et « step- » détaché restent hors de la classe fermée. Le préfixe n'est lu qu'avec le
+  trait d'union ASCII. Le cas INC-4 propre à la branche n'a pas de test. Aucun test de non-régression au codage ne couvre
+  le fait qu'une preuve de branche refusée retire le code entier : c'est un risque structurel relevé par la revue.
+- **Tests hors lot.** Les trois tests qui échouent par l'analyseur (§ 14) sont marqués `fixme`, avec leur raison. Ils
+  s'exécutent et restent signalés, sans être désactivés.
