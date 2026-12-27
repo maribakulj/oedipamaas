@@ -84,7 +84,8 @@
     de la requête. Sous dr(R, _), l'appui POSITIF est restreint (« La désignation relationnelle : les appuis ») ; l'appui
     négatif est celui de l'atome, par les règles existantes (les restrictions ne nient ni ne réfutent jamais, N1). Toute
     preuve qui passe par la branche porte hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : elle
-    n'est jamais certifiée (D-R2).
+    n'est jamais certifiée (D-R2). Le nom de la notation nié sur la tête suit les règles d'un nom nié (§ 14, D-1) : certain,
+    la branche est exclue ; possible, la preuve porte en plus negation_autre_designation (premisse_relationnelle/6).
 
     LES MUTUALISATIONS (rapport de performance, §§ 6, 8, 9 : calculs identiques partagés, JAMAIS d'élagage) :
       - un mémo des appuis par document (appui_/7 : mêmes solutions, même ordre ; le budget compte chaque solution rendue
@@ -957,14 +958,16 @@ nom_de_l_appui(K, M, O, Lien, Nom) :-
 %     présence de cette classe ;
 %   - sa classe n'a pas, par une marque de P-2, deux compléments de classes différentes : c'est une coordination (§ 9, G) ;
 %   - sa classe ne porte aucun nom dont les candidats sont certainement distincts de ceux des clés de la notation (D-R2),
-%     le nom lu sans son titre (§ 9, C).
+%     le nom lu sans son titre (§ 9, C) ;
+%   - le nom de la notation n'est pas nié de façon certaine sur sa classe (§ 14, D-1 (a) : premisse_relationnelle/6).
 tete_admise(K, M, E, R, Nb, Ks) :-
     M:langues(LT, LQ),
     nombre_admis(M, E, Nb),
     \+ modifiee_non_subsectivement(M, LT, R),
     \+ complement_d_une_personne(M, LT, R),
     \+ deux_relata(M, LT, R),
-    \+ nom_distinct_porte(K, M, LT, LQ, R, Ks).
+    \+ nom_distinct_porte(K, M, LT, LQ, R, Ks),
+    premisse_relationnelle(K, M, [], R, Ks, _).
 nombre_admis(M, E, Nb) :-
     once(M:nombre_grammatical(E, Nb)), \+ ( M:nombre_grammatical(E, N2), N2 \== Nb ),
     once(M:determination(E, _)),
@@ -1001,14 +1004,44 @@ chemin_nul(couverture(_, S0, Chs), S0) :- memberchk([S0], Chs).
 chemin_nul(chemin(_, [S0]), S0).
 
 % la désignation relationnelle : l'hypothèse obligatoire de chaque branche de la sélection (D-R1) : Oe la mention de la tête
-% (celle qui porte le complément), Ox l'assertion de nom du possesseur, Ks les clés de la notation
-hypotheses_relationnelles(As, Choix, Hs) :-
+% (celle qui porte le complément), Ox l'assertion de nom du possesseur, Ks les clés de la notation ; et, quand le nom de la
+% notation est nié de façon seulement possible sur p, negation_autre_designation (§ 14, D-1 (a)). P : les faits tenus pour
+% certains par les hypothèses de connaissance de la preuve
+hypotheses_relationnelles(K, M, Hp, As, Choix, Hs) :-
     pairs_keys_values(Paires, As, Choix),
     findall(hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)),
             ( member(dr(r(_, Tete, _, Ks), relation(_, _, X))-r(_, appui(_, Oe, _, _), _), Paires),
               member(dr(_, nom(X1, _))-r(_, appui(Ox, _, _, _), _), Paires), X1 == X ),
             Hs0),
-    sort(Hs0, Hs).
+    faits_tenus(Hp, P),
+    findall(H, ( member(Br, Paires), branche_de_tete(Br, R, Ks), premisse_relationnelle(K, M, P, R, Ks, Hn),
+                 member(H, Hn) ),
+            Hs1),
+    append(Hs0, Hs1, Hs2), sort(Hs2, Hs).
+% l'atome « type » d'une branche de la sélection : p (la classe R de la tête) et les clés Ks de la notation
+branche_de_tete(dr(r(_, _, _, Ks), type(_, _))-r(type(R, _), _, _), R, Ks).
+faits_tenus(Hs, P) :- findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs), sort(Fs, P).
+
+% L'hypothèse relationnelle « p désigne Ks » se traite comme la prémisse de nom(v(p), Ks) (§ 14, D-1 (a)), par les règles de
+% la négation d'un nom, clé par clé (la liste est la disjonction de ses clés) : une clé niée de façon certaine sur la classe R
+% de p (sous les faits tenus P, INC-4) ne porte pas la prémisse ; aucune clé restante : échec, la branche est exclue. Hs = []
+% si une clé restante n'est pas niée ; sinon negation_autre_designation(nom(R, [Kq])), Kq la première des clés restantes dans
+% l'ordre standard (l'ordre des candidats d'un atome nom)
+premisse_relationnelle(K, M, P, R, Ks, Hs) :-
+    M:langues(LT, LQ), sort(Ks, Cles),
+    exclude(cle_niee(K, M, P, LT, LQ, R, certain), Cles, Restantes),
+    Restantes = [K1|_],
+    (   member(Kq, Restantes), \+ cle_niee(K, M, P, LT, LQ, R, _, Kq) -> Hs = []
+    ;   Hs = [hyp(designation, negation_autre_designation(nom(R, [K1])))]
+    ).
+cle_niee(K, M, P, LT, LQ, R, Cl, Kq) :- nom_niee(K, M, P, LT, LQ, R, Kq, _, _, _, _, Cl), !.
+% INC-4 pour la prémisse d'une branche : sous les faits des hypothèses de connaissance des appuis retenus, elle n'est pas
+% niée de façon certaine
+premisses_relationnelles_tenues(K, M, Hc, As, Choix) :-
+    findall(H, ( member(r(_, _, Ha), Choix), member(H, Ha) ), Has),
+    append(Hc, Has, Hp), faits_tenus(Hp, P),
+    pairs_keys_values(Paires, As, Choix),
+    forall(( member(Br, Paires), branche_de_tete(Br, R, Ks) ), premisse_relationnelle(K, M, P, R, Ks, _)).
 
 % le lien d'un nom vers les clés de l'atome (§ 6) : designation/3, designation_chaine/2 ou designation_par_cle/1
 lien_de_nom(K, M, Nom, Ks, Lien) :-
@@ -1307,8 +1340,9 @@ certifiable(K, M, S, Sel, Cl) :-
     hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es), classes_distinctes(K, M, S, Sel, Ds),
     retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix),
     findall(H, ( member(r(_, _, Ha0), Choix), member(H, Ha0) ), Ha),
-    hypotheses_relationnelles(As, Choix, Hr),
-    append([Hc, Ha, Hr], Hs0), sort(Hs0, Hs),
+    append(Hc, Ha, Hp),
+    hypotheses_relationnelles(K, M, Hp, As, Choix, Hr),
+    append([Hp, Hr], Hs0), sort(Hs0, Hs),
     ( Hs == [] -> Cl = vraie ; Cl = sous_hypotheses(Hs) ).
 
 % les hypothèses des contraintes d'une sélection sous σ : les distinctions supposées (identité) et celles de l'existence de
@@ -1334,7 +1368,8 @@ nature_h(negation_autre_designation(_), designation).
 % Es : les entités citées par les justifications etablie(distinct(E1, E2)) et nombre(E) des contraintes (INC-4, correction 8)
 retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix) :-
     maplist(candidats_d_atome(K, M, S), As, Css),
-    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \+ inc6_violee(K, M, Choix, Hc, Ds) )).
+    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \+ inc6_violee(K, M, Choix, Hc, Ds),
+           premisses_relationnelles_tenues(K, M, Hc, As, Choix) )).
 % LE point d'appel de la politique de préférence (docs/POLITIQUE_PREFERENCE.md, § 4.2), et le seul : ni liens_pos/7, ni les tables, ni
 % l'énumération des arbres, ni la négation ne la voient. Un atome nom(R, Ks) est la disjonction de ses clés : ses candidats sont ceux de nom(R, [Kq]) pour chaque Kq de Ks,
 % rangés ensemble ; un appui par une clé certainement touchée par une négation ne certifie rien (le candidat est écarté), un appui par une clé possiblement touchée porte

@@ -42,7 +42,7 @@ d'une relation. Tous sont uniques dans le document.
 | `coordonne(E)` | désignation relationnelle : le complément d'une `relation/5` est coordonné |
 | `tete_personne(E)` | désignation relationnelle : `E`, la tête d'une `relation/5` ou l'un de ses coréférents, est un nom de personne (en anglais, son premier sens nominal WordNet sous person.n.01 ; en français, au moins un de ses synsets nominaux WOLF de premier rang, rang lu sur le mot de tête anglais) |
 | `nom_incomplet(A)` | désignation relationnelle : le nom du complément (assertion `nom/4` `A`) continue avant ou après |
-| `nom_sans_titre(A, Nom)` | désignation relationnelle : le nom de l'assertion `A` sans le titre de personne qui le commence ; l'assertion `nom/4` n'est pas changée |
+| `nom_sans_titre(A, Nom)` | désignation relationnelle : le nom de l'assertion `A` sans le titre de personne qui le commence ; l'assertion `nom/4` n'est pas changée ; au plus un par assertion `A` |
 
 Les huit termes de la désignation relationnelle (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, §§ 7 à 9) sont des faits
 EN PLUS, sans qualificatif, que le lecteur n'écrit qu'avec l'option `designation_relationnelle(true)` (le chemin du noyau) :

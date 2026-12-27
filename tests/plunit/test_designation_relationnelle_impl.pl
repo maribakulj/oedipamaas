@@ -9,6 +9,8 @@
 :- use_module('donnees_noyau04/t_harnais').
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/requetes', []).
+:- use_module('../../oedipamaas/socle/assertions', []).
+:- use_module('../../oedipamaas/socle/inclusion', []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -44,6 +46,18 @@ k(epouse, [ att(sens(en, n, wife, c_wife)), att(exhaustif(sens(en, n, wife))),
             att(sens(en, n, 'ex-wife', c_wife)), att(exhaustif(sens(en, n, 'ex-wife'))),
             att(sens(en, n, 'Ex-Wife', c_wife)), att(exhaustif(sens(en, n, 'Ex-Wife'))),
             att(designe(en, 'DION', i_dion)), att(exhaustif(designe(en, 'DION'))) ]).
+
+% § 14, D-1. ouvert_deux : les deux formes désignent les fils, sans exhaustivité ; une_cle : « SONS OF NOAH » sans
+% désignation connue ; alias_conteste : « Noe » mène à Noé par un alias contesté, et Noé est lié aux fils par un alias
+% attesté (INC-4 : sous l'alias contesté tenu pour certain, le nom « Noe » nié sur les fils devient une négation certaine)
+k(ouvert_deux, Fs) :- k(ouvert, F0), append(F0, [att(designe(en, 'SONS OF NOAH', i_ns))], Fs).
+k(une_cle, [ att(sens(en, n, son, c_son)), att(exhaustif(sens(en, n, son))),
+             att(designe(en, 'NOAH', i_noah)), att(exhaustif(designe(en, 'NOAH'))),
+             att(designe(en, 'NOAH\'S SONS', i_ns)), att(exhaustif(designe(en, 'NOAH\'S SONS'))) ]).
+k(alias_conteste, Fs) :-
+    k(clos, F0),
+    append(F0, [ att(designe(en, 'NOE', i_noe)), att(exhaustif(designe(en, 'NOE'))),
+                 cont(alias(i_noe, i_noah)), att(alias(i_noah, i_ns)) ], Fs).
 
 k(marque_ouverte, Fs) :- k(clos, F0), append(F0, [att(sens(en, r, of, c_of))], Fs).
 k(marque_close, Fs) :- k(marque_ouverte, F0), append(F0, [att(exhaustif(sens(en, r, of)))], Fs).
@@ -218,6 +232,64 @@ test(b2_predicat_commun_oui,
 test(b2_predicat_commun_non,
      forall(member(S-L-W, [nom-en-former, nom-en-ex, nom-fr-faux, propriete-en-young, propriete-en-exiled, nom-en-wife]))) :-
     assertion(\+ ressources_designation:mot_non_subsectif(S, L, W)).
+
+% § 14, D-1 (a) : le nom de la notation nié sur la tête, comme la prémisse de nom(p, Ks). K clos : la négation est
+% certaine pour chaque clé, la branche est exclue (inconnue, comme c3) ; jumeau : c1 sans le nom nié
+nie(Nom, Extra, G) :- avec([nom(n1, e1, Nom, p_5), neg(n1)|Extra], G).
+hyp_nie(C, hyp(designation, negation_autre_designation(nom(e1, [C])))).
+test(d1_nie_certain) :-
+    kmod(clos, K), nie('noah\'s sons', [], G), q_noe(Q), statut(K, G, Q, en, S), assertion(S == inconnue).
+% la branche contradictoire de Noé (affirmé et nié) laisse la réfutation de main
+test(d1_nie_certain_branche_contradictoire) :-
+    kmod(clos, K), nie('noah\'s sons', [nom(n5, e2, 'Noah', p_9), neg(n5)], G), q_noe(Q),
+    statut(K, G, Q, en, S), assertion(S == ecartee).
+% K ouvert : la négation est seulement possible ; l'hypothèse s'ajoute, sur la première clé ; jumeau : sans le nom nié
+test(d1_nie_possible) :-
+    kmod(ouvert_deux, K), nie('noah\'s sons', [], G), q_noe(Q), resultat(K, G, Q, en, S, Els),
+    assertion(S == etablie_sous_hypotheses), hyps(Els, Hs), hyp_nie('NOAH\'S SONS', H),
+    assertion(memberchk(H, Hs)), assertion(relationnelle_dans(Hs)).
+test(d1_nie_possible_jumeau) :-
+    kmod(ouvert_deux, K), avec([], G), q_noe(Q), resultat(K, G, Q, en, _, Els), hyps(Els, Hs),
+    assertion(\+ memberchk(hyp(_, negation_autre_designation(_)), Hs)).
+% un nom nié sans rapport avec la notation ne change rien
+test(d1_nom_nie_sans_rapport) :-
+    kmod(ham, K), nie('Ham', [], G), q_noe(Q), resultat(K, G, Q, en, S, Els), assertion(S == etablie_sous_hypotheses),
+    hyps(Els, Hs), assertion(\+ memberchk(hyp(_, negation_autre_designation(_)), Hs)).
+% la liste des clés est une disjonction : la clé niée ne porte pas la prémisse, une clé que rien ne nie la porte
+test(d1_une_cle_libre) :-
+    kmod(une_cle, K), nie('noah\'s sons', [], G), q_noe(Q), resultat(K, G, Q, en, S, Els),
+    assertion(S == etablie_sous_hypotheses), hyps(Els, Hs),
+    assertion(\+ memberchk(hyp(_, negation_autre_designation(_)), Hs)).
+% INC-4 : la preuve de branche tient pour certain l'alias contesté de « Noe » ; le nom « Noe » nié sur les fils est alors
+% une négation certaine : aucune preuve par la branche ; jumeau : sans le nom nié, elle porte ce fait en hypothèse
+noe(Extra, G) :- sans(nom(n2, _, _, _), [nom(n2, e2, 'Noe', p_3)|Extra], G).
+par_la_branche(K, G, Hs) :-
+    q_noe(Q), resultat(K, G, Q, en, _, Els), member(preuve(_, _, _, _, _, Hs), Els), relationnelle_dans(Hs).
+test(d1_inc4) :-
+    kmod(alias_conteste, K), noe([nom(n1, e1, 'Noe', p_5), neg(n1)], G),
+    findall(Hs, par_la_branche(K, G, Hs), Hss), assertion(Hss == []).
+test(d1_inc4_jumeau) :-
+    kmod(alias_conteste, K), noe([], G), findall(Hs, par_la_branche(K, G, Hs), Hss), assertion(Hss = [_|_]),
+    assertion(( member(Hs, Hss), memberchk(hyp(_, connaissance(alias(i_noe, i_noah), _, _)), Hs) )).
+
+% § 14, mineurs : une assertion de nom porte au plus un nom_sans_titre (contrat) ; jumeau : un seul
+erreurs_sans_titre(Extra, Es) :-
+    avec(Extra, G), assertions:valider(G, Es0), include([E]>>(E = nom_sans_titre(_, _)), Es0, Es).
+test(nom_sans_titre_unique) :-
+    erreurs_sans_titre([nom_sans_titre(n2, 'Noah'), nom_sans_titre(n2, 'Ham')], Es),
+    assertion(Es == [nom_sans_titre(n2, plusieurs)]).
+test(nom_sans_titre_unique_jumeau) :- erreurs_sans_titre([nom_sans_titre(n2, 'Noah')], Es), assertion(Es == []).
+
+% § 14, mineurs : inclusion connaît relationnelle/4. La branche n'établit rien (D-R2) : ou([A, B]) et A sont équivalentes ;
+% la branche seule n'a aucun cas
+test(inclusion_de_la_branche) :-
+    kmod(clos, K), ks_noe(Ks), q_nom(Ks, QA), q_noe(Q),
+    once(inclusion:comparer(K, aucune, Q, QA, [langue_requete(en)], V1)), assertion(V1 == equivalentes),
+    once(inclusion:comparer(K, aucune, QA, Q, [langue_requete(en)], V2)), assertion(V2 == equivalentes).
+test(inclusion_de_la_branche_seule) :-
+    kmod(clos, K), ks_noe(Ks), q_nom(Ks, QA), branche(pluriel, son, [son], Ks, ['NOAH'], B),
+    inclusion:inclusion(K, aucune, requete(q, B), QA, [langue_requete(en)], R),
+    assertion(R == indetermine(aucun_cas_certifiable)).
 
 % la modalité de la tête suit les règles existantes
 test(tete_possible) :-

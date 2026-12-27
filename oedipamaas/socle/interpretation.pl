@@ -781,11 +781,13 @@ trait_de_designation(_, Ents, Fs, tete_personne(E)) :-
     coref_atteint(Fs, [E1], Es), member(E, Es),             % la tête gouvernante se lit aussi sur ses coréférents (§ 10)
     memberchk(ent(E, _, _, T, _), Ents),
     once(nom_de_personne(T)).
+% au plus un nom_sans_titre par assertion de nom (§ 14 ; docs/ASSERTIONS.md) : une entité, sa première lecture
 trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
-    member(ent(E, _, Ns, _, _), Ents), Ns = [_, _|_],
-    sans_titre_de_personne(Ns, Reste), Reste \== Ns,
-    b_getval(interpretation_texte, Texte),
-    nom_du_texte(Texte, nom(_, _, texte_de(Reste), passage_nom(Reste)), nom(_, _, Nom, _)),
+    findall(E-Ns, ( member(ent(E, _, Ns, _, _), Ents), Ns = [_, _|_] ), Noms0), sort(1, @<, Noms0, Noms),
+    member(E-Ns, Noms),
+    once(( sans_titre_de_personne(Ns, Reste), Reste \== Ns,
+           b_getval(interpretation_texte, Texte),
+           nom_du_texte(Texte, nom(_, _, texte_de(Reste), passage_nom(Reste)), nom(_, _, Nom, _)) )),
     atom_concat(n_, E, A).
 
 trait_de_la_tete(_, T, E, nombre_grammatical(E, N)) :-
