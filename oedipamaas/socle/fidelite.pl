@@ -763,7 +763,7 @@ registre_des_defauts_charge :-
 % provenance est établie proprement : les clés PROPRES d'une ligne sont celles que conditions/7 tire de sa langue seule (cles_propres/3 :
 % la même lecture, sans autre_langue/3 ni les mots clés de l'autre langue) ; une clé de la suffisante de la ligne désignée qui figure dans
 % un atome nom de la jumelle et n'est pas propre à la jumelle est importée. La requête n'est pas modifiée, aucune clé n'est retirée.
-% Hors périmètre : les noms hérités d'un ancêtre (heritage/4), les mots clés seuls (kw) d'une ligne non désignée, tout type autre
+% Hors périmètre : les noms hérités d'un ancêtre (heritage/5), les mots clés seuls (kw) d'une ligne non désignée, tout type autre
 % qu'individu et récit (leur suffisante ne lit pas la langue jumelle).
 corriger_defauts(Cs0, Cs) :-
     must_be(list, Cs0),

@@ -221,6 +221,8 @@ usage(Texte) :-
                        avec le diagnostic, lecture.figuration (la trace). Sans l'option, la sortie ne change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
+  OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; identites et oeuvre_sujet
+                       (docs/PORTEE_NEGATION_MODALITE.md) ne valent que sur le noyau : avec historique-t1t2, elles sont sans effet
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
 options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience,
@@ -1447,7 +1449,8 @@ assertions_de_figure(Base, Doc0, Fs) :-
     ),
     texte_de_figure(Doc, _),
     atom_string(BaseA, Base),
-    charger_ressources_du_lecteur(BaseA),                     % le lexique (R-J), WordNet et WOLF (les titres de personne, D-R7)
+    % le lexique (R-J), WordNet et WOLF : les titres de personne (D-R7) et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md, III)
+    charger_ressources_du_lecteur(BaseA),
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
     udpipe:analyser_lot([Texte], Langue, [Phrases]),
