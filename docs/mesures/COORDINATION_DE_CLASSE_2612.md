@@ -262,7 +262,8 @@ les trois index des extraits et les sept références sont identiques, octet pou
 **Défavorable.** `31E113` en : le dépendant « last » est fondu dans le nom composé « last word » ; la condition posée sur
 « nuncupate » est ce type, plus forte que « last ». Les 7 lignes où ce que la compilation ne lit pas du dépendant du
 porteur reste à côté d'une disjonction (A23, 6) et `92L714` fr, où une alternative est le dépendant lui-même, gardent une
-variable libre dans une alternative : inchangées.
+variable libre dans une alternative : inchangées. Sur 19 lignes (1 en, 18 fr, toutes `partielle`), une alternative du
+terme porteur est ou contient le dépendant et n'en reçoit rien, comme avant (preuve § 3 (5) (iii)).
 
 ## Effet sur les codes
 Mesuré par le banc comparatif sur des notices réelles de la campagne B (26/12, avant A16 ;

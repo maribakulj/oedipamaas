@@ -59,11 +59,11 @@ l'analyse n'en rend pas compte en entier.
   pas (un segment rattaché sous lui), sur le référent de ce segment, `C` étant remplacé par la variable de son mot de tête.
   Cela vaut pour un dépendant reçu d'un autre terme (son `Δ`) et pour ce que la compilation lit, sur le segment de `C`,
   d'un dépendant que le terme porte lui-même (`requetes_iconclass:lu_du_porteur/12` : les conditions liées à `C` que la
-  lecture du segment n'a plus quand `D` est détaché et ses mots retirés). La condition est posée telle quelle, `C`
-  restant libre dans l'alternative, quand le segment contient des mots de `D` qui sont les siens (l'alternative est ou
-  contient le dépendant) ou n'a pas un référent unique. Un mot de `D` que la reprise du contexte partagé a seulement
-  recopié dans le segment n'est pas le sien : ce sont les segments avant la reprise (`definitions:segments_de_base/2`) qui
-  en jugent. Ce que la compilation ne lit pas du dépendant du porteur (son `Δ`, moins ce qu'elle en lit) reste conjoint
+  lecture du segment n'a plus quand `D` est détaché et ses mots retirés). Les dépendants sont posés un à un. Quand le
+  segment contient des mots de `D` qui sont les siens (l'alternative est ou contient le dépendant) ou n'a pas un référent
+  unique : un dépendant reçu est posé tel quel, `C` restant libre dans l'alternative ; l'alternative ne reçoit rien d'un
+  dépendant du porteur. Un mot de `D` que la reprise du contexte partagé a seulement recopié dans le segment n'est pas le
+  sien : ce sont les segments avant la reprise (`definitions:segments_de_base/2`) qui en jugent. Ce que la compilation ne lit pas du dépendant du porteur (son `Δ`, moins ce qu'elle en lit) reste conjoint
   **à côté de la disjonction** (A23, 6).
 - **R2.** `or`, `ou`, `and/or`, `et/ou` : inchangés (une alternative par terme).
 - **R3.** Abstention : la suffisante ne change pas et la ligne est `partielle`, avec une raison nommée, quand
@@ -177,15 +177,19 @@ La suffisante distribuée est `Q_d = ⋀_{i ∈ R} ∃(Tᵢ avec D, lu par le mo
 - `Q_d` implique la suffisante sans A19, `⋀ᵢ ∃Xᵢ` : chaque formule, ou chaque alternative, est la formule compilée à
   laquelle des conditions sont conjointes, jamais retirées ni remplacées. (1) à (4) valent donc encore, et l'inclusion
   dans la suffisante d'avant la règle aussi.
-- Quand `R` contient tous les termes, `Q_d = Φ_par` (hypothèse 6), **sauf** dans les deux cas suivants, où `C` est libre
-  dans une alternative et où `Q_d` n'y exige de `D` que l'existence d'une entité qui le porte. Elle y est alors plus
-  faible qu'une condition posée dans l'alternative, jamais plus forte :
-  (i) `D` est posé tel quel, parce que le segment contient des mots de `D` qui sont les siens ou n'a pas de référent
+- Quand `R` contient tous les termes, `Q_d = Φ_par` (hypothèse 6), **sauf** dans les trois cas suivants, où `Q_d` exige
+  de `D`, dans une alternative, moins qu'une condition posée dans celle-ci, jamais plus. Dans (i) et (ii), `C` y est libre
+  et seule l'existence d'une entité qui porte `D` est exigée ; dans (iii), rien n'y est exigé de `D` :
+  (i) `D` reçu est posé tel quel, parce que le segment contient des mots de `D` qui sont les siens ou n'a pas de référent
   unique (`92L714` fr, « … des centaures » : l'alternative « hostiles des centaures » du terme « relations » est le dépendant
   lui-même) ; (ii) le porteur a plusieurs alternatives et la compilation ne lit pas tout `D` : ce reste est posé à côté
   de la disjonction (sur la base : `11P31`, `43A425`, `71F61`, `71U431`, `73F` et `94L3112` en anglais, `94L3112` en
-  français, soit 7 lignes, toutes `partielle`). Un terme à plusieurs alternatives n'existe que sur une ligne `partielle`
-  (A1).
+  français, soit 7 lignes, toutes `partielle`) ; (iii) l'alternative du porteur est ou contient le dépendant, ou n'a pas
+  de référent unique (« … agressives, hostiles de Jupiter » : l'alternative « hostiles de Jupiter » du terme « activités » ;
+  sur la base : 19 lignes, toutes `partielle`, chacune avec une alternative qui est ou contient le dépendant : `73A622`
+  en ; `73C7454`, `91B1114`, `92B14`, `92B24`, `92B34`, `92B44`, `92B54`, `92C44`, `92D14`, `92D414`, `92G44`, `92H14`,
+  `92L14`, `92L251`, `92L54`, `94M4`, `94P4`, `94R4` en français). Un terme à plusieurs alternatives n'existe que sur une
+  ligne `partielle` (A1).
 - Sinon (`R` ne contient pas tous les termes) `Q_d` **n'implique pas** `Φ_par` : que la portée partagée ne soit pas une
   lecture pour un terme qui a déjà son propre dépendant de même relation est l'hypothèse 7, non une preuve. La ligne est
   alors `partielle` (`partage_non_distribue`).
