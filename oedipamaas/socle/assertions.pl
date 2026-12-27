@@ -115,6 +115,9 @@ erreur(Fs, determination(E, D)) :- member(determination(E, D), Fs), \+ memberchk
 erreur(Fs, quantification(E, Q)) :- member(quantification(E, Q), Fs), \+ memberchk(Q, [numeral, partitif]).
 erreur(Fs, nom_sans_titre(A, N)) :-
     member(nom_sans_titre(A, N), Fs), \+ ( atom(N), memberchk(nom(A, _, _, _), Fs) ).
+erreur(Fs, nom_sans_titre(A, plusieurs(N))) :-                     % au plus un par assertion de nom
+    setof(A0, X^member(nom_sans_titre(A0, X), Fs), As), member(A, As),
+    aggregate_all(count, ( member(F, Fs), F = nom_sans_titre(A0, _), A0 == A ), N), N > 1.
 erreur(Fs, nom_incomplet(A)) :- member(nom_incomplet(A), Fs), \+ memberchk(nom(A, _, _, _), Fs).
 erreur(Fs, qualificatif(Q, A, nombre(N))) :-
     assertion(Fs, A), qualificatif(Q, _),

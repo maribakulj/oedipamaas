@@ -1,5 +1,5 @@
 /*  La désignation relationnelle : l'ORACLE (satisfaction_reference.pl) et le VÉRIFICATEUR (verificateur.pl), d'après la
-    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) et l'interface commune. Les contre-modèles c1 à c10
+    spécification (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 14) et l'interface commune. Les contre-modèles c1 à c10
     de la relecture, chacun avec son jumeau positif, sous un K ouvert (aucune désignation exhaustive) et un K clos ; l'accord
     oracle / vérificateur ; les rejets de preuves forgées. Le moteur optimisé n'est pas appelé. Les décisions du § 9 (portée,
     mention, deux relata, branches au même X) sont en fin de fichier. Sans base.
@@ -425,11 +425,111 @@ ham_titre(G) :-
     avec([entite(e3, homme, p_5), nom(n3, e3, 'King Ham', p_6), nom_sans_titre(n3, 'Ham'), coref(e1, e3)], G).
 test(c_la_forme_titree_n_est_pas_lue) :- k(roi, K), ham_titre(G), q_noe(Q), accord(K, G, Q, Ps), assertion(Ps \== []),
     statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses).
-% deux formes sans titre pour une assertion (graphe anormal) : le vérificateur les contrôle toutes, il n'en ignore aucune
-test(c_deux_formes_sans_titre_jamais_admises) :-
-    k(ham_clos, K), ham_titre(G0), append(G0, [nom_sans_titre(n3, 'Lot')], G1), msort(G1, _), q_noe(Q),
-    avec([], Gb), preuves(K, Gb, Q, [P0]), replacee(G1, P0, P), rejets(K, G1, Q, P, Rs), assertion(memberchk(appuis, Rs)).
+% § 14 : deux formes sans titre pour une assertion font un graphe hors contrat, refusé par le vérificateur et par l'oracle
+% (graphe_de/3 valide les graphes : le fait est ajouté après)
+test(c_deux_formes_sans_titre_verificateur) :-
+    k(ham_clos, K), ham_titre(G0), append(G0, [nom_sans_titre(n3, 'Lot')], G1), q_noe(Q),
+    avec([], Gb), preuves(K, Gb, Q, [P0]), replacee(G1, P0, P), rejets(K, G1, Q, P, Rs),
+    assertion(Rs == [graphe_invalide]).
+test(c_deux_formes_sans_titre_oracle, [error(graphe_invalide(nom_sans_titre_multiple(n3)))]) :-
+    k(ham_clos, K), ham_titre(G0), append(G0, [nom_sans_titre(n3, 'Lot')], G1), q_noe(Q), statut(K, G1, Q, _).
+% sans branche dans la requête, le refus est le même
+test(c_deux_formes_identiques_requete_ordinaire, [error(graphe_invalide(nom_sans_titre_multiple(n3)))]) :-
+    k(ham_clos, K), ham_titre(G0), append(G0, [nom_sans_titre(n3, 'Ham')], G1), ks_noe(Ks), q_nom(Ks, Q),
+    statut(K, G1, Q, _).
 test(c_la_forme_sans_titre_est_lue) :- k(ham_clos, K), ham_titre(G), q_noe(Q), statut(K, G, Q, S),
     assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
 
 :- end_tests(dr_oracle_s9_marque_et_titre).
+
+% --- § 14, B-1 : les modifieurs non subsectifs se lisent sur toute la classe de la tête (contre-exemple E1 de la revue) -----
+
+% « man » coréférent de la tête, avec le trait du lecteur ou la propriété ; et les mêmes hors de la classe
+coreferent(Extra, G) :- avec([entite(e9, man, p_8), coref(e1, e9)|Extra], G).
+
+:- begin_tests(dr_oracle_s14_b1).
+
+test(trait_sur_un_coreferent, [forall(deux_k(Nom))]) :-
+    k(Nom, K), coreferent([modifieur_non_subsectif(e9)], G), q_noe(Q),
+    statut(K, G, Q, S), assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
+% la preuve de l'oracle d'avant la correction est celle du graphe sans le trait, replacée : le vérificateur la refuse
+test(preuve_replacee_refusee, [forall(deux_k(Nom))]) :-
+    k(Nom, K), q_noe(Q), coreferent([], G0), preuves(K, G0, Q, [P0]),
+    coreferent([modifieur_non_subsectif(e9)], G), replacee(G, P0, P), rejets(K, G, Q, P, Rs), assertion(Rs == [appuis]).
+test(jumeau_coreferent_sans_trait) :- coreferent([], G), admis(G).
+test(jumeau_trait_hors_de_la_classe) :-
+    avec([entite(e9, man, p_8), modifieur_non_subsectif(e9)], G), admis(G).
+% le trait sur la tête désignée par le coréférent : la mention qui porte la relation est e1, le trait est sur e0 < e1
+test(trait_sur_le_representant) :-
+    avec([entite(e0, man, p_8), coref(e0, e1), modifieur_non_subsectif(e0)], G), refus(G).
+
+:- end_tests(dr_oracle_s14_b1).
+
+% --- § 14, D-1 (a) : le nom de la notation nié sur la classe de p ---------------------------------------------------------
+
+nom_nie(Extra, G) :- avec([nom(n1, e1, 'noah\'s sons', p_5), neg(n1)|Extra], G).
+negation_de_la_notation(Ks, hyp(designation, negation_autre_designation(nom(e1, Ks)))).
+sans_hyp(H, preuve(I, V, R, S, J, Hs0), preuve(I, V, R, S, J, Hs)) :- selectchk(H, Hs0, Hs).
+
+:- begin_tests(dr_oracle_s14_d1).
+
+% négation certaine (K clos) : la branche n'a plus d'appui positif ; la réfutation de la seule branche A devient inconnue (c3)
+test(certaine_exclut_la_branche) :-
+    k(clos, K), nom_nie([], G), ks_noe(Ks), q_nom(Ks, QA), q_noe(Q),
+    statut(K, G, QA, SA), assertion(SA == ecartee),
+    statut(K, G, Q, S), assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
+% la réfutation de main tient quand la branche est elle-même niée (le nom du possesseur affirmé et nié)
+test(certaine_la_refutation_tient) :-
+    k(clos, K), nom_nie([nom(n5, e2, 'Noah', p_9), neg(n5)], G), q_noe(Q),
+    statut(K, G, Q, S), assertion(S == ecartee).
+test(certaine_preuve_replacee_refusee) :-
+    k(clos, K), q_noe(Q), avec([], G0), preuves(K, G0, Q, [P0]), nom_nie([], G), replacee(G, P0, P),
+    rejets(K, G, Q, P, Rs), assertion(memberchk(pas_d_appui_negatif, Rs)), assertion(\+ memberchk(appuis, Rs)).
+% la négation portée par un coréférent de la tête touche la classe
+test(certaine_sur_un_coreferent) :-
+    k(clos, K), coreferent([nom(n1, e9, 'noah\'s sons', p_5), neg(n1)], G), q_noe(Q),
+    statut(K, G, Q, S), assertion(S == inconnue), preuves(K, G, Q, Ps), assertion(Ps == []).
+% jumeau : la négation hors de la classe de p ne touche pas la branche
+test(jumeau_negation_hors_de_la_classe) :-
+    avec([entite(e9, man, p_8), nom(n1, e9, 'noah\'s sons', p_5), neg(n1)], G), admis(G).
+% jumeau : la négation d'un nom d'un autre individu ne touche pas la notation
+test(jumeau_autre_nom_nie) :-
+    k(clos, K), avec([nom(n1, e1, 'Lot', p_5), neg(n1)], G), q_noe(Q), statut(K, G, Q, S),
+    assertion(S == etablie_sous_hypotheses), accord(K, G, Q, [P]), hyps(P, Hs),
+    assertion(\+ memberchk(hyp(designation, negation_autre_designation(_)), Hs)).
+% négation seulement possible (K ouvert) : la branche vaut, sous negation_autre_designation, comme sur main
+test(possible_hypothese) :-
+    k(ouvert, K), nom_nie([], G), ks_noe(Ks), q_noe(Q),
+    statut(K, G, Q, S), assertion(S == etablie_sous_hypotheses), accord(K, G, Q, [P]), hyps(P, Hs),
+    negation_de_la_notation(Ks, H), assertion(memberchk(H, Hs)).
+test(possible_sans_l_hypothese_refusee) :-
+    k(ouvert, K), nom_nie([], G), ks_noe(Ks), q_noe(Q), preuves(K, G, Q, [P0]), negation_de_la_notation(Ks, H),
+    sans_hyp(H, P0, P), rejets(K, G, Q, P, Rs), assertion(Rs == [hypotheses]).
+% la preuve du graphe sans la négation, replacée sur le graphe qui la porte : il manque l'hypothèse
+test(possible_preuve_replacee_refusee) :-
+    k(ouvert, K), q_noe(Q), avec([], G0), preuves(K, G0, Q, [P0]), nom_nie([], G), replacee(G, P0, P),
+    rejets(K, G, Q, P, Rs), assertion(Rs == [hypotheses]).
+test(jumeau_sans_negation_sans_hypothese) :-
+    k(ouvert, K), avec([], G), q_noe(Q), accord(K, G, Q, [P]), hyps(P, Hs),
+    assertion(\+ memberchk(hyp(designation, negation_autre_designation(_)), Hs)).
+
+:- end_tests(dr_oracle_s14_d1).
+
+% --- § 14, B-2 : le test commun des modifieurs (minuscules, préfixe « ex- » d'une propriété ou d'un nom) -------------------
+
+adoptive_prop(W, G) :- avec([propriete(a1, e1, W, p_1)], G).
+
+:- begin_tests(dr_oracle_s14_b2).
+
+test(propriete_refusee, [forall(member(W, ['Former', 'Adoptive', 'FORMER', 'ex-royal', 'Ex-royal', 'ex-wife', former, ex]))]) :-
+    adoptive_prop(W, G), refus(G).
+test(propriete_admise, [forall(member(W, ['Young', young, extra, exiled, 'Exotic']))]) :-
+    adoptive_prop(W, G), admis(G).
+% le mot d'une mention de la classe : le préfixe seulement
+test(nom_ex_sur_un_coreferent, [forall(member(W, ['ex-wife', 'Ex-wife', 'EX-KING']))]) :-
+    avec([entite(e9, W, p_8), coref(e1, e9)], G), refus(G).
+test(nom_de_la_classe_fermee_sans_prefixe_admis, [forall(member(W, [former, ex, exile, man]))]) :-
+    avec([entite(e9, W, p_8), coref(e1, e9)], G), admis(G).
+test(nom_ex_hors_de_la_classe) :- avec([entite(e9, 'ex-wife', p_8)], G), admis(G).
+
+:- end_tests(dr_oracle_s14_b2).
