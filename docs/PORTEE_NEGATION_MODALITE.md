@@ -1,4 +1,4 @@
-# La portée de la négation et de la modalité (spécification 0.14, 26/12, projet ; I et III implémentés sur branche, en revue)
+# La portée de la négation et de la modalité (spécification 0.15, 26/12, projet ; I et III implémentés sur branche, en revue)
 
 ## 1. Le principe
 
@@ -171,7 +171,13 @@ suivra, comme à l'étape A.
   (jamais `polarite neg`). P garde la coréférence si rien d'autre ne l'en empêche. (3) Un nom (`NOUN` ou `PROPN`)
   rattaché à un jeton du groupe par `acl`, `appos` ou `conj`, et qui porte lui-même un `advmod` de la classe
   `negation_adv` sans particule de `focalisation` (« C'est saint Georges, pas saint Michel », analysé en `acl`), est un
-  membre nié du groupe : aucune coréférence, entités `non_affirme`. Les trois règles ne valent que sous l'option.
+  membre nié du groupe : aucune coréférence, entités `non_affirme`. La règle (3) vaut pour tout groupe de
+  désignation, attribut ou non (« Le tableau représente saint Georges, pas saint Michel » : aucune coréférence entre
+  Georges et Michel, Michel `non_affirme`) (0.15). (4) Un groupe dont un conjoint est introduit par un mot de la classe
+  `alternative_cc` (« saint Georges ou peut-être saint Michel », « Saint George or Saint Michael ») ne pose aucune
+  identité : aucune coréférence pour aucun de ses membres (0.15). Les règles ne valent que sous l'option. Limites
+  déclarées : une négation rattachée en `advcl` (« Cette figure…, pas saint Michel »), un modal dans une apposition
+  (« , perhaps Saint Michael »), « Saint Georges, pas saint Michel » sans copule et « not Saint Michael » analysé en `cc`.
   Un conjoint qui porte lui-même un mot de négation de I-b (« but not Saint Michael either ») est nié comme le groupe,
   même s'il est introduit par un mot de `correction`. La coréférence ne vise jamais
   qu'un seul groupe. Elle n'est pas émise si le sujet est pluriel ou coordonné, ni si plusieurs groupes affirmés sont
@@ -342,6 +348,7 @@ Les repères comptés grossièrement le 26/12 sur les 4 000 textes de la campagn
 
 ## Historique
 
+- 0.15 (28/12) : règle (3) pour tout groupe de désignation ; groupe disjonctif sans coréférence ; limites déclarées.
 - 0.14 (27/12) : héritage des marques non affirmatives par le prédicat coordonné ; conjoint modal non affirmé ; membre nié en `acl`, `appos` ou `conj` ; points de la seconde revue levés.
 - 0.13 (27/12) : prédicat coordonné sans sujet propre lu avec le sujet de P ; membre du groupe nié sans coréférence ; limites déclarées.
 - 0.12 (27/12, revue du code) : une proposition coordonnée (avec son sujet ou sa copule) n'est pas un conjoint de l'attribut ; conjoint nié après « mais » nié ; sujet à déterminant négatif sans coréférence ; III étendu aux conjoints du sujet ; classes `partitif` et `auxiliaire_du_temps`.
