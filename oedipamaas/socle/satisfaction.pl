@@ -108,7 +108,7 @@
 :- use_module(assertions, [valider/2]).
 :- use_module(preference, [politique/3]).
 
-version_noyau('noyau 0.4').
+version_noyau('noyau 0.5').
 budget(300000).                  % appuis examinés par requête
 
 % NOYAU 0.4, Q3 : les preuves conditionnelles complètes trouvées avant une interruption, par requête (voir preuves_interrompues/1)

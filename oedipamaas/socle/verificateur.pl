@@ -10,7 +10,7 @@
     et K:lexique_partiel/1 (points 7 à 9 et 13 des corrections de l'orchestrateur : INC-4 selon le § 3.3 et sur les prémisses des
     contraintes ; le repli d'un mot retenu, ou d'un mot sans sens/4 d'une langue à lexique partiel, n'est pas exhaustif).
     Raisons de rejet (noms des contrôles) : requete, versions, langues, regime, chemins, selection, sigma, appuis,
-    liens, fondements, contraintes, hypotheses, pas_d_appui_negatif, incompatibilites.
+    liens, fondements, contraintes, hypotheses, pas_d_appui_negatif, incompatibilites (et version_incompatible, NOYAU 0.5).
 
     Tranche 2 (§ 6, individus et noms propres) : nom(X, Ks) est un atome d'identité. V3 : un lien designation/3, designation_chaine/2 ou
     designation_par_cle/1 est valide contre K:designe/3 et K:alias/2 (des identifiants d'individus) ; V4 : les faits designe et alias
@@ -33,8 +33,19 @@
 :- use_module(library(error), [must_be/2]).
 :- use_module(assertions, [valider/2]).
 
-% la version du noyau pour laquelle ce vérificateur est écrit
-version_attendue('noyau 0.4').
+% les versions du noyau admises (NOYAU 0.5 ; SPEC P3 v0.3, § 8.1, V3) : 0.5 ; 0.4 seulement si ni la preuve ni le graphe
+% n'emploient un terme de la 0.5 (un complément, Λ, un appui ou une hypothèse de lecture de rôle)
+version_admise('noyau 0.5', _, _).
+version_admise('noyau 0.4', G, P) :- \+ terme_de_0_5(G), \+ terme_de_0_5(P).
+terme_de_0_5(T) :- sub_term(S, T), compound(S), functor(S, N, A), nom_de_0_5(N/A), !.
+nom_de_0_5(complement/3).
+nom_de_0_5(choix/3).
+nom_de_0_5(fait_en/2).
+nom_de_0_5(exclu/2).
+nom_de_0_5(prefere/2).
+nom_de_0_5(exclusion_non_attestee/2).
+nom_de_0_5(role_de_complement/4).
+nom_de_0_5(lecture_sans_negation/3).
 % la liste fermée des natures d'hypothèses (§ 2)
 nature(lecture_sens). nature(inventaire_non_exhaustif). nature(connaissance_non_attestee).
 nature(connaissance_contestee). nature(identite). nature(designation). nature(lecture(relation)).
@@ -130,7 +141,7 @@ ressource('$aborted').
 ressource(unwind(_)).
 ressource(error(resource_error(_), _)).
 
-controle(N) :- member(N, [requete, versions, langues, regime, chemins, selection, sigma, appuis, liens, fondements,
+controle(N) :- member(N, [requete, versions, version_incompatible, langues, regime, chemins, selection, sigma, appuis, liens, fondements,
                           contraintes, hypotheses, pas_d_appui_negatif, incompatibilites]).
 
 % --- La forme (§ 4) --------------------------------------------------------------------------------------------------
@@ -182,10 +193,13 @@ forme_appui(A, contrainte(_)) :- contrainte(A).
 % --- Les contrôles, chacun établi positivement -----------------------------------------------------------------------
 
 etabli(requete, _, requete(Id, _), preuve(Id2, _, _, _, _, _)) :- Id2 == Id.
-% V2 : noyau 0.4, K:version (mode, périmètre et empreinte compris), l'empreinte du graphe
+% V2 : la version du noyau (contrôle à part : version_incompatible), K:version (mode, périmètre et empreinte compris),
+% l'empreinte du graphe
 etabli(versions, c(K, G, _, _, _), _, preuve(_, Vs, _, _, _, _)) :-
-    version_attendue(Vn), K:version(Vk), msort(G, Gs), variant_sha1(Gs, H),
-    Vs = [noyau(Vn), connaissances(Vk), graphe(H), _].
+    K:version(Vk), msort(G, Gs), variant_sha1(Gs, H),
+    Vs = [noyau(_), connaissances(Vk), graphe(H), _].
+etabli(version_incompatible, c(_, G, _, _, _), _, P) :-
+    P = preuve(_, [noyau(Vn)|_], _, _, _, _), version_admise(Vn, G, P), !.
 % V2 : langues(LT, LQ), LT la langue de doc/2, LQ l'argument
 etabli(langues, c(_, _, LT, LQ, _), _, preuve(_, Vs, _, _, _, _)) :-
     Vs = [_, _, _, L], L == langues(LT, LQ).
