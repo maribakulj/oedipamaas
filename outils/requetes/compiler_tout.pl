@@ -38,7 +38,7 @@
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
-    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2 et le lot 3) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et les rôles des compléments) passent par renforcement:controler_compilations/1 AVANT l'ouverture
     de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
     la commande s'arrête et aucun fichier de l'index n'est écrit. Le registre est vide à ce jour : aucune sortie ne change.  */
 :- initialization(main, main).
@@ -79,7 +79,7 @@ main :-
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
     fidelite:corriger_lot3(Cs2, Cs3),
     % les rôles des compléments (SPEC P3 v0.3, § 4) : après la dernière correction, les jumeaux et role_non_decide
-    concurrent_maplist(requetes_iconclass:ajouter_roles_a_la_ligne, Cs3, Cs),
+    fidelite:corriger_roles(requetes_iconclass:ajouter_roles_a_la_ligne, Cs3, Cs),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
@@ -108,8 +108,6 @@ main :-
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
     comptes_du_lot3(Cs2, Cs3),                                   % avant les rôles : les jumeaux ne sont comptés par aucun détecteur
-    aggregate_all(count, ( member(compilation(_, _, _, _, _, St, Rs, _), Cs), memberchk(St, [compilee, partielle, non_prise_en_charge]), memberchk(role_non_decide(_), Rs) ), NRoles),
-    format(user_error, "roles : ~d lignes portent role_non_decide~n", [NRoles]),
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
@@ -171,7 +169,7 @@ releve_des_defauts(Base, Cs1, Cs, Opt) :-
 % R3 bis (docs/RENFORCEMENT_SUFFISANTE.md) : une note renforcee(R) hors registre (renforcement(regle_hors_registre(R))) arrête le lot : elle est
 % relancée, elle ne devient pas une ligne « invalide ». Les autres exceptions gardent leur traitement.
 compiler_un(N-L, C) :-
-    (   catch(requetes_iconclass:compiler_sans_roles(N, L, C0), E,
+    (   catch(requetes_iconclass:sans_roles(requetes_iconclass:compiler(N, L, C0)), E,
               ( renforcement:relancer_si_hors_registre(E),          % R3 bis : arrête le lot (sinon : réussit, et l'exception devient une ligne invalide)
                 C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
     ->  C = C0

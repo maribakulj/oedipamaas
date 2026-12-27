@@ -1,6 +1,7 @@
 /*  La compilation des libellés d'Iconclass en requêtes du noyau (docs/PLAN_V1.md, C3 ; docs/NOYAU.md, § 3).
 
-    compiler(+N, +Langue, -Compilation)   compiler_sans_roles/3 puis ajouter_roles/2 (ci-dessous)
+    compiler(+N, +Langue, -Compilation)   compiler_sans_roles/3 puis ajouter_roles_a_la_ligne/2 ; sous sans_roles/1, la
+                                          seconde étape est différée (la compilation d'un lot : fidelite:corriger_roles/3)
         Compilation = compilation(N, Langue, Type, Suff, Nec, Statut, Raisons, Famille)
           Suff, Nec   requete(N, Formule) | aucune   la condition suffisante, la condition nécessaire
           Statut      compilee | partielle | non_prise_en_charge | invalide
@@ -82,7 +83,7 @@
     raison finale en porte une dont la règle n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
     (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
 */
-:- module(requetes_iconclass, [ compiler/3, compiler_sans_roles/3, ajouter_roles/2, ajouter_roles_a_la_ligne/2,
+:- module(requetes_iconclass, [ compiler/3, compiler_sans_roles/3, sans_roles/1, ajouter_roles_a_la_ligne/2,
                                 compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -104,12 +105,25 @@
 :- use_module(assertions, []).
 :- use_module(lectures, []).
 
+:- meta_predicate sans_roles(0).
+
 compiler(N, L, Compilation) :-
     compiler_sans_roles(N, L, C0),
-    ajouter_roles_a_la_ligne(C0, Compilation).
+    (   roles_differes -> Compilation = C0 ; ajouter_roles_a_la_ligne(C0, Compilation) ),
+    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+    renforcement:controler_raisons(Raisons).
+
+% sans_roles(:But) : But, résolu une fois, où compiler/3 diffère l'étape des rôles. Une compilation d'un lot (compiler_tout.pl) la
+% diffère jusqu'après la dernière correction d'ensemble (SPEC P3 v0.3, § 4.4) ; l'appelant DOIT alors l'appliquer (fidelite:corriger_roles/3).
+% La variable globale est propre au fil d'exécution.
+sans_roles(But) :-
+    (   nb_current(oedipamaas_roles_differes, Avant) -> true ; Avant = false ),
+    setup_call_cleanup(nb_setval(oedipamaas_roles_differes, true), once(But), nb_setval(oedipamaas_roles_differes, Avant)).
+
+roles_differes :- nb_current(oedipamaas_roles_differes, true).
 
 % compiler_sans_roles(+N, +L, -Compilation) : la compilation sans les rôles des compléments (SPEC P3 v0.3, § 4.4 : les détecteurs, les
-% corrections d'ensemble et la famille sont calculés sur elle ; ajouter_roles/2 vient après la dernière)
+% corrections d'ensemble et la famille sont calculés sur elle ; l'étape des rôles vient après la dernière)
 compiler_sans_roles(N, L, Compilation) :-
     compiler_brute(N, L, C0),
     necessaire_separee:affiner_compilation(C0, Compilation),        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
@@ -324,7 +338,8 @@ compiler_avec_voisins(N, L, C) :-
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
     fidelite:corriger_lot3(Cs2, Cs3),
-    ajouter_roles(Cs3, Cs),                                 % SPEC P3 v0.3 : les jumeaux et role_non_decide, après la dernière correction
+    % SPEC P3 v0.3 : les jumeaux et role_non_decide, après la dernière correction d'ensemble
+    fidelite:corriger_roles(ajouter_roles_a_la_ligne, Cs3, Cs),
     renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
@@ -671,8 +686,6 @@ subdivision_de_personne(N) :- sub_atom(N, _, 1, A, ')'), A > 0, \+ sub_atom(N, _
 % Pour chaque complement(v(V), L, v(E)) de la suffisante : un rôle décidé par les lectures du libellé (Λ du lecteur) ajoute
 % role(v(V), R, v(E)) à côté de son complément ; sans rôle décidé, la raison role_non_decide(site(Partie, Phrase, Rang)) rend la
 % ligne partielle. Aujourd'hui le lecteur ne produit aucun Λ (la diathèse n'est pas écrite) : aucun rôle n'est décidé.
-
-ajouter_roles(Cs0, Cs) :- must_be(list, Cs0), maplist(ajouter_roles_a_la_ligne, Cs0, Cs).
 
 ajouter_roles_a_la_ligne(compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
     memberchk(St, [compilee, partielle, non_prise_en_charge]), S = requete(Id, F),

@@ -168,7 +168,7 @@
                       corriger_lot2/2, raisons_lot2/4, negation_de_modificateur/4, genitif_lu_comme_identite/4,
                       absolue_lue_comme_apposition/4, repere_temporel_perdu/4, adversaire_mal_rattache/4,
                       position_de_variable/3, atomes_sans_position/2,
-                      corriger_lot3/2, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
+                      corriger_lot3/2, corriger_roles/3, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
                       detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
                       parenthese_gabarit_non_lue/4 ]).
@@ -178,6 +178,8 @@
 :- use_module(library(pairs)).
 :- use_module(library(pcre)).
 :- use_module(library(assoc)).
+:- use_module(library(thread)).
+:- meta_predicate corriger_roles(2, +, -).
 :- use_module(requetes, []).
 :- use_module(definitions, []).
 :- use_module(libelles_iconclass, []).
@@ -1136,6 +1138,13 @@ pronom_relatif_de(Ts, Role, P, Ix, Ie, Prep, Forme) :-
 raisons_lot3(N, L, F, Rs) :-                                                   % (detecter_lot2/6 : l'enveloppe commune, malgré son nom)
     findall(R, ( detecteur_lot3(Nom, Pred, _), etat_du_detecteur(Nom, actif),
                  detecter_lot2(Nom, Pred, N, L, F, Rs1), member(R, Rs1) ), Rs).
+
+% corriger_roles(:Ajouter, +Compilations0, -Compilations) : l'étape des rôles des compléments (SPEC P3 v0.3, § 4.4 ; D-R2 (a)), la dernière,
+% APRÈS corriger_lot3/2, ligne par ligne : call(Ajouter, C0, C) (requetes_iconclass:ajouter_roles_a_la_ligne/2). Elle est posée ici pour
+% que la liste contrôlée et écrite soit, comme pour les autres, la sortie de la dernière correction.
+corriger_roles(Ajouter, Cs0, Cs) :-
+    must_be(list, Cs0),
+    concurrent_maplist(Ajouter, Cs0, Cs).
 
 % corriger_lot3(+Compilations0, -Compilations) : C20 et C21 sur la liste de compilation/8, APRÈS corriger_lot2/2, ligne par ligne, même règle (ligne_a_raisons/3) : Q_s, Q_n, type et famille ne changent pas,
 % une compilee qui reçoit une raison devient partielle, une partielle ou une non_prise_en_charge à requête reçoit la raison sans changer de statut.
