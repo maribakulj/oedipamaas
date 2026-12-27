@@ -416,8 +416,20 @@ Le renommage d'un contrôle d'invariance, qui remplace les mots en gardant la pa
 ne prouve rien sur une requête à branche.
 
 **Limite ouverte (27/12).** L'écriture commitée ne fait pas partager aux éléments de `Tetes` le mot abstrait d'un
-même mot hors de la branche. Avec `Tetes = [son]`, `type(p,son)` et `type(p,homme)` au dehors donnent ainsi la même
-signature. La lettre du premier alinéa demande ce partage, mais l'auteur des tests du témoin y lit aussi une seconde
+même mot hors de la branche : le code lit `Tetes` comme un seul ensemble, comme les clés d'un `nom/2`. Avec `Tete = fils`
+et `Tetes = [son]`, `type(p,son)` et `type(p,homme)` au dehors donnent ainsi la même signature. Avec `Tete = son`, elles
+diffèrent, car le mot du dehors partage alors le mot abstrait de la tête. En sens inverse, `Tetes` partage le mot abstrait
+d'un ensemble de clés de même contenu (`Tetes = ['A']` et `nom(_, ['A'])`), ce qui est plus fin, donc sûr. La lettre du premier alinéa demande ce partage, mais l'auteur des tests du témoin y lit aussi une seconde
 lecture possible. La différence est sans effet tant qu'aucune famille à branche n'est approuvée. Elle doit être
-tranchée, et l'implémentation alignée, **avant** toute approbation d'une telle famille. Rapport :
-`lot_rp/final/fusion_652be28/TEMOIN_RELATIONNELLE.md` (données).
+tranchée, et l'implémentation alignée, **avant** toute approbation d'une telle famille. Rapports :
+`lot_rp/final/fusion_652be28/TEMOIN_RELATIONNELLE.md` (données) et la revue
+`/mnt/project-files/revues_2612/pr132_suite/REVUE_OPUS.md`, § 2, qui donne les options : (a) mot à mot, (b) ensemble.
+
+### 16.2 Garde mécanique (orchestrateur, 27/12, demandée par le fil d'intégration)
+
+Tant que la limite du § 16.1 n'est pas tranchée, **aucune famille à branche n'est approuvable**. `codage:controler_entree/1`
+refuse toute entrée `famille_justifiee(Sig, LQ)` dont la chaîne `Sig` contient la sous-chaîne `relationnelle(`. Le refus
+est l'erreur `domain_error(famille_sans_branche, E)`, où `E` est l'entrée entière. Il est levé après le contrôle de
+forme et avant celui de `signature_valide/1`. Comme toute erreur de la politique, il n'est jamais ignoré : la politique
+entière est refusée, et rien ne se certifie par elle. Une politique sans aucune entrée à branche se comporte exactement
+comme avant. Cette garde se lève par décision, en même temps que le choix entre (a) et (b).
