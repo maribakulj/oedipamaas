@@ -1,39 +1,55 @@
-/*  Acceptation de « l'héritage d'une personne n'élargit pas un nom aux autres individus » (SPEC_HERITAGE_NOMS v0.1, 26/12 ;
-    constat : p3_preposition_2412/ANALYSE_303.md, § 4).
+/*  Acceptation de « l'héritage d'une personne n'élargit pas un nom aux autres individus » (SPEC_HERITAGE_NOMS v0.2, 27/12,
+    section « v0.2 » ; sha256 : a4aef1b5f02664e7… ; la v0.1 donne le constat, H-1 à H-3 et les invariants).
 
     CE QUE LA SPÉCIFICATION DIT.
-      H-1  l'héritage H1 n'ajoute à nom(X, [K]) que les clés de l'ancêtre qui désignent le même individu que K (variantes
-           déclarées par les listes de noms des notations d'individu), ou K lui-même ;
-      H-2  sans variante déclarée, nom(X, [K]) reste tel quel ;
-      H-3  la forme H3 (v(personne)) et la raison personne_heritee_non_liee ne changent pas ;
-      invariants : retrait seulement (nouvelle liste incluse dans l'ancienne, donc nouvelle suffisante => ancienne) ; aucune
-      ligne ne gagne « compilee ».
+      H-1     l'héritage H1 n'ajoute à nom(X, [K]) que les variantes déclarées du même individu, ou K (idéal) ;
+      D-EH-A  sont des déclarations de variantes les listes de noms des notations d'individu ET de récit qui ne sont ni un
+              libellé « story of X » ni une paire. Le choix se fait par ancêtre, pas par clé : les listes impures restent
+              donc ajoutées (limite écrite) ;
+      D-EH-P  une paire « A & B » (reconnue au seul « & ») ne déclare aucune variante : [K] seul (limite écrite) ;
+      H-2     sans variante déclarée, nom(X, [K]) reste tel quel ;
+      H-3     la forme H3 (v(personne)) et la raison personne_heritee_non_liee ne changent pas ;
+      invariants : retrait seulement (nouvelle suffisante => ancienne) ; aucune ligne ne gagne « compilee ».
+    La v0.2 rend l'attendu de chaque ligne EXACT : avec un ancêtre qui déclare, la liste est celle d'avant ; sinon [K].
 
-    CE QU'ELLE NE DÉCIDE PAS (les tests bornent alors, sans choisir : aucune clé n'est ni exigée ni interdite).
-      (A) des noms du même individu qui ne figurent ensemble dans AUCUNE liste d'une notation d'individu (JUPITER / ZEUS,
-          HERCULE / HERCULES / HERACLES, APOLLO / PHOEBUS, HARPAGE / HARPAGUS) : synonymes/1 ci-dessous ;
-      (B) des clés qu'une liste d'individu réunit sans qu'elles désignent un même individu (DOMINICAN, MAROC ; les membres
-          de COSMAS & DAMIAN) : polluant/1 et membres_distincts/2 ci-dessous.
-    Ces deux listes sont des TOLÉRANCES de test (elles élargissent l'intervalle admis), jamais des exigences, et elles
-    n'ont aucune raison de se retrouver dans le code testé (la spécification interdit les listes de mots).
-    La spécification ne dit rien de la nécessaire : les tests exigent seulement qu'elle reste un retrait et qu'elle soit
-    impliquée par la suffisante.
+    L'ORACLE (section « L'oracle » ci-dessous) n'emploie que la spécification, la ressource et l'index d'AVANT :
+      l'ancêtre : le premier, dans l'ordre d'arbre:ancetre/2, qui est une notation d'individu ou de récit à liste de noms
+        (def/5 de definitions_index) ou dont le libellé est « story of X » / « histoire de X » (la désignation de l'ancêtre
+        n'est pas changée par E-H) ;
+      K : le nom de l'ancienne liste écrit dans le libellé au rang du mot que porte la variable (e_P_I : mot I de la
+        phrase P), titres sautés ;
+      la paire : « & » dans le nom entre parenthèses de la notation.
+    Le code testé n'est appelé que pour compiler. La nécessaire n'est pas nommée par la v0.2 : les tests exigent seulement
+    qu'elle reste un retrait et qu'elle soit impliquée par la suffisante.
 
-    LES ATTENDUS des cas fixes viennent du libellé (quel mot porte la variable : e_P_I est le mot de rang I) et de la
-    ressource (le test « attendus_coherents_avec_la_ressource » le contrôle), jamais d'une sortie du code testé. L'AVANT
-    (suffisante, nécessaire, statut, raisons) est lu dans l'index de référence base_ref_2612b, produit par l'ancien
-    comportement ; il est aussi le mutant « union de tout » : le contrôle doit le refuser.
+    LES LIMITES CONNUES (v0.2, « Tests ») : l'ensemble des lignes en défaut doit être exactement l'ensemble publié. D'où
+    viennent les listes de la revue (/mnt/project-files/heritage_noms_2612/revue_2612/) et ce qu'on en retient ici :
+      pertes_meme_individu.tsv (127 lignes) : comparaison de l'index d'avant et de l'index reconstruit avec le code, filtrée
+        par le jugement « même individu » de l'auditeur. La colonne « nouvelle liste » est une sortie du code : elle n'est
+        PAS reprise. L'ensemble des 127 lignes, lui, se retrouve à l'identique par l'oracle (spécification, ressource, table
+        meme_individu/1) : il sert d'attendu (pertes_publiees/1).
+      h1_impures.tsv (217 lignes) : journal des appels internes de H1 pendant l'exécution du code (wrap_predicate sur
+        heritage), croisé avec le jugement d'impureté de l'implémenteur, non revu. NON REPRIS comme ensemble de lignes : ce
+        n'est pas l'ensemble des suffisantes en défaut. 7 de ses lignes n'ont pas la liste impure dans leur suffisante
+        (11H(ALBERT THE GREAT)12 en ; 11H(FIDELIS)11 et )119 en et fr ; 11H(THOMAS AQUINAS)12 et )121 fr), et 35 lignes qui
+        l'ont y manquent (dont 11H(THOMAS OF VILLANUEVA) en, 98B(SEXTUS, M.)51, 98C(SPARTAN WOMEN)4). Moyen proposé et
+        employé : la dérivation par l'oracle sur les suffisantes, 245 lignes (impures_en_defaut/1). Seul le JUGEMENT par
+        liste (quelles clés ne sont pas le même individu : jugement/2, colonne 6 du fichier) est repris : c'est une lecture
+        de la ressource, pas une sortie du code. Il n'est pas exhaustif (seules les listes vues par ce journal sont jugées).
+      h1_k_autre.tsv (2465 lignes) : même journal ; lignes où H1 ajoute au moins deux clés et où K n'est pas le nom de la
+        notation. Ce n'est pas une liste de défauts (ACACE / ACHATIUS y figurent) : non repris. L'exactitude ligne à ligne
+        sur l'index complet couvre toutes ces lignes.
 
-    Cas tirés : 40 lignes à héritage H1 (suffisante avec nom(v(V), L), V \== personne, |L| >= 2 ; 5158 lignes) de l'index
-    de référence : liste triée des N-L, set_random(seed(20261226)), random_permutation/2, les 40 premières (l'une d'elles,
-    71H1451 en, est rangée avec les lignes nommées).
+    LES CAS FIXES : libellé et ressource ; le test « attendus_coherents_avec_l_oracle » le contrôle. Cas « tirage » : 40
+    lignes à héritage H1 de l'index d'avant (liste triée des N-L, set_random(seed(20261226)), random_permutation/2, les 40
+    premières ; l'une d'elles, 71H1451 en, est rangée avec les lignes nommées).
 
     BASE. OEDIPAMAAS_BASE (copie de base_ref_2612b/base) ; l'index d'avant est BASE/requetes_index.pl, ou le fichier de
     OEDIPAMAAS_HERITAGE_AVANT quand la base a été reconstruite avec le nouveau code. Sans base : groupes SAUTÉS, avec un
     avertissement. OEDIPAMAAS_INDEX_APRES (requetes_index.pl reconstruit avec le nouveau code) active le contrôle sur
     l'index complet ; sans elle il est sauté, avec un avertissement.
-    GÉNÉRATIF. Graine 20261226, ou OEDIPAMAAS_GRAINE_HERITAGE ; taille 150, ou OEDIPAMAAS_TAILLE_HERITAGE ; un échec
-    écrit la graine, la ligne et les violations.  */
+    GÉNÉRATIF. Graine 20261226, ou OEDIPAMAAS_GRAINE_HERITAGE ; taille 150, ou OEDIPAMAAS_TAILLE_HERITAGE (par strate) ;
+    un échec écrit la graine, la ligne et les violations.  */
 :- encoding(utf8).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -47,7 +63,8 @@
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S),
    asserta(user:file_search_path(socle_heritage, S)).
 
-:- dynamic avant/3, indiv/2, charge/0.
+:- dynamic avant/3, charge/0, apres_lu/1.
+:- discontiguous cas/4.
 
 % ===================================================================================================================
 % La base
@@ -81,7 +98,7 @@ charger :-
            ( fichier_base(F, C), load_files(C, [if(not_loaded)]) )),
     use_module(socle_heritage(requetes_iconclass), []),
     use_module(socle_heritage(arbre), []),
-    charger_avant, charger_ressource_des_noms,
+    charger_avant,
     assertz(charge).
 
 lire_lignes(Fichier, Lignes) :-
@@ -102,118 +119,263 @@ charger_avant :-
                     'l\'index d\'avant doit porter nom(_, [\'DAVID\',\'GOLIATH\']) sur 71H1451 en ; donner OEDIPAMAAS_HERITAGE_AVANT'))
     ).
 
-% la ressource des noms d'individus : les listes de noms des notations d'INDIVIDU (deux langues)
-charger_ressource_des_noms :-
-    forall(( definitions_index:definition(_, _, def(individu, Ex, _, _, _)), member(un_de([[nom(Ks)]]), Ex), is_list(Ks),
-             member(K, Ks), member(K2, Ks), K \== K2 ),
-           ( indiv(K, K2) -> true ; assertz(indiv(K, K2)) )).
-
 % ===================================================================================================================
-% Les tolérances (ce que la spécification ne décide pas)
+% L'oracle (spécification v0.2, ressource, index d'avant)
 % ===================================================================================================================
 
-% (B) clés des listes d'individu qui ne sont pas un nom de l'individu : ni exigées ni interdites
-polluant(K) :-
-    memberchk(K, ['STS', 'DOMINICAN', 'BENEDICTINE', 'CARMELITE', 'CARTHUSIAN', 'FRANCISCAN', 'FRANCISCAINS', 'LAZARIST',
-                  'VINCENTIAN CONGREGATION', 'ANTIOCH', 'CANTERBERY', 'CANTERBURY', 'VILLANUEVA', 'MAROC', 'MARTYRS',
-                  'GRAAL', 'ROMAN', 'ISH', 'SPARTA', 'SPARTE', 'SPARTAN WOMEN', 'NOAH\'S SONS', 'DONATIEN']).
-% (B) individus distincts réunis par la liste d'une notation de groupe (11H(COSMAS & DAMIAN) …), ou attribution douteuse
-membres_distincts(A, B) :- ( membres_(A, B) ; membres_(B, A) ).
-membres_(A, B) :-
-    member(G1-G2, [ ['COSMAS', 'COME']-['DAMIAN', 'DAMIEN'], ['CRISPIN', 'CREPIN']-['CRISPINIAN', 'CREPINIEN'],
-                    ['GERVASE', 'GERVAIS']-['PROTASE', 'PROTAIS'], ['CYR', 'CYRICUS']-['JULITTA', 'JULITTE'],
-                    ['GIOVANNI', 'JEAN', 'JOHN']-['PAOLO', 'PAUL'], ['AUGUSTINE']-['NICHOLAS OF TOLENTINO', 'NICOLAS DE TOLENTINO'],
-                    ['HARMODIUS']-['ARISTOGITON'] ]),
-    memberchk(A, G1), memberchk(B, G2).
+% la liste de noms d'une notation dans la ressource
+noms_ressource(A, L, Ks) :-
+    definitions_index:definition(A, L, def(_, Ex, _, _, _)), member(un_de([[nom(Ks0)]]), Ex), is_list(Ks0), !, sort(Ks0, Ks).
+type_ressource(A, L, T) :- definitions_index:definition(A, L, def(T, _, _, _, _)), !.
 
-doit_garder(K, K2) :- indiv(K, K2), \+ polluant(K2), \+ polluant(K), \+ membres_distincts(K, K2), \+ groupe(K), \+ groupe(K2).
-groupe(K) :- sub_atom(K, _, _, _, ' & ').
+% un libellé « story of X » (en français « histoire de X »), sans parenthèses
+libelle_histoire(A, L) :-
+    libelles_lus:partie(A, L, 1, _, Net, _, _),
+    member(D, ['story of ', 'the story of ', 'histoire de ', 'histoire d\'', 'l\'histoire de ']), atom_concat(D, _, Net), !.
 
-% (A) même individu, sous des noms qu'aucune liste d'individu ne réunit : tolérés
-peut_garder(K, K2) :- indiv(K, K2).
-peut_garder(K, K2) :- synonymes(G), memberchk(K, G), member(K2, G), K2 \== K.
+% une paire : « & » dans le nom entre parenthèses de la notation (D-EH-P)
+notation_paire(A) :-
+    sub_atom(A, B, 1, _, '('), !, B1 is B + 1, sub_atom(A, E, 1, _, ')'), E > B1, !,
+    Lg is E - B1, sub_atom(A, B1, Lg, _, Nom), sub_atom(Nom, _, _, _, ' & ').
 
-synonymes(G) :- member(G,
-   [ ['ACHILLE','ACHILLES'], ['ADMETE','ADMETUS'], ['AEACUS','EAQUE'], ['AEGEUS','EGEE'],
-     ['AEMILIUS PAPINIANUS','PAPINIANUS','PAPINIEN'], ['AEOLUS','EOLE'], ['AESCHYLUS','ESCHYLE'],
-     ['AESCULAPIUS','ASCLEPIUS','ESCULAPE'], ['ALBINIUS, L.','LUCCIUS ALBINUS','LUCIUS ALBINIUS'], ['AMAZONES','AMAZONS'],
-     ['ANCHISE','ANCHISES'], ['ANCUS MARTIUS','KING ANCUS MARTIUS','MARCIUS'], ['ANDROCLES','ANDROCLUS'],
-     ['ANDROMACHE','ANDROMAQUE'], ['ANTIOCHUS I','SOTER'], ['ANTOINE','MARK ANTONY'], ['APHRODITE','VENUS'],
-     ['APOLLO','APOLLON','PHEBUS','PHOEBUS'], ['APPIUS CLAUDIUS CAECUS','CLAUDIUS, A.'],
-     ['AQUILIUS, M\'.','MANIUS AQUILIUS','MOENIUS AQUILIUS'], ['AQUILO','BOREAS','BOREE'], ['ARES','MARS'],
-     ['ARIADNE','ARIANE'], ['ARISTAEUS','ARISTEE'], ['ARISTOMENE','ARISTOMENES'], ['ARTEMIS','DIANA','DIANE'],
-     ['ARTEMISE','ARTEMISIA'], ['ASCAGNE','ASCANIUS','IULE','JULUS'], ['ASTRAEA','ASTREE','DICE','DIKE'],
-     ['ATREE','ATREUS'], ['ATTIS','ATYS'], ['ATTIUS NAVIUS','NAVIUS'], ['AURELIAN','AURELIEN'], ['AURORA','AURORE','EOS'],
-     ['BACCHUS','DIONYSOS','DIONYSUS','DIONYSOS-ZAGREUS','ZAGREUS'], ['BAPTIST','JOHN'], ['BERECYNTIA','CYBELE'],
-     ['BRUTUS, M.J.','MARCUS JUNIUS BRUTUS'], ['C','C FABIUS DORSUO','DORSO','FABIUS DORSUO, C.'],
-     ['C','C FURIUS CRESSINUS','FURIUS CRESSINUS, C.'], ['C','C POPILIUS LAENAS','LAENAS, C.P.'],
-     ['CAIUS DUILIUS','DUILIUS, C.','GAIUS DUILIUS'], ['CAIUS FABRICIUS','FABRICIUS, C.'],
-     ['CAIUS MUTIUS SCAEVOLA','GAIUS MUCIUS SCAEVOLA','SCAEVOLA, C.M.'],
-     ['CAIUS SEMPRONIUS GRACCHUS','GAIUS SEMPRONIUS GRACCHUS','GRACCHUS, C.S.'], ['CAMILLA','CAMILLE'],
-     ['CANACE','CANACHE'], ['CASSIUS, SP.','SPURIUS CASSIUS'],
-     ['CATILINE','LUCIUS SERGIUS CATALINA','LUCIUS SERGIUS CATILINA'],
-     ['CATO THE ELDER','MARCUS PORCIUS CATO','MARCUS PORCIUS CATO THE ELDER'],
-     ['CATO THE YOUNGER','MARCUS PORCIUS CATO','MARCUS PORCIUS CATO THE YOUNGER'], ['CEPHALE','CEPHALUS'],
-     ['CERES','DEMETER'], ['CICERO','CICERON'], ['CIMBRIAN','CIMBRIAN WOMEN'], ['CIMON','CIMON THE ATHENIAN'],
-     ['CIVILIS','JULIUS CLAUDIUS CIVILIS'], ['CLAUDE','CLAUDIUS','CLAUDIUS THE ROMAN'],
-     ['CLAUDIUS','CLODIUS PULCHER, P.','PUBLIUS CLODIUS PULCHER'], ['CLEOPATRA','CLEOPATRE'],
-     ['CNEIUS POMPEIUS MAGNUS','GNAEUS POMPEIUS MAGNUS','POMPEY'], ['COMMODE','COMMODUS','COMMODUS THE ROMAN'],
-     ['CORIOLAN','CORIOLANUS'], ['CORNELIA','CORNELIE'], ['CRASSUS, M.L.','M','M LICINIUS CRASSUS'],
-     ['CRESUS','CROESUS'], ['CRONOS','CRONUS','SATURN','SATURNE'], ['CUPID','CUPIDON','EROS'],
-     ['CURTIUS, M.','MARCUS CURTIUS'], ['DAEDALUS','DEDALE'], ['DANAIDES','DANAIDS'], ['DARIUS','DARIUS I'],
-     ['DEMOCRITE','DEMOCRITUS'], ['DEMOSTHENE','DEMOSTHENES'], ['DENTATUS, M\'.C.','MANIUS CURIUS DENTATUS'],
-     ['DIDO','DIDON'], ['DIOGENE','DIOGENES'], ['DIOSCURES','DIOSCURI'], ['EMPEDOCLE','EMPEDOCLES'],
-     ['EVANDER','EVANDRE'], ['FABIUS MAXIMUS, Q.','QUINTUS FABIUS MAXIMUS CUNCTATOR'], ['FAVONIUS','ZEPHYR','ZEPHYRUS'],
-     ['FLORA','FLORE'], ['GAIA CAECILIA','TANAQUIL'], ['GALATEA','GALATEE'], ['HADES','PLUTO','PLUTON'],
-     ['HANNO','HANNON DE CARTHAGE'], ['HARMONIA','HARMONIE'], ['HARPAGE','HARPAGUS'], ['HEBE','JEUNESSE','JUVENTAS'],
-     ['HEPHAESTUS','HEPHAISTOS','VULCAIN','VULCAN'], ['HERA','JUNO','JUNON'], ['HERACLES','HERCULE','HERCULES'],
-     ['HERACLITE','HERACLITUS'], ['HERMAPHRODITE','HERMAPHRODITUS'], ['HERMES','MERCURE','MERCURY'],
-     ['HERSILIA','HERSILIE'], ['HESTIA','VESTA'], ['HIPPOCLIDES','HIPPOCLIDES DE CORINTHE','HIPPOCLIDES OF CORINTH'],
-     ['HIPPOCRATE','HIPPOCRATES'], ['HYMEN','HYMENEE'], ['HYPNOS','SLEEP','SOMNUS'], ['JULIA','JULIE'],
-     ['JULIUS SABINUS','SABINUS, J.'], ['JUPITER','ZEUS'], ['JUBELLIUS TAUREA, T.','T JUBELLIUS TAUREA'],
-     ['LEONIDAS','LEONIDAS I'], ['LEPIDE','LEPIDUS, M.A.','MARCUS AEMILIUS LEPIDUS'], ['LEUCIPPE','LEUCIPPUS'],
-     ['LEUCOTHEA','LEUCOTHOE'], ['LIVIA','LIVIE'], ['LUCIUS AELIUS SEJANUS','SEJAN','SEJANUS, L.A.'],
-     ['LUCIUS AEMILIUS PAUL','PAUL EMILE','PAULUS, L.A.'], ['LUCIUS CAECILIUS METELLUS','METELLUS, L.C.'],
-     ['LUCIUS SICCIUS','SICCIUS, L.'], ['LUCRECE','LUCRETIA'], ['LYCURGUE DE SPARTE','LYCURGUS'],
-     ['LYSIMACHUS','LYSIMAQUE'], ['MAELIUS, SP.','SPURIUS MAELIUS'], ['MANLIUS, M.','MARCUS MANLIUS CAPITOLINUS'],
-     ['MARC AURELE','MARCUS AURELIUS'], ['MARCUS ATILIUS REGULUS','REGULUS, M.A.'], ['MARCUS OPPIUS','OPPIUS, M.'],
-     ['MELEAGER','MELEAGRE'], ['METIUS SUFFETIUS','METTIUS FUFETIUS'], ['MILON','MILON DE CROTONE','MILON OF CROTON'],
-     ['MINERVA','MINERVE'], ['MINOTAUR','MINOTAURE'], ['MOABITE','RUTH'], ['NEANTHES','NEANTHUS'],
-     ['NEOPTOLEME','NEOPTOLEMUS'], ['NEPTUNE','POSEIDON'], ['OCEAN','OCEANUS'], ['OCYRHOE','OCYROE'],
-     ['OEDIPE','OEDIPUS'], ['ORESTE','ORESTES'], ['ORPHEE','ORPHEUS'], ['OTHRIADES','OTHRYADES'], ['OVID','OVIDE'],
-     ['P CORNELIUS SCIPIO AFRICANUS','P CORNELIUS SCIPIO AFRICANUS MAJOR','SCIPIO AFRICANUS MAJOR'],
-     ['P CORNELIUS SCIPIO AFRICANUS MINOR','PCORNELIUS SCIPIO AFRICANUS MINOR','SCIPIO AFRICANUS MINOR'],
-     ['P CORNELIUS SCIPIO NASICA','P CORNELIUS SCIPION NASICA','SCIPIO NASICA, P.C.'], ['P QUINTILIUS VARUS','VARUS, P.Q.'],
-     ['PALAEMON','PALEMON'], ['PANDORA','PANDORE'], ['PANTHEA','PANTHEE'], ['PELEE','PELEUS'], ['PELIAS','PELIAS & NELEUS'],
-     ['PENEE','PENEUS'], ['PENTHEE','PENTHEUS'], ['PERILLE','PERILLUS'], ['PERSEE','PERSEUS'], ['PHEBUS','PHOEBUS'],
-     ['PHILIP','PHILIP OF MACEDON','PHILIPPE DE MACEDOINE'], ['PHINEE','PHINEUS'], ['PINDAR','PINDARE'],
-     ['POLYCRATE','POLYCRATES'], ['POMPEIUS, S.','SEXTUS POMPEIUS'], ['PRIAPE','PRIAPUS'], ['PROMETHEE','PROMETHEUS'],
-     ['PROSERPINA','PROSERPINE'], ['PTOLEMEE II PHILADELPHE','PTOLEMY II','PTOLEMY PHILADELPHUS'],
-     ['QUINTUS SERTORIUS','SERTORIUS, Q.'], ['SABINE','SABINE WOMEN','SABINES'], ['SALMONEE','SALMONEUS'],
-     ['SARDANAPALE','SARDANAPALUS'], ['SENECA','SENEQUE'], ['SEPTIME SEVERE','SEPTIMIUS SEVERUS','SEVERUS, L.S.'],
-     ['SILENE','SILENUS'], ['SOCRATE','SOCRATES'], ['TANTALE','TANTALUS'],
-     ['TARQUIN','TARQUIN THE ELDER','TARQUINIUS PRISCUS','TARQUINIUS SUPERBUS'], ['TELEMACHUS','TELEMAQUE'],
-     ['THEMISTOCLE','THEMISTOCLES'], ['THERAMENE','THERAMENES'], ['THESEE','THESEUS'],
-     ['TIMON','TIMON D\'ATHENES','TIMON OF ATHENS'], ['TRIPTOLEME','TRIPTOLEMUS'], ['ULYSSE','ULYSSES'],
-     ['VALERIAN','VALERIEN'], ['VERTUMNE','VERTUMNUS'], ['VESPASIAN','VESPASIEN'], ['VIRGINIA','VIRGINIE'],
-     ['ZENOBIA','ZENOBIE','ZENOBIA SEPTIMIA'] ]).
+% nature(A, L, Nature) : la notation porte une personne ; declarant(Type, Noms), ou non_declarant(histoire | paire(Noms))
+nature(A, L, Nature) :-
+    type_ressource(A, L, T), memberchk(T, [individu, recit]), noms_ressource(A, L, Ks), Ks \== [], !,
+    (   libelle_histoire(A, L) -> Nature = non_declarant(histoire)
+    ;   notation_paire(A) -> Nature = non_declarant(paire(Ks))
+    ;   Nature = declarant(T, Ks) ).
+nature(A, L, non_declarant(histoire)) :- libelle_histoire(A, L).
+
+ancetre_personne(N, L, A, Nature) :- arbre:ancetre(N, A), nature(A, L, Nature), !.
+
+% les noms de Ks écrits dans le libellé à partir du rang que porte la variable ; le plus proche (les titres sont sautés)
+noms_ecrits(N, L, V, Ks, Cands) :-
+    atomic_list_concat(Seg, '_', V), append(_, [e, P0, I0], Seg), !, atom_number(P0, P), atom_number(I0, I),
+    once(libelles_lus:partie(N, L, 1, _, _, _, Ph)), nth1(P, Ph, phrase(Mots)),
+    findall(D-K,
+            ( member(mot(J, _, _, _, _, _, _, _, _), Mots),
+              findall(F, ( member(mot(J2, F, _, _, _, _, _, _, _), Mots), J2 >= J ), Fs),
+              member(K, Ks), ecrit_en_tete(Fs, K),
+              atomic_list_concat(Ms, ' ', K), length(Ms, Lk), J + Lk - 1 >= I, D is abs(J - I) ),
+            DKs0),
+    msort(DKs0, DKs), DKs = [Dm-_|_], findall(K, member(Dm-K, DKs), Cands0), sort(Cands0, Cands).
+ecrit_en_tete(Fs, K) :-
+    atomic_list_concat(Fs, ' ', T0), normaliser_nom(T0, T), atom_concat(K, R, T),
+    ( R == '' -> true ; sub_atom(R, 0, 1, _, C), \+ char_type(C, csym) ), !.
+
+% attendu(N, L, +SuffisanteAvant, -Attendue) : chaque liste héritée devient la liste attendue ; [K] s'écrit un(Candidats)
+attendu(N, L, requete(Id, F0), requete(Id, F)) :-
+    (   ancetre_personne(N, L, _, Nature) -> attendu_(F0, N, L, Nature, F) ; F = F0 ).
+attendu(_, _, aucune, aucune).
+attendu_(nom(v(V), O), N, L, Nature, nom(v(V), Att)) :- !,
+    sort(O, S),
+    (   V \== personne, S = [_, _|_], Nature = non_declarant(_)
+    ->  (   noms_ecrits(N, L, V, S, Cands) -> Att = un(Cands)
+        ;   throw(error(domain_error(nom_ecrit_dans_le_libelle, N-L-V-S), _)) )
+    ;   Att = O ).
+attendu_(v(X), _, _, _, v(X)) :- !.
+attendu_(T0, N, L, Nature, T) :- compound(T0), !, T0 =.. [F|As0], attendus_(As0, N, L, Nature, As), T =.. [F|As].
+attendu_(T, _, _, _, T).
+attendus_([], _, _, _, []).
+attendus_([A0|As0], N, L, Nature, [A|As]) :- attendu_(A0, N, L, Nature, A), attendus_(As0, N, L, Nature, As).
+
+% conforme(+Attendue, +Obtenue) : identiques, à l'ordre des listes de noms près
+conforme(nom(V, un(Cs)), nom(V2, L)) :- !, V == V2, L = [K], memberchk(K, Cs).
+conforme(nom(V, L1), nom(V2, L2)) :- !, V == V2, sort(L1, S1), sort(L2, S2), S1 == S2.
+conforme(A, B) :- compound(A), compound(B), !, A =.. [F|As], B =.. [F|Bs], maplist(conforme, As, Bs).
+conforme(A, B) :- A == B.
+
+violation_attendu(N, L, l(_, S0, _, _, _), l(_, S1, _, _, _), suffisante_non_conforme(attendu(Att), obtenu(S1))) :-
+    attendu(N, L, S0, Att), \+ conforme(Att, S1).
+
+% ===================================================================================================================
+% Les jugements de lecture (aucun ne sert au code testé ; la spécification interdit ces listes dans le code)
+% ===================================================================================================================
+
+% le même individu sous deux noms, pour les lignes des paires et des « story of » (écrit avant l'implémentation, sauf
+% BABEL / TOWER : revue, point 2)
+meme_individu(K, M) :-
+    member(G, [ ['COSMAS', 'COME'], ['DAMIAN', 'DAMIEN'], ['CRISPIN', 'CREPIN'], ['CRISPINIAN', 'CREPINIEN'],
+                ['GERVASE', 'GERVAIS'], ['PROTASE', 'PROTAIS'], ['CYR', 'CYRICUS'], ['JULITTA', 'JULITTE'],
+                ['GIOVANNI', 'JEAN', 'JOHN'], ['PAOLO', 'PAUL'], ['BAPTIST', 'JOHN'], ['BABEL', 'TOWER'] ]),
+    member(K, G), member(M, G), M \== K.
+
+% jugement(Liste, Impures) : dans cette liste déclarée, les clés qui ne désignent pas le même individu (jugement de
+% l'implémenteur, colonne 6 de h1_impures.tsv, non revu ; un jugement contesté ne changerait que cette table)
+jugement(['AGRICOLA', 'ISIDORE', 'ISIDORE LE LABOUREUR', 'ISIDORE THE LABOURER', 'ISIDORE THE LABOURER OF MADRID'], ['AGRICOLA']).
+jugement(['ALBERT', 'ALBERT LE GRAND', 'ALBERT THE GREAT', 'ALBERTUS MAGNUS', 'DOMINICAN'], ['DOMINICAN']).
+jugement(['ANSELM', 'ANSELME', 'CANTERBERY'], ['CANTERBERY']).
+jugement(['ANTIOCH', 'IGNACE D\'ANTIOCHE', 'IGNATIUS OF ANTIOCH', 'THEOPHOROS'], ['ANTIOCH']).
+jugement(['ANTIOCH', 'IGNACE D\'ANTIOCHE', 'IGNATIUS OF ANTIOCH'], ['ANTIOCH']).
+jugement(['AUGUSTINE', 'NICHOLAS OF TOLENTINO', 'NICOLAS DE TOLENTINO'], ['AUGUSTINE']).
+jugement(['BENEDICTINE', 'GUILLAUME D\'AQUITAINE', 'WILLIAM OF AQUITAINE'], ['BENEDICTINE']).
+jugement(['CANTERBURY', 'THOMAS BECKET'], ['CANTERBURY']).
+jugement(['CARMELITE', 'JEAN DE LA CROIX', 'JOHN OF THE CROSS'], ['CARMELITE']).
+jugement(['CARTHUSIAN', 'HUGH OF LINCOLN', 'HUGO', 'HUGUES', 'HUGUES DE LINCOLN'], ['CARTHUSIAN']).
+jugement(['CURTIUS, M.', 'MANLIUS', 'MARCUS CURTIUS'], ['MANLIUS']).
+jugement(['CYCLOPES', 'VULCAIN', 'VULCAN'], ['CYCLOPES']).
+jugement(['DAMON', 'PHINTIAS'], ['PHINTIAS']).
+jugement(['DEATH', 'HYPNOS', 'SLEEP'], ['DEATH']).
+jugement(['DION', 'DION\'S WIFE'], ['DION']).
+jugement(['DOMINICAN', 'RAYMOND', 'RAYMUND'], ['DOMINICAN']).
+jugement(['DOMINICAN', 'THOMAS AQUINAS', 'THOMAS D\'AQUIN'], ['DOMINICAN']).
+jugement(['DONAT', 'DONAT D\'AREZZO', 'DONATIEN', 'DONATUS', 'DONATUS OF AREZZO'], ['DONATIEN']).
+jugement(['EUSTACE', 'EUSTACHE', 'ROMAN'], ['ROMAN']).
+jugement(['FIDELE DE SIGMARINGEN', 'FIDELIS', 'FIDELIS OF SIGMARINGEN', 'FRANCISCAN'], ['FRANCISCAN']).
+jugement(['FRANCIS OF PAOLA', 'FRANCISCAINS', 'FRANCOIS DE PAULE'], ['FRANCISCAINS']).
+jugement(['GRAAL', 'JOSEPH D\'ARIMATHIE', 'JOSEPH OF ARIMATHAEA'], ['GRAAL']).
+jugement(['HASDRUBAL', 'HASDRUBAL\'S WIFE'], ['HASDRUBAL']).
+jugement(['LAZARIST', 'VINCENT DE PAUL', 'VINCENTIAN CONGREGATION'], ['LAZARIST', 'VINCENTIAN CONGREGATION']).
+jugement(['LEBUIN', 'LIEVIN', 'LIEVIN DE GAND', 'LIVINUS', 'LIVINUS OF GHENT'], ['LEBUIN']).
+jugement(['MARCUS', 'MARCUS SEXTUS', 'SEXTUS, M.'], ['MARCUS']).
+jugement(['MAROC', 'MARTYRS', 'MARTYRS OF MAROC'], ['MAROC', 'MARTYRS']).
+jugement(['MARTYRS', 'MARTYRS OF JAPAN'], ['MARTYRS']).
+jugement(['ROMAN', 'ROMAN WOMEN'], ['ROMAN']).
+jugement(['SABINE', 'SABINE WOMEN', 'SABINES'], ['SABINE', 'SABINES']).
+jugement(['SESTOS', 'SESTOS, WOMAN OF'], ['SESTOS']).
+jugement(['SPARTA', 'SPARTAN WOMEN', 'SPARTE'], ['SPARTA', 'SPARTE']).
+jugement(['THOMAS DE VILLENEUVE', 'THOMAS OF VILLANUEVA', 'VILLANUEVA'], ['VILLANUEVA']).
+
+% ===================================================================================================================
+% Les ensembles publiés des limites connues
+% ===================================================================================================================
+
+% D-EH-P et D-EH-A : les 127 lignes qui perdent une clé du même individu (pertes_meme_individu.tsv)
+pertes_publiees([
+    '11H(COSMAS & DAMIAN)51'-[en,fr], '11H(COSMAS & DAMIAN)52'-[en,fr], '11H(COSMAS & DAMIAN)521'-[en,fr],
+    '11H(COSMAS & DAMIAN)6'-[en,fr], '11H(COSMAS & DAMIAN)61'-[en,fr], '11H(COSMAS & DAMIAN)62'-[en,fr],
+    '11H(COSMAS & DAMIAN)63'-[en,fr], '11H(COSMAS & DAMIAN)64'-[en,fr], '11H(COSMAS & DAMIAN)68'-[en,fr],
+    '11H(COSMAS & DAMIAN)681'-[en,fr], '11H(COSMAS & DAMIAN)69'-[en,fr], '11H(CRISPIN & CRISPINIAN)41'-[en,fr],
+    '11H(CRISPIN & CRISPINIAN)411'-[en,fr], '11H(CRISPIN & CRISPINIAN)412'-[en,fr],
+    '11H(CRISPIN & CRISPINIAN)6'-[en,fr], '11H(CRISPIN & CRISPINIAN)61'-[en,fr],
+    '11H(CRISPIN & CRISPINIAN)611'-[en,fr], '11H(CRISPIN & CRISPINIAN)62'-[en,fr],
+    '11H(CRISPIN & CRISPINIAN)63'-[en,fr], '11H(CRISPIN & CRISPINIAN)64'-[en,fr],
+    '11H(CRISPIN & CRISPINIAN)68'-[en,fr], '11H(CRISPIN & CRISPINIAN)69'-[fr], '11H(CYRICUS & JULITTA)6'-[en,fr],
+    '11H(CYRICUS & JULITTA)61'-[en,fr], '11H(CYRICUS & JULITTA)62'-[en,fr], '11H(CYRICUS & JULITTA)63'-[en,fr],
+    '11H(CYRICUS & JULITTA)68'-[en,fr], '11H(CYRICUS & JULITTA)69'-[en,fr], '11H(GERVASE & PROTASE)3'-[en,fr],
+    '11H(GERVASE & PROTASE)31'-[en,fr], '11H(GERVASE & PROTASE)32'-[en,fr], '11H(GERVASE & PROTASE)33'-[en,fr],
+    '11H(GERVASE & PROTASE)34'-[en,fr], '11H(GERVASE & PROTASE)35'-[en,fr], '11H(GERVASE & PROTASE)36'-[en,fr],
+    '11H(GERVASE & PROTASE)37'-[en,fr], '11H(GERVASE & PROTASE)6'-[en,fr], '11H(GERVASE & PROTASE)61'-[en,fr],
+    '11H(GERVASE & PROTASE)68'-[en,fr], '11H(GERVASE & PROTASE)69'-[en,fr], '11H(GERVASE & PROTASE)81'-[en,fr],
+    '11H(GERVASE & PROTASE)811'-[en,fr], '11H(GERVASE & PROTASE)82'-[en,fr], '11H(JOHN & PAUL)6'-[fr],
+    '11H(JOHN & PAUL)68'-[fr], '11H(JOHN & PAUL)69'-[fr], '71B42'-[en], '71B421'-[en], '71B4211'-[en], '71B422'-[en],
+    '71B42211'-[en], '73A11'-[en], '73A12'-[en], '73A14'-[en], '73A141'-[en], '73A15'-[en], '73A16'-[en],
+    '73A183'-[en], '73C11'-[en], '73C112'-[en], '73C12'-[en], '73C121'-[en], '73C1211'-[en], '73C122'-[en],
+    '73C13'-[en], '73C1322'-[en], '73C1332'-[en], '73C13321'-[en], '73C1333'-[en], '73C1334'-[en], '73C13341'-[en],
+    '73C1335'-[en], '73C1336'-[en], '73C1337'-[en], '73C134'-[en], '73C135'-[en], '73C1352'-[en], '73C13521'-[en],
+    '73C1353'-[en], '73C135311'-[en], '73C13532'-[en], '73C135321'-[en], '73C135322'-[en], '73C135323'-[en],
+    '73C13533'-[en]
+]).
+
+
+% D-EH-A : les 245 lignes dont la suffisante porte encore, par H1, une liste jugée impure (dérivation par l'oracle ;
+% remplace h1_impures.tsv, voir l'en-tête)
+impures_en_defaut([
+    '11H(ANSELM)3'-[fr], '11H(ANSELM)31'-[fr], '11H(ANSELM)32'-[fr], '11H(ANSELM)33'-[fr], '11H(ANSELM)34'-[fr],
+    '11H(ANSELM)35'-[fr], '11H(ANSELM)36'-[fr], '11H(ANSELM)37'-[fr], '11H(DONATUS)51'-[fr], '11H(DONATUS)52'-[fr],
+    '11H(DONATUS)6'-[fr], '11H(DONATUS)68'-[fr], '11H(DONATUS)69'-[fr], '11H(EUSTACE)3'-[en,fr],
+    '11H(EUSTACE)31'-[en,fr], '11H(EUSTACE)32'-[en,fr], '11H(EUSTACE)33'-[en,fr], '11H(EUSTACE)34'-[en,fr],
+    '11H(EUSTACE)35'-[en,fr], '11H(EUSTACE)36'-[en,fr], '11H(EUSTACE)37'-[en,fr], '11H(EUSTACE)6'-[en,fr],
+    '11H(EUSTACE)61'-[en,fr], '11H(EUSTACE)62'-[en,fr], '11H(EUSTACE)68'-[en,fr], '11H(EUSTACE)69'-[en,fr],
+    '11H(FIDELIS)6'-[en], '11H(FIDELIS)68'-[en,fr], '11H(FIDELIS)69'-[en], '11H(FRANCIS OF PAOLA)34'-[fr],
+    '11H(FRANCIS OF PAOLA)51'-[fr], '11H(FRANCIS OF PAOLA)52'-[fr], '11H(FRANCIS OF PAOLA)53'-[fr],
+    '11H(HUGH OF LINCOLN)51'-[en], '11H(HUGH OF LINCOLN)52'-[en], '11H(IGNATIUS OF ANTIOCH)6'-[en,fr],
+    '11H(IGNATIUS OF ANTIOCH)68'-[en,fr], '11H(IGNATIUS OF ANTIOCH)69'-[en], '11H(ISIDORE)51'-[en],
+    '11H(ISIDORE)52'-[en], '11H(JOHN OF THE CROSS)3'-[en], '11H(JOHN OF THE CROSS)31'-[en],
+    '11H(JOHN OF THE CROSS)32'-[en], '11H(JOHN OF THE CROSS)33'-[en], '11H(JOHN OF THE CROSS)34'-[en],
+    '11H(JOHN OF THE CROSS)341'-[en], '11H(JOHN OF THE CROSS)35'-[en], '11H(JOHN OF THE CROSS)36'-[en],
+    '11H(JOHN OF THE CROSS)37'-[en], '11H(JOSEPH OF ARIMATHAEA)3'-[en], '11H(JOSEPH OF ARIMATHAEA)31'-[en],
+    '11H(JOSEPH OF ARIMATHAEA)32'-[en], '11H(JOSEPH OF ARIMATHAEA)33'-[en], '11H(JOSEPH OF ARIMATHAEA)34'-[en,fr],
+    '11H(JOSEPH OF ARIMATHAEA)35'-[en], '11H(JOSEPH OF ARIMATHAEA)36'-[en], '11H(JOSEPH OF ARIMATHAEA)37'-[en],
+    '11H(JOSEPH OF ARIMATHAEA)41'-[en,fr], '11H(JOSEPH OF ARIMATHAEA)42'-[en,fr], '11H(LIVINUS)6'-[en],
+    '11H(LIVINUS)61'-[en], '11H(LIVINUS)68'-[en], '11H(LIVINUS)69'-[en], '11H(MARTYRS OF JAPAN)6'-[en],
+    '11H(MARTYRS OF JAPAN)68'-[en], '11H(MARTYRS OF JAPAN)69'-[en], '11H(MARTYRS OF MAROC)6'-[en,fr],
+    '11H(MARTYRS OF MAROC)68'-[en,fr], '11H(MARTYRS OF MAROC)69'-[en,fr], '11H(NICHOLAS OF TOLENTINO)3'-[en],
+    '11H(NICHOLAS OF TOLENTINO)31'-[en], '11H(NICHOLAS OF TOLENTINO)32'-[en], '11H(NICHOLAS OF TOLENTINO)33'-[en],
+    '11H(NICHOLAS OF TOLENTINO)34'-[en,fr], '11H(NICHOLAS OF TOLENTINO)35'-[en], '11H(NICHOLAS OF TOLENTINO)36'-[en],
+    '11H(NICHOLAS OF TOLENTINO)37'-[en], '11H(NICHOLAS OF TOLENTINO)41'-[fr], '11H(NICHOLAS OF TOLENTINO)51'-[en],
+    '11H(NICHOLAS OF TOLENTINO)52'-[en], '11H(NICHOLAS OF TOLENTINO)53'-[en], '11H(NICHOLAS OF TOLENTINO)54'-[en,fr],
+    '11H(RAYMUND)51'-[en], '11H(THOMAS AQUINAS)3'-[en], '11H(THOMAS AQUINAS)31'-[en], '11H(THOMAS AQUINAS)32'-[en],
+    '11H(THOMAS AQUINAS)33'-[en], '11H(THOMAS AQUINAS)34'-[en,fr], '11H(THOMAS AQUINAS)35'-[en,fr],
+    '11H(THOMAS AQUINAS)36'-[en], '11H(THOMAS AQUINAS)37'-[en,fr], '11H(THOMAS AQUINAS)41'-[fr],
+    '11H(THOMAS AQUINAS)51'-[fr], '11H(THOMAS AQUINAS)7'-[fr], '11H(THOMAS BECKET)51'-[fr], '11H(THOMAS BECKET)6'-[fr],
+    '11H(THOMAS BECKET)61'-[fr], '11H(THOMAS BECKET)68'-[fr], '11H(THOMAS BECKET)681'-[fr],
+    '11H(THOMAS BECKET)682'-[fr], '11H(THOMAS BECKET)69'-[fr], '11H(THOMAS OF VILLANUEVA)0'-[en],
+    '11H(THOMAS OF VILLANUEVA)1'-[en], '11H(THOMAS OF VILLANUEVA)11'-[en], '11H(THOMAS OF VILLANUEVA)119'-[en],
+    '11H(THOMAS OF VILLANUEVA)12'-[en], '11H(THOMAS OF VILLANUEVA)13'-[en], '11H(THOMAS OF VILLANUEVA)131'-[en],
+    '11H(THOMAS OF VILLANUEVA)2'-[en], '11H(THOMAS OF VILLANUEVA)3'-[en], '11H(THOMAS OF VILLANUEVA)31'-[en],
+    '11H(THOMAS OF VILLANUEVA)32'-[en], '11H(THOMAS OF VILLANUEVA)33'-[en], '11H(THOMAS OF VILLANUEVA)34'-[en],
+    '11H(THOMAS OF VILLANUEVA)35'-[en], '11H(THOMAS OF VILLANUEVA)36'-[en], '11H(THOMAS OF VILLANUEVA)37'-[en],
+    '11H(THOMAS OF VILLANUEVA)41'-[en,fr], '11H(THOMAS OF VILLANUEVA)5'-[en], '11H(THOMAS OF VILLANUEVA)59'-[en],
+    '11H(THOMAS OF VILLANUEVA)6'-[en], '11H(THOMAS OF VILLANUEVA)68'-[en], '11H(THOMAS OF VILLANUEVA)69'-[en],
+    '11H(THOMAS OF VILLANUEVA)7'-[en], '11H(THOMAS OF VILLANUEVA)8'-[en], '11H(THOMAS OF VILLANUEVA)81'-[en],
+    '11H(THOMAS OF VILLANUEVA)82'-[en], '11H(THOMAS OF VILLANUEVA)83'-[en], '11H(THOMAS OF VILLANUEVA)84'-[en],
+    '11H(THOMAS OF VILLANUEVA)9'-[en], '11H(VINCENT DE PAUL)3'-[en], '11H(VINCENT DE PAUL)31'-[en],
+    '11H(VINCENT DE PAUL)32'-[en], '11H(VINCENT DE PAUL)33'-[en], '11H(VINCENT DE PAUL)34'-[en],
+    '11H(VINCENT DE PAUL)35'-[en], '11H(VINCENT DE PAUL)36'-[en], '11H(VINCENT DE PAUL)37'-[en],
+    '11H(VINCENT DE PAUL)42'-[en], '11H(VINCENT DE PAUL)43'-[en], '11H(WILLIAM OF AQUITAINE)3'-[en,fr],
+    '11H(WILLIAM OF AQUITAINE)31'-[en,fr], '11H(WILLIAM OF AQUITAINE)32'-[en,fr],
+    '11H(WILLIAM OF AQUITAINE)33'-[en,fr], '11H(WILLIAM OF AQUITAINE)34'-[en,fr],
+    '11H(WILLIAM OF AQUITAINE)35'-[en,fr], '11H(WILLIAM OF AQUITAINE)36'-[en,fr],
+    '11H(WILLIAM OF AQUITAINE)37'-[en,fr], '92B2911'-[fr], '92B29111'-[fr], '92B29112'-[fr], '92B29113'-[fr],
+    '92B2912'-[fr], '92B29121'-[fr], '92B29122'-[fr], '92B29123'-[fr], '92N51'-[fr], '92N52'-[fr],
+    '96D(SABINE WOMEN)6'-[en,fr], '96D(SABINE WOMEN)61'-[en,fr], '96D(SABINE WOMEN)611'-[en],
+    '96D(SABINE WOMEN)68'-[en,fr], '96D(SABINE WOMEN)69'-[en,fr], '98B(CURTIUS, M.)6'-[en,fr],
+    '98B(CURTIUS, M.)68'-[fr], '98B(CURTIUS, M.)69'-[en,fr], '98B(DAMON)6'-[en,fr], '98B(DAMON)61'-[en,fr],
+    '98B(DAMON)68'-[en,fr], '98B(DAMON)69'-[en,fr], '98B(SEXTUS, M.)5'-[en,fr], '98B(SEXTUS, M.)51'-[en,fr],
+    '98C(DION\'S WIFE)6'-[en,fr], '98C(DION\'S WIFE)61'-[en,fr], '98C(DION\'S WIFE)68'-[en,fr],
+    '98C(DION\'S WIFE)69'-[en,fr], '98C(HASDRUBAL\'S WIFE)6'-[en,fr], '98C(HASDRUBAL\'S WIFE)68'-[en,fr],
+    '98C(HASDRUBAL\'S WIFE)69'-[en,fr], '98C(ROMAN WOMEN)5'-[en], '98C(ROMAN WOMEN)51'-[en],
+    '98C(SESTOS, WOMAN OF)6'-[en,fr], '98C(SESTOS, WOMAN OF)68'-[en,fr], '98C(SESTOS, WOMAN OF)69'-[en,fr],
+    '98C(SPARTAN WOMEN)4'-[en,fr], '98C(SPARTAN WOMEN)41'-[en]
+]).
+cles_publiees(Pred, Cles) :-
+    call(Pred, Es), findall(N-L, ( member(N-Ls, Es), member(L, Ls) ), C0), sort(C0, Cles).
+
+% la ligne perd une clé du même individu que le nom gardé ; les deux formules sont parcourues ensemble, atome par atome
+% (une même variable peut porter des atomes différents dans deux alternatives)
+perte_du_meme_individu(l(_, requete(_, F0), _, _, _), l(_, requete(_, F1), _, _, _)) :-
+    atomes_alignes(F0, F1, V, O0, O1), V \== personne,
+    member(K, O1), meme_individu(K, M), memberchk(M, O0), \+ memberchk(M, O1), !.
+atomes_alignes(nom(v(V), O0), nom(v(V), O1), V, O0, O1) :- !.
+atomes_alignes(T0, T1, V, O0, O1) :-
+    compound(T0), T0 \= v(_), compound(T1), T0 =.. [F|As0], T1 =.. [F|As1],
+    membres_apparies(As0, As1, A0, A1), atomes_alignes(A0, A1, V, O0, O1).
+membres_apparies([A0|_], [A1|_], A0, A1).
+membres_apparies([_|As0], [_|As1], A0, A1) :- membres_apparies(As0, As1, A0, A1).
+
+% la suffisante porte, hors H3, une liste jugée impure
+porte_liste_impure(l(_, requete(_, F), _, _, _)) :-
+    paires(requete(a, F), P), member(V-O, P), V \== personne, jugement(J, [_|_]), sort(J, O), !.
+
+% les lignes (N-L) d'une liste de Ligne-R qui vérifient un but sur R
+cles_qui(But, Lignes, Cles) :- findall(K, ( member(K-R, Lignes), call(But, R) ), C0), sort(C0, Cles).
+
+memes_ensembles(Nom, Obtenu, Publie) :-
+    ord_subtract(Obtenu, Publie, EnTrop), ord_subtract(Publie, Obtenu, Manquantes),
+    (   EnTrop == [], Manquantes == [] -> true
+    ;   length(EnTrop, A), length(Manquantes, B),
+        format(user_error, "~n~w : ~d ligne(s) en défaut non publiées, ~d publiée(s) non en défaut~n", [Nom, A, B]),
+        forall(( nth1(I, EnTrop, X), I =< 8 ), format(user_error, "    en trop : ~q~n", [X])),
+        forall(( nth1(J, Manquantes, Y), J =< 8 ), format(user_error, "    manque : ~q~n", [Y])), fail
+    ).
 
 % ===================================================================================================================
 % Les cas fixes
 % ===================================================================================================================
 % cas(Notation, Langue, Origine, Attendus) ; Attendus : V-Borne, une par variable qui porte un atome nom ;
-%   ex(K, Ks)           la liste nouvelle est exactement Ks (K : le mot du libellé)
-%   entre(K, Min, Max)  Min ⊆ liste ⊆ Max (la spécification ne décide pas entre les deux)
-%   h3(Ks)              forme H3 (v(personne)) : liste inchangée
+%   ex(K, Ks)  la liste nouvelle est exactement Ks (K : le mot du libellé)
+%   h3(Ks)     forme H3 (v(personne)) : liste inchangée
 
-% lignes nommées (ANALYSE_303, § 4)
+% --- lignes nommées (ANALYSE_303, § 4) ; ancêtres « story of » : [K] ---
 cas('71H1451', en, nomme, [e_1_1-ex('DAVID', ['DAVID']), e_1_3-ex('GOLIATH', ['GOLIATH']), e_1_7-ex('SAUL', ['SAUL'])]).
 cas('71H1451', fr, nomme, [e_1_1-ex('DAVID', ['DAVID']), e_1_6-ex('GOLIATH', ['GOLIATH']), e_1_8-ex('SAUL', ['SAUL'])]).
 cas('73A23321', en, nomme, [e_1_6-ex('JOACHIM', ['JOACHIM'])]).
 cas('71C33261', fr, nomme, [e_1_4-ex('TAMAR', ['TAMAR']), e_1_8-ex('JUDA', ['JUDA']), e_1_10-ex('TIMNA', ['TIMNA'])]).
 cas('96B324', en, nomme, [e_1_1-ex('IARBAS', ['IARBAS']), e_1_4-ex('JUPITER', ['JUPITER']), e_1_8-ex('MERCURY', ['MERCURY']),
                           e_1_10-ex('AENEAS', ['AENEAS'])]).
-% H1 et H3 dans la même ligne, ou H3 seul (cas choisis)
+
+% --- H1 et H3 dans la même ligne, ou H3 seul (cas choisis) ---
 cas('73A231', en, choisi, [e_1_3-ex('ANNA', ['ANNA']), e_1_7-ex('EMERENTIA', ['EMERENTIA']), e_1_9-ex('STOL', ['STOL']),
                            personne-h3(['ANNA', 'JOACHIM'])]).
 cas('71F3781', en, choisi, [e_1_3-ex('SAMSON', ['SAMSON']), e_1_5-ex('GAZA', ['GAZA']), personne-h3(['DELILAH', 'SAMSON'])]).
@@ -225,7 +387,23 @@ cas('71H141', en, choisi, [personne-h3(['DAVID', 'GOLIATH']), a1_e_1_3-ex('DAVID
 cas('96D(ANNA)1', en, choisi, [e_1_3-ex('DIDO', ['DIDO']), personne-h3(['ANNA', 'ANNE'])]).
 cas('11A2', en, choisi, [e_1_2-ex('DIVINE NATURE', ['DIVINE NATURE'])]).
 
-% tirage à graine fixe (20261226)
+% --- D-EH-P : les paires (individu et récit) : [K] seul ---
+cas('11H(COSMAS & DAMIAN)51', en, paire, [e_1_1-ex('COSMAS', ['COSMAS']), e_1_4-ex('DAMIAN', ['DAMIAN'])]).
+cas('11H(COSMAS & DAMIAN)51', fr, paire, [e_1_1-ex('STS COME', ['STS COME']), e_1_4-ex('DAMIEN', ['DAMIEN']), e_1_23-ex('MAURE', ['MAURE'])]).
+cas('95A(PELIAS & NELEUS)2', fr, paire, [e_1_1-ex('PELIAS', ['PELIAS'])]).
+
+% --- « story of » (classe et scène) : [K] ; BAPTIST / JOHN et BABEL / TOWER sont des limites connues ---
+cas('73A11', en, histoire, [e_1_6-ex('JOHN', ['JOHN']), e_1_8-ex('BAPTIST', ['BAPTIST']), e_1_10-ex('ZACHARIAS', ['ZACHARIAS'])]).
+cas('71B42', en, histoire, [e_1_2-ex('TOWER', ['TOWER']), e_1_4-ex('BABEL', ['BABEL'])]).
+cas('71B251', en, histoire, [e_1_1-ex('ENOCH', ['ENOCH'])]).
+cas('71B251', fr, histoire, [e_1_1-ex('HENOK', ['HENOK'])]).
+
+% --- contre-exemples de la v0.2 (D-EH-A) : la liste déclarée reste entière, impuretés comprises (limite connue) ---
+cas('98B(DAMON)6', fr, limite, [e_1_5-ex('DAMON', ['DAMON', 'PHINTIAS'])]).
+cas('11H(NICHOLAS OF TOLENTINO)54', en, limite, [e_1_1-ex('NICHOLAS OF TOLENTINO', ['AUGUSTINE', 'NICHOLAS OF TOLENTINO', 'NICOLAS DE TOLENTINO'])]).
+cas('92B2911', fr, limite, [e_1_2-ex('VULCAIN', ['CYCLOPES', 'VULCAIN', 'VULCAN'])]).
+
+% --- tirage à graine fixe (20261226) ---
 cas('11H(JEROME)35', fr, tirage, [e_1_1-ex('JEROME', ['HIERONYMUS', 'JEROME'])]).
 cas('96B12', en, tirage, [e_1_13-ex('POLYDORUS', ['POLYDORUS']), e_1_20-ex('POLYDORUS', ['POLYDORUS']), e_1_22-ex('AENEAS', ['AENEAS'])]).
 cas('11H(FRANCIS OF SALES)7', fr, tirage, [e_1_1-ex('FRANCOIS DE SALES', ['FRANCIS OF SALES', 'FRANCOIS DE SALES']),
@@ -233,48 +411,46 @@ cas('11H(FRANCIS OF SALES)7', fr, tirage, [e_1_1-ex('FRANCOIS DE SALES', ['FRANC
 cas('11H(IGNATIUS)82', fr, tirage, [e_1_19-ex('IGNACE DE LOYOLA', ['IGNACE DE LOYOLA', 'IGNATIUS'])]).
 cas('11H(PETER NOLASCO)35', fr, tirage, [e_1_5-ex('PIERRE NOLASQUE', ['PETER NOLASCO', 'PIERRE NOLASQUE'])]).
 cas('11H(CHARLES BORROMEO)411', en, tirage, [e_1_1-ex('CHARLES BORROMEO', ['CHARLES BORROMEE', 'CHARLES BORROMEO'])]).
-cas('92I212131', en, tirage, [e_1_6-entre('PELEUS', ['PELEUS'], ['PELEE', 'PELEUS']), e_1_8-ex('THETIS', ['THETIS']), e_1_12-ex('CHIRON', ['CHIRON'])]).
-cas('92B312', en, tirage, [e_1_7-entre('APOLLO', ['APOLLO'], ['APOLLO', 'APOLLON', 'PHEBUS', 'PHOEBUS']),
+cas('92I212131', en, tirage, [e_1_6-ex('PELEUS', ['PELEE', 'PELEUS']), e_1_8-ex('THETIS', ['THETIS']), e_1_12-ex('CHIRON', ['CHIRON'])]).
+cas('92B312', en, tirage, [e_1_7-ex('APOLLO', ['APOLLO', 'APOLLON', 'PHEBUS', 'PHOEBUS']),
                            personne-h3(['APOLLO', 'APOLLON', 'PHEBUS', 'PHOEBUS'])]).
 cas('11H(ANDREW CORSINI)35', en, tirage, [e_1_4-ex('ANDREW CORSINI', ['ANDRE CORSINI', 'ANDREW CORSINI'])]).
-cas('94L2', fr, tirage, [e_1_4-entre('HERCULE', ['HERCULE'], ['HERACLES', 'HERCULE', 'HERCULES'])]).
+cas('94L2', fr, tirage, [e_1_4-ex('HERCULE', ['HERACLES', 'HERCULE', 'HERCULES'])]).
 cas('11H(PETER NOLASCO)0', fr, tirage, [e_1_1-ex('PIERRE NOLASQUE', ['PETER NOLASCO', 'PIERRE NOLASQUE'])]).
 cas('71K2821', en, tirage, [e_1_1-ex('AHAZIAH', ['AHAZIAH'])]).
 cas('71L185', fr, tirage, [e_1_3-ex('JOAS', ['JOAS'])]).
-cas('11H(RAYMUND)6', fr, tirage, [e_1_1-entre('RAYMOND', ['RAIMOND', 'RAYMOND', 'RAYMOND DE PEÑAFORT', 'RAYMUND'],
-                                              ['DOMINICAN', 'RAIMOND', 'RAYMOND', 'RAYMOND DE PEÑAFORT', 'RAYMUND']),
+cas('11H(RAYMUND)6', fr, tirage, [e_1_1-ex('RAYMOND', ['DOMINICAN', 'RAIMOND', 'RAYMOND', 'RAYMOND DE PEÑAFORT', 'RAYMUND']),
                                   e_1_3-ex('PEÑAFORT', ['PEÑAFORT']), e_1_13-ex('NOTRE-DAME-DE-LA-MERCI', ['NOTRE-DAME-DE-LA-MERCI'])]).
 cas('98B(CORVUS, M.V.)41', fr, tirage, [e_1_1-ex('MARCUS VALERIUS CORVUS', ['CORVINUS', 'CORVUS, M.V.', 'MARCUS VALERIUS CORVUS']),
                                         e_1_28-ex('GAULOIS', ['GAULOIS'])]).
 cas('71L1312', en, tirage, [e_1_1-ex('ASA', ['ASA']), e_1_5-ex('GOD', ['GOD'])]).
 cas('71L2323', fr, tirage, [e_1_24-ex('JUDA', ['JUDA']), a1_e_1_4-ex('ACHAZ', ['ACHAZ']), a1_e_1_7-ex('SYRIE', ['SYRIE']),
                             a1_e_1_9-ex('ISRAEL', ['ISRAEL'])]).
-cas('98B(HARPAGUS)6', fr, tirage, [e_1_5-entre('HARPAGE', ['HARPAGE'], ['HARPAGE', 'HARPAGUS'])]).
-cas('98B(CURTIUS, M.)6', fr, tirage, [e_1_5-entre('MARCUS CURTIUS', ['MARCUS CURTIUS'], ['CURTIUS, M.', 'MARCUS CURTIUS'])]).
+cas('98B(HARPAGUS)6', fr, tirage, [e_1_5-ex('HARPAGE', ['HARPAGE', 'HARPAGUS'])]).
+cas('98B(CURTIUS, M.)6', fr, tirage, [e_1_5-ex('MARCUS CURTIUS', ['CURTIUS, M.', 'MANLIUS', 'MARCUS CURTIUS'])]).   % limite connue
 cas('11H(LAURENCE)34', en, tirage, [e_1_4-ex('LAURENCE', ['LAURENCE', 'LAURENT', 'LAURENT DE ROME'])]).
 cas('98B(AUGUSTUS)9', fr, tirage, [e_1_3-ex('AUGUSTUS', ['AUGUSTE', 'AUGUSTUS'])]).
-cas('94L327', en, tirage, [e_1_2-ex('CRETAN', ['CRETAN']), e_1_7-entre('HERCULES', ['HERCULES'], ['HERACLES', 'HERCULE', 'HERCULES'])]).
+cas('94L327', en, tirage, [e_1_2-ex('CRETAN', ['CRETAN']), e_1_7-ex('HERCULES', ['HERACLES', 'HERCULE', 'HERCULES'])]).
 cas('11H(PETER MARTYR)69', en, tirage, [e_1_9-ex('PETER MARTYR', ['PETER MARTYR', 'PETER MARTYR OF VERONA', 'PIERRE MARTYR', 'PIERRE MARTYR DE VERONE'])]).
-cas('92D1523', fr, tirage, [e_1_1-entre('CUPIDON', ['CUPIDON'], ['CUPID', 'CUPIDON', 'EROS'])]).
-cas('94L5121', fr, tirage, [e_1_1-entre('HERCULE', ['HERCULE'], ['HERACLES', 'HERCULE', 'HERCULES']), e_1_3-ex('ALCESTE', ['ALCESTE'])]).
-cas('98B(POMPEIUS, S.)5', fr, tirage, [e_1_5-entre('SEXTUS POMPEIUS', ['SEXTUS POMPEIUS'], ['POMPEIUS, S.', 'SEXTUS POMPEIUS'])]).
-cas('98B(AURELIAN)51', en, tirage, [e_1_4-entre('AURELIAN', ['AURELIAN'], ['AURELIAN', 'AURELIEN']), e_1_7-ex('ROMAN', ['ROMAN']),
+cas('92D1523', fr, tirage, [e_1_1-ex('CUPIDON', ['CUPID', 'CUPIDON', 'EROS'])]).
+cas('94L5121', fr, tirage, [e_1_1-ex('HERCULE', ['HERACLES', 'HERCULE', 'HERCULES']), e_1_3-ex('ALCESTE', ['ALCESTE'])]).
+cas('98B(POMPEIUS, S.)5', fr, tirage, [e_1_5-ex('SEXTUS POMPEIUS', ['POMPEIUS, S.', 'SEXTUS POMPEIUS'])]).
+cas('98B(AURELIAN)51', en, tirage, [e_1_4-ex('AURELIAN', ['AURELIAN', 'AURELIEN']), e_1_7-ex('ROMAN', ['ROMAN']),
                                     e_1_12-ex('ZENOBIA', ['ZENOBIA']), e_1_16-ex('PALMYRA', ['PALMYRA']), e_1_19-ex('TETRICUS', ['TETRICUS'])]).
-cas('92F29', fr, tirage, [e_1_8-entre('ESCULAPE', ['ESCULAPE'], ['AESCULAPIUS', 'ASCLEPIUS', 'ESCULAPE'])]).
+cas('92F29', fr, tirage, [e_1_8-ex('ESCULAPE', ['AESCULAPIUS', 'ASCLEPIUS', 'ESCULAPE'])]).
 cas('11H(JEROME)52', fr, tirage, [e_1_8-ex('JEROME', ['HIERONYMUS', 'JEROME'])]).
-cas('94L241', fr, tirage, [e_1_1-entre('HERCULE', ['HERCULE'], ['HERACLES', 'HERCULE', 'HERCULES']), e_1_16-ex('PAN', ['PAN']),
+cas('94L241', fr, tirage, [e_1_1-ex('HERCULE', ['HERACLES', 'HERCULE', 'HERCULES']), e_1_16-ex('PAN', ['PAN']),
                            e_1_21-ex('OMPHALE', ['OMPHALE'])]).
-cas('92H19', fr, tirage, [e_1_8-entre('NEPTUNE', ['NEPTUNE'], ['NEPTUNE', 'POSEIDON'])]).
-cas('11H(MARTYRS OF MAROC)68', fr, tirage, [e_1_10-ex('STS MARTYRS', ['STS MARTYRS']), e_1_14-entre('MAROC', ['MAROC'], ['MAROC', 'MARTYRS', 'MARTYRS OF MAROC'])]).
-cas('91B11279', en, tirage, [e_1_7-entre('OCEANUS', ['OCEANUS'], ['OCEAN', 'OCEANUS']), personne-h3(['OCEAN', 'OCEANUS'])]).
-cas('92B1226', fr, tirage, [e_1_1-entre('JUPITER', ['JUPITER'], ['JUPITER', 'ZEUS'])]).
-cas('95A(NEOPTOLEMUS)79', en, tirage, [e_1_1-entre('NEOPTOLEMUS', ['NEOPTOLEMUS'], ['NEOPTOLEME', 'NEOPTOLEMUS'])]).
+cas('92H19', fr, tirage, [e_1_8-ex('NEPTUNE', ['NEPTUNE', 'POSEIDON'])]).
+cas('11H(MARTYRS OF MAROC)68', fr, tirage, [e_1_10-ex('STS MARTYRS', ['STS MARTYRS']), e_1_14-ex('MAROC', ['MAROC', 'MARTYRS', 'MARTYRS OF MAROC'])]).
+cas('91B11279', en, tirage, [e_1_7-ex('OCEANUS', ['OCEAN', 'OCEANUS']), personne-h3(['OCEAN', 'OCEANUS'])]).
+cas('92B1226', fr, tirage, [e_1_1-ex('JUPITER', ['JUPITER', 'ZEUS'])]).
+cas('95A(NEOPTOLEMUS)79', en, tirage, [e_1_1-ex('NEOPTOLEMUS', ['NEOPTOLEME', 'NEOPTOLEMUS'])]).
 cas('94M68', fr, tirage, [e_1_3-ex('THESEE', ['THESEE']), e_1_5-ex('LYCOMEDE', ['LYCOMEDE']), e_1_9-ex('SCYROS', ['SCYROS']),
-                          e_1_12-entre('THESEE', ['THESEE'], ['THESEE', 'THESEUS'])]).
+                          e_1_12-ex('THESEE', ['THESEE', 'THESEUS'])]).
 cas('11H(ELOI)3', en, tirage, [e_1_4-ex('ELOI', ['ELIGIUS', 'ELOI'])]).
 cas('71L2745', en, tirage, [e_1_1-ex('JOSIAH', ['JOSIAH']), e_1_12-ex('JERUSALEM', ['JERUSALEM'])]).
-cas('11H(DONATUS)68', fr, tirage, [e_1_1-entre('DONAT', ['DONAT', 'DONAT D\'AREZZO', 'DONATUS', 'DONATUS OF AREZZO'],
-                                              ['DONAT', 'DONAT D\'AREZZO', 'DONATIEN', 'DONATUS', 'DONATUS OF AREZZO'])]).
+cas('11H(DONATUS)68', fr, tirage, [e_1_1-ex('DONAT', ['DONAT', 'DONAT D\'AREZZO', 'DONATIEN', 'DONATUS', 'DONATUS OF AREZZO'])]).
 
 % ===================================================================================================================
 % Le contrôle (pur : une ligne d'avant, une ligne d'après)
@@ -334,34 +510,13 @@ violation_bornes(Att, l(_, S1, _, _, _), X) :-
     paires(S1, P),
     (   member(V-B, Att), \+ memberchk(V-_, P), X = variable_disparue(V, B)
     ;   member(V-Ks, P), \+ memberchk(V-_, Att), X = variable_inattendue(V, Ks)
-    ;   member(V-Ks, P), memberchk(V-B, Att), bornes(B, Min, Max),
-        \+ ( ord_subset(Min, Ks), ord_subset(Ks, Max) ), X = hors_bornes(V, Ks, min(Min), max(Max))
+    ;   member(V-Ks, P), memberchk(V-B, Att), borne(B, Att0), Ks \== Att0, X = liste_non_attendue(V, Ks, attendu(Att0))
     ).
-bornes(ex(_, Ks0), Ks, Ks) :- sort(Ks0, Ks).
-bornes(h3(Ks0), Ks, Ks) :- sort(Ks0, Ks).
-bornes(entre(_, A0, B0), A, B) :- sort(A0, A), sort(B0, B).
+borne(ex(_, Ks0), Ks) :- sort(Ks0, Ks).
+borne(h3(Ks0), Ks) :- sort(Ks0, Ks).
 
 violations_fixes(Att, Avant, Apres, Vs) :-
     findall(X, ( violation(non, Avant, Apres, X) ; violation_bornes(Att, Apres, X) ), Vs0), sort(Vs0, Vs).
-
-% le contrôle d'une ligne QUELCONQUE à héritage (générateur et index complet) : pour chaque liste élargie, il existe un
-% nom K de la nouvelle liste, écrit dans le libellé, tel que la liste soit entre le « doit garder » et le « peut garder » de K
-violation_generale(N, L, l(_, S0, _, _, _), l(_, S1, _, _, _), X) :-
-    paires(S0, A), paires(S1, B),
-    member(V-Vieux, A), V \== personne, Vieux = [_, _|_],
-    \+ ( member(V-Neuf, B), liste_admise(N, L, Vieux, Neuf) ),
-    findall(Nf, member(V-Nf, B), Neufs), X = liste_non_admise(V, avant(Vieux), apres(Neufs)).
-
-liste_admise(N, L, Vieux, Neuf) :-
-    ord_subset(Neuf, Vieux),
-    libelle_normalise(N, L, Lib),
-    member(K, Neuf), sub_atom(Lib, _, _, _, K),
-    forall(( member(K2, Vieux), doit_garder(K, K2) ), ord_memberchk(K2, Neuf)),
-    forall(( member(K2, Neuf), K2 \== K ), peut_garder(K, K2)), !.
-
-libelle_normalise(N, L, Lib) :-
-    findall(Net, libelles_lus:partie(N, L, _, _, Net, _, _), Nets), atomic_list_concat(Nets, ' ', T),
-    normaliser_nom(T, Lib).
 
 % ===================================================================================================================
 % Compilation
@@ -388,10 +543,18 @@ a_heritage_h1(l(Ty, requete(_, F), _, _, _)) :- memberchk(Ty, [scene, classe]),
 a_heritage_h3(l(Ty, requete(_, F), _, _, _)) :- memberchk(Ty, [scene, classe]),
     once(( paire_de(F, personne-Ks), Ks = [_, _|_] )).
 
+% filtres de tirage (N-L en sus de la ligne) : héritage H1 selon la nature de l'ancêtre
+h1_declarant(N-L, R) :- a_heritage_h1(R), ancetre_personne(N, L, _, declarant(_, _)).
+h1_non_declarant(N-L, R) :- a_heritage_h1(R), ancetre_personne(N, L, _, non_declarant(_)).
+
 tirage(Filtre, Graine, Taille, E) :-
-    findall(N-L, ( avant(N, L, R), call(Filtre, R) ), P0), sort(P0, P),
+    findall(N-L, ( avant(N, L, R), filtre(Filtre, N-L, R) ), P0), sort(P0, P),
     set_random(seed(Graine)), random_permutation(P, Q),
     length(Q, Lq), Lg is min(Taille, Lq), length(E, Lg), append(E, _, Q).
+
+filtre(h1_declarant, K, R) :- !, h1_declarant(K, R).
+filtre(h1_non_declarant, K, R) :- !, h1_non_declarant(K, R).
+filtre(F, _, R) :- call(F, R).
 
 % les lignes en échec d'une propriété, avec la graine ; la première est montrée en entier
 sans_echec(Nom, Graine, Echecs) :-
@@ -420,6 +583,14 @@ test(implique_alternatives_confondues_limite) :-
     implique(requete(a, nom(v(x), ['ABEL'])),
              requete(a, ou([nom(v(x), ['ABEL', 'CAIN']), nom(v(x), ['CAIN', 'SETH'])]))).
 
+test(conforme_positif) :-
+    conforme(et([nom(v(x), ['B', 'A']), nom(v(y), un(['D']))]), et([nom(v(x), ['A', 'B']), nom(v(y), ['D'])])).
+test(conforme_cle_de_trop_negatif, [fail]) :- conforme(nom(v(x), un(['DAVID'])), nom(v(x), ['DAVID', 'GOLIATH'])).
+test(conforme_cle_en_moins_negatif, [fail]) :- conforme(nom(v(x), ['HERCULE', 'HERCULES']), nom(v(x), ['HERCULE'])).
+test(conforme_autre_nom_negatif, [fail]) :- conforme(nom(v(x), un(['DAVID'])), nom(v(x), ['GOLIATH'])).
+test(conforme_conjonction_perdue_limite, [fail]) :- conforme(et([a, nom(v(x), ['A'])]), et([nom(v(x), ['A'])])).
+test(conforme_candidats_limite) :- conforme(nom(v(x), un(['GERVASE', 'GERVASE & PROTASE'])), nom(v(x), ['GERVASE'])).
+
 test(gagne_compilee_positif, [nondet]) :-
     violation(non, l(scene, aucune, aucune, partielle, [non_lie([a, b])]), l(scene, aucune, aucune, compilee, []),
               gagne_compilee(_, _)).
@@ -438,39 +609,142 @@ test(raison_heritee_gagnee, [nondet]) :-
     violation(non, l(scene, aucune, aucune, partielle, []), l(scene, aucune, aucune, partielle, [personne_heritee_non_liee]),
               raison_personne_heritee_non_liee(_, _)).
 
+% les deux détecteurs des limites
+test(perte_du_meme_individu_positif) :-
+    ligne_de(nom(v(x), ['COME', 'COSMAS', 'DAMIAN']), A), ligne_de(nom(v(x), ['COSMAS']), B), perte_du_meme_individu(A, B).
+test(perte_d_un_autre_individu_negatif, [fail]) :-
+    ligne_de(nom(v(x), ['COSMAS', 'DAMIAN']), A), ligne_de(nom(v(x), ['COSMAS']), B), perte_du_meme_individu(A, B).
+test(rien_perdu_limite, [fail]) :- ligne_de(nom(v(x), ['COME', 'COSMAS']), A), perte_du_meme_individu(A, A).
+test(liste_impure_positif) :- ligne_de(nom(v(x), ['DAMON', 'PHINTIAS']), A), porte_liste_impure(A).
+test(liste_impure_filtree_negatif, [fail]) :- ligne_de(nom(v(x), ['DAMON']), A), porte_liste_impure(A).
+test(liste_impure_sur_personne_limite, [fail]) :-     % la forme H3 n'est pas H1
+    ligne_de(nom(v(personne), ['DAMON', 'PHINTIAS']), A), porte_liste_impure(A).
+
+test(ensembles_egaux_positif) :- memes_ensembles(essai, [a, b], [a, b]).
+test(ensemble_en_trop_negatif, [fail]) :- memes_ensembles(essai, [a, b, c], [a, b]).
+test(ensemble_manquant_limite, [fail]) :- memes_ensembles(essai, [], [a]).
+
 :- end_tests(heritage_noms_controle).
+
+ligne_de(F, l(scene, requete(n, F), aucune, partielle, [])).
 
 % ===================================================================================================================
 % Sur la base réelle
 % ===================================================================================================================
 
+% les lignes d'avant de type scène ou classe (les seules où H1 agit)
+ligne_h1(N-L, Ty, F, St) :- avant(N, L, l(Ty, requete(_, F), _, St, _)), memberchk(Ty, [scene, classe]).
+
+nature_de_la_ligne(N-L, Nature) :- ancetre_personne(N, L, _, Nature).
+
+% les lignes où l'oracle attend un changement
+lignes_changees(Cles) :-
+    findall(N-L, ( avant(N, L, l(Ty, S0, _, _, _)), memberchk(Ty, [scene, classe]), attendu(N, L, S0, Att), \+ conforme(Att, S0) ),
+            C0), sort(C0, Cles).
+
+lignes_derivees_pertes(Cles) :-
+    findall(N-L, ( lignes_changees(C), member(N-L, C), avant(N, L, A), A = l(T, S0, Ne, St, Rs),
+                   attendu(N, L, S0, Att), premier_candidat(Att, S1), perte_du_meme_individu(A, l(T, S1, Ne, St, Rs)) ), C0),
+    sort(C0, Cles).
+premier_candidat(T0, T) :- T0 = un([K|_]), !, T = [K].
+premier_candidat(v(X), v(X)) :- !.
+premier_candidat(T0, T) :- compound(T0), !, T0 =.. [F|As0], maplist(premier_candidat, As0, As), T =.. [F|As].
+premier_candidat(T, T).
+
+lignes_derivees_impures(Cles) :-
+    findall(N-L, ( ligne_h1(N-L, _, _, _), nature_de_la_ligne(N-L, declarant(_, _)), avant(N, L, A), porte_liste_impure(A) ), C0),
+    sort(C0, Cles).
+
+% remplace la liste de noms de la variable V
+remplace_liste(V, Ks, F0, F) :- muter_(V, Ks, F0, F).
+
+% la situation « l'autre individu seul » satisfait-elle la suffisante ? (inclusion du noyau, connaissances d'essai)
+seul_satisfait(F, V, Autre, R) :-
+    remplace_liste(V, [Autre], F, Sit),
+    once(adaptation_04:inclusion(connaissances_essai, aucune, requete(n, Sit), requete(a, F), R)).
+
 :- begin_tests(heritage_noms_reel, [condition(base_disponible), setup(charger)]).
 
-% les attendus des cas fixes viennent de la ressource : toute clé EXIGÉE à côté de K est déclarée avec K par une notation
-% d'individu ; toute clé retirée (hors de l'intervalle) ne l'est pas, ou est une tolérance (B)
-test(attendus_coherents_avec_la_ressource) :-
-    findall(N-L-V-Pb,
-            ( cas(N, L, _, Att), member(V-B, Att), B \= h3(_), B =.. [_, K|_], bornes(B, Min, Max),
-              (   member(K2, Min), K2 \== K, \+ indiv(K, K2), Pb = exigee_non_declaree(K, K2)
-              ;   ligne_avant(N, L, l(_, S0, _, _, _)), paires(S0, P), member(V-Vieux, P), member(K2, Vieux),
-                  \+ ord_memberchk(K2, Max), doit_garder(K, K2), Pb = retiree_mais_declaree(K, K2)
-              ;   \+ ord_memberchk(K, Min), Pb = k_absent(K)
-              ) ),
+% --- L'oracle et les attendus, contrôlés contre la ressource (aucun n'appelle le code testé) ---------------------------
+
+test(attendus_coherents_avec_l_oracle) :-
+    findall(N-L-Pb,
+            ( cas(N, L, _, Att), ligne_avant(N, L, l(Ty, S0, _, _, _)),
+              ( memberchk(Ty, [scene, classe]) -> attendu(N, L, S0, requete(_, FA)) ; S0 = requete(_, FA) ),
+              (   member(V-ex(K, Ks), Att), \+ memberchk(K, Ks), Pb = k_absent(V, K)
+              ;   appliquer(Att, FA, FC), \+ conforme(FA, FC), Pb = attendu_contraire_a_l_oracle(FA)
+              ;   findall(V, sous_terme(nom(v(V), _), FA), Vs0), sort(Vs0, Vs), findall(W, member(W-_, Att), Ws0), sort(Ws0, Ws),
+                  Vs \== Ws, Pb = variables(oracle(Vs), cas(Ws)) ) ),
             Pbs),
     ( Pbs == [] -> true ; format(user_error, "~n~q~n", [Pbs]), fail ).
 
-% H-1, négatif : les autres individus ne sont pas ajoutés (lignes nommées)
+test(listes_declarees_de_l_index_d_avant_egales_a_la_ressource) :-
+    findall(N-L-O-Ks,
+            ( ligne_h1(N-L, _, F, _), nature_de_la_ligne(N-L, Nat), ( Nat = declarant(_, Ks) ; Nat = non_declarant(paire(Ks)) ),
+              paires(requete(a, F), P), member(V-O, P), V \== personne, O = [_, _|_], O \== Ks ),
+            Inc),
+    ( Inc == [] -> true ; format(user_error, "~n~q~n", [Inc]), fail ).
+
+% les comptes publiés par la revue (974 lignes changées, en 516, fr 458) retrouvés depuis la spécification
+test(oracle_974_lignes) :-
+    lignes_changees(C), length(C, 974),
+    aggregate_count(C, en, 516), aggregate_count(C, fr, 458).
+
+% D-EH-P et D-EH-A : les 127 pertes publiées sont celles que donne la spécification ; 88 en paire (aucune compilee),
+% 34 BAPTIST (aucune compilee), 5 BABEL (dont 3 compilee)
+test(pertes_publiees_derivables_de_la_specification) :-
+    cles_publiees(pertes_publiees, P), lignes_derivees_pertes(D), memes_ensembles(pertes_derivees, D, P),
+    findall(Fam-St, ( member(N-L, P), famille_de_perte(N, L, Fam), avant(N, L, l(_, _, _, St, _)) ), FS),
+    compte(paire-_, FS, 88), compte(paire-compilee, FS, 0),
+    compte(baptist-_, FS, 34), compte(baptist-compilee, FS, 0),
+    compte(babel-_, FS, 5), compte(babel-compilee, FS, 3).
+
+test(lignes_impures_derivables_de_la_specification) :-
+    cles_publiees(impures_en_defaut, P), lignes_derivees_impures(D), memes_ensembles(impures_derivees, D, P),
+    length(P, 245).
+
+% --- H-1, négatif : les autres individus ne sont pas ajoutés (lignes nommées) ----------------------------------------
 test(david_n_est_pas_goliath_en) :- verifier_cas('71H1451', en).
 test(david_n_est_pas_goliath_fr) :- verifier_cas('71H1451', fr).
 test(joachim_n_est_pas_anna) :- verifier_cas('73A23321', en).
 test(tamar_n_est_pas_juda_fr) :- verifier_cas('71C33261', fr).
 test(enee_n_est_pas_l_italie) :- verifier_cas('96B324', en).
 
-% H-1, positif : les variantes d'un même individu restent ajoutées
-test(jerome_hieronymus_restent_et_la_ligne_reste_compilee) :-
-    verifier_cas('11H(JEROME)35', fr),
-    apres('11H(JEROME)35', fr, l(_, _, _, compilee, _)).
-test(jerome_hieronymus_partielle) :- verifier_cas('11H(JEROME)52', fr).
+% la correction vue par l'inclusion du noyau : l'autre individu seul satisfaisait l'ancienne suffisante, pas la nouvelle
+% (71H1451 n'en est pas un témoin : sa conjonction « distincts » rend le cas indéterminé avant comme après)
+test(cain_seul_ne_satisfait_plus_abel) :- corrige('71A814', fr, e_1_1, 'CAIN').
+test(anne_seule_ne_satisfait_plus_joachim) :- corrige('73A23321', en, e_1_6, 'ANNA').
+test(italie_seule_ne_satisfait_plus_enee) :- corrige('96B324', en, e_1_10, 'ITALY').
+test(juda_seul_ne_satisfait_plus_asa) :- corrige('71L1312', en, e_1_1, 'JUDAH').
+
+% --- D-EH-A : positif (les listes d'individu et de récit restent entières), limite (impuretés comprises) --------------
+test(individu_jerome_hieronymus_restent_et_la_ligne_reste_compilee) :-
+    verifier_cas('11H(JEROME)35', fr), apres('11H(JEROME)35', fr, l(_, _, _, compilee, _)).
+test(individu_jerome_partielle) :- verifier_cas('11H(JEROME)52', fr).
+test(recit_hercule_heracles_restent) :- verifier_cas('94L2', fr).
+test(recit_jupiter_zeus_restent) :- verifier_cas('92B1226', fr).
+
+test(limite_recit_damon_phintias_seul_satisfait) :- limite_connue('98B(DAMON)6', fr, e_1_5, 'PHINTIAS').
+test(limite_individu_nicolas_augustin_seul_satisfait) :- limite_connue('11H(NICHOLAS OF TOLENTINO)54', en, e_1_1, 'AUGUSTINE').
+test(limite_recit_curtius_manlius_seul_satisfait) :- limite_connue('98B(CURTIUS, M.)6', fr, e_1_5, 'MANLIUS').
+test(limite_recit_cyclopes_vulcain_seul_satisfait) :- limite_connue('92B2911', fr, e_1_2, 'VULCAIN').
+
+% --- D-EH-P : positif [K], négatif (ni l'autre membre ni l'autre langue), limite (le « & » seul) ----------------------
+test(paire_en_donne_k_seul) :- verifier_cas('11H(COSMAS & DAMIAN)51', en).
+test(paire_fr_donne_k_seul) :- verifier_cas('11H(COSMAS & DAMIAN)51', fr).
+test(paire_de_recit_donne_k_seul) :- verifier_cas('95A(PELIAS & NELEUS)2', fr).
+test(paire_damian_seul_ne_satisfait_pas_cosmas) :-
+    apres('11H(COSMAS & DAMIAN)51', en, l(_, requete(_, F), _, _, _)), seul_satisfait(F, e_1_1, 'DAMIAN', R), R \== oui.
+test(limite_paire_la_forme_de_l_autre_langue_est_perdue) :-
+    apres('11H(COSMAS & DAMIAN)51', en, l(_, requete(_, F), _, _, _)), seul_satisfait(F, e_1_1, 'COME', R), R \== oui.
+test(limite_paire_sans_esperluette_passe_pour_un_individu) :-      % DAMON et PHINTIAS : le même test que la limite D-EH-A
+    verifier_cas('98B(DAMON)6', fr).
+
+% --- « story of » (classe et scène) : [K], et les deux limites BAPTIST / BABEL -----------------------------------------
+test(histoire_baptist_john) :- verifier_cas('73A11', en).
+test(histoire_babel_tower_limite_compilee) :- verifier_cas('71B42', en), apres('71B42', en, l(_, _, _, compilee, _)).
+test(histoire_de_type_scene_en) :- verifier_cas('71B251', en).
+test(histoire_de_type_scene_fr) :- verifier_cas('71B251', fr).
 
 % limite : K n'est pas le premier de la liste héritée ; un nom de LIEU élargi à des rois ; H1 et H3 dans la même ligne
 test(limite_lieu_elargi_aux_rois) :- verifier_cas('71L2323', fr).
@@ -510,14 +784,9 @@ test(inclusion_noyau_sans_contre_exemple) :-
     format(user_error, "inclusion du noyau sur les lignes changées : ~d « oui » sur ~d~n", [NO, NR]),
     ( Non == [] -> true ; format(user_error, "contre-exemples : ~q~n", [Non]), fail ).
 
-% propriété générale, lignes à héritage H1 tirées (graine fixe ou OEDIPAMAAS_GRAINE_HERITAGE) : listes admises
-test(generatif_h1_listes_admises) :-
-    graine(G), taille(T), tirage(a_heritage_h1, G, T, E),
-    findall(N-L-Vs,
-            ( member(N-L, E), ligne_avant(N, L, A), apres(N, L, B),
-              findall(X, violation_generale(N, L, A, B, X), Vs), Vs \== [] ),
-            Ko),
-    sans_echec(generatif_h1_listes_admises, G, Ko).
+% --- Propriété générale, lignes tirées (graine fixe ou OEDIPAMAAS_GRAINE_HERITAGE) : la liste est celle de l'oracle ---
+test(generatif_h1_ancetre_declarant_conforme) :- generatif(generatif_declarant, h1_declarant).
+test(generatif_h1_paire_ou_histoire_conforme) :- generatif(generatif_non_declarant, h1_non_declarant).
 
 % même tirage : retrait seulement, H3, raison héritée, aucun gain de compilee
 test(generatif_h1_invariants) :-
@@ -541,23 +810,21 @@ test(generatif_h3_inchange) :-
 
 % l'ancien comportement (l'union de tout) : la ligne d'avant elle-même
 test(mutant_union_de_tout_refuse_sur_les_lignes_nommees) :-
-    forall(member(N-L, ['71H1451'-en, '71H1451'-fr, '73A23321'-en, '71C33261'-fr, '96B324'-en, '71L2323'-fr, '73A231'-en]),
-           ( cas(N, L, _, Att), ligne_avant(N, L, A), violations_fixes(Att, A, A, Vs), memberchk(hors_bornes(_, _, _, _), Vs) )).
-test(mutant_union_de_tout_refuse_par_le_controle_general) :-
-    forall(member(N-L, ['71H1451'-en, '96B324'-en, '71L1312'-en]),
-           ( ligne_avant(N, L, A), once(violation_generale(N, L, A, A, _)) )).
+    forall(member(N-L, ['71H1451'-en, '71H1451'-fr, '73A23321'-en, '71C33261'-fr, '96B324'-en, '71L2323'-fr, '73A231'-en,
+                        '11H(COSMAS & DAMIAN)51'-en, '95A(PELIAS & NELEUS)2'-fr, '71B42'-en]),
+           ( cas(N, L, _, Att), ligne_avant(N, L, A), violations_fixes(Att, A, A, Vs), memberchk(liste_non_attendue(_, _, _), Vs),
+             violation_attendu(N, L, A, A, _) )).
 
-% aucune variante gardée : nom(X, [K]) seul
-test(mutant_sans_variantes_refuse) :-
-    cas('11H(JEROME)35', fr, _, Att), ligne_avant('11H(JEROME)35', fr, A),
-    muter_noms(e_1_1, ['JEROME'], A, B),
-    violations_fixes(Att, A, B, Vs), memberchk(hors_bornes(e_1_1, _, _, _), Vs),
-    once(violation_generale('11H(JEROME)35', fr, A, B, _)).
+% aucune variante gardée : nom(X, [K]) seul (H-1 lu sans ressource)
+test(mutant_sans_variantes_refuse) :- mutant_cas('11H(JEROME)35', fr, e_1_1, ['JEROME']).
+% le récit ne déclare pas (lecture « individu seulement » de D-EH-A)
+test(mutant_recit_non_declarant_refuse) :- mutant_cas('94L2', fr, e_1_4, ['HERCULE']).
+% filtre clé par clé des impuretés : contraire à « par ancêtre, pas par clé »
+test(mutant_filtre_cle_par_cle_refuse) :- mutant_cas('98B(CURTIUS, M.)6', fr, e_1_5, ['CURTIUS, M.', 'MARCUS CURTIUS']).
+% une paire déclarant par membre (appariement des langues)
+test(mutant_paire_appariee_refuse) :- mutant_cas('11H(COSMAS & DAMIAN)51', en, e_1_1, ['COME', 'COSMAS']).
 % le nom du libellé remplacé par l'autre individu
-test(mutant_mauvais_individu_refuse) :-
-    once(cas('71H1451', en, _, Att)), ligne_avant('71H1451', en, A),
-    muter_noms(e_1_1, ['GOLIATH'], A, B),
-    violations_fixes(Att, A, B, Vs), once(memberchk(hors_bornes(e_1_1, _, _, _), Vs)).
+test(mutant_mauvais_individu_refuse) :- mutant_cas('71H1451', en, e_1_1, ['GOLIATH']).
 % H3 restreint aussi
 test(mutant_h3_restreint_refuse) :-
     ligne_avant('71H141', en, A), muter_noms(personne, ['DAVID'], A, B),
@@ -573,6 +840,48 @@ test(mutant_cle_ajoutee_refuse) :-
 
 :- end_tests(heritage_noms_reel).
 
+aggregate_count(Cles, L, N) :- findall(x, member(_-L, Cles), Xs), length(Xs, N).
+compte(Motif, Liste, N) :- findall(x, ( member(E, Liste), subsumes_term(Motif, E) ), Xs), length(Xs, N).
+
+famille_de_perte(N, _, paire) :- notation_paire(N), !.
+famille_de_perte(N, L, babel) :- avant(N, L, l(_, requete(_, F), _, _, _)), paires(requete(a, F), P), member(_-['BABEL', 'TOWER'], P), !.
+famille_de_perte(_, _, baptist).
+
+% applique les listes d'un cas à une suffisante (pour comparer le cas à l'oracle)
+appliquer(Att, F0, F) :- foldl(appliquer_, Att, F0, F).
+appliquer_(V-B, F0, F) :- borne(B, Ks), remplace_liste(V, Ks, F0, F).
+
+% la limite est exactement celle écrite : liste entière, et l'autre individu seul satisfait la suffisante
+limite_connue(N, L, V, Autre) :-
+    verifier_cas(N, L), apres(N, L, l(_, requete(_, F), _, _, _)), once(seul_satisfait(F, V, Autre, oui)).
+
+% l'autre individu satisfaisait l'ancienne suffisante (le test discrimine), pas la nouvelle
+corrige(N, L, V, Autre) :-
+    ligne_avant(N, L, l(_, requete(_, F0), _, _, _)), seul_satisfait(F0, V, Autre, oui),
+    apres(N, L, l(_, requete(_, F1), _, _, _)), seul_satisfait(F1, V, Autre, R), R \== oui.
+
+% un mutant : la ligne d'après attendue, avec une liste fautive, est refusée par le cas et par l'oracle
+mutant_cas(N, L, V, Ks) :-
+    once(cas(N, L, _, Att)), ligne_avant(N, L, A),
+    appliquer_cas(Att, A, Juste), violations_fixes(Att, A, Juste, []), \+ violation_attendu(N, L, A, Juste, _),
+    muter_noms(V, Ks, Juste, B),
+    violations_fixes(Att, A, B, Vs), memberchk(liste_non_attendue(V, _, _), Vs), once(violation_attendu(N, L, A, B, _)).
+appliquer_cas(Att, l(T, requete(I, S0), requete(J, N0), St, Rs), l(T, requete(I, S), requete(J, N), St, Rs)) :-
+    appliquer(Att, S0, S), reduire_necessaire(S, N0, N).
+% dans la nécessaire d'un mutant « juste », chaque liste est celle de la suffisante pour la même variable
+reduire_necessaire(S, nom(v(V), _), nom(v(V), Ks)) :- sous_terme(nom(v(V), Ks), S), !.
+reduire_necessaire(_, v(X), v(X)) :- !.
+reduire_necessaire(S, T0, T) :- compound(T0), !, T0 =.. [F|As0], maplist(reduire_necessaire(S), As0, As), T =.. [F|As].
+reduire_necessaire(_, T, T).
+
+generatif(Nom, Filtre) :-
+    graine(G), taille(T), tirage(Filtre, G, T, E), E \== [],
+    findall(N-L-Vs,
+            ( member(N-L, E), ligne_avant(N, L, A), apres(N, L, B),
+              findall(X, violation_attendu(N, L, A, B, X), Vs), Vs \== [] ),
+            Ko),
+    sans_echec(Nom, G, Ko).
+
 % remplace la liste de noms de la variable V, dans la suffisante et la nécessaire
 muter_noms(V, Ks, l(T, S0, N0, St, Rs), l(T, S, N, St, Rs)) :- muter_(V, Ks, S0, S), muter_(V, Ks, N0, N).
 muter_(V, Ks, nom(v(V), _), nom(v(V), Ks)) :- !.
@@ -585,10 +894,13 @@ muter_(_, _, T, T).
 
 lignes_par_cle(Ls, A) :- msort(Ls, S), group_pairs_by_key(S, G), list_to_assoc(G, A).
 
-:- begin_tests(heritage_noms_index_complet, [condition(apres_disponible), setup(charger)]).
+charger_apres :-
+    index_apres(P1), lire_lignes(P1, L1), retractall(apres_lu(_)), assertz(apres_lu(L1)).
+
+:- begin_tests(heritage_noms_index_complet, [condition(apres_disponible), setup((charger, charger_apres))]).
 
 test(memes_lignes_et_invariants) :-
-    chemin_avant(P0), lire_lignes(P0, L0), index_apres(P1), lire_lignes(P1, L1),
+    chemin_avant(P0), lire_lignes(P0, L0), apres_lu(L1),
     lignes_par_cle(L0, A0), lignes_par_cle(L1, A1),
     assoc_to_keys(A0, C0), assoc_to_keys(A1, C1), C0 == C1,
     findall(K-X,
@@ -598,15 +910,27 @@ test(memes_lignes_et_invariants) :-
             Ko),
     sans_echec(index_complet_invariants, 0, Ko).
 
-% les lignes sans héritage H1 gardent leur suffisante et leur nécessaire ; les autres ont des listes admises
-test(changements_bornes_a_l_heritage) :-
-    chemin_avant(P0), lire_lignes(P0, L0), index_apres(P1), lire_lignes(P1, L1),
+% CHAQUE ligne : la suffisante attendue par l'oracle ; hors héritage H1, suffisante et nécessaire inchangées
+test(suffisantes_conformes_a_l_oracle) :-
+    chemin_avant(P0), lire_lignes(P0, L0), apres_lu(L1),
     lignes_par_cle(L0, A0), lignes_par_cle(L1, A1),
     findall(K-X,
-            ( gen_assoc(K, A0, [R0|_]), get_assoc(K, A1, [R1|_]), K = N-L,
-              (   a_heritage_h1(R0) -> violation_generale(N, L, R0, R1, X)
+            ( gen_assoc(K, A0, V0), get_assoc(K, A1, V1), K = N-L, nth1(I, V0, R0), nth1(I, V1, R1),
+              (   a_heritage_h1(R0) -> violation_attendu(N, L, R0, R1, X)
               ;   R0 = l(_, S0, N0, _, _), R1 = l(_, S1, N1, _, _), S0-N0 \== S1-N1, X = changee_sans_heritage_h1 ) ),
             Ko),
-    sans_echec(index_complet_changements, 0, Ko).
+    sans_echec(index_complet_oracle, 0, Ko).
+
+% les limites connues : l'ensemble des lignes en défaut DANS L'INDEX DU CODE est exactement l'ensemble publié
+test(limite_pertes_du_meme_individu_exactement_publiees) :-
+    chemin_avant(P0), lire_lignes(P0, L0), apres_lu(L1), lignes_par_cle(L0, A0),
+    findall(K, ( member(K-R1, L1), get_assoc(K, A0, [R0|_]), perte_du_meme_individu(R0, R1) ), D0), sort(D0, D),
+    cles_publiees(pertes_publiees, P), memes_ensembles(pertes_dans_l_index, D, P).
+
+test(limite_listes_impures_exactement_publiees) :-
+    apres_lu(L1),
+    findall(K, ( member(K-R, L1), R = l(Ty, _, _, _, _), memberchk(Ty, [scene, classe]), porte_liste_impure(R) ), D0),
+    sort(D0, D),
+    cles_publiees(impures_en_defaut, P), memes_ensembles(impures_dans_l_index, D, P).
 
 :- end_tests(heritage_noms_index_complet).
