@@ -1419,20 +1419,54 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
   avant la résolution des problèmes identifiés.
 - Le prochain objectif demeure un **premier ensemble substantiel de codes certifiés**, avec une précision qualifiée, un
   rappel mesuré et un coût computationnel raisonnable.
+- *Révisé par REO-26 (26/12, après-midi) pour l'organisation du travail.*
 - Œdipamaas doit rester un moteur généraliste de raisonnement linguistique et sémantique, hors ligne, sans LLM à l'exécution et
   sans accumulation de règles ad hoc propres à Iconclass.
 - *Glose de l'orchestrateur :* voir aussi PRI-25 (ordre des priorités du 25/12).
 
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 26/12, 2 h)
+## XXIII. Réorganisation du 26/12 (après-midi)
+
+Le 26/12 à 14 h 53 UTC, le coordinateur (orchestrateur) a proposé à la propriétaire une réorganisation, à la suite d'un
+audit des travaux. La propriétaire a répondu à 14 h 54, puis à 14 h 55. **Auteur :** propriétaire ; **état :**
+décidée.
+
+### REO-26. Un chemin complet vers un code fiable
+- **La proposition acceptée** (texte de l'orchestrateur, résumé ici sans changer son contenu) :
+  - un seul chantier principal : un chemin complet, du texte au code publiable, sur un périmètre étroit, en français et en
+    anglais ;
+  - trois décisions séparées : la preuve est-elle valide ? la définition est-elle fidèle au libellé ? le résultat est-il
+    assez fiable, mesures à l'appui, pour être publié ? Chaque code est accompagné de son passage justificatif ;
+  - une série commune de cas opposés : rôles inversés, négation, œuvre ou figure ;
+  - les autres chantiers ne continuent que s'ils servent ce chemin ou le rappel ; les autres sont mis en pause.
+- **Les constats qui la motivent**, selon l'orchestrateur : on améliore des morceaux sans construire un chemin complet vers
+  un seul code fiable ; trois décisions sont confondues en un seul verdict, « certifié », qui reste à zéro, et une sortie
+  vide ne permet pas de mesurer sa fiabilité ; réduire le bruit n'est pas certifier ; le rappel est négligé (59 des 130 oublis étudiés viennent
+  d'abord de définitions mal compilées) ; les causes d'erreur sont jugées, pas démontrées ; l'apport du raisonnement sur
+  une recherche de mots n'est pas encore montré (distinguer « Abraham sacrifie Isaac » de l'inverse). L'audit propose aussi
+  de remplacer tour à tour la lecture du texte et la définition par une version vérifiée, pour voir laquelle répare
+  l'erreur, et de compter les blocages qui se cumulent pour les lever ensemble.
+- **Réponse de la propriétaire**, dans ses termes : « Oui d'accord », puis « Je ne veux pas non plus bacler ce qui etait
+  en cours qui doit se finir proprement » (graphie d'origine).
+- *Glose de l'orchestrateur :* la proposition se présentait comme un changement des priorités du 26/12 (PRI-26) ; son
+  acceptation en révise donc l'organisation. La liste des problèmes de PRI-26 n'est pas retirée par le message, mais les
+  chantiers qui les traitent ne continuent que s'ils servent le chemin ou le rappel, sauf les travaux en cours, qui doivent
+  se finir proprement. La réserve de PRI-26 sur la PR #132 demeure.
+- *Glose de l'orchestrateur (exécution) :* le chantier principal est le fil « Construire un chemin complet vers un code
+  fiable ». Les travaux en cours (les PR #139, #142 et #132 notamment) vont à leur terme avec leurs critères, sans
+  raccourci. La politique de fusion (INT-20b) est inchangée.
+
+---
+
+## État des questions (tenu à jour ; dernière mise à jour : 26/12, 15 h)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XXII d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XXIII d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
@@ -1451,6 +1485,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | Q-H : version d'un libellé qui fait foi quand les versions divergent | VER-26 : A à titre conservatoire, puis C | 26/12 |
 | codes certifiés sans clôture des inventaires de sens (options A, B, C) | CLO-26 : A dans des périmètres explicites et évalués indépendamment, B quand les garanties le permettent | 26/12 |
 | modes de la sortie à deux rangs | RNG-26 : mode opérationnel (premier rang seul, déclaré) et mode exploratoire | 26/12 |
+| organisation du travail : un chemin complet vers un code fiable | REO-26 : proposition de l'orchestrateur acceptée ; les travaux en cours doivent se finir proprement | 26/12 |
 
 ### 2. Choix techniques réversibles (orchestrateur)
 

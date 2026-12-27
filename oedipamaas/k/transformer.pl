@@ -31,23 +31,32 @@
 
     Précision 0.3.2 (§ 3 bis) : avec la règle 0.2, dans les deux modes, un jugement de la configuration qui désigne la
     lexicalisation DBnary d'un couple de rang 2 est une erreur de configuration, levée ici, avant la qualification et toute
-    écriture de K (le rang d'un couple n'est connu qu'après les importations et le pivot).  */
+    écriture de K (le rang d'un couple n'est connu qu'après les importations et le pivot).
+
+    La règle `pivot_sens_a_sens_0_2_2` (précision 0.2.2) est la règle 0.2 (mêmes méthodes, même rang 2, mêmes options), à
+    une différence près : l'inventaire de référence de la détermination est l'inventaire nominal COMPLET du fichier
+    `wordnet_fichier` de la configuration, lu une fois, sans la sélection par graines. Un synset déterminé hors de K ne
+    donne aucun couple (compté : transformer_couples_determines_hors_de_k).  */
 :- module(transformer, [ transformer/3, regle_pivot_dbnary/1, regle_pivot_config/2, pivot_rang_2_config/2, regle_wolf/1,
-                         cle_de_l_entree/2, alignements_dbnary/4, alignements_dbnary/5 ]).
+                         cle_de_l_entree/2, alignements_dbnary/4, alignements_dbnary/5, regle_a_deux_rangs/1 ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(assoc)).
 :- use_module(library(ordsets)).
 :- use_module(accord, [ determination/3 ]).
+:- use_module(importer_wordnet, [ lemmes_de_synsets/3 ]).
 :- use_module(cles).
 :- use_module(commun_k).
 :- use_module(flux).
 
 % la règle du pivot de DBnary par défaut (option absente), et les règles que la configuration peut choisir
 regle_pivot_dbnary('pivot_traduction_anglaise_0_1').
-regles_pivot_dbnary(['pivot_traduction_anglaise_0_1', 'pivot_sens_a_sens_0_2']).
-% la règle 0.2 : la méthode de ses alignements de rang 1 et celle de ses alignements de rang 2
+regles_pivot_dbnary(['pivot_traduction_anglaise_0_1', 'pivot_sens_a_sens_0_2', 'pivot_sens_a_sens_0_2_2']).
+% les règles à deux rangs (le K garde un second rang ; `pivot_rang_2` ne vaut qu'avec elles)
+regle_a_deux_rangs('pivot_sens_a_sens_0_2').
+regle_a_deux_rangs('pivot_sens_a_sens_0_2_2').
+% les règles à deux rangs : la méthode de leurs alignements de rang 1 et celle de leurs alignements de rang 2
 regle_pivot_rang_1('pivot_sens_a_sens_0_2').
 regle_pivot_rang_2('pivot_forme_seule_0_2').
 regle_wolf('identite_du_decalage_omw_0_1').
@@ -68,7 +77,7 @@ regle_pivot_config(Cfg, Regle) :-
 
 %!  pivot_rang_2_config(+Cfg, -R2)
 %   Ce que choisit `config(pivot_rang_2, R2)` ; absente : `cache`. Une valeur inconnue, une clé déclarée plusieurs fois, ou
-%   `visible_marque` sans la règle 0.2, est une erreur de configuration (§ 3 bis ; aucun repli).
+%   `visible_marque` sans une règle à deux rangs (0.2 ou 0.2.2), est une erreur de configuration (§ 3 bis ; aucun repli).
 pivot_rang_2_config(Cfg, R2) :-
     regle_pivot_config(Cfg, Regle),
     findall(V, member(config(pivot_rang_2, V), Cfg), Vs),
@@ -80,7 +89,7 @@ pivot_rang_2_config(Cfg, R2) :-
         )
     ;   erreur_config(pivot_rang_2, cle_declaree_plusieurs_fois(Vs))
     ),
-    (   R2 == visible_marque, Regle \== pivot_sens_a_sens_0_2
+    (   R2 == visible_marque, \+ regle_a_deux_rangs(Regle)
     ->  erreur_config(pivot_rang_2, exige_la_regle(pivot_sens_a_sens_0_2, Regle))
     ;   true
     ).
@@ -138,7 +147,7 @@ transformer(Cfg, Termes, Resultat) :-
     findall(ressource(Id, V, L, Fam, So, D), member(ressource(Id, V, L, Fam, So, D), Termes), Ress),
     versions_du_pivot(Ress, Termes, Pivot, VPivot),
     alignements_wolf(Entrees, Pivot, VPivot, AlW),
-    alignements_dbnary(ReglePivot, Entrees, Pivot, VPivot, AlD0),
+    alignements_dbnary_de_la_configuration(ReglePivot, Cfg, Entrees, Pivot, VPivot, AlD0),
     controler_jugements_de_rang_2(Cfg, AlD0),
     selon_pivot_rang_2(Rang2, AlD0, AlD),
     append(AlW, AlD, Als),
@@ -203,17 +212,65 @@ alignement_propose(alignement(_, _, _, _, _, _, _, _, proposee, _)).
 %!  alignements_dbnary(+Regle, +Entrees, +Pivot, +VPivot, -Als)
 %   Les alignements de DBnary selon la règle choisie. alignements_dbnary/4 est la règle 0.1 (celle que l'extraction par graines
 %   emploie quelle que soit la règle choisie : les cibles de rang 2 sont gardées dans K, leurs synsets doivent y être).
+%   La règle 0.2.2 n'est pas servie ici : elle lit le fichier WordNet de la configuration (ci-dessous).
 alignements_dbnary(pivot_traduction_anglaise_0_1, Entrees, Pivot, VPivot, Als) :-
     alignements_dbnary(Entrees, Pivot, VPivot, Als).
 alignements_dbnary(pivot_sens_a_sens_0_2, Entrees, Pivot, VPivot, Als) :-
     pivot_traduction(Entrees, Pivot, VPivot, Als01, Index, IriDe),
     determinations_de_rang_1(Entrees, IriDe, Index, Rang1),
-    % I1 : le rang 1 est inclus dans la règle 0.1 ; un couple déterminé hors d'elle serait une erreur interne, jamais un oubli
+    rangs_des_alignements(pivot_sens_a_sens_0_2, Als01, Rang1, Als).
+
+alignements_dbnary_de_la_configuration(pivot_traduction_anglaise_0_1, _, Entrees, Pivot, VPivot, Als) :-
+    alignements_dbnary(pivot_traduction_anglaise_0_1, Entrees, Pivot, VPivot, Als).
+alignements_dbnary_de_la_configuration(pivot_sens_a_sens_0_2, _, Entrees, Pivot, VPivot, Als) :-
+    alignements_dbnary(pivot_sens_a_sens_0_2, Entrees, Pivot, VPivot, Als).
+% 0.2.2 : la détermination se calcule sur l'inventaire complet, les couples sont ceux de la règle 0.1 sur K
+alignements_dbnary_de_la_configuration(pivot_sens_a_sens_0_2_2, Cfg, Entrees, Pivot, VPivot, Als) :-
+    cfg_typee(Cfg, wordnet_fichier, atom, Fichier),
+    inventaire_de_reference(Fichier, Reference),
+    pivot_traduction(Entrees, Pivot, VPivot, Als01, IndexK, IriDe),
+    exiger_extrait_de_la_reference(Fichier, IndexK, Reference),
+    determinations_de_rang_1(Entrees, IriDe, Reference, Rang1Reference),
+    % un synset déterminé hors de K ne donne aucun couple : écarté avant le contrôle de l'inclusion dans la règle 0.1
+    assoc_to_values(IndexK, ConceptsParCle), append(ConceptsParCle, ConceptsK0), sort(ConceptsK0, ConceptsK),
+    findall(C-t, member(C, ConceptsK), CKs), list_to_assoc(CKs, DansK),
+    partition(couple_dans_k(DansK), Rang1Reference, Rang1, HorsDeK),
+    length(HorsDeK, NHors), compter(transformer_couples_determines_hors_de_k, NHors),
+    rangs_des_alignements(pivot_sens_a_sens_0_2_2, Als01, Rang1, Als).
+
+couple_dans_k(DansK, (_-C)-_) :- get_assoc(C, DansK, _).
+
+%!  inventaire_de_reference(+Fichier, -Inventaire)
+%   Clé de recherche d'un lemme nominal -> ses synsets (liste ordonnée), sur TOUT le fichier data.noun : les lemmes et les clés
+%   sont ceux des entrées wordnet30 que l'importeur en tire (traits de soulignement lus comme des espaces).
+inventaire_de_reference(Fichier, Inventaire) :-
+    lemmes_de_synsets(n, Fichier, Lemmes),
+    findall(K-C, ( member(lemme(O, Lemme), Lemmes), format(atom(O8), '~|~`0t~d~8+', [O]), id_wn(O8, n, C),
+                   cle_du_lemme(Lemme, K) ),
+            Ps0),
+    sort(Ps0, Ps),
+    list_to_assoc_multi(Ps, Inventaire).
+
+cle_du_lemme(Lemme, Cle) :-
+    atomic_list_concat(Mots, '_', Lemme), atomic_list_concat(Mots, ' ', L2), cle_recherche(L2, Cle).
+
+% K est un extrait de la ressource de référence : un couple (clé, synset) de K absent du fichier lu rendrait la détermination
+% fausse sans le dire ; c'est une erreur, jamais ignorée
+exiger_extrait_de_la_reference(Fichier, IndexK, Reference) :-
+    assoc_to_list(IndexK, Paires),
+    (   member(K-Cs, Paires), member(C, Cs), \+ ( get_assoc(K, Reference, Rs), memberchk(C, Rs) )
+    ->  throw(error(k_lecture('INTERNE', pivot_sens_a_sens_0_2_2,
+                              lemme_de_k_absent_de_l_inventaire_de_reference(Fichier, K, C)), _))
+    ;   true
+    ).
+
+% I1 : le rang 1 est inclus dans la règle 0.1 ; un couple déterminé hors d'elle serait une erreur interne, jamais un oubli
+rangs_des_alignements(Regle, Als01, Rang1, Als) :-
     findall(E-C, member(alignement(_, _, _, E, _, _, C, _, _, _), Als01), Couples01), sort(Couples01, Couples),
     pairs_keys(Rang1, Couples1),
     ord_subtract(Couples1, Couples, Hors),
     (   Hors == [] -> true
-    ;   throw(error(k_lecture('INTERNE', pivot_sens_a_sens_0_2, rang_1_hors_de_la_regle_0_1(Hors)), _))
+    ;   throw(error(k_lecture('INTERNE', Regle, rang_1_hors_de_la_regle_0_1(Hors)), _))
     ),
     list_to_assoc(Rang1, R1),
     maplist(rang_de_l_alignement(R1), Als01, Als).
@@ -257,7 +314,7 @@ pivot_traduction(Entrees, Pivot, VPivot, Als, Index, IriDe) :-
     % (les concepts NOMINAUX seulement : une entrée nominale ne s'aligne jamais sur un verbe ou un adjectif de WordNet, quand
     % WordNet les a lus aussi ; le K de la verticale n'a que des noms)
     findall(K-C, ( member(entree(wordnet30, _, _, Lemme, _, A), Entrees), memberchk(categorie-n, A), memberchk(concept-C, A),
-                   atomic_list_concat(Mots, '_', Lemme), atomic_list_concat(Mots, ' ', L2), cle_recherche(L2, K) ), Ps0),
+                   cle_du_lemme(Lemme, K) ), Ps0),
     sort(Ps0, Ps),
     list_to_assoc_multi(Ps, Index),
     % les traductions de chaque entrée nominale
