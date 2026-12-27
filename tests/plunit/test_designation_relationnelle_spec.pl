@@ -1566,6 +1566,13 @@ ecarts_non_designee(Id, Jumeau, NJ, CleJ, Pbs) :-
     doc(Id, D),
     findall(par_la_branche(Id, N), code_relationnel(D, N), P2),
     append(P1, P2, Pbs).
+ecarts_sans_designation(Id, N, Pbs) :-
+    doc(Id, D),
+    findall(incomplet(Id), \+ ( D.complet == true, D.erreur == null ), P1),
+    findall(par_la_branche(Id, M), code_relationnel(D, M), P2),
+    findall(designation(Id, N, H), ( member(C, D.codes), atom_string(N, C.notation), hyps_code(C, Hs), member(H, Hs),
+                                     H.nature == "designation" ), P3),
+    append([P1, P2, P3], Pbs).
 % sous fixme, plunit compte « passé » un test dont seule une assertion échoue : ces tests-là échouent franchement
 sans_ecart(Id, Pbs) :- signaler(Id, Pbs), Pbs == [].
 
@@ -1622,9 +1629,14 @@ contient_une(C, Ks) :- member(K, Ks), sub_string(C, _, _, _, K), !.
 test(mother_in_law_of_dion) :- non_designee(mil, wife_king, '98C(DION\'S WIFE)', "DION").
 test(orphans_of_pandareus) :- non_designee(orphans, daughters_king, '95B(PANDAREUS\' DAUGHTERS)', "PANDAREUS").
 test(sons_of_rose_noah) :- non_designee(rose, prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
-test(les_fils_de_pierre_noe,
-     [ fixme('hors lot (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 14), limite déclarée de l\'analyseur : analyse de « Pierre Noé » au § 14 ; seul le jumeau positif « fils bien-aimés de Noé » échoue, le contre-modèle ne désigne pas') ]) :-
-    ecarts_non_designee(pierre_noe, fils_noe_adj, '11I62(NOAH\'S SONS)', "NOAH", Pbs), sans_ecart(pierre_noe, Pbs).
+% I-P6 (docs/CAMPAGNE_B_RP.md, § 7.2) : ni par la branche, ni par aucune désignation de la notation ; document complet,
+% pour que l'absence ne vienne pas d'une analyse interrompue
+test(les_fils_de_pierre_noe) :-
+    ecarts_sans_designation(pierre_noe, '11I62(NOAH\'S SONS)', Pbs), conclure(pierre_noe, Pbs).
+% son jumeau positif : lui seul échoue par l'analyseur
+test(les_fils_de_pierre_noe_jumeau_positif,
+     [ fixme('hors lot (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 14), limite déclarée de l\'analyseur : le jumeau positif « fils bien-aimés de Noé » est lu sans relation entre « fils » et « Noé »') ]) :-
+    ecarts_designee(fils_noe_adj, '11I62(NOAH\'S SONS)', "NOAH", Pbs), sans_ecart(fils_noe_adj, Pbs).
 test(wife_of_grace_dion) :- non_designee(grace, wife_king, '98C(DION\'S WIFE)', "DION").
 test(sons_of_noah_webster) :- non_designee(webster, prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
 test(adoptive_son_of_filippo) :- non_designee(adoptive, son_king, '82A(FILIPPO\'S SON)', "FILIPPO").
