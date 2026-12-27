@@ -83,7 +83,9 @@ La CI (`.github/workflows/tests.yml`) n'a pas les ressources intégrales : elles
 volumineuses. Elle a deux jobs.
 
 - `tests` : `python -m pytest -q` avec `OEDIPAMAAS_K_SAUTER=1`. Les tests qui demandent les ressources intégrales sont sautés, la
-  tranche verticale de K (`test_k_verticale`) explicitement. **Ce job ne qualifie rien.**
+  tranche verticale de K (`test_k_verticale`) explicitement. **Ce job ne qualifie rien.** Il clone l'historique complet
+  (`fetch-depth: 0`) : des tests prennent leur référence dans un commit passé. Aucun saut plunit n'est silencieux : chaque groupe ou
+  test sauté est un avertissement `SautPlunit` dans le compte rendu de pytest (`tests/plunit_sauts.pl`).
 - `chaine-complete-sur-extraits` : la chaîne complète sur de petits extraits **redistribuables** (`tests/donnees_ci/`, moins de 2 Mo ;
   la licence de chacun est dans son dossier et dans `tests/donnees_ci/LICENCES.md`) : base compilée
   (`outils/ci/construire_base_ci.sh`), K (`swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/ci.pl --sortie DOSSIER`,
