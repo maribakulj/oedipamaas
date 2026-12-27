@@ -205,3 +205,11 @@ Fixée avant toute lecture de codes. Les références de qualification ne s'ouvr
 - **Les 127 lignes** de la limite 4 sont des pertes attendues, vérifiées une par une.
 - **Code juste perdu :** sur une paire ou un `BAPTIST`, c'est une perte de la limite D-EH-P ou D-EH-A, comptée à part ;
   tout autre code juste perdu que justifie le nom de l'individu est un défaut.
+
+## Mesure des codes (banc, 27/12)
+
+Passe partagée avec la PR 142, sur 348 notices neuves (148 fr, 200 en), plan d'analyse figé avant la passe (§ v0.2 de
+la spécification). Une seule notice est exposée aux 974 lignes : un code exploratoire faux retiré, rien d'autre. Aucune
+des 127 pertes attendues n'est rencontrée, aucun effet de bord. Puissance nulle : **l'effet utile n'est pas mesuré**.
+Les 127 pertes attendues restent une limite connue. Rapport du banc :
+`/mnt/project-files/coord_classes_2512/mesure_banc_2712/RESULTAT_MESURE_142_158_2712.md`.
