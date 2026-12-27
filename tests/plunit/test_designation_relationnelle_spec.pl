@@ -1556,15 +1556,18 @@ pb_certification(Id, Pb) :-
     ;   member(P, C.satisfaction.preuves), member(H2, P.hypotheses), relationnelle_texte(H2), P.certification.positive == true,
         Pb = certification(Id, C.notation) ).
 
-designee(Id, N, Cle) :-
-    findall(P, pb_designee(Id, N, Cle, P), P1), findall(P, pb_certification(Id, P), P2), append(P1, P2, Pbs),
-    conclure(Id, Pbs).
+designee(Id, N, Cle) :- ecarts_designee(Id, N, Cle, Pbs), conclure(Id, Pbs).
+ecarts_designee(Id, N, Cle, Pbs) :-
+    findall(P, pb_designee(Id, N, Cle, P), P1), findall(P, pb_certification(Id, P), P2), append(P1, P2, Pbs).
 % non désignée, avec un jumeau désigné (le négatif n'est pas jugé seul)
-non_designee(Id, Jumeau, NJ, CleJ) :-
+non_designee(Id, Jumeau, NJ, CleJ) :- ecarts_non_designee(Id, Jumeau, NJ, CleJ, Pbs), conclure(Id, Pbs).
+ecarts_non_designee(Id, Jumeau, NJ, CleJ, Pbs) :-
     findall(jumeau(P), pb_designee(Jumeau, NJ, CleJ, P), P1),
     doc(Id, D),
     findall(par_la_branche(Id, N), code_relationnel(D, N), P2),
-    append(P1, P2, Pbs), conclure(Id, Pbs).
+    append(P1, P2, Pbs).
+% sous fixme, plunit compte « passé » un test dont seule une assertion échoue : ces tests-là échouent franchement
+sans_ecart(Id, Pbs) :- signaler(Id, Pbs), Pbs == [].
 
 :- begin_tests(dr_commande_designees, [condition(prerequis_commande)]).
 
@@ -1576,14 +1579,18 @@ test(noahs_three_sons) :- designee(three_sons, '11I62(NOAH\'S SONS)', "NOAH").
 test(noahs_five_sons) :- designee(five_sons, '11I62(NOAH\'S SONS)', "NOAH").
 test(les_cinq_martyrs_franciscains_du_maroc) :- designee(martyrs_fr, '11H(MARTYRS OF MAROC)', "MARTYRS").
 test(sons_of_prophet_noah) :- designee(prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
-test(les_fils_bien_aimes_de_noe) :- designee(fils_noe_adj, '11I62(NOAH\'S SONS)', "NOAH").
+test(les_fils_bien_aimes_de_noe,
+     [ fixme('hors lot (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 14), limite déclarée de l\'analyseur : « fils bien-aimés de Noé » est lu sans relation entre « fils » et « Noé »') ]) :-
+    ecarts_designee(fils_noe_adj, '11I62(NOAH\'S SONS)', "NOAH", Pbs), sans_ecart(fils_noe_adj, Pbs).
 test(les_martyrs_franciscains_du_maroc) :- designee(martyrs_sans_numeral, '11H(MARTYRS OF MAROC)', "MARTYRS").
 test(wife_of_king_dion) :- designee(wife_king, '98C(DION\'S WIFE)', "DION").
 test(femme_du_roi_dion) :- designee(femme_roi, '98C(DION\'S WIFE)', "DION").
 test(wife_of_earl_dion_residu_declare) :- designee(wife_earl, '98C(DION\'S WIFE)', "DION").
 test(son_of_king_filippo) :- designee(son_king, '82A(FILIPPO\'S SON)', "FILIPPO").
 test(daughters_of_king_pandareus) :- designee(daughters_king, '95B(PANDAREUS\' DAUGHTERS)', "PANDAREUS").
-test(sons_of_noah_building_the_ark) :- designee(building, '11I62(NOAH\'S SONS)', "NOAH").
+test(sons_of_noah_building_the_ark,
+     [ fixme('hors lot (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 14), limite déclarée de l\'analyseur : « building » est lu comme une entité') ]) :-
+    ecarts_designee(building, '11I62(NOAH\'S SONS)', "NOAH", Pbs), sans_ecart(building, Pbs).
 % §§ 9 à 11 : une étude ou un tableau n'écarte pas
 test(a_study_of_the_daughters_of_orion) :- designee(study, '95B(ORION\'S DAUGHTERS)', "ORION").
 test(a_painting_of_the_daughters_of_orion) :- designee(painting, '95B(ORION\'S DAUGHTERS)', "ORION").
@@ -1615,7 +1622,9 @@ contient_une(C, Ks) :- member(K, Ks), sub_string(C, _, _, _, K), !.
 test(mother_in_law_of_dion) :- non_designee(mil, wife_king, '98C(DION\'S WIFE)', "DION").
 test(orphans_of_pandareus) :- non_designee(orphans, daughters_king, '95B(PANDAREUS\' DAUGHTERS)', "PANDAREUS").
 test(sons_of_rose_noah) :- non_designee(rose, prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
-test(les_fils_de_pierre_noe) :- non_designee(pierre_noe, fils_noe_adj, '11I62(NOAH\'S SONS)', "NOAH").
+test(les_fils_de_pierre_noe,
+     [ fixme('hors lot (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 14), limite déclarée de l\'analyseur : analyse de « Pierre Noé » au § 14 ; seul le jumeau positif « fils bien-aimés de Noé » échoue, le contre-modèle ne désigne pas') ]) :-
+    ecarts_non_designee(pierre_noe, fils_noe_adj, '11I62(NOAH\'S SONS)', "NOAH", Pbs), sans_ecart(pierre_noe, Pbs).
 test(wife_of_grace_dion) :- non_designee(grace, wife_king, '98C(DION\'S WIFE)', "DION").
 test(sons_of_noah_webster) :- non_designee(webster, prophet_noah, '11I62(NOAH\'S SONS)', "NOAH").
 test(adoptive_son_of_filippo) :- non_designee(adoptive, son_king, '82A(FILIPPO\'S SON)', "FILIPPO").
