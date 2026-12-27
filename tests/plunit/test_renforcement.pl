@@ -37,6 +37,7 @@
 :- use_module('../../oedipamaas/socle/renforcement', []).
 :- use_module(connaissances_essai, []).
 :- use_module(adaptation_04, [k04/3]).
+:- use_module(familles_d_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -307,7 +308,9 @@ test(inscrire_une_autre_regle_ne_valide_pas_la_note) :-   % le registre d'essai 
 
 % ================================================================================================================================
 % Un index d'essai pour le codage (R4, Q2) : écrit ici, avec le K de test (comme tests/plunit/test_codage.pl). La famille f est
-% déclarée justifiée pendant les tests (codage:familles_justifiees/1, dynamique), la famille g ne l'est pas.
+% déclarée justifiée pendant les tests (codage:familles_justifiees/1, dynamique), la famille g ne l'est pas. Protocole 1.9 : la famille
+% est la signature exacte, type du libellé compris ; les lignes f sont des libellés « classe », les lignes g des libellés « scene » : la
+% même formule y est une autre famille, qui n'est pas approuvée.
 % ================================================================================================================================
 
 % graphe_simple(+Faits, -G) : un graphe du noyau écrit à la main (positif, « represente », auteur), comme test_noyau_semantique.pl
@@ -336,6 +339,18 @@ q_lion(N, requete(N, type(v(x), lion))).
 :- discontiguous ligne/6.
 
 % ligne(Nom, Famille, Statut, Raisons, Kind, Suffisante) ; l'index entre dans requete_compilee/8 (format inchangé, R6)
+type_de_la_famille(f, classe).
+type_de_la_famille(g, scene).
+% poser une ligne de la famille Fa dans l'index
+poser_ligne(N, Fa, Su, Ne, St, Rs) :-
+    type_de_la_famille(Fa, Ty), familles_d_essai:famille_de_l_index(Ty, Su, Famille),
+    assertz(requetes_index:requete_compilee(N, essai, Ty, Su, Ne, St, Rs, Famille)).
+% la politique du test : les signatures des lignes de la famille f (libellés « classe ») réellement posées, dans leur langue
+approuver_la_famille_f :-
+    findall(E, ( requetes_index:requete_compilee(_, L, classe, Q, _, _, _, _), Q \== aucune,
+                 familles_d_essai:entree_de_politique(classe, Q, L, E) ), Es0),
+    sort(Es0, Es), must_be(list, Es), Es \== [],
+    retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees(Es)).
 ligne('RA', f, compilee, [renforcee(r_essai)], lion, _).
 ligne('TA', f, compilee, [], lion, _).
 ligne('RB', g, compilee, [renforcee(r_essai)], lion, _).
@@ -365,8 +380,8 @@ index_d_essai :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
     forall(ligne(N, Fa, St, Rs, K, _),
            ( suffisante_de(K, N, Su), necessaire_de(K, N, Ne),
-             assertz(requetes_index:requete_compilee(N, essai, classe, Su, Ne, St, Rs, Fa)) )),
-    retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])),
+             poser_ligne(N, Fa, Su, Ne, St, Rs) )),
+    approuver_la_famille_f,
     codage:reindexer.
 fin_index_d_essai :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
@@ -457,8 +472,8 @@ test(table_du_statut_sur_des_lignes_tirees) :-
     numlist(1, 60, Is), maplist(tirer_ligne, Is, Lignes),
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
     forall(member(ligne(N, Fa, St, Rs), Lignes),
-           ( q_lion(N, Su), assertz(requetes_index:requete_compilee(N, essai, classe, Su, aucune, St, Rs, Fa)) )),
-    retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])), codage:reindexer,
+           ( q_lion(N, Su), poser_ligne(N, Fa, Su, aucune, St, Rs) )),
+    approuver_la_famille_f, codage:reindexer,
     graphe_lionne(G), codes_de(G, R),
     forall(member(L, Lignes),
            (   L = ligne(N, _, _, _), attendu(L, Att), statut_de(N, R, Obtenu),

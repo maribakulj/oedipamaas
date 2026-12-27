@@ -39,6 +39,7 @@
     (racine du document) ; la forme de l'option `usages` dans options après lecture ; l'acceptation de « 1.2 » en entrée.  */
 :- use_module('../../oedipamaas/socle/protocole').
 :- use_module('../../oedipamaas/socle/codage', []).
+:- use_module(familles_d_essai, []).
 :- use_module('../../oedipamaas/socle/sortie_noyau').
 :- use_module(library(plunit)).
 :- use_module(library(crypto)).
@@ -544,7 +545,10 @@ controler_ref(F) :-
     ;   throw(error(domain_error(empreinte_attendue(Attendue), H), context(controler_ref/1, 'référence 1.1 figée altérée')))
     ).
 
+% la copie figée appelle codage:famille_justifiee/1 (la famille de l'index), qui n'existe plus depuis la 1.9 : un adaptateur explicite la
+% pose (familles_d_essai.pl) ; le fichier figé et son empreinte sont inchangés
 charger_ref :-
+    familles_d_essai:adaptateur_des_copies_figees,
     (   ref_chargee -> true
     ;   controler_ref(F), dossier_usages(D),
         read_file_to_string(F, S0, [encoding(utf8)]),
@@ -653,14 +657,19 @@ test(les_champs_ajoutes_sont_les_seuls, [forall(un_lot(_, Codes, Vds))]) :-
 % sont refusés. Un code etablissable (sans preuve) dont l'index d'essai porte deux notes renforcee(r1) et renforcee(r2) ; famille justifiée ou non.
 :- dynamic requetes_index:requete_compilee/8.
 
-note_famille(false, 'u_note_f', g).
-note_famille(true, 'u_note_t', f).
+% la famille de la ligne est celle que l'index porte (protocole 1.9) ; justifiée ou non selon que la politique l'approuve (FJ)
+note_famille(FJ, N, Famille) :-
+    note_notation(FJ, N), familles_d_essai:famille_de_l_index(classe, type(v(x), a), Famille).
+note_notation(false, 'u_note_f').
+note_notation(true, 'u_note_t').
 
 un_code_note(FJ, J, JR) :-
     note_famille(FJ, N, Fam),
     retractall(requetes_index:requete_compilee(N, fr, _, _, _, _, _, _)),
-    assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, compilee, [renforcee(r2), renforcee(r1)], Fam)),
-    retractall(codage:familles_justifiees(_)), ( FJ == true -> assertz(codage:familles_justifiees([f])) ; true ),
+    Q = requete(N, type(v(x), a)),
+    assertz(requetes_index:requete_compilee(N, fr, classe, Q, aucune, compilee, [renforcee(r2), renforcee(r1)], Fam)),
+    retractall(codage:familles_justifiees(_)),
+    ( FJ == true -> familles_d_essai:entree_de_politique(classe, Q, fr, Entree), assertz(codage:familles_justifiees([Entree])) ; true ),
     Code = code(N, etablissable, [], annexe(complet, etablie)), kc(normal, KC),
     sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], []), [Code], KC, sortie([J0], _, _, _)),
     sortie_noyau_ref_usages:codes_vers_json(fr, reglage(300000, 30000, [], []), [Code], KC, sortie([JR], _, _, _)),
@@ -935,8 +944,8 @@ test(un_document_1_2_interrompu_conforme_est_accepte) :- fx_doc_1_2_interrompu(D
 test(un_document_1_2_sans_code_est_accepte) :-               % limite
     mut([maj([codes], []), maj([ecartes], [])], D), valide(D, Es), assertion(Es == []).
 
-% protocole 1.7 (deux rangs) : la 1.7 est une version connue (la liste des inconnues passe de 1.7 à 1.8)
-test(une_version_inconnue_est_refusee, [forall(member(V, ["1.8", "2.0", "1.12", "1"]))]) :-
+% la 1.9 est une version connue (la liste des inconnues commence à la 2.0)
+test(une_version_inconnue_est_refusee, [forall(member(V, ["2.0", "1.12", "1"]))]) :-
     mut(maj([protocole], V), D), refuse(D, Es), assertion(nomme(Es, [protocole])).
 
 test(usage_dans_un_document_1_1_est_refuse) :-               % 1.1 : sa forme n'a pas `usage` (schéma fermé)

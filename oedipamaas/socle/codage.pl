@@ -18,12 +18,17 @@
         Resultats : [code(N, Statut, Detail, annexe(Complet, Necessaire))], triés.
           Statut, d'après la condition SUFFISANTE seule :
             etabli          la suffisante est établie, la compilation est « compilee », sa famille de constructions est
-                            justifiée (familles_justifiees/1 : C3.3, invariant I3), et le vérificateur accepte chaque
+                            justifiée (familles_justifiees/1 : C3.3, invariant I3 ; la signature exacte de la suffisante,
+                            dans la langue de la requête : I-5, I-4), et le vérificateur accepte chaque
                             preuve (Detail : les preuves)
             etablissable    tout cela, sauf que la famille n'est pas encore justifiée, ou que la compilation porte une note
                             renforcee(_) (F-28, R4 : une suffisante renforcée est au plus etablissable, même d'une famille
                             justifiée, jusqu'à une qualification indépendante ; renforcement.pl) : un candidat, jamais un code
             candidat        la suffisante est établie, mais la compilation n'est que partielle
+                            Pour ces trois statuts, la suffisante est établie sans hypothèse : une preuve qui en porte une est une
+                            incohérence du moteur et lève une erreur (R-1 ; exiger_preuves_sans_hypothese/1)
+                            Établie, avec ou sans hypothèses (« conditionnel » compris), la suffisante a au moins une preuve : sinon
+                            une erreur (CE9 ; exiger_des_preuves/1)
             conditionnel    la suffisante n'est établie que sous hypothèses (distinction, sens, négation possible).
                             NE PAS EXPLOITER AUTOMATIQUEMENT (décision du 27/11). Depuis le lot 4, une hypothèse de
                             sens nomme son occurrence et les lectures d'une solution sont conjointes (une occurrence,
@@ -33,6 +38,8 @@
             conditionnel_par_derivation  (option derivations(oui) seulement) la suffisante, inconnue sur le graphe, est
                             établie sur le graphe augmenté d'assertions dérivées par des règles hypothétiques
                             (Detail : derivation(Hypotheses, Preuves), plus bas). NE PAS EXPLOITER AUTOMATIQUEMENT
+                            Établie sur le graphe augmenté, la suffisante a au moins une preuve : sinon une erreur (CE9 ;
+                            exiger_des_preuves/1), jamais un repli vers sans_suffisante
             rejete_par_le_verificateur
             contradictoire  des appuis des deux signes
             non_certifie    vraie selon le graphe, non certifiable
@@ -94,7 +101,8 @@
     requêtes) le vérifie (tests/plunit/test_codage.pl : mêmes résultats positifs dans les deux modes).
 */
 :- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1,
-                    justifications_des_refutations/2 ]).
+                    justifications_des_refutations/2, familles_de_la_politique/1, famille_justifiee/2,
+                    famille_de_requete_justifiee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -105,6 +113,8 @@
 :- use_module('../k/adaptateur_historique', []).
 :- use_module(normalisation, []).
 :- use_module(renforcement, []).
+:- use_module(requetes, []).
+:- use_module(signature_famille, [signature/3, signature_valide/1]).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -363,8 +373,11 @@ code_derive(K, L, G0, Gd, Ds, Ob, R1, Rd, N, code(N, conditionnel_par_derivation
     ),
     ( C1 == incomplet -> Complet = incomplet ; Complet = complet ).
 
+% etablie_verifiee(+K, +L, +G, +Q, +Ob, -Preuves, -Completude) : la suffisante est établie sur G et le vérificateur accepte chaque preuve.
+% Établie sans preuve, elle lève une erreur avant la vérification (CE9) : un échec laisserait la notation sans_suffisante en silence.
 etablie_verifiee(K, L, G, Q, Ob, Ps, C) :-
     satisfaction:satisfaire(K, G, Q, [langue_requete(L)|Ob], resultat(St, Ps, C)), memberchk(St, [etablie, etablie_sous_hypotheses]),
+    exiger_des_preuves(Ps),
     forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)).
 
 % les dérivations que citent les preuves : un fait dérivé dont l'identifiant (le premier argument ; un rôle : le rôle
@@ -432,14 +445,17 @@ plafond_de_renforcement(Raisons, Statut0, Statut) :-
     ).
 
 statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
+    exiger_des_preuves(Ps),
+    exiger_preuves_sans_hypothese(Ps),
     (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
-    ;   St == compilee, famille_justifiee(Fa) -> Statut = etabli
+    ;   St == compilee, famille_de_requete_justifiee(Fa, Q, L) -> Statut = etabli
     ;   St == compilee -> Statut = etablissable
     ;   forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = candidat
     ;   Statut = rejete_par_le_verificateur
     ).
 % une conclusion sous hypothèses : conditionnelle, jamais un code établi
 statut(K, G, L, Q, _, _, etablie_sous_hypotheses, Ps, Statut, Ps) :- !,
+    exiger_des_preuves(Ps),
     ( forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = conditionnel ; Statut = rejete_par_le_verificateur ).
 statut(_, _, _, _, _, _, contradictoire, D, contradictoire, D) :- !.
 statut(_, _, _, _, _, _, non_certifiee, D, non_certifie, D) :- !.
@@ -448,7 +464,61 @@ statut(_, _, _, _, _, _, incomplet, D, incomplet, D) :- !.
 statut(_, _, _, _, _, _, inconnue, _, sans_suffisante, []).
 statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
 
+% exiger_des_preuves(+Preuves) (CE9, v0.3.1) : sous « etablie » et « etablie_sous_hypotheses », les preuves sont une liste non vide. Une
+% vérification vraie à vide ne certifie rien : une liste vide est une incohérence du moteur, une non-liste une erreur de type.
+% Appelé par statut/10 et par etablie_verifiee/7 (voie conditionnel_par_derivation).
+exiger_des_preuves(Preuves) :-
+    must_be(list, Preuves),
+    (   Preuves == []
+    ->  throw(error(erreur_interne(etablie_sans_preuve), context(codage:exiger_des_preuves/1, _)))
+    ;   true
+    ).
+
+% exiger_preuves_sans_hypothese(+Preuves) (R-1) : sous le statut « etablie », aucune preuve ne porte d'hypothèse. Contrôle fait ici, sur
+% le terme preuve/6 (son dernier argument), sans s'en remettre au moteur : une hypothèse sous ce statut est une incohérence du moteur,
+% une erreur explicite, jamais un repli vers « conditionnel ». Une preuve d'une autre forme n'est pas de son ressort : le vérificateur
+% la rejette.
+exiger_preuves_sans_hypothese(Preuves) :-
+    (   member(preuve(Id, _, _, _, _, Hs), Preuves), Hs \== []
+    ->  throw(error(erreur_interne(etablie_avec_hypotheses(Id, Hs)), context(codage:statut/10, _)))
+    ;   true
+    ).
+
 % les familles de constructions dont la suffisance est justifiée (C3.3 : un échantillon jugé par famille, borne
-% supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour
+% supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour. La politique : chaque clause de
+% familles_justifiees/1 est une liste d'entrées famille_justifiee(Sig, LQ), Sig la forme écrite (chaîne) de la signature exacte
+% (signature_famille.pl, I-5), LQ la langue de la requête (tout atome : pas de liste close ; une approbation ne vaut que dans sa
+% langue, I-4).
 :- dynamic familles_justifiees/1.
-famille_justifiee(F) :- familles_justifiees(Fs), memberchk(F, Fs), !.
+
+% familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), ou dont
+% la chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), est une erreur, jamais ignorée
+familles_de_la_politique(Entrees) :-
+    findall(Fs, familles_justifiees(Fs), Listes),
+    maplist(must_be(list), Listes),
+    append(Listes, Es),
+    maplist(controler_entree, Es),
+    sort(Es, Entrees).
+controler_entree(E) :-
+    (   nonvar(E), E = famille_justifiee(Sig, LQ), string(Sig), atom(LQ) -> true
+    ;   domain_error(famille_justifiee, E)
+    ),
+    ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) ).
+
+famille_justifiee(Sig, LQ) :- familles_de_la_politique(Es), memberchk(famille_justifiee(Sig, LQ), Es).
+
+% famille_de_requete_justifiee(+Famille, +Requete, +LQ) : la signature exacte de la suffisante est-elle approuvée dans la langue de la
+% requête ? Famille (Type/NA/Formes, de l'index) donne le type du libellé. Sans suffisante, pour une requête mal formée (elle n'a
+% pas de signature et la compilation la dit invalide) ou pour la famille « reference » (les requêtes de référence de outils/croise/ :
+% jamais justifiées), non. La signature n'est calculée et LQ n'est contrôlé que si la politique n'est pas vide (liste vide : échec sans
+% contrôle). LQ est alors un atome (une langue non liée s'unifierait à toute langue approuvée).
+famille_de_requete_justifiee(Famille, Requete, LQ) :-
+    familles_de_la_politique(Es), Es \== [],
+    must_be(atom, LQ),
+    Famille \== reference,
+    Requete \== aucune,
+    ( Requete = requete(_, _) -> true ; type_error(requete, Requete) ),
+    requetes:bien_formee(Requete, []),
+    ( Famille = Type/_/_ -> true ; domain_error(famille_de_requete, Famille) ),
+    signature(Type, Requete, Sig),
+    memberchk(famille_justifiee(Sig, LQ), Es).

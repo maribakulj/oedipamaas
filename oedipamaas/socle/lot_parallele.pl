@@ -338,6 +338,7 @@ regle_de_fusion(sans_description, somme).
 regle_de_fusion(sans_appui, somme).
 regle_de_fusion(code, maximum).
 regle_de_fusion(langues, union).
+regle_de_fusion(politiques, union).
 regle_de_fusion(statuts, sommes_par_cle).
 regle_de_fusion(ancrage, sommes_par_cle).
 regle_de_fusion(omis, sommes_par_cle).
