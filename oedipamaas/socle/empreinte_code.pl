@@ -71,7 +71,6 @@
 :- use_module(library(readutil)).
 :- use_module(library(filesex)).
 :- use_module(library(yall)).
-:- use_module(coordination_classes, [coordination_classes_active/0]).
 
 % les maillons de la chaîne, dans l'ordre : chacun a pour entrées celles des précédents
 chaine_de_la_base([libelles_lus, definitions_index, requetes_index]).
@@ -257,7 +256,7 @@ texte_du_refus(Base, Maillons, Texte) :-
     must_be(list, Maillons),
     findall(L, ( member(P-R, Maillons), raison_en_texte(P, R, T), format(string(L), "~w.pl : ~s", [P, T]) ), Ls),
     atomic_list_concat(Ls, " ; ", Liste),
-    ( coordination_classes_active -> Option = ' --coordination-classes' ; Option = '' ),
+    ( coordination_demandee -> Option = ' --coordination-classes' ; Option = '' ),
     format(string(Texte),
            "la chaîne de la base (~w) n'a pas été produite par le code chargé : ~w. La reconstruire : swipl outils/base/reconstruire_chaine.pl ~w~w (docs/INSTALLATION.md ; quelques minutes, davantage si les libellés sont à relire ; ajouter --sans-registre pour une base sans registre des défauts, C14). Pour une expérience seulement, OEDIPAMAAS_INDEX_PERIME=accepter la laisse servir ; la sortie porte alors versions.reglages.index_perime.",
            [Base, Liste, Base, Option]).
@@ -300,9 +299,13 @@ raison_courte(R, R).
 % Un produit construit avec l'option est périmé sans elle, et l'inverse : parametre(coordination_classes(Attendu)).
 parametre_perime(Produit, Ps, coordination_classes(Attendu)) :-
     memberchk(Produit, [definitions_index, requetes_index]),
-    ( coordination_classes_active -> Attendu = true ; Attendu = false ),
+    ( coordination_demandee -> Attendu = true ; Attendu = false ),
     ( memberchk(coordination_classes, Ps) -> Trouve = true ; Trouve = false ),
     Trouve \== Attendu, !.
+% le drapeau posé par coordination_classes.pl (absent si ce module n'est pas chargé). Lu ici sans dépendre de ce module : le noyau charge
+% empreinte_code.pl (preference.pl) et ne doit charger ni le registre de renforcement ni l'analyse corrigée (docs/NOYAU.md, indépendance).
+coordination_demandee :- current_prolog_flag(oedipamaas_coordination_classes, true).
+
 % compiler_tout.pl n'écrit paliers(Ps) que si le palier n'est pas le défaut [p1] : un paramètre absent vaut [p1].
 parametre_perime(requetes_index, Ps, paliers(Attendus)) :- !,
     paliers_de_l_environnement_ou_drapeau(Attendus),
