@@ -19,7 +19,7 @@
     préconditions), et quatre fois pour le chemin historique, qui ne demande pas le K.
 
     Non-régression des sorties : donnees_portee/sorties_sans_option.pl porte, pour chaque phrase, une empreinte de la
-    ligne de sortie de main (4149b221) hors « versions » et « couts_ms », avec le K et la base ci-dessus nommés par
+    ligne de sortie de main (343dbcee, protocole 1.9) hors « versions » et « couts_ms », avec le K et la base ci-dessus nommés par
     leurs empreintes ; avec un autre K ou une autre base, ce groupe est sauté.  */
 :- use_module(aide_portee).
 :- use_module(library(plunit)).
