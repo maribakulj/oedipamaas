@@ -17,6 +17,9 @@
                 que rien ne les réunisse.
     Toute entrée absente arrête la commande avec un code non nul.
 
+    La coordination des classes est une option désactivée par défaut : quand le code sous CODE a socle/coordination_classes.pl (le code
+    courant ; le code d'avant la règle ne l'a pas), elle est activée avant tout calcul (activer_si_option/1).
+
         swipl aide_coord_classes.pl CODE BASE CAS SORTIE synthetique                                (lectures synthétiques)
     CAS (fast_write) est une liste de cas(Id, N, L, Parties) ; Parties, des p(Langue, Rang, Genre, Net, Marques, Phrases) qui remplacent,
     le temps du cas, toutes les parties de (N, Langue) dans libelles_lus:partie/7. Écrit la liste des avant(Id, Compilation, Definition)
@@ -26,6 +29,7 @@
 :- use_module(library(prolog_wrap)).
 
 main([Code, Base, FPaires, Sortie, compiler]) :- !,
+    activer_si_option(Code),
     forall(member(Rel, ['socle/oedipamaas', 'socle/requetes_iconclass']), charger_code(Code, Rel, [])),
     oedipamaas:charger_base(Base),
     forall(member(F, [ressources, libelles_lus]), charger_fichier(Base, F)),
@@ -33,6 +37,7 @@ main([Code, Base, FPaires, Sortie, compiler]) :- !,
     findall(C, ( member(N-L, Paires), compiler_un(N, L, C) ), Cs),
     setup_call_cleanup(open(Sortie, write, S, [type(binary)]), fast_write(S, Cs), close(S)).
 main([Code, Base, FCas, Sortie, synthetique]) :- !,
+    activer_si_option(Code),
     forall(member(Rel, ['socle/oedipamaas', 'socle/definitions', 'socle/requetes_iconclass']), charger_code(Code, Rel, [])),
     oedipamaas:charger_base(Base),
     forall(member(F, [ressources, libelles_lus]), charger_fichier(Base, F)),
@@ -44,6 +49,7 @@ main([Code, Base, FCas, Sortie, synthetique]) :- !,
     findall(avant(Id, C, D), ( member(cas(Id, N1, L1, Parties), Cas), compiler_synthetique(N1, L1, Parties, C, D) ), Rs),
     setup_call_cleanup(open(Sortie, write, S, [type(binary)]), fast_write(S, Rs), close(S)).
 main([Code, Base, Avant, Sortie, Mode]) :-
+    activer_si_option(Code),
     forall(member(Rel-Imports, ['socle/oedipamaas'-[], 'socle/definitions'-[], 'k/sortes'-all, 'k/adaptateur_historique'-[],
                                 'typage/k_sans_casse'-[], 'typage/composes'-[], 'typage/adaptateur_iconclass'-[]]),
            charger_code(Code, Rel, Imports)),
@@ -60,6 +66,13 @@ main([Code, Base, Avant, Sortie, Mode]) :-
     typage_adaptateur_iconclass:probleme_typage(Config, Unites, Extra),
     resume(Parents, Unites, Resume),
     setup_call_cleanup(open(Sortie, write, S, [type(binary)]), fast_write(S, resultat(Resume, Unites, Extra)), close(S)).
+
+% le code courant porte l'option (il la faut) ; le code d'avant la règle n'a pas le fichier : rien à activer
+activer_si_option(Code) :-
+    atomic_list_concat([Code, '/oedipamaas/socle/coordination_classes.pl'], F),
+    (   exists_file(F) -> use_module(F, []), coordination_classes:activer_coordination_classes
+    ;   true
+    ).
 
 :- dynamic partie_synthetique/7.
 compiler_synthetique(N, L, Parties, C, D) :-
