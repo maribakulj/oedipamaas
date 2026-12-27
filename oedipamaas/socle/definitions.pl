@@ -9,7 +9,8 @@
                 n'est pas une union : chacun de ses termes est un groupe exigé ; une liste à plusieurs coordinateurs
                 conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations ; un libellé qui porte une coordination
                 et, après un comitatif (« with », « avec »), une virgule ou un point-virgule sans coordinateur, est ambigu et
-                garde l'union (docs/preuves/COORDINATION_DE_CLASSE.md)
+                garde l'union (docs/preuves/COORDINATION_DE_CLASSE.md). Cette lecture conjonctive est une option, désactivée
+                par défaut (coordination_classes.pl) : sans elle, toute coordination garde l'union
       individu  un nom et ses variantes (« Lucy (Lucia) », le nom français) ; la description biographique (« apostle »,
                 « first bishop of Rome ») n'est qu'une contrainte de compatibilité
       recit     la personne du récit (« (story of) Hercules (Heracles) »)
@@ -49,6 +50,7 @@
 :- use_module(library(lists)).
 :- use_module(library(pairs)).
 :- use_module(library(aggregate)).
+:- use_module(coordination_classes, []).
 :- use_module(raisonnement, []).
 :- use_module(interpretation, []).
 :- use_module(libelles_iconclass, []).
@@ -169,6 +171,8 @@ alternatives_par_segment(Type, L, Ph, Ws0, Ws, Paires) :-
 % d'un terme dans chaque coordination. Sinon l'union est inchangée (R2, R4, abstentions de R3, régions de fréquence et de facultatif ; A11 : un genre qui a des
 % groupes hors de la partie propre, Autres non vide). Les raisons d'abstention ou d'incomplétude sont données par la
 % compilation en requêtes : une définition n'en a pas.
+% Option désactivée par défaut (coordination_classes.pl) : sans elle, l'union est inchangée.
+coordonner_exigences(_, _, _, _, Exigences, Exigences) :- \+ coordination_classes:coordination_classes_active, !.
 coordonner_exigences(genre, _, _, [_|_], Exigences, Exigences) :- !.
 coordonner_exigences(Type, L, Ph, _, [un_de(_)], Exigences) :-
     memberchk(Type, [classe, genre]),

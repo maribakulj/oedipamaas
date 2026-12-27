@@ -1,11 +1,13 @@
 /*  Compile les définitions de toutes les notations (docs/FONDEMENTS.md, § 3), hors ligne, depuis la lecture des
     libellés (outils/definitions/lire_libelles.pl) :
-        swipl outils/definitions/compiler_definitions.pl BASE
+        swipl outils/definitions/compiler_definitions.pl BASE [--coordination-classes]
     Écrit BASE/definitions_index.pl :
       definition(N, Langue, Def)               definitions:definition/3
       statut(N, Langue, Statut, Raisons)       compilation:statut/5 ; une notation sans définition : non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
     et les comptes par type et par statut sur la sortie d'erreur.
+    --coordination-classes : l'option de la coordination des classes (socle/coordination_classes.pl), désactivée par défaut ;
+    l'empreinte porte alors le paramètre coordination_classes. Tout autre argument est une erreur.
     NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
     Écrit aussi BASE/definitions_index.code.empreinte (le code chargé et les fichiers de la base lus, dont libelles_lus.pl) : la
     commande refuse une chaîne de la base que le code chargé n'a pas produite (outils/base/reconstruire_chaine.pl).  */
@@ -13,11 +15,13 @@
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
+:- use_module(socle(coordination_classes), []).
 
 :- dynamic definitions_index:definition/3.
 
 main :-
-    current_prolog_flag(argv, [Base|_]),
+    current_prolog_flag(argv, Argv),
+    options(Argv, Base),
     oedipamaas:charger_base(Base),
     atom_concat(Base, '/libelles_lus', Lus), load_files(Lus, []),
     atom_concat(Base, '/ressources.qlf', Res), load_files(Res, []),
@@ -48,7 +52,15 @@ main :-
         close(S)),
     forall(compte(T, K, V), format(user_error, "~w ~w ~d~n", [T, K, V])),
     % l'empreinte du code qui a compilé et de ses entrées (libelles_lus, ressources, Iconclass, WordNet) : socle/empreinte_code.pl
-    ecrire_empreinte_du_programme(Base, definitions_index, [], []).
+    coordination_classes:parametres_de_coordination([], Params),
+    ecrire_empreinte_du_programme(Base, definitions_index, [], Params).
+
+% BASE, et l'option --coordination-classes, seule option connue (une faute de frappe ne construit pas l'index sans elle en silence)
+options([Base], Base) :- !.
+options([Base, '--coordination-classes'], Base) :- !,
+    coordination_classes:activer_coordination_classes.
+options(Argv, _) :-
+    throw(error(domain_error(arguments, Argv), context(main/0, 'usage : compiler_definitions.pl BASE [--coordination-classes]'))).
 
 :- dynamic compte/3, sans_definition/3.
 compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).
