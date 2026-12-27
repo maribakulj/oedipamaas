@@ -344,3 +344,10 @@ hypothèse. Cela ne produit jamais d'exclusion, seulement l'absence ou la prése
 - **Limite déclarée.** Queen et reine n'écartent pas si leur premier sens n'est pas une personne dans WordNet 3.0. On le
   constate, et on ne le corrige pas par une liste.
 - Le vérificateur indépendant du terme (`tete_personne_reference.pl`, écrit par l'auteur de l'oracle) suit la même règle.
+
+## 13. Casse de WOLF (orchestrateur, 27/12)
+
+La tête d'un nom relationnel est un nom commun : on la cherche dans WOLF **en minuscules, sans confondre les casses**.
+Une entrée WOLF à majuscule (Jonas, Goliath, Américain) est un nom propre ou un gentilé, et n'est pas la tête. C'est le
+comportement actuel du lecteur. La référence indépendante (`tete_personne_reference.pl`) s'y aligne. Les 364 écarts
+mesurés s'expliquent tous par la casse, et n'ont aucun effet sur les sondes.
