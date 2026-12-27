@@ -52,12 +52,15 @@
           raison partage_non_distribue ; aucun mot de métalangage n'est traité à part. C1 : la condition distribuée reprend le terme tel
           qu'il est compilé (mêmes listes de noms, synonymes compris). C2 : quand un terme est une disjonction, elle est posée dans chaque
           branche.
-      A23 (27/12, précise A22). (1) partage_non_distribue est une marque d'information : à elle seule elle ne change pas le statut (une ligne
-          compilee le reste, une autre ne le devient pas). (2) « ouvre un autre segment » : au moins un mot suit le séparateur libre (une
-          ponctuation n'est pas un mot). (3) « X with Y and Z » : le comitatif porte sur la coordination entière, rien n'est redit. (4) 11I4262
-          en reçoit la raison de partage : voulu. (5) 42B113 en ne nomme pas « son » : défaut antérieur de main, limite connue, constatée par un
-          test. (6) C2, dépendant du porteur à côté d'une disjonction (7 lignes) : limite écrite dans la preuve, condition plus faible et sûre ;
-          le texte ne désigne pas ces lignes : aucun attendu ne leur est propre.
+      A23 (27/12, précise A22). (1) retiré par A24. (2) « ouvre un autre segment » : au moins un mot suit le séparateur libre (une ponctuation
+          n'est pas un mot). (3) « X with Y and Z » : le comitatif porte sur la coordination entière, rien n'est redit. (4) 11I4262 en reçoit la
+          raison de partage : voulu. (5) la définition de 42B113 en (non sa suffisante ni sa nécessaire) ne nomme pas « son » : défaut antérieur
+          de main, limite connue, constatée par un test. (6) C2, dépendant du porteur à côté d'une disjonction (7 lignes) : limite, condition
+          plus faible et sûre.
+      A24 (27/12, retire A23 (1)). Une ligne dont un partage est bloqué n'a pas une suffisante qui implique la lecture partagée :
+          partage_non_distribue reste une raison bloquante, la ligne est au plus partielle, jamais compilee. La limite (6) est complétée par 19
+          lignes (1 en, 18 fr) où l'alternative du porteur est ou contient le dépendant et ne reçoit rien, et par 31E113 en (« last » fondu dans
+          « last word ») ; listes au document de mesures.
     § 1 domaine : classe et genre, partie propre ; le reste (contexte avant « : », parenthèses, marques de fréquence, facultatif, gabarits,
           scènes, individus, récits, rubriques) ne change pas. § 4 : toute suffisante changée implique l'ancienne (inclusion.pl, K d30) ;
           indetermine est signalé ligne par ligne ; une suffisante devenue insatisfaisable est sûre mais signalée comme défaut antérieur.
@@ -92,13 +95,13 @@
 
     NON TRANCHÉ PAR A19 À A22 : un dépendant hors étendue d'une juxtaposition de coordinations (A16) ; les possessifs pronominaux comme
     dépendants à distribuer et les noms composés (compound) ; la raison comitative sous une disjonction, sur une ligne non_prise_en_charge ou
-    à notation à parenthèse (compilation par gabarit), et l'effet des autres règles de retrait sur la même ligne ; les 7 lignes de la limite
-    C2 d'A23 (6) ; une branche d'un terme disjonctif qui ne contient pas le nom du terme et suffit seule
+    à notation à parenthèse (compilation par gabarit), et l'effet des autres règles de retrait sur la même ligne ; la formule qu'une ligne des
+    limites d'A23 (6) et d'A24 devrait avoir (les listes viennent d'une mesure du moteur : seuls « partielle » et « sûre » sont jugés) ; une branche d'un terme disjonctif qui ne contient pas le nom du terme et suffit seule
     (lue juxtaposée, A1) ; ce qu'est le « comitatif » quand « with » est instrumental (lu ici : même règle).
 
     GROUPES (préfixe coord_) : registre, registre_compile ; reference ; definition (R1, R2, R4, § 1) ; disjonction (R2) ; requete (R1, R5, R6) ;
     genre (R6) ; hors_termes (A11) ; retire (A12) ; sous_frequence (A13) ; juxtaposition (A16) ; comitatif_reel, comitatif, comitatif_metamorphique
-    (A21, A22 D1) ; distribution, distribution_reelle (A19, A20 b) ; partage (A22 D2) ; noms (A22 C1) ; terme_disjonctif (A22 C2) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
+    (A21, A22 D1) ; distribution, distribution_reelle (A19, A20 b) ; partage (A22 D2, A24) ; limites (A23 (6), A24) ; noms (A22 C1) ; terme_disjonctif (A22 C2) ; abstention (R3, A1, A2, A5) ; synthetique (R1 à R4, A5, lectures écrites par le test, générateur) ; incomplete (A1,
     générateur) ; non_analysee (A2, générateur) ; frequence (A3, générateur) ; gabarit_de_genre (A4) ; balayage (A1, A2, A6, A7, exhaustif
     sur les classes et genres à « and » / « et » / « & ») ; forme (R1, R5, exhaustif) ; plafond (R5, F-28 R4) ; 11l61 (§ 4) ; inchanges
     (§ 1) ; metamorphique (R3, R4, R5, R6, § 4) ; typage (R7) ; determinisme.  */
@@ -260,10 +263,10 @@ note_coord(renforcee(coordination_de_classe)).
 porte_la_note(Rs) :- note_coord(N), memberchk(N, Rs).
 nombre_de_notes(Rs, K) :- aggregate_all(count, ( member(R, Rs), R = renforcee(_) ), K).
 
-% les raisons de retrait : R3 (a, b, c), A1, A2, A13, A21. partage_non_distribue (A22 D2) n'en est pas une : marque d'information (A23 (1))
+% les raisons de retrait : R3 (a, b, c), A1, A2, A13, A21, A22 (D2) confirmée bloquante par A24
 raisons_de_retrait([portee_coordination_ambigue, coordination_sous_exception, coordination_figee,
                     coordination_incomplete, coordination_non_analysee, coordination_sous_frequence,
-                    coordination_portee_comitative]).
+                    coordination_portee_comitative, partage_non_distribue]).
 raison_nommee(Nom, Rs) :- member(R, Rs), nonvar(R), functor(R, Nom, _), !.
 une_raison_de_retrait(Rs) :- raisons_de_retrait(Ns), member(Nom, Ns), raison_nommee(Nom, Rs), !.
 
@@ -2441,11 +2444,12 @@ controle_distribution(R, Echecs) :-
     lecture_synthetique(L, Js, suffisante(N, L, S, Ne, St, Rs)),
     format(user_error, "  ~w ~q : ~w ~q~n    avant ~q~n    S = ~q~n", [L, Id, St, Rs, S0, S]),
     analyse(Js, _, [phrase(Ms)]),
-    % A23 (1) : un partage bloqué, et sa marque, ne changent pas le statut : une ligne compilee le reste
+    % A24 : un partage bloqué rend la ligne au plus partielle, avec sa raison ; sans blocage, R5
+    ( partages_bloques(Ms, Rangs, Hors, []) -> Bloque = non ; Bloque = oui ),
     (   recus(Ms, Rangs, Hors, [_|_])
     ->  Propres = [ la_locale_seule_ne_suffit_pas-n_implique_pas_formule(L, N, et(Ds), S),
-                    statut_et_note-statut_apres(St0, St, Rs) ]
-    ;   Propres = [ statut-statut_apres_local(St0, St) ] ),                                                        % A20 b
+                    statut_et_note-statut_selon_le_partage(Bloque, St0, St, Rs) ]
+    ;   Propres = [ statut-( Bloque == oui -> statut_partage_bloque(St0, St, Rs) ; statut_apres_local(St0, St) ) ] ),  % A20 b
     % A20 b : le dépendant n'est pas exigé du terme qui porte déjà la même relation
     findall(non_distribue_sur_terme_bloque-s_n_implique_pas(L, N, S, FD),
             ( member(H, Hors), member(T, Rangs), \+ recoit(Ms, T, H),
@@ -2460,9 +2464,13 @@ controle_distribution(R, Echecs) :-
 % les couples (terme, dépendant) réellement distribués : un terme qui ne le portait pas le reçoit
 recus(Ms, Rangs, Hors, Cs) :-
     findall(T-H, ( member(H, Hors), member(T, Rangs), \+ memberchk(mot(H, _, _, _, _, T, _, _, _), Ms), recoit(Ms, T, H) ), Cs).
-% A23 (1), sur une ligne réelle : compilee le reste, sauf raison de retrait d'une autre règle ; une autre ne le devient pas
-statut_inchange_par_la_marque(compilee, St, Rs) :- !, ( St == compilee -> true ; une_raison_de_retrait(Rs) ).
-statut_inchange_par_la_marque(_, St, _) :- St \== compilee.
+statut_selon_le_partage(non, St0, St, Rs) :- statut_apres(St0, St, Rs).
+statut_selon_le_partage(oui, St0, St, Rs) :- statut_partage_bloque(St0, St, Rs).
+% A24 : un partage bloqué porte la raison ; la ligne est au plus partielle, jamais compilee. Une ligne compilee avant devient partielle
+% (retrait), une autre ne devient pas compilee
+statut_partage_bloque(St0, St, Rs) :-
+    raison_nommee(partage_non_distribue, Rs),
+    ( St0 == compilee -> St == partielle ; St \== compilee ).
 % R5 et A19 : une ligne compilee le reste, avec la note ; une autre ne le devient pas
 statut_apres(compilee, St, Rs) :- !, St == compilee, porte_la_note(Rs).
 statut_apres(_, St, _) :- St \== compilee.
@@ -2806,7 +2814,9 @@ controle_reel(exacte, j(N, L, _, _, _, _, Fs)) :-
     ;   true ).
 controle_reel(statut_et_necessaire, j(N, L, _, _, _, _, _)) :-
     once(avant_requete(N, L, _, Ne0, St0, _)), suffisante(N, L, _, Ne, St, Rs),
-    (   statut_apres(St0, St, Rs),                                                                 % partage bloqué ou non (A23 (1))
+    once(ligne_a_dependant(N, L, Ms, Termes, Hors)),
+    ( partages_bloques(Ms, Termes, Hors, []) -> Bloque = non ; Bloque = oui ),                     % A24
+    (   statut_selon_le_partage(Bloque, St0, St, Rs),
         ( Ne0 = requete(_, _) -> equivalentes(L, Ne, Ne0) ; Ne == aucune )
     ->  true
     ;   format(user_error, "DEFAUT statut ~w ~w : ~w -> ~w ~q~n    Ne0 ~q Ne ~q~n", [N, L, St0, St, Rs, Ne0, Ne]), fail ).
@@ -2830,8 +2840,8 @@ test(statut_note_et_necessaire) :- controle_des_reels(statut_et_necessaire).
 % ================================================================================================================================
 % A22 (D2) : un partage bloqué par A20 (b) reçoit la raison nommée partage_non_distribue (73C841 fr, 11P911 en). Un partage est bloqué quand
 % un dépendant hors étendue ne va pas à un terme qui porte déjà un dépendant direct de même étiquette UD. Sans partage bloqué (tout est
-% distribué, tout est local, disjonction), pas de raison. Aucun mot de métalangage n'est traité à part. A23 (1) : la marque ne change pas à
-% elle seule le statut : une ligne compilee à partage bloqué le reste, une autre ne le devient pas.
+% distribué, tout est local, disjonction), pas de raison. Aucun mot de métalangage n'est traité à part. A24 (retire A23 (1)) : la raison est
+% bloquante : une ligne à partage bloqué est au plus partielle, jamais compilee.
 % ================================================================================================================================
 
 % les couples Dépendant hors étendue - Terme qui ne le reçoit pas
@@ -2845,7 +2855,7 @@ controle_partage(r(Id, L, Js, Rangs, Hors, _, _, St0, _), Echecs) :-
     format(user_error, "  ~w ~q : bloqués ~w, ~w ~q~n", [L, Id, Bs, St, Rs]),
     (   Bs \== [], \+ memberchk(mot(_, or, _, _, _, _, cc, _, _), Ms), \+ memberchk(mot(_, ou, _, _, _, _, cc, _, _), Ms)
     ->  proprietes_en_echec([ raison_de_partage-raison_nommee(partage_non_distribue, Rs),
-                              statut_non_change-statut_apres_local(St0, St) ], Echecs)
+                              au_plus_partielle-statut_partage_bloque(St0, St, Rs) ], Echecs)
     ;   proprietes_en_echec([ aucune_raison_de_partage-( \+ raison_nommee(partage_non_distribue, Rs) ) ], Echecs) ).
 
 % complément fait d'un mot de métalangage (« of the name », « de l'histoire ») : traité comme un autre
@@ -2885,7 +2895,7 @@ partage_reel('92B12182', en, non).   % Jupiter and Europa as lovers : distribué
 test(un_partage_bloque_recoit_la_raison) :-
     findall(C, cas_partage(bloque, C), Cs), lectures_dep(Cs, Rs),
     maplist(temoin_partage(bloque), Rs),
-    assertion(member(r(_, _, _, _, _, _, _, compilee, _), Rs)),                  % témoin : A23 (1) est jugé sur des lignes compilee avant
+    assertion(member(r(_, _, _, _, _, _, _, compilee, _), Rs)),                  % témoin : A24 est jugé sur des lignes compilee avant
     defauts(controle_partage, Rs, D), assertion(D == []).
 test(sans_partage_bloque_pas_de_raison) :-
     findall(C, cas_partage(libre, C), Cs), lectures_dep(Cs, Rs),
@@ -2898,8 +2908,17 @@ test(les_lignes_reelles_citees, [forall(partage_reel(N, L, Attendu))]) :-
     lire_avant([N]), avant(N, L, _, _, St0, _), suffisante(N, L, _, _, St, Rs),
     format(user_error, "  ~w ~w : ~w -> ~w ~q~n", [N, L, St0, St, Rs]),
     (   Attendu == oui
-    ->  assertion(raison_nommee(partage_non_distribue, Rs)), assertion(statut_inchange_par_la_marque(St0, St, Rs))
+    ->  assertion(raison_nommee(partage_non_distribue, Rs)), assertion(statut_partage_bloque(St0, St, Rs))
     ;   assertion(\+ raison_nommee(partage_non_distribue, Rs)) ).
+% A24, sur la ligne que la mesure cite : « conseils d'administration et comité de direction » était compilee ; « conseils » porte déjà un
+% nmod, « de direction » ne lui est pas distribué : partielle. Le blocage et la valeur d'avant sont établis indépendamment (témoins)
+test(la_46A6_fr_compilee_avant_devient_partielle) :-
+    N = '46A6', L = fr, lire_avant([N]),
+    once(libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)])), once(chaine(Ms, Termes)),
+    dependants_hors(Ms, Termes, Hors), partages_bloques(Ms, Termes, Hors, Bs), assertion(Bs \== []),       % témoin
+    avant(N, L, _, _, St0, _), assertion(St0 == compilee),                                                % témoin
+    suffisante(N, L, _, _, St, Rs), format(user_error, "  ~w ~w : bloqués ~w, ~w -> ~w ~q~n", [N, L, Bs, St0, St, Rs]),
+    assertion(raison_nommee(partage_non_distribue, Rs)), assertion(St == partielle).
 % à la lettre d'A19 et d'A20 (b), voulu selon A23 (4) : « four different heads and four different legs », le « different » de « heads »
 % précède le premier terme et « legs » porte déjà un amod
 test(la_11I4262_en_a_un_different_bloque) :-
@@ -2908,14 +2927,14 @@ test(la_11I4262_en_a_un_different_bloque) :-
     dependants_hors(Ms, Termes, Hors), partages_bloques(Ms, Termes, Hors, Bs), assertion(Bs \== []),       % témoin
     avant(N, L, _, _, St0, _), suffisante(N, L, _, _, St, Rs),
     format(user_error, "  ~w ~w : bloqués ~w, ~w -> ~w ~q~n", [N, L, Bs, St0, St, Rs]),
-    assertion(raison_nommee(partage_non_distribue, Rs)), assertion(statut_inchange_par_la_marque(St0, St, Rs)).
+    assertion(statut_partage_bloque(St0, St, Rs)).
 % les lignes réelles du tirage de la distribution : la raison exactement quand un partage y est bloqué
 test(les_lignes_du_tirage_ont_la_raison_quand_un_partage_est_bloque) :-
     tirage_reel(_, Cas), pairs_de(Cas, Ns), lire_avant(Ns),
     findall(N-L-Bs-Rs, ( member(reel(N, L, Ms, Termes, Hors), Cas), partages_bloques(Ms, Termes, Hors, Bs),
                          suffisante(N, L, _, _, St, Rs), St \== non_prise_en_charge ), Vs),
     findall(N-L-St0-St1, ( member(N-L-[_|_]-_, Vs), once(avant_requete(N, L, _, _, St0, _)), suffisante(N, L, _, _, St1, Rs1),
-                           \+ statut_inchange_par_la_marque(St0, St1, Rs1) ), Changes),                  % A23 (1)
+                           \+ statut_partage_bloque(St0, St1, Rs1) ), Fautes),                            % A24
     include([_-_-[_|_]-_]>>true, Vs, Bloques), include([_-_-[]-_]>>true, Vs, Libres),
     length(Bloques, NB), length(Libres, NL),
     findall(N-L, ( member(N-L-_-Rs, Bloques), \+ raison_nommee(partage_non_distribue, Rs) ), Muettes),
@@ -2924,8 +2943,8 @@ test(les_lignes_du_tirage_ont_la_raison_quand_un_partage_est_bloque) :-
     format(user_error, "coord_partage : tirage, ~d lignes à partage bloqué (~d sans la raison : ~q), ~d sans blocage (~d avec la raison : ~q)~n",
            [NB, NbM, Muettes, NL, NbE, EnTrop]),
     assertion(NB >= 1), assertion(NL >= 30), assertion(Muettes == []), assertion(EnTrop == []),
-    format(user_error, "coord_partage : statuts changés sur les lignes à partage bloqué : ~q~n", [Changes]),
-    assertion(Changes == []).
+    format(user_error, "coord_partage : lignes à partage bloqué compilee, muettes ou non passées partielle : ~q~n", [Fautes]),
+    assertion(Fautes == []).
 test(partages_tires_au_hasard) :-
     graine(G), ( getenv('OEDIPAMAAS_N_SYNTH', T), atom_number(T, K0), integer(K0), K0 > 0 -> K = K0 ; K = 60 ),
     format(user_error, "coord_partage : graine ~d, ~d cas bloqués ou libres (OEDIPAMAAS_GRAINE_COORD, OEDIPAMAAS_N_SYNTH)~n", [G, K]),
@@ -2941,6 +2960,51 @@ test(partages_tires_au_hasard) :-
     assertion(E == 0).
 
 :- end_tests(coord_partage).
+
+% ================================================================================================================================
+% Les lignes des limites d'A23 (6) et d'A24. Les listes viennent d'une mesure du moteur (document de mesures pour les 7, preuve pour les
+% 19) : elles ne donnent aucune formule attendue, et pour les 26 lignes des deux premières ce groupe ne constate donc PAS la limite. Il juge
+% ce que le texte en garantit : elles sont partielle et restent sûres : la suffisante implique celle d'avant la règle (§ 4). Seule 31E113 en
+% a une limite décrite par le texte (A24) assez précisément pour être constatée.
+% ================================================================================================================================
+
+% A23 (6) : ce que la compilation ne lit pas du dépendant du porteur reste à côté d'une disjonction
+ligne_de_limite(a_cote, N, en) :- member(N, ['11P31', '43A425', '71F61', '71U431', '73F', '94L3112']).
+ligne_de_limite(a_cote, '94L3112', fr).
+% A24 : l'alternative du porteur est ou contient le dépendant et n'en reçoit rien
+ligne_de_limite(rien_recu, '73A622', en).
+ligne_de_limite(rien_recu, N, fr) :-
+    member(N, ['73C7454', '91B1114', '92B14', '92B24', '92B34', '92B44', '92B54', '92C44', '92D14', '92D414', '92G44', '92H14', '92L14',
+               '92L251', '92L54', '94M4', '94P4', '94R4']).
+% A24 : « last » fondu dans « last word »
+ligne_de_limite(mot_fondu, '31E113', en).
+
+:- begin_tests(coord_limites, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+% témoin : les listes sont complètes (7 lignes, 19 dont 1 en et 18 fr)
+test(temoin_les_listes_ont_la_taille_dite) :-
+    aggregate_all(count, ligne_de_limite(a_cote, _, _), 7),
+    aggregate_all(count, ligne_de_limite(rien_recu, _, en), 1),
+    aggregate_all(count, ligne_de_limite(rien_recu, _, fr), 18).
+test(la_ligne_est_partielle_et_reste_sous_la_lecture_d_avant, [forall(ligne_de_limite(G, N, L))]) :-
+    lire_avant([N]), avant(N, L, S0, _, St0, _), suffisante(N, L, S, _, St, Rs),
+    format(user_error, "  ~w ~w ~w : ~w -> ~w ~q~n", [G, N, L, St0, St, Rs]),
+    assertion(St == partielle),
+    (   S0 = requete(_, _) -> incluse(L, S, S0, R), assertion(R == oui) ; assertion(S \= requete(_, _)) ).
+% limite connue (A24) : « last words and last favours, nuncupate » : « last » est fondu dans « last word » ; la condition distribuée sur
+% « nuncupate » est ce type, plus forte que « last ». Le test échoue si la limite disparaît : elle est alors à revoir
+test(limite_connue_31E113_en_nuncupate_exige_last_word) :-
+    N = '31E113', L = en, lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
+    alternatives_qui_nomment(nuncupate, S0, A0), assertion(A0 \== []),
+    assertion(forall(member(A, A0), \+ nomme('last word', A))),                  % témoin : avant la règle, rien de tel
+    alternatives_qui_nomment(nuncupate, S, As), assertion(As \== []),
+    assertion(forall(member(A1, As), nomme('last word', A1))).
+
+:- end_tests(coord_limites).
+
+% les alternatives d'une disjonction de la requête qui nomment le mot
+alternatives_qui_nomment(W, S, As) :-
+    findall(A, ( sub_term(X, S), nonvar(X), X = ou(Ds), member(A, Ds), nomme(W, A) ), As).
 
 % ================================================================================================================================
 % A22 (C1) : la condition distribuée reprend le terme tel qu'il est déjà compilé, mêmes listes de noms, synonymes compris. Sur 92B12182 en,
@@ -3258,18 +3322,19 @@ test(la_raison_comitative_n_est_que_sur_un_libelle_a_comitatif_et_coordination) 
 test(la_raison_de_partage_n_est_que_sur_une_ligne_a_coordinateur_conjonctif) :-
     findall(N-L-St, ( balayee(N, L, _, St, Rs, _), raison_nommee(partage_non_distribue, Rs), \+ a_une_conjonction(N, L) ), Ds),
     afficher(a22, Ds), assertion(Ds == []).
-% A23 (1), exhaustif : sur toute ligne marquée, le statut est celui des règles existantes : compilee avant le reste sauf raison de retrait,
-% une autre ne le devient pas
-test(la_marque_de_partage_seule_ne_change_pas_le_statut) :-
+% A24, exhaustif : aucune ligne marquée n'est compilee ; celles qui l'étaient avant sont partielle
+test(une_ligne_a_partage_non_distribue_n_est_jamais_compilee) :-
     findall(N-L-St-Rs, ( balayee(N, L, _, St, Rs, _), raison_nommee(partage_non_distribue, Rs) ), Marquees),
     findall(N, member(N-_-_-_, Marquees), Ns), lire_avant(Ns),
     findall(N-L-St0-St-Rs, ( member(N-L-St-Rs, Marquees), once(avant_requete(N, L, _, _, St0, _)) ), Vs),
     length(Marquees, KM), length(Vs, KV),
     aggregate_all(count, member(_-_-compilee-_-_, Vs), KC),
     format(user_error, "coord_balayage : ~d lignes à partage_non_distribue, ~d comparées à l'avant, ~d compilee avant~n", [KM, KV, KC]),
-    assertion(KV >= 1),                                                                                   % non vacueux
-    findall(N-L-St0-St-Rs, ( member(N-L-St0-St-Rs, Vs), \+ statut_inchange_par_la_marque(St0, St, Rs) ), Ds),
-    afficher(a23_statut, Ds), assertion(Ds == []).
+    assertion(KV >= 1), assertion(KC >= 1),                                                               % non vacueux
+    findall(N-L-compilee-Rs, member(N-L-compilee-Rs, Marquees), Certifiees),
+    afficher(a24_certifiees, Certifiees), assertion(Certifiees == []),
+    findall(N-L-St0-St-Rs, ( member(N-L-St0-St-Rs, Vs), \+ statut_partage_bloque(St0, St, Rs) ), Ds),
+    afficher(a24_statut, Ds), assertion(Ds == []).
 
 :- end_tests(coord_balayage).
 
@@ -3377,8 +3442,8 @@ defaut_forme(N-L-_, D) :-
     avant_requete(N, L, S0, _, St0, _),
     suffisante(N, L, S, _, St, Rs),
     (   O \== A -> D = definition(A, O)
-    ;   une_raison_de_retrait(Rs) -> D = raison_de_retrait(Rs)
     ;   raison_nommee(partage_non_distribue, Rs) -> D = partage_sans_dependant(Rs)           % des noms seuls : rien à partager
+    ;   une_raison_de_retrait(Rs) -> D = raison_de_retrait(Rs)
     ;   St0 == compilee, St \== compilee -> D = compilee_perdue(St, Rs)
     ;   St0 \== compilee, St == compilee -> D = compilee_gagnee(St0)
     ;   St0 == compilee, S \=@= S0, \+ porte_la_note(Rs) -> D = renforcee_sans_note(S0, S)
