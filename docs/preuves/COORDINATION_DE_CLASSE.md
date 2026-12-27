@@ -54,13 +54,17 @@ l'analyse n'en rend pas compte en entier.
   sienne) n'est pas ajoutée ; un nom que `D` apporte prend la liste que la compilation donne à la même variable (les noms
   d'un même individu, héritage compris).
 - **Terme à plusieurs alternatives (A22, C2).** Un terme dont plusieurs segments sont lus est la disjonction `B₁ ∨ … ∨ Bₖ`
-  de leurs formules. Un dépendant reçu d'un autre terme est posé dans chaque alternative
+  de leurs formules. La condition distribuée est posée sur le terme de chaque alternative
   (`requetes_iconclass:branche_distribuee/7`) : tel quel dans celle qui parle de `C` ; dans une alternative qui n'en parle
   pas (un segment rattaché sous lui), sur le référent de ce segment, `C` étant remplacé par la variable de son mot de tête.
-  Il y est posé tel quel, `C` restant libre dans l'alternative, quand le segment contient des mots de `D` (l'alternative
-  est ou contient le dépendant) ou n'a pas un référent unique. Le porteur, lui, n'est pas traité alternative par
-  alternative : ses alternatives sont les formules compilées, `D` restant là où la compilation le lit, et ce que la
-  compilation n'en lit pas (le `Δ` du porteur) est conjoint **à côté de la disjonction** `B₁ ∨ … ∨ Bₖ`, comme avant A22.
+  Cela vaut pour un dépendant reçu d'un autre terme (son `Δ`) et pour ce que la compilation lit, sur le segment de `C`,
+  d'un dépendant que le terme porte lui-même (`requetes_iconclass:lu_du_porteur/12` : les conditions liées à `C` que la
+  lecture du segment n'a plus quand `D` est détaché et ses mots retirés). La condition est posée telle quelle, `C`
+  restant libre dans l'alternative, quand le segment contient des mots de `D` qui sont les siens (l'alternative est ou
+  contient le dépendant) ou n'a pas un référent unique. Un mot de `D` que la reprise du contexte partagé a seulement
+  recopié dans le segment n'est pas le sien : ce sont les segments avant la reprise (`definitions:segments_de_base/2`) qui
+  en jugent. Ce que la compilation ne lit pas du dépendant du porteur (son `Δ`, moins ce qu'elle en lit) reste conjoint
+  **à côté de la disjonction** (A23, 6).
 - **R2.** `or`, `ou`, `and/or`, `et/ou` : inchangés (une alternative par terme).
 - **R3.** Abstention : la suffisante ne change pas et la ligne est `partielle`, avec une raison nommée, quand
   (a) une même chaîne mêle coordinateurs conjonctif et disjonctif (« and/or » compte pour disjonctif) :
@@ -157,26 +161,27 @@ de la seconde revue : « landscapes and seascapes » avec un aspect « portraits
 
 **(5) La lecture distribuée** (A19, A20 b, A22). Soit une coordination de termes `T₁ … Tₙ` et un dépendant `D`, hors de
 son étendue, que l'analyse rattache au seul terme `T_h`. Soit `R` les termes qui reçoivent `D` : `h`, et les autres termes
-dont le conjoint n'a pas de dépendant direct de même étiquette UD. `T avec D` désigne : pour le porteur `h`, son terme tel
-que la compilation le lit (`D` sur le segment de son conjoint), complété de ce qu'elle n'en lit pas (conjoint à côté de la
-disjonction quand le terme a plusieurs alternatives) ; pour un autre terme à un seul segment, le terme compilé
-et ce que `D` apporte à son conjoint ; pour un autre terme à plusieurs alternatives, la disjonction des `(Bₖ avec D)`,
-`D` portant sur le référent de chaque alternative. Deux lectures :
+dont le conjoint n'a pas de dépendant direct de même étiquette UD. `T avec D` désigne : pour le porteur `h` à un seul
+segment, son terme tel que la compilation le lit (`D` sur le segment de son conjoint) et ce qu'elle n'en lit pas ; pour
+un autre terme à un seul segment, le terme compilé et ce que `D` apporte à son conjoint ; pour un terme à plusieurs
+alternatives, porteur ou non, la disjonction des `(Bₖ avec D)`, `D` portant sur le référent de chaque alternative (pour
+le porteur, ce que la compilation ne lit pas de `D` est conjoint à côté de la disjonction). Deux lectures :
 
     Φ_loc = ∃(T_h avec D) ∧ ⋀_{i ≠ h} ∃Tᵢ          (portée locale, celle de l'analyse)
     Φ_par = ⋀ᵢ ∃(Tᵢ avec D)                          (portée partagée)
 
 La suffisante distribuée est `Q_d = ⋀_{i ∈ R} ∃(Tᵢ avec D, lu par le moteur) ∧ ⋀_{i ∉ R} ∃Xᵢ`.
 
-- `Q_d ⊑ Φ_loc` : `h ∈ R`, sous l'hypothèse 6.
+- `Q_d ⊑ Φ_loc` : `h ∈ R`, sous l'hypothèse 6. Dans les autres alternatives du porteur, `Q_d` exige `D` là où la portée
+  locale ne l'exige pas : elle n'en est que plus forte.
 - `Q_d` implique la suffisante sans A19, `⋀ᵢ ∃Xᵢ` : chaque formule, ou chaque alternative, est la formule compilée à
   laquelle des conditions sont conjointes, jamais retirées ni remplacées. (1) à (4) valent donc encore, et l'inclusion
   dans la suffisante d'avant la règle aussi.
 - Quand `R` contient tous les termes, `Q_d = Φ_par` (hypothèse 6), **sauf** dans les deux cas suivants, où `C` est libre
   dans une alternative et où `Q_d` n'y exige de `D` que l'existence d'une entité qui le porte. Elle y est alors plus
   faible qu'une condition posée dans l'alternative, jamais plus forte :
-  (i) `D` reçu est posé tel quel, parce que le segment contient des mots de `D` ou n'a pas de référent unique
-  (`92L714` fr, « … des centaures » : l'alternative « hostiles des centaures » du terme « relations » est le dépendant
+  (i) `D` est posé tel quel, parce que le segment contient des mots de `D` qui sont les siens ou n'a pas de référent
+  unique (`92L714` fr, « … des centaures » : l'alternative « hostiles des centaures » du terme « relations » est le dépendant
   lui-même) ; (ii) le porteur a plusieurs alternatives et la compilation ne lit pas tout `D` : ce reste est posé à côté
   de la disjonction (sur la base : `11P31`, `43A425`, `71F61`, `71U431`, `73F` et `94L3112` en anglais, `94L3112` en
   français, soit 7 lignes, toutes `partielle`). Un terme à plusieurs alternatives n'existe que sur une ligne `partielle`
@@ -214,7 +219,9 @@ comitatif est traité comme tout autre : (1) à (5) s'appliquent, avec l'hypoth�
    attribue à `D` sur ce conjoint. La relecture n'ajoute aucune condition sur le conjoint lui-même : ses conditions et ses
    noms sont ceux de la compilation ; les noms que `D` apporte prennent les listes compilées. Un mot de `D` que le lecteur
    ne lie pas au conjoint (ou un autre membre d'un dépendant lui-même coordonné, qui reste un terme à part) n'est pas
-   requis du terme. Dans une alternative sans le conjoint, le référent sur lequel `D` porte est le mot de tête du segment.
+   requis du terme. Pour le porteur, ce que la compilation lit de `D` est la différence entre la lecture du segment avec
+   `D` et sans lui (`D` détaché). Dans une alternative sans le conjoint, le référent sur lequel `D` porte est le mot de
+   tête du segment.
 7. (A20 b) Un terme qui a déjà un dépendant direct de même étiquette UD que `D` est en parallèle avec le porteur de `D`,
    qui ne porte pas sur lui. Quand c'est faux (un complément réellement partagé à côté d'un complément propre de même
    étiquette), la suffisante est plus permissive que le libellé. **L'hypothèse est réfutée sur des lignes réelles**
@@ -284,7 +291,7 @@ comitatif est traité comme tout autre : (1) à (5) s'appliquent, avec l'hypoth�
 | `definitions:grouper_les_termes/4` | A16 : les groupes d'une juxtaposition, lus sur les virgules du texte |
 | `definitions:separateur_apres_un_comitatif/2` | A21, A22 D1 : l'abstention, sur les mots lus |
 | `definitions:dependants_partages/5`, `porte_deja/4` | A19, A20 b) : les dépendants à distribuer, et les partages refusés (A22 D2) |
-| `requetes_iconclass:conditions_distribuees/10`, `apport/12`, `branche_distribuee/7` | A19, A22 C1 et C2 : ce que le dépendant apporte à chaque terme et à chaque alternative |
+| `requetes_iconclass:conditions_distribuees/10`, `apport/12`, `lu_du_porteur/12`, `branche_distribuee/7` | A19, A22 C1 et C2 : ce que le dépendant apporte à chaque terme et à chaque alternative |
 | `definitions:segments_marques/4`, `chaines_hors_des_marques/7` | A12, A13 : les segments marqués ; les chaînes lues sans dépendre de leur rattachement |
 | `definitions:genre_hors_domaine/2` | A11 : les genres qui ont des unités hors de la partie propre |
 | `necessaire_separee:regions_facultatives/3` | les régions de fréquence et de facultatif (lecture seule de la table de F-5 (a)) |
