@@ -305,8 +305,10 @@ swipl oedipamaas/socle/commande.pl --base /home/user/donnees/base --texte "Saint
 swipl oedipamaas/socle/commande.pl --base /home/user/donnees/base --entree documents.jsonl --sortie codes.jsonl
 ```
 
-`documents.jsonl` : une ligne `{"id": …, "texte": …, "langue": "fr"|"en", "genre": …}` par document (protocole 1.1 :
-`docs/INTEGRATION_NOYAU.md`, § 3). Par défaut la commande passe par le lecteur C7 et le noyau (`"raisonneur":
+`documents.jsonl` : une ligne `{"id": …, "texte": …, "langue": "fr"|"en", "genre": …}` par document (la commande écrit le
+protocole 1.8 : `docs/INTEGRATION_NOYAU.md`, § 3). **Ces deux exemples emploient le K historique**, le défaut sans `--k` ;
+le K de production, les deux modes (opérationnel, exploratoire) et le genre absent sont décrits dans le `README.md`,
+« Prise en main du moteur actuel ». Par défaut la commande passe par le lecteur C7 et le noyau (`"raisonneur":
 "noyau-0.4"`, non qualifié pour la production) ; `--raisonneur historique-t1t2` donne l'ancien chemin T1/T2, une baseline
 historique (sa sortie d'origine est dans le champ `historique`). Autres options : `--budget N` (300 000 appuis par
 requête par défaut), `--delai-ms N` (30 000 ms par défaut ; un document interrompu garde ce qu'il a calculé et dit

@@ -22,8 +22,8 @@
 #   - la correction C14 (défaut de la ressource ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) est DÉCLARÉE absente
 #     (--sans-registre : le paramètre sans_registre de requetes_index.code.empreinte). Le registre des défauts de la ressource est
 #     redistribuable (CC0 1.0, comme Iconclass), mais son extrait restreint aux notations des extraits d'Iconclass de la CI est VIDE :
-#     aucune des 139 entrées de la version 1.0.1 ne porte sur une notation de tests/donnees_ci/iconclass (notations.txt, libellés en et fr ; mesuré le
-#     15/12). Un registre de CI non vide demanderait d'y inscrire des défauts inventés ; un registre vide est refusé par
+#     aucune des 157 entrées de la version 1.1.0 ne porte sur une notation de tests/donnees_ci/iconclass (notations.txt, libellés en et fr ; mesuré le
+#     15/12 pour les 139 de la 1.0.1, le 26/12 pour les 18 ajoutées). Un registre de CI non vide demanderait d'y inscrire des défauts inventés ; un registre vide est refusé par
 #     outils/requetes/defauts_ressource.pl (aucun repli). Si un extrait redevient non vide (extraits d'Iconclass étendus), la CI
 #     passera au registre extrait (même procédure que les autres extraits : outils/ci/extraire_donnees_ci.py). Le chemin avec
 #     registre (defauts_ressource.pl, C14) est couvert par des tests sur un registre synthétique ;

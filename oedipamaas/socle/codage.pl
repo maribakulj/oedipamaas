@@ -18,7 +18,8 @@
         Resultats : [code(N, Statut, Detail, annexe(Complet, Necessaire))], triés.
           Statut, d'après la condition SUFFISANTE seule :
             etabli          la suffisante est établie, la compilation est « compilee », sa famille de constructions est
-                            justifiée (familles_justifiees/1 : C3.3, invariant I3), et le vérificateur accepte chaque
+                            justifiée (familles_justifiees/1 : C3.3, invariant I3 ; la signature exacte de la suffisante,
+                            dans la langue de la requête : I-5, I-4), et le vérificateur accepte chaque
                             preuve (Detail : les preuves)
             etablissable    tout cela, sauf que la famille n'est pas encore justifiée, ou que la compilation porte une note
                             renforcee(_) (F-28, R4 : une suffisante renforcée est au plus etablissable, même d'une famille
@@ -94,7 +95,8 @@
     requêtes) le vérifie (tests/plunit/test_codage.pl : mêmes résultats positifs dans les deux modes).
 */
 :- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1,
-                    justifications_des_refutations/2 ]).
+                    justifications_des_refutations/2, familles_de_la_politique/1, famille_justifiee/2,
+                    famille_de_requete_justifiee/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -105,6 +107,8 @@
 :- use_module('../k/adaptateur_historique', []).
 :- use_module(normalisation, []).
 :- use_module(renforcement, []).
+:- use_module(requetes, []).
+:- use_module(signature_famille, [signature/3, signature_valide/1]).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -437,7 +441,7 @@ plafond_de_renforcement(Raisons, Statut0, Statut) :-
 
 statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
     (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
-    ;   St == compilee, famille_justifiee(Fa) -> Statut = etabli
+    ;   St == compilee, famille_de_requete_justifiee(Fa, Q, L) -> Statut = etabli
     ;   St == compilee -> Statut = etablissable
     ;   forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = candidat
     ;   Statut = rejete_par_le_verificateur
@@ -453,6 +457,38 @@ statut(_, _, _, _, _, _, inconnue, _, sans_suffisante, []).
 statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
 
 % les familles de constructions dont la suffisance est justifiée (C3.3 : un échantillon jugé par famille, borne
-% supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour
+% supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour. La politique : chaque clause de
+% familles_justifiees/1 est une liste d'entrées famille_justifiee(Sig, LQ), Sig la forme écrite (chaîne) de la signature exacte
+% (signature_famille.pl, I-5), LQ la langue de la requête (tout atome : pas de liste close ; une approbation ne vaut que dans sa
+% langue, I-4).
 :- dynamic familles_justifiees/1.
-famille_justifiee(F) :- familles_justifiees(Fs), memberchk(F, Fs), !.
+
+% familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), ou dont
+% la chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), est une erreur, jamais ignorée
+familles_de_la_politique(Entrees) :-
+    findall(Fs, familles_justifiees(Fs), Listes),
+    maplist(must_be(list), Listes),
+    append(Listes, Es),
+    maplist(controler_entree, Es),
+    sort(Es, Entrees).
+controler_entree(E) :-
+    (   nonvar(E), E = famille_justifiee(Sig, LQ), string(Sig), atom(LQ) -> true
+    ;   domain_error(famille_justifiee, E)
+    ),
+    ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) ).
+
+famille_justifiee(Sig, LQ) :- familles_de_la_politique(Es), memberchk(famille_justifiee(Sig, LQ), Es).
+
+% famille_de_requete_justifiee(+Famille, +Requete, +LQ) : la signature exacte de la suffisante est-elle approuvée dans la langue de la
+% requête ? Famille (Type/NA/Formes, de l'index) donne le type du libellé. Sans suffisante, ou pour une requête mal formée (elle n'a
+% pas de signature et la compilation la dit invalide), non. La signature n'est calculée que si la politique n'est pas vide. LQ est un
+% atome (une langue non liée s'unifierait à toute langue approuvée).
+famille_de_requete_justifiee(Famille, Requete, LQ) :-
+    must_be(atom, LQ),
+    familles_de_la_politique(Es), Es \== [],
+    Requete \== aucune,
+    ( Requete = requete(_, _) -> true ; type_error(requete, Requete) ),
+    requetes:bien_formee(Requete, []),
+    ( Famille = Type/_/_ -> true ; domain_error(famille_de_requete, Famille) ),
+    signature(Type, Requete, Sig),
+    memberchk(famille_justifiee(Sig, LQ), Es).

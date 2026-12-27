@@ -1,7 +1,8 @@
 :- encoding(utf8).
 /*  Les deux configurations de production de la sortie à deux rangs : oedipamaas/k/configs/iconclass_04.pl (passe 1) et
     iconclass_04_marque.pl (passe 2). Source des attentes : docs/PIVOT_SENS_A_SENS.md, § 3 bis (option pivot_rang_2, I9) et § 4
-    (adoption du 25/12 : règle 0.2 dans les deux, `cache` en passe 1, `visible_marque` en passe 2) ; réserve N2 de la revue de la
+    (adoption du 25/12 : `cache` en passe 1, `visible_marque` en passe 2 ; « Adoption de 0.2.2 (26/12) » : les deux passes
+    déclarent pivot_sens_a_sens_0_2_2, et la fusion exige la même règle dans les deux) ; réserve N2 de la revue de la
     PR #133 (deux passes qui ne diffèrent que par ces trois clés).
 
     Les fichiers sont lus comme des listes de termes par la lecture sûre du dépôt (lire_k, schéma config) : rien n'est consulté,
@@ -9,7 +10,7 @@
 
       (a) les deux listes ne diffèrent que par config(nom_de_la_configuration, _), config(redaction_fichier, _) et
           config(pivot_rang_2, _) ;
-      (b) la passe 1 déclare la règle pivot_sens_a_sens_0_2, et aucun pivot_rang_2 (ou `cache`) ;
+      (b) la passe 1 déclare la règle pivot_sens_a_sens_0_2_2, et aucun pivot_rang_2 (ou `cache`) ;
       (c) la passe 2 déclare la même règle, et pivot_rang_2 = visible_marque ;
       (d) même k_nomme.
 
@@ -57,12 +58,18 @@ defaut_a(T1, T2, _, _, pas_une_seule_declaration(Passe, Cle, Vs)) :-
     valeurs(Cle, Ts, Vs), Vs \= [_].
 
 defauts_b(T1, Ds) :- findall(D, defaut_b(T1, D), Ds).
-defaut_b(T, regle(Vs)) :- valeurs(regle_pivot_dbnary, T, Vs), Vs \== [pivot_sens_a_sens_0_2].
+regle_adoptee(pivot_sens_a_sens_0_2_2).
+defaut_b(T, regle(Vs)) :- valeurs(regle_pivot_dbnary, T, Vs), regle_adoptee(R), Vs \== [R].
 defaut_b(T, rang_2(Vs)) :- valeurs(pivot_rang_2, T, Vs), Vs \== [], Vs \== [cache].
 
 defauts_c(T2, Ds) :- findall(D, defaut_c(T2, D), Ds).
-defaut_c(T, regle(Vs)) :- valeurs(regle_pivot_dbnary, T, Vs), Vs \== [pivot_sens_a_sens_0_2].
+defaut_c(T, regle(Vs)) :- valeurs(regle_pivot_dbnary, T, Vs), regle_adoptee(R), Vs \== [R].
 defaut_c(T, rang_2(Vs)) :- valeurs(pivot_rang_2, T, Vs), Vs \== [visible_marque].
+
+% (b)+(c) : la même règle dans les deux fichiers
+defauts_meme_regle(T1, T2, Ds) :-
+    valeurs(regle_pivot_dbnary, T1, V1), valeurs(regle_pivot_dbnary, T2, V2),
+    (   V1 = [A], V2 = [B], A == B -> Ds = [] ; Ds = [regles(V1, V2)] ).
 
 k_nommes(Ts, Ks) :- include([T]>>(nonvar(T), functor(T, k_nomme, 6)), Ts, Ks).
 defauts_d(T1, T2, Ds) :-
@@ -103,12 +110,13 @@ test(un_nom_declare_deux_fois_est_vu) :-
 
 :- begin_tests(configs_deux_passes_b).
 
-test(la_passe_1_declare_la_regle_0_2_et_reste_en_cache, [true(Ds == [])]) :- termes_de(passe1, T1), defauts_b(T1, Ds).
+test(la_passe_1_declare_la_regle_0_2_2_et_reste_en_cache, [true(Ds == [])]) :- termes_de(passe1, T1), defauts_b(T1, Ds).
 % cas limite : `cache` écrit en toutes lettres est admis
 test(cache_explicite_est_admis, [true(Ds == [])]) :-
     termes_de(passe1, T1), avec_valeur(pivot_rang_2, cache, T1, M), defauts_b(M, Ds).
 test(une_passe_1_fautive_est_vue,
-     [forall(member(Cle-V, [ pivot_rang_2-visible_marque, regle_pivot_dbnary-pivot_traduction_anglaise_0_1 ]))]) :-
+     [forall(member(Cle-V, [ pivot_rang_2-visible_marque, regle_pivot_dbnary-pivot_traduction_anglaise_0_1,
+                        regle_pivot_dbnary-pivot_sens_a_sens_0_2 ]))]) :-
     termes_de(passe1, T1), avec_valeur(Cle, V, T1, M), defauts_b(M, Ds), Ds \== [].
 test(une_passe_1_sans_regle_est_vue) :-
     termes_de(passe1, T1), sans_cle(regle_pivot_dbnary, T1, M), defauts_b(M, Ds), Ds \== [].
@@ -120,9 +128,10 @@ test(deux_regles_contradictoires_sont_vues) :-
 
 :- begin_tests(configs_deux_passes_c).
 
-test(la_passe_2_declare_la_regle_0_2_et_visible_marque, [true(Ds == [])]) :- termes_de(passe2, T2), defauts_c(T2, Ds).
+test(la_passe_2_declare_la_regle_0_2_2_et_visible_marque, [true(Ds == [])]) :- termes_de(passe2, T2), defauts_c(T2, Ds).
 test(une_passe_2_fautive_est_vue,
-     [forall(member(Cle-V, [ pivot_rang_2-cache, regle_pivot_dbnary-pivot_traduction_anglaise_0_1 ]))]) :-
+     [forall(member(Cle-V, [ pivot_rang_2-cache, regle_pivot_dbnary-pivot_traduction_anglaise_0_1,
+                        regle_pivot_dbnary-pivot_sens_a_sens_0_2 ]))]) :-
     termes_de(passe2, T2), avec_valeur(Cle, V, T2, M), defauts_c(M, Ds), Ds \== [].
 test(une_passe_2_sans_l_option_est_vue) :-
     termes_de(passe2, T2), sans_cle(pivot_rang_2, T2, M), defauts_c(M, Ds), Ds \== [].
@@ -136,6 +145,23 @@ test(une_option_en_commentaire_ne_compte_pas) :-
     lire_termes_texte(Texte, passe1_commentee, config, T), T == T1, defauts_c(T, Ds), Ds \== [].
 
 :- end_tests(configs_deux_passes_c).
+
+:- begin_tests(configs_deux_passes_meme_regle).
+
+test(les_deux_passes_declarent_la_meme_regle, [true(Ds == [])]) :- deux(T1, T2), defauts_meme_regle(T1, T2, Ds).
+% négatif : règles différentes entre les deux fichiers (retour à 0.2 dans un seul)
+test(regles_differentes_entre_les_deux_fichiers,
+     [forall(member(Passe, [passe1, passe2])), true(Ds \== [])]) :-
+    deux(T1, T2),
+    (   Passe == passe1
+    ->  remplacer(regle_pivot_dbnary, pivot_sens_a_sens_0_2, T1, M), M \== T1, defauts_meme_regle(M, T2, Ds)
+    ;   remplacer(regle_pivot_dbnary, pivot_sens_a_sens_0_2, T2, M), M \== T2, defauts_meme_regle(T1, M, Ds) ).
+% cas limite : la règle absente des deux fichiers n'est pas « la même règle »
+test(regle_absente_des_deux_est_vue, [true(Ds \== [])]) :-
+    deux(T1, T2), sans_cle(regle_pivot_dbnary, T1, M1), sans_cle(regle_pivot_dbnary, T2, M2),
+    defauts_meme_regle(M1, M2, Ds).
+
+:- end_tests(configs_deux_passes_meme_regle).
 
 :- begin_tests(configs_deux_passes_d).
 

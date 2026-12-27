@@ -6,8 +6,11 @@ implémenté. Les modes de sortie sont décrits dans `USAGES_SORTIE.md`, § 3 bi
 
 ## 1. Le coût mesuré des deux modes
 
-Les mesures portent sur les 400 textes de l'étape 0, avec 3 fils, un délai de 30 s et une machine libre. Les K sont ceux du
-contrôle réel du 25/12.
+Les mesures portent sur les 400 textes de l'étape 0, avec 3 fils et un délai de 30 s, sans autre travail lancé sur la machine
+(ce qui n'est pas vérifiable après coup). Les K sont ceux du contrôle réel du 25/12. Sources : archive privée
+`modes_2612/cout_modes.tar.xz` (journal `cout/tout.out`). Une première mesure, perturbée par une revue qui tournait en même
+temps (563, 1 036 et 574 s), est gardée dans la même archive (`cout_charge_4cba5352/`). La mesure du 25/12 au protocole 1.7
+(461 s et 1 838 s, `USAGES_SORTIE.md`) a été prise sur un autre jour ; la vitesse de la machine varie d'un jour à l'autre.
 
 | Mode | Étapes | Temps mural |
 |---|---|---|
@@ -41,12 +44,20 @@ prémisses. Le rang d'un code est le minimum sur ses preuves acceptées.
 
 C'est une annotation de provenance dans le semi-anneau (min, max) sur {1, 2}, au sens des semi-anneaux de provenance des
 bases de données (Green, Karvounarakis et Tannen, 2007). Comme il n'y a que deux valeurs, le minimum se calcule par strates,
-sans énumérer les preuves :
+sans énumérer les preuves, **sous une hypothèse de monotonie** :
 - un code est de rang 1 si et seulement s'il a une preuve sur la vue de K réduite aux faits de rang 1 ;
 - un code est de rang 2 s'il n'en a pas, mais en a une sur la vue complète.
 
-Par l'invariant I9 (`PIVOT_SENS_A_SENS.md`), la vue réduite aux faits de rang 1 est exactement le K `cache`. Le contrôle réel
-l'a vérifié : 162 989 sens de part et d'autre.
+**Hypothèse, non démontrée.** Cette équivalence suppose qu'une preuve acceptée sur la vue réduite le reste sur la vue
+complète, et l'inverse. Ce n'est pas acquis : un jugement sur une relation de rang 2 peut changer la classe d'un fait (point
+D-J, `USAGES_SORTIE.md` § 3), et la contradiction, la réfutation locale et le nécessaire ne sont pas monotones. La définition
+par le maximum des rangs des prémisses diffère aussi de A1, qui ne compte que les hypothèses propres de la preuve.
+
+**Ce que dit I9, et ce qu'il ne dit pas.** L'invariant I9 (`PIVOT_SENS_A_SENS.md`, précision 0.3.1) ne porte que sur les sens
+de concept : sur eux, la vue de rang 1 coïncide avec le K `cache`, et le contrôle réel l'a vérifié sur 162 989 sens. Sur les
+sens ouverts, les deux K diffèrent : sur le K du 19/12, 7 049 sens sont ouverts en `cache` sans l'être en `visible_marque`.
+Un filtre qui masque les faits de rang 2 ne crée pas ces sens ouverts. La vue filtrée n'est donc pas, en l'état, exactement
+le K `cache` ; c'est à démontrer (§ 4), ou à obtenir autrement.
 
 ## 4. Trois voies
 
@@ -65,7 +76,8 @@ Le coût de la strate 2 reste dominé par les codes du rang 2 eux-mêmes. Mon es
 pour le mode exploratoire, contre 1 640 s aujourd'hui.
 
 Ce qu'il faut démontrer :
-- le filtre rend exactement le K `cache`, c'est-à-dire I9 appliqué à la vue ;
+- le filtre rend exactement le K `cache`, sens ouverts compris (I9 ne couvre que les sens de concept, § 3) ;
+- l'hypothèse de monotonie du § 3, ou, à défaut, que la strate 1 est la passe 1 sur la vue `cache` elle-même ;
 - la strate 2 ne réécrit aucun code de la strate 1 ;
 - la sortie est identique à l'octet à la fusion actuelle sur les 400 textes. C'est le critère d'acceptation, déjà mesurable.
 

@@ -1,5 +1,6 @@
 :- encoding(utf8).
-/*  La fusion des deux passes, en protocole 1.8 (docs/USAGES_SORTIE.md, § 3 bis). C'est le mode exploratoire : la passe 1 seule est
+/*  La fusion des deux passes, en protocole 1.8 ou 1.9 (la 1.9 est la 1.8 et des champs que la fusion recopie ; les deux passes ont
+    le même protocole, contrôlé avec leurs réglages) (docs/USAGES_SORTIE.md, § 3 bis). C'est le mode exploratoire : la passe 1 seule est
     le mode opérationnel, qui ne demande ni passe 2 ni fusion (versions.second_rang « non_calcule »). Le rang d'un code est établi par construction :
     la passe 1 (la commande sur le K sans les sens de second rang) fait foi et ses codes sont de rang 1 ; la passe 2 (la commande sur
     le K marqué) n'apporte que les codes absents de la passe 1 pour le même document, de rang 2. Le rang est celui de la passe, que le
@@ -16,7 +17,8 @@
     Aucun repli : chaque contrôle qui échoue est une erreur nommée fusion_rangs(Nom...) (code de sortie 1) et rien n'est écrit ;
     une erreur d'usage ou un fichier illisible donne le code 2 (un dossier de K sans manifeste.pl, ou au manifeste mal formé,
     est une erreur nommée, code 1 : aucun des termes exigés n'y est lu). Les contrôles :
-      - le manifeste de chaque passe déclare, une seule fois chacun, regle_pivot_dbnary(pivot_sens_a_sens_0_2), le
+      - le manifeste de chaque passe déclare, une seule fois chacun, regle_pivot_dbnary (une règle à deux rangs :
+        pivot_sens_a_sens_0_2 ou pivot_sens_a_sens_0_2_2 ; la même dans les deux passes, contrôlé avec les entrées), le
         pivot_rang_2 de sa passe (cache en passe 1, visible_marque en passe 2), empreinte_k, k_nomme, mode et usage ; versions.k de
         chaque ligne de la passe est la version de K recalculée de ces quatre derniers termes, comme la commande la calcule
         (Révision 7, G5) ;
@@ -50,7 +52,7 @@
     interruption : les codes ajoutés la portent. Deux comptes séparés (Révision 4, F3) : necessaires_interrompues reste celui de la
     passe 1 ; les codes ajoutés dont la nécessaire est interrompue sont comptés dans versions.rangs.necessaires_interrompues_rang_2 ;
     complet_diagnostic et interruption_diagnostique suivent la somme des deux.
-    Condition d'emploi (F4) : la passe 1 est le K de règle 0.2 sans les sens de second rang, la passe 2 le même K marqué. La
+    Condition d'emploi (F4) : la passe 1 est le K de règle 0.2 (ou 0.2.2) sans les sens de second rang, la passe 2 le même K marqué. La
     règle, le sort du rang 2 et les entrées sont contrôlés par les manifestes ; l'outil ne contrôle pas une différence de
     configuration qui ne lit aucun fichier et ne change aucun terme comparé (empreinte_configuration diffère nécessairement).
     Les empreintes ne sont pas une authentification : un manifeste réécrit avec son empreinte recalculée et des sorties accordées
@@ -147,9 +149,12 @@ manifeste_de(Passe, Dossier, m(Fichier, H, Version, Termes)) :-
     ( exists_file(Fichier) -> true ; erreur(manifeste_absent(Passe, Fichier)) ),
     catch(lire_fichier_k(Fichier, manifeste, Termes), error(k_lecture(_, _, Detail), _),
           erreur(manifeste_illisible(Passe, Fichier, Detail))),
-    attendu_du_manifeste(Passe, Regle, Rang2),
+    attendu_du_manifeste(Passe, Rang2),
     valeur_du_manifeste(Passe, Fichier, Termes, regle_pivot_dbnary, Regle0),
-    ( Regle0 == Regle -> true ; erreur(manifeste_inattendu(Passe, Fichier, regle_pivot_dbnary(Regle0), attendu(Regle))) ),
+    % une règle à deux rangs ; que ce soit la même dans les deux passes est contrôlé par memes_entrees/2
+    (   regle_a_deux_rangs(Regle0) -> true
+    ;   erreur(manifeste_inattendu(Passe, Fichier, regle_pivot_dbnary(Regle0), attendu(pivot_sens_a_sens_0_2)))
+    ),
     valeur_du_manifeste(Passe, Fichier, Termes, pivot_rang_2, Rang20),
     ( Rang20 == Rang2 -> true ; erreur(manifeste_inattendu(Passe, Fichier, pivot_rang_2(Rang20), attendu(Rang2))) ),
     valeur_du_manifeste(Passe, Fichier, Termes, empreinte_k, H),
@@ -160,8 +165,10 @@ manifeste_de(Passe, Dossier, m(Fichier, H, Version, Termes)) :-
     manifeste_de_son_empreinte(Passe, Fichier, Termes),
     version_de_k(NomK, H, Mode, Perimetre, Usage, V),
     format(string(Version), "~w", [V]).
-attendu_du_manifeste(passe_1, pivot_sens_a_sens_0_2, cache).
-attendu_du_manifeste(passe_2, pivot_sens_a_sens_0_2, visible_marque).
+attendu_du_manifeste(passe_1, cache).
+attendu_du_manifeste(passe_2, visible_marque).
+regle_a_deux_rangs(pivot_sens_a_sens_0_2).
+regle_a_deux_rangs(pivot_sens_a_sens_0_2_2).
 % Révision 8 : le manifeste est celui de sa propre empreinte, comme le chargeur l'exige
 manifeste_de_son_empreinte(Passe, Fichier, Termes) :-
     catch(connaissances_k:verifier_manifeste(Termes), error(k_lecture(_, manifeste, Detail), _),
@@ -272,7 +279,7 @@ ligne(Passe, N, S, L) :-
     ),
     valider_sortie(L, Es),
     ( Es = [E|_] -> erreur(ligne_non_conforme(Passe, N, E)) ; true ),
-    (   get_dict(protocole, L, "1.8"), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
+    (   get_dict(protocole, L, P), memberchk(P, ["1.8", "1.9"]), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
     ->  true
     ;   erreur(ligne_hors_protocole_1_8_du_noyau(Passe, N))
     ),

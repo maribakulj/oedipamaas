@@ -8,8 +8,11 @@
       - une ligne qui épuise la mémoire pendant sa validation devient une erreur_interne du document, qui le dit : rien n'est perdu
         en silence, et l'exception ne sort pas de valider_ligne/4.
     Les versions d'une ligne sont reprises de la première ligne de tests/donnees_flux/sortie_reference_texte.jsonl.gz (protocole 1.2),
-    complétées de versions.marqueurs_recit (protocole 1.5), de versions.k_rangs (protocole 1.7) et de versions.second_rang (1.8). */
+    complétées de versions.marqueurs_recit (protocole 1.5), de versions.k_rangs (protocole 1.7), de versions.second_rang (1.8) et de
+    versions.politique (1.9 : la politique chargée, son empreinte calculée). */
 :- use_module('../../oedipamaas/socle/oedipamaas').
+:- use_module('../../oedipamaas/socle/codage', []).
+:- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module(library(plunit)).
 :- use_module(library(json)).
 :- use_module(library(zlib)).
@@ -22,7 +25,8 @@ ici(D) :- source_file(ici(_), F), file_directory_name(F, D).
 versions_de_reference(Vs) :-
     ici(D), atom_concat(D, '/../donnees_flux/sortie_reference_texte.jsonl.gz', F),
     setup_call_cleanup(gzopen(F, read, S, [encoding(utf8)]), read_line_to_string(S, L), close(S)),
-    atom_json_dict(L, J, []), marqueurs_recit:descripteur_m(Mr), Vs = J.versions.put(marqueurs_recit, Mr).put(k_rangs, "absents").put(second_rang, "sans_objet").
+    atom_json_dict(L, J, []), marqueurs_recit:descripteur_m(Mr), sortie_noyau:politique_du_noyau(Politique),
+    Vs = J.versions.put(marqueurs_recit, Mr).put(k_rangs, "absents").put(second_rang, "sans_objet").put(politique, Politique).
 
 ctx(_{raisonneur: noyau}).
 

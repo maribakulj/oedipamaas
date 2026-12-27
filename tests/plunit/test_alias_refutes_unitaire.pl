@@ -14,6 +14,7 @@
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/alias_refutes').
+:- use_module(familles_d_essai, []).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -300,7 +301,7 @@ document(Nom, Reg, Js, Vs, VsM) :-
     ligne('N1', en, F, aucune, compilee, L), installer_index([L]),
     oedipamaas:remettre_couts, oedipamaas:installer_verdicts,
     setup_call_cleanup(
-        ( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])) ),
+        ( retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes ),
         (   coder(en, G, exhaustif, [k(M), normaliser(non), budget(100000)], R),
             findall(H-V, oedipamaas:verdict_preuve(H, V), Vs),
             findall(H-V, oedipamaas:verdict_preuve_moins(H, V), VsM)
@@ -315,7 +316,7 @@ test(le_verdict_sous_k_moins_est_note_sans_ecraser_celui_de_k) :-
     un_k(inc6_direct, M), donnees(inc6_direct, G, Q0), Q0 = requete(_, F),
     ligne('N1', en, F, aucune, compilee, L), installer_index([L]),
     oedipamaas:remettre_couts, oedipamaas:installer_verdicts,
-    setup_call_cleanup(( retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])) ),
+    setup_call_cleanup(( retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes ),
                        coder(en, G, exhaustif, [k(M), normaliser(non), budget(100000)], R),
                        ( oedipamaas:retirer_verdicts, retractall(codage:familles_justifiees(_)) )),
     R = [code(_, etabli, [P], _)],
@@ -347,7 +348,7 @@ test(un_k_sans_alias_refute_aucun_verdict_moins_et_sortie_identique) :-
     sortie_noyau:kctx_de(m_temoin_neutre, "normal", KC),
     donnees(temoin_neutre, G, Q0), Q0 = requete(_, F),
     ligne('N1', en, F, aucune, compilee, L), installer_index([L]),
-    retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees([f])),
+    retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
     coder(en, G, exhaustif, [k(m_temoin_neutre), normaliser(non), budget(100000)], R),
     retractall(codage:familles_justifiees(_)),
     sortie_noyau:codes_vers_json(en, reglage(100000, 30000, [], Vs), R, KC, S4),
