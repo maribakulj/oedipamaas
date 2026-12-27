@@ -49,7 +49,7 @@
 % expériences (aucune option). nombres (X1) ; portees, citations (X2, approche A) ; doute (X2, approche C : « dans le
 % doute, non admissible ») ; certain (exploratoire, défini après la lecture de la validation : l'œuvre seulement par un
 % lien certain dans K, D30).
-% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.8 (sections « I » et « III » plus bas), sur le
+% identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.9 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
@@ -536,7 +536,7 @@ referent(Ts, Ents, T, E) :-
         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
     ).
 
-% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.8, « Mise en œuvre de I et III ») ---------
+% --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.9, « Mise en œuvre de I et III ») ---------
 
 % Sans les options, aucune des règles de cette section n'agit : la lecture est celle d'avant. Ce que les deux options demandent à tout
 % le document est calculé une fois, avant les faits (preparer_la_portee/2), et gardé dans des variables globales que les prédicats ne
@@ -620,12 +620,19 @@ tete_du_groupe(Ts, S, Is, IP) :-
 % entière se lit donc sur le groupe, les exclusions comprises.
 
 % L'attribut : un jeton du groupe a un nsubj ou un nsubj:pass, et un jeton du groupe a un cop de la classe copule, ou, si P est un titre
-% ou un nom commun, un aux, aux:pass ou aux:tense de la classe copule ; aucun jeton du groupe n'a de case ni d'adverbe de lieu.
+% ou un nom commun, un aux, aux:pass ou aux:tense de la classe copule ; le groupe ne marque pas un lieu (marque_un_lieu/2).
 groupe_attribut(Ts, G) :-
     sujet_du_groupe(Ts, G, _), !,
     copule_du_groupe(Ts, G, _), !,
-    \+ ( jeton_du_groupe(Ts, G, T), dependant(Ts, T, case, _) ),
-    \+ ( jeton_du_groupe(Ts, G, T), dependant(Ts, T, advmod, A), lemme_du_jeton(A, L), adverbe_de_lieu(L) ).
+    G = g(S, _, Is),
+    findall(S-I, member(I, Is), Ks),
+    \+ marque_un_lieu(Ts, Ks).
+
+% Un lieu, et non une identité (0.9) : un des jetons (S-I) a un case, ou un advmod de la classe adverbe_de_lieu (que l'analyseur
+% lit parfois à la place de la préposition).
+marque_un_lieu(Ts, Ks) :-
+    member(S-I, Ks), jeton(Ts, S, I, T),
+    (   dependant(Ts, T, case, _) -> true ; dependant(Ts, T, advmod, A), lemme_du_jeton(A, L), adverbe_de_lieu(L) ), !.
 
 jeton_du_groupe(Ts, g(S, _, Is), T) :- member(I, Is), jeton(Ts, S, I, T).
 
@@ -679,10 +686,13 @@ jetons_du_groupe_de(Groupes, t(S, I, _, _, _, _, _, _, _, _), Ks) :-
     findall(S-J, ( member(g(S, _, Is), Groupes), memberchk(I, Is), member(J, Is) ), Ks0),
     (   Ks0 == [] -> Ks = [S-I] ; sort(Ks0, Ks) ).
 
-% la règle existante de la copule est écartée : le prédicat a un case, ou il est dans le domaine d'une identité niée
-copule_ecartee(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
+% la règle existante de la copule est écartée : le prédicat est dans le domaine d'une identité niée, ou un jeton de son groupe (le
+% prédicat seul s'il n'est dans aucun groupe) marque un lieu
+copule_ecartee(Ts, Ents, P) :-
     identites_lues(id(_, Domaine, _, _, _)),
-    (   enfant(Ts, S, I, case, _) -> true ; memberchk(S-I, Domaine) ).
+    cle(P, K),
+    (   memberchk(K, Domaine) -> true
+    ;   groupes_de_designation(Ts, Ents, Groupes), jetons_du_groupe_de(Groupes, P, Ks), marque_un_lieu(Ts, Ks) ).
 
 % I-b : l'assertion est une entité, un nom ou une propriété d'une entité d'un groupe nié ou de ses autres conjoints
 dans_une_identite_niee(Ents, Fs, A) :-
@@ -717,7 +727,8 @@ coref_d_identite(Ts, Ents, E1, E2) :-
     ;   Corriges = [S-IX], jeton(Ts, S, IX, X),                                     % le conjoint corrigé, s'il est seul
         once(( member(g(S, _, IsX), Groupes), memberchk(IX, IsX) )),                  % et s'il est un groupe de désignation
         \+ ( conjoint_du_groupe(Ts, g(S, IX, IsX), Y), groupal(Ts, Groupes, Y) ),
-        jetons_du_groupe_de(Groupes, X, Ks), findall(J, member(S-J, Ks), Cible)
+        jetons_du_groupe_de(Groupes, X, Ks), findall(J, member(S-J, Ks), Cible),
+        \+ marque_un_lieu(Ts, Ks)                                                  % 0.9 : le conjoint corrigé aussi
     ),
     ni_modal_ni_dependant(Ts, G),                                                   % condition 3
     \+ interrogative(Ts, S),                                                        % condition 5
@@ -898,7 +909,7 @@ fait(Ts, _, alternative(G, Vs)) :-
 fait(Ts, Ents, coref(E1, E2)) :-
     member(P, Ts), nominal(P), P = t(S, IP, _, _, _, _, _, _, _, _),
     enfant(Ts, S, IP, cop, _), enfant(Ts, S, IP, nsubj, Su),
-    \+ copule_ecartee(Ts, P),
+    \+ copule_ecartee(Ts, Ents, P),
     entite_du_jeton(Ts, Ents, Su, E1), entite_du_jeton(Ts, Ents, P, E2), E1 \== E2.
 % I-a et le conjoint corrigé de I-b (option identites ; section « L'identité » plus bas)
 fait(Ts, Ents, coref(E1, E2)) :- coref_d_identite(Ts, Ents, E1, E2).
