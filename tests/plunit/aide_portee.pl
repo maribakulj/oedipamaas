@@ -1,6 +1,6 @@
 /*  Outils communs des tests de la portée, parties I (identité niée) et III (œuvre sujet) :
     docs/PORTEE_NEGATION_MODALITE.md 0.5, § « Mise en œuvre de I et III ». Aucune valeur attendue ici : des accesseurs
-    sur les assertions (docs/ASSERTIONS.md), les analyses (donnees_portee/arbres.pl, arbres_012.pl), et un K minuscule pour la partie III
+    sur les assertions (docs/ASSERTIONS.md), les analyses (donnees_portee/arbres.pl, arbres_012.pl, arbres_013.pl), et un K minuscule pour la partie III
     (mêmes faits injectés que tests/plunit/test_figuration.pl).  */
 :- module(aide_portee, [ cas_de_portee/4, avec_surete/2, lire/3, lire_analyse/6, options_de_nom/2,
                          sur_mot/4, entites_du_groupe/4, entites_du_mot/4, qualif/3, admissible/2, figuree/2,
@@ -17,7 +17,7 @@
 
 :- dynamic cas_de_portee/4.
 :- prolog_load_context(directory, D),
-   forall(member(Nom, ['arbres.pl', 'arbres_012.pl']),           % arbres_012 : les phrases de la spécification 0.12
+   forall(member(Nom, ['arbres.pl', 'arbres_012.pl', 'arbres_013.pl']),  % 012, 013 : les phrases de ces versions
           ( atomic_list_concat([D, '/donnees_portee/', Nom], F),
             setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
                                ( repeat, read_term(S, T, []),

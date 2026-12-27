@@ -57,6 +57,10 @@ ic(either_en, figure).           ic(either2_en, figure).         ic(nonplus_fr, 
 ic(nonplus2_fr, personnage).     ic(nonplus3_fr, personnage).
 ic(tempsneg_fr, personnage).     ic(tempsneg_en, figure).        ic(tempsnp_fr, personnage).
 ic(tempsnp_en, figure).
+% 0.13 : sujet d'un prédicat à groupe nié, partagé par les prédicats coordonnés à copule propre
+ic(cp_nini_fr, personnage).      ic(cp_nini3_fr, femme).         ic(cp_nini4_fr, personnage).
+ic(cp_nini_en, figure).          ic(cp_nini2_en, figure).        ic(cp_nini3_en, man).
+ic(cp_mais2_fr, personnage).     ic(cp_mais2_en, man).           ic(cp_mais3_en, woman).
 
 % ia(Id, MotDuSujet, MotsDuGroupe) : I-a, la coréférence entre le sujet et le groupe affirmé peut apparaître
 ia(aff_fr, personnage, ['Georges']).          ia(aff_en, figure, ['George']).
@@ -82,6 +86,19 @@ ia(marg_seule_fr, femme, ['Marguerite']).     ia(marg_seule_en, woman, ['Margare
 ia(michel_seul_fr, compagnon, ['Michel']).    ia(michel_seul_en, companion, ['Michael']).
 ia(autre_aucun2_fr, personnage, ['Georges']). ia(autre_aucun2_en, figure, ['George']).
 ia(temps_fr, personnage, ['Georges']).        ia(temps_en, figure, ['George']).
+% 0.13 : « mais est » (le sujet de P, partagé), témoins, membre du groupe non nié ; apposition sans négation
+ia(coord_cop_en, figure, ['Michael']).        ia(cp_mais2_fr, personnage, ['Antoine']).
+ia(cp_mais2_en, man, ['Michael']).            ia(cp_mais3_en, woman, ['Catherine']).
+ia(cp_seul_fr, personnage, ['Michel']).       ia(cp_seul_en, figure, ['Michael']).
+ia(mb_pas_fr, personnage, ['Georges']).       ia(mb_jamais_fr, personnage, ['Antoine']).
+ia(mb_etpas_fr, personnage, ['Georges']).     ia(mb_etpas4_fr, personnage, ['Georges']).
+ia(mb_etpas5_fr, personnage, ['Michel']).     ia(mb_etpas7_fr, personnage, ['Georges']).
+ia(mb_etpas8_fr, homme, ['Antoine']).         ia(mb_etpas_en, figure, ['George']).
+ia(mb_etpas2_en, woman, ['Margaret']).        ia(mb_etpas3_en, man, ['Anthony']).
+ia(mb_etpas5_en, figure, ['Michael']).        ia(mb_and_never_en, figure, ['George']).
+ia(mb_never_en, figure, ['George']).
+ia(mb_sans_fr, personnage, ['Georges', 'Michel']).
+ia(mb_sans_en, figure, ['George', 'Michael']).
 
 % en notice, la coréférence de I-a rattache le groupe à l'image : ses appuis apparaissent
 ia_appuis(rep_fr, 'Georges').                 ia_appuis(rep2_en, 'George').
