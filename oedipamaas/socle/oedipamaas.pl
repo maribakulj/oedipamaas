@@ -1577,7 +1577,11 @@ ligne_trop_grande(Ctx, Vs, L0, R, Ligne) :-
     ligne_en_erreur(Ctx, Vs, Id, erreur_interne, null, M, Ligne1),
     valider_ligne_(Ctx, Vs, Ligne1, Ligne).
 
+% Les déchets du calcul d'un gros document sont ramassés avant la relecture : celle-ci alloue beaucoup, en partie dans du code
+% étranger (lecture du flux, analyse JSON) qui ne déclenche pas le ramasse-miettes et lève directement resource_error
+% (docs/MEMOIRE_COMMANDE.md, § 5). La garde de valider_ligne/4 reste pour une ligne qui ne tient pas même après ramassage.
 valider_ligne_(Ctx, Vs, L0, Ligne) :-
+    garbage_collect,
     atom_json_dict_ecrit(L0, L1), valider_sortie(L1, Es),
     (   Es == [] -> Ligne = L0
     ;   Es = [erreur(Champ, Msg)|_], length(Es, N),
@@ -1660,9 +1664,12 @@ omis_en_dict(Acc, _{codes_omis_par_usage: Somme}) :-
     dict_pairs(Somme, omis, Ps).
 
 % le sha256 des octets du fichier, lu par blocs (la sortie d'un lot ne tient pas en mémoire) ; le même que celui du texte relu en UTF-8
-% le fichier est haché par la bibliothèque (crypto_file_hash/3, en C) : rien de ce qui grossit avec la sortie n'est sur les piles de
-% Prolog. L'ancien hachage par blocs lus en Prolog débordait la limite de pile sur une sortie de 601 Mo (rejeu E11, docs/MEMOIRE_COMMANDE.md)
-sha256_du_fichier(Fichier, H) :- crypto_file_hash(Fichier, H, [algorithm(sha256), encoding(octet)]).
+% le fichier est haché par la bibliothèque (crypto_file_hash/3), qui le lit elle aussi par blocs, en listes de codes sur la pile
+% (read_pending_codes, code étranger). Cette allocation ne déclenche pas le ramasse-miettes et lève directement resource_error si la
+% pile est encombrée des déchets du lot : ils sont donc ramassés avant (docs/MEMOIRE_COMMANDE.md, § 5)
+sha256_du_fichier(Fichier, H) :-
+    garbage_collect,
+    crypto_file_hash(Fichier, H, [algorithm(sha256), encoding(octet)]).
 
 % les agrégats d'une phase sur les valeurs des documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
 agregat_phase(Vs0, Agg) :-

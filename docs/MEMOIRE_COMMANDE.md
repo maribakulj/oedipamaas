@@ -36,6 +36,8 @@ de 17 780 cadres) n'a pas été reproduit isolément.
    mais la déclaration d'un titre est perdue pour ce document.
 3. **Hachage en C.** `sha256_du_fichier/2` appelle `crypto_file_hash/3` : la mémoire ne dépend plus de la taille de la sortie.
    L'empreinte est la même (les octets du fichier).
+   (Précision du 28/12, § 5 : le condensat est calculé en C, mais `crypto_file_hash/3` lit le fichier en Prolog, par blocs
+   de codes sur la pile ; des déchets encore sur la pile peuvent donc faire échouer le hachage.)
 
 Tests : `tests/plunit/test_memoire_commande.pl` (4 tests, sans base ni K ; le test de la ligne trop grande échoue sans la
 correction). Aucune ligne des références du flux ne change hors de `versions.base` (`tests/donnees_flux/LISEZMOI.md`,
@@ -51,3 +53,59 @@ huitième étape).
   2, de P-réel C).
 - Le rejeu P-réel n'est pas refait ici (réservé à la mesure du gain). Le pilote à file de travail du fil du banc comparatif
   relancera un document perdu seul.
+
+## 5. Ramasser les déchets avant les étapes lourdes d'une ligne (28/12/2026)
+
+### Constat
+
+Un document réel (base lue par UDPipe, K `p1_022`, délai de 30 s) donne une ligne de sortie de 107 Mo. Sous la limite de pile
+par défaut (1 Gio) :
+
+- lot **parallèle** : la ligne est remplacée par une `erreur_interne` (« ressources épuisées (stack) pendant la validation de la
+  sortie du document »), à chaque rejeu ; code de sortie 1 ;
+- lot **série** : la ligne est validée et écrite, puis le lot est perdu (code 2, `Stack limit (1.0Gb) exceeded`, pile globale de
+  0,9 Go) dans le hachage de la sortie pour le manifeste.
+
+Mesures du diagnostic : juste avant `valider_ligne_/4`, la pile globale tient 391 Mo, dont 246 Mo de déchets (145 Mo vivants
+après `garbage_collect/0`) ; avant le hachage du manifeste, il ne reste que 1,5 Mo de vivant après ramassage.
+
+### Cause
+
+Les déchets du calcul d'un gros document ne sont pas ramassés avant des étapes qui allouent beaucoup, en partie dans du code
+étranger (lecture de flux pour la relecture JSON et pour le hachage) : cette allocation ne déclenche pas le ramasse-miettes et
+lève directement `resource_error`. Cas minimal (sans donnée) : sous `--stack-limit=200m`, avec 120 Mo de déchets
+(`numlist(1, 5000000, L), length(L, _)`), `crypto_file_hash/3` sur un fichier de 100 Mo lève `resource_error(stack)` ; précédé de
+`garbage_collect/0`, il réussit.
+
+### Correction
+
+`garbage_collect/0` au début de `valider_ligne_/4` (donc avant l'écriture et la relecture JSON de chaque ligne, en lot série comme
+en lot parallèle) et au début de `sha256_du_fichier/2`. Ni la ligne, ni le manifeste, ni l'ordre ne changent. La garde
+`ligne_trop_grande/5` reste.
+
+### Mesures après correction (SWI-Prolog 11.0.3, 4 cœurs)
+
+- **Le document du constat** : série et parallèle (3 fils, délai de 30 s), deux rejeux chacun : code 0, ligne de
+  106 859 012 octets écrite, aucune erreur. Hors `versions` et durées, les quatre lignes sont identiques à celle que la série
+  écrivait avant la correction. Le document reste `complet: false` (délai atteint pendant la vérification), comme avant.
+- **Sorties inchangées** : `descriptions_ci` et `entree_avec_fautes` sur la base de la CI, en série et en parallèle : lignes,
+  manifestes et résumés identiques octet pour octet avant et après, hors `versions`, durées et l'empreinte `sha256_sortie` (qui
+  dépend des durées écrites ; contrôlée contre son fichier).
+- **Coût des ramassages**, chronométrés un à un : 40 ms au total pour les 10 lignes de `descriptions_ci` (7 ms au plus), 12 ms pour
+  les 6 lignes d'`entree_avec_fautes`, 0,5 à 3 ms avant le manifeste. Sur le document du constat : 174 ms avant la validation et
+  281 ms avant le manifeste, pour un lot d'environ 167 s.
+- **Durée totale d'un lot de CI**, médiane de 10 exécutions alternées avant/après, chargement compris :
+
+| lot | avant | après | écart |
+|---|---|---|---|
+| `descriptions_ci`, série | 10,27 s | 10,25 s | -0,2 % |
+| `entree_avec_fautes`, série | 8,26 s | 8,24 s | -0,3 % |
+| `descriptions_ci`, parallèle | 9,00 s | 9,03 s | +0,3 % |
+| `entree_avec_fautes`, parallèle | 7,97 s | 8,10 s | +1,6 % |
+
+### Limites
+
+- Le ramassage rend la place des déchets, il n'en crée pas : une ligne dont les données vivantes ne tiennent pas reste une
+  `erreur_interne`.
+- Le ramassage de `valider_ligne_/4` parcourt les données vivantes à chaque ligne : son coût croît avec elles.
+- La réduction de la taille des preuves écrites (§ 4) reste le remède de fond.
