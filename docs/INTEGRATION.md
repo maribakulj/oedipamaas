@@ -21,7 +21,9 @@ en plus de la revue de code, une revue ciblée par l'auditeur sémantique.
 ## 2. Les fichiers plunit sautés en CI (règle du 27/12, précisée le 28/12)
 
 En CI, une partie des fichiers plunit qui demandent une base intégrale sont sautés : ils sont 54 au 28/12. Leur
-liste est archivée avec chaque comparaison.
+liste est archivée avec chaque comparaison. Elle ne couvre pas les groupes sautés à l'intérieur d'un fichier joué en
+CI : on y ajoute donc `test_heritage_noms.pl`, en attendant que la liste soit régénérée à partir des lignes
+`PLUNIT-SAUT` de la CI, groupes compris.
 
 **Avant chaque fusion qui touche le moteur, la compilation ou la chaîne de la base :**
 1. On joue ces 54 fichiers sur `main` et sur la branche, chacun avec sa base.
@@ -48,6 +50,8 @@ Les bases de référence sont rangées sous `/mnt/project-files/base_ref_*`, ave
 - une restauration testée ;
 - une ligne au registre de conservation.
 
-Les bases antérieures restent intactes. Les bases `base_ref_2312` à `base_ref_2712b` ont lu les libellés avec UDPipe,
+Les bases antérieures restent intactes. **Une base archivée ne se charge jamais sur place** : on travaille sur une copie.
+En effet, le chargement écrit des fichiers compilés (`*.qlf`) et des fichiers temporaires dans le dossier de la base.
+L'incident du 27/12 sur `base_ref_2712b` est inscrit au registre de conservation. Les bases `base_ref_2312` à `base_ref_2712b` ont lu les libellés avec UDPipe,
 à l'écart de D18 bis : les mesures faites dessus gardent leurs chiffres, avec la réserve écrite dans
 `docs/mesures/RESERVE_ANALYSEUR_LIBELLES_2712.md`.
