@@ -345,6 +345,15 @@ hypothèse. Cela ne produit jamais d'exclusion, seulement l'absence ou la prése
   constate, et on ne le corrige pas par une liste.
 - Le vérificateur indépendant du terme (`tete_personne_reference.pl`, écrit par l'auteur de l'oracle) suit la même règle.
 
+### 12.1 Ressources closes (orchestrateur, 28/12)
+
+Un synset nominal de WOLF sans mot de tête dans WordNet est une **erreur de la ressource**, pas un synset à ignorer :
+le moteur (`interpretation:rang_du_synset/2`) et la référence (`tete_personne_reference.pl`) la lèvent tous deux, sans
+repli. La base intégrale n'en a aucun (0 sur 42 908). Les extraits de la base de la CI en avaient 564 sur 1 223, ce qui
+faisait sortir 4 documents de `test_d0b_dr_impl` en `erreur_interne`. On garde l'erreur, et c'est l'extraction de la CI
+qui doit être **close** : tout synset de WOLF qu'elle garde doit garder aussi son entrée WordNet (le mot 1 de
+`wn_s.pl`). La construction de la base de la CI le contrôle et échoue si ce n'est pas le cas.
+
 ## 13. Casse de WOLF (orchestrateur, 27/12)
 
 La tête d'un nom relationnel est un nom commun : on la cherche dans WOLF **en minuscules, sans confondre les casses**.
