@@ -17,7 +17,7 @@
 #     intégrale (D18) : la CI n'a pas les modèles de Stanza ;
 #   - les trois maillons dérivés du code (libelles_lus.pl, definitions_index.pl, requetes_index.pl), et avant eux le lexique des
 #     noms joints (noms_joints_index.pl), sont produits par
-#     outils/base/reconstruire_chaine.pl (avec --udpipe) puis contrôlés (--controle : « chaîne à jour ») ; chacun porte donc son
+#     outils/base/reconstruire_chaine.pl (avec --udpipe --base-ci : une base lue par UDPipe n'est pas une base de référence) puis contrôlés (--controle : « chaîne à jour ») ; chacun porte donc son
 #     PRODUIT.code.empreinte, sans quoi la commande refuserait la base (`index_perime`, code 2) ;
 #   - la correction C14 (défaut de la ressource ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) est DÉCLARÉE absente
 #     (--sans-registre : le paramètre sans_registre de requetes_index.code.empreinte). Le registre des défauts de la ressource est
@@ -68,7 +68,7 @@ python3 -m oedipamaas.socle.compiler_ressources "$TMP/ressources" "$BASE"      #
 python3 -m oedipamaas.socle.construire_base "$BASE"
 # la chaîne des trois maillons (libelles_lus, definitions_index, requetes_index), refaite en entier par le script de la base, avec UDPipe 1
 # pour les libellés ; chaque maillon écrit son PRODUIT.code.empreinte (docs/INSTALLATION.md, « La chaîne de la base »), que la commande contrôle
-swipl outils/base/reconstruire_chaine.pl "$BASE" --tout --udpipe --sans-registre
+swipl outils/base/reconstruire_chaine.pl "$BASE" --tout --udpipe --base-ci --sans-registre
 # le contrôle, séparément : la commande refuserait une chaîne périmée (`index_perime`, code 2) ; ici, un maillon périmé arrête la construction
 CONTROLE="$(swipl outils/base/reconstruire_chaine.pl "$BASE" --controle 2>&1)" || { echo "base de la CI : chaîne périmée : $CONTROLE" >&2; exit 1; }
 case "$CONTROLE" in *"chaîne à jour"*) ;; *) echo "base de la CI : le contrôle n'a pas dit « chaîne à jour » : $CONTROLE" >&2; exit 1;; esac

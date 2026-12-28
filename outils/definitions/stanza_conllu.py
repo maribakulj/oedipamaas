@@ -1,6 +1,11 @@
 """Analyse une liste de textes avec Stanza et écrit leur CoNLL-U, à la compilation seulement (D18).
 
 Usage : python outils/definitions/stanza_conllu.py LANGUE ENTREE.jsonl SORTIE.jsonl [MODELES]
+        python outils/definitions/stanza_conllu.py --description [MODELES]
+
+--description écrit sur la sortie standard {"version", "dossier", "fichiers"} : la version de Stanza et les fichiers de
+modèles que les chaînes de traitement (en et fr) chargent, relatifs au dossier. C'est ce qui identifie l'analyseur d'une
+base (outils/definitions/analyseur_libelles.pl).
 
 ENTREE.jsonl : une ligne par texte, {"k": rang, "texte": "..."} ; SORTIE.jsonl : {"k": rang, "conllu": "..."}, dans le
 même ordre. Le CoNLL-U suit la forme que lit oedipamaas/socle/conllu.pl (celle d'UDPipe 1) : positions en caractères
@@ -16,6 +21,7 @@ toute autre ponctuation est un mot à elle seule.
 Stanza 1.10.1 (Apache 2.0), modèles UD par défaut de la langue (anglais : EWT ; français : combinés), licences des
 treebanks UD (CC BY-SA) ; modèles dans /home/user/donnees/stanza (MODELES)."""
 import json
+import os
 import re
 import sys
 
@@ -70,11 +76,36 @@ def ligne(w, misc):
                       str(w.head if w.head is not None else 0), w.deprel or "_", "_", misc])
 
 
-def main(langue, entree, sortie, modeles="/home/user/donnees/stanza"):
+MODELES = "/home/user/donnees/stanza"
+
+
+def chaine(langue, modeles):
+    """La chaîne de traitement de Stanza pour une langue : celle qui lit, et celle que --description décrit."""
     import stanza
     processeurs = "tokenize,mwt,pos,lemma,depparse" if langue == "fr" else "tokenize,pos,lemma,depparse"
-    nlp = stanza.Pipeline(langue, dir=modeles, processors=processeurs, download_method=None, verbose=False,
-                          tokenize_pretokenized=True, pos_batch_size=3000, depparse_batch_size=3000)
+    return stanza.Pipeline(langue, dir=modeles, processors=processeurs, download_method=None, verbose=False,
+                           tokenize_pretokenized=True, pos_batch_size=3000, depparse_batch_size=3000)
+
+
+def decrire(modeles=MODELES):
+    import stanza
+    dossier = os.path.abspath(modeles)
+    fichiers = set()
+    for langue in ("en", "fr"):
+        for processeur in chaine(langue, dossier).processors.values():
+            for cle, valeur in processeur.config.items():
+                if cle.endswith("_path") and isinstance(valeur, str) and os.path.isfile(valeur):
+                    relatif = os.path.relpath(valeur, dossier)
+                    if relatif.startswith(".."):
+                        raise SystemExit(f"modèle hors du dossier des modèles : {valeur}")
+                    fichiers.add(relatif)
+    if not fichiers:
+        raise SystemExit(f"aucun fichier de modèle chargé depuis {dossier}")
+    print(json.dumps({"version": stanza.__version__, "dossier": dossier, "fichiers": sorted(fichiers)}))
+
+
+def main(langue, entree, sortie, modeles=MODELES):
+    nlp = chaine(langue, modeles)
     textes = [json.loads(l) for l in open(entree, encoding="utf-8")]
     with open(sortie, "w", encoding="utf-8") as out:
         pas = 500
@@ -89,4 +120,7 @@ def main(langue, entree, sortie, modeles="/home/user/donnees/stanza"):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if sys.argv[1:2] == ["--description"]:
+        decrire(*sys.argv[2:])
+    else:
+        main(*sys.argv[1:])

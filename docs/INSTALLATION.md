@@ -96,7 +96,7 @@ volumineuses. Elle a deux jobs.
   des codes. Un prérequis absent y est un échec (`OEDIPAMAAS_CI_CHAINE=1`), jamais un saut. Le jeu étant un extrait, le K de la CI déclare
   `perimetre_restreint` (un lexique partiel pour le français et l'anglais) et porte `usage(tests)` (la commande ne l'accepte qu'avec
   `--k-essai`) ; les trois maillons dérivés du code de la base de la CI (`libelles_lus`, `definitions_index`, `requetes_index`) sont produits
-  par `outils/base/reconstruire_chaine.pl --tout --udpipe`, puis contrôlés (`--controle`), et le lot est refusé (`index_perime`) si l'un manque
+  par `outils/base/reconstruire_chaine.pl --tout --udpipe --base-ci`, puis contrôlés (`--controle`), et le lot est refusé (`index_perime`) si l'un manque
   de son empreinte de code.
 
 Le lecteur : les modèles d'UDPipe (CC BY-NC-SA 4.0) ne se redistribuent pas. Le job compile UDPipe depuis son commit épinglé
@@ -337,7 +337,7 @@ entrées.
 
 | maillon | programme | entrées (fichiers de la base lus) |
 |---|---|---|
-| `libelles_lus.pl` : les libellés d'Iconclass analysés (parties, analyse syntaxique, type) | `outils/definitions/lire_libelles.pl` | `iconclass.qlf`, `wordnet.qlf` ; Stanza (D18), ou UDPipe 1 avec `OEDIPAMAAS_LIBELLES_UDPIPE=1` |
+| `libelles_lus.pl` : les libellés d'Iconclass analysés (parties, analyse syntaxique, type) | `outils/definitions/lire_libelles.pl` | `iconclass.qlf`, `wordnet.qlf` ; Stanza (D18 bis), ou, pour la CI et les essais, UDPipe 1 avec `OEDIPAMAAS_LIBELLES_UDPIPE=1` et `OEDIPAMAAS_LIBELLES_BASE_CI=1` |
 | `definitions_index.pl` : les définitions, statuts et sens de chaque notation | `outils/definitions/compiler_definitions.pl` | `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
 | `requetes_index.pl` : une requête compilée par notation et par langue (81 394 faits) | `outils/requetes/compiler_tout.pl` | `definitions_index.pl`, `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
 
@@ -355,7 +355,7 @@ swipl outils/base/reconstruire_chaine.pl $B             # à partir du premier m
 swipl outils/base/reconstruire_chaine.pl $B --tout      # les trois maillons
 swipl outils/base/reconstruire_chaine.pl $B --depuis=requetes_index      # ou definitions_index, libelles_lus
 swipl outils/base/reconstruire_chaine.pl $B --controle  # ne reconstruit rien : dit les maillons périmés (code de sortie 1 s'il y en a)
-swipl outils/base/reconstruire_chaine.pl $B --udpipe    # libellés lus par UDPipe 1 (la CI : OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES)
+swipl outils/base/reconstruire_chaine.pl $B --udpipe --base-ci    # libellés lus par UDPipe 1 : la CI et les essais, jamais une base de référence
 swipl outils/base/reconstruire_chaine.pl $B --sans-registre    # requetes_index sans C14 (la CI) ; sans cette option, $B/defauts_ressource.pl est exigé
 swipl outils/requetes/defauts_ressource.pl REGISTRE.jsonl $B     # produit $B/defauts_ressource.pl (C14 ; registre des défauts de la ressource)
 ```
@@ -365,9 +365,15 @@ il pointe n'est jamais écrit), lance son programme (une étape qui échoue arr�
 fait la commande. Durées (4 cœurs) : `requetes_index` 1 à 2 minutes, `definitions_index` quelques minutes, `libelles_lus` des heures avec
 Stanza (139 000 libellés ; mesuré : plus de 3 minutes par lot de 500 sur une machine chargée). Pour pouvoir refaire `libelles_lus` après
 un changement du seul code de prétraitement ou de typologie (`libelles_iconclass.pl`), sans changer d'analyseur,
-`OEDIPAMAAS_LIBELLES_ANALYSES=ANCIEN/libelles_lus.pl` réemploie les analyses de l'ancien fichier pour tout texte déjà analysé (même langue,
-même texte prétraité) et n'analyse que les textes nouveaux : 25 secondes, aucun texte nouveau, lors de la mesure du 07/12 (l'analyseur
-doit être le même : l'outil ne le vérifie pas ; le paramètre est enregistré dans l'empreinte). Pour garder une ancienne chaîne (une
+`OEDIPAMAAS_LIBELLES_ANALYSES=ANCIEN/libelles_lus.pl` (ou `--analyses=`) réemploie les analyses de l'ancien fichier pour tout texte déjà analysé (même langue,
+même texte prétraité) et n'analyse que les textes nouveaux : 25 secondes, aucun texte nouveau, lors de la mesure du 07/12.
+
+**L'analyseur des libellés.** Il est inscrit dans `libelles_lus.pl` (`analyseur_des_libelles/1`), dans `manifeste-libelles.json` et, par son
+nom, dans `libelles_lus.code.empreinte` : `udpipe1`, ou Stanza avec sa version et l'empreinte de chaque fichier de modèles chargé. Des
+analyses ne sont réemployées que si l'analyseur de l'ancien fichier est établi et égal à celui qui lirait les textes nouveaux ; un fichier
+Stanza antérieur, qui n'inscrit ni version ni modèles, est refusé (il faut relire sans réemploi). Stanza et ses modèles s'installent par
+l'extra `lecture` de `pyproject.toml` et `stanza.download` (dossier : `OEDIPAMAAS_STANZA`, à défaut `/home/user/donnees/stanza`) ; absents,
+la reconstruction échoue avant de rien supprimer, sans repli vers UDPipe. Pour garder une ancienne chaîne (une
 référence), ne pas écraser le dossier : construire un dossier de liens vers les fichiers de la base, avec ses propres maillons.
 
 **L'empreinte.** Chaque programme écrit, avec son produit, `PRODUIT.code.empreinte` : le sha256 du produit, de chaque fichier source
