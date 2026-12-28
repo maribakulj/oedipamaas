@@ -368,3 +368,40 @@ Repère des tests : « Le Sacrifice d'Isaac » perd trois codes conditionnels (1
   assouplissement ; lot ouvert sur la lecture de « man » (être humain).
 - Listes emboîtées (A17) : lecture à plat retenue (sûre, plus faible que la v0.5 sur 43C8, 43A425 fr, 48A en,
   95A(AMPHION & ZETHUS)4 fr ; toujours plus forte que l'union ou égale à elle).
+
+## Reprise de `main` (28/12) : nouvelle référence avec l'option
+
+`main` (`56fab339`) apporte l'héritage des noms (E-H, `HERITAGE_NOMS_2612.md`), la portée 0.9 à 0.13 et l'analyseur des
+libellés inscrit dans le produit (D18 bis : `--udpipe` demande `--base-ci`). Dans `coordination_de_classe/10`, les
+alternatives ont désormais la forme `(Cs-Ct)-Ra-S` : la suffisante de la règle se tire de `Cs`, les conditions émises,
+comme l'union qu'elle remplace.
+
+**Reconstruction** de copies de `base_ref_2712b` (`--tout --udpipe --base-ci`) :
+
+| produit (sha256) | `main` `56fab339` | branche sans l'option | branche avec l'option | avec l'option avant la reprise |
+|---|---|---|---|---|
+| `noms_joints_index.pl` | `db475f1f…` | `db475f1f…` | `db475f1f…` | `db475f1f…` |
+| `libelles_lus.pl` | `f35e9b00…` | `f35e9b00…` | `f35e9b00…` | `7806fae4…` |
+| `definitions_index.pl` | `59aed6c9…` | `59aed6c9…` | `518e048f…` | `518e048f…` |
+| `requetes_index.pl` | `0b4de02a…` | `0b4de02a…` | `762c100a…` | `33ca5102…` |
+| `requetes_index.defauts.tsv` | `cb697e69…` | `cb697e69…` | `cb697e69…` | `216a6968…` |
+
+- **Sans l'option, la branche est `main` à l'octet.** La référence avec l'option est désormais `762c100a…` (requêtes) et
+  `518e048f…` (définitions).
+- `libelles_lus.pl` ne change que par l'en-tête qui nomme l'analyseur. Le relevé des défauts avec l'option ne diffère de
+  celui d'avant la reprise que par les 18 entrées RES-0140 à RES-0157 du registre 1.1.0.
+- **Requêtes avec l'option, contre l'état d'avant la reprise : 974 lignes (516 en, 458 fr), toutes par E-H.** Ce sont les
+  lignes que `main` change aussi sans l'option : 958 hors de la règle, identiques à `main` ; 16 touchées par la règle, avec
+  les mêmes listes de noms réduites que sur `main` (`71A824`, `71A841`, `71K2914`, `71T61` en et fr ; `71F656` fr ;
+  `71F2186`, `71L244`, `73A231`, `92D19219`, `94A41`, `96B25`, `96B322` en). Aucun statut ni aucune nécessaire ne change.
+  Les raisons changent sur 5 lignes, comme sur `main`.
+- **Contre-épreuve :** avec E-H neutralisé (`variantes_declarees/4` rend la liste entière, copie de brouillon), les index
+  des requêtes redeviennent à l'octet `c036cf1f…` sans l'option et `33ca5102…` avec elle.
+- **Contre `main`, avec l'option :** 1 655 lignes changées, les mêmes et avec les mêmes raisons ajoutées qu'avant la
+  reprise. Inclusion : 1 569 « oui », **0 « non »**, 2 « indetermine » (`12I213`, `12I6` en, les mêmes).
+- **Tests.** Tests de la règle avec l'option : 691 passent, 1 échoue (`11L61`, rouge voulu), comme avant la reprise. CI
+  `chaine-complete-sur-extraits` en local : 85 passent. Suite plunit, un fichier par processus, deux à la fois : 180
+  fichiers, 18 en échec (les tests de la règle et 17 qui échouent aussi sur `main` `56fab339`). Sur ces 17, seul écart de
+  comptes : un tirage à graine variable de `test_c24_parenthese_gabarit_spec` ; les 87 lignes dans lesquelles il tire sont
+  compilées à l'identique par les deux codes, et 7 d'entre elles ne satisfont pas son attendu sur l'un comme sur l'autre.
+- La mesure sur le banc n'est pas rejouée : le verdict du 27/12 reste.
