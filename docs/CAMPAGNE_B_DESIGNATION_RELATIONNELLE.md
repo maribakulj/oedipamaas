@@ -354,6 +354,12 @@ faisait sortir 4 documents de `test_d0b_dr_impl` en `erreur_interne`. On garde l
 qui doit être **close** : tout synset de WOLF qu'elle garde doit garder aussi son entrée WordNet (le mot 1 de
 `wn_s.pl`). La construction de la base de la CI le contrôle et échoue si ce n'est pas le cas.
 
+Précision (28/12). La clôture est **hyperonymique** : un synset ajouté apporte aussi toute sa chaîne d'hyperonymes
+(`wn_hyp.pl`) jusqu'aux racines, ainsi que l'entrée WordNet du mot de tête de chaque synset de cette chaîne. Sans
+cette chaîne, une personne n'est plus reconnue comme telle (50 cas dans la CI), et cela sans aucune erreur. Le contrôle de la
+construction porte aussi sur cette chaîne. Un code de la CI qui change à cause de la clôture est une propriété de
+l'extrait, et non une mesure du moteur. La référence du flux se régénère selon le LISEZMOI, avec chaque ligne expliquée.
+
 ## 13. Casse de WOLF (orchestrateur, 27/12)
 
 La tête d'un nom relationnel est un nom commun : on la cherche dans WOLF **en minuscules, sans confondre les casses**.
