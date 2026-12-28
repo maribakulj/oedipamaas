@@ -6,7 +6,7 @@
     Avant eux, le lexique des noms joints, noms_joints_index.pl (outils/noms_joints/construire_noms_joints.pl), que definitions_index et
     requetes_index lisent : il est (re)construit s'il est périmé, s'il manque alors qu'un maillon est à refaire, ou avec --tout.
 
-        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]
+        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]
 
     BASE        le dossier de la base : il doit contenir iconclass.qlf, wordnet.qlf et ressources.qlf (compilés avant : docs/INSTALLATION.md,
                 « Base compilée »). Un dossier de liens vers ceux d'une autre base convient : les fichiers de la chaîne y sont écrits
@@ -15,10 +15,15 @@
                 ne fait rien. Un maillon amont reconstruit rend périmés tous ceux qui le suivent : ils sont reconstruits aussi.
     --tout      reconstruit les trois maillons.
     --depuis=P  reconstruit à partir de P (libelles_lus, definitions_index ou requetes_index).
-    --udpipe    lit les libellés avec UDPipe 1 (OEDIPAMAAS_LIBELLES_UDPIPE=1 ; la CI) au lieu de Stanza (la base intégrale, D18) ;
-                demande OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES. L'analyseur est enregistré dans libelles_lus.code.empreinte.
+    --udpipe    lit les libellés avec UDPipe 1 (OEDIPAMAAS_LIBELLES_UDPIPE=1) au lieu de Stanza (D18 bis) ; demande OEDIPAMAAS_UDPIPE
+                et OEDIPAMAAS_MODELES. Ce n'est PAS une base de référence : --base-ci est exigé avec lui (la CI et les essais), et
+                une variable OEDIPAMAAS_LIBELLES_UDPIPE héritée de l'environnement sans --udpipe est refusée.
+    --base-ci   le second accord qu'exige --udpipe ; refusé sans lui.
     --analyses=F  réemploie les analyses d'un libelles_lus.pl antérieur F (OEDIPAMAAS_LIBELLES_ANALYSES : lire_libelles.pl) : seuls les textes
-                nouveaux sont analysés. Même analyseur que celui de F, sinon les analyses réemployées sont fausses : il n'est pas vérifié.
+                nouveaux sont analysés. L'analyseur de F doit être connu et égal à celui qui lirait les textes nouveaux (version et
+                modèles de Stanza compris : outils/definitions/analyseur_libelles.pl) ; sinon rien n'est reconstruit.
+                L'analyseur est inscrit dans libelles_lus.pl, manifeste-libelles.json et libelles_lus.code.empreinte. Il est contrôlé
+                avant toute reconstruction, de même que la présence de Stanza : aucun repli vers UDPipe.
     --sans-registre  compile requetes_index.pl SANS la correction C14 (défaut de la ressource) : l'absence du registre des défauts est alors
                 déclarée (outils/requetes/compiler_tout.pl : paramètre sans_registre de requetes_index.code.empreinte). Sans cette option,
                 requetes_index.pl exige BASE/defauts_ressource.pl (outils/requetes/defauts_ressource.pl) et la reconstruction s'arrête s'il manque.
@@ -35,6 +40,7 @@
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(empreinte_code)).
+:- use_module('../definitions/analyseur_libelles').
 :- use_module(library(main)).
 :- use_module(library(process)).
 :- use_module(library(error)).
@@ -52,8 +58,11 @@ programme(rangs_sens, 'outils/preference/construire_rangs.pl').
 main(Argv) :-
     argv_options(Argv, Positionnels, Opts),
     (   Positionnels = [Base0] -> true
-    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe] [--analyses=FICHIER] [--sans-registre] [--controle]')))
+    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]')))
     ),
+    option(udpipe(Udpipe), Opts, false), option(base_ci(BaseCi), Opts, false),
+    must_be(boolean, Udpipe), must_be(boolean, BaseCi),
+    verifier_drapeaux_udpipe(Udpipe, BaseCi),
     absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
     forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf']),
            ( directory_file_path(Base, F, P),
@@ -61,13 +70,18 @@ main(Argv) :-
     racine_du_depot(Racine),
     chaine_de_la_base(Chaine),
     option(tout(Tout), Opts, false), option(depuis(Depuis), Opts, auto),
-    option(controle(Controle), Opts, false), option(udpipe(Udpipe), Opts, false), option(analyses(Analyses), Opts, aucune),
+    option(controle(Controle), Opts, false), option(analyses(Analyses0), Opts, aucune),
     option(sans_registre(SansRegistre), Opts, false), must_be(boolean, SansRegistre),
     option(rangs(Rangs), Opts, false), must_be(boolean, Rangs),
-    (   Analyses == aucune -> true ; must_be(atom, Analyses), ( exists_file(Analyses) -> true ; existence_error(file, Analyses) ) ),
-    must_be(boolean, Tout), must_be(boolean, Controle), must_be(boolean, Udpipe),
+    source_des_analyses(Analyses0, Analyses),
+    must_be(boolean, Tout), must_be(boolean, Controle),
     (   Depuis \== auto -> must_be(oneof(Chaine), Depuis) ; true ),
     controler_chaine(Base, Racine, MaillonsAvant),
+    % l'analyseur des libellés est contrôlé AVANT toute reconstruction (et toute suppression)
+    (   Controle \== true, libelles_a_relire(Base, Chaine, Tout, Depuis, MaillonsAvant)
+    ->  verifier_analyseur(Udpipe, Analyses)
+    ;   true
+    ),
     (   Controle \== true, lexique_a_construire(Base, Chaine, Tout, Depuis, MaillonsAvant)
     ->  (   chaine_a_refaire(Base, Chaine, Tout, Depuis, MaillonsAvant) -> verifier_registre(Base, SansRegistre) ; true ),   % avant toute reconstruction
         reconstruire(noms_joints_index, Base, Racine, Udpipe, Analyses, SansRegistre),
@@ -117,6 +131,49 @@ chaine_a_refaire(Base, Chaine, Tout, Depuis, Maillons) :-
     ;   premier_a_refaire(Base, Chaine, Maillons, _)
     ).
 
+% --udpipe exige --base-ci : une base de référence ne peut pas être lue par UDPipe 1 par inadvertance (D18 bis). La variable
+% OEDIPAMAAS_LIBELLES_UDPIPE héritée de l'environnement est refusée sans --udpipe, pour la même raison.
+verifier_drapeaux_udpipe(Udpipe, BaseCi) :-
+    (   Udpipe == true, BaseCi \== true
+    ->  refus_de_drapeau('--udpipe', '--udpipe lit les libellés avec UDPipe 1 et non avec Stanza (D18 bis) : ce n\'est pas une base de référence. Réservé à la CI et aux essais : ajouter --base-ci')
+    ;   BaseCi == true, Udpipe \== true
+    ->  refus_de_drapeau('--base-ci', '--base-ci n\'a de sens qu\'avec --udpipe')
+    ;   Udpipe \== true, getenv('OEDIPAMAAS_LIBELLES_UDPIPE', V), V \== '', V \== '0'
+    ->  refus_de_drapeau('OEDIPAMAAS_LIBELLES_UDPIPE', 'la variable OEDIPAMAAS_LIBELLES_UDPIPE est posée dans l\'environnement : la retirer (Stanza), ou le dire par --udpipe --base-ci (ce n\'est alors pas une base de référence)')
+    ;   true
+    ).
+refus_de_drapeau(Quoi, Message) :-
+    throw(error(permission_error(employer, option, Quoi), context(main/1, Message))).
+
+% le fichier d'analyses à réemployer : --analyses, sinon OEDIPAMAAS_LIBELLES_ANALYSES (contrôlé de même)
+source_des_analyses(aucune, Source) :- !,
+    (   getenv('OEDIPAMAAS_LIBELLES_ANALYSES', F), F \== '' -> source_des_analyses(F, Source) ; Source = aucune ).
+source_des_analyses(F, Source) :-
+    must_be(atom, F),
+    (   exists_file(F) -> absolute_file_name(F, Source) ; existence_error(file, F) ).
+
+libelles_a_relire(Base, Chaine, Tout, Depuis, Maillons) :-
+    (   Tout == true -> true
+    ;   Depuis \== auto -> Depuis == libelles_lus
+    ;   premier_a_refaire(Base, Chaine, Maillons, libelles_lus)
+    ).
+
+% l'analyseur qui lirait les textes nouveaux doit être utilisable, et les analyses réemployées, les siennes
+verifier_analyseur(Udpipe, Analyses) :-
+    (   Udpipe == true -> Choix = udpipe ; Choix = stanza ),
+    analyseur_courant(Choix, Analyseur),
+    (   Analyses == aucune -> true ; exiger_meme_analyseur(Analyses, Analyseur) ).
+
+% copie des analyses à réemployer, avec leur empreinte quand elle existe (elle dit l'analyseur d'un fichier antérieur)
+copier_les_analyses(Source, Dossier, Copie) :-
+    tmp_file(analyses, Dossier), make_directory(Dossier),
+    file_base_name(Source, Nom), directory_file_path(Dossier, Nom, Copie),
+    copy_file(Source, Copie),
+    (   file_name_extension(Sans, pl, Source), file_name_extension(Sans, 'code.empreinte', E), exists_file(E)
+    ->  file_base_name(E, NomE), directory_file_path(Dossier, NomE, CopieE), copy_file(E, CopieE)
+    ;   true
+    ).
+
 % verifier_registre(+Base, +SansRegistre) : requetes_index.pl (compiler_tout.pl) exige BASE/defauts_ressource.pl, ou --sans-registre, et refuse
 % les deux ensemble ; la chaîne le vérifie AVANT de lancer quoi que ce soit (les maillons amont durent des heures)
 verifier_registre(Base, SansRegistre) :-
@@ -156,19 +213,18 @@ reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre) :-
     format(user_error, "~n== ~w ==~n", [P]),
     % les analyses à réemployer sont copiées avant la suppression du maillon : le fichier peut être celui de BASE
     (   P == libelles_lus, Analyses \== aucune
-    ->  absolute_file_name(Analyses, AnalysesAbs), tmp_file(analyses, Copie), copy_file(AnalysesAbs, Copie)
-    ;   Copie = aucune
+    ->  copier_les_analyses(Analyses, DossierCopie, Copie)
+    ;   Copie = aucune, DossierCopie = aucun
     ),
     supprimer_derives(P, Base),
     programme(P, Rel), directory_file_path(Racine, Rel, Prog),
-    findall(E, ( P == libelles_lus, (   Udpipe == true, E = ('OEDIPAMAAS_LIBELLES_UDPIPE'='1')
-                                      ;   Analyses \== aucune, E = ('OEDIPAMAAS_LIBELLES_ANALYSES'=Copie) ) ), Env),
+    findall(E, ( P == libelles_lus, environnement_de_lecture(Udpipe, Copie, E) ), Env),
     (   P == requetes_index, SansRegistre == true -> Args = [Prog, Base, '--sans-registre'] ; Args = [Prog, Base] ),
     get_time(T0),
     setup_call_cleanup(
         process_create(path(swipl), Args, [process(Pid), cwd(Racine), environment(Env)]),
         process_wait(Pid, Statut),
-        ( ( Copie == aucune -> true ; delete_file(Copie) ) )),
+        ( ( DossierCopie == aucun -> true ; delete_directory_and_contents(DossierCopie) ) )),
     get_time(T1), Dt is T1 - T0,
     (   Statut == exit(0) -> format(user_error, "~w : fait en ~0f s~n", [P, Dt])
     ;   throw(error(echec_de_la_reconstruction(P, Statut), context(main/1, Prog)))
@@ -178,10 +234,15 @@ reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre) :-
     ;   throw(error(existence_error(file, Src), context(main/1, 'le programme n''a pas écrit son produit')))
     ).
 
+environnement_de_lecture(true, _, 'OEDIPAMAAS_LIBELLES_UDPIPE'='1').
+environnement_de_lecture(true, _, 'OEDIPAMAAS_LIBELLES_BASE_CI'='1').
+environnement_de_lecture(_, Copie, 'OEDIPAMAAS_LIBELLES_ANALYSES'=Copie) :- Copie \== aucune.
+
 % les fichiers dérivés du maillon ; son .pl seulement si c'est un lien (jamais le fichier vers lequel il pointe)
 supprimer_derives(P, Base) :-
     forall(member(Ext, ['.code.empreinte', '.qlf', '.qlf.empreinte']),
            ( atom_concat(P, Ext, N), directory_file_path(Base, N, F), supprimer_si_present(F) )),
+    (   P == libelles_lus -> directory_file_path(Base, 'manifeste-libelles.json', M), supprimer_si_present(M) ; true ),
     atom_concat(P, '.pl', N2), directory_file_path(Base, N2, Pl),
     (   read_link(Pl, _, _) -> delete_file(Pl) ; true ).
 
