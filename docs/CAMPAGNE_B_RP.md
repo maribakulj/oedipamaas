@@ -199,3 +199,17 @@ employé comme nom propre.
 - **Limite déclarée.** « The wife of Dion of Syracuse » n'est plus désignée, car l'épithète de lieu prolonge le nom par
   la particule. L'épithète relève de la désignation relationnelle générale
   (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`).
+
+## 8. Changements de statut après la fusion de l'héritage des noms (orchestrateur, 28/12, I-P3)
+
+Après la fusion de la PR 158, ce sont les deux seuls changements de statut de l'index par rapport à main. Ils ont été relevés par
+l'auteur de tests indépendant qui a jugé `test_heritage_noms.pl` :
+
+| Ligne | main | Branche | Justification |
+|---|---|---|---|
+| 98C(DION'S WIFE)6, fr | compilee | partielle | « Dion » quitte la liste de l'ancêtre (R-P § 1) ; l'héritage ajoute une personne liée à rien, qui double « femme » |
+| 98C(HASDRUBAL'S WIFE)6, fr | compilee | partielle | même cause, avec « Hasdrubal » |
+
+Les deux changements sont acceptés. Aucune requête ne s'affaiblit : le passage à `partielle` retire une compilation
+complète, il n'ouvre rien. Une autre voie aurait rattaché l'héritage d'un ancêtre relationnel à la variable de la tête
+(« femme »). C'est une décision conceptuelle sur l'héritage, qui sort du lot ; elle n'est pas prise ici.
