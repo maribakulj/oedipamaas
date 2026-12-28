@@ -16,7 +16,9 @@
     CRITÈRES ET TESTS
       A1  a1_ligne_identique_a_la_1_4 (noyau, description / inconnu hors strict : mêmes empreintes champ par champ qu'en 1.4, hors protocole, versions.regles,
           couts_ms, lecture) ; a1_lecture_ecrite (le champ `lecture` : genre, ancrage par_construction, strict faux) ; a1_protocole_1_6.
-      A2  a2_chemin_historique_inchange (aucun champ, aucun sous-champ de `versions` de plus ; mêmes empreintes) ; a2_pas_de_lecture.
+      A2  a2_chemin_historique_inchange (mêmes empreintes ; aucun champ ni sous-champ de `versions` hors de ceux que documente le protocole en
+          vigueur, listés dans donnees_d0b/champs_documentes.pl : amendement A2-D0b, DECISIONS.md) ; a2_champs_documentes_a_jour ;
+          a2_temoin_champ_invente (base non requise) ; a2_temoin_sur_la_sortie ; a2_pas_de_lecture.
       A3  a3_sans_rattachement_aucun_represente / a3_sans_rattachement_aucun_code (les trois textes de la spécification, genres notice, cartel, savant, inconnu strict) ;
           a3_rattaches_gardent_represente (les deux textes rattachés de la spécification) ; a3_controle_description (négatif : les mêmes textes, genre description,
           donnent des codes : la mesure n'est pas vide).
@@ -55,6 +57,19 @@
 
 :- prolog_load_context(directory, D), asserta(dossier_des_tests(D)).
 donnees(F, P) :- dossier_des_tests(D), directory_file_path(D, 'donnees_d0b', DD), directory_file_path(DD, F, P).
+
+:- ensure_loaded(donnees_d0b/champs_documentes).
+
+% A2 amendé (A2-D0b) : la comparaison à la référence, comme en « historique » (aide_r:comparer_sortie/4 : aucun additif), puis seuls sont admis les
+% sous-champs de `versions` écrits dans champs_documentes.pl, à la valeur que la documentation fixe pour le chemin historique.
+ecart_a2(Sortie, Attendu, Pb) :-
+    aide_r:comparer_sortie(Sortie, Attendu, historique, Pb0),
+    (   Pb0 = versions_additive(Id, Sub), atom_concat('versions/', Sub, Chemin), champ_documente(_, Chemin, _, _, _)
+    ->  get_dict(versions, Sortie, Vs), get_dict(Sub, Vs, V),
+        \+ ( champ_documente(_, Chemin, Admise, _, _), V == Admise ),
+        Pb = valeur_non_documentee(Id, Chemin, V)
+    ;   Pb = Pb0
+    ).
 
 lecteur_ou_saut :- aide_r:chaine_ou_saut('test_d0b_genres', lecteur).
 commande_ou_saut :- aide_r:commande_ou_saut('test_d0b_genres', commande).
@@ -149,6 +164,30 @@ id_doc(Id, Nom, IdDoc) :- format(atom(IdDoc), "~w_~w", [Id, Nom]).
 
 test(p_version) :- protocole:version_protocole(V), assertion(V == "1.9").
 
+% A2 amendé : la liste des champs documentés couvre la version en vigueur, et chaque entrée est bien écrite dans le document qu'elle cite
+test(a2_champs_documentes_a_jour) :-
+    protocole:version_protocole(V), protocole_couvert(C), assertion(C == V),
+    dossier_des_tests(D),
+    forall(champ_documente(_, Chemin, _, Doc, Ecriture),
+           (   atomic_list_concat([D, '/../../', Doc], F), read_file_to_string(F, T, [encoding(utf8)]),
+               (   sub_string(T, _, _, _, Ecriture) -> true
+               ;   format(user_error, "  écart : ~w : « ~s » n'est pas écrit dans ~w~n", [Chemin, Ecriture, Doc]), fail ) )).
+
+% témoin de A2 : un champ inventé, à la racine ou dans `versions`, et une valeur non documentée d'un champ documenté sont des écarts ;
+% les champs documentés, à leur valeur du chemin historique, n'en sont pas
+test(a2_temoin_champ_invente) :-
+    Attendu = [ligne("t")],
+    Admise = _{document: "t", protocole: "1.9", versions: _{k_rangs: null, second_rang: "sans_objet", politique: null}},
+    assertion(\+ ecart_a2(Admise, Attendu, _)),
+    findall(P1, ecart_a2(Admise.put(versions/champ_invente, 1), Attendu, P1), Pbs1),
+    assertion(Pbs1 == [versions_additive("t", champ_invente)]),
+    findall(P2, ecart_a2(Admise.put(champ_invente, 1), Attendu, P2), Pbs2),
+    assertion(Pbs2 == [champ_additif("t", champ_invente)]),
+    findall(P3, ecart_a2(Admise.put(versions/second_rang, "calcule"), Attendu, P3), Pbs3),
+    assertion(Pbs3 == [valeur_non_documentee("t", 'versions/second_rang', "calcule")]),
+    findall(P4, ecart_a2(Admise.put(versions/politique, _{identifiant: "aucune"}), Attendu, P4), Pbs4),
+    assertion(Pbs4 = [valeur_non_documentee("t", 'versions/politique', _)]).
+
 test(p_entree_1_5) :-
     protocole:lire_entree(_{id: "x", texte: "Un lion.", langue: "fr", protocole: "1.5"}, R, inconnu),
     assertion(R = ok(_)).
@@ -207,13 +246,22 @@ test(a1_protocole_1_9) :-
     forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.9" ))),
     assertion(( get_dict(protocole, M, MP), MP == "1.9" )).
 
-% A2 : le chemin historique : mêmes empreintes, aucun champ ni sous-champ de plus
+% A2 : le chemin historique : mêmes empreintes, aucun champ ni sous-champ hors de ceux que documente le protocole en vigueur (A2-D0b)
 test(a2_chemin_historique_inchange) :-
     a2_lot(Sorties-_), donnees('a2_historique.attendu_e0935dc.pl', A), aide_r:lire_attendu_fichier(A, Attendu),
     a1_docs(Docs), length(Docs, N), assertion(length(Sorties, N)),
-    findall(Pb, ( member(S, Sorties), aide_r:comparer_sortie(S, Attendu, historique, Pb) ), Pbs),
+    findall(Pb, ( member(S, Sorties), ecart_a2(S, Attendu, Pb) ), Pbs),
     (   Pbs == [] -> true ; forall(member(P, Pbs), format(user_error, "  écart : ~p~n", [P])) ),
     assertion(Pbs == []).
+
+% témoin de A2 sur les lignes réelles du chemin historique : un champ inventé ajouté à une ligne est un écart (la comparaison n'est pas vide)
+test(a2_temoin_sur_la_sortie) :-
+    a2_lot(Sorties-_), donnees('a2_historique.attendu_e0935dc.pl', A), aide_r:lire_attendu_fichier(A, Attendu),
+    assertion(Sorties \== []),
+    forall(member(S, Sorties),
+           (   get_dict(document, S, Id),
+               assertion(ecart_a2(S.put(versions/champ_invente, "x"), Attendu, versions_additive(Id, champ_invente))),
+               assertion(ecart_a2(S.put(champ_invente, "x"), Attendu, champ_additif(Id, champ_invente))) )).
 
 % A2/point 7 : le chemin historique n'a pas de `lecture` (le champ est « sur chaque ligne du noyau »)
 test(a2_pas_de_lecture) :-
