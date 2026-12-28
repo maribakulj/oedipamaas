@@ -44,8 +44,20 @@
     lignes à héritage H1 de l'index d'avant (liste triée des N-L, set_random(seed(20261226)), random_permutation/2, les 40
     premières ; l'une d'elles, 71H1451 en, est rangée avec les lignes nommées).
 
-    BASE. OEDIPAMAAS_BASE (copie de base_ref_2612b/base) ; l'index d'avant est BASE/requetes_index.pl, ou le fichier de
-    OEDIPAMAAS_HERITAGE_AVANT quand la base a été reconstruite avec le nouveau code. Sans base : groupes SAUTÉS, avec un
+    R-P (docs/CAMPAGNE_B_RP.md, §§ 1, 6, 7 ; PR 132). R-P change les listes des notations à nom relationnel (« R OF X »,
+    « X'S R ») : le possesseur X en sort, les formes de R-P3 y entrent. L'héritage emploie la liste de l'ancêtre telle que la
+    ressource la donne ; les attendus qui en dépendent sont donc écrits pour les deux états, et l'état est lu dans le CODE
+    (présence de socle/noms_relationnels.pl), jamais dans la base ni dans une sortie (section « R-P »). La désignation
+    relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 2) ajoute dans les index une branche à côté de
+    nom(v(P), Ks) ; elle ne relève pas de l'héritage (sans_branche/2). Avec R-P, les trois lignes en de
+    11H(MARTYRS OF MAROC) héritent toujours d'une liste impure (« MARTYRS ») : la table des jugements porte les listes
+    nouvelles, sans quoi le détecteur, qui juge des listes exactes, les perdrait.
+
+    BASE. OEDIPAMAAS_BASE (copie de base_ref_2612b/base, ou d'une base plus récente construite avant E-H) ; l'index d'avant
+    est BASE/requetes_index.pl, ou le fichier de OEDIPAMAAS_HERITAGE_AVANT quand la base a été reconstruite avec le nouveau
+    code. L'index d'avant est celui du MÊME code sans E-H : avec R-P, la base est reconstruite par le code de la branche et
+    l'index d'avant est compilé sur elle par ce code privé d'E-H (git diff 89ae20db^1 89ae20db -- oedipamaas | git apply -R) ;
+    l'index d'avant d'un autre état de la ressource est refusé (charger_avant). Sans base : groupes SAUTÉS, avec un
     avertissement. OEDIPAMAAS_INDEX_APRES (requetes_index.pl reconstruit avec le nouveau code) active le contrôle sur
     l'index complet ; sans elle il est sauté, avec un avertissement.
     GÉNÉRATIF. Graine 20261226, ou OEDIPAMAAS_GRAINE_HERITAGE ; taille 150, ou OEDIPAMAAS_TAILLE_HERITAGE (par strate) ;
@@ -117,7 +129,98 @@ charger_avant :-
     (   avant('71H1451', en, l(_, requete(_, F), _, _, _)), paire_de(F, _-Ks), msort(Ks, ['DAVID', 'GOLIATH']) -> true
     ;   throw(error(domain_error(index_d_avant_l_heritage_corrige, P),
                     'l\'index d\'avant doit porter nom(_, [\'DAVID\',\'GOLIATH\']) sur 71H1451 en ; donner OEDIPAMAAS_HERITAGE_AVANT'))
-    ).
+    ),
+    verifier_etat_de_l_avant(P).
+
+% avant et après doivent venir de la même ressource : sinon l'écart mesuré serait celui de R-P, pas celui d'E-H
+verifier_etat_de_l_avant(P) :-
+    etat_rp(E), A = '98C(DION\'S WIFE)',
+    forall(member(L, [en, fr]),
+           (   liste_ancetre(E, A, L, Ks0), sort(Ks0, Ks), avant(A, L, l(_, requete(_, F), _, _, _)),
+               paire_de(F, p-O), sort(O, Ks)
+           ->  true
+           ;   throw(error(domain_error(index_d_avant_du_meme_etat_de_r_p(E), P),
+                           'l\'index d\'avant ne porte pas les listes relationnelles du code testé ; voir l\'en-tête'))
+           )).
+
+% ===================================================================================================================
+% R-P : les ancêtres à nom relationnel (docs/CAMPAGNE_B_RP.md)
+% ===================================================================================================================
+% Attendus tirés de la spécification et des mots clés d'Iconclass, jamais d'une sortie :
+%   sans R-P, la liste porte le possesseur X (limite écrite d'E-H : liste de récit impure, D-EH-A) ;
+%   avec R-P, X en sort (§ 1 ; § 4, table), le nom entre parenthèses reste, le mot clé fr « martyrs du Maroc »,
+%   « femme de Dion », « femme d'Hasdrubal » entre dans la liste fr (§ 7, R-P3) et l'alternant anglais du génitif dans la
+%   liste en (§ 7 : « X'S R » <=> « R OF X »).
+
+etat_rp(E) :-
+    (   absolute_file_name(socle_heritage(noms_relationnels), _, [file_type(prolog), access(read), file_errors(fail)])
+    ->  E = avec ; E = sans ).
+
+possesseur_de('11H(MARTYRS OF MAROC)', 'MAROC').
+possesseur_de('98C(DION\'S WIFE)', 'DION').
+possesseur_de('98C(HASDRUBAL\'S WIFE)', 'HASDRUBAL').
+
+% liste_ancetre(Etat, Ancetre, Langue, Liste)
+liste_ancetre(sans, '11H(MARTYRS OF MAROC)', _, ['MAROC', 'MARTYRS', 'MARTYRS OF MAROC']).
+liste_ancetre(sans, '98C(DION\'S WIFE)', _, ['DION', 'DION\'S WIFE']).
+liste_ancetre(sans, '98C(HASDRUBAL\'S WIFE)', _, ['HASDRUBAL', 'HASDRUBAL\'S WIFE']).
+liste_ancetre(avec, '11H(MARTYRS OF MAROC)', en, ['MAROC\'S MARTYRS', 'MARTYRS', 'MARTYRS OF MAROC']).
+liste_ancetre(avec, '11H(MARTYRS OF MAROC)', fr, ['MARTYRS', 'MARTYRS DU MAROC', 'MARTYRS OF MAROC']).
+liste_ancetre(avec, '98C(DION\'S WIFE)', en, ['DION\'S WIFE', 'WIFE OF DION']).
+liste_ancetre(avec, '98C(DION\'S WIFE)', fr, ['DION\'S WIFE', 'FEMME DE DION']).
+liste_ancetre(avec, '98C(HASDRUBAL\'S WIFE)', en, ['HASDRUBAL\'S WIFE', 'WIFE OF HASDRUBAL']).
+liste_ancetre(avec, '98C(HASDRUBAL\'S WIFE)', fr, ['FEMME D\'HASDRUBAL', 'HASDRUBAL\'S WIFE']).
+
+% ligne_relationnelle(Ancetre, Suffixe, Langue, Famille) : TOUTES les lignes scène ou classe sous ces ancêtres (contrôlé)
+%   possesseur(V)    le libellé écrit X au mot de la variable V
+%   groupe(V)        le libellé écrit le nom entier de l'ancêtre au rang de V
+%   personne_seule   aucun nom de l'ancêtre dans le libellé : forme H3
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '6', en, groupe(e_1_9)).
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '6', fr, possesseur(e_1_14)).
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '61', en, personne_seule).
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '61', fr, personne_seule).
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '68', en, groupe(e_1_9)).
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '68', fr, possesseur(e_1_14)).
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '69', en, groupe(e_1_9)).
+ligne_relationnelle('11H(MARTYRS OF MAROC)', '69', fr, possesseur(e_1_14)).
+ligne_relationnelle('98C(DION\'S WIFE)', '6', en, possesseur(e_1_5)).
+ligne_relationnelle('98C(DION\'S WIFE)', '6', fr, possesseur(e_1_8)).
+ligne_relationnelle('98C(DION\'S WIFE)', '61', en, possesseur(e_1_7)).
+ligne_relationnelle('98C(DION\'S WIFE)', '61', fr, possesseur(e_1_4)).
+ligne_relationnelle('98C(DION\'S WIFE)', '68', en, possesseur(e_1_5)).
+ligne_relationnelle('98C(DION\'S WIFE)', '68', fr, possesseur(e_1_8)).
+ligne_relationnelle('98C(DION\'S WIFE)', '69', en, possesseur(e_1_5)).
+ligne_relationnelle('98C(DION\'S WIFE)', '69', fr, possesseur(e_1_8)).
+ligne_relationnelle('98C(HASDRUBAL\'S WIFE)', '6', en, possesseur(e_1_5)).
+ligne_relationnelle('98C(HASDRUBAL\'S WIFE)', '6', fr, possesseur(e_1_8)).
+ligne_relationnelle('98C(HASDRUBAL\'S WIFE)', '68', en, possesseur(e_1_3)).
+ligne_relationnelle('98C(HASDRUBAL\'S WIFE)', '68', fr, possesseur(e_1_6)).
+ligne_relationnelle('98C(HASDRUBAL\'S WIFE)', '69', en, possesseur(e_1_5)).
+ligne_relationnelle('98C(HASDRUBAL\'S WIFE)', '69', fr, possesseur(e_1_8)).
+
+ligne_relationnelle_nl(N-L, A, Famille) :- ligne_relationnelle(A, S, L, Famille), atom_concat(A, S, N).
+
+% violations_relationnel(+Etat, +Famille, +X, +Ks, +Suffisante, +Raisons, -Violations)
+% Toute liste qui touche X ou un nom de l'ancêtre est exactement celle que la famille prévoit : rien d'un autre individu
+% n'est ajouté à la variable qui nomme X, et la liste héritée est celle de l'ancêtre, sur la variable prévue.
+violations_relationnel(Etat, Famille, X, Ks0, requete(_, F0), Rs, Vs) :-
+    sans_branche(F0, F), sort(Ks0, Ks), sort([X|Ks0], Concernees),
+    findall(V-O, ( paire_de(F, V-O0), sort(O0, O), ord_intersect(O, Concernees) ), T0), msort(T0, Touchees),
+    (   heritage_attendu(Famille, Etat, X, Ks, Attendues0), msort(Attendues0, Attendues), Attendues == Touchees
+    ->  V1 = [] ; V1 = [heritage_non_attendu(Etat, Famille, Touchees)] ),
+    % avec R-P, la personne ajoutée à côté du possesseur n'est liée à rien (D18 ; docs/RENFORCEMENT_SUFFISANTE.md)
+    (   Etat == avec, Famille = possesseur(_), \+ memberchk(personne_heritee_non_liee, Rs) -> V2 = [raison_absente] ; V2 = [] ),
+    append(V1, V2, Vs).
+heritage_attendu(possesseur(V), sans, _, Ks, [V-Ks]).
+heritage_attendu(possesseur(V), avec, X, Ks, [V-[X], personne-Ks]).
+heritage_attendu(groupe(V), _, _, Ks, [V-Ks]).
+heritage_attendu(personne_seule, _, _, Ks, [personne-Ks]).
+
+% La désignation relationnelle ajoute à nom(v(P), Ks) une branche (DR § 2) ; elle n'est ôtée que sous cette forme exacte
+% (même variable, mêmes clés) : toute autre forme reste et se voit.
+sans_branche(ou([nom(v(P), Ks), relationnelle(v(P1), r(_, _, _, Ks1), _, _)]), nom(v(P), Ks)) :- P == P1, Ks == Ks1, !.
+sans_branche(T0, T) :- compound(T0), T0 \= v(_), !, T0 =.. [F|As0], maplist(sans_branche, As0, As), T =.. [F|As].
+sans_branche(T, T).
 
 % ===================================================================================================================
 % L'oracle (spécification v0.2, ressource, index d'avant)
@@ -230,6 +333,10 @@ jugement(['LEBUIN', 'LIEVIN', 'LIEVIN DE GAND', 'LIVINUS', 'LIVINUS OF GHENT'], 
 jugement(['MARCUS', 'MARCUS SEXTUS', 'SEXTUS, M.'], ['MARCUS']).
 jugement(['MAROC', 'MARTYRS', 'MARTYRS OF MAROC'], ['MAROC', 'MARTYRS']).
 jugement(['MARTYRS', 'MARTYRS OF JAPAN'], ['MARTYRS']).
+% les listes de 11H(MARTYRS OF MAROC) avec R-P (MAROC sorti, formes de R-P3 ajoutées) : « MARTYRS » y reste, et n'est pas
+% davantage un nom qu'avant ; même lecture que la ligne ci-dessus
+jugement(['MAROC\'S MARTYRS', 'MARTYRS', 'MARTYRS OF MAROC'], ['MARTYRS']).
+jugement(['MARTYRS', 'MARTYRS DU MAROC', 'MARTYRS OF MAROC'], ['MARTYRS']).
 jugement(['ROMAN', 'ROMAN WOMEN'], ['ROMAN']).
 jugement(['SABINE', 'SABINE WOMEN', 'SABINES'], ['SABINE', 'SABINES']).
 jugement(['SESTOS', 'SESTOS, WOMAN OF'], ['SESTOS']).
@@ -329,6 +436,15 @@ impures_en_defaut([
     '98C(SESTOS, WOMAN OF)6'-[en,fr], '98C(SESTOS, WOMAN OF)68'-[en,fr], '98C(SESTOS, WOMAN OF)69'-[en,fr],
     '98C(SPARTAN WOMEN)4'-[en,fr], '98C(SPARTAN WOMEN)41'-[en]
 ]).
+% D-EH-A : « leur épuration relève de D2 (ressources), hors E-H ; toute variation se voit ». R-P est une telle épuration :
+% sur les lignes dont le libellé écrit le possesseur, la liste héritée ne se pose plus sur sa variable. L'ensemble attendu
+% est exactement l'ensemble publié, moins ces 17 lignes avec R-P. Les trois lignes en de 11H(MARTYRS OF MAROC) restent en
+% défaut : leur liste porte encore « MARTYRS ».
+impures_attendues(Cles) :-
+    cles_publiees(impures_en_defaut, P),
+    (   etat_rp(sans) -> Cles = P
+    ;   findall(K, ligne_relationnelle_nl(K, _, possesseur(_)), R0), sort(R0, R), ord_subtract(P, R, Cles) ).
+
 cles_publiees(Pred, Cles) :-
     call(Pred, Es), findall(N-L, ( member(N-Ls, Es), member(L, Ls) ), C0), sort(C0, Cles).
 
@@ -345,8 +461,8 @@ membres_apparies([A0|_], [A1|_], A0, A1).
 membres_apparies([_|As0], [_|As1], A0, A1) :- membres_apparies(As0, As1, A0, A1).
 
 % la suffisante porte, hors H3, une liste jugée impure
-porte_liste_impure(l(_, requete(_, F), _, _, _)) :-
-    paires(requete(a, F), P), member(V-O, P), V \== personne, jugement(J, [_|_]), sort(J, O), !.
+porte_liste_impure(l(_, requete(_, F0), _, _, _)) :-
+    sans_branche(F0, F), paires(requete(a, F), P), member(V-O, P), V \== personne, jugement(J, [_|_]), sort(J, O), !.
 
 % les lignes (N-L) d'une liste de Ligne-R qui vérifient un but sur R
 cles_qui(But, Lignes, Cles) :- findall(K, ( member(K-R, Lignes), call(But, R) ), C0), sort(C0, Cles).
@@ -442,7 +558,9 @@ cas('11H(JEROME)52', fr, tirage, [e_1_8-ex('JEROME', ['HIERONYMUS', 'JEROME'])])
 cas('94L241', fr, tirage, [e_1_1-ex('HERCULE', ['HERACLES', 'HERCULE', 'HERCULES']), e_1_16-ex('PAN', ['PAN']),
                            e_1_21-ex('OMPHALE', ['OMPHALE'])]).
 cas('92H19', fr, tirage, [e_1_8-ex('NEPTUNE', ['NEPTUNE', 'POSEIDON'])]).
-cas('11H(MARTYRS OF MAROC)68', fr, tirage, [e_1_10-ex('STS MARTYRS', ['STS MARTYRS']), e_1_14-ex('MAROC', ['MAROC', 'MARTYRS', 'MARTYRS OF MAROC'])]).
+% tirage de la v0.2 ; la liste de l'ancêtre change avec R-P (section « R-P ») : le mot « Maroc » ne porte plus alors que
+% lui-même (H-2) et la personne s'ajoute sur v(personne) (H-3, forme inchangée)
+cas('11H(MARTYRS OF MAROC)68', fr, tirage, Att) :- etat_rp(E), cas_martyrs(E, Att).
 cas('91B11279', en, tirage, [e_1_7-ex('OCEANUS', ['OCEAN', 'OCEANUS']), personne-h3(['OCEAN', 'OCEANUS'])]).
 cas('92B1226', fr, tirage, [e_1_1-ex('JUPITER', ['JUPITER', 'ZEUS'])]).
 cas('95A(NEOPTOLEMUS)79', en, tirage, [e_1_1-ex('NEOPTOLEMUS', ['NEOPTOLEME', 'NEOPTOLEMUS'])]).
@@ -451,6 +569,10 @@ cas('94M68', fr, tirage, [e_1_3-ex('THESEE', ['THESEE']), e_1_5-ex('LYCOMEDE', [
 cas('11H(ELOI)3', en, tirage, [e_1_4-ex('ELOI', ['ELIGIUS', 'ELOI'])]).
 cas('71L2745', en, tirage, [e_1_1-ex('JOSIAH', ['JOSIAH']), e_1_12-ex('JERUSALEM', ['JERUSALEM'])]).
 cas('11H(DONATUS)68', fr, tirage, [e_1_1-ex('DONAT', ['DONAT', 'DONAT D\'AREZZO', 'DONATIEN', 'DONATUS', 'DONATUS OF AREZZO'])]).
+
+cas_martyrs(E, [e_1_10-ex('STS MARTYRS', ['STS MARTYRS'])|Att]) :-
+    liste_ancetre(E, '11H(MARTYRS OF MAROC)', fr, Ks),
+    (   E == sans -> Att = [e_1_14-ex('MAROC', Ks)] ; Att = [e_1_14-ex('MAROC', ['MAROC']), personne-h3(Ks)] ).
 
 % ===================================================================================================================
 % Le contrôle (pur : une ligne d'avant, une ligne d'après)
@@ -619,6 +741,40 @@ test(liste_impure_positif) :- ligne_de(nom(v(x), ['DAMON', 'PHINTIAS']), A), por
 test(liste_impure_filtree_negatif, [fail]) :- ligne_de(nom(v(x), ['DAMON']), A), porte_liste_impure(A).
 test(liste_impure_sur_personne_limite, [fail]) :-     % la forme H3 n'est pas H1
     ligne_de(nom(v(personne), ['DAMON', 'PHINTIAS']), A), porte_liste_impure(A).
+test(liste_impure_apres_r_p_positif) :-
+    ligne_de(nom(v(x), ['MAROC\'S MARTYRS', 'MARTYRS', 'MARTYRS OF MAROC']), A), porte_liste_impure(A).
+test(liste_impure_apres_r_p_negatif, [fail]) :- ligne_de(nom(v(x), ['DION\'S WIFE', 'WIFE OF DION']), A), porte_liste_impure(A).
+test(liste_impure_possesseur_seul_limite, [fail]) :- ligne_de(nom(v(x), ['MAROC']), A), porte_liste_impure(A).
+
+% la branche relationnelle
+test(sans_branche_positif) :-
+    sans_branche(et([ou([nom(v(p), ['A']), relationnelle(v(p), r(pluriel, t, [t], ['A']), v(x), [nom(v(x), ['X'])])]), type(v(y), t)]),
+                 F),
+    F == et([nom(v(p), ['A']), type(v(y), t)]).
+test(sans_branche_cles_differentes_negatif) :-
+    B = ou([nom(v(p), ['A']), relationnelle(v(p), r(pluriel, t, [t], ['A', 'B']), v(x), [nom(v(x), ['X'])])]),
+    sans_branche(B, F), F == B.
+test(sans_branche_sans_objet_limite) :- F0 = ou([nom(v(p), ['A']), nom(v(p), ['B'])]), sans_branche(F0, F), F == F0.
+
+% le contrôle des lignes relationnelles
+test(relationnel_avec_positif) :-
+    violations_relationnel(avec, possesseur(e), 'X', ['R OF X', 'X\'S R'],
+                           requete(n, et([nom(v(e), ['X']), nom(v(personne), ['X\'S R', 'R OF X']), nom(v(f), ['Y'])])),
+                           [personne_heritee_non_liee], []).
+test(relationnel_possesseur_elargi_negatif) :-
+    violations_relationnel(avec, possesseur(e), 'X', ['R OF X'],
+                           requete(n, et([nom(v(e), ['R OF X', 'X']), nom(v(personne), ['R OF X'])])),
+                           [personne_heritee_non_liee], [heritage_non_attendu(_, _, _)]).
+test(relationnel_personne_perdue_negatif) :-
+    violations_relationnel(avec, possesseur(e), 'X', ['R OF X'], requete(n, nom(v(e), ['X'])),
+                           [personne_heritee_non_liee], [heritage_non_attendu(_, _, _)]).
+test(relationnel_raison_perdue_negatif) :-
+    violations_relationnel(avec, possesseur(e), 'X', ['R OF X'],
+                           requete(n, et([nom(v(e), ['X']), nom(v(personne), ['R OF X'])])), [], [raison_absente]).
+test(relationnel_sans_positif) :-
+    violations_relationnel(sans, possesseur(e), 'X', ['X', 'X\'S R'], requete(n, nom(v(e), ['X', 'X\'S R'])), [], []).
+test(relationnel_nom_entier_limite) :-           % le libellé écrit le nom de l'ancêtre : H1 dans les deux états
+    violations_relationnel(avec, groupe(e), 'X', ['R OF X', 'X\'S R'], requete(n, nom(v(e), ['R OF X', 'X\'S R'])), [], []).
 
 test(ensembles_egaux_positif) :- memes_ensembles(essai, [a, b], [a, b]).
 test(ensemble_en_trop_negatif, [fail]) :- memes_ensembles(essai, [a, b, c], [a, b]).
@@ -670,7 +826,8 @@ seul_satisfait(F, V, Autre, R) :-
 test(attendus_coherents_avec_l_oracle) :-
     findall(N-L-Pb,
             ( cas(N, L, _, Att), ligne_avant(N, L, l(Ty, S0, _, _, _)),
-              ( memberchk(Ty, [scene, classe]) -> attendu(N, L, S0, requete(_, FA)) ; S0 = requete(_, FA) ),
+              ( memberchk(Ty, [scene, classe]) -> attendu(N, L, S0, requete(_, FA0)) ; S0 = requete(_, FA0) ),
+              sans_branche(FA0, FA),
               (   member(V-ex(K, Ks), Att), \+ memberchk(K, Ks), Pb = k_absent(V, K)
               ;   appliquer(Att, FA, FC), \+ conforme(FA, FC), Pb = attendu_contraire_a_l_oracle(FA)
               ;   findall(V, sous_terme(nom(v(V), _), FA), Vs0), sort(Vs0, Vs), findall(W, member(W-_, Att), Ws0), sort(Ws0, Ws),
@@ -700,8 +857,36 @@ test(pertes_publiees_derivables_de_la_specification) :-
     compte(babel-_, FS, 5), compte(babel-compilee, FS, 3).
 
 test(lignes_impures_derivables_de_la_specification) :-
-    cles_publiees(impures_en_defaut, P), lignes_derivees_impures(D), memes_ensembles(impures_derivees, D, P),
-    length(P, 245).
+    cles_publiees(impures_en_defaut, P0), length(P0, 245),
+    impures_attendues(P), lignes_derivees_impures(D), memes_ensembles(impures_derivees, D, P),
+    etat_rp(E), length(P, Np), memberchk(E-Np, [sans-245, avec-228]).
+
+% --- Les ancêtres à nom relationnel : propriété d'héritage sur toutes leurs lignes scène et classe (R-P) --------------
+
+test(listes_des_ancetres_relationnels) :-
+    etat_rp(E),
+    forall(( possesseur_de(A, X), member(L, [en, fr]) ),
+           ( liste_ancetre(E, A, L, Ks0), sort(Ks0, Ks), noms_ressource(A, L, Res), Res == Ks,
+             ( E == avec -> \+ memberchk(X, Res) ; memberchk(X, Res) ) )).
+
+test(lignes_relationnelles_toutes_classees) :-
+    findall(N-L, ( possesseur_de(A, _), ligne_h1(N-L, _, _, _), arbre:ancetre(N, A) ), C0), sort(C0, C),
+    findall(K, ligne_relationnelle_nl(K, _, _), T0), sort(T0, T), memes_ensembles(lignes_relationnelles, C, T),
+    length(T, 22).
+
+test(heritage_relationnel, [ forall(ligne_relationnelle_nl(N-L, A, Famille)) ]) :-
+    etat_rp(E), possesseur_de(A, X), noms_ressource(A, L, Ks),
+    apres(N, L, l(_, S, _, _, Rs)),
+    violations_relationnel(E, Famille, X, Ks, S, Rs, Vs),
+    ( Vs == [] -> true ; format(user_error, "~n~w ~w : ~q~n", [N, L, Vs]), fail ).
+
+% mutant : le possesseur réinscrit à côté des noms de l'ancêtre (ou retiré de la liste d'avant R-P) est refusé
+test(mutant_heritage_relationnel_refuse, [ forall(ligne_relationnelle_nl(N-L, A, possesseur(V))) ]) :-
+    etat_rp(E), possesseur_de(A, X), noms_ressource(A, L, Ks),
+    apres(N, L, l(_, requete(I, S0), _, _, Rs)), sans_branche(S0, S1),
+    ( E == avec -> sort([X|Ks], Mauvaise) ; Mauvaise = [X] ),
+    muter_(V, Mauvaise, S1, S2),
+    violations_relationnel(E, possesseur(V), X, Ks, requete(I, S2), Rs, Vs), Vs \== [].
 
 % --- H-1, négatif : les autres individus ne sont pas ajoutés (lignes nommées) ----------------------------------------
 test(david_n_est_pas_goliath_en) :- verifier_cas('71H1451', en).
@@ -931,6 +1116,16 @@ test(limite_listes_impures_exactement_publiees) :-
     apres_lu(L1),
     findall(K, ( member(K-R, L1), R = l(Ty, _, _, _, _), memberchk(Ty, [scene, classe]), porte_liste_impure(R) ), D0),
     sort(D0, D),
-    cles_publiees(impures_en_defaut, P), memes_ensembles(impures_dans_l_index, D, P).
+    impures_attendues(P), memes_ensembles(impures_dans_l_index, D, P).
+
+% la même propriété relationnelle sur les lignes de l'index reconstruit
+test(heritage_relationnel_dans_l_index) :-
+    etat_rp(E), apres_lu(L1),
+    findall(K-Vs,
+            ( ligne_relationnelle_nl(K, A, Famille), K = N-L, possesseur_de(A, X), noms_ressource(A, L, Ks),
+              findall(V0, ( member(K-l(_, S, _, _, Rs), L1), violations_relationnel(E, Famille, X, Ks, S, Rs, V0) ), Vss),
+              ( Vss = [Vs], Vs \== [] -> true ; Vss = [_] -> fail ; Vs = lignes(N, L, Vss) ) ),
+            Ko),
+    sans_echec(index_complet_relationnel, 0, Ko).
 
 :- end_tests(heritage_noms_index_complet).
