@@ -6,7 +6,7 @@
     Avant eux, le lexique des noms joints, noms_joints_index.pl (outils/noms_joints/construire_noms_joints.pl), que definitions_index et
     requetes_index lisent : il est (re)construit s'il est périmé, s'il manque alors qu'un maillon est à refaire, ou avec --tout.
 
-        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]
+        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--stanza-hors-d18bis] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]
 
     BASE        le dossier de la base : il doit contenir iconclass.qlf, wordnet.qlf et ressources.qlf (compilés avant : docs/INSTALLATION.md,
                 « Base compilée »). Un dossier de liens vers ceux d'une autre base convient : les fichiers de la chaîne y sont écrits
@@ -19,6 +19,9 @@
                 et OEDIPAMAAS_MODELES. Ce n'est PAS une base de référence : --base-ci est exigé avec lui (la CI et les essais), et
                 une variable OEDIPAMAAS_LIBELLES_UDPIPE héritée de l'environnement sans --udpipe est refusée.
     --base-ci   le second accord qu'exige --udpipe ; refusé sans lui.
+    --stanza-hors-d18bis  EXPÉRIENCE : admet une version de Stanza autre que celle de D18 bis (1.10.1), refusée sinon avant toute
+                suppression ; inscrit dans manifeste-libelles.json (stanza_hors_d18bis). Ce n'est pas une base de référence. Refusé
+                avec --udpipe ; la variable OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS héritée de l'environnement est refusée sans lui.
     --analyses=F  réemploie les analyses d'un libelles_lus.pl antérieur F (OEDIPAMAAS_LIBELLES_ANALYSES : lire_libelles.pl) : seuls les textes
                 nouveaux sont analysés. L'analyseur de F doit être connu et égal à celui qui lirait les textes nouveaux (version et
                 modèles de Stanza compris : outils/definitions/analyseur_libelles.pl) ; sinon rien n'est reconstruit.
@@ -58,11 +61,14 @@ programme(rangs_sens, 'outils/preference/construire_rangs.pl').
 main(Argv) :-
     argv_options(Argv, Positionnels, Opts),
     (   Positionnels = [Base0] -> true
-    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]')))
+    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--stanza-hors-d18bis] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]')))
     ),
     option(udpipe(Udpipe), Opts, false), option(base_ci(BaseCi), Opts, false),
     must_be(boolean, Udpipe), must_be(boolean, BaseCi),
     verifier_drapeaux_udpipe(Udpipe, BaseCi),
+    option(stanza_hors_d18bis(HorsD18bis), Opts, false), must_be(boolean, HorsD18bis),
+    verifier_drapeau_stanza(HorsD18bis, Udpipe),
+    Lecture = lecture(Udpipe, HorsD18bis),
     absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
     forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf']),
            ( directory_file_path(Base, F, P),
@@ -73,18 +79,21 @@ main(Argv) :-
     option(controle(Controle), Opts, false), option(analyses(Analyses0), Opts, aucune),
     option(sans_registre(SansRegistre), Opts, false), must_be(boolean, SansRegistre),
     option(rangs(Rangs), Opts, false), must_be(boolean, Rangs),
-    source_des_analyses(Analyses0, Analyses),
     must_be(boolean, Tout), must_be(boolean, Controle),
     (   Depuis \== auto -> must_be(oneof(Chaine), Depuis) ; true ),
     controler_chaine(Base, Racine, MaillonsAvant),
     % l'analyseur des libellés est contrôlé AVANT toute reconstruction (et toute suppression)
+    % la variable OEDIPAMAAS_LIBELLES_ANALYSES n'est lue que si les libellés sont à relire ; --analyses=F est contrôlé toujours
     (   Controle \== true, libelles_a_relire(Base, Chaine, Tout, Depuis, MaillonsAvant)
-    ->  verifier_analyseur(Udpipe, Analyses)
-    ;   true
+    ->  source_des_analyses(Analyses0, Analyses),
+        verifier_analyseur(Lecture, Analyses)
+    ;   Analyses0 == aucune
+    ->  Analyses = aucune
+    ;   source_des_analyses(Analyses0, Analyses)
     ),
     (   Controle \== true, lexique_a_construire(Base, Chaine, Tout, Depuis, MaillonsAvant)
     ->  (   chaine_a_refaire(Base, Chaine, Tout, Depuis, MaillonsAvant) -> verifier_registre(Base, SansRegistre) ; true ),   % avant toute reconstruction
-        reconstruire(noms_joints_index, Base, Racine, Udpipe, Analyses, SansRegistre),
+        reconstruire(noms_joints_index, Base, Racine, Lecture, Analyses, SansRegistre),
         controler_chaine(Base, Racine, Maillons0)                                         % un lexique changé périme ses avals
     ;   Maillons0 = MaillonsAvant
     ),
@@ -108,7 +117,7 @@ main(Argv) :-
         ),
         (   Rangs == true, ( Tout == true ; RangsPerime \== [] ) -> append(A_refaire0, [rangs_sens], A_refaire) ; A_refaire = A_refaire0 ),
         (   memberchk(requetes_index, A_refaire) -> verifier_registre(Base, SansRegistre) ; true ),   % avant toute reconstruction
-        forall(member(P, A_refaire), reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre)),
+        forall(member(P, A_refaire), reconstruire(P, Base, Racine, Lecture, Analyses, SansRegistre)),
         controler_chaine(Base, Racine, Apres0),
         rangs_perimes(Rangs, Base, Racine, RangsApres),
         append(Apres0, RangsApres, Apres),
@@ -142,6 +151,14 @@ verifier_drapeaux_udpipe(Udpipe, BaseCi) :-
     ->  refus_de_drapeau('OEDIPAMAAS_LIBELLES_UDPIPE', 'la variable OEDIPAMAAS_LIBELLES_UDPIPE est posée dans l\'environnement : la retirer (Stanza), ou le dire par --udpipe --base-ci (ce n\'est alors pas une base de référence)')
     ;   true
     ).
+% la version de Stanza de D18 bis n'est levée que par le drapeau, jamais par une variable héritée ; sans objet avec UDPipe 1
+verifier_drapeau_stanza(HorsD18bis, Udpipe) :-
+    (   HorsD18bis == true, Udpipe == true
+    ->  refus_de_drapeau('--stanza-hors-d18bis', '--stanza-hors-d18bis porte sur la version de Stanza : il n\'a pas de sens avec --udpipe')
+    ;   HorsD18bis \== true, getenv('OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS', V), V \== '', V \== '0'
+    ->  refus_de_drapeau('OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS', 'la variable OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS est posée dans l\'environnement : la retirer, ou le dire par --stanza-hors-d18bis (ce n\'est alors pas une base de référence)')
+    ;   true
+    ).
 refus_de_drapeau(Quoi, Message) :-
     throw(error(permission_error(employer, option, Quoi), context(main/1, Message))).
 
@@ -159,9 +176,9 @@ libelles_a_relire(Base, Chaine, Tout, Depuis, Maillons) :-
     ).
 
 % l'analyseur qui lirait les textes nouveaux doit être utilisable, et les analyses réemployées, les siennes
-verifier_analyseur(Udpipe, Analyses) :-
+verifier_analyseur(lecture(Udpipe, HorsD18bis), Analyses) :-
     (   Udpipe == true -> Choix = udpipe ; Choix = stanza ),
-    analyseur_courant(Choix, Analyseur),
+    analyseur_courant(Choix, HorsD18bis, Analyseur),
     (   Analyses == aucune -> true ; exiger_meme_analyseur(Analyses, Analyseur) ).
 
 % copie des analyses à réemployer, avec leur empreinte quand elle existe (elle dit l'analyseur d'un fichier antérieur)
@@ -209,7 +226,7 @@ texte_ou_absent(Base, Chaine, Maillons, T) :-
     findall(P-absent_de_la_base, ( member(P, Chaine), \+ present(Base, P) ), Abs),
     append(Maillons, Abs, M0), texte_du_refus(Base, M0, T0), T = T0.
 
-reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre) :-
+reconstruire(P, Base, Racine, Lecture, Analyses, SansRegistre) :-
     format(user_error, "~n== ~w ==~n", [P]),
     % les analyses à réemployer sont copiées avant la suppression du maillon : le fichier peut être celui de BASE
     (   P == libelles_lus, Analyses \== aucune
@@ -218,7 +235,7 @@ reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre) :-
     ),
     supprimer_derives(P, Base),
     programme(P, Rel), directory_file_path(Racine, Rel, Prog),
-    findall(E, ( P == libelles_lus, environnement_de_lecture(Udpipe, Copie, E) ), Env),
+    findall(E, ( P == libelles_lus, environnement_de_lecture(Lecture, Copie, E) ), Env),
     (   P == requetes_index, SansRegistre == true -> Args = [Prog, Base, '--sans-registre'] ; Args = [Prog, Base] ),
     get_time(T0),
     setup_call_cleanup(
@@ -234,8 +251,9 @@ reconstruire(P, Base, Racine, Udpipe, Analyses, SansRegistre) :-
     ;   throw(error(existence_error(file, Src), context(main/1, 'le programme n''a pas écrit son produit')))
     ).
 
-environnement_de_lecture(true, _, 'OEDIPAMAAS_LIBELLES_UDPIPE'='1').
-environnement_de_lecture(true, _, 'OEDIPAMAAS_LIBELLES_BASE_CI'='1').
+environnement_de_lecture(lecture(true, _), _, 'OEDIPAMAAS_LIBELLES_UDPIPE'='1').
+environnement_de_lecture(lecture(true, _), _, 'OEDIPAMAAS_LIBELLES_BASE_CI'='1').
+environnement_de_lecture(lecture(_, true), _, 'OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS'='1').
 environnement_de_lecture(_, Copie, 'OEDIPAMAAS_LIBELLES_ANALYSES'=Copie) :- Copie \== aucune.
 
 % les fichiers dérivés du maillon ; son .pl seulement si c'est un lien (jamais le fichier vers lequel il pointe)

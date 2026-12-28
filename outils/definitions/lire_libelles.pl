@@ -8,7 +8,8 @@
     OEDIPAMAAS_LIBELLES_UDPIPE=1 ET OEDIPAMAAS_LIBELLES_BASE_CI=1, UDPipe 1 (la CI et les essais : jamais une base de
     référence). OEDIPAMAAS_LIBELLES_ANALYSES=FICHIER réemploie les analyses d'un libelles_lus.pl antérieur, à condition que
     son analyseur soit connu et égal à celui qui lirait les textes nouveaux (analyseur_libelles.pl) : seuls les textes
-    nouveaux sont alors analysés. Sans Stanza utilisable, l'outil échoue : aucun repli.
+    nouveaux sont alors analysés. Sans Stanza utilisable, l'outil échoue : aucun repli. Une version de Stanza autre que celle de
+    D18 bis est refusée, sauf expérience déclarée (OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS=1), inscrite au manifeste.
     Écrit BASE/libelles_lus.pl (module libelles_lus) :
         analyseur_des_libelles(A)        udpipe1, ou stanza(Version, [modele(Chemin, Sha256), ...])
         partie(N, Langue, Rang, Origine, Net, Marques, Phrases)
@@ -36,7 +37,13 @@ main :-
     current_prolog_flag(argv, [Base|_]),
     % l'analyseur d'abord : un refus (UDPipe sans accord, Stanza absent, analyses d'un autre analyseur) n'écrit rien
     analyseur_demande(Choix),
-    analyseur_courant(Choix, Analyseur),
+    stanza_hors_d18bis(HorsD18bis),
+    analyseur_courant(Choix, HorsD18bis, Analyseur),
+    (   HorsD18bis == true
+    ->  version_de_stanza_d18bis(VD18),
+        format(user_error, "EXPÉRIENCE (stanza_hors_d18bis) : la version de Stanza n'est pas exigée (D18 bis : ~w) ; ce n'est pas une base de référence~n", [VD18])
+    ;   true
+    ),
     (   anterieur(Ant) -> exiger_meme_analyseur(Ant, Analyseur), sha256_fichier(Ant, ShaAnt), Reemploi = [analyses_reemployees(ShaAnt)]
     ;   ShaAnt = null, Reemploi = []
     ),
@@ -52,7 +59,7 @@ main :-
           forall(aspect_calcule(N, R, T), format(S, "aspect(~q, ~q, ~q).~n", [N, R, T])) ),
         close(S)),
     format(user_error, "écrit ~w~n", [Sortie]),
-    ecrire_manifeste(Base, Sortie, Analyseur, ShaAnt, Comptes),
+    ecrire_manifeste(Base, Sortie, Analyseur, HorsD18bis, ShaAnt, Comptes),
     % l'empreinte du code qui a lu et de ses entrées (Iconclass, WordNet) ; l'analyseur est un paramètre, et le script de Stanza, un
     % fichier exécuté que source_file/1 ne voit pas : il est déclaré (socle/empreinte_code.pl)
     nom_de_l_analyseur(Analyseur, Nom),
@@ -62,15 +69,16 @@ main :-
 anterieur(F) :- getenv('OEDIPAMAAS_LIBELLES_ANALYSES', F), F \== ''.
 
 % le manifeste de la lecture des libellés, écrit sous un nom temporaire puis renommé (jamais à travers un lien)
-ecrire_manifeste(Base, Produit, Analyseur, ShaAnt, Comptes) :-
+ecrire_manifeste(Base, Produit, Analyseur, HorsD18bis, ShaAnt, Comptes) :-
     analyseur_en_dict(Analyseur, A),
     sha256_fichier(Produit, Sha),
     atom_concat(Base, '/manifeste-libelles.json', F),
     current_prolog_flag(pid, Pid), format(atom(Tmp), "~w.~w.tmp", [F, Pid]),
     pairs_keys_values(PC, [en, fr], Comptes), dict_pairs(C, _, PC),
+    M0 = _{produit: 'libelles_lus.pl', produit_sha256: Sha, analyseur: A, analyses_reemployees_de: ShaAnt, comptes: C},
+    (   HorsD18bis == true -> put_dict(stanza_hors_d18bis, M0, true, M) ; M = M0 ),
     setup_call_cleanup(open(Tmp, write, S, [encoding(utf8)]),
-        ( json_write_dict(S, _{produit: 'libelles_lus.pl', produit_sha256: Sha, analyseur: A, analyses_reemployees_de: ShaAnt,
-                               comptes: C}, [width(100)]), nl(S) ),
+        ( json_write_dict(S, M, [width(100)]), nl(S) ),
         close(S)),
     rename_file(Tmp, F).
 
