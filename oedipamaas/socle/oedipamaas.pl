@@ -1663,13 +1663,24 @@ omis_en_dict(Acc, _{codes_omis_par_usage: Somme}) :-
     findall(A-N, ( member(A, Tous), memberchk(A-N, Acc) ), Ps),
     dict_pairs(Somme, omis, Ps).
 
-% le sha256 des octets du fichier, lu par blocs (la sortie d'un lot ne tient pas en mémoire) ; le même que celui du texte relu en UTF-8
-% le fichier est haché par la bibliothèque (crypto_file_hash/3), qui le lit elle aussi par blocs, en listes de codes sur la pile
-% (read_pending_codes, code étranger). Cette allocation ne déclenche pas le ramasse-miettes et lève directement resource_error si la
-% pile est encombrée des déchets du lot : ils sont donc ramassés avant (docs/MEMOIRE_COMMANDE.md, § 5)
+% le sha256 des octets du fichier, lu par blocs (la sortie d'un lot ne tient pas en mémoire) ; le même que celui de crypto_file_hash/3.
+% crypto_file_hash/3 n'est pas employé : il lit le fichier en Prolog, en listes de codes sur la pile, et l'épuise dès qu'une part de la
+% limite est occupée par des données vivantes. Ici chaque bloc de 64 Kio est lu en chaîne (un octet par caractère) et la boucle est
+% terminale. La lecture alloue dans du code étranger, qui peut lever resource_error sans que les déchets aient été ramassés : ceux du
+% lot le sont donc avant. Les blocs déjà hachés restent sur la pile jusqu'au ramassage automatique, qui ne passe pas toujours à temps
+% quand le fichier dépasse la place libre et que de grandes données sont vivantes (docs/MEMOIRE_COMMANDE.md, § 5, limites)
 sha256_du_fichier(Fichier, H) :-
     garbage_collect,
-    crypto_file_hash(Fichier, H, [algorithm(sha256), encoding(octet)]).
+    crypto_context_new(C0, [algorithm(sha256), encoding(octet)]),
+    setup_call_cleanup(open(Fichier, read, In, [type(binary)]), hacher_blocs(In, C0, C), close(In)),
+    crypto_context_hash(C, H).
+
+hacher_blocs(In, C0, C) :-
+    read_string(In, 65536, Bloc),
+    (   Bloc == "" -> C = C0
+    ;   crypto_data_context(Bloc, C0, C1),
+        hacher_blocs(In, C1, C)
+    ).
 
 % les agrégats d'une phase sur les valeurs des documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
 agregat_phase(Vs0, Agg) :-

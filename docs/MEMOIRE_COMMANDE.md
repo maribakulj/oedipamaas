@@ -34,10 +34,10 @@ de 17 780 cadres) n'a pas été reproduit isolément.
    `resource_error` est capturée : toute autre exception suit son chemin d'avant. La ligne de remplacement ne garde pas
    `declarations` (ni `historique` en mode baseline), à la différence du chemin `sortie_non_conforme` : elle reste conforme,
    mais la déclaration d'un titre est perdue pour ce document.
-3. **Hachage en C.** `sha256_du_fichier/2` appelle `crypto_file_hash/3` : la mémoire ne dépend plus de la taille de la sortie.
-   L'empreinte est la même (les octets du fichier).
-   (Précision du 28/12, § 5 : le condensat est calculé en C, mais `crypto_file_hash/3` lit le fichier en Prolog, par blocs
-   de codes sur la pile ; des déchets encore sur la pile peuvent donc faire échouer le hachage.)
+3. **Hachage par la bibliothèque** (remplacé le 28/12, § 5). `sha256_du_fichier/2` appelait `crypto_file_hash/3`. Ce texte
+   disait « hachage en C », avec une mémoire indépendante de la taille de la sortie : c'était inexact. La bibliothèque calcule le
+   condensat en C, mais lit le fichier en Prolog, en listes de codes sur la pile (`update_hash/3`, la même boucle que l'ancien
+   hachage de la commande).
 
 Tests : `tests/plunit/test_memoire_commande.pl` (4 tests, sans base ni K ; le test de la ligne trop grande échoue sans la
 correction). Aucune ligne des références du flux ne change hors de `versions.base` (`tests/donnees_flux/LISEZMOI.md`,
@@ -73,7 +73,9 @@ après `garbage_collect/0`) ; avant le hachage du manifeste, il ne reste que 1,5
 
 Les déchets du calcul d'un gros document ne sont pas ramassés avant des étapes qui allouent beaucoup, en partie dans du code
 étranger (lecture de flux pour la relecture JSON et pour le hachage) : cette allocation ne déclenche pas le ramasse-miettes et
-lève directement `resource_error`. Cas minimal (sans donnée) : sous `--stack-limit=200m`, avec 120 Mo de déchets
+lève directement `resource_error`. De plus, `crypto_file_hash/3` ne lit pas le fichier en C : il le lit en listes de codes sur
+la pile, et l'épuise même sans déchets dès que 30 % de la limite est occupée par des données vivantes (tableau ci-dessous, fichier de 16 Mio).
+Cas minimal (sans donnée) : sous `--stack-limit=200m`, avec 120 Mo de déchets
 (`numlist(1, 5000000, L), length(L, _)`), `crypto_file_hash/3` sur un fichier de 100 Mo lève `resource_error(stack)` ; précédé de
 `garbage_collect/0`, il réussit.
 
@@ -83,7 +85,28 @@ lève directement `resource_error`. Cas minimal (sans donnée) : sous `--stack-l
 en lot parallèle) et au début de `sha256_du_fichier/2`. Ni la ligne, ni le manifeste, ni l'ordre ne changent. La garde
 `ligne_trop_grande/5` reste.
 
+`sha256_du_fichier/2` n'appelle plus `crypto_file_hash/3` : après le ramassage, il lit le fichier par blocs de 64 Kio en chaînes
+(`read_string/3`) et met à jour un contexte (`crypto_context_new/2`, `crypto_data_context/3`, `crypto_context_hash/2` ; sha256,
+octets), en boucle terminale. Les condensats sont ceux de `crypto_file_hash/3` (contrôlés sur des octets quelconques, de 0 à
+1 048 579 octets, autour des multiples du bloc). Le ramassage initial reste nécessaire : sans lui, sous 128 Mio, la boucle
+épuise la pile sur un fichier de 64 Mio derrière 60 % de déchets.
+
+Sonde (limite de pile 128 Mio, fichier de 16 Mio, part de la limite occupée par des données vivantes pendant tout l'appel) :
+
+| vivant | 0 % | 20 % | 30 % | 50 % | 70 % | 85 % |
+|---|---|---|---|---|---|---|
+| `crypto_file_hash/3` | réussi | réussi | épuisée | épuisée | épuisée | épuisée |
+| `sha256_du_fichier/2` | réussi | réussi | réussi | réussi | réussi | épuisée |
+
+Le tableau ne vaut que pour un fichier qui tient dans la place libre : voir les limites.
+
 ### Mesures après correction (SWI-Prolog 11.0.3, 4 cœurs)
+
+Les coûts et les durées de lot ci-dessous ont été mesurés avec les deux ramassages, avant le remplacement du hachage. Sur un
+fichier de 107 Mo, le hachage seul prend 1,12 à 1,22 s par blocs, contre 1,34 à 1,51 s par `crypto_file_hash/3` (trois mesures).
+Après le remplacement, les sorties des deux lots de la CI restent identiques hors durées et `versions.regles` (l'empreinte des
+sources, qui couvre la commande), et le document du constat passe en série et en parallèle (code 0 ; un rejeu chacun, sur la base
+d'avant le remplacement, avec `OEDIPAMAAS_INDEX_PERIME=accepter`).
 
 - **Le document du constat** : série et parallèle (3 fils, délai de 30 s), deux rejeux chacun : code 0, ligne de
   106 859 012 octets écrite, aucune erreur. Hors `versions` et durées, les quatre lignes sont identiques à celle que la série
@@ -108,4 +131,10 @@ en lot parallèle) et au début de `sha256_du_fichier/2`. Ni la ligne, ni le man
 - Le ramassage rend la place des déchets, il n'en crée pas : une ligne dont les données vivantes ne tiennent pas reste une
   `erreur_interne`.
 - Le ramassage de `valider_ligne_/4` parcourt les données vivantes à chaque ligne : son coût croît avec elles.
+- **Hachage d'un fichier plus grand que la place libre.** Les blocs déjà hachés restent sur la pile jusqu'au ramassage
+  automatique, qui ne passe pas toujours à temps. Sous 128 Mio : un fichier de 32 Mio échoue à 70 % de vivant, de 64 Mio à
+  50 %, de 128 Mio ou 1 Gio à 30 %. Aucun cas mesuré où `crypto_file_hash/3` réussit et la boucle par blocs échoue ; sans
+  données vivantes importantes, un fichier de 1 Gio passe. Au diagnostic, il restait 1,5 Mo de vivant avant le hachage. Un
+  ramassage périodique dans la boucle (tous les 16 Mio lus, comme `k/flux.pl`) a tenu dans tous ces cas jusqu'à 70 % : mesuré,
+  non appliqué (hors de la spécification).
 - La réduction de la taille des preuves écrites (§ 4) reste le remède de fond.
