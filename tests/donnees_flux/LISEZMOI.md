@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet, puis sa clôture hyperonymique** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -404,7 +404,63 @@ avant toute production depuis l'arbre de référence). Tous les écarts y entren
 
 **Limite de la clôture.** Les synsets ajoutés n'ont que leur mot de tête : ni hyperonymes, ni `lexfile`. 50 d'entre eux descendent de
 `person.n.01` dans WordNet 3.0 et 379 n'ont pas de ligne dans `dict/data.noun` : dans la base de la CI, le test « nom de personne »
-ne les voit pas comme des personnes. La base de la CI ne vaut pas la base intégrale sur ce point.
+ne les voit pas comme des personnes. La base de la CI ne vaut pas la base intégrale sur ce point. (Limite de cet état, à
+`8ab3ed46` ; levée à la douzième étape.)
+
+**Provenance, douzième étape : la clôture hyperonymique** (PR 132 ; `docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, § 12.1,
+précision du 28/12). Chaque synset ajouté à l'onzième étape apporte sa chaîne d'hyperonymes (`wn_hyp.pl` seul) jusqu'aux
+racines, avec le mot 1 de chaque synset de la chaîne : `wn_s.pl` gagne 470 lignes (1 034 depuis la dixième étape), `wn_hyp.pl`
+1 049, sans ligne retirée ni modifiée. `outils/ci/controler_cloture.pl` contrôle la chaîne : mot de tête de chaque synset, et
+chaîne nominale arrêtée seulement sur une instance ou sur un bout déclaré au manifeste (la racine `entity` et les instances,
+lues dans les sources). Les 50 synsets de personnes parmi les 564 sont reconnus comme tels, et `jugement_personne/3` en
+français donne sur les 1 426 lemmes de l'extrait de WOLF les mêmes réponses qu'avec WordNet entier.
+
+**Extrait.** DBnary intégral présent (empreintes du manifeste vérifiées) ; l'AAT intégral ne l'est pas, son extrait committé a
+été donné en entrée et son empreinte de source dans le manifeste reste celle de l'archive intégrale. Le script non modifié
+redonne ainsi tous les extraits octet pour octet.
+
+**Production.** L'arbre de la onzième étape (`74135a97…`) reproduit d'abord, avec sa base, les sept références de `8ab3ed46`
+**octet pour octet** ; augmenté de `provenance_lot_cloture_hyp/lot.diff`, il donne `f8d0a632…`
+(`arbre_apres_lot_cloture_hyp.json`). L'arbre `0b6067c6…` vient du paquet git archivé avec les pièces du projet
+(`campagne_b_rp/ref_flux_2712/arbre_0b6067c6.bundle`). `requetes_index.pl` passe de `3fb45a0b…` à `f30a6529…`, identique à
+celui de la base construite depuis la tête. Classes : `provenance_lot_cloture_hyp/CLASSES_LOT_CLOTURE_HYP.md` (sha256
+`994ed7b9…`, figées après la sortie observée sur la tête et avant la production depuis l'arbre de référence).
+
+Lignes changées, par rapport à la référence de `7c108d5b` (dixième étape) :
+
+| fichier | ce qui change | cause |
+|---|---|---|
+| les trois sorties (17 lignes) et les deux manifestes | `versions.base` | 27 lignes de l'index (ci-dessous) |
+| `descriptions_ci`, ligne 3 (`en-03`) ; manifeste | `46E223` retiré (45 -> 44) ; `codes.conditionnel` 490 -> 489 | `parcel` sans `packet` (onzième étape, inchangé) |
+| `descriptions_ci`, ligne 2 (`en-02`) | `11P342`, `11P3612` : `coordination_non_resolue` et `non_couvert('etc.')` remplacées par `non_couvert(assembly)`, et la recopie dans `raisons_non_etablissement` | `assembly`, mot de tête d'un hyperonyme de `chamber` |
+| les deux récapitulatifs | rien | |
+
+**Index** (par rapport à `8ab3ed46`, 24 lignes ; chacune reproduite par l'ajout d'UNE chaîne à l'extrait de `8ab3ed46`) :
+
+| chaîne ajoutée (synset de départ) : mots apportés | lignes de l'index |
+|---|---|
+| `chamber` : assembly | `11P342` en, `11P3612` en |
+| `person` (105217688) : body, human body | `31A22`, `31A27`, `31A271` en |
+| `corner kick` : motion, stroke, kick… | `31A273` en et fr |
+| `sight` : sense… | `31A3` en |
+| `deference` : manner… | `46A8` en |
+| `house` (108224580) : community | `46A821` en |
+| `capacity` : industry… | `47D8` en |
+| `plane` : hand tool, edge tool… | `47D8(PLANE)` en et fr |
+| `objet d'art` : art, work of art | `48A7` en et fr |
+| `abstraction` : art, graphic art, painting | `48C5`, `48C51` en |
+| `part` (105256358) : line | `49D32` en et fr, `49D321` fr |
+| `element` (113877408) : line, straight line | `49D321` en |
+| `surgery` : medical science… | `49G` en |
+| `none` : hour… | `92D2`, `92D22` en |
+
+Depuis la dixième étape s'y ajoutent `46E223` en et fr et `23U2` en et fr (onzième étape) ; `47D8(PLANE)` en, rendue
+`partielle` à la onzième, revient à son texte d'avant.
+
+**Mesure** (comparaison de l'index de la CI à celui de la base intégrale lue par UDPipe, `base_ref_2712b`, numéros de variables
+ignorés) : 1 164 lignes sur 1 414 identiques avant, 1 175 après. **Défavorables, gardées** : `46E223` (intégrale `compilee`,
+CI `partielle`) et `48C51` en (intégrale `compilee`, CI `partielle`, `non_couvert(painting)`). Le WordNet de la CI reste
+partiel : les mots des chaînes sont les seuls mots de tête.
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
