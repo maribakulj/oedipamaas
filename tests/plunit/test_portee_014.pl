@@ -20,7 +20,17 @@
     (le nom hors du conjoint) ; « formerly », « likely » (amod et non advmod) ; « , perhaps Saint Michael » en anglais
     (appos, et non conjoint) ; « , not Saint Michael » en anglais (not en cc, limite déclarée 0.13) ; « Cette figure
     ..., pas saint Michel » (advcl) ; « pas saint Antoine », « pas sainte Catherine » et « pas du tout » quand la
-    négation est portée par un amod et non par le nom rattaché.  */
+    négation est portée par un amod et non par le nom rattaché.
+
+    0.15 (même paragraphe). La règle (3) « vaut pour tout groupe de désignation, attribut ou non (« Le tableau
+    représente saint Georges, pas saint Michel » : aucune coréférence entre Georges et Michel, Michel non_affirme) ».
+    (4) « Un groupe dont un conjoint est introduit par un mot de la classe alternative_cc (« saint Georges ou peut-être
+    saint Michel », « Saint George or Saint Michael ») ne pose aucune identité : aucune coréférence pour aucun de ses
+    membres. » « Les règles ne valent que sous l'option. » Arbres : donnees_portee/arbres_015.pl.
+    Les limites déclarées en 0.15 (négation en advcl, modal dans une apposition, phrase sans copule, « not » en cc) n'ont
+    aucun test qui les fige. Sans objet en 0.15 (arbre hors de la construction) : « sainte Marguerite ou peut-être
+    sainte Catherine » (Marguerite amod de Catherine) ; « but never Saint George » et les appositions rattachées au
+    verbe et non à un jeton du groupe.  */
 :- use_module(aide_portee).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -34,12 +44,13 @@
 % posés au début de chaque unité et retirés à la fin.
 :- dynamic cas_014/4.
 :- prolog_load_context(directory, D),
-   atomic_list_concat([D, '/donnees_portee/arbres_014.pl'], F),
-   setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
-                      ( repeat, read_term(S, T, []),
-                        ( T == end_of_file -> !
-                        ; T = cas(I, La, Tx, Ps), assertz(cas_014(I, La, Tx, Ps)), fail ) ),
-                      close(S)).
+   forall(member(Nf, ['/donnees_portee/arbres_014.pl', '/donnees_portee/arbres_015.pl']),
+          ( atomic_list_concat([D, Nf], F),
+            setup_call_cleanup(open(F, read, S, [encoding(utf8)]),
+                               ( repeat, read_term(S, T, []),
+                                 ( T == end_of_file -> !
+                                 ; T = cas(I, La, Tx, Ps), assertz(cas_014(I, La, Tx, Ps)), fail ) ),
+                               close(S)) )).
 
 installer :- preparer_mini_k(A), assertz(k_avant(A)),
     forall(cas_014(I, La, T, Ps), assertz(aide_portee:cas_de_portee(I, La, T, Ps))).
@@ -240,6 +251,13 @@ nie_sans_sujet(n_disloque_fr,   'Georges', ['Michel']).
 nie_sans_sujet(n_it_en,         'George',  ['Michael']).
 nie_sans_sujet(n_tableau_fr,    'Georges', ['Michel']).      % non attribut : « représente ... , pas ... »
 
+% 0.15 : « tout groupe de désignation, attribut ou non »
+nie_sans_sujet(q_r_tab2_fr,     'Antoine',  ['Georges']).    % montre ... , pas ... (acl)
+nie_sans_sujet(q_r_tab3_fr,     'Georges',  ['Michel']).     % montre ... , jamais ... (acl sur le nom)
+nie_sans_sujet(q_e2,            'George',   ['Michael']).    % shows ... , never ... (appos)
+nie_sans_sujet(q_e3,            'George',   ['Michael']).    % represents
+nie_sans_sujet(q_e4,            'Margaret', ['Catherine']).
+
 % limite : avec une particule de focalisation, ce n'est pas un membre nié
 focalise(f_seulement_fr,  ['Michel']).
 focalise(f_seulement2_fr, ['Michel']).
@@ -275,6 +293,68 @@ test(hors_option_inchange, [forall(cas_nie(Id, _, N2s))]) :-
     lire(sans, Id, F0), lire(oeuvre, Id, Fs), es_mots(Fs, Id, N2s, E2), inchanges(F0, Fs, Id, E2).
 
 :- end_tests(portee014_3_membre_nie).
+
+% témoin de la règle (3) hors attribut : sans négation, les deux membres restent affirmés
+representes(q_r_tab_et_fr, 'Georges', 'Michel').
+representes(q_r_tab_et_en, 'George',  'Michael').
+
+:- begin_tests(portee015_3_non_attribut, [setup(installer), cleanup(ranger)]).
+test(temoin_sans_negation_affirmes, [forall(( representes(Id, N1, N2), option_i(O) ))]) :-
+    lire(O, Id, Fs), es_mots(Fs, Id, [N1], E1), es_mots(Fs, Id, [N2], E2),
+    affirmes(Fs, Id-O, E1), affirmes(Fs, Id-O, E2).
+:- end_tests(portee015_3_non_attribut).
+
+% =====================================================================================================================
+% (4) Le groupe disjonctif
+% =====================================================================================================================
+
+% disjonctif(Id, Sujet, Nom1, Nom2) : aucune identité
+disjonctif(q_o_fr,     personnage, 'Georges',  'Michel').       % exemple de la spécification
+disjonctif(q_o_en,     figure,     'George',   'Michael').      % exemple de la spécification
+disjonctif(q_o_nu_fr,  personnage, 'Georges',  'Michel').
+disjonctif(q_o_per_en, figure,     'George',   'Michael').
+disjonctif(q_o2_fr,    homme,      'Antoine',  'Georges').
+disjonctif(q_o2_en,    man,        'Anthony',  'George').
+disjonctif(q_o3_en,    woman,      'Margaret', 'Catherine').
+disjonctif(q_o4_fr,    personnage, 'Georges',  'Michel').       % avec virgule
+disjonctif(q_o4_en,    figure,     'George',   'Michael').
+% limite : le groupe n'est pas attribut
+disjonctif(q_o_tab_fr, aucun,      'Georges',  'Michel').
+disjonctif(q_o_tab_en, aucun,      'George',   'Michael').
+
+% témoins : la coréférence vers le premier existe (seul ; puis « et peut-être », règle (2), à côté de « ou peut-être » ;
+% puis « ou » hors du groupe, qui n'introduit aucun conjoint du groupe)
+temoin4(q_o_seul_fr, personnage, 'Georges').
+temoin4(q_o_seul_en, figure,     'George').
+temoin4(q_o_et_fr,   personnage, 'Georges').
+temoin4(q_o_et_en,   figure,     'George').
+temoin4(q_o_arme_fr, personnage, 'Georges').
+temoin4(q_o_arme_en, figure,     'George').
+
+% le conjoint disjoint qui porte un adverbe modal reste soumis à la règle (2)
+disjonctif_modal(q_o_fr, 'Michel').
+disjonctif_modal(q_o_per_en, 'Michael').
+disjonctif_modal(q_o2_en, 'George').
+
+:- begin_tests(portee015_4_disjonction, [setup(installer), cleanup(ranger)]).
+
+test(aucune_coreference, [forall(( disjonctif(Id, S, N1, N2), option_i(O) ))]) :-
+    lire(O, Id, Fs), es_sujet(Fs, Id, S, Ss), es_mots(Fs, Id, [N1], E1), es_mots(Fs, Id, [N2], E2),
+    sans_lien(Fs, Id-O-sujet_premier, Ss, E1), sans_lien(Fs, Id-O-sujet_second, Ss, E2),
+    sans_lien(Fs, Id-O-entre, E1, E2).
+
+test(temoin_coreference, [forall(( temoin4(Id, S, N1), option_i(O) ))]) :-
+    lire(O, Id, Fs), es_sujet(Fs, Id, S, Ss), es_mots(Fs, Id, [N1], E1),
+    affirmes(Fs, Id-O, E1), avec_lien(Fs, Id-O, Ss, E1).
+
+test(disjoint_modal_non_affirme, [forall(( disjonctif_modal(Id, N2), option_i(O) ))]) :-
+    lire(O, Id, Fs), es_mots(Fs, Id, [N2], E2), non_affirmes_pos(Fs, Id-O, E2).
+
+test(hors_option_inchange, [forall(disjonctif(Id, _, N1, N2))]) :-
+    lire(sans, Id, F0), lire(oeuvre, Id, Fs), es_mots(Fs, Id, [N1, N2], Es), inchanges(F0, Fs, Id, Es),
+    paires_coref(F0, P0), paires_coref(Fs, P), verifie(Id-coref, P == P0).
+
+:- end_tests(portee015_4_disjonction).
 
 % =====================================================================================================================
 % Le générateur (analyses faites à la main, dans la forme d'UDPipe), graine fixée et graine variable
@@ -490,6 +570,81 @@ verifier_n(C) :-
                  affirmes(Fs, C-T-O-premier, E1),
                  ( Ss == [] -> true ; affirmes(Fs, C-T-O-sujet, Ss), avec_lien(Fs, C-T-O-premier, Ss, E1) ) ) )).
 
+% -- (4) disjonction : les arbres de (2), avec « ou » / « or » ; témoin : « et » / « and » avec adverbe modal -------
+
+tirer_o(o(K, m(La, Su, Adv, Fo, Attache, Tete, Virgule, S1, S2))) :-
+    tirer_m(m(La, Su, Adv0, Fo, Attache, Tete, Virgule, S1, S2)),
+    random_member(K, [ou, ou, et]),
+    ( K == et, Adv0 == aucun -> adverbe_modal(La, L), random_member(Adv, L) ; Adv = Adv0 ).
+
+conjonction(ou, fr, ou).
+conjonction(ou, en, or).
+phrase_o(o(K, M), Ws) :-
+    M = m(La, _, _, _, _, _, _, _, _), phrase_m(M, Ws0),
+    ( K == et -> Ws = Ws0
+    ; conjonction(K, La, F), maplist(remplacer_cc(F), Ws0, Ws) ).
+remplacer_cc(F, w(_, _, 'CCONJ', Tr, H, R), w(F, F, 'CCONJ', Tr, H, R)) :- !.
+remplacer_cc(_, W, W).
+
+verifier_o(C) :-
+    C = o(K, m(La, Su, Adv, _, _, _, _, _-N1, _-N2)),
+    phrase_o(C, Ws), texte_de(Ws, T),
+    forall(option_i(O),
+           ( options_de_nom(O, Os), lire_w(Os, La, Ws, T, Fs),
+             es_de(Fs, T, N1, E1), es_de(Fs, T, N2, E2),
+             ( Su = nom(_, S) -> es_de(Fs, T, S, Ss), verifie(C-sujet, Ss \== []) ; Ss = [] ),
+             verifie(C-groupes, ( E1 \== [], E2 \== [] )),
+             (   Adv == aucun -> true ; non_affirmes_pos(Fs, C-T-O-second, E2) ),
+             (   K == ou
+             ->  sans_lien(Fs, C-T-O-sujet_premier, Ss, E1), sans_lien(Fs, C-T-O-sujet_second, Ss, E2),
+                 sans_lien(Fs, C-T-O-entre, E1, E2)
+             ;   affirmes(Fs, C-T-O-premier, E1),
+                 ( Ss == [] -> true ; avec_lien(Fs, C-T-O-temoin, Ss, E1) ) ) )).
+
+% -- (3) hors attribut : « Le tableau représente saint Georges, pas saint Michel » ----------------------------------
+
+% Neg : aucun (témoin) ou un mot de négation ; Focal seulement avec une négation
+tirer_r(r(La, Neg, Rel, Attache, Focal, S1, S2)) :-
+    random_member(La, [fr, en]),
+    ( random_between(1, 4, 1) -> Neg = aucun ; negateur(La, Neg) ),
+    ( La == fr -> random_member(Rel, [acl, appos, conj]) ; random_member(Rel, [appos, conj]) ),
+    random_member(Attache, [p1, n1]),
+    particule(La, Pa),
+    ( Neg == aucun -> Focal = non ; random_member(Focal, [non, non, non, oui(Pa)]) ),
+    paire(La, T1, N1, T2, N2), S1 = T1-N1, S2 = T2-N2.
+
+verbe(fr, [j(det, 'Le', le, 'DET', [], s, det), j(s, tableau, tableau, 'NOUN', [], v, nsubj),
+           j(v, 'représente', 'représenter', 'VERB', [], racine, root)], 'flat:name', et).
+verbe(en, [j(det, 'The', the, 'DET', [], s, det), j(s, painting, painting, 'NOUN', [], v, nsubj),
+           j(v, shows, show, 'VERB', [], racine, root)], flat, and).
+
+phrase_r(r(La, Neg, Rel, Attache, Focal, T1-N1, T2-N2), Ws) :-
+    verbe(La, Debut, Flat, Et),
+    ( Neg == aucun -> Ng = []
+    ; ( Neg == not -> Cat = 'PART' ; Cat = 'ADV' ), Ng = [j(neg, Neg, Neg, Cat, [], p2, advmod)] ),
+    ( Focal = oui(Pa) -> Foc = [j(foc, Pa, Pa, 'ADV', [], p2, advmod)] ; Foc = [] ),
+    ( Rel == conj -> Cc = [j(cc, Et, Et, 'CCONJ', [], p2, cc)] ; Cc = [] ),
+    ( Rel == acl
+    -> G2 = [j(p2, T2, T2, 'VERB', [], Attache, acl), j(n2, N2, N2, 'PROPN', [], p2, xcomp)]
+    ;  G2 = [j(p2, T2, T2, 'PROPN', [], Attache, Rel), j(n2, N2, N2, 'PROPN', [], p2, Flat)] ),
+    append([Debut, [j(p1, T1, T1, 'PROPN', [], v, obj), j(n1, N1, N1, 'PROPN', [], p1, Flat),
+                    j(vg, ',', ',', 'PUNCT', [], p2, punct)], Cc, Ng, Foc, G2,
+            [j(pt, '.', '.', 'PUNCT', [], v, punct)]], Js),
+    numeroter(Js, Ws).
+
+verifier_r(C) :-
+    C = r(La, Neg, _, _, Focal, _-N1, _-N2),
+    phrase_r(C, Ws), texte_de(Ws, T),
+    lire_w([], La, Ws, T, F0),
+    forall(option_i(O),
+           ( options_de_nom(O, Os), lire_w(Os, La, Ws, T, Fs),
+             es_de(Fs, T, N1, E1), es_de(Fs, T, N2, E2),
+             verifie(C-groupes, ( E1 \== [], E2 \== [] )),
+             (   Neg == aucun -> affirmes(Fs, C-T-O-premier, E1), affirmes(Fs, C-T-O-second, E2)
+             ;   Focal \== non -> inchanges(F0, Fs, C-T-O-focalise, E2)
+             ;   non_affirmes(F0, Fs, C-T-O-nie, E2), affirmes(Fs, C-T-O-premier, E1),
+                 sans_lien(Fs, C-T-O-entre, E1, E2) ) )).
+
 :- begin_tests(portee014_generateur, [setup(installer), cleanup(ranger)]).
 
 graine(fixee, G) :- graine_fixee(G).
@@ -504,6 +659,20 @@ test(conjoint_modal, [forall(graine(Nom, G))]) :-
 test(membre_nie, [forall(graine(Nom, G))]) :-
     format(user_error, "générateur 0.14, membre nié : graine ~w = ~w~n", [Nom, G]),
     set_random(seed(G)), forall(between(1, 200, _), ( tirer_n(C), verifier_n(C) )).
+test(disjonction, [forall(graine(Nom, G))]) :-
+    format(user_error, "générateur 0.15, disjonction : graine ~w = ~w~n", [Nom, G]),
+    set_random(seed(G)), forall(between(1, 200, _), ( tirer_o(C), verifier_o(C) )).
+test(membre_nie_non_attribut, [forall(graine(Nom, G))]) :-
+    format(user_error, "générateur 0.15, membre nié hors attribut : graine ~w = ~w~n", [Nom, G]),
+    set_random(seed(G)), forall(between(1, 200, _), ( tirer_r(C), verifier_r(C) )).
+test(tirages_015_non_vides, [forall(graine(_, G))]) :-
+    set_random(seed(G)),
+    findall(La-K-A, ( between(1, 200, _), tirer_o(o(K, m(La, _, A0, _, _, _, _, _, _))),
+                      ( A0 == aucun -> A = sans ; A = avec ) ), O0), sort(O0, Os),
+    assertion(Os == [en-et-avec, en-ou-avec, en-ou-sans, fr-et-avec, fr-ou-avec, fr-ou-sans]),
+    findall(La2-N-F, ( between(1, 200, _), tirer_r(r(La2, N0, _, _, F0, _, _)),
+                       ( N0 == aucun -> N = sans ; N = avec ), ( F0 == non -> F = non ; F = oui ) ), R0), sort(R0, Rs),
+    assertion(Rs == [en-avec-non, en-avec-oui, en-sans-non, fr-avec-non, fr-avec-oui, fr-sans-non]).
 test(tirages_non_vides, [forall(graine(_, G))]) :-
     set_random(seed(G)),
     findall(La-M, ( between(1, 200, _), tirer_h(h(La, _, M, _, _, _, _, _, _, _)) ), H0), sort(H0, H),
