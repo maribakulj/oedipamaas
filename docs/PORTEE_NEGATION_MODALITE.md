@@ -177,7 +177,9 @@ suivra, comme à l'étape A.
   `alternative_cc` (« saint Georges ou peut-être saint Michel », « Saint George or Saint Michael ») ne pose aucune
   identité : aucune coréférence pour aucun de ses membres (0.15). Les règles ne valent que sous l'option. Limites
   déclarées : une négation rattachée en `advcl` (« Cette figure…, pas saint Michel »), un modal dans une apposition
-  (« , perhaps Saint Michael »), « Saint Georges, pas saint Michel » sans copule et « not Saint Michael » analysé en `cc`, une disjonction entre prédicats (« ou est saint Michel », « or it is Saint Michael ») et « et non saint Michel ».
+  (« , perhaps Saint Michael »), « Saint Georges, pas saint Michel » sans copule et « not Saint Michael » analysé en `cc`, une disjonction entre prédicats (« ou est saint Michel », « or it is Saint Michael ») et « et non saint Michel » ; « plus », membre de `negation_adv`, est lu comme négation dans un comparatif (« plus martyr que
+  soldat ») ; un membre nié rattaché en `obl` (« jamais saint Michel ») reste affirmé, comme sur main ; la règle (4)
+  retire aussi la coréférence interne d'un membre (« le roi David ou Salomon »), perte acceptée par prudence.
   Un conjoint qui porte lui-même un mot de négation de I-b (« but not Saint Michael either ») est nié comme le groupe,
   même s'il est introduit par un mot de `correction`. La coréférence ne vise jamais
   qu'un seul groupe. Elle n'est pas émise si le sujet est pluriel ou coordonné, ni si plusieurs groupes affirmés sont
