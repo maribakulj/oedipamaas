@@ -64,6 +64,7 @@
    "amorces_anglaises": 328,
    "amorces_wolf": 433,
    "cles_de_k": 530,
+   "mots_de_tete_hors_fermeture": 564,
    "sens_ouverts_nominaux": 367,
    "synsets": 1359,
    "synsets_de_k": 106
@@ -272,8 +273,8 @@
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "wordnet/prolog/wn_s.pl": {
-   "octets": 101126,
-   "sha256": "abacaac7d3de0af2ad5a1b9479eb85aa34c686e407219fe69e7b320c62fbf701"
+   "octets": 119331,
+   "sha256": "1e944a79279a00400aa2e00f9b55bcdba6667885e3dad822cd158a452502ff99"
   },
   "wordnet/prolog/wn_sim.pl": {
    "octets": 260,
@@ -286,8 +287,8 @@
   "dbnary/fr_dbnary_ontolex.ttl.bz2": "c2ff296ec2445a00bbbf75cc74803f6a9946c45ed00f82964d9957d77bcc9ef6"
  },
  "licences": "voir LICENCES.md de chaque dossier",
- "octets_total": 1542379,
- "script": "extraire_donnees_ci 1",
+ "octets_total": 1560584,
+ "script": "extraire_donnees_ci 2",
  "sources": {
   "WordNet-3.0/LICENSE": {
    "octets": 1625,

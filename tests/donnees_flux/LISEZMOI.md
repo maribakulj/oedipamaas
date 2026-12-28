@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -355,6 +355,56 @@ référence, jamais copiée d'une sortie de la tête ; aucun test ni la projecti
 dans l'ordre sur `6dd1c4fb…`, puis le harnais, posé sur l'extraction) ; arbre résultant `9beca166cf6d9f6a337ac0c6be4515fec113db39`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_pr132.json`).
+
+**Provenance, onzième étape : la clôture des extraits pour WOLF et WordNet** (PR 132 ;
+`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, § 12.1). Ce sont les DONNÉES de la CI qui changent, pas le code. L'extrait de WOLF
+gardait 564 synsets nominaux (sur 1 223) dont `wn_s.pl` n'avait pas le mot de tête : la désignation relationnelle levait
+`existence_error(mot_de_tete_wordnet, _)` sur « Une image de Dieu. ». `outils/ci/extraire_donnees_ci.py` ajoute désormais, dans
+`wn_s.pl` seul, le mot 1 de ces synsets (564 lignes ajoutées, aucune retirée ni modifiée), et `outils/ci/construire_base_ci.sh`
+échoue si un synset de WOLF compilé n'a pas son mot de tête (`outils/ci/controler_cloture.pl`).
+
+**Voie choisie.** L'autre voie, retirer ces synsets de l'extrait de WOLF, ne changeait aucun code dans les sorties, mais elle
+supprimait l'inventaire des sens pour lequel l'extraction les garde (`docs/SPECIFICATION_K.md`, § 7.1 : sinon un mot paraîtrait
+moins ambigu qu'il ne l'est). L'ajout suit la procédure déclarée, au prix de la mesure défavorable ci-dessous.
+
+**Régénération de l'extrait.** Les ressources intégrales de DBnary et de l'AAT n'étaient pas sur la machine. Le script a été lancé
+avec les extraits committés à leur place : NON MODIFIÉ, il redonne ainsi tous les extraits octet pour octet, seules les quatre
+empreintes de sources de DBnary et de l'AAT différant dans le manifeste. Après la modification, seul `wn_s.pl` change. Dans
+`MANIFESTE.json`, ces quatre empreintes restent celles des sources intégrales. `--verifier` sur les sources intégrales reste à
+jouer par la campagne intégrale.
+
+**Production.** L'arbre « après » de la dixième étape (`9beca166…`, refait à l'identique) reproduit d'abord, avec sa base, les sept
+références précédentes **octet pour octet**. Il est ensuite augmenté du seul diff des données
+(`provenance_lot_cloture/lot.diff`), ce qui donne `74135a97…` (`arbre_apres_lot_cloture.json`) ; les références sont produites par
+`produire_attendu.py` dans cet arbre, avec la base de la CI construite dans cet arbre. Son `requetes_index.pl` est identique à
+celui de la base construite depuis la tête de la branche (`3fb45a0b…`, contre `7abde957…` avant).
+
+Classes d'écart (`provenance_lot_cloture/CLASSES_LOT_CLOTURE.md`, sha256 `a9cdc436…`, figées après la sortie observée sur la tête et
+avant toute production depuis l'arbre de référence). Tous les écarts y entrent :
+
+| fichier | lignes changées | ce qui change |
+|---|---|---|
+| `sortie_reference_descriptions_ci.jsonl.gz` | 10 | `versions.base` ; en plus, ligne 3 (`en-03`), le code `46E223` est retiré (45 -> 44) |
+| `sortie_reference_avec_fautes.jsonl.gz` | 6 | `versions.base` |
+| `sortie_reference_texte.jsonl.gz` | 1 | `versions.base` |
+| `manifeste_reference_descriptions_ci.json` | 2 feuilles | `versions.base` ; `codes.conditionnel` 490 -> 489 (le code retiré) |
+| `manifeste_reference_avec_fautes.json` | 1 feuille | `versions.base` |
+| les deux récapitulatifs | 0 | identiques |
+
+**Chaque écart expliqué**, par des essais qui ajoutent à l'ancien `wn_s.pl` une partie des 564 lignes :
+- `46E223` (« parcel, packet ») : la seule ligne du mot `parcel` suffit à le faire disparaître, et sans elle il reste. `parcel`
+  entre dans le WordNet de la CI sans `packet` (qui n'est le mot 1 d'aucun des synsets ajoutés) : la définition passe de
+  `compilee`, disjonction, type `classe`, à `partielle` (`divergence_des_langues`), type `scene`. Le code retiré était
+  `conditionnel`, sur l'hypothèse `sens_suppose(e_1_13,garden,parcel)`. **Mesure défavorable, gardée** : la base intégrale a pour
+  `46E223` la définition d'avant (`compilee`) ; l'écart de la CI vient de son WordNet partiel.
+- L'empreinte de l'index change aussi par `23U2` (type `classe` -> `scene`, comme dans la base intégrale ; mots `measurement` et
+  `instrument`) et `47D8(PLANE)` en anglais (`compilee` -> `partielle`, `genre_du_gabarit_incompatible` ; mots `tool` et `plane`,
+  ajoutés sans hyperonymes ; la base intégrale a `compilee`). Aucun code de ces deux notations n'est dans les sorties.
+- Les 558 autres lignes ajoutées laissent l'index identique à l'ancien, octet pour octet.
+
+**Limite de la clôture.** Les synsets ajoutés n'ont que leur mot de tête : ni hyperonymes, ni `lexfile`. 50 d'entre eux descendent de
+`person.n.01` dans WordNet 3.0 et 379 n'ont pas de ligne dans `dict/data.noun` : dans la base de la CI, le test « nom de personne »
+ne les voit pas comme des personnes. La base de la CI ne vaut pas la base intégrale sur ce point.
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
