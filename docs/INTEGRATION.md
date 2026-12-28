@@ -1,0 +1,53 @@
+# L'intégration des PR (28/12)
+
+Ce document rassemble les règles que suit le fil d'intégration. Il ne remplace ni le registre des décisions
+(`docs/REGISTRE_DECISIONS.md`, INT-20b au § XV) ni `CLAUDE.md` ; il note les consignes de travail qui en découlent.
+
+## 1. Quand une PR est fusionnée (INT-20b)
+
+Une PR est fusionnée dès que :
+- ses tests passent sur `main` à jour ;
+- la revue nécessaire est faite, sans point bloquant ;
+- les invariants et les décisions sont respectés ;
+- ses résultats et ses limites sont documentés.
+
+Elle ne reste ouverte que pour une raison explicite. L'intégration est centralisée dans un seul fil. On fusionne par
+des commits de fusion et on contrôle la CI de `main` après chacune. Les jobs bloquants de la CI sont `tests` et
+`chaine-complete-sur-extraits` ; `compat-swipl` ne l'est pas.
+
+Une modification critique (noyau, vérificateur, oracle, interpréteur de référence, certification, références) reçoit,
+en plus de la revue de code, une revue ciblée par l'auditeur sémantique.
+
+## 2. Les fichiers plunit sautés en CI (règle du 27/12, précisée le 28/12)
+
+En CI, une partie des fichiers plunit qui demandent une base intégrale sont sautés : ils sont 54 au 28/12. Leur
+liste est archivée avec chaque comparaison.
+
+**Avant chaque fusion qui touche le moteur, la compilation ou la chaîne de la base :**
+1. On joue ces 54 fichiers sur `main` et sur la branche, chacun avec sa base.
+2. Les libellés sont lus par la base Stanza en vigueur (D18 bis) et les textes par UDPipe. On ne construit plus de base
+   de référence avec `--udpipe`, qui est réservé à la base de la CI.
+3. Un échec nouveau sur la branche bloque la fusion. Les échecs déjà présents sur `main` ne bloquent pas, mais le
+   compte rendu les cite.
+4. Le compte rendu liste aussi les sauts (lignes `PLUNIT-SAUT`), et il est archivé sous `/mnt/project-files/`, avec
+   ses sommes de contrôle.
+
+Plusieurs PR prêtes peuvent être groupées en une seule exécution, à condition qu'un échec puisse ensuite être
+attribué à sa PR.
+
+**Une PR qui périme la base** (parce qu'elle change l'empreinte du code de la chaîne) se compare avec une base
+temporaire de la branche. On la reconstruit à partir des analyses Stanza archivées, ou le fil propriétaire la fournit.
+Cette base n'est pas inscrite comme référence. Après la fusion, le fil propriétaire de la base de référence la
+reconstruit et vérifie que son contenu est identique.
+
+## 3. Les bases de référence
+
+Les bases de référence sont rangées sous `/mnt/project-files/base_ref_*`, avec :
+- une recette ;
+- des sommes de contrôle ;
+- une restauration testée ;
+- une ligne au registre de conservation.
+
+Les bases antérieures restent intactes. Les bases `base_ref_2312` à `base_ref_2712b` ont lu les libellés avec UDPipe,
+à l'écart de D18 bis : les mesures faites dessus gardent leurs chiffres, avec la réserve écrite dans
+`docs/mesures/RESERVE_ANALYSEUR_LIBELLES_2712.md`.
