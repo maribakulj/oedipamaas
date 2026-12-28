@@ -1,5 +1,5 @@
 /*  Compile en requêtes (requetes_iconclass.pl) toutes les notations de la base, dans les deux langues, en parallèle.
-        swipl outils/requetes/compiler_tout.pl BASE [LIMITE] [--sans-registre]
+        swipl outils/requetes/compiler_tout.pl BASE [LIMITE] [--sans-registre] [--coordination-classes]
     Écrit BASE/requetes_index.pl : requete_compilee(N, Langue, Type, Suff, Nec, Statut, Raisons, Famille)
     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
     d'erreur, puis (F-28, R7 ; docs/RENFORCEMENT_SUFFISANTE.md) les comptes de « compilee » en deux parts, par langue : les
@@ -38,7 +38,9 @@
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
-    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
+    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md) : OPTION --coordination-classes, DÉSACTIVÉE PAR DÉFAUT
+    (socle/coordination_classes.pl ; BASE/definitions_index.pl doit avoir été construit avec le même réglage ; requetes_index.code.empreinte
+    porte alors le paramètre coordination_classes). Avec elle seulement : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
     renforcée (note renforcee(coordination_de_classe)) et les raisons de la coordination, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
 
     F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et la coordination) passent par renforcement:controler_compilations/1 AVANT l'ouverture
@@ -50,10 +52,12 @@
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
 :- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
+:- use_module(socle(coordination_classes), []).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
     options(Opt0, Opt, Sans),
+    controler_coordination_du_produit(Base, definitions_index),  % la coordination : le même réglage que les définitions
     verifier_registre(Base, Sans),                               % avant toute charge : l'erreur est immédiate
     renforcement:controler_registre,                             % R3 : le registre des règles de renforcement est contrôlé (vide : rien à lire)
     oedipamaas:charger_base(Base),
@@ -67,8 +71,11 @@ main :-
     length(Ps, Total), format(user_error, "~d compilations~n", [Total]),
     get_time(T0),
     concurrent_maplist(compiler_un, Ps, Compilees),
-    % les lignes que la coordination des classes change sont reprises sur l'union : les étapes d'ensemble décident sur elle
-    concurrent_maplist(requetes_iconclass:version_union, Compilees, Cs0, Coordinations),
+    % sous l'option, les lignes que la coordination des classes change sont reprises sur l'union : les étapes d'ensemble décident sur elle
+    (   coordination_classes:coordination_classes_active
+    ->  concurrent_maplist(requetes_iconclass:version_union, Compilees, Cs0, Coordinations)
+    ;   Cs0 = Compilees, Coordinations = aucune
+    ),
     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
     % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
     % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
@@ -85,8 +92,8 @@ main :-
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
     fidelite:corriger_lot3(Cs2, Cs3),
     % la coordination des classes (D1, étape 0), après toutes les étapes d'ensemble, sur la liste complète : la suffisante renforcée,
-    % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee »
-    corriger_coordination(Cs3, Coordinations, Cs),
+    % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee ». Sans l'option, rien
+    ( Coordinations == aucune -> Cs = Cs3 ; corriger_coordination(Cs3, Coordinations, Cs) ),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
@@ -99,7 +106,8 @@ main :-
     ( Opt = [Lim1|_] -> Params0 = [limite(Lim1)] ; Params0 = [] ),
     necessaire_separee:paliers_actifs(Paliers),                       % le palier de la nécessaire séparée (empreinte_code.pl) : écrit s'il n'est pas le défaut
     ( Paliers == [p1] -> Params1 = Params0 ; Params1 = [paliers(Paliers)|Params0] ),
-    (   Sans == true -> Params = [sans_registre|Params1] ; Params = Params1 ),
+    (   Sans == true -> Params2 = [sans_registre|Params1] ; Params2 = Params1 ),
+    coordination_classes:parametres_de_coordination(Params2, Params),
     ecrire_empreinte_du_programme(Base, requetes_index, [], Params),
     findall(St, member(compilation(_, _, _, _, _, St, _, _), Cs), Sts), msort(Sts, Ss), clumped(Ss, Cl),
     format(user_error, "~w~n", [Cl]),
@@ -183,15 +191,19 @@ compiler_un(N-L, C) :-
     ;   C = compilation(N, L, inconnu, aucune, aucune, invalide, [echec], aucune)
     ).
 
-% options(+Argv, -Positionnels, -SansRegistre) : [LIMITE] et --sans-registre ; toute autre option est une erreur
+% options(+Argv, -Positionnels, -SansRegistre) : [LIMITE], --sans-registre et --coordination-classes (qu'elle active) ; toute autre option
+% est une erreur
 options(Argv, Pos, Sans) :-
     partition([A]>>sub_atom(A, 0, _, _, '--'), Argv, Flags, Pos),
-    (   Flags == [] -> Sans = false
-    ;   Flags == ['--sans-registre'] -> Sans = true
-    ;   throw(error(domain_error(options, Flags), context(main/0, 'seule l''option --sans-registre est connue')))
+    (   sort(Flags, Distinctes), same_length(Flags, Distinctes),
+        subtract(Flags, ['--sans-registre', '--coordination-classes'], [])
+    ->  true
+    ;   throw(error(domain_error(options, Flags), context(main/0, 'les options connues sont --sans-registre et --coordination-classes')))
     ),
+    ( memberchk('--sans-registre', Flags) -> Sans = true ; Sans = false ),
+    ( memberchk('--coordination-classes', Flags) -> coordination_classes:activer_coordination_classes ; true ),
     (   Pos == [] -> true ; Pos = [Lim], atom_number(Lim, N), integer(N), N > 0 -> true
-    ;   throw(error(domain_error(arguments, Pos), context(main/0, 'usage : compiler_tout.pl BASE [LIMITE] [--sans-registre]'))) ).
+    ;   throw(error(domain_error(arguments, Pos), context(main/0, 'usage : compiler_tout.pl BASE [LIMITE] [--sans-registre] [--coordination-classes]'))) ).
 
 % verifier_registre(+Base, +Sans) : avant toute charge. Sans --sans-registre, BASE/defauts_ressource.pl est exigé ; avec, il est refusé
 % (une base ne dit pas à la fois « registre » et « sans registre »)

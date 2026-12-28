@@ -1,6 +1,6 @@
 /*  Calcule la ressource BASE/typage_libelles.pl (docs/ETAPE2_SENS_LIBELLES.md, § 4.8, § 6.2, § 9 point 5), hors ligne, sur les
     gabarits à en-tête hérité :
-        swipl outils/typage/calculer_typage.pl BASE [--config=FICHIER] [--attestation=FICHIER]
+        swipl outils/typage/calculer_typage.pl BASE [--config=FICHIER] [--attestation=FICHIER] [--coordination-classes]
     BASE doit contenir iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl et definitions_index.pl. K est le K
     historique de la base (WordNet et WOLF, adaptateur_historique, sans option).
     Écrit BASE/typage_libelles.pl, son rapport BASE/typage_libelles.rapport.txt et BASE/typage_libelles.code.empreinte (le code
@@ -12,6 +12,8 @@
     --config       la configuration (défaut : oedipamaas/typage/config_defaut.pl)
     --attestation  provenance_lexicale.pl de outils/k/attester_accord.pl (étape 3) : les liens français validés indépendamment
                    sont cités atteste(Regle, Temoins). Sans l'option (le défaut), aucun lien français n'est attesté.
+    --coordination-classes  l'option de la coordination des classes (socle/coordination_classes.pl), désactivée par défaut : à donner si, et
+                   seulement si, BASE/definitions_index.pl a été construit avec elle (son empreinte le dit : sinon la commande s'arrête).
     Toute autre option est une erreur. Aucun repli : une entrée absente ou mal formée arrête la commande.  */
 :- encoding(utf8).
 :- initialization(main, main).
@@ -20,6 +22,7 @@
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas', R), asserta(user:file_search_path(moteur, R)).
 :- use_module(moteur(socle/oedipamaas), []).
 :- use_module(moteur(socle/empreinte_code)).
+:- use_module(moteur(socle/coordination_classes), []).
 :- use_module(moteur(socle/definitions), []).
 :- use_module(moteur(socle/udpipe), []).
 :- use_module(moteur(k/sortes)).
@@ -40,12 +43,15 @@
 main(Argv) :-
     argv_options(Argv, Positionnels, Opts),
     (   Positionnels = [Base0],
-        forall(member(O, Opts), ( O =.. [Cle, _], memberchk(Cle, [config, attestation]) ))
+        forall(member(O, Opts), ( O =.. [Cle, _], memberchk(Cle, [config, attestation, coordination_classes]) ))
     ->  true
     ;   throw(error(domain_error(arguments, Argv),
-                    context(main/1, 'usage : calculer_typage.pl BASE [--config=FICHIER] [--attestation=FICHIER]')))
+                    context(main/1, 'usage : calculer_typage.pl BASE [--config=FICHIER] [--attestation=FICHIER] [--coordination-classes]')))
     ),
     absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
+    option(coordination_classes(Coordination), Opts, false), must_be(boolean, Coordination),
+    ( Coordination == true -> coordination_classes:activer_coordination_classes ; true ),
+    controler_coordination_du_produit(Base, definitions_index),
     racine_du_depot(Racine),
     directory_file_path(Racine, 'oedipamaas/typage/config_defaut.pl', Defaut),
     option(config(Config0), Opts, Defaut),

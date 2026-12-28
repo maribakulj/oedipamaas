@@ -107,6 +107,7 @@
 :- use_module(mot_retenu).
 :- use_module(composes, []).
 :- use_module(lectures).
+:- use_module('../socle/coordination_classes', []).
 :- use_module('../socle/definitions', []).
 :- use_module('../socle/libelles_iconclass', []).
 :- use_module('../socle/arbre', []).
@@ -535,11 +536,15 @@ classifieur(P, L, Texte, Et, Resultats, C) :-
 tete_de_resultat(tete(J, W), A-W) :- ancre_jeton(J, A).
 tete_de_resultat(compose(Seg, W), A-W) :- maplist(ancre_jeton, Seg, As), ( As = [A] -> true ; A = As ).
 
-% les têtes se lisent sur l'union, sans la coordination renforcée des définitions (R7 ; definitions:exigences_en_union/4)
+% sous l'option --coordination-classes (coordination_classes.pl), les têtes se lisent sur l'union, sans la coordination renforcée des
+% définitions (R7 ; definitions:exigences_en_union/4) ; sans l'option, la définition est lue telle quelle
 definition_classe(P, L, Alts) :-
-    definitions_index:definition(P, L, Def),
-    Def = def(classe, _, _, _, _),
-    definitions:exigences_en_union(P, L, Def, [un_de(Alts)]).
+    (   coordination_classes:coordination_classes_active
+    ->  definitions_index:definition(P, L, Def),
+        Def = def(classe, _, _, _, _),
+        definitions:exigences_en_union(P, L, Def, [un_de(Alts)])
+    ;   definitions_index:definition(P, L, def(classe, [un_de(Alts)], _, _, _))
+    ).
 
 % --- le côté français ------------------------------------------------------------------------------------------------------
 

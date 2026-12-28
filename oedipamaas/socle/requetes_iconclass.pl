@@ -82,7 +82,8 @@
     raison finale porte une règle qui n'est pas au registre, compiler/3 lève error(renforcement(regle_hors_registre(R)), _)
     (R3), il ne la rend ni compilee ni partielle en silence. Au codage une compilation renforcée est au plus etablissable (R4).
 
-    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md). Une coordination conjonctive du libellé
+    Coordination des classes et des genres (docs/preuves/COORDINATION_DE_CLASSE.md). OPTION DÉSACTIVÉE PAR DÉFAUT
+    (coordination_classes.pl) : ce qui suit ne vaut qu'avec elle. Une coordination conjonctive du libellé
     (chaîne « conj » dont un coordinateur est and, et ou &) exige chacun de ses termes dans la suffisante ; la nécessaire reste
     l'union. Une liste à plusieurs coordinateurs conjonctifs (« A and B, C and D ») est une juxtaposition de coordinations : la
     suffisante est la disjonction des conjonctions, et la ligne est partielle (coordination_incomplete). Un dépendant
@@ -123,6 +124,7 @@
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
 :- use_module(empreinte_code, []).
+:- use_module(coordination_classes, []).
 
 compiler(N, L, Compilation) :-
     compiler_sans_coordination(N, L, C0, Coordination),
@@ -363,7 +365,7 @@ compiler_(N, L, genre, genre, F, F, Rs) :- !,
     % C3 : seuls les mots de genre sont des prédicats sur l'œuvre ; tout autre mot plein (ou nom) est une condition de figuration
     % (le sujet du genre, « portraits of Christ ») que genre/1 n'exprime pas
     garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rc3),
-    coordination_de_genre(N, L, Ex, F, Coordination),
+    (   coordination_classes:coordination_classes_active -> coordination_de_genre(N, L, Ex, F, Coordination) ; Coordination = [] ),
     append(Rc3, Coordination, Rs).
 compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
@@ -383,7 +385,10 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
     Alts0 \== [], tete_partagee_a_droite(L, Alts0, Alts),
     findall(Fa, ( member(Cs-_-_, Alts), et_ou_un(Cs, Fa) ), Fas), ou_ou_un(Fas, F0),
     aspects(N, L, Gs, Rg), avec_aspects(F0, Gs, F),
-    coordination_de_classe(N-L, Net, Ph, Ws0, Ws, Ss, Alts, Gs, F, Coordination),
+    (   coordination_classes:coordination_classes_active
+    ->  coordination_de_classe(N-L, Net, Ph, Ws0, Ws, Ss, Alts, Gs, F, Coordination)
+    ;   Coordination = []
+    ),
     parentheses_non_lues(N, L, Rp),
     findall(Fn1, ( member(Cs-_-_, Alts), necessaire(Cs, Fn1) ), Fns), ou_ou_un(Fns, Fn),
     findall(R, ( member(_-Ra-_, Alts), member(R, Ra) ), Rs00),

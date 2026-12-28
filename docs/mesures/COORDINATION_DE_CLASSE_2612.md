@@ -1,5 +1,68 @@
 # Coordination « et » des libellés de classe : mesures (26/12)
 
+## Verdict (27/12) : critères non tenus, option désactivée, aucune activation
+
+La remesure sur le banc a échoué : **le critère 1 et le critère 2 bis ne sont pas tenus**. La règle n'est activée nulle part.
+Elle reste dans le code sous l'option `--coordination-classes`, désactivée par défaut (§ « L'option » ci-dessous). Aucun
+critère n'est amendé et aucun nouveau tirage n'est fait.
+
+Passe partagée avec la PR 158, plan figé avant toute passe ; 348 notices neuves (148 fr, 200 en, graine 20270101),
+consommées ; bras de référence : main `652be28d` et `base_ref_2712b` ; bras de la règle : `c70ecf44` (index
+`33ca5102…`) ; K de production, mode opérationnel. Lecteurs et adjudicateur sont des modèles, jamais des humains. Détail :
+`/mnt/project-files/coord_classes_2512/mesure_banc_2712/` (`RESULTAT_MESURE_142_158_2712.md`).
+
+**Critère 2 bis (fidélité ; 100 lignes touchées par langue, graine 20270102 ; seuil : au plus 2 sur 100 par langue).**
+Non tenu.
+
+| lignes plus permissives à cause de la règle, sur 100 | fr | en |
+|---|---|---|
+| cause principale | **26** | **30** |
+| cas douteux et mixtes compris | 39 | 43 |
+| sur les seuls accords des deux lecteurs | 18 | 21 |
+
+Lignes fidèles : 35 fr (dont 8 plus strictes), 29 en (dont 8). Plus permissives, toutes causes : 65 fr, 71 en. Lignes
+`compilee` contre la règle : 0. Accord des lecteurs sur la réponse : 253 sur 271.
+
+**Critère 1 (justes perdus).** Non tenu : **8 justes perdus sur les notices et 23 sur T-c5 E11, tous par des rubriques
+« X et Y »** nommant un domaine et lues en conjonction. Sur les notices : 47B « métiers et industries » (fr, 1), et en
+anglais 49E « science and technology », 41A422 « hangings and drapery », 25G4 « plants and herbs », 11P3152 « monks and
+nuns », 23R « day and night » (propositions directes), plus un exploratoire par langue (48A fr, 61A en). Sur T-c5 : 7 137
+codes retirés, 0 gagné, 23 justes perdus (fr 4, dont la proposition directe 45M2 « soldats et civils » ; en 19), tous sur
+des lignes `renforcee(coordination_de_classe)` : 31A25, 31A251 et 31A255 (gestes des bras et des mains) en font 10 ; puis
+71K2, 73A, 42B741, 42E3, 41A7, 41C65, 42F32, 11P31, 45C, 43A425, 48C81.
+
+**Codes sur les notices neuves** (jugés à l'aveugle du bras) : **9 162 codes retirés (fr 2 559, en 6 603), 0 gagné**, 170
+changés.
+
+| propositions directes perdues ou déclassées | fausses écartées | justes perdues | indécidables |
+|---|---|---|---|
+| fr (7) | **6** | **1** | 0 |
+| en (60) | **54** | **5** | 1 |
+
+Exploratoires retirés (60 tirés par langue) : 59 fausses et 1 juste dans chaque langue.
+
+**Non mesuré ou non vérifié par cette passe :** le bras combiné avec la PR 158 (fusion en conflit) ; l'inclusion dans
+l'ancienne définition sur toutes les lignes ; 17 à 19 documents sur 348 par passe en erreur ou incomplets sous délai, non
+comptés.
+
+**Suite.** La lecture « domaine » des rubriques « X et Y » (une convention d'union), ajout séparé qui n'est pas fait,
+pourra s'ajouter à ce code. Toute activation demandera une nouvelle mesure et une décision.
+
+## L'option (`--coordination-classes`, désactivée par défaut)
+
+- Code : `oedipamaas/socle/coordination_classes.pl`. L'option active ensemble le drapeau lu par les définitions, les
+  requêtes et le typage (A1 à A24) et l'entrée `coordination_de_classe` du registre de renforcement.
+- Elle se donne à `outils/base/reconstruire_chaine.pl` (qui la passe à `compiler_definitions.pl` et `compiler_tout.pl`),
+  à `outils/typage/calculer_typage.pl` et à la commande. Aucune variable d'environnement ne l'active.
+- Un index construit avec elle porte le paramètre `coordination_classes` dans son empreinte : la commande le refuse sans
+  l'option (`index_perime`), et refuse avec l'option un index construit sans elle.
+- **Sans l'option**, les définitions, les requêtes, le typage et les références du flux sont ceux de main, et le registre
+  de renforcement est vide : une note `renforcee(coordination_de_classe)` y est une erreur.
+- La sortie de la commande n'a pas de champ pour dire l'option (le protocole n'est pas changé) : seule `versions.base`
+  distingue les deux bases.
+
+**Les sections suivantes mesurent la règle, donc avec l'option.** Elles décrivent l'état d'avant la décision du 27/12.
+
 Cause D1 des 160 codes faux de l'étape 0 (29 fiches sur 160, environ 10 % des erreurs pondérées, `CAUSES_FAUX_ETAPE0_2512.md`) :
 un « and/et » d'un libellé de classe était compilé en disjonction (`un_de`), selon la convention « une classe est l'union de
 ses têtes », qui n'est qu'une hypothèse depuis la décision Q-A (option C) du 25/12. Spécification et amendements :

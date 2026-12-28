@@ -106,6 +106,7 @@
     sur les classes et genres à « and » / « et » / « & ») ; forme (R1, R5, exhaustif) ; plafond (R5, F-28 R4) ; 11l61 (§ 4) ; inchanges
     (§ 1) ; metamorphique (R3, R4, R5, R6, § 4) ; typage (R7) ; determinisme.  */
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
+:- use_module(activation_coord_classes, []).   % la règle est une option désactivée par défaut
 :- use_module('../../oedipamaas/socle/definitions', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
 :- use_module('../../oedipamaas/socle/renforcement', []).
