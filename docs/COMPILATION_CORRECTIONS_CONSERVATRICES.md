@@ -902,7 +902,8 @@ Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 
 Tout autre mot non représenté est nommé, sans égard à sa forme : possessifs, « à » + infinitif, mots étrangers, « all », subordonnant d'une
 circonstancielle, réfléchi hors `expl`, « etc. » final, numéro d'une référence coupée. Une négation (`Polarity=Neg`) n'est d'aucune classe dispensée. Une
-unité (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête, et tous ses mots sont nommés si elle est dans le reste.
+unité (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête : elle est représentée si l'un de ses membres l'est, et tous ses mots sont nommés si
+elle est dans le reste.
 
 Un mot est représenté s'il porte la variable d'une entité ou d'un événement, ou si un atome le porte (la couverture de C2). Une **adposition** n'est
 représentée que si la relation qu'elle introduit l'est : une relation de même préposition vers la variable de son complément, un rôle de ce complément,
@@ -913,4 +914,8 @@ une identité, ou un terme qui porte à la fois l'adposition et le complément. 
 - La partie 1 seulement : les parties de gabarit, de « ~ » et les parties de rang supérieur à 1 ne sont pas dans le bilan.
 - Hors champ : `gabarit` (D2) ; `individu` et `recit` (biographie facultative, `FONDEMENTS.md`, § 3).
 - Un atome couvre un mot par ses termes, sans compter les occurrences.
+- À trancher : la couverture d'une adposition par la relation vaut pour tout ADP, quelle que soit sa relation de dépendance (« de » `det` de « de la »,
+  « à » `advmod`), alors que la spécification parle de l'adposition `case`.
+- À trancher : une unité `fixed` ou `flat` est représentée par un seul de ses membres, même quand sa tête est une adposition sans relation.
+- À trancher : le titre cité en tête de libellé reste dispensé (les mots étrangers sont sinon nommés).
 - La dispense d'un segment d'exemple vaut par phrase de la lecture : quand l'analyseur coupe après « p.ex. », les mots de l'exemple sont nommés.
