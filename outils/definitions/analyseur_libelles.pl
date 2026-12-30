@@ -12,12 +12,21 @@
     empreinte quand elle porte bien sur ce fichier) et ÉGAL à celui qui lirait les textes nouveaux. Rien n'est supposé : un fichier
     Stanza qui n'inscrit ni version ni modèles (antérieur à ce contrôle) est refusé. Aucun repli d'un analyseur vers l'autre.
 
+    D18 bis nomme Stanza 1.10.1 : une autre version est refusée (ce ne serait pas une base de référence), sauf pour une expérience,
+    déclarée par un second accord (OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS ; reconstruire_chaine.pl : --stanza-hors-d18bis) et alors
+    inscrite dans manifeste-libelles.json (stanza_hors_d18bis).
+
     Variables d'environnement (posées par reconstruire_chaine.pl, ou à la main pour lire_libelles.pl) :
         OEDIPAMAAS_LIBELLES_UDPIPE    « 1 » : UDPipe 1 ; absente, vide ou « 0 » : Stanza ; toute autre valeur est une erreur ;
         OEDIPAMAAS_LIBELLES_BASE_CI   « 1 » : second accord exigé avec UDPipe 1 (ce n'est pas une base de référence) ;
+        OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS
+                                      « 1 » : expérience, une version de Stanza autre que celle de D18 bis est admise ; absente, vide
+                                      ou « 0 » : refusée ; toute autre valeur est une erreur ; sans objet (refusée) avec UDPipe 1 ;
         OEDIPAMAAS_STANZA             le dossier des modèles de Stanza (défaut : celui de stanza_conllu.py).  */
 :- module(analyseur_libelles, [ analyseur_demande/1,          % -(stanza | udpipe), d'après l'environnement
-                                analyseur_courant/2,          % +(stanza | udpipe), -Analyseur
+                                analyseur_courant/3,          % +(stanza | udpipe), +HorsD18bis, -Analyseur
+                                stanza_hors_d18bis/1,         % -(true | false), d'après l'environnement
+                                version_de_stanza_d18bis/1,   % -Version
                                 analyseur_du_fichier/2,       % +LibellesLus, -Analyseur
                                 exiger_meme_analyseur/2,      % +LibellesLus, +Analyseur
                                 nom_de_l_analyseur/2,         % +Analyseur, -(stanza | udpipe1)
@@ -39,23 +48,48 @@
    atom_concat(D, '/stanza_conllu.py', S),
    assertz(script_de_stanza(S)).
 
+% la version que nomme D18 bis (DECISIONS.md) ; pyproject.toml l'épingle dans l'extra « lecture »
+version_de_stanza_d18bis('1.10.1').
+
+%!  stanza_hors_d18bis(-Experience) : l'environnement déclare-t-il une expérience sur une autre version de Stanza ?
+stanza_hors_d18bis(Experience) :-
+    (   getenv('OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS', V), V \== '', V \== '0'
+    ->  (   V == '1' -> Experience = true ; domain_error(oedipamaas_libelles_stanza_hors_d18bis, V) )
+    ;   Experience = false
+    ).
+
 %!  analyseur_demande(-Choix) : udpipe seulement si les deux accords sont donnés.
 analyseur_demande(Choix) :-
     (   getenv('OEDIPAMAAS_LIBELLES_UDPIPE', V), V \== '', V \== '0'
     ->  (   V == '1' -> true ; domain_error(oedipamaas_libelles_udpipe, V) ),
-        (   getenv('OEDIPAMAAS_LIBELLES_BASE_CI', '1') -> Choix = udpipe
+        (   getenv('OEDIPAMAAS_LIBELLES_BASE_CI', '1')
+        ->  (   stanza_hors_d18bis(false) -> Choix = udpipe
+            ;   refuser(lire, libelles_avec_udpipe, 'OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS',
+                        "OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS porte sur la version de Stanza : elle n'a pas de sens avec UDPipe 1", [])
+            )
         ;   refuser(lire, libelles_avec_udpipe, 'OEDIPAMAAS_LIBELLES_UDPIPE',
                     "UDPipe 1 n'est pas l'analyseur des libellés (D18 bis : Stanza) ; ce n'est pas une base de référence. Réservé à la base de la CI et aux essais : poser aussi OEDIPAMAAS_LIBELLES_BASE_CI=1 (reconstruire_chaine.pl : --udpipe --base-ci)", [])
         )
     ;   Choix = stanza
     ).
 
-%!  analyseur_courant(+Choix, -Analyseur) : ce qui lirait un texte nouveau. Pour Stanza, stanza_conllu.py --description charge
-%   les chaînes de traitement : une installation ou des modèles manquants sont une erreur.
-analyseur_courant(Choix, Analyseur) :-
+%!  analyseur_courant(+Choix, +HorsD18bis, -Analyseur) : ce qui lirait un texte nouveau. Pour Stanza, stanza_conllu.py
+%   --description charge les chaînes de traitement : une installation ou des modèles manquants sont une erreur, comme une version
+%   autre que celle de D18 bis quand HorsD18bis est false. HorsD18bis est sans objet pour UDPipe 1.
+analyseur_courant(Choix, HorsD18bis, Analyseur) :-
     must_be(oneof([stanza, udpipe]), Choix),
+    must_be(boolean, HorsD18bis),
     (   Choix == udpipe -> Analyseur = udpipe1
-    ;   decrire_stanza(Analyseur)
+    ;   decrire_stanza(Analyseur),
+        exiger_version_de_d18bis(Analyseur, HorsD18bis)
+    ).
+
+exiger_version_de_d18bis(_, true) :- !.
+exiger_version_de_d18bis(stanza(V, _), false) :-
+    version_de_stanza_d18bis(Attendue),
+    (   V == Attendue -> true
+    ;   refuser(lire, libelles_avec_stanza, V,
+                "Stanza ~w est installé, D18 bis nomme Stanza ~w (pyproject.toml, extra « lecture ») : ce ne serait pas une base de référence. Pour une expérience seulement, inscrite au manifeste : reconstruire_chaine.pl --stanza-hors-d18bis (lire_libelles.pl : OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS=1)", [V, Attendue])
     ).
 
 arguments_de_stanza(Args) :-
