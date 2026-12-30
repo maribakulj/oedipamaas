@@ -29,6 +29,7 @@ SHA_WNPROLOG=54f2f03e5bdf8255529c3221ac94cfb5c2a5dc5f8693948b355dde054729b68f
 SHA_WORDNET=640db279c949a88f61f851dd54ebbb22d003f8b90b85267042ef85a3781d3a52
 # WOLF : le paquet « omw-1.4 » de nltk_data (format .tab, celui que lit compiler_ressources.py), à un commit fixé
 OMW_URL=https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/omw-1.4.zip
+SHA_OMW=3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d
 
 epingle() {   # NOM : une valeur du bloc env de tests.yml
   local v
@@ -82,7 +83,7 @@ echo "sources : WordNet 3.0 conforme au manifeste"
 WOLF_REL=ressources/omw/omw-1.4/fra/wn-data-fra.tab
 SHA_WOLF="$(jq -r --arg k "$WOLF_REL" '.sources[$k].sha256' "$MANIFESTE")"
 if ! conforme "$SOURCES/$WOLF_REL" "$SHA_WOLF"; then
-  curl -sSfL --retry 3 --retry-delay 5 -o "$EPHEMERE/omw-1.4.zip" "$OMW_URL"
+  telecharger "$OMW_URL" "$EPHEMERE/omw-1.4.zip" "$SHA_OMW"
   mkdir -p "$(dirname "$SOURCES/$WOLF_REL")"
   # seul ce membre est extrait, sur la sortie standard : aucun autre chemin de l'archive n'est écrit
   unzip -p "$EPHEMERE/omw-1.4.zip" omw-1.4/fra/wn-data-fra.tab > "$SOURCES/$WOLF_REL"
@@ -102,9 +103,14 @@ fi
 (cd "$STANZA" && sha256sum -c "$SOMMES")
 
 # --- non gardés d'une exécution à l'autre : liens morphosémantiques et modèles d'UDPipe ----------------------------------
-telecharger "$(epingle MORPHOSEM_URL)" "$EPHEMERE/morphosemantic-links.xls" "$(epingle SHA_MORPHOSEM)"
+# chaque valeur est lue par une affectation : une valeur introuvable arrête le script avant tout téléchargement
+URL_MORPHOSEM="$(epingle MORPHOSEM_URL)"
+SHA_MORPHOSEM="$(epingle SHA_MORPHOSEM)"
 LINDAT="$(epingle LINDAT_UD25)"
+SHA_FR="$(epingle SHA_MODELE_FR)"
+SHA_EN="$(epingle SHA_MODELE_EN)"
+telecharger "$URL_MORPHOSEM" "$EPHEMERE/morphosemantic-links.xls" "$SHA_MORPHOSEM"
 mkdir -p "$EPHEMERE/udpipe-modeles"
-telecharger "$LINDAT/french-gsd-ud-2.5-191206.udpipe" "$EPHEMERE/udpipe-modeles/french-gsd-ud-2.5-191206.udpipe" "$(epingle SHA_MODELE_FR)"
-telecharger "$LINDAT/english-ewt-ud-2.5-191206.udpipe" "$EPHEMERE/udpipe-modeles/english-ewt-ud-2.5-191206.udpipe" "$(epingle SHA_MODELE_EN)"
+telecharger "$LINDAT/french-gsd-ud-2.5-191206.udpipe" "$EPHEMERE/udpipe-modeles/french-gsd-ud-2.5-191206.udpipe" "$SHA_FR"
+telecharger "$LINDAT/english-ewt-ud-2.5-191206.udpipe" "$EPHEMERE/udpipe-modeles/english-ewt-ud-2.5-191206.udpipe" "$SHA_EN"
 echo "sources : toutes les empreintes sont conformes"

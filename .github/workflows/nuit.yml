@@ -6,9 +6,11 @@ name: nuit
 # Pourquoi : les fichiers plunit qui demandent une base compilée ou UDPipe se sautent dans tests.yml (extraits redistribuables seulement).
 # Le compte rendu (sauts compris) est publié en artefact.
 #
-# Quand : chaque nuit et à la demande, mais seulement si main a changé depuis la dernière exécution RÉUSSIE de ce workflow sur main (SHA
-# comparé à celui que rend l'API). Une exécution rouge ne compte pas : elle est rejouée la nuit suivante. Un lancement à la main peut forcer ;
-# lancé sur une autre branche que main, il s'exécute toujours.
+# Quand : chaque nuit et à la demande, mais seulement si les tests n'ont pas encore été menés JUSQU'AU BOUT sur la tête de main. Le
+# marqueur est l'artefact nuit-tests-joues-<SHA>, posé quand les deux passes plunit ont tourné en entier, vertes ou ROUGES : des tests en
+# échec ne se rejouent pas sur le même commit. Un échec avant les tests (téléchargement, construction), une annulation ou une échéance ne
+# posent rien : le commit est rejoué la nuit suivante. Un lancement à la main peut forcer ; lancé sur une autre branche que main, il
+# s'exécute toujours. L'artefact vit 90 jours : passé ce délai sans nouveau commit, les tests sont rejoués.
 #
 # Ce qui est épinglé : SWI-Prolog, Python et paquets pip (action environnement-ci) ; torch et Stanza (outils/ci/requirements-nuit*.txt) ;
 # Iconclass, WordNet, WOLF (empreintes de tests/donnees_ci/MANIFESTE.json) ; modèles de Stanza (outils/ci/stanza_modeles.sha256) ; UDPipe,
@@ -20,13 +22,12 @@ on:
   workflow_dispatch:
     inputs:
       forcer:
-        description: "Exécuter même si main n'a pas changé depuis la dernière exécution terminée"
+        description: "Exécuter même si les tests ont déjà été menés au bout sur ce commit"
         type: boolean
         default: false
 
 permissions:
   contents: read
-  actions: read      # lire les exécutions passées de ce workflow
 
 concurrency:
   group: nuit-${{ github.ref }}
@@ -34,13 +35,15 @@ concurrency:
 
 jobs:
   changement:
-    name: main a-t-il changé ?
+    name: ce commit reste-t-il à tester ?
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      actions: read      # lister les artefacts (le marqueur du commit)
     outputs:
       executer: ${{ steps.comparer.outputs.executer }}
     steps:
-      - name: Comparer la tête à celle de la dernière exécution terminée
+      - name: Chercher le marqueur « tests menés au bout » de la tête
         id: comparer
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,16 +51,17 @@ jobs:
         run: |
           set -euo pipefail
           executer=oui
-          dernier="non consultée"
+          marqueurs="non consultés"
           if [ "$GITHUB_REF" = refs/heads/main ] && [ "$FORCER" != true ]; then
-            # terminée, réussie ou non : une exécution rouge (tests connus en échec) ne se rejoue pas sur le même main ; « forcer »
-            # la relance. Une API qui ne répond pas fait échouer le job : pas de repli vers « inchangé »
-            dernier="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nuit.yml/runs?branch=main&status=completed&per_page=1" \
-                        --jq '.workflow_runs[0].head_sha // "aucune"')"
-            if [ "$dernier" = "$GITHUB_SHA" ]; then executer=non; fi
+            # seuls comptent les marqueurs posés par une exécution sur main de CE dépôt. Une API muette ou une réponse inattendue
+            # font échouer le job : pas de repli vers « inchangé »
+            marqueurs="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=nuit-tests-joues-$GITHUB_SHA&per_page=100" \
+                          --jq '[.artifacts[] | select(.workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | length')"
+            [[ "$marqueurs" =~ ^[0-9]+$ ]] || { echo "réponse inattendue de l'API : « $marqueurs »" >&2; exit 1; }
+            if [ "$marqueurs" != 0 ]; then executer=non; fi
           fi
           echo "executer=$executer" >> "$GITHUB_OUTPUT"
-          echo "Dernière exécution terminée : $dernier ; tête : $GITHUB_SHA ; exécuter : $executer" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Tête : $GITHUB_SHA ; marqueurs « tests menés au bout » : $marqueurs ; exécuter : $executer" | tee -a "$GITHUB_STEP_SUMMARY"
 
   base-integrale:
     name: base intégrale et tous les tests plunit
@@ -77,6 +81,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
         with:
           fetch-depth: 0
+          persist-credentials: false   # aucune étape n'écrit ni ne relit le dépôt avec le jeton
       - name: "Environnement de référence (Python, SWI-Prolog, pip : versions fixées et contrôlées)"
         uses: ./.github/actions/environnement-ci
         with:
@@ -155,20 +160,20 @@ jobs:
           (cd "$BASE_NUIT" && sha256sum -- *.pl *.empreinte) > "$JOURNAUX/SHA256SUMS_base"
 
       - name: Tous les fichiers plunit (base intégrale et UDPipe posés)
+        id: passe1
         env:
           OEDIPAMAAS_BASE: ${{ env.BASE_NUIT }}
           OEDIPAMAAS_UDPIPE: ${{ env.UDPIPE_BIN }}
           OEDIPAMAAS_MODELES: ${{ env.EPHEMERE }}/udpipe-modeles
           OEDIPAMAAS_STANZA: ${{ env.SOURCES }}/stanza
           OEDIPAMAAS_K_SAUTER: "1"      # pas de ressources de K (AAT, DBnary) ici : la tranche verticale est sautée, et le saut est écrit
-        run: |
-          set -euo pipefail
-          python -m pytest tests/test_plunit.py -v -rfEw --junitxml="$JOURNAUX/plunit.xml" 2>&1 | tee "$JOURNAUX/plunit.log"
+        run: bash outils/ci/passe_plunit.sh "$JOURNAUX/plunit.log" --junitxml="$JOURNAUX/plunit.xml"
 
       # Ces fichiers lisent OEDIPAMAAS_CI_BASE, et non OEDIPAMAAS_BASE : sans cette seconde passe, des groupes entiers seraient sautés.
       # test_inv_nec_chaine_ci et test_lot1_noms_chaine_ci n'y sont pas : ce sont des tests de la chaîne sur EXTRAITS (ils exigent
       # OEDIPAMAAS_CI_CHAINE=1 et la base de la CI) ; tests.yml les joue. Ici ils se sautent, et le saut est écrit.
       - name: Fichiers plunit qui lisent OEDIPAMAAS_CI_BASE (même base)
+        id: passe2
         if: ${{ !cancelled() && steps.base.outcome == 'success' }}
         env:
           OEDIPAMAAS_BASE: ${{ env.BASE_NUIT }}
@@ -177,18 +182,34 @@ jobs:
           OEDIPAMAAS_MODELES: ${{ env.EPHEMERE }}/udpipe-modeles
           OEDIPAMAAS_STANZA: ${{ env.SOURCES }}/stanza
         run: |
-          set -euo pipefail
-          python -m pytest tests/test_plunit.py -v -rfEw --junitxml="$JOURNAUX/plunit_ci_base.xml" \
-            -k "d0_titre or d0b_dr_impl or e2_passe_narratif" 2>&1 | tee "$JOURNAUX/plunit_ci_base.log"
+          bash outils/ci/passe_plunit.sh "$JOURNAUX/plunit_ci_base.log" --junitxml="$JOURNAUX/plunit_ci_base.xml" \
+            -k "d0_titre or d0b_dr_impl or e2_passe_narratif"
+
+      # Le marqueur que lit le job « changement » : seulement quand les DEUX passes ont tourné jusqu'au bout, vertes ou rouges.
+      - name: Marqueur « tests menés au bout »
+        id: marqueur
+        if: ${{ !cancelled() && steps.passe1.outputs.terminee == 'oui' && steps.passe2.outputs.terminee == 'oui' }}
+        run: printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/nuit-tests-joues"
+      - name: Marqueur (artefact)
+        if: ${{ !cancelled() && steps.marqueur.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: nuit-tests-joues-${{ github.sha }}
+          path: ${{ runner.temp }}/nuit-tests-joues
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
 
       # La liste des tests sautés n'est tenue nulle part à la main : elle se régénère ici, des avertissements SautPlunit des deux
-      # passes (groupes à l'intérieur des fichiers compris), et part dans l'artefact (sauts_plunit.tsv).
+      # passes (groupes à l'intérieur des fichiers compris), et part dans l'artefact (sauts_plunit.tsv). Un fichier rejoué par la
+      # seconde passe n'est compté que d'après elle. Journal absent ou tronqué : « LISTE INCOMPLÈTE », étape en échec.
       - name: Liste des sauts plunit
         if: always()
         run: |
           set -euo pipefail
           ls "$JOURNAUX"/plunit*.log >/dev/null 2>&1 || { echo "aucun journal plunit : liste non produite"; exit 0; }
-          python outils/ci/liste_sauts.py "$JOURNAUX/sauts_plunit.tsv" "$JOURNAUX"/plunit*.log | tee "$JOURNAUX/sauts_plunit.resume"
+          python outils/ci/liste_sauts.py "$JOURNAUX/sauts_plunit.tsv" "$JOURNAUX/plunit.log" "$JOURNAUX/plunit_ci_base.log" \
+            | tee "$JOURNAUX/sauts_plunit.resume"
 
       - name: Résumé
         if: always()      # aussi à l'échéance du job : un compte rendu partiel vaut mieux qu'aucun
@@ -198,12 +219,16 @@ jobs:
             for f in "$JOURNAUX"/plunit.log "$JOURNAUX"/plunit_ci_base.log; do
               [ -f "$f" ] || { echo "- $(basename "$f") : absent (étape non jouée)"; continue; }
               echo
-              echo "#### $(basename "$f") : $(grep -c 'SautPlunit:' "$f" || true) sauts signalés"
+              echo "#### $(basename "$f")"
               echo '```'
               grep -E '^FAILED |^=+ .*(passed|failed).*=+$' "$f" || true
               echo '```'
             done
-            [ -f "$JOURNAUX/sauts_plunit.resume" ] && echo && echo "Sauts plunit (sauts_plunit.tsv dans l'artefact) : $(cat "$JOURNAUX/sauts_plunit.resume")"
+            if [ -f "$JOURNAUX/sauts_plunit.resume" ]; then
+              echo
+              echo "Sauts plunit (sauts_plunit.tsv dans l'artefact) :"
+              sed 's/^/- /' "$JOURNAUX/sauts_plunit.resume"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compte rendu (artefact)
