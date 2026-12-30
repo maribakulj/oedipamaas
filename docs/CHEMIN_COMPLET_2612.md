@@ -13,6 +13,13 @@ Données, scripts et sorties : `/mnt/project-files/chemin_2612/` (privé). Ce do
 
 ## 1. La configuration de départ C0
 
+> **Réserve (27/12).** La base de C0 (`base_ref_2612d`) lisait les libellés avec UDPipe 1, contre D18 bis, qui prévoit Stanza.
+> Les comptes du § 2 sont ceux de cette configuration. C0 a été remesurée au commit `960998de` sur une base Stanza
+> (`base_ref_2712s`) : la structure des obstacles ne change pas, FAMILLE bloque toujours 100 % des codes. Dans la case
+> « compilée × mot égal » de T-c5 (jugements par modèle), on a fr 62,6 % sous Stanza contre 67,9 % sous UDPipe, écart tranché, et
+> en 63,4 % contre 64,8 %, écart non tranché. La suite (P-1, P-2) se fait sur base Stanza. Détail :
+> `docs/mesures/RESERVE_ANALYSEUR_LIBELLES_2712.md`.
+
 | élément | identité |
 |---|---|
 | code | `main` au commit `b5d2d0874b6744ba1be5ef0ba294fb53269df797` (après #145, #147, #149) ; `regles` sha256:f997fa3a… |

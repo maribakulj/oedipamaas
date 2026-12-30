@@ -356,6 +356,7 @@ swipl outils/base/reconstruire_chaine.pl $B --tout      # les trois maillons
 swipl outils/base/reconstruire_chaine.pl $B --depuis=requetes_index      # ou definitions_index, libelles_lus
 swipl outils/base/reconstruire_chaine.pl $B --controle  # ne reconstruit rien : dit les maillons périmés (code de sortie 1 s'il y en a)
 swipl outils/base/reconstruire_chaine.pl $B --udpipe --base-ci    # libellés lus par UDPipe 1 : la CI et les essais, jamais une base de référence
+swipl outils/base/reconstruire_chaine.pl $B --stanza-hors-d18bis    # expérience : Stanza autre que 1.10.1, jamais une base de référence
 swipl outils/base/reconstruire_chaine.pl $B --sans-registre    # requetes_index sans C14 (la CI) ; sans cette option, $B/defauts_ressource.pl est exigé
 swipl outils/requetes/defauts_ressource.pl REGISTRE.jsonl $B     # produit $B/defauts_ressource.pl (C14 ; registre des défauts de la ressource)
 ```
@@ -378,7 +379,9 @@ nom, dans `libelles_lus.code.empreinte` : `udpipe1`, ou Stanza avec sa version e
 analyses ne sont réemployées que si l'analyseur de l'ancien fichier est établi et égal à celui qui lirait les textes nouveaux ; un fichier
 Stanza antérieur, qui n'inscrit ni version ni modèles, est refusé (il faut relire sans réemploi). Stanza et ses modèles s'installent par
 l'extra `lecture` de `pyproject.toml` et `stanza.download` (dossier : `OEDIPAMAAS_STANZA`, à défaut `/home/user/donnees/stanza`) ; absents,
-la reconstruction échoue avant de rien supprimer, sans repli vers UDPipe. Pour garder une ancienne chaîne (une
+la reconstruction échoue avant de rien supprimer, sans repli vers UDPipe. Une version de Stanza autre que 1.10.1 (D18 bis) est refusée
+de même ; `--stanza-hors-d18bis` (`lire_libelles.pl` : `OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS=1`) l'admet pour une expérience, inscrite
+dans `manifeste-libelles.json` (`stanza_hors_d18bis`) : ce n'est pas une base de référence. Pour garder une ancienne chaîne (une
 référence), ne pas écraser le dossier : construire un dossier de liens vers les fichiers de la base, avec ses propres maillons.
 
 **L'empreinte.** Chaque programme écrit, avec son produit, `PRODUIT.code.empreinte` : le sha256 du produit, de chaque fichier source
