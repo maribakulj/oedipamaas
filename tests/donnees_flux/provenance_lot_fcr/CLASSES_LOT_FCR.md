@@ -2,7 +2,8 @@
 
 Arbre de départ : l'arbre « après » de l'étape 0 (`arbre_apres_lot_etape0.json`, 6dd1c4fb89b9957a4611c875e2db11fca60339d6).
 Arbre après : le même, augmenté du seul diff du lot FCR (fichiers moteur ; ni docs ni tests). Cette liste remplace celle écrite pour la v0.2
-(`1390ec14…`), qui reste archivée ; les références comparées « avant » sont celles de l'étape 0, pas celles de la v0.2.
+(`1390ec14…`), qui reste archivée, et une première liste v0.3 (`cae41847…`), écrite sur une lecture fausse de « figure aussi dans Mots »
+et archivée avec ses références (commit 0b1d8d1f) ; les références comparées « avant » sont celles de l'étape 0, pas celles de la v0.2.
 
 Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, v0.2, v0.3) et des règles de sortie existantes. Aucune n'est tirée d'une sortie de la base de la CI.
 
@@ -17,7 +18,7 @@ Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, v0.2, v0.3) et des règl
     depuis les lignes de la sortie.
 - **K3. Ligne d'index déjà `partielle`** (information, sans autre effet) : la seule raison `complement_non_represente(Mots)` à la fin de
   `compilation.raisons`, et sa recopie dans le détail de la raison de non-établissement `compilation_partielle`. Statut, usage inchangés.
-  Depuis la v0.3, `Mots` contient aussi les mots que `non_couvert` ou `metalangage` nomment déjà.
+  `Mots` est le reste du bilan, sans égard aux autres raisons de la ligne.
 
 Interdit (arrêt de la procédure) : tout code ajouté, retiré ou déplacé ; tout changement de statut de code, de preuve, d'hypothèse, de formule
 (suffisante, nécessaire), de type, de famille, de qualification, d'erreur ; tout changement des récapitulatifs ; toute raison

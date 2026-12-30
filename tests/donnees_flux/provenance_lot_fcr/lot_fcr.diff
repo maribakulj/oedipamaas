@@ -1,9 +1,9 @@
 diff --git a/oedipamaas/socle/bilan_mots.pl b/oedipamaas/socle/bilan_mots.pl
 new file mode 100644
-index 00000000..5c7b1e7c
+index 00000000..cf90d22b
 --- /dev/null
 +++ b/oedipamaas/socle/bilan_mots.pl
-@@ -0,0 +1,280 @@
+@@ -0,0 +1,256 @@
 +/*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
 +    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.3 du 30/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
 +
@@ -13,14 +13,14 @@ index 00000000..5c7b1e7c
 +    spécification : le métalangage de l'adaptateur, dispensé en tête de libellé seulement (D4), et l'adverbe de fréquence que la
 +    ressource déclare (necessaire_separee:frequence/2, D1).
 +
-+        bilan_des_mots(+Langue, +Type, +Phrases, +Atomes, +Raisons, -Bilan)
++        bilan_des_mots(+Langue, +Type, +Phrases, +Atomes, -Bilan)
 +          Phrases  la lecture que le compilateur lit (requetes_iconclass:lecture_corrigee/3)
 +          Atomes   les atomes de la suffisante FINALE
-+          Raisons  les autres raisons de la ligne : un mot que non_couvert(M) ou metalangage(M) nomme déjà est nommé ici aussi (I3)
 +          Bilan    une entrée mot(P, I, Forme, Categorie) par mot de la lecture, dans l'ordre : le bilan est total (I3)
-+        reste_non_represente(+Langue, +Type, +Phrases, +Atomes, +Raisons, -Mots)
++        reste_non_represente(+Langue, +Type, +Phrases, +Atomes, -Mots)
 +          les formes du texte (telles que l'analyseur les donne) des mots du reste, dans l'ordre du libellé, répétitions comprises.
-+        bilan_des_mots/5 et reste_non_represente/5 : de même, sans autre raison.
++          Le bilan ne dépend pas des autres raisons de la ligne : un mot du reste qu'une autre raison nomme aussi (non_couvert,
++          metalangage) est dans Mots comme les autres ; un mot dispensé ou représenté n'y est pas, même nommé ailleurs.
 +
 +    Categorie :
 +      dispense(Classe)
@@ -47,8 +47,7 @@ index 00000000..5c7b1e7c
 +                       complément, ou une identité). Aucune autre adposition n'est couverte par un rôle de son gouverneur
 +            compose    une adposition : un même terme porte l'adposition et son complément (« mal de tête », un nom en plusieurs mots)
 +      reste(Classe)
-+            negation, particule, complement_pronominal, adposition, mot(Etiquette),
-+            nomme_ailleurs(Raison)         le mot qu'une autre raison de la ligne nomme déjà
++            negation, particule, complement_pronominal, adposition, mot(Etiquette)
 +
 +    Une unité (dépendants fixed, flat, goeswith d'une tête) est d'un seul tenant : elle prend la catégorie de sa tête (représentée si sa
 +    TÊTE l'est), et tous ses mots sont nommés si elle est dans le reste. Une locution prépositive (unité fixed ou flat dont la tête est en
@@ -60,8 +59,8 @@ index 00000000..5c7b1e7c
 +    LIMITES : la partie 1 du libellé seulement (les parties de gabarit et de « ~ » ne sont pas dans la lecture reçue) ; les
 +    types gabarit (D2), individu et recit (la biographie est facultative par la grammaire d'Iconclass, FONDEMENTS § 3) sont hors champ
 +    (type_hors_champ/1) ; un atome couvre un mot par ses termes, sans compter les occurrences (deux fois le même mot : une seule
-+    représentation suffit aux deux) ; une autre raison nomme un mot par son lemme ou sa forme : toutes ses occurrences sont nommées.  */
-+:- module(bilan_mots, [ bilan_des_mots/5, bilan_des_mots/6, reste_non_represente/5, reste_non_represente/6, type_hors_champ/2 ]).
++    représentation suffit aux deux).  */
++:- module(bilan_mots, [ bilan_des_mots/5, reste_non_represente/5, type_hors_champ/2 ]).
 +:- encoding(utf8).
 +:- use_module(library(lists)).
 +:- use_module(library(apply)).
@@ -76,37 +75,14 @@ index 00000000..5c7b1e7c
 +type_hors_champ(recit, biographie).
 +
 +reste_non_represente(L, Type, Ph, Atomes, Mots) :-
-+    reste_non_represente(L, Type, Ph, Atomes, [], Mots).
-+reste_non_represente(L, Type, Ph, Atomes, Raisons, Mots) :-
-+    bilan_des_mots(L, Type, Ph, Atomes, Raisons, Bilan),
++    bilan_des_mots(L, Type, Ph, Atomes, Bilan),
 +    findall(F, member(mot(_, _, F, reste(_)), Bilan), Mots).
 +
 +bilan_des_mots(L, Type, Ph, Atomes, Bilan) :-
-+    bilan_des_mots(L, Type, Ph, Atomes, [], Bilan).
-+bilan_des_mots(L, Type, Ph, Atomes, Raisons, Bilan) :-
-+    must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph), must_be(list, Atomes), must_be(list, Raisons),
++    must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph), must_be(list, Atomes),
 +    b_setval(definitions_langue, L),                                % la langue du lemme (definitions:lemme/3)
 +    findall(Entrees, ( nth1(P, Ph, phrase(Ms)), bilan_de_la_phrase(ctx(L, Type, Ph, Atomes), P, Ms, Entrees) ), Parts),
-+    append(Parts, Bilan0),
-+    include(nomme_un_mot, Raisons, Nommantes),
-+    maplist(nommer_ailleurs(L, Ph, Nommantes), Bilan0, Bilan).
-+
-+% --- les mots qu'une autre raison nomme (bilan total, I3) --------------------------------------------------------------
-+
-+nomme_un_mot(non_couvert(_)).
-+nomme_un_mot(metalangage(_)).
-+
-+% non_couvert(W) : W est le lemme d'un mot (requetes_iconclass:mots_non_couverts/4 et couverture_etendue) ; metalangage(W) : le terme de
-+% la propriété du graphe, forme ou lemme en minuscules
-+mot_de_la_raison(L, non_couvert(W), M) :-
-+    definitions:lemme(L, M, W0), W0 == W.
-+mot_de_la_raison(L, metalangage(W), M) :- formes(L, M, Fs), memberchk(W, Fs).
-+
-+% Une raison peut nommer un mot d'une autre partie du libellé (la partie d'aspect de « 11H(BRUNO)1 » : metalangage(spécifique)) : la lecture reçue ne
-+% l'a pas, il n'y a rien à nommer ici (limite : la partie 1 seulement)
-+nommer_ailleurs(L, Ph, Raisons, mot(P, I, F, Cat0), mot(P, I, F, Cat)) :-
-+    nth1(P, Ph, phrase(Ms)), M = mot(I, _, _, _, _, _, _, _, _), memberchk(M, Ms), !,
-+    (   Cat0 \= reste(_), member(R, Raisons), mot_de_la_raison(L, R, M) -> Cat = reste(nomme_ailleurs(R)) ; Cat = Cat0 ).
++    append(Parts, Bilan).
 +
 +bilan_de_la_phrase(Ctx, P, Ms, Entrees) :-
 +    Ctx = ctx(_, Type, _, _),
@@ -285,7 +261,7 @@ index 00000000..5c7b1e7c
 +% les relations d'un complément (un argument ou un modifieur nominal), sous-types compris
 +position_de_complement(D) :- D \== 'nmod:poss', base(D, B), memberchk(B, [nmod, obl, obj, iobj, conj, appos]).
 diff --git a/oedipamaas/socle/fidelite.pl b/oedipamaas/socle/fidelite.pl
-index c4d00145..9b0ba386 100644
+index c4d00145..1a18fb10 100644
 --- a/oedipamaas/socle/fidelite.pl
 +++ b/oedipamaas/socle/fidelite.pl
 @@ -21,6 +21,8 @@
@@ -303,8 +279,8 @@ index c4d00145..9b0ba386 100644
  
 +    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.3 ;
 +    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
-+    l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste (un mot qu'une autre raison, non_couvert ou
-+    metalangage, nomme déjà y est aussi). Un reste non vide donne la raison complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
++    l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
++    complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
 +    corriger_statut_de_definition/7, D5). Détecteur seul : ni Q_s, ni Q_n, ni type, ni famille ne changent. Une ligne compilee
 +    devient partielle ; une ligne déjà partielle reçoit aussi la raison, à la fin, sans autre effet ; toute autre ligne est rendue
 +    telle quelle (I1, I5). Hors champ : gabarit (D2), individu et recit (biographie facultative).
@@ -321,7 +297,7 @@ index c4d00145..9b0ba386 100644
                        detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
 -                      parenthese_gabarit_non_lue/4 ]).
 +                      parenthese_gabarit_non_lue/4,
-+                      corriger_complements/2, raisons_fcr/6, corriger_statut_de_definition/7 ]).
++                      corriger_complements/2, raisons_fcr/5, corriger_statut_de_definition/7 ]).
  :- encoding(utf8).
  :- use_module(library(lists)).
  :- use_module(library(apply)).
@@ -333,22 +309,21 @@ index c4d00145..9b0ba386 100644
  
  % --- les mots -------------------------------------------------------------------------------------------------------------
  
-@@ -1182,3 +1194,55 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
+@@ -1182,3 +1194,54 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
      ->  member(E-X, Ps), \+ preposition_source(Ts, Role, E, X, _, _), Cause = introuvable
      ;   member(_-_, Ps), Cause = sans_lecture
      ).
 +
 +% --- FCR : un mot du libellé non représenté interdit compilee (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ------------------
 +
-+% raisons_fcr(+Type, +Raisons0, +N, +L, +F, -Raisons) : [complement_non_represente(Mots)] quand des mots de la lecture de la partie 1 ne sont ni
-+% dispensés par leur fonction ni représentés par la suffisante F, ou sont déjà nommés par une autre raison de Raisons0 (non_couvert, metalangage :
-+% bilan_mots:reste_non_represente/6) ; [] sinon
-+raisons_fcr(Type, Raisons0, N, L, F, Rs) :-
++% raisons_fcr(+Type, +N, +L, +F, -Raisons) : [complement_non_represente(Mots)] quand des mots de la lecture de la partie 1 ne sont ni dispensés par leur
++% fonction ni représentés par la suffisante F (bilan_mots:reste_non_represente/5) ; [] sinon
++raisons_fcr(Type, N, L, F, Rs) :-
 +    (   requetes_iconclass:lecture_corrigee(N, L, Ph) -> true
-+    ;   throw(error(existence_error(lecture, N-L), context(fidelite:raisons_fcr/6, 'une ligne compilee doit avoir sa lecture')))
++    ;   throw(error(existence_error(lecture, N-L), context(fidelite:raisons_fcr/5, 'une ligne compilee doit avoir sa lecture')))
 +    ),
 +    atomes_de_la_formule(F, As),
-+    bilan_mots:reste_non_represente(L, Type, Ph, As, Raisons0, Mots),
++    bilan_mots:reste_non_represente(L, Type, Ph, As, Mots),
 +    ( Mots == [] -> Rs = [] ; Rs = [complement_non_represente(Mots)] ).
 +
 +% corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 (la suffisante est alors finale), ligne par
@@ -361,7 +336,7 @@ index c4d00145..9b0ba386 100644
 +ligne_fcr(compilation(N, L, T, S, Ne, St0, Rs, Fa), compilation(N, L, T, S, Ne, St, Rs1, Fa)) :-
 +    memberchk(St0, [compilee, partielle]),
 +    S = requete(_, F), \+ bilan_mots:type_hors_champ(T, _), !,
-+    detecter_lot2(fcr, raisons_fcr(T, Rs), N, L, F, Rn),                      % (l'enveloppe commune des lots : erreur ou échec nommés)
++    detecter_lot2(fcr, raisons_fcr(T), N, L, F, Rn),                          % (l'enveloppe commune des lots : erreur ou échec nommés)
 +    avec_raisons_fcr(Rn, St0, Rs, St, Rs1).
 +ligne_fcr(C, C).
 +
