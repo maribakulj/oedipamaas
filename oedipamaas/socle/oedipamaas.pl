@@ -1654,7 +1654,18 @@ ligne_trop_grande(Ctx, Vs, L0, R, Ligne) :-
     ligne_en_erreur(Ctx, Vs, Id, erreur_interne, null, M, Ligne1),
     valider_ligne_(Ctx, Vs, Ligne1, Ligne).
 
+% Les déchets sont ramassés deux fois, parce qu'une allocation sans ramassage préalable peut épuiser la pile alors que la place est
+% prise par des données déjà mortes (docs/MEMOIRE_COMMANDE.md, § 5) : avant le contrôle, ceux du calcul du document (la relecture alloue
+% beaucoup) ; après lui, la copie relue pour la validation, avant que la ligne ne soit écrite (l'écriture est hors de la garde de
+% valider_ligne/4 : en série, un épuisement là perd le lot). La ligne rendue est L0, ou sa remplaçante : le ramassage ne la change pas.
+% La garde de valider_ligne/4 reste pour une ligne qui ne tient pas même après ramassage.
 valider_ligne_(Ctx, Vs, L0, Ligne) :-
+    garbage_collect,
+    controler_ligne(Ctx, Vs, L0, Ligne),
+    garbage_collect.
+
+% controler_ligne(+Ctx, +Vs, +L0, -Ligne) : la copie relue n'est atteignable que d'ici : morte au retour, le ramassage la reprend
+controler_ligne(Ctx, Vs, L0, Ligne) :-
     atom_json_dict_ecrit(L0, L1), valider_sortie(L1, Es),
     (   Es == [] -> Ligne = L0
     ;   Es = [erreur(Champ, Msg)|_], length(Es, N),
@@ -1736,10 +1747,27 @@ omis_en_dict(Acc, _{codes_omis_par_usage: Somme}) :-
     findall(A-N, ( member(A, Tous), memberchk(A-N, Acc) ), Ps),
     dict_pairs(Somme, omis, Ps).
 
-% le sha256 des octets du fichier, lu par blocs (la sortie d'un lot ne tient pas en mémoire) ; le même que celui du texte relu en UTF-8
-% le fichier est haché par la bibliothèque (crypto_file_hash/3, en C) : rien de ce qui grossit avec la sortie n'est sur les piles de
-% Prolog. L'ancien hachage par blocs lus en Prolog débordait la limite de pile sur une sortie de 601 Mo (rejeu E11, docs/MEMOIRE_COMMANDE.md)
-sha256_du_fichier(Fichier, H) :- crypto_file_hash(Fichier, H, [algorithm(sha256), encoding(octet)]).
+% le sha256 des octets du fichier, lu par blocs (la sortie d'un lot ne tient pas en mémoire) ; le même que celui de crypto_file_hash/3.
+% crypto_file_hash/3 n'est pas employé : il lit le fichier en Prolog, en listes de codes sur la pile, et l'épuise dès qu'une part de la
+% limite est occupée par des données vivantes. Ici chaque bloc de 64 Kio est lu en chaîne (un octet par caractère) et la boucle est
+% terminale. La lecture alloue, et une allocation sans ramassage préalable peut lever resource_error alors que la place est prise par
+% des données mortes : les déchets du lot sont donc ramassés avant. Les blocs déjà hachés restent sur la pile, et le ramassage automatique ne passe pas toujours à temps quand le
+% fichier dépasse la place libre et que de grandes données sont vivantes : ils sont ramassés tous les 16 Mio lus, comme dans k/flux.pl
+% (docs/MEMOIRE_COMMANDE.md, § 5)
+sha256_du_fichier(Fichier, H) :-
+    garbage_collect,
+    crypto_context_new(C0, [algorithm(sha256), encoding(octet)]),
+    setup_call_cleanup(open(Fichier, read, In, [type(binary)]), hacher_blocs(In, C0, C, 0), close(In)),
+    crypto_context_hash(C, H).
+
+% hacher_blocs(+In, +C0, -C, +N0) : N0 est le nombre d'octets déjà lus
+hacher_blocs(In, C0, C, N0) :-
+    read_string(In, 65536, Bloc),
+    (   Bloc == "" -> C = C0
+    ;   string_length(Bloc, L), N1 is N0 + L, crypto_data_context(Bloc, C0, C1),
+        ( N1 // 16777216 =\= N0 // 16777216 -> garbage_collect ; true ),
+        hacher_blocs(In, C1, C, N1)
+    ).
 
 % les agrégats d'une phase sur les valeurs des documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max
 agregat_phase(Vs0, Agg) :-
