@@ -1222,17 +1222,20 @@ ligne_fcr(compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
 ligne_fcr(C, C).
 
 % corriger_statut_de_definition(+N, +L, +Statut0, +Raisons0, -Statut, -Raisons, -Examen) : D5, le statut de definitions_index (lu par projection.pl) reçoit
-% LA MÊME raison que la ligne de requetes_index : celle du détecteur sur la suffisante de requetes_iconclass:compiler/3 pour la même notation et la même
-% langue, quel que soit le statut de cette ligne. Seule une définition compilee peut changer. Examen dit ce qui a été fait, rien ne se tait :
-%   non_demande        la définition n'était pas compilee ;
-%   examinee           le bilan a été fait sur la suffisante de la requête ;
-%   hors_champ(Motif)  gabarit (D2), individu ou recit (biographie) : inchangée ;
-%   sans_suffisante    la requête n'en a pas (non prise en charge, invalide) : rien à comparer à l'arbre, inchangée.
+% LA MÊME raison que la requête de la notation : quand la requête de requetes_iconclass:compiler/3 (sans les corrections d'ensemble, que la chaîne ne
+% connaît pas encore à cette étape) est compilee et que le détecteur la retient, la définition compilee devient partielle avec la même raison. Quand
+% compiler/3 ne la rend pas compilee, rien n'est ajouté : la définition porte des mots que cette requête perd (« sovereign »), et la raison de la requête
+% ne serait pas vraie d'elle. Une ligne de requête rendue partielle par une correction d'ensemble (C14, lots 2 et 3, voisinage) ne l'est pas pour
+% compiler/3 : sa définition est examinée et peut recevoir la raison que sa ligne de requête ne porte pas. Examen dit ce qui a été fait, rien ne se tait :
+%   non_demande                  la définition n'était pas compilee ;
+%   examinee                     le bilan a été fait sur la suffisante de la requête compilee ;
+%   hors_champ(Motif)            gabarit (D2), individu ou recit (biographie) : inchangée ;
+%   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée.
 corriger_statut_de_definition(N, L, compilee, Rs0, St, Rs, Examen) :- !,
-    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, _, _, Fa)),
-    (   S = requete(_, _)
+    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)),
+    (   Sq == compilee
     ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
         corriger_complements([compilation(N, L, T, S, Ne, compilee, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
-    ;   Examen = sans_suffisante, St = compilee, Rs = Rs0
+    ;   Examen = requete_non_compilee(Sq), St = compilee, Rs = Rs0
     ).
 corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).

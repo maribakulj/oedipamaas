@@ -3,8 +3,8 @@
         swipl outils/definitions/compiler_definitions.pl BASE
     Écrit BASE/definitions_index.pl :
       definition(N, Langue, Def)               definitions:definition/3
-      statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : une compilee dont un mot
-                                               n'est pas représenté par la suffisante de la requête est partielle) ; une notation sans définition :
+      statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : une compilee dont la requête
+                                               compilee perd un mot reçoit la même raison et devient partielle) ; une notation sans définition :
                                                non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
     et les comptes par type et par statut sur la sortie d'erreur.
@@ -32,8 +32,8 @@ main :-
            ->  assertz(definitions_index:definition(N, L, Def)), compter(T, ok)
            ;   assertz(sans_definition(N, L, T)), compter(T, echec)
            )),
-    % 2. les statuts : compilation:statut/5, puis FCR (D5) : une définition compilee dont un mot du libellé n'est pas représenté par la
-    % suffisante de la requête est partielle (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
+    % 2. les statuts : compilation:statut/5, puis FCR (D5) : une définition compilee dont la requête (compiler/3, compilee) perd un mot du
+    % libellé reçoit la même raison (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
     findall(N-L-Def, definitions_index:definition(N, L, Def), Lignes),
     concurrent_maplist(statut_de_la_ligne, Lignes, Statuts),
     % 3. l'écriture, avec les sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
@@ -63,7 +63,7 @@ statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen)) :-
     compilation:statut(N, L, Def, St0, Rs0),
     fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen).
 
-% les définitions que FCR fait passer de compilee à partielle, et ce qu'il a examiné des compilee (examinee, hors_champ, sans_suffisante)
+% les définitions que FCR fait passer de compilee à partielle, et ce qu'il a examiné des compilee (examinee, hors_champ, requete_non_compilee)
 comptes_fcr(Statuts) :-
     aggregate_all(count, member(l(_, _, _, partielle, _, compilee, _), Statuts), NP),
     findall(E, member(l(_, _, _, _, _, compilee, E), Statuts), Es0), msort(Es0, Es), clumped(Es, Cl),
