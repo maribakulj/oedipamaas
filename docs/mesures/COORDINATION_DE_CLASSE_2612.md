@@ -449,3 +449,11 @@ l'option (témoin et vérifications de `test_autochargement_chaine_ci.pl`, optio
 fusion (`bf208c17`) : CI `chaine-complete-sur-extraits` en local, 88 passent ; les fichiers que la PR 165 touche ou fait
 travailler (`test_analyseur_libelles.pl` 41, `test_index_fraicheur.pl` 49, `test_option_coordination.pl` 22) passent ; la
 suite entière n'a pas été rejouée. La mesure sur le banc n'est pas rejouée : le verdict du 27/12 reste.
+
+**Troisième fusion (`a0a2f695`, `main` `c045284a`, PR 166, 168, 169), sans conflit.** Base de référence de ce `main` :
+`base_ref_3012s`. Sans l'option, la chaîne reconstruite par la branche lui est identique à l'octet (les cinq produits, le
+registre et le manifeste des libellés) ; avec l'option, mêmes sommes que ci-dessus (`27b1412d…`, `da782177…`), donc mêmes
+comptes et même défaut `43C7123` fr. CI `chaine-complete-sur-extraits` en local : 88 passent. Aucun autochargement sous
+délai avec l'option. `test_ramassage_ligne.pl` 31, `test_analyseur_libelles.pl` 41, `test_index_fraicheur.pl` 49,
+`test_option_coordination.pl` 22 passent. `test_d0b_genres.pl` (82 passent, 1 échoue) et `test_d0b_dr_impl.pl` avec la
+chaîne de la CI (115 passent, 1 échoue) donnent les mêmes résultats sur `main` `c045284a`.
