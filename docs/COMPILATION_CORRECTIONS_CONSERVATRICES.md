@@ -872,14 +872,19 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.2. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.3. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
 Chaque mot de la lecture de la partie 1 est d'une seule catégorie : **dispensé**, **représenté** par la suffisante finale, ou dans le **reste**.
 Un reste non vide donne la raison `complement_non_represente(Mots)`, où `Mots` est la liste des formes du texte, dans l'ordre. Une ligne `compilee` devient
-`partielle` ; une ligne déjà `partielle` reçoit la raison à la fin, pour information ; les autres lignes ne changent pas. Le détecteur ne change ni
-suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et `compiler_avec_voisins/3`.
+`partielle` ; une ligne déjà `partielle` reçoit la raison à la fin, pour information ; les autres lignes (`non_prise_en_charge`, `invalide`) ne changent
+pas. Le détecteur ne change ni suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et
+`compiler_avec_voisins/3`.
+
+Un mot qu'une autre raison de la ligne nomme déjà, `non_couvert(M)` (par son lemme) ou `metalangage(M)` (par sa forme ou son lemme), figure aussi dans
+`Mots`, quelle que soit la catégorie que le bilan lui donnerait seul (bilan total). Toutes les occurrences sont nommées. Une telle raison venue d'une
+autre partie du libellé, dont le mot n'est pas dans la lecture, n'ajoute rien.
 
 `definitions_index` reçoit la raison selon son propre bilan, à la compilation de la définition (`fidelite:corriger_statut_de_definition/7`) : définition
 `compilee` (qui devient `partielle`) ou déjà `partielle`, quand la requête de `compiler/3` est `compilee` et que le détecteur retient des mots sur sa
@@ -892,30 +897,37 @@ Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 | Dispense | Critère |
 |---|---|
 | ponctuation | PUNCT ou relation `punct` |
-| article | DET avec `PronType=Art`, ou `Definite` sans `PronType` ; jamais avec `ExtPos=PRON` ni `Poss=Yes` |
+| article | DET avec `PronType=Art` ; jamais avec `Poss=Yes` |
 | coordination, auxiliaire, copule, explétif | relations `cc`, `aux`, `cop`, `expl` |
 | subordonnant d'une complétive | `mark` sous `ccomp`, `csubj` ou `xcomp` |
 | relatif | PRON ou DET avec `PronType=Rel` |
 | contexte avant « : » | type `classe` seulement |
-| exemple, titre cité, métalangage | en position : segment « e.g. », titre cité en tête, métalangage en tête de ce qui est lu (D4) |
+| exemple, métalangage | en position : segment « e.g. », métalangage en tête de ce qui est lu (D4) |
 | fréquence (D1) | `advmod` déclaré par `necessaire_separee:frequence/2` |
 
-Tout autre mot non représenté est nommé, sans égard à sa forme : possessifs, « à » + infinitif, mots étrangers, « all », subordonnant d'une
-circonstancielle, réfléchi hors `expl`, « etc. » final, numéro d'une référence coupée. Une négation (`Polarity=Neg`) n'est d'aucune classe dispensée. Une
-unité (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête : elle est représentée si l'un de ses membres l'est, et tous ses mots sont nommés si
-elle est dans le reste.
+Tout autre mot non représenté est nommé, sans égard à sa forme : possessifs, « à » + infinitif, mots étrangers, titre cité, « all », subordonnant
+d'une circonstancielle, réfléchi hors `expl`, « etc. » final, numéro d'une référence coupée. Une négation (`Polarity=Neg`) n'est d'aucune classe
+dispensée.
 
-Un mot est représenté s'il porte la variable d'une entité ou d'un événement, ou si un atome le porte (la couverture de C2). Une **adposition** n'est
-représentée que si la relation qu'elle introduit l'est : une relation de même préposition vers la variable de son complément, un rôle de ce complément,
-une identité, ou un terme qui porte à la fois l'adposition et le complément. Une adposition dont le complément a une variable sans la relation est nommée.
+Un mot est représenté s'il porte la variable d'une entité ou d'un événement, ou si un atome le porte (la couverture de C2), y compris dans une référence
+coupée. Une **adposition** n'est représentée que par une relation ou par un composé :
+
+- en `case` seulement, par la relation qu'elle introduit : une relation de même préposition vers la variable de son complément (un génitif porté par
+  `relation(_, '\'', _)` en est une), un rôle de ce complément, ou une identité. Un « de » `det` ou un « à » `advmod` n'est pas couvert par le rôle de
+  son gouverneur ;
+- par un terme qui porte à la fois l'adposition et son complément.
+
+Une **unité** (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête : elle est représentée si sa tête l'est, et tous ses mots sont nommés si elle est
+dans le reste. Une **locution prépositive** (unité `fixed` ou `flat` dont la tête est en `case` ou `mark`) n'est représentée que par la relation qu'elle
+introduit, ou par un composé.
 
 ### 13.2 Limites
 
 - La partie 1 seulement : les parties de gabarit, de « ~ » et les parties de rang supérieur à 1 ne sont pas dans le bilan.
 - Hors champ : `gabarit` (D2) ; `individu` et `recit` (biographie facultative, `FONDEMENTS.md`, § 3).
 - Un atome couvre un mot par ses termes, sans compter les occurrences.
-- À trancher : la couverture d'une adposition par la relation vaut pour tout ADP, quelle que soit sa relation de dépendance (« de » `det` de « de la »,
-  « à » `advmod`), alors que la spécification parle de l'adposition `case`.
-- À trancher : une unité `fixed` ou `flat` est représentée par un seul de ses membres, même quand sa tête est une adposition sans relation.
-- À trancher : le titre cité en tête de libellé reste dispensé (les mots étrangers sont sinon nommés).
+- La variable d'une entité suffit à représenter un mot, même quand aucun atome n'en porte la forme ni le lemme (mots étrangers d'un nom ; « St. », que
+  l'atome `st` porte sans son point).
+- Le partitif « de la » que l'analyseur rattache en `det` a pour tête « de », ADP sans `PronType` : l'unité est nommée, bien que « la » porte
+  `PronType=Art`.
 - La dispense d'un segment d'exemple vaut par phrase de la lecture : quand l'analyseur coupe après « p.ex. », les mots de l'exemple sont nommés.
