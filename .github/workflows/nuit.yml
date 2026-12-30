@@ -180,6 +180,15 @@ jobs:
           python -m pytest tests/test_plunit.py -v -rfEw --junitxml="$JOURNAUX/plunit_ci_base.xml" \
             -k "d0_titre or d0b_dr_impl or e2_passe_narratif" 2>&1 | tee "$JOURNAUX/plunit_ci_base.log"
 
+      # La liste des tests sautés n'est tenue nulle part à la main : elle se régénère ici, des avertissements SautPlunit des deux
+      # passes (groupes à l'intérieur des fichiers compris), et part dans l'artefact (sauts_plunit.tsv).
+      - name: Liste des sauts plunit
+        if: always()
+        run: |
+          set -euo pipefail
+          ls "$JOURNAUX"/plunit*.log >/dev/null 2>&1 || { echo "aucun journal plunit : liste non produite"; exit 0; }
+          python outils/ci/liste_sauts.py "$JOURNAUX/sauts_plunit.tsv" "$JOURNAUX"/plunit*.log | tee "$JOURNAUX/sauts_plunit.resume"
+
       - name: Résumé
         if: always()      # aussi à l'échéance du job : un compte rendu partiel vaut mieux qu'aucun
         run: |
@@ -193,6 +202,7 @@ jobs:
               grep -E '^FAILED |^=+ .*(passed|failed).*=+$' "$f" || true
               echo '```'
             done
+            [ -f "$JOURNAUX/sauts_plunit.resume" ] && echo && echo "Sauts plunit (sauts_plunit.tsv dans l'artefact) : $(cat "$JOURNAUX/sauts_plunit.resume")"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compte rendu (artefact)
