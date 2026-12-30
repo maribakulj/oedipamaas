@@ -73,9 +73,9 @@ class Nuit:
         return self._lancer(["bash", "outils/ci/passe_plunit.sh", str(self.dossier / "plunit.log")],
                             CODE_PYTEST=str(code), SORTIE_PYTEST=journal)
 
-    def marquer(self, branche="main", depot_de_tete=1):
+    def marquer(self, branche="main", depot_de_tete=1, expire=False):
         liste = json.loads(self.artefacts.read_text(encoding="utf-8"))
-        liste.append({"name": f"nuit-tests-joues-{SHA}",
+        liste.append({"name": f"nuit-tests-joues-{SHA}", "expired": expire,
                       "workflow_run": {"head_branch": branche, "repository_id": 1, "head_repository_id": depot_de_tete}})
         self.artefacts.write_text(json.dumps(liste), encoding="utf-8")
 
@@ -136,3 +136,10 @@ def test_une_api_muette_fait_echouer_le_job(nuit):
 def test_seuls_comptent_les_marqueurs_de_main(nuit, marqueur):
     nuit.marquer(**marqueur)
     assert nuit.changement() == (0, "executer=oui")
+
+
+def test_un_marqueur_expire_ne_compte_pas(nuit):
+    nuit.marquer(expire=True)
+    assert nuit.changement() == (0, "executer=oui")
+    nuit.marquer()                                     # à côté de l'expiré, un marqueur vivant compte
+    assert nuit.changement() == (0, "executer=non")
