@@ -20,7 +20,7 @@ en plus de la revue de code, une revue ciblée par l'auditeur sémantique.
 
 ## 2. Les fichiers plunit sautés en CI (règle du 27/12, précisée le 28/12)
 
-En CI, une partie des fichiers plunit qui demandent une base intégrale sont sautés : ils sont 54 au 28/12. Leur
+En CI, une partie des fichiers plunit qui demandent une base intégrale sont sautés : ils sont 54 au 28/12 (55 avec `test_heritage_noms.pl`). Leur
 liste est archivée avec chaque comparaison. Elle ne couvre pas les groupes sautés à l'intérieur d'un fichier joué en
 CI : on y ajoute donc `test_heritage_noms.pl`, en attendant que la liste soit régénérée à partir des lignes
 `PLUNIT-SAUT` de la CI, groupes compris.
