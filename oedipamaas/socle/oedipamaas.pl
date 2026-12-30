@@ -1667,19 +1667,22 @@ omis_en_dict(Acc, _{codes_omis_par_usage: Somme}) :-
 % crypto_file_hash/3 n'est pas employé : il lit le fichier en Prolog, en listes de codes sur la pile, et l'épuise dès qu'une part de la
 % limite est occupée par des données vivantes. Ici chaque bloc de 64 Kio est lu en chaîne (un octet par caractère) et la boucle est
 % terminale. La lecture alloue dans du code étranger, qui peut lever resource_error sans que les déchets aient été ramassés : ceux du
-% lot le sont donc avant. Les blocs déjà hachés restent sur la pile jusqu'au ramassage automatique, qui ne passe pas toujours à temps
-% quand le fichier dépasse la place libre et que de grandes données sont vivantes (docs/MEMOIRE_COMMANDE.md, § 5, limites)
+% lot le sont donc avant. Les blocs déjà hachés restent sur la pile, et le ramassage automatique ne passe pas toujours à temps quand le
+% fichier dépasse la place libre et que de grandes données sont vivantes : ils sont ramassés tous les 16 Mio lus, comme dans k/flux.pl
+% (docs/MEMOIRE_COMMANDE.md, § 5)
 sha256_du_fichier(Fichier, H) :-
     garbage_collect,
     crypto_context_new(C0, [algorithm(sha256), encoding(octet)]),
-    setup_call_cleanup(open(Fichier, read, In, [type(binary)]), hacher_blocs(In, C0, C), close(In)),
+    setup_call_cleanup(open(Fichier, read, In, [type(binary)]), hacher_blocs(In, C0, C, 0), close(In)),
     crypto_context_hash(C, H).
 
-hacher_blocs(In, C0, C) :-
+% hacher_blocs(+In, +C0, -C, +N0) : N0 est le nombre d'octets déjà lus
+hacher_blocs(In, C0, C, N0) :-
     read_string(In, 65536, Bloc),
     (   Bloc == "" -> C = C0
-    ;   crypto_data_context(Bloc, C0, C1),
-        hacher_blocs(In, C1, C)
+    ;   string_length(Bloc, L), N1 is N0 + L, crypto_data_context(Bloc, C0, C1),
+        ( N1 // 16777216 =\= N0 // 16777216 -> garbage_collect ; true ),
+        hacher_blocs(In, C1, C, N1)
     ).
 
 % les agrégats d'une phase sur les valeurs des documents mesurés (les documents sans erreur) : somme, moyenne, médiane, max

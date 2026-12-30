@@ -131,10 +131,9 @@ d'avant le remplacement, avec `OEDIPAMAAS_INDEX_PERIME=accepter`).
 - Le ramassage rend la place des déchets, il n'en crée pas : une ligne dont les données vivantes ne tiennent pas reste une
   `erreur_interne`.
 - Le ramassage de `valider_ligne_/4` parcourt les données vivantes à chaque ligne : son coût croît avec elles.
-- **Hachage d'un fichier plus grand que la place libre.** Les blocs déjà hachés restent sur la pile jusqu'au ramassage
-  automatique, qui ne passe pas toujours à temps. Sous 128 Mio : un fichier de 32 Mio échoue à 70 % de vivant, de 64 Mio à
-  50 %, de 128 Mio ou 1 Gio à 30 %. Aucun cas mesuré où `crypto_file_hash/3` réussit et la boucle par blocs échoue ; sans
-  données vivantes importantes, un fichier de 1 Gio passe. Au diagnostic, il restait 1,5 Mo de vivant avant le hachage. Un
-  ramassage périodique dans la boucle (tous les 16 Mio lus, comme `k/flux.pl`) a tenu dans tous ces cas jusqu'à 70 % : mesuré,
-  non appliqué (hors de la spécification).
+- **Hachage d'un fichier plus grand que la place libre.** Sans ramassage dans la boucle, les blocs déjà hachés restaient sur la
+  pile jusqu'au ramassage automatique, qui ne passe pas toujours à temps (sous 128 Mio : un fichier de 32 Mio échouait à 70 % de
+  vivant, de 64 Mio à 50 %, de 128 Mio ou 1 Gio à 30 %). La boucle ramasse donc les déchets tous les 16 Mio lus, comme `k/flux.pl`
+  (28/12, C7) : fichiers de 16, 64 et 256 Mio tenus jusqu'à 70 % de vivant, mêmes condensats que `crypto_file_hash/3` ; coût sur
+  1 Gio dans le bruit (39,2 à 39,7 s avant, 38,9 à 40,4 s après). Au-delà de 70 % de vivant, rien n'est garanti.
 - La réduction de la taille des preuves écrites (§ 4) reste le remède de fond.
