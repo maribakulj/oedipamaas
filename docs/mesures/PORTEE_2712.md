@@ -123,10 +123,21 @@ leurs sommes, une restauration testée et une ligne au registre de conservation.
 |---|---|---|---|---|---|---|
 | `identites` fr | 0/4 | 49,0 % | 4,0 % | 0/4 | 49,0 % | 5,1 % |
 | `identites` en | 0/0 (1 indécidable) | non évaluable | 2,0 % | 0/0 | non évaluable | 3,0 % |
-| `oeuvre_sujet` fr | 1/149 | 3,7 % | 0/98 | 6/149 | 8,5 % | 1,0 % |
+| `oeuvre_sujet` fr | 1/149 | 3,7 % | 0,0 % (0/98) | 6/149 | 8,5 % | 1,0 % |
 | `oeuvre_sujet` en | 3/147 | 5,8 % | 3,1 % | 15/147 | 16,2 % | 4,2 % |
 | `deux` fr | 1/149 | 3,7 % | 3,0 % | 6/149 | 8,5 % | 4,0 % |
 | `deux` en | 3/147 | 5,8 % | 3,1 % | 15/147 | 16,2 % | 4,2 % |
+
+**Écart de mise en œuvre, déclaré.** La préinscription prévoyait un témoin de 100 codes par langue, pour estimer la
+précision du bras sans option. L'outil l'a tiré par bras, parmi les codes du premier rang inchangés entre ce bras et
+le bras sans option. Ce sont donc des codes du bras sans option, mais l'ensemble où l'on tire dépend du bras. Le
+verdict n'en dépend pas : P4 échoue avec chacun des témoins tirés.
+
+**Documents écartés** (incomplets par délai ou en erreur, dans l'un des deux bras comparés au moins) : 68 en français
+et 40 en anglais, les mêmes pour les trois comparaisons. Du côté du bras sans option, ils se répartissent en
+67 incomplets et 1 document en erreur (fils tué par manque de mémoire) en français, et 40 incomplets en anglais. Les
+bras avec option ont moins d'incomplets : 64, 60 et 62 en français, 27, 27 et 24 en anglais, pour `identites`,
+`oeuvre_sujet` et `deux`. `identites` a aussi un document en erreur, pour la même cause.
 
 La convention du portrait « en buste » ne change rien : aucun élément n'est marqué comme tel. Le témoin est tiré par bras, parmi les codes inchangés de ce bras ; c'est pourquoi il varie d'un bras à l'autre.
 
