@@ -146,15 +146,16 @@
                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
 
-    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.1 ;
+    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.2 ;
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
     l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
     complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
-    corriger_statut_de_definition/7, D5). Détecteur seul : ni Q_s, ni Q_n, ni type, ni famille ne changent. Il ne s'applique
-    qu'aux lignes compilee (I1, I5 : toute autre ligne est rendue telle quelle), de type ni gabarit (D2), ni individu, ni recit (biographie facultative).
+    corriger_statut_de_definition/7, D5). Détecteur seul : ni Q_s, ni Q_n, ni type, ni famille ne changent. Une ligne compilee
+    devient partielle ; une ligne déjà partielle reçoit aussi la raison, à la fin, sans autre effet ; toute autre ligne est rendue
+    telle quelle (I1, I5). Hors champ : gabarit (D2), individu et recit (biographie facultative).
 
     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
-    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9 et C15 à C19 ajoutent aussi leur raison
+    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9, C15 à C19 et FCR ajoutent aussi leur raison
     à une partielle, sans changer son statut).
 
     LOT 1 DE RÉCUPÉRATION CONSTRUCTIVE (chantier A ; SPEC_LOT1.md, D-R0-éq) : une garde dont le critère écrit montre qu'elle ne signale
@@ -1207,35 +1208,40 @@ raisons_fcr(Type, N, L, F, Rs) :-
     ( Mots == [] -> Rs = [] ; Rs = [complement_non_represente(Mots)] ).
 
 % corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 (la suffisante est alors finale), ligne par
-% ligne. Seule une compilee dans le champ peut changer : elle devient partielle. Un détecteur en erreur ou en échec la rend aussi partielle
-% (detecteur_en_erreur(fcr, E), detecteur_en_echec(fcr)) : jamais un silence.
+% ligne, dans le champ. Une compilee dont le reste n'est pas vide devient partielle (les notes recuperee(_) en sont retirées, comme aux lots 2 et 3) ;
+% une partielle reçoit la raison à la fin, pour information, sans autre changement ; les autres statuts sont rendus tels quels. Un détecteur en erreur
+% ou en échec est une raison comme une autre (detecteur_en_erreur(fcr, E), detecteur_en_echec(fcr)) : jamais un silence.
 corriger_complements(Cs0, Cs) :-
     must_be(list, Cs0),
     maplist(ligne_fcr, Cs0, Cs).
-ligne_fcr(compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
+ligne_fcr(compilation(N, L, T, S, Ne, St0, Rs, Fa), compilation(N, L, T, S, Ne, St, Rs1, Fa)) :-
+    memberchk(St0, [compilee, partielle]),
     S = requete(_, F), \+ bilan_mots:type_hors_champ(T, _), !,
     detecter_lot2(fcr, raisons_fcr(T), N, L, F, Rn),                          % (l'enveloppe commune des lots : erreur ou échec nommés)
-    (   Rn == [] -> C = compilation(N, L, T, S, Ne, compilee, Rs, Fa)
-    ;   append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1),
-        C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
-    ).
+    avec_raisons_fcr(Rn, St0, Rs, St, Rs1).
 ligne_fcr(C, C).
 
-% corriger_statut_de_definition(+N, +L, +Statut0, +Raisons0, -Statut, -Raisons, -Examen) : D5, le statut de definitions_index (lu par projection.pl) reçoit
-% LA MÊME raison que la requête de la notation : quand la requête de requetes_iconclass:compiler/3 (sans les corrections d'ensemble, que la chaîne ne
-% connaît pas encore à cette étape) est compilee et que le détecteur la retient, la définition compilee devient partielle avec la même raison. Quand
-% compiler/3 ne la rend pas compilee, rien n'est ajouté : la définition porte des mots que cette requête perd (« sovereign »), et la raison de la requête
-% ne serait pas vraie d'elle. Une ligne de requête rendue partielle par une correction d'ensemble (C14, lots 2 et 3, voisinage) ne l'est pas pour
-% compiler/3 : sa définition est examinée et peut recevoir la raison que sa ligne de requête ne porte pas. Examen dit ce qui a été fait, rien ne se tait :
-%   non_demande                  la définition n'était pas compilee ;
+avec_raisons_fcr([], St, Rs, St, Rs) :- !.
+avec_raisons_fcr(Rn, compilee, Rs, partielle, Rs1) :- !, append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1).
+avec_raisons_fcr(Rn, partielle, Rs, partielle, Rs1) :- append(Rs, Rn, Rs1).
+
+% corriger_statut_de_definition(+N, +L, +Statut0, +Raisons0, -Statut, -Raisons, -Examen) : D5 (lecture b), la définition de definitions_index (lu par
+% projection.pl) reçoit la raison selon son propre bilan, à la compilation de la définition : le bilan se fait sur la suffisante de la requête de
+% requetes_iconclass:compiler/3 (sans les corrections d'ensemble, que la chaîne ne connaît pas encore à cette étape), quand cette requête est compilee.
+% Une définition compilee devient partielle ; une définition déjà partielle reçoit la raison à la fin, pour information. Quand compiler/3 ne rend pas la
+% requête compilee, rien n'est ajouté : la définition porte des mots que cette requête perd (« sovereign »), et la raison ne serait pas vraie d'elle. Une
+% ligne de requête rendue partielle par une correction d'ensemble (C14, lots 2 et 3, voisinage) est compilee pour compiler/3 : sa définition est examinée
+% sur la suffisante d'avant ces corrections. Examen dit ce qui a été fait, rien ne se tait :
+%   non_demande                  la définition n'est ni compilee ni partielle ;
 %   examinee                     le bilan a été fait sur la suffisante de la requête compilee ;
 %   hors_champ(Motif)            gabarit (D2), individu ou recit (biographie) : inchangée ;
 %   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée.
-corriger_statut_de_definition(N, L, compilee, Rs0, St, Rs, Examen) :- !,
+corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
+    memberchk(St0, [compilee, partielle]), !,
     requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)),
     (   Sq == compilee
     ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
-        corriger_complements([compilation(N, L, T, S, Ne, compilee, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
-    ;   Examen = requete_non_compilee(Sq), St = compilee, Rs = Rs0
+        corriger_complements([compilation(N, L, T, S, Ne, St0, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
+    ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
     ).
 corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).

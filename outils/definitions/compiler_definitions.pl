@@ -3,9 +3,9 @@
         swipl outils/definitions/compiler_definitions.pl BASE
     Écrit BASE/definitions_index.pl :
       definition(N, Langue, Def)               definitions:definition/3
-      statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : une compilee dont la requête
-                                               compilee perd un mot reçoit la même raison et devient partielle) ; une notation sans définition :
-                                               non_prise_en_charge
+      statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : quand la requête compilee perd un
+                                               mot, la définition reçoit la raison ; compilee devient partielle, une partielle le reste) ; une notation
+                                               sans définition : non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
     et les comptes par type et par statut sur la sortie d'erreur.
     NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
@@ -33,8 +33,8 @@ main :-
            ->  assertz(definitions_index:definition(N, L, Def)), compter(T, ok)
            ;   assertz(sans_definition(N, L, T)), compter(T, echec)
            )),
-    % 2. les statuts : compilation:statut/5, puis FCR (D5) : une définition compilee dont la requête (compiler/3, compilee) perd un mot du
-    % libellé reçoit la même raison (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
+    % 2. les statuts : compilation:statut/5, puis FCR (D5) : une définition compilee ou partielle dont la requête (compiler/3, compilee) perd un mot du
+    % libellé reçoit la raison (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
     findall(N-L-Def, definitions_index:definition(N, L, Def), Lignes),
     concurrent_maplist(statut_de_la_ligne, Lignes, Statuts),
     % 3. l'écriture, avec les sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
@@ -64,15 +64,17 @@ statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen)) :-
     compilation:statut(N, L, Def, St0, Rs0),
     fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen).
 
-% les définitions que FCR fait passer de compilee à partielle, et ce qu'il a examiné des compilee (examinee, hors_champ, requete_non_compilee).
+% les définitions que FCR fait passer de compilee à partielle, les définitions déjà partielles qui reçoivent la raison, et ce qu'il a examiné des
+% compilee et des partielle (examinee, hors_champ, requete_non_compilee).
 % F-28, L2 : la transition dit aussi leur part renforcée (les notes renforcee(_) d'avant restent dans les raisons : FCR n'en retire aucune).
 comptes_fcr(Statuts) :-
     findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
     length(Perdues, NP),
     aggregate_all(count, member(renforcee(_), Perdues), NRenf),
     (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
-    findall(E, member(l(_, _, _, _, _, compilee, E), Statuts), Es0), msort(Es0, Es), clumped(Es, Cl),
-    format(user_error, "FCR : ~d definitions compilee passent a partielle, dont ~d renforcees avant (part renforcee : ~1f %) ; examen des compilee : ~q~n", [NP, NRenf, PartRenf, Cl]).
+    aggregate_all(count, ( member(l(_, _, _, partielle, Rs1, partielle, _), Statuts), memberchk(complement_non_represente(_), Rs1) ), NA),
+    findall(St0-E, ( member(l(_, _, _, _, _, St0, E), Statuts), E \== non_demande ), Es0), msort(Es0, Es), clumped(Es, Cl),
+    format(user_error, "FCR : ~d definitions compilee passent a partielle, dont ~d renforcees avant (part renforcee : ~1f %) ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NRenf, PartRenf, NA, Cl]).
 
 :- dynamic compte/3, sans_definition/3.
 compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).

@@ -1,17 +1,18 @@
 /*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
-    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.1 du 30/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.2 du 30/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
 
     Le principe : un mot n'est dispensé de représentation que par SA FONCTION DANS L'ARBRE (étiquette, traits, relation de dépendance de
-    l'analyseur), jamais par sa forme. Ce module ne consulte donc aucune liste de mots fermés (sujets:ferme/2 et
-    definitions:mot_ferme/1 n'y servent pas). Deux exceptions, déclarées par la spécification : le métalangage de l'adaptateur, dispensé
-    en tête de libellé seulement (D4), et l'adverbe de fréquence que la ressource déclare (necessaire_separee:frequence/2, D1).
+    l'analyseur), jamais par sa forme ni par sa classe de cause (I2, I3). La liste des dispenses par la fonction est FERMÉE. Ce module ne
+    consulte aucune liste de mots fermés (sujets:ferme/2 et definitions:mot_ferme/1 n'y servent pas). Deux exceptions, déclarées par la
+    spécification : le métalangage de l'adaptateur, dispensé en tête de libellé seulement (D4), et l'adverbe de fréquence que la
+    ressource déclare (necessaire_separee:frequence/2, D1).
 
         bilan_des_mots(+Langue, +Type, +Phrases, +Atomes, -Bilan)
           Phrases  la lecture que le compilateur lit (requetes_iconclass:lecture_corrigee/3)
           Atomes   les atomes de la suffisante FINALE
           Bilan    une entrée mot(P, I, Forme, Categorie) par mot de la lecture, dans l'ordre : le bilan est total (I3)
         reste_non_represente(+Langue, +Type, +Phrases, +Atomes, -Mots)
-          les formes (en minuscules, dans l'ordre du libellé) des mots du reste.
+          les formes du texte (telles que l'analyseur les donne) des mots du reste, dans l'ordre du libellé, répétitions comprises.
 
     Categorie :
       dispense(Classe)
@@ -20,18 +21,16 @@
             exemple                       un segment « e.g. » (requetes_iconclass:ids_d_exemples/2 : les segments que le compilateur écarte)
             titre_cite                    le titre cité en tête (R1 : requetes_iconclass:ids_du_titre_cite/2)
             metalangage_en_tete           D4 : le métalangage en tête de ce qui est lu (après des déterminants ou de la ponctuation seuls)
-          par la fonction (classes fermées de UD) :
-            ponctuation                   PUNCT, relation punct, ou un jeton sans lettre ni chiffre
-            article                       DET avec PronType=Art, ou avec Definite et sans PronType
+          par la fonction (classes fermées de UD ; liste fermée) :
+            ponctuation                   PUNCT ou relation punct
+            article                       DET avec PronType=Art, ou avec Definite et sans PronType ; jamais un possessif
             coordination                  cc
             auxiliaire, copule            aux, cop
             subordonnant_completive       mark sous ccomp, csubj ou xcomp
-            expletif, reflechi            expl ; PRON avec Reflex=Yes (DIAGNOSTIC, § 2)
+            expletif                      expl (les réfléchis que l'analyseur rattache ainsi)
             relatif                       PRON ou DET avec PronType=Rel
           choix de la spécification :
             frequence                     D1 : advmod de fréquence déclaré par la ressource
-            d3(possessif | pronom_hors_complement | determinant | subordonnant | mot_etranger)
-                                          D3 : le palier 2 est mesuré, pas traité
       represente(Comment)
             variable   le mot porte la variable d'une entité ou d'un événement de la suffisante (e_P_I, v_P_I)
             atome      un atome porte le mot (requetes_iconclass:couvert_etendu/5, la couverture de C2)
@@ -41,13 +40,14 @@
       reste(Classe)
             negation, particule, complement_pronominal, adposition, mot(Etiquette)
 
-    Une unité (dépendants fixed, flat, goeswith d'une tête) est d'un seul tenant : elle prend la catégorie de sa tête, et elle est
-    représentée si l'un de ses membres l'est. Les dispenses positionnelles se lisent mot par mot.
+    Une unité (dépendants fixed, flat, goeswith d'une tête) est d'un seul tenant : elle prend la catégorie de sa tête, elle est
+    représentée si l'un de ses membres l'est, et tous ses mots sont nommés si elle est dans le reste. Les dispenses positionnelles se
+    lisent mot par mot.
 
     Ce module ne change rien : fidelite:corriger_complements/2 en fait une raison. Il appelle requetes_iconclass (qualifié, sans
     import : requetes_iconclass importe fidelite, qui importe ce module).
 
-    LIMITES (v0.1) : la partie 1 du libellé seulement (les parties de gabarit et de « ~ » ne sont pas dans la lecture reçue) ; les
+    LIMITES (v0.2) : la partie 1 du libellé seulement (les parties de gabarit et de « ~ » ne sont pas dans la lecture reçue) ; les
     types gabarit (D2), individu et recit (la biographie est facultative par la grammaire d'Iconclass, FONDEMENTS § 3) sont hors champ
     (type_hors_champ/1) ; un atome couvre un mot par ses termes, sans compter les occurrences (deux fois le même mot : une seule
     représentation suffit aux deux).  */
@@ -61,13 +61,13 @@
 :- use_module(raisonnement, []).
 
 % type_hors_champ(?Type, ?Motif) : les lignes dont le bilan n'est pas demandé
-type_hors_champ(gabarit, d2).                       % la branche gabarit ne lit pas le libellé (D2, hors du périmètre de la v0.1)
+type_hors_champ(gabarit, d2).                       % la branche gabarit ne lit pas le libellé (D2, hors du périmètre)
 type_hors_champ(individu, biographie).              % la biographie d'un individu est facultative (FONDEMENTS § 3)
 type_hors_champ(recit, biographie).
 
 reste_non_represente(L, Type, Ph, Atomes, Mots) :-
     bilan_des_mots(L, Type, Ph, Atomes, Bilan),
-    findall(W, ( member(mot(_, _, F, reste(_)), Bilan), downcase_atom(F, W) ), Mots).
+    findall(F, member(mot(_, _, F, reste(_)), Bilan), Mots).
 
 bilan_des_mots(L, Type, Ph, Atomes, Bilan) :-
     must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph), must_be(list, Atomes),
@@ -104,7 +104,7 @@ categorie_d_unite(Ctx, P, Ms, Paires, T, T-Cat) :-
     M = mot(T, _, _, _, _, _, _, _, _), memberchk(M, Ms),
     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
     ;   member(Membre-T, Paires), represente(Ctx, P, Ms, Membre, Comment) -> Cat = represente(Comment)
-    ;   choix_de_specification(Ctx, Ms, M, Classe) -> Cat = dispense(Classe)
+    ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
     ).
 
@@ -141,8 +141,8 @@ metalangage_en_tete([M|Ms], Avant, Ids) :-
 
 % --- les dispenses par la fonction dans l'arbre -----------------------------------------------------------------------
 
-fonction_dispensee(_, mot(_, F, _, C, _, _, D, _, _), ponctuation) :-
-    ( C == 'PUNCT' ; base(D, punct) ; \+ lettre_ou_chiffre(F) ), !.
+fonction_dispensee(_, mot(_, _, _, C, _, _, D, _, _), ponctuation) :-
+    ( C == 'PUNCT' ; base(D, punct) ), !.
 fonction_dispensee(Ms, mot(_, _, _, C, Tr, H, D, _, _), Classe) :-
     \+ memberchk('Polarity'='Neg', Tr),                             % une négation n'est d'aucune classe dispensée
     base(D, B),
@@ -152,14 +152,12 @@ fonction_dispensee(Ms, mot(_, _, _, C, Tr, H, D, _, _), Classe) :-
     ;   B == cop -> Classe = copule
     ;   B == mark, completive(Ms, H) -> Classe = subordonnant_completive
     ;   B == expl -> Classe = expletif
-    ;   C == 'PRON', memberchk('Reflex'='Yes', Tr) -> Classe = reflechi
     ;   memberchk(C, ['PRON', 'DET']), memberchk('PronType'='Rel', Tr) -> Classe = relatif
     ), !.
 
-lettre_ou_chiffre(F) :- atom_codes(F, Cs), member(X, Cs), code_type(X, alnum), !.
-
 article(Tr) :-
     \+ memberchk('ExtPos'='PRON', Tr),
+    \+ memberchk('Poss'='Yes', Tr),                                  % le déterminant possessif n'est pas un article
     (   memberchk('PronType'='Art', Tr) -> true
     ;   memberchk('Definite'=_, Tr), \+ memberchk('PronType'=_, Tr)
     ).
@@ -213,23 +211,10 @@ normalise(W, N) :- ( raisonnement:normaliser_nom(W, N) -> true ; N = W ).
 formes(L, M, Formes) :-
     M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, Fm), definitions:lemme(L, M, W), sort([Fm, W], Formes).
 
-% --- les choix D1 et D3 -----------------------------------------------------------------------------------------------
+% --- le choix D1 ------------------------------------------------------------------------------------------------------
 
-choix_de_specification(ctx(L, _, _, _), _, mot(_, F, _, _, _, _, D, _, _), frequence) :-    % D1
+adverbe_de_frequence(ctx(L, _, _, _), mot(_, F, _, _, _, _, D, _, _)) :-
     base(D, advmod), necessaire_separee:frequence(L, Fs), downcase_atom(F, W), memberchk(W, Fs), !.
-choix_de_specification(_, Ms, M, d3(Classe)) :-                                              % D3 : le palier 2
-    M = mot(_, _, _, C, Tr, _, D, _, _),
-    \+ memberchk('Polarity'='Neg', Tr), D \== 'compound:prt',
-    palier_2(C, Tr, D, Ms, M, Classe), !.
-
-palier_2(C, Tr, D, _, _, possessif) :-
-    memberchk(C, ['PRON', 'DET']), ( memberchk('Poss'='Yes', Tr) ; D == 'nmod:poss' ; D == 'det:poss' ), !.
-palier_2('PRON', _, _, Ms, M, pronom_hors_complement) :- !, \+ complement_pronominal(Ms, M).
-palier_2('DET', Tr, D, Ms, M, determinant) :- !,
-    \+ ( memberchk('ExtPos'='PRON', Tr), ( position_de_complement(D) -> true ; sous_complement_pronominal(Ms, M) ) ).
-palier_2('SCONJ', _, D, _, _, subordonnant) :- \+ base(D, case), !.
-palier_2(C, _, D, _, _, subordonnant) :- memberchk(C, ['ADP', 'PART']), base(D, mark), !.
-palier_2('X', _, _, _, _, mot_etranger).
 
 % --- la classe d'un mot du reste --------------------------------------------------------------------------------------
 
@@ -249,9 +234,6 @@ tete_pronominale(mot(_, _, _, C, Tr, _, _, _, _)) :-
     (   C == 'PRON', \+ memberchk('PronType'='Rel', Tr), \+ memberchk('Reflex'='Yes', Tr)
     ;   C == 'DET', memberchk('ExtPos'='PRON', Tr)
     ), !.
-complement_pronominal(Ms, M) :-
-    M = mot(_, _, _, _, _, _, D, _, _),
-    ( tete_pronominale(M), position_de_complement(D) -> true ; sous_complement_pronominal(Ms, M) ).
 sous_complement_pronominal(Ms, mot(_, _, _, _, _, H, _, _, _)) :-
     tete_de(Ms, H, Mh),
     (   Mh = mot(_, _, _, _, _, _, D, _, _), tete_pronominale(Mh), position_de_complement(D) -> true
