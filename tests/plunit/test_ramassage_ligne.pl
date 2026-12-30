@@ -4,6 +4,15 @@
     C1 : valider_ligne/4 ramasse les déchets avant l'écriture-relecture JSON de la ligne.
     C2 : sha256_du_fichier/2 les ramasse avant le hachage.
     C3 : la ligne est rendue inchangée ; une ligne qui ne tient pas, même après ramassage, reste une erreur_interne.
+    C5, C7 (amendement 1) : le hachage lit par blocs et ramasse les blocs déjà hachés tous les 16 Mio lus.
+    C8 (amendement 2) : valider_ligne/4 ramasse aussi à la fin, pour que la copie relue par la validation soit reprise avant
+    l'écriture de la ligne (série et --texte : ecrire_ligne/2 ; fils du lot parallèle : lot_parallele:ecrire_la_ligne/2).
+
+    LES CAS DES AMENDEMENTS (préfixes c2_, c7_, c8_) distinguent chacun un ramassage que les cas du 28/12 ne voyaient plus :
+    c2_ le ramassage initial du hachage (32 et 64 Mio derrière 75 et 80 % de déchets) ; c7_ le ramassage périodique (128 Mio,
+    la moitié de la limite vivante) ; c8_ le ramassage final de la validation (ligne aux milliers d'objets imbriqués, écrite
+    juste après sa validation). Leurs témoins n'emploient pas le prédicat éprouvé : boucle de hachage écrite ici d'après C5 et
+    C7, relecture JSON nue.
 
     COMMENT LES DÉCHETS SONT FABRIQUÉS (dechets_morts/1). Comme dans le calcul d'un gros document : de grandes structures
     sont VIVANTES au moment d'un passage du ramasse-miettes (garbage_collect/0 en tient lieu), puis meurent. Observé
@@ -12,14 +21,16 @@
     n'est changé.
     Tout se passe dans un fil à pile de 128 Mio (limite/1), le même procédé à l'échelle réduite que sous 1 Gio.
 
-    TÉMOINS. Le scénario dépend de la politique du ramasse-miettes de SWI-Prolog : les tests « temoin_... » vérifient, sans
-    passer par le code testé, que les mêmes déchets font bien échouer la relecture et le hachage nus. S'ils échouent (autre
+    TÉMOINS. Le scénario dépend de la politique du ramasse-miettes de SWI-Prolog : les tests « temoin_... » et « cN_temoin_... »
+    vérifient, sans passer par le prédicat éprouvé, que le même scénario fait bien échouer la relecture, le hachage ou
+    l'écriture nus. S'ils échouent (autre
     version de SWI-Prolog), les tests de non-régression ne prouvent plus rien : il faut les recalibrer, pas les retirer.
 
     Graine des propriétés : 2812 ; variable : OEDIPAMAAS_GRAINE_RAMASSAGE=N swipl -g run_tests -t halt <ce fichier>. */
 :- use_module('../../oedipamaas/socle/oedipamaas').
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
+:- use_module('../../oedipamaas/socle/lot_parallele', []).
 :- use_module(library(plunit)).
 :- use_module(library(json)).
 :- use_module(library(zlib)).
@@ -158,6 +169,158 @@ cas_hachage(cas(N, P)) :- random_between(0, 200000, N), random_between(0, 75, P)
 
 octets(N, S) :- length(Cs, N), maplist([C]>>random_between(0, 255, C), Cs), string_codes(S, Cs).
 
+% --- amendements : le hachage (C5, C7) ------------------------------------------------------------------------------------
+
+mio(M, Octets) :- Octets is M * 1048576.
+
+% fabriquer(+Octets, -F) : un fichier temporaire ; chaque Mio commence par son numéro (des blocs permutés changent le condensat)
+fabriquer(Octets, F) :-
+    length(Cs, 1048576), maplist(=(0'a), Cs), string_codes(Base, Cs),
+    sub_string(Base, 0, 1048568, _, Corps),
+    Entiers is Octets // 1048576, Reste is Octets mod 1048576,
+    tmp_file_stream(binary, F, S),
+    forall(between(1, Entiers, I), ( format(string(Numero), "~|~`0t~d~8+", [I]), write(S, Numero), write(S, Corps) )),
+    ( Reste > 0 -> sub_string(Base, 0, Reste, _, Fin), write(S, Fin) ; true ),
+    close(S).
+
+% sur_un_fichier(+Octets, :But) : call(But, F, H), H condensat attendu (sha256sum) ; le fichier est supprimé quoi qu'il arrive
+sur_un_fichier(Octets, But) :-
+    setup_call_cleanup(fabriquer(Octets, F), ( sha256sum(F, H), call(But, F, H) ), delete_file(F)).
+
+% sous_charge(+V, +P, :But) : But est appelé avec V % de la limite vivants pendant tout l'appel, après P % de déchets
+sous_charge(V, P, But) :-
+    limite(Lim), N is Lim * V // 100 // 65600,
+    length(Cs, 65536), maplist(=(0'x), Cs), string_codes(Bloc, Cs),
+    blocs(N, Bloc, Vivant),
+    dechets_morts(P),
+    call(But),
+    length(Vivant, N).
+
+hacher_sous_charge(F, V, P, R) :-
+    sous_charge(V, P, catch(( oedipamaas:sha256_du_fichier(F, H), R = condensat(H) ), error(E, _), R = erreur(E))).
+
+% la boucle de C5 et C7 écrite ici, chaque ramassage débrayable : le témoin, sans le prédicat éprouvé
+temoin_sous_charge(F, V, P, Initial, Periodique, R) :-
+    sous_charge(V, P, catch(( hacher_temoin(F, Initial, Periodique, H), R = condensat(H) ),
+                            error(resource_error(X), _), R = epuise(X))).
+
+hacher_temoin(F, Initial, Periodique, H) :-
+    ( Initial == oui -> garbage_collect ; true ),
+    crypto_context_new(C0, [algorithm(sha256), encoding(octet)]),
+    setup_call_cleanup(open(F, read, In, [type(binary)]), boucle_temoin(In, Periodique, C0, C, 0), close(In)),
+    crypto_context_hash(C, H).
+
+boucle_temoin(In, Periodique, C0, C, N0) :-
+    read_string(In, 65536, Bloc),
+    (   Bloc == "" -> C = C0
+    ;   string_length(Bloc, L), N1 is N0 + L, crypto_data_context(Bloc, C0, C1),
+        ( Periodique == oui, N1 // 16777216 =\= N0 // 16777216 -> garbage_collect ; true ),
+        boucle_temoin(In, Periodique, C1, C, N1)
+    ).
+
+eprouver_hachage(V, P, F, H) :-
+    dans_un_fil(hacher_sous_charge(F, V, P), R),
+    assertion(R == condensat(H)).
+
+eprouver_temoin(V, P, Initial, Periodique, Attendu, F, H) :-
+    dans_un_fil(temoin_sous_charge(F, V, P, Initial, Periodique), R),
+    (   Attendu == condensat -> assertion(R == condensat(H))
+    ;   assertion(R = epuise(_))
+    ).
+
+% deux tirages, un par régime : déchets (C2) et données vivantes (C7) ; taille non multiple du bloc
+cas_gros(dechets, cas(Octets, 0, P)) :-
+    random_between(32, 64, M), random_between(1, 65535, X), mio(M, O), Octets is O + X, random_between(75, 80, P).
+cas_gros(vivant, cas(Octets, V, 0)) :-
+    random_between(64, 128, M), random_between(1, 65535, X), mio(M, O), Octets is O + X, random_between(45, 55, V).
+
+% --- amendement 2 : la validation puis l'écriture (C8) ---------------------------------------------------------------------
+
+ctx_historique(_{raisonneur: historique}).
+
+% les versions d'une ligne de la baseline (raisonneur historique : ni noyau, ni K, ni marqueurs du récit)
+versions_historiques(Vs) :-
+    versions_de_reference(V0), del_dict(marqueurs_recit, V0, _, V1),
+    Vs = V1.put(k_mode, null).put(k_rangs, null).put(politique, null).put(langues, null).put(noyau, null).
+
+% une ligne erreur_historique conforme dont `historique` porte N objets imbriqués : sa relecture par la validation alloue des
+% dizaines de Mio, et son écriture alloue beaucoup à son tour (le contre-exemple de la revue du 30/12)
+ligne_imbriquee(Vs, N, L) :-
+    objets(1, N, ch("x", "lien", "un mot"), Cs),
+    ctx_historique(Ctx),
+    oedipamaas:ligne_en_erreur(Ctx, Vs, "d1", erreur_historique, null, "erreur de la baseline", L1),
+    L = L1.put(historique, _{erreur: "e", etablis: Cs}).
+
+% les chaînes constantes sont partagées par tous les objets : la ligne en mémoire est ainsi petite devant sa copie relue
+objets(I, N, _, []) :- I > N, !.
+objets(I, N, Ch, [_{code: S, preuve: _{chemin: [I, X, _{a: A, b: 1.5}], texte: T}}|Cs]) :-
+    Ch = ch(X, A, T),
+    format(string(S), "c~d", [I]), I1 is I + 1,
+    objets(I1, N, Ch, Cs).
+
+% les deux écritures de la commande : le lot en série (--texte emploie le même ecrire_ligne/2) et le fils du lot parallèle
+ecrire_par(serie, F, L) :-
+    oedipamaas:compte_initial(C0),
+    setup_call_cleanup(open(F, write, Out, [encoding(utf8)]),
+                       oedipamaas:ecrire_et_compter(Out, L-m(erreur), C0, _), close(Out)).
+ecrire_par(fils, F, L) :- lot_parallele:ecrire_la_ligne(F, L).
+
+valider_puis_ecrire(Vs, N, Variante, V, Chemin, F, r(Verdict, Ecriture)) :-
+    ligne_imbriquee(Vs, N, L1),
+    ( Variante == hors_schema -> L0 = L1.put(champ_hors_schema, 1) ; L0 = L1 ),
+    sous_charge(V, 0, valider_et_ecrire(Vs, L0, Chemin, F, Verdict, Ecriture)).
+
+valider_et_ecrire(Vs, L0, Chemin, F, Verdict, Ecriture) :-
+    ctx_historique(Ctx),
+    oedipamaas:valider_ligne(Ctx, Vs, L0, L),
+    verdict(L0, L, Verdict),
+    catch(( ecrire_par(Chemin, F, L), Ecriture = ecrite ), error(resource_error(X), _), Ecriture = epuise(X)).
+
+% le témoin : relecture nue puis écriture nue (width(0), une ligne), sans le code éprouvé ; ramassé avant la relecture, comme
+% le demande C1
+relire_puis_ecrire(Vs, N, Ramasser, F, R) :-
+    ligne_imbriquee(Vs, N, L),
+    garbage_collect,
+    relire(L, _),
+    ( Ramasser == oui -> garbage_collect ; true ),
+    catch(( ecrire_nu(F, L), R = ecrite ), error(resource_error(X), _), R = epuise(X)).
+
+ecrire_nu(F, L) :-
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]), ( json_write_dict(O, L, [width(0)]), nl(O) ), close(O)).
+
+% les octets attendus : la ligne donnée, inchangée, écrite par le test dans le fil principal (pile non limitée à 128 Mio)
+meme_octets_que_la_ligne(Vs, N, F) :-
+    tmp_file(c8_attendu, A),
+    setup_call_cleanup(( ligne_imbriquee(Vs, N, L), ecrire_nu(A, L) ),
+                       ( sha256sum(A, H), sha256sum(F, H1), assertion(H1 == H) ),
+                       delete_file(A)).
+
+supprimer_si_present(F) :- ( exists_file(F) -> delete_file(F) ; true ).
+
+% la ligne conforme est rendue inchangée ET écrite, octet pour octet
+eprouver_ecriture(Vs, N, V, Chemin) :-
+    tmp_file(c8, F),
+    call_cleanup(
+        ( dans_un_fil(valider_puis_ecrire(Vs, N, conforme, V, Chemin, F), R),
+          assertion(R == r(inchangee, ecrite)),
+          ( R == r(inchangee, ecrite) -> meme_octets_que_la_ligne(Vs, N, F) ; true ) ),
+        supprimer_si_present(F)).
+
+% la ligne de remplacement (refus) est écrite entière : une seule ligne JSON, avec le code attendu
+eprouver_remplacement(Vs, N, Variante, Chemin, Code) :-
+    tmp_file(c8, F),
+    call_cleanup(
+        ( dans_un_fil(valider_puis_ecrire(Vs, N, Variante, 0, Chemin, F), R),
+          assertion(R = r(remplacee("d1", Code, _), ecrite)),
+          setup_call_cleanup(open(F, read, In, [encoding(utf8)]),
+                             ( json_read_dict(In, J, []), read_string(In, _, Suite) ), close(In)),
+          assertion(J.erreur.code == Code),
+          assertion(Suite == "\n") ),
+        supprimer_si_present(F)).
+
+% deux tirages : une ligne quelconque, puis une dans la zone où l'écriture non ramassée échoue (58 000 à 62 000 objets)
+cas_ecriture(Min-Max, cas(N, Chemin)) :- random_between(Min, Max, N), random_member(Chemin, [serie, fils]).
+
 :- begin_tests(ramassage_ligne).
 
 % C1, témoin : ces déchets font échouer la relecture nue d'une ligne de 1 Mio
@@ -252,6 +415,94 @@ test(propriete_condensat) :-
            ( octets(N, S), fichier([S], F), sha256sum(F, H),
              call_cleanup(dans_un_fil(hacher_apres_dechets(F, P, non), R), delete_file(F)),
              assertion(R == condensat(H)) )).
+
+% C2, témoin : sans ramassage initial (la boucle ramasse pourtant tous les 16 Mio), 32 Mio derrière 75 % de déchets échouent
+test(c2_temoin_sans_ramassage_initial_la_pile_est_epuisee) :-
+    mio(32, O), sur_un_fichier(O, eprouver_temoin(0, 75, non, oui, epuisee)).
+
+% C2, témoin : la même boucle avec le ramassage initial aboutit
+test(c2_temoin_avec_ramassage_initial_le_condensat_sort) :-
+    mio(32, O), sur_un_fichier(O, eprouver_temoin(0, 75, oui, oui, condensat)).
+
+% C2, non-régression : gros fichiers derrière les déchets du calcul
+test(c2_gros_fichier_derriere_les_dechets, forall(member(Mio-P, [32-75, 64-80]))) :-
+    mio(Mio, O), sur_un_fichier(O, eprouver_hachage(0, P)).
+
+% C7, témoin : sans ramassage périodique (ramassé pourtant au début), 128 Mio avec la moitié de la limite vivante échouent
+test(c7_temoin_sans_ramassage_periodique_la_pile_est_epuisee) :-
+    mio(128, O), sur_un_fichier(O, eprouver_temoin(50, 0, oui, non, epuisee)).
+
+% C7, témoin : la même boucle avec le ramassage périodique aboutit
+test(c7_temoin_avec_ramassage_periodique_le_condensat_sort) :-
+    mio(128, O), sur_un_fichier(O, eprouver_temoin(50, 0, oui, oui, condensat)).
+
+% C7, non-régression
+test(c7_gros_fichier_avec_la_moitie_vivante) :-
+    mio(128, O), sur_un_fichier(O, eprouver_hachage(50, 0)).
+
+% C7, cas limites : la période de 16 Mio, à un octet près
+test(c7_limites_de_la_periode, forall(member(O, [16777215, 16777216, 16777217]))) :-
+    sur_un_fichier(O, eprouver_hachage(50, 0)).
+
+% C7, négatif : un octet de plus après la période change le condensat (jamais celui d'un préfixe)
+test(c7_un_octet_de_plus_change_le_condensat) :-
+    sur_un_fichier(16777216, [F1, _]>>dans_un_fil(hacher_sous_charge(F1, 50, 0), R1)),
+    sur_un_fichier(16777217, [F2, _]>>dans_un_fil(hacher_sous_charge(F2, 50, 0), R2)),
+    assertion(R1 = condensat(_)), assertion(R2 = condensat(_)), assertion(R1 \== R2).
+
+% C2, C7, propriété : tailles, déchets et vivant tirés (graine)
+test(c2_c7_propriete_gros_fichiers) :-
+    graine(G), set_random(seed(G)),
+    cas_gros(dechets, C1), cas_gros(vivant, C2),
+    forall(member(cas(Octets, V, P), [C1, C2]),
+           ( format(user_error, "graine ~w : cas(~d octets, ~d % vivant, ~d % déchets)~n", [G, Octets, V, P]),
+             sur_un_fichier(Octets, eprouver_hachage(V, P)) )).
+
+% C8, témoin : la relecture puis l'écriture, sans ramassage entre les deux, épuisent la pile à l'écriture
+test(c8_temoin_l_ecriture_apres_la_relecture_epuise_la_pile) :-
+    versions_historiques(Vs), tmp_file(c8_temoin, F),
+    call_cleanup(dans_un_fil(relire_puis_ecrire(Vs, 60000, non, F), R), supprimer_si_present(F)),
+    assertion(R = epuise(_)).
+
+% C8, témoin : la relecture, un ramassage, l'écriture : la ligne sort
+test(c8_temoin_ramassee_la_ligne_s_ecrit) :-
+    versions_historiques(Vs), tmp_file(c8_temoin, F),
+    call_cleanup(dans_un_fil(relire_puis_ecrire(Vs, 60000, oui, F), R), supprimer_si_present(F)),
+    assertion(R == ecrite).
+
+% C8, non-régression : la ligne validée s'écrit, en série comme dans un fil du lot parallèle
+test(c8_ligne_validee_puis_ecrite, forall(member(Chemin-N, [serie-60000, fils-60000, serie-62000, fils-62000]))) :-
+    versions_historiques(Vs),
+    eprouver_ecriture(Vs, N, 0, Chemin).
+
+% C8, non-régression en série avec des données encore vivantes (les descriptions et les analyses du lot), dans la proportion du
+% constat
+test(c8_ligne_validee_puis_ecrite_avec_vivant) :-
+    versions_historiques(Vs), vivant_du_constat(V),
+    eprouver_ecriture(Vs, 35000, V, serie).
+
+% C8, négatif : une grande ligne hors du schéma reste refusée, et la ligne de refus s'écrit
+test(c8_ligne_non_conforme_refusee_puis_ecrite) :-
+    versions_historiques(Vs),
+    eprouver_remplacement(Vs, 60000, hors_schema, serie, "sortie_non_conforme").
+
+% C8 et C3, négatif : une ligne qui ne tient pas, même ramassée, reste une erreur_interne, écrite
+test(c8_ligne_trop_grande_reste_signalee_et_ecrite) :-
+    versions_historiques(Vs),
+    eprouver_remplacement(Vs, 70000, conforme, fils, "erreur_interne").
+
+% C8, cas limites : aucun objet, un seul
+test(c8_limites_de_la_ligne, forall(member(Chemin-N, [serie-0, fils-1]))) :-
+    versions_historiques(Vs),
+    eprouver_ecriture(Vs, N, 0, Chemin).
+
+% C8, propriété : toute ligne conforme rendue inchangée s'écrit, octet pour octet
+test(c8_propriete_ligne_validee_puis_ecrite) :-
+    versions_historiques(Vs), graine(G), set_random(seed(G)),
+    cas_ecriture(1-40000, C1), cas_ecriture(58000-62000, C2),
+    forall(member(cas(N, Chemin), [C1, C2]),
+           ( format(user_error, "graine ~w : cas(~d objets, ~w)~n", [G, N, Chemin]),
+             eprouver_ecriture(Vs, N, 0, Chemin) )).
 
 :- end_tests(ramassage_ligne).
 
