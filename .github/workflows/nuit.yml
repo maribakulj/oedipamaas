@@ -56,7 +56,7 @@ jobs:
             # seuls comptent les marqueurs posés par une exécution sur main de CE dépôt. Une API muette ou une réponse inattendue
             # font échouer le job : pas de repli vers « inchangé »
             marqueurs="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=nuit-tests-joues-$GITHUB_SHA&per_page=100" \
-                          --jq '[.artifacts[] | select(.workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)] | length')"
+                          --jq '[.artifacts[] | select(.workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id and (.expired | not))] | length')"
             [[ "$marqueurs" =~ ^[0-9]+$ ]] || { echo "réponse inattendue de l'API : « $marqueurs »" >&2; exit 1; }
             if [ "$marqueurs" != 0 ]; then executer=non; fi
           fi
