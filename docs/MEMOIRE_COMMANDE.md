@@ -33,7 +33,7 @@ de 17 780 cadres) n'a pas été reproduit isolément.
    document »), validée à son tour ; elle compte au manifeste et met le code de sortie à 1. Le lot continue. Seule
    `resource_error` est capturée : toute autre exception suit son chemin d'avant. La ligne de remplacement ne garde pas
    `declarations` (ni `historique` en mode baseline), à la différence du chemin `sortie_non_conforme` : elle reste conforme,
-   mais la déclaration d'un titre est perdue pour ce document.
+   mais la déclaration d'un titre est perdue pour ce document. La garde ne couvre pas l'écriture de la ligne validée (§ 5).
 3. **Hachage par la bibliothèque** (remplacé le 28/12, § 5). `sha256_du_fichier/2` appelait `crypto_file_hash/3`. Ce texte
    disait « hachage en C », avec une mémoire indépendante de la taille de la sortie : c'était inexact. La bibliothèque calcule le
    condensat en C, mais lit le fichier en Prolog, en listes de codes sur la pile (`update_hash/3`, la même boucle que l'ancien
@@ -71,9 +71,10 @@ après `garbage_collect/0`) ; avant le hachage du manifeste, il ne reste que 1,5
 
 ### Cause
 
-Les déchets du calcul d'un gros document ne sont pas ramassés avant des étapes qui allouent beaucoup, en partie dans du code
-étranger (lecture de flux pour la relecture JSON et pour le hachage) : cette allocation ne déclenche pas le ramasse-miettes et
-lève directement `resource_error`. De plus, `crypto_file_hash/3` ne lit pas le fichier en C : il le lit en listes de codes sur
+Les déchets du calcul d'un gros document ne sont pas ramassés avant des étapes qui allouent beaucoup : une allocation sans
+ramassage préalable, dans du code étranger (lecture de flux, hachage) ou non (dans le contre-exemple de l'écriture, ci-dessous, la
+pile s'épuise dans le code Prolog de `library(json)`), peut lever `resource_error` alors que la place est prise par des données
+déjà mortes. De plus, `crypto_file_hash/3` ne lit pas le fichier en C : il le lit en listes de codes sur
 la pile, et l'épuise même sans déchets dès que 30 % de la limite est occupée par des données vivantes (tableau ci-dessous, fichier de 16 Mio).
 Cas minimal (sans donnée) : sous `--stack-limit=200m`, avec 120 Mo de déchets
 (`numlist(1, 5000000, L), length(L, _)`), `crypto_file_hash/3` sur un fichier de 100 Mo lève `resource_error(stack)` ; précédé de
@@ -81,15 +82,26 @@ Cas minimal (sans donnée) : sous `--stack-limit=200m`, avec 120 Mo de déchets
 
 ### Correction
 
-`garbage_collect/0` au début de `valider_ligne_/4` (donc avant l'écriture et la relecture JSON de chaque ligne, en lot série comme
-en lot parallèle) et au début de `sha256_du_fichier/2`. Ni la ligne, ni le manifeste, ni l'ordre ne changent. La garde
+`garbage_collect/0` en trois points : au début de `valider_ligne_/4` (donc avant l'écriture et la relecture JSON de chaque ligne),
+à la fin de `valider_ligne_/4` (avant l'écriture de la ligne validée, ci-dessous) et au début de `sha256_du_fichier/2`. Les deux
+premiers valent en lot série, en lot parallèle et en mode `--texte`. Ni la ligne, ni le manifeste, ni l'ordre ne changent. La garde
 `ligne_trop_grande/5` reste.
+
+**Écriture de la ligne validée (30/12).** La copie relue par la validation restait sur la pile pendant l'écriture de la ligne, qui
+est hors de la garde de `valider_ligne/4`. Contre-exemple (ligne fabriquée, fil de 128 Mio, sans déchets préalables) : une ligne en
+erreur dont `historique` porte 60 000 objets imbriqués passe la validation, puis son écriture lève `resource_error(stack)` après
+2,9 Mo écrits. En série, le lot était alors perdu (code 2, ligne tronquée dans `SORTIE.partiel`) ; en parallèle, le document
+finissait en `erreur_interne` (fils perdu). Avec le ramassage de fin, la copie relue est reprise avant l'écriture : les lignes de
+55, 60, 62 et 65 milliers s'écrivent entières ; à 66 milliers et plus, c'est la validation qui ne tient pas, comme avant, et la
+ligne devient une `erreur_interne`. La ligne rendue reste celle qui a été validée, sans recopie.
 
 `sha256_du_fichier/2` n'appelle plus `crypto_file_hash/3` : après le ramassage, il lit le fichier par blocs de 64 Kio en chaînes
 (`read_string/3`) et met à jour un contexte (`crypto_context_new/2`, `crypto_data_context/3`, `crypto_context_hash/2` ; sha256,
 octets), en boucle terminale. Les condensats sont ceux de `crypto_file_hash/3` (contrôlés sur des octets quelconques, de 0 à
-1 048 579 octets, autour des multiples du bloc). Le ramassage initial reste nécessaire : sans lui, sous 128 Mio, la boucle
-épuise la pile sur un fichier de 64 Mio derrière 60 % de déchets.
+1 048 579 octets, autour des multiples du bloc). Le ramassage initial reste nécessaire avec celui de la boucle (limites,
+ci-dessous) : sans lui, sous 128 Mio, la pile s'épuise sur un fichier de 32 ou de 64 Mio derrière 75 % de déchets.
+
+Tests : `tests/plunit/test_ramassage_ligne.pl` (sans base ni K).
 
 Sonde (limite de pile 128 Mio, fichier de 16 Mio, part de la limite occupée par des données vivantes pendant tout l'appel) :
 
@@ -126,14 +138,25 @@ d'avant le remplacement, avec `OEDIPAMAAS_INDEX_PERIME=accepter`).
 | `descriptions_ci`, parallèle | 9,00 s | 9,03 s | +0,3 % |
 | `entree_avec_fautes`, parallèle | 7,97 s | 8,10 s | +1,6 % |
 
+**Coût du ramassage de fin de validation (30/12)**, mesuré sur les lots de la CI contre la version qui ne l'avait pas :
+26,4 ms au total pour les 10 lignes de `descriptions_ci` (5,5 ms au plus), 1,6 ms pour les 6 lignes d'`entree_avec_fautes`.
+Durée totale d'un lot, médiane de 10 exécutions alternées : de -0,3 % à +0,5 % (série et parallèle, 6,9 à 8,7 s). Sorties des
+deux lots identiques hors `versions` et durées. Le document du constat n'a pas été rejoué après les ramassages de la boucle de
+hachage et de fin de validation.
+
 ### Limites
 
 - Le ramassage rend la place des déchets, il n'en crée pas : une ligne dont les données vivantes ne tiennent pas reste une
   `erreur_interne`.
-- Le ramassage de `valider_ligne_/4` parcourt les données vivantes à chaque ligne : son coût croît avec elles.
+- Les deux ramassages de `valider_ligne_/4` parcourent les données vivantes à chaque ligne : leur coût croît avec elles. Pour un
+  ramassage seul (éléments de lot de 2 Kio) : 0,2 ms pour 2 Mio vivants, 39 ms pour 107 Mio, 202 ms pour 430 Mio. En lot série, les
+  analyses de tout le lot restent vivantes ; aucun grand lot n'a été mesuré.
 - **Hachage d'un fichier plus grand que la place libre.** Sans ramassage dans la boucle, les blocs déjà hachés restaient sur la
   pile jusqu'au ramassage automatique, qui ne passe pas toujours à temps (sous 128 Mio : un fichier de 32 Mio échouait à 70 % de
   vivant, de 64 Mio à 50 %, de 128 Mio ou 1 Gio à 30 %). La boucle ramasse donc les déchets tous les 16 Mio lus, comme `k/flux.pl`
-  (28/12, C7) : fichiers de 16, 64 et 256 Mio tenus jusqu'à 70 % de vivant, mêmes condensats que `crypto_file_hash/3` ; coût sur
-  1 Gio dans le bruit (39,2 à 39,7 s avant, 38,9 à 40,4 s après). Au-delà de 70 % de vivant, rien n'est garanti.
+  (28/12, C7) : fichiers de 16, 32, 64, 128, 256 Mio et 1 Gio tenus jusqu'à 70 % de vivant, mêmes condensats que
+  `crypto_file_hash/3`. Coût sur 1 Gio, mesuré sans données vivantes seulement : 38,63 à 39,66 s sans ce ramassage (5 essais),
+  38,68 à 40,39 s avec (4 essais), donc dans le bruit. Au-delà de 70 % de vivant, rien n'est garanti.
+- **Écriture de la ligne.** Elle reste sans garde : le ramassage de fin de validation lui rend la place de la copie relue, mais
+  rien ne démontre qu'elle tient toujours. Si elle épuisait la pile, le lot série serait encore perdu.
 - La réduction de la taille des preuves écrites (§ 4) reste le remède de fond.
