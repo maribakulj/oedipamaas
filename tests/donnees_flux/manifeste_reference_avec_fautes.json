@@ -13,7 +13,7 @@
  "raisonneur": "noyau-0.4",
  "versions": {
   "analyseur": "udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
-  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:3dbf5331b9f3d5c68aae755218ee2f73c0fc5107b1e6ca283a2b1beb7782c0a0",
+  "base": "iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:2d3c7e7a93024395dcab64826f1d42be6ad2a28c0b0c49bc081df2cfdc901e7f",
   "k": "adaptateur_historique 0.4 ; wordnet 3.0 ; wolf omw-1.4 ; perimetre(historique) ; options([])",
   "k_mode": {
    "mode": "historique",

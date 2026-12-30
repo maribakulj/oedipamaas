@@ -1,9 +1,10 @@
-# Classes d'écarts autorisés : lot FCR (spécification v0.2, sha256 2ea0f235853f663a…), écrites AVANT toute production
+# Classes d'écarts autorisés : lot FCR (spécification v0.3, sha256 c49940f3c42117e8…), écrites AVANT toute production
 
 Arbre de départ : l'arbre « après » de l'étape 0 (`arbre_apres_lot_etape0.json`, 6dd1c4fb89b9957a4611c875e2db11fca60339d6).
-Arbre après : le même, augmenté du seul diff du lot FCR (fichiers moteur ; ni docs ni tests).
+Arbre après : le même, augmenté du seul diff du lot FCR (fichiers moteur ; ni docs ni tests). Cette liste remplace celle écrite pour la v0.2
+(`1390ec14…`), qui reste archivée ; les références comparées « avant » sont celles de l'étape 0, pas celles de la v0.2.
 
-Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, « ligne déjà partielle ») et des règles de sortie existantes. Aucune n'est tirée d'une sortie.
+Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, v0.2, v0.3) et des règles de sortie existantes. Aucune n'est tirée d'une sortie de la base de la CI.
 
 - **K1. Empreinte.** La feuille `versions.base` (l'index des requêtes change) : lignes de sortie des lots, mode `--texte`, manifestes.
 - **K2. Ligne d'index `compilee` -> `partielle`** (la ligne reçoit `complement_non_represente(Mots)` à la fin de ses raisons ; les notes `recuperee(_)`
@@ -16,13 +17,14 @@ Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, « ligne déjà partiell
     depuis les lignes de la sortie.
 - **K3. Ligne d'index déjà `partielle`** (information, sans autre effet) : la seule raison `complement_non_represente(Mots)` à la fin de
   `compilation.raisons`, et sa recopie dans le détail de la raison de non-établissement `compilation_partielle`. Statut, usage inchangés.
+  Depuis la v0.3, `Mots` contient aussi les mots que `non_couvert` ou `metalangage` nomment déjà.
 
 Interdit (arrêt de la procédure) : tout code ajouté, retiré ou déplacé ; tout changement de statut de code, de preuve, d'hypothèse, de formule
 (suffisante, nécessaire), de type, de famille, de qualification, d'erreur ; tout changement des récapitulatifs ; toute raison
-`detecteur_en_echec` ou `detecteur_en_erreur`.
+`detecteur_en_echec` ou `detecteur_en_erreur` ; toute raison ajoutée à une ligne `non_prise_en_charge` ou `invalide`.
 
 Index (FCR-3) : `requetes_index.pl` ne change que par K2 et K3 ; `definitions_index.pl` ne change que par `compilee` -> `partielle` avec la raison, ou
 par la raison ajoutée à une définition déjà `partielle` ; `libelles_lus.pl` identique.
 
-Lignes attendues d'après la spécification : 31A2523 en (`against`, `other`), 48C812 fr (`derrière`) ; toute autre ligne que la v0.2 ajoute est listée
-après production, avec sa cause (mot et fonction dans l'arbre).
+Lignes attendues d'après la spécification : 31A2523 en (`against`, `each`, `other`), 48C812 fr (`derrière`) ; toute autre ligne est listée après
+production, avec sa cause (mot, catégorie du bilan et fonction dans l'arbre).

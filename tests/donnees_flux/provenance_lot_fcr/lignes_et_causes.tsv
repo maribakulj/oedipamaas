@@ -1,325 +1,407 @@
-notation	langue	type	statut_avant	mots	causes (forme:UPOS:deprel:cause)
-11D3	en	scene	partielle	[as]	as:ADP:case:adposition non portée
-11D3281	en	scene	partielle	[as]	as:ADP:case:adposition non portée
-11D33	en	classe	partielle	[together]	together:ADV:advmod:ADV advmod
-11D33	fr	classe	partielle	[autres]	autres:ADJ:amod:ADJ amod
-11D3311	en	classe	partielle	[as]	as:ADP:case:adposition non portée
-11G1	en	classe	partielle	[nine]	nine:NUM:nummod:NUM nummod
-11G1	fr	classe	partielle	[neuf]	neuf:NUM:nummod:NUM nummod
-11G192	en	scene	partielle	[as]	as:ADP:case:adposition non portée
-11G1926	en	classe	partielle	[other]	other:ADJ:amod:ADJ amod
-11G1926	fr	classe	partielle	[autres,de,armes]	autres:ADJ:amod:ADJ amod ; de:ADP:case:adposition non portée ; armes:NOUN:root:NOUN root
-11I3	en	classe	partielle	[twelve,with]	twelve:NUM:nummod:NUM nummod ; with:ADP:case:adposition non portée
-11I3	fr	classe	partielle	[douze,avec,de,de]	douze:NUM:nummod:NUM nummod ; avec:ADP:case:adposition non portée ; de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-11I4	en	classe	partielle	[with]	with:ADP:case:adposition non portée
-11I4	fr	classe	partielle	[de,de]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-11I42	en	classe	partielle	[four]	four:NUM:nummod:NUM nummod
-11I42	fr	classe	partielle	[quatre]	quatre:NUM:nummod:NUM nummod
-11I426	en	classe	partielle	[with,four,six]	with:ADP:case:adposition non portée ; four:NUM:nummod:NUM nummod ; six:NUM:conj:NUM conj
-11I426	fr	classe	partielle	[à,quatre,six]	à:ADP:case:adposition non portée ; quatre:NUM:nmod:NUM nmod ; six:NUM:conj:NUM conj
-11I4261	en	classe	partielle	[four]	four:NUM:nummod:NUM nummod
-11I4261	fr	classe	partielle	[quatre,celle,'d\'','d\'','d\'',un,'d\'','d\'']	quatre:NUM:nummod:NUM nummod ; celle:PRON:conj:pronom ; d':ADP:case:adposition non portée ; d':ADP:case:adposition non portée ; d':ADP:case:adposition non portée ; un:PRON:conj:pronom ; d':ADP:case:adposition non portée ; d':ADP:case:adposition non portée
-11I51	fr	classe	partielle	['Grand']	Grand:ADJ:amod:ADJ amod
-11P11	en	scene	partielle	['Ecclesia\'',with]	Ecclesia':INTJ:discourse:INTJ discourse ; with:ADP:case:adposition non portée
-11P11	fr	scene	partielle	[bannière]	bannière:ADJ:conj:ADJ conj
-11P112	en	classe	partielle	[as,bride,of]	as:ADV:advmod:ADV advmod ; bride:ADP:case:adposition non portée ; of:ADP:case:adposition non portée
-11P3	en	classe	partielle	[in,in]	in:ADP:case:adposition non portée ; in:ADP:case:adposition non portée
-11P3	fr	classe	partielle	[religieux,autres,de]	religieux:ADJ:conj:ADJ conj ; autres:ADJ:conj:ADJ conj ; de:ADP:case:adposition non portée
-11P31	en	classe	partielle	[in,in,general]	in:ADP:case:adposition non portée ; in:ADP:case:adposition non portée ; general:ADJ:nmod:ADJ nmod
-11P31	fr	classe	partielle	[religieux,autres,de,clergé,en,général]	religieux:ADJ:conj:ADJ conj ; autres:ADJ:conj:ADJ conj ; de:ADP:case:adposition non portée ; clergé:NOUN:root:NOUN root ; en:ADP:advmod:adposition non portée ; général:NOUN:fixed:NOUN fixed
-11P312	en	classe	partielle	[sacred]	sacred:ADJ:conj:ADJ conj
-11P342	en	classe	partielle	['etc.',in]	etc.:X:conj:mot étranger (X) ; in:ADP:case:adposition non portée
-11P342	fr	classe	partielle	['etc.',de]	etc.:X:appos:mot étranger (X) ; de:ADP:case:adposition non portée
-11P3612	en	classe	partielle	['etc.',in]	etc.:X:conj:mot étranger (X) ; in:ADP:case:adposition non portée
-11P3612	fr	classe	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-11Q21	en	scene	partielle	[one]	one:NUM:nummod:NUM nummod
-11Q33	en	classe	partielle	[withdrawal,into]	withdrawal:ADV:advmod:ADV advmod ; into:ADP:case:adposition non portée
-11Q331	en	classe	partielle	[anchorite]	anchorite:ADV:advmod:ADV advmod
-13B4	en	classe	partielle	[at]	at:ADP:case:adposition non portée
-13B4	fr	classe	partielle	[s]	s:X:appos:mot étranger (X)
-13B46	fr	scene	partielle	[de,de,invisibles]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée ; invisibles:ADJ:amod:ADJ amod
-23K	en	genre	partielle	[by,in,so,of,'\'']	by:ADP:case:adposition non portée ; in:ADP:case:adposition non portée ; so:ADV:advmod:ADV advmod ; of:ADP:case:adposition non portée ; ':PART:case:adposition non portée
-23K	fr	genre	partielle	[par,de,dans,'soi-disant','Travaux',de]	par:ADP:case:adposition non portée ; de:ADP:case:adposition non portée ; dans:ADP:case:adposition non portée ; soi-disant:PROPN:root:PROPN root ; Travaux:PROPN:appos:PROPN appos ; de:ADP:case:adposition non portée
-23K11	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K11	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K12	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K12	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K13	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K13	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K21	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K21	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K22	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K22	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K23	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K23	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K31	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K31	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K32	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K32	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K33	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K33	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K41	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K41	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K42	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K42	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23K43	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-23K43	fr	classe	partielle	[ses]	ses:DET:det:possessif
-23O	en	classe	partielle	[zodiac,twelve,together]	zodiac:X:advmod:mot étranger (X) ; twelve:NUM:nummod:NUM nummod ; together:ADV:advmod:ADV advmod
-23O	fr	classe	partielle	[douze]	douze:NUM:nummod:NUM nummod
-25A91	en	scene	partielle	[geodesy]	geodesy:INTJ:discourse:INTJ discourse
-25F23	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-25F9	en	classe	partielle	['-shapen']	-shapen:ADJ:amod:ADJ amod
-25H1	en	genre	partielle	[in]	in:ADP:case:adposition non portée
-25H1	fr	genre	partielle	[de]	de:ADP:case:adposition non portée
-25H2	en	genre	partielle	[with]	with:ADP:case:adposition non portée
-25H2	fr	genre	partielle	[avec,'d\'']	avec:ADP:case:adposition non portée ; d':ADP:case:adposition non portée
-25H231	en	scene	partielle	[with]	with:ADP:case:adposition non portée
-25H232	en	classe	compilee	[etc]	etc:X:list:mot étranger (X)
-25H232	fr	classe	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-25I1	en	classe	partielle	[in,general,'veduta\'']	in:ADP:case:adposition non portée ; general:ADJ:nmod:ADJ nmod ; veduta':INTJ:discourse:INTJ discourse
-25I144	en	classe	partielle	[square,etc]	square:ADJ:root:ADJ root ; etc:X:conj:mot étranger (X)
-25I1451	en	scene	partielle	[across,etc]	across:ADP:case:adposition non portée ; etc:X:conj:mot étranger (X)
-25I14511	en	scene	partielle	['i.e.']	i.e.:X:advmod:mot étranger (X)
-25I14511	fr	scene	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-29A	en	scene	partielle	[as]	as:SCONJ:case:adposition non portée
-29A	fr	scene	partielle	[de]	de:ADP:case:adposition non portée
-31A216	en	classe	partielle	[in,general]	in:ADP:case:adposition non portée ; general:ADJ:nmod:ADJ nmod
-31A231	fr	scene	partielle	[debout]	debout:ADV:advmod:ADV advmod
-31A2313	en	scene	partielle	[one]	one:NUM:nummod:NUM nummod
-31A2313	fr	scene	partielle	[debout,sur]	debout:ADV:advmod:ADV advmod ; sur:ADP:case:adposition non portée
-31A25	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-31A25	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-31A251	en	classe	partielle	[of,in,general]	of:ADP:case:adposition non portée ; in:ADP:case:adposition non portée ; general:ADJ:nmod:ADJ nmod
-31A251	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-31A252	en	classe	partielle	[of,in,to,each,other]	of:ADP:case:adposition non portée ; in:ADP:case:adposition non portée ; to:ADP:case:adposition non portée ; each:DET:det:déterminant non article ; other:ADJ:nmod:ADJ nmod
-31A252	fr	classe	partielle	[de,de]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-31A2523	en	classe	compilee	[against,each,other]	against:ADP:case:adposition non portée ; each:DET:det:déterminant non article ; other:ADJ:nmod:ADJ nmod
-31A253	en	classe	partielle	[of,in]	of:ADP:case:adposition non portée ; in:ADP:case:adposition non portée
-31A253	fr	classe	partielle	[de,de]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-31A2534	fr	classe	partielle	[vers]	vers:ADP:case:adposition non portée
-31A254	en	classe	partielle	[of,in,another]	of:ADP:case:adposition non portée ; in:ADP:case:adposition non portée ; another:DET:det:déterminant non article
-31A254	fr	classe	partielle	[de,autre]	de:ADP:case:adposition non portée ; autre:ADJ:amod:ADJ amod
-31A2541	en	scene	partielle	[someone,by]	someone:PRON:obj:pronom ; by:ADP:case:adposition non portée
-31A2541	fr	scene	partielle	['quelqu\'un',par]	quelqu'un:PRON:obj:pronom ; par:ADP:case:adposition non portée
-31A255	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-31A255	fr	classe	partielle	[de,de]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-31A2554	en	classe	partielle	[of,thumb,other]	of:ADP:case:adposition non portée ; thumb:NUM:nmod:NUM nmod ; other:ADJ:amod:ADJ amod
-31A2554	fr	classe	partielle	[de,de,autres]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée ; autres:ADJ:amod:ADJ amod
-31A2556	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-31A2556	fr	classe	partielle	[de,de]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-31A2741	en	scene	partielle	[something]	something:PRON:obj:pronom
-31A2741	fr	scene	partielle	[quelque]	quelque:DET:det:déterminant non article
-31A27412	en	scene	partielle	[down,something]	down:ADP:compound:prt:adposition non portée ; something:PRON:obj:pronom
-31A27412	fr	scene	partielle	[quelque,vers]	quelque:DET:det:déterminant non article ; vers:ADP:case:adposition non portée
-31A2743	en	scene	partielle	[at,something]	at:ADP:case:adposition non portée ; something:PRON:obl:pronom
-31A2743	fr	scene	partielle	[quelque]	quelque:DET:det:déterminant non article
-31A2748	en	scene	partielle	[something]	something:PRON:obj:pronom
-31A2748	fr	scene	partielle	[quelque]	quelque:DET:det:déterminant non article
-31A275	en	scene	partielle	[some]	some:DET:det:déterminant non article
-31A275	fr	scene	partielle	[quelques]	quelques:DET:det:déterminant non article
-31A2761	fr	scene	partielle	['s\'']	s':PRON:obj:pronom
-31A28	en	classe	partielle	[his]	his:PRON:nmod:poss:possessif
-31A28	fr	classe	partielle	[son]	son:DET:det:possessif
-31A351	fr	classe	partielle	[agréable]	agréable:ADJ:xcomp:ADJ xcomp
-31A352	fr	classe	partielle	[désagréable]	désagréable:ADJ:xcomp:ADJ xcomp
-31A51	fr	scene	partielle	[sa]	sa:DET:det:possessif
-31A513	en	scene	partielle	[up]	up:ADP:compound:prt:adposition non portée
-31A513	fr	scene	partielle	[se]	se:PRON:obj:pronom
-31A554	en	scene	partielle	[someone,else]	someone:PRON:obj:pronom ; else:ADJ:amod:ADJ amod
-31A554	fr	scene	partielle	['quelqu\'un']	quelqu'un:PRON:obj:pronom
-31A559	en	scene	partielle	[partially]	partially:ADV:advmod:ADV advmod
-31A559	fr	scene	partielle	[partiellement]	partiellement:ADV:advmod:ADV advmod
-31B	en	classe	partielle	[mind]	mind:INTJ:discourse:INTJ discourse
-31B8	en	classe	partielle	[fool,numskull]	fool:INTJ:discourse:INTJ discourse ; numskull:INTJ:discourse:INTJ discourse
-31B8	fr	classe	partielle	[fou,imbécile]	fou:ADJ:root:ADJ root ; imbécile:ADJ:conj:ADJ conj
-31D	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-31D	fr	classe	partielle	[ses]	ses:DET:det:possessif
-31D1121	en	classe	partielle	[tot]	tot:PART:root:PART root
-31D12	en	classe	partielle	[youth]	youth:ADV:advmod:ADV advmod
-31D82	en	classe	partielle	[his]	his:PRON:nmod:poss:possessif
-31D82	fr	classe	partielle	[son]	son:DET:det:possessif
-31E	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-31E4	en	scene	partielle	[from,dead]	from:ADP:case:adposition non portée ; dead:ADJ:obl:ADJ obl
-31F	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-31F3	en	classe	partielle	[together,with,one,more]	together:ADV:advmod:ADV advmod ; with:ADP:case:adposition non portée ; one:NUM:nummod:NUM nummod ; more:ADJ:conj:ADJ conj
-31F3	fr	classe	partielle	['Mort',en,compagnie,'d\'',de,plusieurs,personnes]	Mort:NOUN:root:NOUN root ; en:ADP:case:adposition non portée ; compagnie:NOUN:nmod:NOUN nmod ; d':ADP:case:adposition non portée ; de:ADP:case:adposition non portée ; plusieurs:DET:det:déterminant non article ; personnes:NOUN:conj:NOUN conj
-31G3	en	classe	partielle	[after]	after:ADP:case:adposition non portée
-31G3	fr	classe	partielle	[après]	après:ADP:case:adposition non portée
-32B36	en	classe	partielle	[pre,'-modern']	pre:X:advmod:mot étranger (X) ; -modern:ADJ:amod:ADJ amod
-32B382	fr	classe	partielle	[asiatique]	asiatique:ADJ:conj:ADJ conj
-32B383	en	classe	partielle	[of,indigenous,'South']	of:ADP:case:adposition non portée ; indigenous:ADJ:conj:ADJ conj ; South:ADJ:amod:ADJ amod
-32B383	fr	classe	partielle	[indigène]	indigène:ADJ:conj:ADJ conj
-33A53	fr	scene	partielle	[dessus]	dessus:ADV:advmod:ADV advmod
-33C22	fr	classe	partielle	['-vous','d\'']	-vous:PRON:nsubj:pronom ; d':ADP:case:adposition non portée
-33C221	en	scene	partielle	[one,for,other]	one:NUM:nummod:NUM nummod ; for:ADP:case:adposition non portée ; other:ADJ:obl:ADJ obl
-33C231	fr	scene	partielle	[dans,un,de]	dans:ADP:case:adposition non portée ; un:PRON:appos:pronom ; de:ADP:case:adposition non portée
-34B	en	scene	partielle	[in,outside]	in:ADP:case:adposition non portée ; outside:ADP:case:adposition non portée
-34B	fr	scene	partielle	[à,à]	à:ADP:case:adposition non portée ; à:ADP:case:adposition non portée
-34B1	en	scene	partielle	[in]	in:ADP:case:adposition non portée
-34B1	fr	scene	partielle	[à]	à:ADP:case:adposition non portée
-41A2	en	classe	partielle	[interior,of]	interior:ADP:case:adposition non portée ; of:ADP:case:adposition non portée
-41A71	en	scene	partielle	[furniture,to,on]	furniture:ADJ:root:ADJ root ; to:PART:mark:mark hors complétive ; on:ADP:compound:prt:adposition non portée
-41A71	fr	scene	partielle	[meubles,pour,de]	meubles:ADJ:root:ADJ root ; pour:ADP:mark:mark hors complétive ; de:ADP:case:adposition non portée
-41A713	en	scene	partielle	[for,etc]	for:ADP:case:adposition non portée ; etc:X:advmod:mot étranger (X)
-41A713	fr	scene	partielle	[dessus,de,'etc.']	dessus:ADV:advmod:ADV advmod ; de:ADP:case:adposition non portée ; etc.:X:root:mot étranger (X)
-41A76	en	scene	partielle	[furniture,to,on,in]	furniture:ADJ:root:ADJ root ; to:PART:mark:mark hors complétive ; on:ADP:obl:adposition non portée ; in:ADP:conj:adposition non portée
-41A76	fr	scene	partielle	[meubles,pour,dessus,dedans]	meubles:ADJ:root:ADJ root ; pour:ADP:mark:mark hors complétive ; dessus:ADV:advmod:ADV advmod ; dedans:ADP:conj:adposition non portée
-41C3	en	classe	partielle	[etc]	etc:X:conj:mot étranger (X)
-41C3	fr	classe	partielle	[vaisselle,'etc.']	vaisselle:ADJ:parataxis:ADJ parataxis ; etc.:X:appos:mot étranger (X)
-41C351	fr	classe	partielle	[surtout]	surtout:ADV:advmod:ADV advmod
-41C6	en	classe	partielle	[still]	still:ADV:advmod:ADV advmod
-41C6	fr	classe	partielle	[avec,de]	avec:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-41C69	en	classe	partielle	[still]	still:ADV:advmod:ADV advmod
-41C69	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-41D	fr	classe	partielle	[habillement]	habillement:ADV:advmod:ADV advmod
-41D2653	en	classe	partielle	[braid]	braid:AUX:root:AUX root
-42A56	en	scene	partielle	[up]	up:ADV:advmod:ADV advmod
-42B	en	classe	compilee	[their]	their:PRON:nmod:poss:possessif
-42B	fr	classe	compilee	[leurs]	leurs:DET:det:possessif
-42B74	en	classe	partielle	[especially,their]	especially:ADV:advmod:ADV advmod ; their:PRON:nmod:poss:possessif
-42B74	fr	classe	partielle	[leur]	leur:DET:det:possessif
-42B741	fr	classe	partielle	[son]	son:DET:det:possessif
-42D	en	classe	partielle	[betrothal]	betrothal:ADJ:root:ADJ root
-42F	en	classe	partielle	[at]	at:ADP:case:adposition non portée
-42F	fr	classe	partielle	[à]	à:ADP:case:adposition non portée
-42F3	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-42G21	fr	classe	partielle	[à]	à:ADP:case:adposition non portée
-43A3	en	classe	partielle	[circus]	circus:ADJ:conj:ADJ conj
-43A3	fr	classe	partielle	[cirque]	cirque:ADJ:conj:ADJ conj
-43A37	en	classe	partielle	[circus]	circus:ADJ:conj:ADJ conj
-43A37	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-43A42	en	classe	partielle	[public]	public:ADJ:conj:ADJ conj
-43A425	en	classe	partielle	[of,etc]	of:ADP:case:adposition non portée ; etc:X:conj:mot étranger (X)
-43A425	fr	classe	partielle	[de,'etc.']	de:ADP:case:adposition non portée ; etc.:X:conj:mot étranger (X)
-43C21	en	classe	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-43C21	fr	classe	partielle	['etc.',à]	etc.:X:appos:mot étranger (X) ; à:ADP:case:adposition non portée
-43C7111	fr	scene	partielle	[sur]	sur:ADP:case:adposition non portée
-43C72	fr	scene	partielle	[de]	de:ADP:case:adposition non portée
-43C78	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-43C8	en	classe	partielle	[for]	for:ADP:case:adposition non portée
-43C8	fr	classe	partielle	[pour,pour]	pour:ADP:case:adposition non portée ; pour:ADP:case:adposition non portée
-44B12	fr	classe	partielle	[royaux]	royaux:ADJ:amod:ADJ amod
-44B127	en	classe	partielle	[his]	his:PRON:nmod:poss:possessif
-44B127	fr	classe	partielle	[ses]	ses:DET:det:possessif
-44B15	fr	classe	partielle	[sa]	sa:DET:det:possessif
-44B19	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-44C	en	classe	partielle	[his]	his:PRON:nmod:poss:possessif
-44C	fr	classe	partielle	[ses]	ses:DET:det:possessif
-44E131	fr	classe	partielle	['d\'']	d':ADP:case:adposition non portée
-44F6	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-44F6	fr	classe	partielle	[ses]	ses:DET:det:possessif
-44F74	en	scene	partielle	[by]	by:ADP:case:adposition non portée
-45B6	fr	classe	partielle	['n\'',pas,de]	n':ADV:advmod:ADV advmod ; pas:ADV:advmod:ADV advmod ; de:ADP:case:adposition non portée
-45B8	en	classe	partielle	[after]	after:ADP:case:adposition non portée
-45B8	fr	classe	partielle	[après]	après:ADP:case:adposition non portée
-45C17	en	classe	compilee	[etc]	etc:X:conj:mot étranger (X)
-45C17	fr	classe	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-45C2	en	classe	partielle	[other]	other:ADJ:amod:ADJ amod
-45C2	fr	classe	partielle	[autre]	autre:ADJ:conj:ADJ conj
-45D	en	classe	partielle	[insignia]	insignia:INTJ:discourse:INTJ discourse
-46A12532	fr	scene	partielle	[sa]	sa:DET:det:possessif
-46A163	fr	classe	compilee	[sa]	sa:DET:det:possessif
-46A23	en	classe	partielle	[between,unimportant,before,superior,before]	between:ADP:case:adposition non portée ; unimportant:ADJ:conj:ADJ conj ; before:ADP:case:adposition non portée ; superior:ADJ:nmod:ADJ nmod ; before:ADP:case:adposition non portée
-46A23	fr	classe	partielle	[devant,puissant]	devant:ADP:case:adposition non portée ; puissant:ADJ:nmod:ADJ nmod
-46A54	en	classe	partielle	[dumb]	dumb:ADJ:conj:ADJ conj
-46A61	en	classe	partielle	['esp.',etc]	esp.:ADV:advmod:ADV advmod ; etc:X:conj:mot étranger (X)
-46A61	fr	classe	partielle	[de,'etc.']	de:ADP:case:adposition non portée ; etc.:X:conj:mot étranger (X)
-46A82	en	classe	partielle	[back,to]	back:ADV:advmod:ADV advmod ; to:ADP:case:adposition non portée
-46B3	en	classe	partielle	[in]	in:ADP:case:adposition non portée
-46B3	fr	classe	partielle	[de,de]	de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-46C121	en	scene	partielle	[something]	something:PRON:obj:pronom
-46C121	fr	scene	partielle	[quelque]	quelque:DET:det:déterminant non article
-46C131	fr	scene	partielle	[à]	à:ADP:case:adposition non portée
-46C22	fr	scene	partielle	[à]	à:ADP:case:adposition non portée
-46C2231	en	classe	partielle	[quay,wharf]	quay:INTJ:discourse:INTJ discourse ; wharf:PRON:appos:réfléchi hors expl
-46C29	en	classe	partielle	[at]	at:ADP:case:adposition non portée
-46C29	fr	classe	partielle	[en]	en:ADP:case:adposition non portée
-46C292	fr	scene	partielle	[se]	se:PRON:obj:pronom
-46C2923	en	scene	partielle	[overboard]	overboard:ADV:advmod:ADV advmod
-46C2923	fr	scene	partielle	['par-dessus']	par-dessus:ADV:advmod:ADV advmod
-46C29231	en	scene	partielle	[overboard]	overboard:ADV:advmod:ADV advmod
-46C29231	fr	scene	partielle	['par-dessus']	par-dessus:ADV:advmod:ADV advmod
-47C	en	scene	partielle	[of]	of:ADP:case:adposition non portée
-47C5	en	classe	partielle	[smoothing,etc]	smoothing:ADJ:root:ADJ root ; etc:X:conj:mot étranger (X)
-47C5	fr	classe	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-47C59	fr	scene	partielle	[rugueux]	rugueux:ADJ:xcomp:ADJ xcomp
-47F	en	classe	partielle	[before,after]	before:ADV:advmod:ADV advmod ; after:ADP:conj:adposition non portée
-47F	fr	classe	partielle	[avant,après]	avant:ADP:case:adposition non portée ; après:ADP:conj:adposition non portée
-47F31	en	classe	partielle	[silo]	silo:INTJ:discourse:INTJ discourse
-47F31	fr	classe	partielle	[pour,'p.ex',entrepôt,dépôt,silo]	pour:ADP:mark:mark hors complétive ; p.ex:ADV:advmod:ADV advmod ; entrepôt:NOUN:root:NOUN root ; dépôt:NOUN:conj:NOUN conj ; silo:NOUN:conj:NOUN conj
-47G3	fr	scene	partielle	[en]	en:ADP:case:adposition non portée
-47G33	en	scene	partielle	[off]	off:ADV:advmod:ADV advmod
-47H	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-47I	en	classe	partielle	[agriculture,etc]	agriculture:INTJ:discourse:INTJ discourse ; etc:X:conj:mot étranger (X)
-47I	fr	classe	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-47I134	en	scene	partielle	[of]	of:ADP:case:adposition non portée
-47I134	fr	scene	partielle	[de]	de:ADP:case:adposition non portée
-47I221	en	classe	partielle	[etc]	etc:X:conj:mot étranger (X)
-47I221	fr	classe	partielle	['etc.']	etc.:X:conj:mot étranger (X)
-47I2212	en	classe	partielle	[on,his]	on:ADP:case:adposition non portée ; his:PRON:nmod:poss:possessif
-47I2212	fr	classe	partielle	[sur]	sur:ADP:case:adposition non portée
-48A7	en	scene	partielle	[to]	to:ADP:case:adposition non portée
-48A7	fr	scene	partielle	[à]	à:ADP:mark:mark hors complétive
-48B2	fr	classe	compilee	[ses,de]	ses:DET:det:possessif ; de:ADP:mark:mark hors complétive
-48B22	en	classe	partielle	[his,etc]	his:PRON:nmod:poss:possessif ; etc:X:conj:mot étranger (X)
-48B22	fr	classe	partielle	[sa,ses,'etc.']	sa:DET:det:possessif ; ses:DET:det:possessif ; etc.:X:conj:mot étranger (X)
-48C14	en	genre	partielle	[in]	in:ADP:case:adposition non portée
-48C143	en	classe	partielle	[visionary]	visionary:ADJ:conj:ADJ conj
-48C1432	en	classe	partielle	[of,visionary]	of:ADP:case:adposition non portée ; visionary:ADJ:conj:ADJ conj
-48C1432	fr	classe	partielle	[visionnaire]	visionnaire:ADJ:conj:ADJ conj
-48C7352	en	classe	partielle	[trombone]	trombone:NUM:conj:NUM conj
-48C75	fr	scene	partielle	[de,son]	de:ADP:case:adposition non portée ; son:DET:det:possessif
-48C81	en	classe	partielle	[its]	its:PRON:nmod:poss:possessif
-48C81	fr	classe	partielle	[son]	son:DET:det:possessif
-48C812	en	classe	compilee	[behind]	behind:ADP:case:adposition non portée
-48C812	fr	classe	compilee	[derrière]	derrière:ADP:case:adposition non portée
-49C	en	classe	partielle	[in,general]	in:ADP:case:adposition non portée ; general:ADJ:nmod:ADJ nmod
-49C16	fr	classe	partielle	[quatre]	quatre:NUM:nummod:NUM nummod
-49D3	en	classe	partielle	[planimetry]	planimetry:INTJ:discourse:INTJ discourse
-49D3214	fr	classe	partielle	['d\'',or,sectio,aurea]	d':ADP:case:adposition non portée ; or:NOUN:nmod:NOUN nmod ; sectio:X:conj:mot étranger (X) ; aurea:X:flat:foreign:mot étranger (X)
-49G9	en	classe	partielle	[illegal]	illegal:ADJ:conj:ADJ conj
-49G9	fr	classe	partielle	[non,professionnelle,de]	non:ADV:advmod:ADV advmod ; professionnelle:ADJ:conj:ADJ conj ; de:ADP:case:adposition non portée
-49G91	fr	classe	partielle	[saltimbanco]	saltimbanco:X:conj:mot étranger (X)
-49L11	en	scene	partielle	[as]	as:ADP:case:adposition non portée
-49L11	fr	scene	partielle	[en,tant,'qu\'']	en:ADP:case:adposition non portée ; tant:ADV:fixed:ADV fixed ; qu':SCONJ:fixed:SCONJ fixed
-49L6	en	classe	partielle	[writing]	writing:NOUN:compound:NOUN compound
-49L64	en	scene	partielle	[to,writing]	to:PART:mark:mark hors complétive ; writing:NOUN:compound:NOUN compound
-49L64	fr	scene	partielle	[à]	à:ADP:case:adposition non portée
-49L644	en	classe	partielle	[writing]	writing:NOUN:compound:NOUN compound
-71A	fr	classe	partielle	[de,'d\'']	de:ADP:case:adposition non portée ; d':ADP:case:adposition non portée
-71A3	en	classe	partielle	['1:26']	1:26:NUM:nummod:NUM nummod
-71A3	fr	classe	partielle	['1:26']	1:26:NUM:nmod:NUM nmod
-71A3212	en	classe	partielle	[of,good,evil]	of:ADP:case:adposition non portée ; good:ADJ:nmod:ADJ nmod ; evil:ADJ:conj:ADJ conj
-71A3212	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-71E	en	classe	partielle	[from,to,their,in]	from:ADP:case:adposition non portée ; to:ADP:case:adposition non portée ; their:PRON:nmod:poss:possessif ; in:ADP:case:adposition non portée
-71E	fr	classe	partielle	[de,son]	de:ADP:case:adposition non portée ; son:DET:det:possessif
-71E1	fr	classe	partielle	['d\'']	d':ADP:case:adposition non portée
-71E11	en	scene	partielle	[from]	from:ADP:case:adposition non portée
-71E113	en	classe	partielle	[his]	his:PRON:nmod:poss:possessif
-71E113	fr	classe	partielle	[son]	son:DET:det:possessif
-71S	fr	classe	partielle	[après]	après:ADP:case:adposition non portée
-71S22	en	scene	partielle	[to,him,by]	to:ADP:case:adposition non portée ; him:PRON:obl:pronom ; by:ADP:case:adposition non portée
-71S22	fr	scene	compilee	[lui]	lui:PRON:iobj:pronom
-71S222	en	classe	partielle	[four]	four:NUM:nummod:NUM nummod
-71S222	fr	classe	partielle	[quatre]	quatre:NUM:nummod:NUM nummod
-73D6	fr	classe	partielle	[mort,de,sur,'Golgotha']	mort:VERB:acl:VERB acl ; de:ADP:case:adposition non portée ; sur:ADP:case:adposition non portée ; Golgotha:PROPN:root:PROPN root
-73D68	en	classe	partielle	[in,around,at]	in:ADP:case:adposition non portée ; around:ADP:case:adposition non portée ; at:ADP:case:adposition non portée
-73D68	fr	classe	partielle	[dans,autour,de,à]	dans:ADP:case:adposition non portée ; autour:ADV:advmod:ADV advmod ; de:ADP:case:adposition non portée ; à:ADP:case:adposition non portée
-73E	en	classe	partielle	['\'s','\'s']	's:PART:case:adposition non portée ; 's:PART:case:adposition non portée
-73E	fr	classe	partielle	[de,mort,de,'Marie',de,'Joseph']	de:ADP:case:adposition non portée ; mort:NOUN:root:NOUN root ; de:ADP:case:adposition non portée ; Marie:PROPN:nmod:PROPN nmod ; de:ADP:case:adposition non portée ; Joseph:PROPN:conj:PROPN conj
-73E21	en	scene	partielle	[in,at]	in:ADP:compound:prt:adposition non portée ; at:ADP:case:adposition non portée
-73E21	fr	scene	partielle	[un,de,dans,près,de]	un:PRON:root:pronom ; de:ADP:case:adposition non portée ; dans:ADP:case:adposition non portée ; près:ADV:obl:mod:ADV obl:mod ; de:ADP:case:adposition non portée
-73F	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-73F2	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-73F21	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-91B	fr	classe	partielle	[de]	de:ADP:case:adposition non portée
-91B3	fr	scene	partielle	[de,cent]	de:ADP:case:adposition non portée ; cent:NUM:nummod:NUM nummod
-92D221	fr	classe	partielle	[de,'l\'']	de:ADP:det:adposition non portée ; l':DET:fixed:déterminant non article
-92H	fr	classe	partielle	[son]	son:DET:det:possessif
-92I749	en	classe	partielle	[of]	of:ADP:case:adposition non portée
-92I749	fr	classe	partielle	[suite,'etc.','d\'']	suite:ADV:advmod:ADV advmod ; etc.:X:appos:mot étranger (X) ; d':ADP:case:adposition non portée
-92L	fr	classe	partielle	[dieux,de,de]	dieux:ADV:root:ADV root ; de:ADP:case:adposition non portée ; de:ADP:case:adposition non portée
-92L4	fr	classe	partielle	[faunes,silènes]	faunes:ADJ:conj:ADJ conj ; silènes:ADJ:conj:ADJ conj
-92N	fr	classe	partielle	[dieux,de]	dieux:ADJ:root:ADJ root ; de:ADP:case:adposition non portée
-96A	fr	scene	partielle	[dans]	dans:ADP:case:adposition non portée
-98A	en	classe	partielle	[from]	from:ADP:case:adposition non portée
+notation	langue	type	statut_avant	mots	causes (forme:UPOS:deprel:categorie)
+'11D3'	en	scene	partielle	[as]	as:ADP:case:adposition
+'11D3281'	en	scene	partielle	[as]	as:ADP:case:adposition
+'11D33'	en	classe	partielle	[together]	together:ADV:advmod:mot
+'11D33'	fr	classe	partielle	[autres]	autres:ADJ:amod:mot
+'11D3311'	en	classe	partielle	[as]	as:ADP:case:adposition
+'11G1'	en	classe	partielle	[nine]	nine:NUM:nummod:mot
+'11G1'	fr	classe	partielle	[neuf]	neuf:NUM:nummod:mot
+'11G192'	en	scene	partielle	[as]	as:ADP:case:adposition
+'11G192'	fr	scene	partielle	[ange]	ange:NOUN:root:nomme_par_non_couvert
+'11G1926'	en	classe	partielle	[other]	other:ADJ:amod:mot
+'11G1926'	fr	classe	partielle	[ange,autres,de,armes]	ange:NOUN:root:nomme_par_non_couvert ; autres:ADJ:amod:mot ; de:ADP:case:adposition ; armes:NOUN:root:mot
+'11I3'	en	classe	partielle	[twelve,with]	twelve:NUM:nummod:mot ; with:ADP:case:adposition
+'11I3'	fr	classe	partielle	[douze,avec,de,de]	douze:NUM:nummod:mot ; avec:ADP:case:adposition ; de:ADP:case:adposition ; de:ADP:case:adposition
+'11I4'	en	classe	partielle	[with]	with:ADP:case:adposition
+'11I4'	fr	classe	partielle	[de,de]	de:ADP:case:adposition ; de:ADP:case:adposition
+'11I42'	en	classe	partielle	[four]	four:NUM:nummod:mot
+'11I42'	fr	classe	partielle	[quatre]	quatre:NUM:nummod:mot
+'11I426'	en	classe	partielle	[with,four,six]	with:ADP:case:adposition ; four:NUM:nummod:mot ; six:NUM:conj:mot
+'11I426'	fr	classe	partielle	[figure,à,quatre,six]	figure:NOUN:appos:nomme_par_non_couvert ; à:ADP:case:adposition ; quatre:NUM:nmod:mot ; six:NUM:conj:mot
+'11I4261'	en	classe	partielle	[four]	four:NUM:nummod:mot
+'11I4261'	fr	classe	partielle	[figure,quatre,celle,'d\'','d\'','d\'',un,'d\'','d\'']	figure:NOUN:appos:nomme_par_non_couvert ; quatre:NUM:nummod:mot ; celle:PRON:conj:complement_pronominal ; d':ADP:case:complement_pronominal ; d':ADP:case:complement_pronominal ; d':ADP:case:complement_pronominal ; un:PRON:conj:complement_pronominal ; d':ADP:case:complement_pronominal ; d':ADP:case:complement_pronominal
+'11I51'	fr	classe	partielle	['Grand']	Grand:ADJ:amod:mot
+'11P11'	en	scene	partielle	['Ecclesia\'',with]	Ecclesia':INTJ:discourse:mot ; with:ADP:case:adposition
+'11P11'	fr	scene	partielle	[bannière]	bannière:ADJ:conj:mot
+'11P112'	en	classe	partielle	[as,bride,of,'sponsus-sponsa']	as:ADV:advmod:mot ; bride:ADP:case:adposition ; of:ADP:case:adposition ; sponsus-sponsa:NOUN:list:nomme_par_non_couvert
+'11P112'	fr	classe	partielle	['sponsus-sponsa']	sponsus-sponsa:NOUN:appos:nomme_par_non_couvert
+'11P3'	en	classe	partielle	[in,in]	in:ADP:case:adposition ; in:ADP:case:adposition
+'11P3'	fr	classe	partielle	[religieux,autres,préposés,de,apparentées]	religieux:ADJ:conj:mot ; autres:ADJ:conj:mot ; préposés:VERB:acl:nomme_par_non_couvert ; de:ADP:case:adposition ; apparentées:VERB:acl:nomme_par_non_couvert
+'11P31'	en	classe	partielle	[in,in,general]	in:ADP:case:adposition ; in:ADP:case:adposition ; general:ADJ:nmod:mot
+'11P31'	fr	classe	partielle	[religieux,autres,préposés,de,clergé,en,général]	religieux:ADJ:conj:mot ; autres:ADJ:conj:mot ; préposés:VERB:acl:nomme_par_non_couvert ; de:ADP:case:adposition ; clergé:NOUN:root:mot ; en:ADP:advmod:adposition ; général:NOUN:fixed:adposition
+'11P312'	en	classe	partielle	[sacred]	sacred:ADJ:conj:mot
+'11P315311'	fr	classe	partielle	[abbé]	abbé:NOUN:root:nomme_par_non_couvert
+'11P342'	en	classe	partielle	['etc.',in]	etc.:X:conj:mot ; in:ADP:case:adposition
+'11P342'	fr	classe	partielle	[assemblées,'etc.',de,protestantes]	assemblées:VERB:acl:nomme_par_non_couvert ; etc.:X:appos:mot ; de:ADP:case:adposition ; protestantes:ADJ:amod:nomme_par_non_couvert
+'11P361'	fr	classe	partielle	[sectes]	sectes:NOUN:root:nomme_par_non_couvert
+'11P3612'	en	classe	partielle	['etc.',in]	etc.:X:conj:mot ; in:ADP:case:adposition
+'11P3612'	fr	classe	partielle	['etc.']	etc.:X:conj:mot
+'11Q21'	en	scene	partielle	[one]	one:NUM:nummod:mot
+'11Q3'	en	classe	partielle	[ascetic]	ascetic:ADJ:amod:nomme_par_non_couvert
+'11Q3'	fr	classe	partielle	[ascétiques]	ascétiques:ADJ:amod:nomme_par_non_couvert
+'11Q33'	en	classe	partielle	[withdrawal,into]	withdrawal:ADV:advmod:mot ; into:ADP:case:adposition
+'11Q331'	en	classe	partielle	[anchorite]	anchorite:ADV:advmod:mot
+'11Q61'	en	scene	partielle	['\'ex']	'ex:NOUN:compound:nomme_par_non_couvert
+'11Q61'	fr	scene	partielle	['\'ex-voto']	'ex-voto:NOUN:obj:nomme_par_non_couvert
+'11Q611'	fr	classe	partielle	['ex-voto',votive,votif]	ex-voto:NOUN:root:nomme_par_non_couvert ; votive:ADJ:amod:nomme_par_non_couvert ; votif:ADJ:amod:nomme_par_non_couvert
+'13B4'	en	classe	partielle	[at]	at:ADP:case:adposition
+'13B4'	fr	classe	partielle	[s]	s:X:appos:mot
+'13B46'	fr	scene	partielle	[de,de,invisibles]	de:ADP:case:adposition ; de:ADP:case:adposition ; invisibles:ADJ:amod:mot
+'23K'	en	genre	partielle	[by,in,so,of,'\'']	by:ADP:case:adposition ; in:ADP:case:adposition ; so:ADV:advmod:mot ; of:ADP:case:adposition ; ':PART:case:adposition
+'23K'	fr	genre	partielle	[par,de,dans,'soi-disant','Travaux',de]	par:ADP:case:adposition ; de:ADP:case:adposition ; dans:ADP:case:adposition ; soi-disant:PROPN:root:mot ; Travaux:PROPN:appos:mot ; de:ADP:case:adposition
+'23K11'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K11'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K12'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K12'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K13'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K13'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K21'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K21'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K22'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K22'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K23'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K23'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K31'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K31'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K32'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K32'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K33'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K33'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K41'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K41'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K42'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K42'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23K43'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'23K43'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'23O'	en	classe	partielle	[zodiac,twelve,together]	zodiac:X:advmod:mot ; twelve:NUM:nummod:mot ; together:ADV:advmod:mot
+'23O'	fr	classe	partielle	[douze,zodiacaux]	douze:NUM:nummod:mot ; zodiacaux:ADJ:amod:nomme_par_non_couvert
+'25A'	fr	classe	partielle	[atlas]	atlas:NOUN:nmod:nomme_par_non_couvert
+'25A91'	en	scene	partielle	[geodesy]	geodesy:INTJ:discourse:mot
+'25F23'	en	classe	partielle	[of,prey]	of:ADP:case:adposition ; prey:ADJ:amod:nomme_par_non_couvert
+'25F29'	en	classe	partielle	[other]	other:ADJ:amod:nomme_par_metalangage
+'25F29'	fr	classe	partielle	[autres]	autres:ADJ:amod:nomme_par_metalangage
+'25F39'	en	classe	partielle	[other]	other:ADJ:amod:nomme_par_metalangage
+'25F39'	fr	classe	partielle	[autres]	autres:ADJ:amod:nomme_par_metalangage
+'25F9'	en	classe	partielle	['-shapen']	-shapen:ADJ:amod:mot
+'25F9'	fr	classe	partielle	[animaux]	animaux:ADJ:amod:nomme_par_non_couvert
+'25H1'	en	genre	partielle	[in]	in:ADP:case:adposition
+'25H1'	fr	genre	partielle	[de]	de:ADP:case:adposition
+'25H2'	en	genre	partielle	[with]	with:ADP:case:adposition
+'25H2'	fr	genre	partielle	[avec,'d\'']	avec:ADP:case:adposition ; d':ADP:case:adposition
+'25H231'	en	scene	partielle	[with]	with:ADP:case:adposition
+'25H232'	en	classe	compilee	[etc]	etc:X:list:mot
+'25H232'	fr	classe	partielle	['etc.']	etc.:X:conj:mot
+'25H2324'	fr	classe	partielle	[manche]	manche:NOUN:conj:nomme_par_non_couvert
+'25I'	en	scene	partielle	['-view']	-view:NOUN:root:nomme_par_non_couvert
+'25I'	fr	scene	partielle	[paysage]	paysage:NOUN:conj:nomme_par_non_couvert
+'25I1'	en	classe	partielle	['-view',in,general,'veduta\'']	-view:NOUN:root:nomme_par_non_couvert ; in:ADP:case:adposition ; general:ADJ:nmod:mot ; veduta':INTJ:discourse:mot
+'25I1'	fr	classe	partielle	[en,général]	en:ADP:advmod:adposition ; général:NOUN:fixed:adposition
+'25I144'	en	classe	partielle	[square,etc]	square:ADJ:root:mot ; etc:X:conj:mot
+'25I144'	fr	classe	partielle	['rond-point']	rond-point:NOUN:conj:nomme_par_non_couvert
+'25I1451'	en	scene	partielle	[across,etc]	across:ADP:case:adposition ; etc:X:conj:mot
+'25I14511'	en	scene	partielle	['i.e.']	i.e.:X:advmod:mot
+'25I14511'	fr	scene	partielle	['etc.']	etc.:X:conj:mot
+'29A'	en	scene	partielle	[as]	as:SCONJ:case:adposition
+'29A'	fr	scene	partielle	[de]	de:ADP:case:adposition
+'31A216'	en	classe	partielle	[in,general]	in:ADP:case:adposition ; general:ADJ:nmod:mot
+'31A216'	fr	classe	partielle	[en,général]	en:ADP:advmod:adposition ; général:NOUN:fixed:adposition
+'31A2212'	fr	classe	partielle	[yeux]	yeux:NOUN:root:nomme_par_non_couvert
+'31A231'	fr	scene	partielle	[debout]	debout:ADV:advmod:mot
+'31A2313'	en	scene	partielle	[one]	one:NUM:nummod:mot
+'31A2313'	fr	scene	partielle	[debout,sur]	debout:ADV:advmod:mot ; sur:ADP:case:adposition
+'31A25'	en	classe	partielle	[of]	of:ADP:case:adposition
+'31A25'	fr	classe	partielle	[de]	de:ADP:case:adposition
+'31A251'	en	classe	partielle	[of,in,general]	of:ADP:case:adposition ; in:ADP:case:adposition ; general:ADJ:nmod:mot
+'31A251'	fr	classe	partielle	[de,en,général]	de:ADP:case:adposition ; en:ADP:advmod:adposition ; général:NOUN:fixed:adposition
+'31A252'	en	classe	partielle	[of,in,to,each,other]	of:ADP:case:adposition ; in:ADP:case:adposition ; to:ADP:case:adposition ; each:DET:det:complement_pronominal ; other:ADJ:nmod:mot
+'31A252'	fr	classe	partielle	[de,de]	de:ADP:case:adposition ; de:ADP:case:adposition
+'31A2523'	en	classe	compilee	[against,each,other]	against:ADP:case:adposition ; each:DET:det:complement_pronominal ; other:ADJ:nmod:mot
+'31A253'	en	classe	partielle	[of,in]	of:ADP:case:adposition ; in:ADP:case:adposition
+'31A253'	fr	classe	partielle	[de,de]	de:ADP:case:adposition ; de:ADP:case:adposition
+'31A2534'	fr	classe	partielle	[vers,yeux]	vers:ADP:case:adposition ; yeux:NOUN:obl:nomme_par_non_couvert
+'31A254'	en	classe	partielle	[of,in,another]	of:ADP:case:adposition ; in:ADP:case:adposition ; another:DET:det:complement_pronominal
+'31A254'	fr	classe	partielle	[de,autre]	de:ADP:case:adposition ; autre:ADJ:amod:mot
+'31A2541'	en	scene	partielle	[someone,by]	someone:PRON:obj:complement_pronominal ; by:ADP:case:adposition
+'31A2541'	fr	scene	partielle	['quelqu\'un',par]	quelqu'un:PRON:obj:complement_pronominal ; par:ADP:case:adposition
+'31A255'	en	classe	partielle	[of]	of:ADP:case:adposition
+'31A255'	fr	classe	partielle	[de,de]	de:ADP:case:adposition ; de:ADP:case:adposition
+'31A2554'	en	classe	partielle	[of,thumb,other]	of:ADP:case:adposition ; thumb:NUM:nmod:mot ; other:ADJ:amod:mot
+'31A2554'	fr	classe	partielle	[de,de,autres]	de:ADP:case:adposition ; de:ADP:case:adposition ; autres:ADJ:amod:mot
+'31A2556'	en	classe	partielle	[of]	of:ADP:case:adposition
+'31A2556'	fr	classe	partielle	[de,de]	de:ADP:case:adposition ; de:ADP:case:adposition
+'31A2741'	en	scene	partielle	[something]	something:PRON:obj:complement_pronominal
+'31A2741'	fr	scene	partielle	[quelque]	quelque:DET:det:complement_pronominal
+'31A27412'	en	scene	partielle	[down,something]	down:ADP:compound:prt:particule ; something:PRON:obj:complement_pronominal
+'31A27412'	fr	scene	partielle	[quelque,vers]	quelque:DET:det:complement_pronominal ; vers:ADP:case:adposition
+'31A2743'	en	scene	partielle	[at,something]	at:ADP:case:complement_pronominal ; something:PRON:obl:complement_pronominal
+'31A2743'	fr	scene	partielle	[quelque]	quelque:DET:det:complement_pronominal
+'31A2748'	en	scene	partielle	[something]	something:PRON:obj:complement_pronominal
+'31A2748'	fr	scene	partielle	[quelque]	quelque:DET:det:complement_pronominal
+'31A275'	en	scene	partielle	[some,other]	some:DET:det:complement_pronominal ; other:ADJ:amod:nomme_par_metalangage
+'31A275'	fr	scene	partielle	[quelques,autres]	quelques:DET:det:complement_pronominal ; autres:ADJ:amod:nomme_par_metalangage
+'31A2761'	fr	scene	partielle	['s\'']	s':PRON:obj:complement_pronominal
+'31A28'	en	classe	partielle	[his]	his:PRON:nmod:poss:complement_pronominal
+'31A28'	fr	classe	partielle	[son]	son:DET:det:complement_pronominal
+'31A351'	fr	classe	partielle	[agréable]	agréable:ADJ:xcomp:mot
+'31A352'	fr	classe	partielle	[désagréable]	désagréable:ADJ:xcomp:mot
+'31A4155'	fr	classe	partielle	[orthopédique]	orthopédique:ADJ:amod:nomme_par_non_couvert
+'31A51'	fr	scene	partielle	[sa]	sa:DET:det:complement_pronominal
+'31A513'	en	scene	partielle	[up]	up:ADP:compound:prt:particule
+'31A513'	fr	scene	partielle	[se]	se:PRON:obj:complement_pronominal
+'31A554'	en	scene	partielle	[someone,else]	someone:PRON:obj:complement_pronominal ; else:ADJ:amod:complement_pronominal
+'31A554'	fr	scene	partielle	['quelqu\'un']	quelqu'un:PRON:obj:complement_pronominal
+'31A559'	en	scene	partielle	[partially]	partially:ADV:advmod:mot
+'31A559'	fr	scene	partielle	[partiellement]	partiellement:ADV:advmod:mot
+'31A72'	en	classe	partielle	[female]	female:ADJ:amod:nomme_par_non_couvert
+'31B'	en	classe	partielle	[mind]	mind:INTJ:discourse:mot
+'31B8'	en	classe	partielle	[fool,numskull]	fool:INTJ:discourse:mot ; numskull:INTJ:discourse:mot
+'31B8'	fr	classe	partielle	[fou,imbécile]	fou:ADJ:root:mot ; imbécile:ADJ:conj:mot
+'31D'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'31D'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'31D1'	en	classe	partielle	[ages]	ages:NOUN:root:nomme_par_non_couvert
+'31D1121'	en	classe	partielle	[tot]	tot:PART:root:mot
+'31D1121'	fr	classe	partielle	[petit]	petit:ADJ:amod:nomme_par_non_couvert
+'31D12'	en	classe	partielle	[youth]	youth:ADV:advmod:mot
+'31D13'	en	classe	partielle	[adolescent,young]	adolescent:ADJ:amod:nomme_par_non_couvert ; young:ADJ:amod:nomme_par_non_couvert
+'31D82'	en	classe	partielle	[his]	his:PRON:nmod:poss:complement_pronominal
+'31D82'	fr	classe	partielle	[son]	son:DET:det:complement_pronominal
+'31E'	fr	classe	partielle	[de]	de:ADP:case:adposition
+'31E4'	en	scene	partielle	[from,dead]	from:ADP:case:adposition ; dead:ADJ:obl:mot
+'31F'	en	classe	partielle	[of]	of:ADP:case:adposition
+'31F3'	en	classe	partielle	[together,with,one,more]	together:ADV:advmod:mot ; with:ADP:case:adposition ; one:NUM:nummod:mot ; more:ADJ:conj:mot
+'31F3'	fr	classe	partielle	['Mort',en,compagnie,'d\'',de,plusieurs,personnes]	Mort:NOUN:root:mot ; en:ADP:case:adposition ; compagnie:NOUN:nmod:mot ; d':ADP:case:adposition ; de:ADP:case:adposition ; plusieurs:DET:det:complement_pronominal ; personnes:NOUN:conj:mot
+'31G3'	en	classe	partielle	[after]	after:ADP:case:adposition
+'31G3'	fr	classe	partielle	[après]	après:ADP:case:adposition
+'31G32'	en	classe	partielle	[travelling]	travelling:NOUN:root:nomme_par_non_couvert
+'32B'	fr	classe	partielle	[ethniques]	ethniques:ADJ:amod:nomme_par_non_couvert
+'32B36'	en	classe	partielle	[pre,'-modern']	pre:X:advmod:mot ; -modern:ADJ:amod:mot
+'32B36'	fr	classe	partielle	['pré-modernes']	pré-modernes:NOUN:nmod:nomme_par_non_couvert
+'32B381'	fr	classe	partielle	['afro-caucasienne']	afro-caucasienne:ADJ:amod:nomme_par_non_couvert
+'32B382'	fr	classe	partielle	[asiatique]	asiatique:ADJ:conj:mot
+'32B383'	en	classe	partielle	[of,'Spanish',indigenous,'South']	of:ADP:case:adposition ; Spanish:ADJ:amod:nomme_par_non_couvert ; indigenous:ADJ:conj:mot ; South:ADJ:amod:mot
+'32B383'	fr	classe	partielle	[indigène,'sud-américaine']	indigène:ADJ:conj:mot ; sud-américaine:ADJ:amod:nomme_par_non_couvert
+'33A'	en	classe	partielle	['non-aggressive']	non-aggressive:ADJ:amod:nomme_par_non_couvert
+'33A'	fr	classe	partielle	['non-agressives']	non-agressives:ADJ:amod:nomme_par_non_couvert
+'33A53'	fr	scene	partielle	[dessus]	dessus:ADV:advmod:mot
+'33B'	en	classe	partielle	[aggressive]	aggressive:ADJ:amod:nomme_par_non_couvert
+'33C22'	fr	classe	partielle	['-vous','d\'']	-vous:PRON:nsubj:complement_pronominal ; d':ADP:case:adposition
+'33C221'	en	scene	partielle	[one,for,other]	one:NUM:nummod:mot ; for:ADP:case:adposition ; other:ADJ:obl:mot
+'33C231'	fr	scene	partielle	[dans,un,de]	dans:ADP:case:adposition ; un:PRON:appos:complement_pronominal ; de:ADP:case:complement_pronominal
+'34B'	en	scene	partielle	[in,outside]	in:ADP:case:adposition ; outside:ADP:case:adposition
+'34B'	fr	scene	partielle	[à,à]	à:ADP:case:adposition ; à:ADP:case:adposition
+'34B1'	en	scene	partielle	[in]	in:ADP:case:adposition
+'34B1'	fr	scene	partielle	[à]	à:ADP:case:adposition
+'41A1'	en	classe	partielle	[civic]	civic:ADJ:amod:nomme_par_non_couvert
+'41A2'	en	classe	partielle	[interior,of]	interior:ADP:case:adposition ; of:ADP:case:adposition
+'41A25'	en	classe	partielle	[other]	other:ADJ:amod:nomme_par_metalangage
+'41A25'	fr	classe	partielle	[autres]	autres:ADJ:amod:nomme_par_metalangage
+'41A7'	fr	classe	partielle	[ménager]	ménager:ADJ:amod:nomme_par_non_couvert
+'41A71'	en	scene	partielle	[furniture,to,on]	furniture:ADJ:root:mot ; to:PART:mark:mot ; on:ADP:compound:prt:particule
+'41A71'	fr	scene	partielle	[meubles,pour,de]	meubles:ADJ:root:mot ; pour:ADP:mark:mot ; de:ADP:case:adposition
+'41A713'	en	scene	partielle	[for,etc]	for:ADP:case:adposition ; etc:X:advmod:mot
+'41A713'	fr	scene	partielle	[dessus,de,'etc.']	dessus:ADV:advmod:mot ; de:ADP:case:adposition ; etc.:X:root:mot
+'41A76'	en	scene	partielle	[furniture,to,on,in]	furniture:ADJ:root:mot ; to:PART:mark:mot ; on:ADP:obl:adposition ; in:ADP:conj:adposition
+'41A76'	fr	scene	partielle	[meubles,pour,dessus,dedans]	meubles:ADJ:root:mot ; pour:ADP:mark:mot ; dessus:ADV:advmod:mot ; dedans:ADP:conj:adposition
+'41A81'	en	classe	partielle	[furnishing]	furnishing:NOUN:root:nomme_par_non_couvert
+'41B3'	fr	classe	partielle	[luminaires]	luminaires:ADJ:amod:nomme_par_non_couvert
+'41C3'	en	classe	partielle	['-ware',etc]	-ware:NOUN:appos:nomme_par_non_couvert ; etc:X:conj:mot
+'41C3'	fr	classe	partielle	[vaisselle,'etc.']	vaisselle:ADJ:parataxis:mot ; etc.:X:appos:mot
+'41C351'	en	classe	partielle	['-piece']	-piece:NOUN:root:nomme_par_non_couvert
+'41C351'	fr	classe	partielle	[surtout]	surtout:ADV:advmod:mot
+'41C6'	en	classe	partielle	[still]	still:ADV:advmod:mot
+'41C6'	fr	classe	partielle	[morte,avec,de]	morte:VERB:acl:nomme_par_non_couvert ; avec:ADP:case:adposition ; de:ADP:case:adposition
+'41C69'	en	classe	partielle	[still]	still:ADV:advmod:mot
+'41C69'	fr	classe	partielle	[morte,de]	morte:VERB:acl:nomme_par_non_couvert ; de:ADP:case:adposition
+'41D'	fr	classe	partielle	[habillement]	habillement:ADV:advmod:mot
+'41D233'	fr	classe	partielle	[accessoires]	accessoires:ADJ:amod:nomme_par_non_couvert
+'41D2653'	en	classe	partielle	[braid]	braid:AUX:root:mot
+'41D2653'	fr	classe	partielle	[liseré]	liseré:NOUN:conj:nomme_par_non_couvert
+'42A56'	en	scene	partielle	[up]	up:ADV:advmod:mot
+'42B'	en	classe	compilee	[their]	their:PRON:nmod:poss:complement_pronominal
+'42B'	fr	classe	compilee	[leurs]	leurs:DET:det:complement_pronominal
+'42B74'	en	classe	partielle	[especially,their]	especially:ADV:advmod:mot ; their:PRON:nmod:poss:complement_pronominal
+'42B74'	fr	classe	partielle	[en,particulier,leur]	en:ADP:advmod:adposition ; particulier:NOUN:fixed:adposition ; leur:DET:det:complement_pronominal
+'42B741'	fr	classe	partielle	[son]	son:DET:det:complement_pronominal
+'42D'	en	classe	partielle	[betrothal]	betrothal:ADJ:root:mot
+'42F'	en	classe	partielle	[at]	at:ADP:case:adposition
+'42F'	fr	classe	partielle	[à]	à:ADP:case:adposition
+'42F3'	fr	classe	partielle	[de]	de:ADP:case:adposition
+'42G21'	fr	classe	partielle	[à]	à:ADP:case:adposition
+'43A3'	en	classe	partielle	[circus]	circus:ADJ:conj:mot
+'43A3'	fr	classe	partielle	[cirque]	cirque:ADJ:conj:mot
+'43A37'	en	classe	partielle	[circus]	circus:ADJ:conj:mot
+'43A37'	fr	classe	partielle	[de,foraine]	de:ADP:case:adposition ; foraine:ADJ:amod:nomme_par_non_couvert
+'43A42'	en	classe	partielle	[triumphal,public]	triumphal:ADJ:amod:nomme_par_non_couvert ; public:ADJ:conj:mot
+'43A425'	en	classe	partielle	[of,etc]	of:ADP:case:adposition ; etc:X:conj:mot
+'43A425'	fr	classe	partielle	[de,'etc.']	de:ADP:case:adposition ; etc.:X:conj:mot
+'43C'	fr	classe	partielle	[physiques]	physiques:ADJ:amod:nomme_par_non_couvert
+'43C2'	fr	classe	partielle	[physiques]	physiques:ADJ:amod:nomme_par_non_couvert
+'43C21'	en	classe	partielle	['etc.']	etc.:X:conj:mot
+'43C21'	fr	classe	partielle	['etc.',à]	etc.:X:appos:mot ; à:ADP:case:adposition
+'43C711'	en	scene	partielle	[games]	games:NOUN:root:nomme_par_non_couvert
+'43C7111'	fr	scene	partielle	[sur]	sur:ADP:case:adposition
+'43C72'	fr	scene	partielle	[de]	de:ADP:case:adposition
+'43C724'	fr	classe	partielle	['cerf-volant']	cerf-volant:NOUN:root:nomme_par_non_couvert
+'43C78'	fr	classe	partielle	[de]	de:ADP:case:adposition
+'43C8'	en	classe	partielle	[for]	for:ADP:case:adposition
+'43C8'	fr	classe	partielle	[pour,pour,physiques]	pour:ADP:case:adposition ; pour:ADP:case:adposition ; physiques:ADJ:amod:nomme_par_non_couvert
+'44A11'	fr	classe	partielle	[devise]	devise:NOUN:root:nomme_par_non_couvert
+'44B1'	fr	classe	partielle	[monarque]	monarque:NOUN:nmod:nomme_par_non_couvert
+'44B12'	fr	classe	partielle	[royaux]	royaux:ADJ:amod:mot
+'44B127'	en	classe	partielle	[his]	his:PRON:nmod:poss:complement_pronominal
+'44B127'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'44B15'	fr	classe	partielle	[sa]	sa:DET:det:complement_pronominal
+'44B19'	en	classe	partielle	[of]	of:ADP:case:adposition
+'44C'	en	classe	partielle	[his]	his:PRON:nmod:poss:complement_pronominal
+'44C'	fr	classe	partielle	[ses]	ses:DET:det:complement_pronominal
+'44E131'	fr	classe	partielle	[conduites,'d\'']	conduites:VERB:acl:nomme_par_non_couvert ; d':ADP:case:adposition
+'44F6'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'44F6'	fr	classe	partielle	[ancien,ses]	ancien:ADJ:amod:nomme_par_non_couvert ; ses:DET:det:complement_pronominal
+'44F74'	en	scene	partielle	[by]	by:ADP:case:adposition
+'45B'	fr	classe	partielle	['soldat;']	soldat;:PUNCT:punct:nomme_par_non_couvert
+'45B6'	fr	classe	partielle	['n\'',pas,de]	n':ADV:advmod:negation ; pas:ADV:advmod:negation ; de:ADP:case:adposition
+'45B8'	en	classe	partielle	[after]	after:ADP:case:adposition
+'45B8'	fr	classe	partielle	[après]	après:ADP:case:adposition
+'45B84'	fr	scene	partielle	[assemblée]	assemblée:NOUN:nmod:nomme_par_non_couvert
+'45C17'	en	classe	compilee	[etc]	etc:X:conj:mot
+'45C17'	fr	classe	partielle	['etc.']	etc.:X:conj:mot
+'45C2'	en	classe	partielle	[other]	other:ADJ:amod:mot
+'45C2'	fr	classe	partielle	[autre]	autre:ADJ:conj:mot
+'45D'	en	classe	partielle	[insignia,armed]	insignia:INTJ:discourse:mot ; armed:ADJ:amod:nomme_par_non_couvert
+'45M'	en	classe	partielle	['non-combatants']	non-combatants:NOUN:root:nomme_par_non_couvert
+'46A1'	fr	classe	partielle	[sociales]	sociales:ADJ:amod:nomme_par_non_couvert
+'46A12532'	fr	scene	partielle	[sa]	sa:DET:det:complement_pronominal
+'46A163'	fr	classe	compilee	[sa]	sa:DET:det:complement_pronominal
+'46A23'	en	classe	partielle	[between,important,unimportant,before,superior,weak,before]	between:ADP:case:adposition ; important:ADJ:amod:nomme_par_non_couvert ; unimportant:ADJ:conj:mot ; before:ADP:case:adposition ; superior:ADJ:nmod:mot ; weak:ADJ:amod:nomme_par_non_couvert ; before:ADP:case:adposition
+'46A23'	fr	classe	partielle	[contraste,devant,puissant]	contraste:NOUN:root:nomme_par_non_couvert ; devant:ADP:case:adposition ; puissant:ADJ:nmod:mot
+'46A54'	en	classe	partielle	[dumb]	dumb:ADJ:conj:mot
+'46A61'	en	classe	partielle	['esp.',etc]	esp.:ADV:advmod:mot ; etc:X:conj:mot
+'46A61'	fr	classe	partielle	[en,particulier,de,'etc.']	en:ADP:advmod:adposition ; particulier:NOUN:fixed:adposition ; de:ADP:case:adposition ; etc.:X:conj:mot
+'46A82'	en	classe	partielle	[back,to]	back:ADV:advmod:mot ; to:ADP:case:adposition
+'46B3'	en	classe	partielle	[auxiliary,in]	auxiliary:ADJ:amod:nomme_par_non_couvert ; in:ADP:case:adposition
+'46B3'	fr	classe	partielle	[de,de]	de:ADP:case:adposition ; de:ADP:case:adposition
+'46B31'	fr	classe	partielle	[monnaie]	monnaie:NOUN:nmod:nomme_par_non_couvert
+'46C121'	en	scene	partielle	[something]	something:PRON:obj:complement_pronominal
+'46C121'	fr	scene	partielle	[quelque]	quelque:DET:det:complement_pronominal
+'46C13'	en	classe	partielle	['pack-animals']	pack-animals:NOUN:appos:nomme_par_non_couvert
+'46C131'	fr	scene	partielle	[à]	à:ADP:case:adposition
+'46C1551'	fr	classe	partielle	['plate-forme']	plate-forme:NOUN:root:nomme_par_non_couvert
+'46C22'	fr	scene	partielle	[à]	à:ADP:case:adposition
+'46C223'	en	classe	partielle	[harbour]	harbour:NOUN:root:nomme_par_non_couvert
+'46C2231'	en	classe	partielle	[quay,wharf]	quay:INTJ:discourse:mot ; wharf:PRON:appos:complement_pronominal
+'46C29'	en	classe	partielle	[shipping,at]	shipping:NOUN:compound:nomme_par_non_couvert ; at:ADP:case:adposition
+'46C29'	fr	classe	partielle	[en]	en:ADP:case:adposition
+'46C292'	fr	scene	partielle	[se]	se:PRON:obj:complement_pronominal
+'46C2923'	en	scene	partielle	[overboard]	overboard:ADV:advmod:mot
+'46C2923'	fr	scene	partielle	['par-dessus']	par-dessus:ADV:advmod:mot
+'46C29231'	en	scene	partielle	[overboard]	overboard:ADV:advmod:mot
+'46C29231'	fr	scene	partielle	['par-dessus']	par-dessus:ADV:advmod:mot
+'47C'	en	scene	partielle	[processes,of]	processes:NOUN:root:nomme_par_non_couvert ; of:ADP:case:adposition
+'47C243'	en	classe	partielle	[other]	other:ADJ:amod:nomme_par_metalangage
+'47C243'	fr	classe	partielle	[autres]	autres:ADJ:amod:nomme_par_metalangage
+'47C5'	en	classe	partielle	[smoothing,etc]	smoothing:ADJ:root:mot ; etc:X:conj:mot
+'47C5'	fr	classe	partielle	['etc.']	etc.:X:conj:mot
+'47C59'	fr	scene	partielle	[rugueux]	rugueux:ADJ:xcomp:mot
+'47F'	en	classe	partielle	[before,after]	before:ADV:advmod:mot ; after:ADP:conj:adposition
+'47F'	fr	classe	partielle	[avant,après]	avant:ADP:case:adposition ; après:ADP:conj:adposition
+'47F31'	en	classe	partielle	[silo]	silo:INTJ:discourse:mot
+'47F31'	fr	classe	partielle	[pour,'p.ex',entrepôt,dépôt,silo]	pour:ADP:mark:mot ; p.ex:ADV:advmod:mot ; entrepôt:NOUN:root:mot ; dépôt:NOUN:conj:mot ; silo:NOUN:conj:mot
+'47G3'	fr	scene	partielle	[en]	en:ADP:case:adposition
+'47G33'	en	scene	partielle	[off]	off:ADV:advmod:mot
+'47G58'	en	classe	partielle	[other]	other:ADJ:amod:nomme_par_metalangage
+'47G58'	fr	classe	partielle	[autre]	autre:ADJ:amod:nomme_par_metalangage
+'47H'	fr	classe	partielle	[de]	de:ADP:case:adposition
+'47H6'	fr	classe	partielle	[tissu]	tissu:NOUN:root:nomme_par_non_couvert
+'47I'	en	classe	partielle	[agriculture,etc]	agriculture:INTJ:discourse:mot ; etc:X:conj:mot
+'47I'	fr	classe	partielle	[fleuriste,'etc.']	fleuriste:ADJ:amod:nomme_par_non_couvert ; etc.:X:conj:mot
+'47I134'	en	scene	partielle	[of]	of:ADP:case:adposition
+'47I134'	fr	scene	partielle	[de]	de:ADP:case:adposition
+'47I221'	en	classe	partielle	[etc]	etc:X:conj:mot
+'47I221'	fr	classe	partielle	['etc.']	etc.:X:conj:mot
+'47I2212'	en	classe	partielle	[on,his]	on:ADP:case:adposition ; his:PRON:nmod:poss:complement_pronominal
+'47I2212'	fr	classe	partielle	[sur]	sur:ADP:case:adposition
+'48A'	fr	classe	partielle	['public;']	public;:PUNCT:punct:nomme_par_non_couvert
+'48A7'	en	scene	partielle	[to]	to:ADP:case:adposition
+'48A7'	fr	scene	partielle	[oeuvre,à]	oeuvre:NOUN:obj:nomme_par_non_couvert ; à:ADP:mark:mot
+'48B2'	en	classe	partielle	['non-work']	non-work:ADJ:amod:nomme_par_non_couvert
+'48B2'	fr	classe	compilee	[ses,de]	ses:DET:det:complement_pronominal ; de:ADP:mark:mot
+'48B22'	en	classe	partielle	[his,etc]	his:PRON:nmod:poss:complement_pronominal ; etc:X:conj:mot
+'48B22'	fr	classe	partielle	[sa,ses,'etc.']	sa:DET:det:complement_pronominal ; ses:DET:det:complement_pronominal ; etc.:X:conj:mot
+'48C14'	en	genre	partielle	[in]	in:ADP:case:adposition
+'48C14'	fr	genre	partielle	[en,général]	en:ADP:advmod:adposition ; général:NOUN:fixed:adposition
+'48C143'	en	classe	partielle	[visionary]	visionary:ADJ:conj:mot
+'48C1432'	en	classe	partielle	[of,ideal,visionary]	of:ADP:case:adposition ; ideal:ADJ:amod:nomme_par_non_couvert ; visionary:ADJ:conj:mot
+'48C1432'	fr	classe	partielle	[visionnaire]	visionnaire:ADJ:conj:mot
+'48C7352'	en	classe	partielle	[trombone]	trombone:NUM:conj:mot
+'48C75'	fr	scene	partielle	[de,son]	de:ADP:case:adposition ; son:DET:det:complement_pronominal
+'48C7512'	en	scene	partielle	[musing]	musing:NOUN:conj:nomme_par_non_couvert
+'48C81'	en	classe	partielle	[its]	its:PRON:nmod:poss:complement_pronominal
+'48C81'	fr	classe	partielle	[son]	son:DET:det:complement_pronominal
+'48C812'	en	classe	compilee	[behind]	behind:ADP:case:adposition
+'48C812'	fr	classe	compilee	[derrière]	derrière:ADP:case:adposition
+'48C911'	en	classe	partielle	[writing]	writing:NOUN:conj:nomme_par_non_couvert
+'48C911'	fr	classe	partielle	[écrivant]	écrivant:VERB:acl:nomme_par_non_couvert
+'48C9112'	fr	classe	partielle	[dictant]	dictant:VERB:acl:nomme_par_non_couvert
+'49B'	en	classe	partielle	[scholastic]	scholastic:ADJ:amod:nomme_par_non_couvert
+'49B2'	en	classe	partielle	[elementary]	elementary:ADJ:amod:nomme_par_non_couvert
+'49B2'	fr	classe	partielle	[classe]	classe:NOUN:root:nomme_par_non_couvert
+'49C'	en	classe	partielle	[in,general]	in:ADP:case:adposition ; general:ADJ:nmod:mot
+'49C16'	fr	classe	partielle	[quatre]	quatre:NUM:nummod:mot
+'49D3'	en	classe	partielle	[planimetry]	planimetry:INTJ:discourse:mot
+'49D3214'	en	classe	partielle	[golden]	golden:ADJ:amod:nomme_par_non_couvert
+'49D3214'	fr	classe	partielle	['d\'',or,sectio,aurea]	d':ADP:case:adposition ; or:NOUN:nmod:mot ; sectio:X:conj:mot ; aurea:X:flat:foreign:mot
+'49E3949'	en	classe	partielle	[other]	other:ADJ:amod:nomme_par_metalangage
+'49E3949'	fr	classe	partielle	[autres]	autres:ADJ:amod:nomme_par_metalangage
+'49G'	fr	classe	partielle	[médicale]	médicale:ADJ:amod:nomme_par_non_couvert
+'49G9'	en	classe	partielle	[illegal]	illegal:ADJ:conj:mot
+'49G9'	fr	classe	partielle	[non,professionnelle,de]	non:ADV:advmod:mot ; professionnelle:ADJ:conj:mot ; de:ADP:case:adposition
+'49G91'	fr	classe	partielle	[saltimbanco]	saltimbanco:X:conj:mot
+'49G913'	en	classe	partielle	[other]	other:ADJ:amod:nomme_par_metalangage
+'49L11'	en	scene	partielle	[as]	as:ADP:case:adposition
+'49L11'	fr	scene	partielle	[en,tant,'qu\'']	en:ADP:case:adposition ; tant:ADV:fixed:adposition ; qu':SCONJ:fixed:adposition
+'49L6'	en	classe	partielle	[writing]	writing:NOUN:compound:mot
+'49L64'	en	scene	partielle	[to,writing]	to:PART:mark:mot ; writing:NOUN:compound:mot
+'49L64'	fr	scene	partielle	[à]	à:ADP:case:adposition
+'49L644'	en	classe	partielle	[writing]	writing:NOUN:compound:mot
+'49M'	en	scene	partielle	['-production']	-production:NOUN:appos:nomme_par_non_couvert
+'49M32'	fr	classe	partielle	[livre]	livre:NOUN:root:nomme_par_non_couvert
+'61A'	en	classe	partielle	[historical]	historical:ADJ:amod:nomme_par_non_couvert
+'61A'	fr	classe	partielle	[historiques]	historiques:ADJ:amod:nomme_par_non_couvert
+'71A'	fr	classe	partielle	[de,'d\'']	de:ADP:case:adposition ; d':ADP:case:adposition
+'71A3'	en	classe	partielle	['1:26']	1:26:NUM:nummod:mot
+'71A3'	fr	classe	partielle	['1:26']	1:26:NUM:nmod:mot
+'71A3212'	en	classe	partielle	[of,good,evil]	of:ADP:case:adposition ; good:ADJ:nmod:mot ; evil:ADJ:conj:mot
+'71A3212'	fr	classe	partielle	[de]	de:ADP:case:adposition
+'71E'	en	classe	partielle	[from,to,their,in]	from:ADP:case:adposition ; to:ADP:case:adposition ; their:PRON:nmod:poss:complement_pronominal ; in:ADP:case:adposition
+'71E'	fr	classe	partielle	[de,son]	de:ADP:case:adposition ; son:DET:det:complement_pronominal
+'71E1'	fr	classe	partielle	['d\'']	d':ADP:case:adposition
+'71E11'	en	scene	partielle	[from]	from:ADP:case:adposition
+'71E113'	en	classe	partielle	['Moses',his]	Moses:NOUN:root:nomme_par_non_couvert ; his:PRON:nmod:poss:complement_pronominal
+'71E113'	fr	classe	partielle	[son]	son:DET:det:complement_pronominal
+'71S'	fr	classe	partielle	[après]	après:ADP:case:adposition
+'71S22'	en	scene	partielle	[to,him,by]	to:ADP:case:complement_pronominal ; him:PRON:obl:complement_pronominal ; by:ADP:case:adposition
+'71S22'	fr	scene	compilee	[lui]	lui:PRON:iobj:complement_pronominal
+'71S222'	en	classe	partielle	[four]	four:NUM:nummod:mot
+'71S222'	fr	classe	partielle	[quatre]	quatre:NUM:nummod:mot
+'73D6'	fr	classe	partielle	[mort,de,sur,'Golgotha']	mort:VERB:acl:mot ; de:ADP:case:adposition ; sur:ADP:case:adposition ; Golgotha:PROPN:root:mot
+'73D68'	en	classe	partielle	[in,around,at]	in:ADP:case:adposition ; around:ADP:case:adposition ; at:ADP:case:adposition
+'73D68'	fr	classe	partielle	[dans,autour,de,à]	dans:ADP:case:adposition ; autour:ADV:advmod:mot ; de:ADP:case:adposition ; à:ADP:case:adposition
+'73E'	en	classe	partielle	['\'s','\'s']	's:PART:case:adposition ; 's:PART:case:adposition
+'73E'	fr	classe	partielle	[de,mort,de,'Marie',de,'Joseph']	de:ADP:case:adposition ; mort:NOUN:root:mot ; de:ADP:case:adposition ; Marie:PROPN:nmod:mot ; de:ADP:case:adposition ; Joseph:PROPN:conj:mot
+'73E21'	en	scene	partielle	[in,at]	in:ADP:compound:prt:particule ; at:ADP:case:adposition
+'73E21'	fr	scene	partielle	[un,de,dans,près,de]	un:PRON:root:complement_pronominal ; de:ADP:case:adposition ; dans:ADP:case:adposition ; près:ADV:obl:mod:mot ; de:ADP:case:adposition
+'73F'	en	classe	partielle	[of]	of:ADP:case:adposition
+'73F2'	en	classe	partielle	[of]	of:ADP:case:adposition
+'73F21'	en	classe	partielle	[of]	of:ADP:case:adposition
+'73F2131'	en	classe	partielle	['Cornelius']	Cornelius:CCONJ:cc:nomme_par_non_couvert
+'91B'	fr	classe	partielle	[de]	de:ADP:case:adposition
+'91B3'	fr	scene	partielle	[de,cent]	de:ADP:case:adposition ; cent:NUM:nummod:mot
+'92D221'	fr	classe	partielle	[de,'l\'']	de:ADP:det:adposition ; l':DET:fixed:adposition
+'92H'	fr	classe	partielle	[son]	son:DET:det:complement_pronominal
+'92I749'	en	classe	partielle	[of]	of:ADP:case:adposition
+'92I749'	fr	classe	partielle	[suite,'etc.','d\'']	suite:ADV:advmod:mot ; etc.:X:appos:mot ; d':ADP:case:adposition
+'92L'	fr	classe	partielle	[dieux,de,de]	dieux:ADV:root:mot ; de:ADP:case:adposition ; de:ADP:case:adposition
+'92L4'	fr	classe	partielle	[faunes,silènes]	faunes:ADJ:conj:mot ; silènes:ADJ:conj:mot
+'92N'	fr	classe	partielle	[dieux,de]	dieux:ADJ:root:mot ; de:ADP:case:adposition
+'96A'	fr	scene	partielle	[dans]	dans:ADP:case:adposition
+'98A'	en	classe	partielle	[from]	from:ADP:case:adposition

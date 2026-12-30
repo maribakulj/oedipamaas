@@ -1,4 +1,4 @@
-# Contrôle ligne à ligne : lot FCR (git diff a6267f35 c41709e4, cinq fichiers moteur) contre le diff appliqué à l'arbre de départ (6dd1c4fb -> 41ee1261c79254903667207d715e6de866d67e88)
+# Contrôle ligne à ligne : lot FCR (git diff a6267f35 ed8e8e87, cinq fichiers moteur) contre le diff appliqué à l'arbre de départ (6dd1c4fb -> e733de62875fd764c7508d7e3bf32f43555628af)
 
 ## oedipamaas/socle/bilan_mots.pl : 0 lignes du lot non reprises, 0 lignes de résolution hors du lot
 
@@ -11,6 +11,17 @@
 ## oedipamaas/socle/requetes_iconclass.pl : 2 lignes du lot non reprises, 0 lignes de résolution hors du lot
 [non reprise] x1 +    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, FCR) : renforcee(R) hors registre = erreur, avant de rendre C
 [non reprise] x1 -    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
+
+## outils/definitions/compiler_definitions.pl : 7 lignes du lot non reprises, 2 lignes de résolution hors du lot
+[non reprise] x1 +    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
+[non reprise] x1 +    aggregate_all(count, member(renforcee(_), Perdues), NRenf),
+[non reprise] x1 +    findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
+[non reprise] x1 +    format(user_error, "FCR : ~d definitions compilee passent a partielle, dont ~d renforcees avant (part renforcee : ~1f %) ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NRenf, PartRenf, NA, Cl]).
+[non reprise] x1 +    length(Perdues, NP),
+[non reprise] x1 +    use_module(socle(renforcement), []),                                             % F-28, L2 : la part renforcée des comptes
+[non reprise] x1 +% F-28, L2 : la transition dit aussi leur part renforcée (les notes renforcee(_) d'avant restent dans les raisons : FCR n'en retire aucune).
+[hors lot] x1 +    aggregate_all(count, member(l(_, _, _, partielle, _, compilee, _), Statuts), NP),
+[hors lot] x1 +    format(user_error, "FCR : ~d definitions compilee passent a partielle ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NA, Cl]).
 
 ## outils/requetes/compiler_tout.pl : 10 lignes du lot non reprises, 5 lignes de résolution hors du lot
 [non reprise] x1 +                        renforcement:part_compilee(RsAvant, Part) ), Perdues3),
@@ -28,15 +39,4 @@
 [hors lot] x1 +    format(user_error, "FCR : ~d lignes compilee passent a partielle (type-langue : nombre) : ~q ; detecteur en echec ou en erreur : ~d~n", [NP, ParTypeLangue, NE]),
 [hors lot] x1 +% déjà partielles qui reçoivent la raison, et celles dont le détecteur a échoué ou levé une erreur (jamais en silence).
 [hors lot] x1 -    comptes_du_lot3(Cs2, Cs).
-
-## outils/definitions/compiler_definitions.pl : 7 lignes du lot non reprises, 2 lignes de résolution hors du lot
-[non reprise] x1 +    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
-[non reprise] x1 +    aggregate_all(count, member(renforcee(_), Perdues), NRenf),
-[non reprise] x1 +    findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
-[non reprise] x1 +    format(user_error, "FCR : ~d definitions compilee passent a partielle, dont ~d renforcees avant (part renforcee : ~1f %) ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NRenf, PartRenf, NA, Cl]).
-[non reprise] x1 +    length(Perdues, NP),
-[non reprise] x1 +    use_module(socle(renforcement), []),                                             % F-28, L2 : la part renforcée des comptes
-[non reprise] x1 +% F-28, L2 : la transition dit aussi leur part renforcée (les notes renforcee(_) d'avant restent dans les raisons : FCR n'en retire aucune).
-[hors lot] x1 +    aggregate_all(count, member(l(_, _, _, partielle, _, compilee, _), Statuts), NP),
-[hors lot] x1 +    format(user_error, "FCR : ~d definitions compilee passent a partielle ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NA, Cl]).
 
