@@ -148,8 +148,8 @@
 
     FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.3 ;
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
-    l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste (un mot qu'une autre raison, non_couvert ou
-    metalangage, nomme déjà y est aussi). Un reste non vide donne la raison complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
+    l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
+    complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
     corriger_statut_de_definition/7, D5). Détecteur seul : ni Q_s, ni Q_n, ni type, ni famille ne changent. Une ligne compilee
     devient partielle ; une ligne déjà partielle reçoit aussi la raison, à la fin, sans autre effet ; toute autre ligne est rendue
     telle quelle (I1, I5). Hors champ : gabarit (D2), individu et recit (biographie facultative).
@@ -182,7 +182,7 @@
                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
                       detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
                       parenthese_gabarit_non_lue/4,
-                      corriger_complements/2, raisons_fcr/6, corriger_statut_de_definition/7 ]).
+                      corriger_complements/2, raisons_fcr/5, corriger_statut_de_definition/7 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -1197,15 +1197,14 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
 
 % --- FCR : un mot du libellé non représenté interdit compilee (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ------------------
 
-% raisons_fcr(+Type, +Raisons0, +N, +L, +F, -Raisons) : [complement_non_represente(Mots)] quand des mots de la lecture de la partie 1 ne sont ni
-% dispensés par leur fonction ni représentés par la suffisante F, ou sont déjà nommés par une autre raison de Raisons0 (non_couvert, metalangage :
-% bilan_mots:reste_non_represente/6) ; [] sinon
-raisons_fcr(Type, Raisons0, N, L, F, Rs) :-
+% raisons_fcr(+Type, +N, +L, +F, -Raisons) : [complement_non_represente(Mots)] quand des mots de la lecture de la partie 1 ne sont ni dispensés par leur
+% fonction ni représentés par la suffisante F (bilan_mots:reste_non_represente/5) ; [] sinon
+raisons_fcr(Type, N, L, F, Rs) :-
     (   requetes_iconclass:lecture_corrigee(N, L, Ph) -> true
-    ;   throw(error(existence_error(lecture, N-L), context(fidelite:raisons_fcr/6, 'une ligne compilee doit avoir sa lecture')))
+    ;   throw(error(existence_error(lecture, N-L), context(fidelite:raisons_fcr/5, 'une ligne compilee doit avoir sa lecture')))
     ),
     atomes_de_la_formule(F, As),
-    bilan_mots:reste_non_represente(L, Type, Ph, As, Raisons0, Mots),
+    bilan_mots:reste_non_represente(L, Type, Ph, As, Mots),
     ( Mots == [] -> Rs = [] ; Rs = [complement_non_represente(Mots)] ).
 
 % corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 (la suffisante est alors finale), ligne par
@@ -1218,7 +1217,7 @@ corriger_complements(Cs0, Cs) :-
 ligne_fcr(compilation(N, L, T, S, Ne, St0, Rs, Fa), compilation(N, L, T, S, Ne, St, Rs1, Fa)) :-
     memberchk(St0, [compilee, partielle]),
     S = requete(_, F), \+ bilan_mots:type_hors_champ(T, _), !,
-    detecter_lot2(fcr, raisons_fcr(T, Rs), N, L, F, Rn),                      % (l'enveloppe commune des lots : erreur ou échec nommés)
+    detecter_lot2(fcr, raisons_fcr(T), N, L, F, Rn),                          % (l'enveloppe commune des lots : erreur ou échec nommés)
     avec_raisons_fcr(Rn, St0, Rs, St, Rs1).
 ligne_fcr(C, C).
 

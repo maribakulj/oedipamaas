@@ -7,14 +7,14 @@
     spécification : le métalangage de l'adaptateur, dispensé en tête de libellé seulement (D4), et l'adverbe de fréquence que la
     ressource déclare (necessaire_separee:frequence/2, D1).
 
-        bilan_des_mots(+Langue, +Type, +Phrases, +Atomes, +Raisons, -Bilan)
+        bilan_des_mots(+Langue, +Type, +Phrases, +Atomes, -Bilan)
           Phrases  la lecture que le compilateur lit (requetes_iconclass:lecture_corrigee/3)
           Atomes   les atomes de la suffisante FINALE
-          Raisons  les autres raisons de la ligne : un mot que non_couvert(M) ou metalangage(M) nomme déjà est nommé ici aussi (I3)
           Bilan    une entrée mot(P, I, Forme, Categorie) par mot de la lecture, dans l'ordre : le bilan est total (I3)
-        reste_non_represente(+Langue, +Type, +Phrases, +Atomes, +Raisons, -Mots)
+        reste_non_represente(+Langue, +Type, +Phrases, +Atomes, -Mots)
           les formes du texte (telles que l'analyseur les donne) des mots du reste, dans l'ordre du libellé, répétitions comprises.
-        bilan_des_mots/5 et reste_non_represente/5 : de même, sans autre raison.
+          Le bilan ne dépend pas des autres raisons de la ligne : un mot du reste qu'une autre raison nomme aussi (non_couvert,
+          metalangage) est dans Mots comme les autres ; un mot dispensé ou représenté n'y est pas, même nommé ailleurs.
 
     Categorie :
       dispense(Classe)
@@ -41,8 +41,7 @@
                        complément, ou une identité). Aucune autre adposition n'est couverte par un rôle de son gouverneur
             compose    une adposition : un même terme porte l'adposition et son complément (« mal de tête », un nom en plusieurs mots)
       reste(Classe)
-            negation, particule, complement_pronominal, adposition, mot(Etiquette),
-            nomme_ailleurs(Raison)         le mot qu'une autre raison de la ligne nomme déjà
+            negation, particule, complement_pronominal, adposition, mot(Etiquette)
 
     Une unité (dépendants fixed, flat, goeswith d'une tête) est d'un seul tenant : elle prend la catégorie de sa tête (représentée si sa
     TÊTE l'est), et tous ses mots sont nommés si elle est dans le reste. Une locution prépositive (unité fixed ou flat dont la tête est en
@@ -54,8 +53,8 @@
     LIMITES : la partie 1 du libellé seulement (les parties de gabarit et de « ~ » ne sont pas dans la lecture reçue) ; les
     types gabarit (D2), individu et recit (la biographie est facultative par la grammaire d'Iconclass, FONDEMENTS § 3) sont hors champ
     (type_hors_champ/1) ; un atome couvre un mot par ses termes, sans compter les occurrences (deux fois le même mot : une seule
-    représentation suffit aux deux) ; une autre raison nomme un mot par son lemme ou sa forme : toutes ses occurrences sont nommées.  */
-:- module(bilan_mots, [ bilan_des_mots/5, bilan_des_mots/6, reste_non_represente/5, reste_non_represente/6, type_hors_champ/2 ]).
+    représentation suffit aux deux).  */
+:- module(bilan_mots, [ bilan_des_mots/5, reste_non_represente/5, type_hors_champ/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -70,37 +69,14 @@ type_hors_champ(individu, biographie).              % la biographie d'un individ
 type_hors_champ(recit, biographie).
 
 reste_non_represente(L, Type, Ph, Atomes, Mots) :-
-    reste_non_represente(L, Type, Ph, Atomes, [], Mots).
-reste_non_represente(L, Type, Ph, Atomes, Raisons, Mots) :-
-    bilan_des_mots(L, Type, Ph, Atomes, Raisons, Bilan),
+    bilan_des_mots(L, Type, Ph, Atomes, Bilan),
     findall(F, member(mot(_, _, F, reste(_)), Bilan), Mots).
 
 bilan_des_mots(L, Type, Ph, Atomes, Bilan) :-
-    bilan_des_mots(L, Type, Ph, Atomes, [], Bilan).
-bilan_des_mots(L, Type, Ph, Atomes, Raisons, Bilan) :-
-    must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph), must_be(list, Atomes), must_be(list, Raisons),
+    must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph), must_be(list, Atomes),
     b_setval(definitions_langue, L),                                % la langue du lemme (definitions:lemme/3)
     findall(Entrees, ( nth1(P, Ph, phrase(Ms)), bilan_de_la_phrase(ctx(L, Type, Ph, Atomes), P, Ms, Entrees) ), Parts),
-    append(Parts, Bilan0),
-    include(nomme_un_mot, Raisons, Nommantes),
-    maplist(nommer_ailleurs(L, Ph, Nommantes), Bilan0, Bilan).
-
-% --- les mots qu'une autre raison nomme (bilan total, I3) --------------------------------------------------------------
-
-nomme_un_mot(non_couvert(_)).
-nomme_un_mot(metalangage(_)).
-
-% non_couvert(W) : W est le lemme d'un mot (requetes_iconclass:mots_non_couverts/4 et couverture_etendue) ; metalangage(W) : le terme de
-% la propriété du graphe, forme ou lemme en minuscules
-mot_de_la_raison(L, non_couvert(W), M) :-
-    definitions:lemme(L, M, W0), W0 == W.
-mot_de_la_raison(L, metalangage(W), M) :- formes(L, M, Fs), memberchk(W, Fs).
-
-% Une raison peut nommer un mot d'une autre partie du libellé (la partie d'aspect de « 11H(BRUNO)1 » : metalangage(spécifique)) : la lecture reçue ne
-% l'a pas, il n'y a rien à nommer ici (limite : la partie 1 seulement)
-nommer_ailleurs(L, Ph, Raisons, mot(P, I, F, Cat0), mot(P, I, F, Cat)) :-
-    nth1(P, Ph, phrase(Ms)), M = mot(I, _, _, _, _, _, _, _, _), memberchk(M, Ms), !,
-    (   Cat0 \= reste(_), member(R, Raisons), mot_de_la_raison(L, R, M) -> Cat = reste(nomme_ailleurs(R)) ; Cat = Cat0 ).
+    append(Parts, Bilan).
 
 bilan_de_la_phrase(Ctx, P, Ms, Entrees) :-
     Ctx = ctx(_, Type, _, _),

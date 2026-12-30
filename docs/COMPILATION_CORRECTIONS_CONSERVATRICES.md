@@ -882,9 +882,8 @@ Un reste non vide donne la raison `complement_non_represente(Mots)`, où `Mots` 
 pas. Le détecteur ne change ni suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et
 `compiler_avec_voisins/3`.
 
-Un mot qu'une autre raison de la ligne nomme déjà, `non_couvert(M)` (par son lemme) ou `metalangage(M)` (par sa forme ou son lemme), figure aussi dans
-`Mots`, quelle que soit la catégorie que le bilan lui donnerait seul (bilan total). Toutes les occurrences sont nommées. Une telle raison venue d'une
-autre partie du libellé, dont le mot n'est pas dans la lecture, n'ajoute rien.
+Le bilan ne dépend pas des autres raisons de la ligne. Un mot du reste qu'une autre raison nomme aussi (`non_couvert`, `metalangage`) est dans `Mots`
+comme les autres ; un mot dispensé ou représenté n'y est pas, même si une autre raison le nomme.
 
 `definitions_index` reçoit la raison selon son propre bilan, à la compilation de la définition (`fidelite:corriger_statut_de_definition/7`) : définition
 `compilee` (qui devient `partielle`) ou déjà `partielle`, quand la requête de `compiler/3` est `compilee` et que le détecteur retient des mots sur sa
