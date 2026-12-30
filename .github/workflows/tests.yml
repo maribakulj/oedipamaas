@@ -153,7 +153,9 @@ jobs:
     name: compat-swipl (${{ matrix.canal }})
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # 90 et non 60 : la suite prenait déjà 33 à 54 min sur les PR du 27/12, et la PR 161 ajoute environ 5 min de tests de la chaîne
+    # (autochargement sous délai, garde du lot parallèle) ; un coureur lent dépassait 60 min sans aucun échec (aucun test retiré)
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:

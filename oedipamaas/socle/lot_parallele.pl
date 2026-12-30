@@ -7,8 +7,9 @@
     La commande (oedipamaas.pl) n'est ni modifiée ni recopiée : le pilote appelle oedipamaas:main/1 (mêmes options, mêmes contrôles,
     mêmes refus, même chargement, même manifeste) après avoir remplacé, dans CE processus seulement, la boucle des documents
     (oedipamaas:parcourir/7) par la distribution aux fils. Chaque fils code un document à la fois par les prédicats de la commande
-    (une_ligne/5, ecrire_ligne/2, compter_ligne/4) ; le pilote recopie les lignes, par blocs, dans l'ordre de l'entrée, et cumule les
-    comptes. Aucun état n'est partagé entre les fils : seulement la mémoire du pilote, copiée par fork.
+    (ligne_gardee/5, la même garde par document que la série ; ecrire_ligne/2, compter_ligne/4) ; le pilote recopie les lignes, par
+    blocs, dans l'ordre de l'entrée, et cumule les comptes. Aucun état n'est partagé entre les fils : seulement la mémoire du pilote,
+    copiée par fork.
 
     La perte d'un fils (signal, mémoire épuisée, sortie anormale) n'emporte pas le lot : elle est dite sur la sortie d'erreur avec
     l'identifiant du document et la cause observée ; le document est relancé une fois dans un fils neuf ; s'il échoue de nouveau, sa
@@ -140,8 +141,9 @@ refuser_la_baseline(Argv) :-
 % série (ecrire_et_compter/4) lève une erreur si elle est atteinte. L'existence ne dit pas que la commande les appelle encore : après
 % la boucle, manifeste_du_lot/9 (avant d'écrire le manifeste) et executer/2 (quoi qu'il en soit) exigent que la distribution ait eu lieu.
 installer(N) :-
-    forall(member(PI, [parcourir/7, ecrire_et_compter/4, une_ligne/5, ecrire_ligne/2, compte_initial/1, compter_ligne/4,
-                       ligne_en_erreur/7, avec_declaration/3, valider_ligne/4, analyser_argv/2, manifeste_du_lot/9, executer/2]),
+    forall(member(PI, [parcourir/7, ecrire_et_compter/4, ligne_gardee/5, garder_la_ligne/5, ecrire_ligne/2, compte_initial/1,
+                       compter_ligne/4, erreur_interne_du_document/5, valider_ligne/4, analyser_argv/2, manifeste_du_lot/9,
+                       executer/2]),
            exiger_predicat(PI)),
     retractall(chemin_emprunte_),
     retractall(pertes_a_publier_(_, _)),
@@ -266,7 +268,7 @@ interrompre_le_pilote(Signal) :-
 
 % dans le fils : la ligne du document, exactement comme la commande, dans Fichier ; Delta est le compte de cette seule ligne
 coder_document(Ctx, Vs, Prep, Item, Fichier, Delta) :-
-    once(oedipamaas:une_ligne(Prep, Ctx, Vs, Item, Ligne-Mes)),
+    oedipamaas:ligne_gardee(Prep, Ctx, Vs, Item, Ligne-Mes),
     ecrire_la_ligne(Fichier, Ligne),
     compte_de_la_ligne(Ligne, Mes, Delta).
 
@@ -277,27 +279,26 @@ compte_de_la_ligne(Ligne, Mes, Delta) :-
     oedipamaas:compte_initial(Zero),
     oedipamaas:compter_ligne(Ligne, Mes, Zero, Delta).
 
-% dans le pilote : un document dont les deux fils ont été perdus ; sa ligne est une erreur_interne conforme qui nomme les causes
-abandonner_document(Ctx, Vs0, item(_, R), Causes, Fichier, Delta) :-
+% dans le pilote : un document dont les deux fils ont été perdus ; sa ligne est une erreur_interne conforme qui nomme les causes. Elle est
+% établie sous la garde du document : une exception là ne perd pas le lot.
+abandonner_document(Ctx, Vs0, Item, Causes, Fichier, Delta) :-
+    Item = item(_, R),
     findall(S, ( nth1(T, Causes, C), format(string(S), "tentative ~d : ~s", [T, C]) ), Ss),
     atomics_to_string(Ss, " ; ", Detail),
     length(Causes, NT),
     format(string(Msg), "fils perdu pendant le codage de ce document (~d tentatives, document non codé) : ~s", [NT, Detail]),
-    ligne_abandonnee(Ctx, Vs0, R, Msg, L0),
-    oedipamaas:valider_ligne(Ctx, Vs0, L0, Ligne),
+    % qualifié : un appel oedipamaas:… évalue sa fermeture dans oedipamaas
+    oedipamaas:garder_la_ligne(Ctx, Vs0, Item, lot_parallele:ligne_abandonnee_validee(Ctx, Vs0, R, Msg), Ligne-Mes),
     ecrire_la_ligne(Fichier, Ligne),
-    compte_de_la_ligne(Ligne, m(erreur), Delta).
+    compte_de_la_ligne(Ligne, Mes, Delta).
+
+ligne_abandonnee_validee(Ctx, Vs, R, Msg, Ligne-m(erreur)) :-
+    ligne_abandonnee(Ctx, Vs, R, Msg, L0),
+    oedipamaas:valider_ligne(Ctx, Vs, L0, Ligne).
 
 % comme les erreur_interne de la commande sur le chemin du noyau : les langues du document, et la déclaration de son titre
-ligne_abandonnee(Ctx, Vs0, ok(Doc), Msg, L) :-
-    (   Ctx.raisonneur == noyau
-    ->  atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}),
-        oedipamaas:ligne_en_erreur(Ctx, Vs, Doc.id, erreur_interne, null, Msg, L0),
-        oedipamaas:avec_declaration(Doc, L0, L)
-    ;   oedipamaas:ligne_en_erreur(Ctx, Vs0, Doc.id, erreur_interne, null, Msg, L)
-    ).
-ligne_abandonnee(Ctx, Vs, erreur(Id, _, _, _), Msg, L) :-
-    oedipamaas:ligne_en_erreur(Ctx, Vs, Id, erreur_interne, null, Msg, L).
+ligne_abandonnee(Ctx, Vs, R, Msg, L) :-
+    oedipamaas:erreur_interne_du_document(Ctx, Vs, R, Msg, L).
 
 identifiant_du_document(item(N, R), Texte) :-
     id_de_l_item(R, Id),
