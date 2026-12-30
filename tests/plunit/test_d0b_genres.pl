@@ -29,8 +29,9 @@
 
     LECTURE DE LA SPÉCIFICATION (ambiguïtés relevées, voir le rapport de l'agent) :
       (1) Le point 6 de l'A1 (« à l'octet près hors protocole, versions.regles, couts_ms et lecture ») et le point 4 de D-r (une empreinte de la liste M « écrite
-          dans `versions` ») se contredisent si les deux lots sont fusionnés : ici, les sous-champs de `versions` AJOUTÉS sont tolérés pour le noyau (et affichés),
-          jamais pour le chemin historique (A2 n'exclut que `protocole`). Les sous-champs qui existaient restent comparés un à un.
+          dans `versions` ») se contredisent si les deux lots sont fusionnés : ici, les sous-champs de `versions` AJOUTÉS sont tolérés pour le noyau (et affichés) ;
+          pour le chemin historique, seuls le sont ceux que documente le protocole en vigueur, à la valeur documentée (donnees_d0b/champs_documentes.pl ;
+          amendement A2-D0b, DECISIONS.md, à ratifier). Les sous-champs qui existaient restent comparés un à un.
       (2) « Aucun code ≥ conditionnel » : statut ∈ {etabli, etablissable, candidat, conditionnel, conditionnel_par_derivation} (docs/USAGES_SORTIE.md, règle 3).
       (3) `lecture.genre` est le genre EFFECTIF : celui du document, ou le défaut de la commande (inconnu), jamais titre ; inconnu reste « inconnu » en mode strict
           (c'est `ancrage` qui devient « requis »).
