@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       forcer:
-        description: "Exécuter même si main n'a pas changé depuis la dernière exécution réussie"
+        description: "Exécuter même si main n'a pas changé depuis la dernière exécution terminée"
         type: boolean
         default: false
 
@@ -40,7 +40,7 @@ jobs:
     outputs:
       executer: ${{ steps.comparer.outputs.executer }}
     steps:
-      - name: Comparer la tête à celle de la dernière exécution réussie
+      - name: Comparer la tête à celle de la dernière exécution terminée
         id: comparer
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,13 +50,14 @@ jobs:
           executer=oui
           dernier="non consultée"
           if [ "$GITHUB_REF" = refs/heads/main ] && [ "$FORCER" != true ]; then
-            # une API qui ne répond pas fait échouer le job : pas de repli vers « inchangé »
-            dernier="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nuit.yml/runs?branch=main&status=success&per_page=1" \
+            # terminée, réussie ou non : une exécution rouge (tests connus en échec) ne se rejoue pas sur le même main ; « forcer »
+            # la relance. Une API qui ne répond pas fait échouer le job : pas de repli vers « inchangé »
+            dernier="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nuit.yml/runs?branch=main&status=completed&per_page=1" \
                         --jq '.workflow_runs[0].head_sha // "aucune"')"
             if [ "$dernier" = "$GITHUB_SHA" ]; then executer=non; fi
           fi
           echo "executer=$executer" >> "$GITHUB_OUTPUT"
-          echo "Dernière exécution réussie : $dernier ; tête : $GITHUB_SHA ; exécuter : $executer" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Dernière exécution terminée : $dernier ; tête : $GITHUB_SHA ; exécuter : $executer" | tee -a "$GITHUB_STEP_SUMMARY"
 
   base-integrale:
     name: base intégrale et tous les tests plunit
