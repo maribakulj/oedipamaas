@@ -916,6 +916,9 @@ coupée. Une **adposition** n'est représentée que par une relation ou par un c
   son gouverneur ;
 - par un terme qui porte à la fois l'adposition et son complément.
 
+Un mot en `mark` hors complétive (« to » + infinitif, « en » + participe) n'est pas couvert par le nom d'une relation de même forme : cette relation
+appartient à une autre occurrence.
+
 Une **unité** (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête : elle est représentée si sa tête l'est, et tous ses mots sont nommés si elle est
 dans le reste. Une **locution prépositive** (unité `fixed` ou `flat` dont la tête est en `case` ou `mark`) n'est représentée que par la relation qu'elle
 introduit, ou par un composé.
@@ -924,7 +927,7 @@ introduit, ou par un composé.
 
 - La partie 1 seulement : les parties de gabarit, de « ~ » et les parties de rang supérieur à 1 ne sont pas dans le bilan.
 - Hors champ : `gabarit` (D2) ; `individu` et `recit` (biographie facultative, `FONDEMENTS.md`, § 3).
-- Un atome couvre un mot par ses termes, sans compter les occurrences.
+- Un atome couvre un mot par ses termes, sans compter les occurrences : un « de » en `mark` reste compté porté par un nom qui contient « de ».
 - La variable d'une entité suffit à représenter un mot, même quand aucun atome n'en porte la forme ni le lemme (mots étrangers d'un nom ; « St. », que
   l'atome `st` porte sans son point).
 - Le partitif « de la » que l'analyseur rattache en `det` a pour tête « de », ADP sans `PronType` : l'unité est nommée, bien que « la » porte
