@@ -88,6 +88,7 @@
 :- use_module(protocole).
 :- use_module(sortie_noyau).
 :- use_module(empreinte_code).
+:- use_module(autochargement, [resoudre_autochargements/0]).     % après yall : empreinte_code le charge
 :- use_module(preference, [preparer_politique/3, texte_du_refus_d_en_tete/2, controler_registre/0]).
 
 
@@ -473,7 +474,7 @@ lancer(texte(T), L, Ctx, Code) :-
         )
     ),
     preparer(Ctx, [Item], Vs, _, Prep),
-    une_ligne(Prep, Ctx, Vs, Item, Ligne-_),
+    ligne_gardee(Prep, Ctx, Vs, Item, Ligne-_),
     ecrire_ligne(current_output, Ligne),
     code_de_sortie([Ligne], Code0),
     % une entrée refusée en mode --texte du noyau est un échec de la commande : code 1 (comme avant le lot D0, où le texte blanc faisait échouer main)
@@ -597,7 +598,8 @@ message_texte(E, M) :- message_to_codes(E, M).
 % --- Le traitement des documents ---------------------------------------------------------------------------------------
 
 % preparer(+Ctx, +Items, -Versions, -ChargementMs, -Prep) : charge le chemin (base, K, politique), puis fait ce qui se fait une fois pour
-% tout le lot (l'analyse de chaque langue) ; Prep sert à parcourir/7
+% tout le lot (l'analyse de chaque langue) ; Prep sert à parcourir/7. Avant le premier document, les autochargements du code du dépôt sont
+% résolus (docs/AUTOCHARGEMENT_DELAI.md) : aucun ne doit avoir lieu sous le délai d'un document
 preparer(Ctx, Items, Vs, ChargementMs, Prep) :-
     findall(Doc, member(item(_, ok(Doc)), Items), Valides),
     findall(L, ( member(D, Valides), get_dict(langue, D, L) ), Ls0), sort(Ls0, Langues),
@@ -607,15 +609,87 @@ preparer(Ctx, Items, Vs, ChargementMs, Prep) :-
     versions_du_chemin(Ctx, Vs, V0),
     (   Ctx.raisonneur == noyau -> preparer_noyau(Items, Prep)
     ;   preparer_historique(Items, V0, Prep)
-    ).
+    ),
+    resoudre_autochargements.
 
 % parcourir(+Ctx, +Vs, +Prep, +Items, +Pour, +E0, -E) : la ligne de chaque item, dans l'ordre, est donnée à Pour au moment où elle est établie :
 % call(Pour, Ligne-Mesures, E0, E1), en fil d'état ; aucune liste de lignes n'est construite. Un item en erreur donne sa ligne comme les autres.
 parcourir(_, _, _, [], _, E, E).
 parcourir(Ctx, Vs, Prep, [Item|Items], Pour, E0, E) :-
-    une_ligne(Prep, Ctx, Vs, Item, Ligne-Mes),
+    ligne_gardee(Prep, Ctx, Vs, Item, Ligne-Mes),
     call(Pour, Ligne-Mes, E0, E1),
     parcourir(Ctx, Vs, Prep, Items, Pour, E1, E).
+
+% ligne_gardee(+Prep, +Ctx, +Vs, +Item, -Ligne-Mesures) : une_ligne/5 gardée par document (docs/AUTOCHARGEMENT_DELAI.md, « La garde par
+% document »). La série (parcourir/7, --texte) et les fils du lot parallèle (lot_parallele.pl) passent par ici.
+ligne_gardee(Prep, Ctx, Vs, Item, Ligne) :-
+    garder_la_ligne(Ctx, Vs, Item, une_ligne(Prep, Ctx, Vs, Item), Ligne).
+
+% garder_la_ligne(+Ctx, +Vs, +Item, :Etablir, -Ligne-Mesures) : la garde d'un document autour de call(Etablir, Ligne-Mesures). La ligne
+% établie est rendue telle quelle. Une exception levée hors du calcul du document (le recompte des marqueurs, la déclaration, les usages,
+% la ligne…), ou un échec, ne perd pas le lot : le document est en erreur_interne, visible (code de sortie 1, compté au manifeste), et le
+% lot continue. L'arrêt demandé (unwind(_), '$aborted') n'est pas retenu.
+:- meta_predicate garder_la_ligne(+, +, +, 1, -).
+garder_la_ligne(Ctx, Vs, Item, Etablir, Ligne) :-
+    (   catch(call(Etablir, L0), E, true)
+    ->  (   var(E) -> Ligne = L0
+        ;   arret_demande(E) -> throw(E)
+        ;   ( E = error(resource_error(_), _) -> garbage_collect ; true ),
+            message_de_la_garde(E, Texte),
+            string_concat("exception hors du calcul du document : ", Texte, Msg),
+            ligne_de_remplacement(Ctx, Vs, Item, Msg, Ligne)
+        )
+    ;   ligne_de_remplacement(Ctx, Vs, Item, "la ligne du document n'a pas pu être établie (échec sans exception)", Ligne)
+    ).
+
+arret_demande(E) :- ( E = unwind(_) -> true ; E == '$aborted' ).
+
+% le message d'une exception retenue par la garde : les variables d'une copie du terme sont numérotées (A, B…) avant l'écriture, aucune
+% n'est nommée par son adresse, et la même faute donne le même message à l'octet
+message_de_la_garde(E, Texte) :-
+    copy_term_nat(E, Copie),
+    numbervars(Copie, 0, _),
+    message_texte(Copie, Texte).
+
+% l'état du document est remis, puis sa ligne en erreur, contrôlée comme les autres
+ligne_de_remplacement(Ctx, Vs, item(_, Lu), Msg, Ligne-m(erreur)) :-
+    nb_setval(delai_actif, false), nb_setval(verification_limite, aucune),
+    id_du_document_lu(Lu, Id),
+    print_message(error, format("document ~q : ~s", [Id, Msg])),
+    erreur_interne_du_document(Ctx, Vs, Lu, Msg, L0),
+    valider_ligne(Ctx, Vs, L0, Ligne).
+
+id_du_document_lu(ok(Doc), Doc.id).
+id_du_document_lu(erreur(Id, _, _, _), Id).
+
+% erreur_interne_du_document(+Ctx, +Versions, +Lu, +Message, -Ligne) : la ligne erreur_interne d'un document établie hors de son calcul
+% (la garde ; le document abandonné du lot parallèle). Lu : ok(Doc) ou erreur(Id, …). Comme les autres erreur_interne (A1, C8) : sur le
+% chemin du noyau, les langues du document et la déclaration de son titre. La déclaration est établie sous sa propre garde : si elle ne
+% peut pas l'être, elle est absente et le message le dit.
+erreur_interne_du_document(Ctx, Vs0, ok(Doc), Msg0, L) :-
+    Ctx.raisonneur == noyau, !,
+    versions_du_document(Vs0, Doc, Vs),
+    declaration_gardee(Doc, Champs, Suite),
+    string_concat(Msg0, Suite, Msg),
+    ligne_en_erreur(Ctx, Vs, Doc.id, erreur_interne, null, Msg, L0),
+    L = L0.put(Champs).
+erreur_interne_du_document(Ctx, Vs, Lu, Msg, L) :-
+    id_du_document_lu(Lu, Id),
+    ligne_en_erreur(Ctx, Vs, Id, erreur_interne, null, Msg, L).
+
+% declaration_gardee(+Doc, -Champs, -Suite) : Champs est le champ `declarations` du document (vide sans titre) et Suite la chaîne vide ; ou
+% Champs vide et Suite ce que le message doit dire
+declaration_gardee(Doc, Champs, Suite) :-
+    (   catch(avec_declaration(Doc, _{}, Champs0), E, true)
+    ->  (   var(E) -> Champs = Champs0, Suite = ""
+        ;   arret_demande(E) -> throw(E)
+        ;   message_de_la_garde(E, Texte),
+            Champs = _{},
+            format(string(Suite), " ; la déclaration du titre n'a pas pu être établie : ~s", [Texte])
+        )
+    ;   Champs = _{},
+        Suite = " ; la déclaration du titre n'a pas pu être établie (échec sans exception)"
+    ).
 
 % (la préparation en premier argument : l'indexation rend l'appel déterministe, aucun point de choix ne retient les piles d'un document)
 une_ligne(noyau(Analyses), Ctx, Vs, Item, L) :- ligne_noyau(Ctx, Vs, Analyses, Item, L).
@@ -1130,11 +1204,14 @@ ligne_noyau(Ctx, Vs, Analyses, item(N, ok(Doc)), Ligne-Mes) :-
     valider_ligne(Ctx, Vs, L0, Ligne).
 
 traiter_un_noyau(Ctx, Vs0, Doc, A, L, Mes) :-
-    % la langue du texte et celle des requêtes du document (le noyau lit les requêtes compilées dans la langue du document)
-    atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}),
+    versions_du_document(Vs0, Doc, Vs),
     traiter_un_noyau_(Ctx, Vs, Doc, A, L0, Mes),
     avec_declaration(Doc, L0, L1),
     avec_lecture(Ctx, Doc, A, L1, L).
+
+% la langue du texte et celle des requêtes du document (le noyau lit les requêtes compilées dans la langue du document)
+versions_du_document(Vs0, Doc, Vs) :-
+    atom_string(Doc.langue, LS), Vs = Vs0.put(langues, _{texte: LS, requete: LS}).
 
 % protocole 1.5 : le champ `lecture` {genre, ancrage, strict, marqueurs_sans_portee} de toute ligne sans erreur qui a un texte de figure (pas celle d'un document
 % sans description, ni une ligne en erreur : rien n'y a été conclu)
