@@ -1,22 +1,29 @@
 /*  TESTS DE SPÉCIFICATION de FCR : un mot du libellé non représenté interdit le statut `compilee`.
 
-    SPÉCIFICATION. SPEC_COMPLEMENT_NON_REPRESENTE.md v0.2 (30/12), SHA-256 2ea0f235853f663a32b892ce13dca0bf0b3bc63987aadc96082806fd3e8faa22
-    (/home/user/donnees/etudes/fidelite_complements_3012/), citée « FCR-n », « In », « Dn », « Principe » ou « v0.2 ». Le diagnostic (diagnostic/DIAGNOSTIC.md)
-    a servi à choisir des libellés ; aucun de ses verdicts n'est un attendu : chaque mot attendu est établi ici d'après la spécification, sur l'arbre et sur
-    la suffisante (que FCR ne change pas, FCR-3). Le code testé n'a servi qu'à lire des interfaces (formes de partie/7, mot/9, compilation/8, fichiers d'index,
-    frequence/2 que D1 désigne) et à vérifier que les montages sont lus.
+    SPÉCIFICATION. SPEC_COMPLEMENT_NON_REPRESENTE.md v0.3 (30/12), SHA-256 c49940f3c42117e81eb33ee65586f7e69b5cf874cd7d1d20ddcb2fddd3f9c294
+    (/home/user/donnees/etudes/fidelite_complements_3012/), citée « FCR-n », « In », « Dn », « Principe », « v0.2 » ou « v0.3 » (la version la plus
+    récente prévaut). Le diagnostic (diagnostic/DIAGNOSTIC.md) a servi à choisir des libellés ; aucun de ses verdicts n'est un attendu : chaque mot attendu
+    est établi ici d'après la spécification, sur l'arbre et sur la suffisante (que FCR ne change pas, FCR-3). Le code testé n'a servi qu'à lire des
+    interfaces (formes de partie/7, mot/9, compilation/8, fichiers d'index, frequence/2 que D1 désigne) et à vérifier que les montages sont lus : quand un
+    attendu dépend de ce que porte la suffisante (v0.3 : « représenté = porté par un atome »), la précondition est vérifiée sur compiler/3, sans FCR.
 
-    ATTENDUS. Un mot est DISPENSÉ par sa fonction seulement (liste fermée) : article (DET PronType=Art, ou à seul trait Definite ; le déterminant possessif
-    n'en est pas un), ponctuation, cc, aux, cop, mark d'une complétive, expl, relatif, adposition dont la relation est couverte ; dispenses de l'adaptateur,
+    ATTENDUS. Un mot est DISPENSÉ par sa fonction seulement (liste fermée) : article (DET portant PronType=Art, v0.3 ; le trait Definite seul ne suffit
+    pas), ponctuation, cc, aux, cop, mark d'une complétive, expl, relatif, adposition `case` dont la relation est couverte ; dispenses de l'adaptateur,
     positionnelles (métalangage en tête de libellé, « e.g. », contexte avant « : ») ; advmod de fréquence déclaré (D1). Tout autre mot est représenté par un
-    atome, ou nommé dans complement_non_represente(Mots) (I3, qui prévaut sur D3) ; la ligne est alors `partielle` (FCR-2), et une ligne déjà `partielle`
-    reçoit aussi la raison.
+    atome de la suffisante, ou nommé dans complement_non_represente(Mots) (I3, qui prévaut sur D3), même s'il est déjà nommé par une autre raison (v0.3) ;
+    la ligne est alors `partielle` (FCR-2), et une ligne déjà `partielle` reçoit aussi la raison ; jamais une ligne `non_prise_en_charge` ou `invalide`
+    (v0.3). Une unité `fixed`/`flat` est représentée si sa tête l'est ; une locution prépositive (tête en `case`) n'est couverte que si la relation qu'elle
+    introduit l'est ; les membres d'une unité non représentée sont tous nommés (v0.3). Un titre cité n'est dispensé par aucune fonction (v0.3).
 
-    FORME DE Mots (v0.2). La liste des formes du texte, dans l'ordre ; les mots d'une expression `fixed` sont tous nommés. Les tests exigent la liste EXACTE
-    quand le montage la détermine entièrement, et une seule raison de ce nom par ligne. Une forme est acceptée en atome ou en chaîne (type non fixé).
+    FORME DE Mots (v0.2). La liste des formes du texte, dans l'ordre ; les tests exigent la liste EXACTE quand le montage la détermine entièrement, et une
+    seule raison de ce nom par ligne. Une forme est acceptée en atome ou en chaîne (type non fixé).
 
-    CE QUE LE FICHIER NE DÉCIDE PAS (spécification muette ; aucun attendu) : mark d'une relative ou d'un complément du nom (`acl`) ; référence entre
-    parenthèses FERMÉES ; titre cité ; parties R > 1, individus, récits (hors v0.2) ; raison ajoutée ou non à une ligne `invalide` ou `non_prise_en_charge`.
+    CE QUE LE FICHIER NE DÉCIDE PAS (spécification muette ou à préciser ; aucun attendu) : mark sous `acl` (complétive du nom, ou non ? l'oracle I3 le
+    dispense) ; membres d'une unité dont la tête est dispensée (cc…) et non représentée (l'oracle I3 les dispense avec elle) ; membre `flat`/`fixed` d'une
+    tête représentée qu'une autre raison (non_couvert) nomme (« représentée par sa tête » contre « figure aussi dans Mots ») ; référence entre parenthèses
+    FERMÉES ; parties R > 1, individus, récits (hors v0.2).
+    À CONFIRMER : le métalangage en tête de libellé reste dispensé (D4, Principe), bien que la raison metalangage le nomme ; la v0.3 (« un mot déjà nommé
+    par une autre raison, metalangage, figure aussi dans Mots ») est lue ici comme portant sur le métalangage HORS tête, seul non dispensé.
 
     GROUPES
       fcr_pronoms, fcr_relations, fcr_particules, fcr_adverbes, fcr_nombres   classes de cause : positifs, négatifs, cas limites
@@ -24,6 +31,8 @@
       fcr_forme            I2 : la même forme dispensée ou nommée selon sa fonction
       fcr_v02              tranchés par la v0.2 : possessifs, « all », « à » + infinitif, mark circonstanciel, mots étrangers, « etc. », références coupées,
                            adposition sans relation, forme de Mots, ligne déjà partielle
+      fcr_v03              v0.3 : référence coupée, génitif, article, « de » déterminant et « à » advmod, unités fixed/flat et locutions, titre cité,
+                           métalangage hors tête, statuts sans raison
       fcr_invariants       I1, I3, I4, I5, D2 sur les montages
       fcr_cas_reel         31A2523, lectures des deux analyseurs
       fcr_generateur       arbres composés, graine fixée et graine variable
@@ -224,7 +233,7 @@ verifier_nomme_ou_porte(Lib, Ph, C, Mots) :-
         forall(member(M, Ms), ( est_nomme(Fs, M) -> St == partielle ; porte_par_un_atome(M, As) )) -> true
     ;   format(user_error, "~n  libelle ~w : ~w ni nommes ni representes ; statut ~w, raisons ~q, atomes ~q~n", [Lib, Mots, St, Rs, As]), fail
     ).
-porte_par_un_atome(M, As) :- represente(M, [M], As).
+porte_par_un_atome(M, As) :- represente(M, As).
 
 % verifier_intacte(+Libelle, +Compilation) : une ligne sans perte reste `compilee` et ne porte pas la raison (négatif)
 verifier_intacte(Lib, C) :-
@@ -240,15 +249,17 @@ verifier_non_nommes(Lib, Ph, C, Mots) :-
     (   Nommes == [] -> true ; raisons(C, Rs), format(user_error, "~n  libelle ~w : ~w ne devait pas etre nomme ; raisons ~q~n", [Lib, Mots, Rs]), fail ).
 
 % la forme de Mots, sur n'importe quelle ligne (v0.2) : au plus une raison, liste non vide de formes du texte dans l'ordre, jamais sur une ligne `compilee`,
-% et une expression `fixed` nommée l'est en entier
+% jamais non plus sur une ligne `invalide` ou `non_prise_en_charge`
+% (v0.3), et une expression `fixed` nommée l'est en entier (`flat` : la tête nommée entraîne ses membres)
 forme_valide(Ph, St, Rs) :-
     findall(M, member(complement_non_represente(M), Rs), Mss),
     (   Mss == [] -> true
-    ;   Mss = [Mots], is_list(Mots), Mots \== [], St \== compilee,
+    ;   Mss = [Mots], is_list(Mots), Mots \== [], St == partielle,
         maplist(forme_atome, Mots, As),
         findall(F, ( mot_de(Ph, mot(_, F, _, _, _, _, _, _, _)) ), Texte),
         sous_suite(As, Texte),
-        fixed_entieres(Ph, As)
+        fixed_entieres(Ph, As),
+        flat_entieres(Ph, As)
     ).
 sous_suite([], _).
 sous_suite([X|Xs], [Y|Ys]) :- ( X == Y -> sous_suite(Xs, Ys) ; sous_suite([X|Xs], Ys) ).
@@ -257,6 +268,11 @@ fixed_entieres(Ph, As) :-
     forall(( member(phrase(Ms), Ph), member(mot(_, F, _, _, _, H, fixed, _, _), Ms), member(mot(H, Fh, _, _, _, _, _, _, _), Ms),
              unique_forme(Ms, F), unique_forme(Ms, Fh) ),
            ( memberchk(F, As) -> memberchk(Fh, As) ; \+ memberchk(Fh, As) )).
+% v0.3 : les membres d'une unité non représentée sont tous nommés ; une tête nommée ne laisse aucun membre `flat` hors de Mots
+flat_entieres(Ph, As) :-
+    forall(( member(phrase(Ms), Ph), member(mot(_, F, _, _, _, H, D, _, _), Ms), memberchk(D, [flat, 'flat:name', 'flat:foreign']),
+             member(mot(H, Fh, _, _, _, _, _, _, _), Ms), unique_forme(Ms, F), unique_forme(Ms, Fh), memberchk(Fh, As) ),
+           memberchk(F, As)).
 unique_forme(Ms, F) :- findall(x, member(mot(_, F, _, _, _, _, _, _, _), Ms), [_]).
 
 perte_arbre(Cle, An, Attendus) :-
@@ -481,11 +497,11 @@ test(limite_nombre_fr) :-
 
 test(article, [forall(deux(An))]) :- intacte_arbre(man_dog, An), intacte_arbre(homme_chien, An).
 
-% déterminant à seul trait Definite (article « défini ou indéfini »)
-test(article_definite_seul) :-
+% v0.3 : « Article = déterminant portant PronType=Art » ; un déterminant à seul trait Definite est donc nommé (attendu inversé par rapport à la v0.2)
+test(article_definite_seul_nomme) :-
     Ws = [w(the, the, 'DET', ['Definite'='Def'], 2, det), W2, W3, W4, W5],
     nom(man, man, 0, root, W2), adp(with, 5, W3), W4 = w(a, a, 'DET', ['Definite'='Ind'], 5, det), nom(dog, dog, 2, nmod, W5),
-    compiler_mots(det_definite, en, Ws, _, C), verifier_intacte('the man with a dog (Definite seul)', C).
+    compiler_mots(det_definite, en, Ws, Ph, C), verifier_perte('the man with a dog (Definite seul)', Ph, C, [1-the, 4-a]).
 
 test(ponctuation, [forall(( member(Cle, [punct_dot, punct_fr, punct_q]), deux(An) ))]) :- intacte_arbre(Cle, An).
 
@@ -559,7 +575,7 @@ non_jugee(C) :- statut(C, St), memberchk(St, [invalide, non_prise_en_charge]).
 test(formes_a_la_place_perdue, [forall(( member(P, [perdue_advmod, perdue_pronom]), formes_variees(Fs), member(W, Fs) ))]) :-
     place(P, W, L, Ws, Perdus), atomic_list_concat([P, W], '_', Cle),
     compiler_mots(Cle, L, Ws, Ph, C),
-    (   non_jugee(C) -> raisons(C, Rs), format(user_error, "test_fcr_spec forme : ~w ecartee (~q)~n", [Cle, Rs])
+    (   non_jugee(C) -> \+ a_fcr(C), raisons(C, Rs), format(user_error, "test_fcr_spec forme : ~w ecartee (~q)~n", [Cle, Rs])
     ;   raisons(C, Rs), member(R, Rs), autre_blocage(R) -> verifier_nomme(Cle, Ph, C, Perdus, [])   % liste exacte non déterminée par le montage
     ;   verifier_perte(Cle, Ph, C, Perdus)
     ).
@@ -677,10 +693,15 @@ test(etc_positif_udpipe) :- perte_arbre(etc_en, udpipe, [etc]).
 test(etc_positif_fr) :- perte_v02(etc_fr, ['etc.']).
 test(etc_negatif, [forall(deux(An))]) :- intacte_arbre(man_dog, An).
 test(etc_limite_fonction, [forall(member(Cle, [etc_dep, etc_advmod]))]) :- perte_v02(Cle, [etc]).
-test(d4_metalangage_hors_tete) :- compiler_v02(other_non_tete, Ph, C), verifier_nomme_ou_porte(other_non_tete, Ph, C, [other]).
+test(d4_metalangage_hors_tete) :-
+    compiler_v02(other_non_tete, Ph, C), raisons(C, Rs), assertion(memberchk(metalangage(other), Rs)),
+    verifier_perte(other_non_tete, Ph, C, [other]).
 
-% références coupées (parenthèse non fermée, numéro seul)
-test(reference_coupee_positif, [forall(member(Cle-Ms, [ref_coupee-['genesis', '1'], ref_coupee_fr-['genèse', '1']]))]) :- nomme_v02(Cle, Ms, []).
+% références coupées (parenthèse non fermée, numéro seul). v0.3 : « ( Genesis 1 » nomme `1` SEUL, le nom propre étant porté par nom(_, ['GENESIS'])
+% (précondition vérifiée sur la compilation sans FCR, puis liste exacte)
+test(reference_coupee_positif, [forall(member(Cle-K, [ref_coupee-'GENESIS', ref_coupee_fr-'GENESE']))]) :-
+    precondition_v02(Cle, F), atomes_de(F, As), assertion(( member(nom(_, Ks), As), memberchk(K, Ks) )),
+    perte_v02(Cle, ['1']).
 test(reference_numero_seul) :- perte_v02(numero_seul, ['32']).
 test(reference_negatif, [forall(member(Cle, [sans_poss_en, sans_poss_fr]))]) :- intacte_v02(Cle).
 test(reference_limite_parenthese_et_numero) :- perte_v02(numero_coupe, ['32']).
@@ -715,27 +736,135 @@ test(deja_partielle_limite_mot_deja_nomme_ailleurs) :-
 :- end_tests(fcr_v02).
 
 % ================================================================================================================================
+% Ce que la v0.3 tranche
+% ================================================================================================================================
+% génitifs : la relation introduite par « 's » / « ' » est portée, ou le mot est nommé
+v03(gen_s, en, [w(king, king, 'NOUN', [], 3, 'nmod:poss'), w('\'s', '\'s', 'PART', [], 1, case), w(horse, horse, 'NOUN', [], 0, root)]).
+v03(gen_art, en, [W1, w(king, king, 'NOUN', [], 4, 'nmod:poss'), w('\'s', '\'s', 'PART', [], 2, case), w(daughter, daughter, 'NOUN', [], 0, root)]) :- art(the, 2, W1).
+v03(gen_apostrophe, en, [W1, w(dogs, dog, 'NOUN', [], 4, 'nmod:poss'), w('\'', '\'', 'PART', [], 2, case), w(house, house, 'NOUN', [], 0, root)]) :- art(the, 2, W1).
+v03(gen_sans_relation, en, [w(horse, horse, 'NOUN', [], 0, root), w('\'s', '\'s', 'PART', [], 1, case)]).
+v03(gen_pronom, en, [W1, W2, w(him, he, 'PRON', [], 1, nmod), w('\'s', '\'s', 'PART', [], 3, case)]) :- n(man, 0, root, W1), p(with, 3, W2).
+v03(gen_deux, en, [w(king, king, 'NOUN', [], 3, 'nmod:poss'), w('\'s', '\'s', 'PART', [], 1, case), w(horse, horse, 'NOUN', [], 0, root), W4,
+                   w(dog, dog, 'NOUN', [], 3, appos), w('\'s', '\'s', 'PART', [], 5, case)]) :- ponct(',', 5, W4).
+
+% déterminants et « à »
+v03(de_det_article, fr, [W1, W2, w(de, de, 'DET', [], 5, det), W4, w('bière', 'bière', 'NOUN', [], 1, nmod)]) :-
+    n(homme, 0, root, W1), p(avec, 5, W2), art(la, 5, W4).
+v03(de_det_seul, fr, [W1, W2, w(de, de, 'DET', [], 4, det), w('bière', 'bière', 'NOUN', [], 1, nmod)]) :- n(homme, 0, root, W1), p(avec, 4, W2).
+v03(de_det_prontype_art, fr, [W1, W2, w(de, de, 'DET', ['PronType'='Art'], 4, det), w('bière', 'bière', 'NOUN', [], 1, nmod)]) :-
+    n(homme, 0, root, W1), p(avec, 4, W2).
+v03(a_advmod_adv, fr, [W1, w('à', 'à', 'ADV', [], 3, advmod), w(genoux, genou, 'NOUN', [], 1, nmod)]) :- n(homme, 0, root, W1).
+v03(a_advmod_adp, fr, [W1, w('à', 'à', 'ADP', [], 3, advmod), w(genoux, genou, 'NOUN', [], 1, nmod)]) :- n(homme, 0, root, W1).
+v03(a_case, fr, [W1, W2, w(cheval, cheval, 'NOUN', [], 1, nmod)]) :- n(homme, 0, root, W1), p('à', 3, W2).
+
+% unités fixed / flat et locutions prépositives
+v03(loc_couverte, en, [W1, W2, w(of, of, 'ADP', [], 2, fixed), W4, w(window, window, 'NOUN', [], 1, nmod)]) :-
+    n(man, 0, root, W1), p(out, 5, W2), art(a, 5, W4).
+v03(loc_perdue, en, [W1, W2, w(of, of, 'ADP', [], 2, fixed), w(him, he, 'PRON', ['PronType'='Prs'], 1, nmod)]) :- n(man, 0, root, W1), p(out, 4, W2).
+v03(loc_nom_couverte, en, [W1, W2, w(front, front, 'NOUN', [], 2, fixed), w(of, of, 'ADP', [], 2, fixed), W5, w(house, house, 'NOUN', [], 1, nmod)]) :-
+    n(man, 0, root, W1), p(in, 6, W2), art(a, 6, W5).
+v03(loc_nom_perdue, en, [W1, W2, w(front, front, 'NOUN', [], 2, fixed), w(of, of, 'ADP', [], 2, fixed), w(him, he, 'PRON', ['PronType'='Prs'], 1, nmod)]) :-
+    n(man, 0, root, W1), p(in, 5, W2).
+v03(fixed_tete_representee, fr, [W1, W2, w(chien, chien, 'NOUN', [], 1, nmod), w(de, de, 'ADP', [], 3, fixed), w(garde, garde, 'NOUN', [], 3, fixed)]) :-
+    n(homme, 0, root, W1), p(avec, 3, W2).
+v03(flat_tete_perdue, en, [W1, W2, w(him, he, 'PRON', [], 1, nmod), w(zorg, zorg, 'X', [], 3, flat)]) :- n(man, 0, root, W1), p(with, 3, W2).
+
+% titre cité (aucune fonction UD ne le dispense)
+v03(titre_tete, en, [W1, w('Solitudine', 'Solitudine', 'X', [], 6, dislocated), W3, W4, W5, w(man, man, 'NOUN', [], 0, root)]) :-
+    ponct('\'', 2, W1), ponct('\'', 2, W3), ponct(',', 2, W4), art(a, 6, W5).
+v03(titre_deux_mots, en, [W1, w('Il', 'Il', 'X', [], 3, dep), w('Penseroso', 'Penseroso', 'X', [], 7, dislocated), W4, W5, W6, w(man, man, 'NOUN', [], 0, root)]) :-
+    ponct('\'', 3, W1), ponct('\'', 3, W4), ponct(',', 3, W5), art(a, 7, W6).
+v03(titre_porte, en, [W1, W2, W3, w('Feiertagschristus', 'Feiertagschristus', 'PROPN', [], 2, appos), W5]) :-
+    art(a, 2, W1), n(man, 0, root, W2), ponct('\'', 4, W3), ponct('\'', 4, W5).
+v03(titre_apres, en, [W1, W2, W3, w('Solitudine', 'Solitudine', 'X', [], 2, appos), W5]) :-
+    art(a, 2, W1), n(man, 0, root, W2), ponct('\'', 4, W3), ponct('\'', 4, W5).
+
+% métalangage hors tête
+v03(meta_hors_tete, en, [W1, W2, w(specific, specific, 'ADJ', [], 4, amod), W4]) :- n(man, 0, root, W1), p(with, 4, W2), n(birds, 1, nmod, W4).
+
+compiler_v03(Cle, Ph, C) :- v03(Cle, L, Ws), !, atom_concat(v03_, Cle, K), compiler_mots(K, L, Ws, Ph, C).
+perte_v03(Cle, Attendus) :- compiler_v03(Cle, Ph, C), verifier_perte(Cle, Ph, C, Attendus).
+intacte_v03(Cle) :- compiler_v03(Cle, _, C), verifier_intacte(Cle, C).
+non_nommes_v03(Cle, Mots) :- compiler_v03(Cle, Ph, C), verifier_non_nommes(Cle, Ph, C, Mots).
+
+% la suffisante du montage sans FCR (compiler/3, FCR-1) : précondition des attendus « représenté = porté par un atome »
+precondition_montage(K, L, Ws, F) :-
+    mots_lus(Ws, Net, Ms), atom_concat('F9FCR_h_', K, N), charger,
+    avec_parties([N], [libelles_lus:partie(N, L, 1, propre, Net, [], [phrase(Ms)])], requetes_iconclass:compiler(N, L, C)),
+    suffisante(C, F).
+precondition_v02(Cle, F) :- v02(Cle, L, Ws), !, atom_concat(pre_v02_, Cle, K), precondition_montage(K, L, Ws, F).
+precondition_v03(Cle, F) :- v03(Cle, L, Ws), !, atom_concat(pre_v03_, Cle, K), precondition_montage(K, L, Ws, F).
+
+:- begin_tests(fcr_v03, [condition(base_donnee)]).
+
+% génitif porté par la relation : la ligne reste intacte
+test(genitif_positif_porte, [forall(member(Cle-Q, [gen_s-'\'s', gen_art-'\'s', gen_apostrophe-'\'']))]) :-
+    precondition_v03(Cle, F), atomes_de(F, As), assertion(memberchk(relation(_, Q, _), As)),
+    intacte_v03(Cle).
+test(genitif_negatif_sans_relation, [forall(member(Cle-Ms, [gen_sans_relation-['\'s'], gen_pronom-[with, him, '\'s']]))]) :- perte_v03(Cle, Ms).
+% deux génitifs : celui dont la relation est portée ne couvre pas l'autre
+test(genitif_limite_deux) :- perte_v03(gen_deux, [6-'\'s']).
+test(genitif_reel, [forall(( member(N, ['11A3', '34E11', '13B36']), member(L, [en, fr]) ))]) :- intacte_reelle(N, udpipe, L).
+
+% un « de » det sans PronType=Art, un « à » advmod : le rôle du gouverneur ne les couvre pas
+test(de_det_positif, [forall(member(Cle, [de_det_seul, de_det_article]))]) :- perte_v03(Cle, [de]).
+test(de_det_negatif_prontype_art) :- intacte_v03(de_det_prontype_art).
+test(a_advmod_positif, [forall(member(Cle, [a_advmod_adv, a_advmod_adp]))]) :- perte_v03(Cle, ['à']).
+test(a_advmod_negatif_case) :- intacte_v03(a_case).
+
+% unité représentée si sa tête l'est ; locution prépositive couverte si sa relation l'est ; sinon tous les membres nommés
+test(locution_couverte, [forall(member(Cle, [loc_couverte]))]) :- intacte_v03(Cle).
+test(locution_couverte_avec_nom) :- non_nommes_v03(loc_nom_couverte, [in, front, of]).
+test(locution_perdue) :- perte_v03(loc_perdue, [out, of, him]).
+% limite : « front » a un atome propre, mais la locution dont il est membre n'est pas couverte (v0.3 : tous les membres nommés)
+test(locution_perdue_limite_membre_porte) :- perte_v03(loc_nom_perdue, [in, front, of, him]).
+test(fixed_tete_representee) :- non_nommes_v03(fixed_tete_representee, [de, garde]).
+test(flat_tete_non_representee) :- perte_v03(flat_tete_perdue, [with, him, zorg]).
+
+% titre cité
+test(titre_positif, [forall(member(Cle-Ms, [titre_tete-['Solitudine'], titre_deux_mots-['Il', 'Penseroso']]))]) :- perte_v03(Cle, Ms).
+test(titre_negatif_porte) :-
+    precondition_v03(titre_porte, F), atomes_de(F, As), assertion(( member(nom(_, Ks), As), memberchk('FEIERTAGSCHRISTUS', Ks) )),
+    intacte_v03(titre_porte).
+% limite : titre hors tête, déjà nommé par non_couvert : il figure aussi dans Mots
+test(titre_limite_deja_nomme) :-
+    compiler_v03(titre_apres, Ph, C), raisons(C, Rs), assertion(memberchk(non_couvert(_), Rs)),
+    verifier_perte(titre_apres, Ph, C, ['Solitudine']).
+
+% métalangage hors tête : nommé par metalangage ET dans Mots (en tête : dispensé, voir fcr_dispenses)
+test(metalangage_hors_tete_dans_mots) :-
+    compiler_v03(meta_hors_tete, Ph, C), raisons(C, Rs), assertion(memberchk(metalangage(specific), Rs)),
+    verifier_perte(meta_hors_tete, Ph, C, [specific]).
+
+:- end_tests(fcr_v03).
+
+% ================================================================================================================================
 % Le bilan I3 : chaque mot est dispensé, représenté ou nommé
 % ================================================================================================================================
-% L'oracle est LARGE pour la représentation (radical, préfixe de 4 lettres, variable du mot, adposition « case » d'un complément lié). Les dispenses sont la liste
-% fermée de la spécification (v0.2, I3 prévaut sur D3), avec deux largesses sur des points qu'elle ne tranche pas : le mark sous `acl`, et le pronom
-% interrogatif d'une relative (« relatif » par la fonction). Un mot « nommé » l'est par complement_non_represente seulement. Ce qu'il signale est un manque.
+% L'oracle est LARGE pour la représentation (radical, préfixe de 4 lettres, variable du mot, adposition « case » d'un complément lié, génitif compris : v0.3).
+% Les dispenses sont la liste fermée de la spécification (v0.2 et v0.3), avec deux largesses sur des points qu'elle ne tranche pas : le mark sous `acl`, et le
+% pronom interrogatif d'une relative (« relatif » par la fonction). Les membres d'une unité fixed/flat (et goeswith, mot coupé) suivent leur tête (v0.3) :
+% tête non représentée, ils doivent être nommés même si un atome les porte. Un mot « nommé » l'est par complement_non_represente seulement. Un `compound`
+% est jugé pour lui-même. Ce qu'il signale est un manque.
 
 residu(L, Ms, F, Nommes, Residu) :-
     atomes_de(F, As), dispenses_positionnelles(Ms, Pos),
     findall(I-W-U-D, ( member(M, Ms), M = mot(I, W, _, U, _, _, D, _, _),
                        \+ dispense_fonction(L, M, Ms), \+ memberchk(I, Pos),
-                       \+ represente(M, Ms, As), \+ est_nomme(Nommes, M), \+ unite_couverte(L, M, Ms, As, Nommes) ), Residu).
-% l'unité d'une locution (fixed, flat, goeswith) suit sa tête, quand la tête est dispensée ou représentée
-unite_couverte(L, mot(_, _, _, _, _, H, D, _, _), Ms, As, _) :-
+                       \+ est_nomme(Nommes, M), \+ couvert(L, M, Ms, As) ), Residu).
+membre_d_unite(mot(_, _, _, _, _, H, D, _, _), Ms, Tete) :-
     memberchk(D, [fixed, flat, 'flat:name', 'flat:foreign', goeswith]),
-    member(M, Ms), M = mot(H, _, _, _, _, _, _, _, _), ( dispense_fonction(L, M, Ms) ; represente(M, Ms, As) ), !.
+    Tete = mot(H, _, _, _, _, _, _, _, _), memberchk(Tete, Ms).
+couvert(L, M, Ms, As) :-
+    (   membre_d_unite(M, Ms, Tete) -> ( dispense_fonction(L, Tete, Ms) -> true ; couvert(L, Tete, Ms, As) )
+    ;   represente(M, As)
+    ).
 
 dispense_fonction(L, mot(_, F, _, U, T, H, D, _, _), Ms) :-
     (   U == 'PUNCT' ; D == punct
     ;   D == cc ; atom_concat('cc:', _, D) ; D == cop ; D == aux ; atom_concat('aux:', _, D) ; D == expl ; atom_concat('expl:', _, D)
     ;   D == mark, member(mot(H, _, _, _, _, _, Dh, _, _), Ms), memberchk(Dh, [ccomp, xcomp, csubj, 'csubj:pass', 'csubj:outer', acl])
-    ;   U == 'DET', \+ memberchk('Poss'='Yes', T), ( memberchk('PronType'='Art', T) -> true ; memberchk('Definite'=_, T), \+ memberchk('PronType'=_, T) )
+    ;   U == 'DET', \+ memberchk('Poss'='Yes', T), memberchk('PronType'='Art', T)
     ;   memberchk('PronType'='Rel', T)
     ;   memberchk('PronType'='Int', T), member(mot(H, _, _, _, _, _, 'acl:relcl', _, _), Ms)
     ;   D == advmod, necessaire_separee:frequence(L, Fs), downcase_atom(F, W), memberchk(W, Fs)
@@ -768,15 +897,15 @@ atome(F, A) :- compound(F), F =.. [Op, Arg], memberchk(Op, [et, ou]), is_list(Ar
 atome(non(F), A) :- !, atome(F, A).
 atome(F, F).
 
-represente(M, Ms, As) :-
-    M = mot(I, F, Lm, U, _, H, D, _, _),
+% v0.3 : porté par un atome de la suffisante. Le libellé d'une relation ne couvre ni une adposition, ni un « de » det, ni un « à » advmod lus ailleurs
+% (« couverture réservée à case ») ; une adposition `case` est couverte par la relation de SON complément (le génitif compris : relation(_, '\'', _))
+represente(M, As) :-
+    M = mot(I, F, Lm, _, _, H, D, _, _),
     (   member(A, As), sub_term(V, A), atom(V), variable_du_mot(V, I)
-    ;   member(A, As), \+ ( U == 'ADP', D == case, A = relation(_, _, _) ), arg(_, A, X), valeur_porte(X, F, Lm)
+    ;   member(A, As), \+ ( A = relation(_, _, _), memberchk(D, [case, det, advmod, mark]) ), arg(_, A, X), valeur_porte(X, F, Lm)
     ;   member(A, As), A = nom(_, Ks), member(K, Ks), valeur_porte(K, F, Lm)
     ;   member(A, As), A = nombre(_, K), ( atom_number(F, K) ; atom_number(Lm, K) )
-    ;   U == 'ADP', D == case, member(A, As), lie(A, H)          % la relation de SON complément, non le nom d'une relation lue ailleurs
-    ;   memberchk(D, [flat, 'flat:name', fixed, goeswith, compound, 'compound:prt']), D \== 'compound:prt', \+ D == fixed,
-        member(Mh, Ms), Mh = mot(H, Fh, Lh, _, _, _, _, _, _), member(A, As), arg(_, A, X), valeur_porte(X, Fh, Lh)
+    ;   D == case, member(A, As), lie(A, H)
     ), !.
 variable_du_mot(V, I) :- atom(V), atomic_list_concat([P, _, K], '_', V), memberchk(P, [e, v]), atom_number(K, I).
 lie(A, H) :- ( A = relation(v(X), _, v(Y)) ; A = role(v(X), _, v(Y)) ; A = meme(v(X), v(Y)) ), ( variable_du_mot(X, H) ; variable_du_mot(Y, H) ).
@@ -825,7 +954,12 @@ test(i1_i5_retrait_pur, [forall(montages_tous(Cle-An))]) :-
 % I5 : invalide et non_prise_en_charge sont inchangés
 test(i5_non_prise_en_charge) :-
     Ws = [w(man, man, 'NOUN', [], 0, root), w(without, without, 'ADP', [], 4, case), w(a, a, 'DET', ['PronType'='Art'], 4, det), w(hat, hat, 'NOUN', [], 1, nmod)],
-    compiler_mots(negation, en, Ws, _, C), statut(C, St), assertion(St == non_prise_en_charge).
+    compiler_mots(negation, en, Ws, _, C), statut(C, St), assertion(St == non_prise_en_charge), assertion(\+ a_fcr(C)).
+% v0.3 : la même ligne avec un mot qui serait un reste ailleurs (« very ») ne reçoit pas la raison
+test(i5_non_prise_en_charge_avec_reste) :-
+    Ws = [w(man, man, 'NOUN', [], 0, root), w(without, without, 'ADP', [], 5, case), w(a, a, 'DET', ['PronType'='Art'], 5, det),
+          w(very, very, 'ADV', [], 5, advmod), w(hat, hat, 'NOUN', [], 1, nmod)],
+    compiler_mots(negation_reste, en, Ws, _, C), statut(C, St), assertion(St == non_prise_en_charge), assertion(\+ a_fcr(C)).
 
 % I4 : la règle ne lit que l'arbre ; le même arbre donne la même décision quel que soit l'analyseur déclaré
 test(i4_analyseur, [forall(member(Cle-An, [recip-stanza, noces_or-udpipe, twelve_hours-stanza, very_old-udpipe, man_dog-stanza]))]) :-
@@ -866,7 +1000,9 @@ test(c31A2523_requete_inchangee, [forall(member(An-L-T, [stanza-en-hand, stanza-
 % ================================================================================================================================
 % Le générateur d'arbres composés
 % ================================================================================================================================
-% Une tête nominale, des compléments dont la classe est connue par la spécification : article (dispensé), advmod de fréquence (dispensé, D1), autre advmod
+% Une tête nominale, des compléments dont la classe est connue par la spécification : article (dispensé), déterminant à seul trait Definite ou sans trait
+% (« de », « some ») sous un complément (perdu, v0.3), locution « out of » avec un nom (couverte) ou un pronom (tous ses mots perdus, v0.3), advmod de
+% fréquence (dispensé, D1), autre advmod
 % (perdu), déterminant possessif et « all » (perdus, v0.2), nombre en chiffres (perdu), adjectif épithète (représenté), complément prépositionnel nominal
 % (représenté), complément pronominal (perdu avec sa préposition), réciproque avec « other » en fixed (perdu, les trois mots), « etc. » (perdu), référence
 % coupée réduite à « ( 1 » (perdue ; le nom propre d'une référence coupée, qu'un atome peut porter, est jugé par le seul test dédié), point final (dispensé).
@@ -880,7 +1016,7 @@ voca(fr, v(homme, [souvent, parfois, habituellement], ['très', encore, aussi], 
 tirer(L, Blocs) :-
     voca(L, v(_, Freqs, Advs, Adjs, Noms, Preps, Prons, _, Poss, Tous, Recips)),
     ( maybe(0.2) -> random_member(To, Tous), B0 = [tous(To)] ; B0 = [] ),
-    random(R), ( R < 0.4 -> Det = [det] ; R < 0.6 -> random_member(Ps, Poss), Det = [poss(Ps)] ; Det = [] ),
+    random(R), ( R < 0.4 -> Det = [det] ; R < 0.6 -> random_member(Ps, Poss), Det = [poss(Ps)] ; R < 0.7 -> Det = [det_defini_seul] ; Det = [] ),
     ( maybe -> random_member(Fq, Freqs), B1 = [freq(Fq)] ; B1 = [] ),
     ( maybe(0.3) -> random_member(Ad, Advs), B2 = [adv(Ad)] ; B2 = [] ),
     ( maybe(0.3) -> random_member(Nb, ['3', '7', '12', '40']), B3 = [nombre(Nb)] ; B3 = [] ),
@@ -888,10 +1024,14 @@ tirer(L, Blocs) :-
     ( maybe(0.6) -> random_member(No, Noms), random_member(P1, Preps), B5 = [pp_nom(P1, No)] ; B5 = [] ),
     ( maybe(0.3) -> random_member(Pr, Prons), random_member(P2, Preps), B6 = [pp_pron(P2, Pr)] ; B6 = [] ),
     ( Recips \== [], maybe(0.15) -> random_member(P3, Recips), B7 = [pp_recip(P3)] ; B7 = [] ),
+    ( maybe(0.2) -> det_non_article(L, Dn), random_member(N2-Lm2, Noms), random_member(P4, Preps), B11 = [pp_det(P4, Dn, N2-Lm2)] ; B11 = [] ),
+    ( L == en, maybe(0.15) -> random_member(N3-Lm3, Noms), random_member(Compl, [nom(N3-Lm3), pron(him)]), B12 = [locution(Compl)] ; B12 = [] ),
     ( maybe(0.1) -> B8 = [etc] ; B8 = [] ),
     ( maybe(0.1) -> B9 = [ref] ; B9 = [] ),
     ( maybe -> B10 = [point] ; B10 = [] ),
-    append([B0, Det, B1, B2, B3, B4, [tete], B5, B6, B7, B8, B9, B10], Blocs).
+    append([B0, Det, B1, B2, B3, B4, [tete], B5, B6, B7, B11, B12, B8, B9, B10], Blocs).
+det_non_article(en, some).
+det_non_article(fr, de).
 
 % construire les w/6 ; les têtes renvoient au rang de la tête nominale
 construire(L, Blocs, Ws, Perdus) :-
@@ -900,7 +1040,7 @@ construire(L, Blocs, Ws, Perdus) :-
     construire_(Blocs, Tete, Art, RT, 1, Ws, Perdus).
 largeurs([], []).
 largeurs([B|Bs], [W|Ws]) :- largeur(B, W), largeurs(Bs, Ws).
-largeur(B, W) :- ( B = pp_nom(_, _) -> W = 3 ; B = pp_recip(_) -> W = 3 ; B = ref -> W = 2 ; B = pp_pron(_, _) -> W = 2 ; B = etc -> W = 2 ; W = 1 ).
+largeur(B, W) :- ( B = pp_det(_, _, _) -> W = 3 ; B = locution(nom(_)) -> W = 4 ; B = locution(pron(_)) -> W = 3 ; B = pp_nom(_, _) -> W = 3 ; B = pp_recip(_) -> W = 3 ; B = ref -> W = 2 ; B = pp_pron(_, _) -> W = 2 ; B = etc -> W = 2 ; W = 1 ).
 rang_de_la_tete([tete|_], _, K, K) :- !.
 rang_de_la_tete([_|B], [W|Ws], K0, K) :- K1 is K0 + W, rang_de_la_tete(B, Ws, K1, K).
 construire_([], _, _, _, _, [], []).
@@ -910,6 +1050,13 @@ construire_([B|Bs], Tete, Art, RT, I, Ws, Perdus) :-
     construire_(Bs, Tete, Art, RT, I1, W2, P2),
     append(W1, W2, Ws), append(P1, P2, Perdus).
 bloc(det, _, A, RT, _, [w(A, A, 'DET', ['PronType'='Art'], RT, det)], []).
+bloc(det_defini_seul, _, A, RT, I, [w(A, A, 'DET', ['Definite'='Def'], RT, det)], [I-A]).
+bloc(pp_det(P, D, N-Lm), _, _, RT, I, [w(P, P, 'ADP', [], J2, case), w(D, D, 'DET', [], J2, det), w(N, Lm, 'NOUN', [], RT, nmod)], [J-D]) :-
+    J is I + 1, J2 is I + 2.
+bloc(locution(nom(N-Lm)), _, A, RT, I, [w(out, out, 'ADP', [], J3, case), w(of, of, 'ADP', [], I, fixed), w(A, A, 'DET', ['PronType'='Art'], J3, det),
+                                       w(N, Lm, 'NOUN', [], RT, nmod)], []) :- J3 is I + 3.
+bloc(locution(pron(Pr)), _, _, RT, I, [w(out, out, 'ADP', [], J2, case), w(of, of, 'ADP', [], I, fixed), w(Pr, Pr, 'PRON', ['PronType'='Prs'], RT, nmod)],
+     [I-out, J-of, J2-Pr]) :- J is I + 1, J2 is I + 2.
 bloc(tete, T, _, _, _, [w(T, T, 'NOUN', ['Number'='Sing'], 0, root)], []).
 bloc(freq(F), _, _, RT, _, [w(F, F, 'ADV', [], RT, advmod)], []).
 bloc(adv(A), _, _, RT, I, [w(A, A, 'ADV', [], RT, advmod)], [I-A]).
@@ -926,12 +1073,12 @@ bloc(etc, _, _, RT, I, [w(',', ',', 'PUNCT', [], J, punct), w(etc, etc, 'X', [],
 bloc(ref, _, _, RT, I, [w('(', '(', 'PUNCT', [], J, punct), w('1', '1', 'NUM', ['NumType'='Card'], RT, dep)], [J-'1']) :- J is I + 1.
 bloc(point, _, _, RT, _, [w('.', '.', 'PUNCT', [], RT, punct)], []).
 
-% un cas : ok (conforme), ecarte (ligne `invalide` ou `non_prise_en_charge`, sur laquelle la spécification n'attend pas de raison ; ou ligne sans reste
+% un cas : ok (conforme), ecarte (ligne `invalide` ou `non_prise_en_charge`, qui ne reçoit jamais la raison, v0.3 ; ou ligne sans reste
 % qu'un autre détecteur rend partielle, où seule l'absence de la raison est jugée) ou echec
 cas_genere(S, K, L, Verdict) :-
     tirer(L, Blocs), construire(L, Blocs, Ws, Perdus), atomic_list_concat([gen, S, K, L], '_', Cle),
     compiler_mots(Cle, L, Ws, Ph, C), raisons(C, Rs), statut(C, St),
-    (   memberchk(St, [invalide, non_prise_en_charge]) -> Verdict = ecarte(St)
+    (   memberchk(St, [invalide, non_prise_en_charge]) -> ( a_fcr(C) -> Verdict = echec(Blocs) ; Verdict = ecarte(St) )
     ;   Perdus == [], member(R, Rs), autre_blocage(R) -> ( a_fcr(C) -> Verdict = echec(Blocs) ; Verdict = ecarte(R) )
     ;   Perdus == [] -> ( verifier_intacte(Cle, C) -> Verdict = ok ; Verdict = echec(Blocs) )
     ;   verifier_perte(Cle, Ph, C, Perdus) -> Verdict = ok
@@ -1081,6 +1228,7 @@ ecart(Quoi, N-L) :-
     ;   St == compilee, St1 == partielle, \+ memberchk(complement_non_represente(_), Rs1),
         \+ memberchk(detecteur_en_echec(_), Rs1), \+ memberchk(detecteur_en_erreur(_, _), Rs1) -> Quoi = partielle_sans_raison
     ;   memberchk(complement_non_represente([]), Rs1) -> Quoi = raison_vide
+    ;   memberchk(complement_non_represente(_), Rs1), memberchk(St1, [invalide, non_prise_en_charge]) -> Quoi = raison_sur(St1)
     ;   memberchk(complement_non_represente(_), Rs1), St1 == compilee -> Quoi = compilee_avec_reste
     ;   fail
     ).
@@ -1157,6 +1305,7 @@ ecart_definition(St-Rs, St1-Rs1, Quoi) :-
     ;   exclude([R]>>(R = complement_non_represente(_)), Rs1, Rs1b), Rs1b \== Rs -> Quoi = raisons(Rs, Rs1)
     ;   St \== St1, \+ memberchk(complement_non_represente(_), Rs1) -> Quoi = partielle_sans_raison
     ;   St1 == compilee, memberchk(complement_non_represente(_), Rs1) -> Quoi = compilee_avec_reste
+    ;   memberchk(St1, [invalide, non_prise_en_charge]), memberchk(complement_non_represente(_), Rs1) -> Quoi = raison_sur(St1)
     ).
 
 :- begin_tests(fcr_index_definitions, [condition(definitions_donnees)]).
