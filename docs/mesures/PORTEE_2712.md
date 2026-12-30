@@ -84,3 +84,68 @@ activation par défaut »). Les mesures défavorables sont gardées.
 
 On archive dans `/mnt/project-files/portee_2712/` les sorties, les jugements, les scripts, le commit et la base, avec
 leurs sommes, une restauration testée et une ligne au registre de conservation.
+
+## Résultats (30/12, après exécution ; critère inchangé)
+
+**Conditions.**
+- **Code :** main `6388902`. La PR #164 a été fusionnée avant l'exécution, à la demande du coordinateur, et la tête a été figée avant le calcul.
+- **Base :** `base_ref_2712s`, aux libellés lus par Stanza. Elle a été reconstruite pour ce code, pour les définitions et les requêtes ; son contenu est identique à celui de la base de référence (`definitions_index` 2256946d, `requetes_index` c7ce1343).
+- **K :** K de production, passe 1. **Textes :** lus par UDPipe.
+- **Exécution :** quatre bras, 4 fils, délai de 30 s.
+- **Incidents :** dans deux bras (`sans`, `identites`), un document a été perdu par manque de mémoire, et le bras est sorti avec rc=1. Les 2 048 documents ont tous été écrits. Ces passes ont été gardées et le fait est noté dans le journal. Une passe interrompue par un redémarrage de la machine a été refaite en entier.
+- **Comparaison :** sur 1 940 documents complets dans les deux bras (1 280 fr, 660 en) ; 108 documents sont écartés.
+
+**Série visible et cas de l'audit.**
+- **P1 tient.** Aucune paire distinguée sans option ne cesse de l'être. Sans option, 2 paires sur 27 sont distinguées (P, T). Sous `identites`, une paire de plus l'est (I01). Sous `oeuvre_sujet`, il n'y a aucun changement.
+- **P2 tient.**
+  - Sous `identites`, 11H(GEORGE) disparaît du premier rang pour « Ce personnage n'est pas saint Georges » et pour « This figure is not Saint George ». Il reste pour les témoins affirmatifs.
+  - Sous `oeuvre_sujet`, 48C514 reste pour « Le tableau représente un autre tableau ». Ses preuves ne citent plus que l'objet (« un autre tableau »), et jamais le sujet. Sans l'option, la moitié des preuves citaient le sujet. 48C514 disparaît pour « Le tableau représente un lion » et pour « The painting does not depict a lion ».
+
+**Notices déjà vues (premier rang).**
+
+| bras | ajouts fr / en | retraits fr / en | transitions qui renforcent |
+|---|---|---|---|
+| `identites` | 0 / 0 | 4 / 1 | 0 |
+| `oeuvre_sujet` | 0 / 0 | 191 / 148 | 0 |
+| `deux` | 0 / 0 | 195 / 149 | 0 |
+
+- **P3 et P6 tiennent** : aucun ajout, aucun statut renforcé. Les seules autres transitions sont un passage de conditionnel à non certifié et un passage de non certifié à absent.
+- **P5 n'est pas évaluable**, faute d'ajout. Il ne compte ni pour ni contre.
+
+**Jugements**, par modèle et à l'aveugle :
+- 814 couples, sans doublon entre les bras ni entre les rôles ;
+- deux annotateurs, d'accord sur 807 couples ;
+- 9 désaccords adjugés : 7 `fausse` et 2 `indecidable`.
+
+**P4**, retraits jugés contre la précision du témoin du bras sans option, sur les mêmes textes :
+
+| bras, langue | retraits justes (lecture littérale) | borne sup. | témoin | retraits justes (type de l'œuvre = juste) | borne sup. | témoin |
+|---|---|---|---|---|---|---|
+| `identites` fr | 0/4 | 49,0 % | 4,0 % | 0/4 | 49,0 % | 5,1 % |
+| `identites` en | 0/0 (1 indécidable) | non évaluable | 2,0 % | 0/0 | non évaluable | 3,0 % |
+| `oeuvre_sujet` fr | 1/149 | 3,7 % | 0/98 | 6/149 | 8,5 % | 1,0 % |
+| `oeuvre_sujet` en | 3/147 | 5,8 % | 3,1 % | 15/147 | 16,2 % | 4,2 % |
+| `deux` fr | 1/149 | 3,7 % | 3,0 % | 6/149 | 8,5 % | 4,0 % |
+| `deux` en | 3/147 | 5,8 % | 3,1 % | 15/147 | 16,2 % | 4,2 % |
+
+La convention du portrait « en buste » ne change rien : aucun élément n'est marqué comme tel. Le témoin est tiré par bras, parmi les codes inchangés de ce bras ; c'est pourquoi il varie d'un bras à l'autre.
+
+**P4 échoue partout, dans les deux variantes. Aucune option n'est activable. Les deux restent désactivées.**
+
+**Ce que l'échec dit, et ce qu'il ne dit pas.**
+- **La précision du premier rang est très basse.** Sur ces textes, elle se situe entre 0 et 5 % selon le témoin. Pour que P4 tienne, il faudrait qu'une borne supérieure de Wilson passe sous ce niveau. Cela demande environ 150 retraits, presque tous faux.
+- **En lecture littérale, les retraits de `oeuvre_sujet`** sont faux à 98-99 % : 1 juste sur 149 en français, 3 sur 147 en anglais. C'est le même ordre que les codes gardés. Leur effet sur la précision est donc à peu près neutre, et non négatif, mais le critère ne permet pas de le démontrer.
+- **Si l'on compte comme justes les codes du type de l'œuvre elle-même**, convention encore ouverte chez Marcel, les retraits anglais de `oeuvre_sujet` sont justes à 10 % (15/147), contre 4 % pour le témoin. Dans cette variante, l'option retire en anglais plus de justes que la moyenne.
+- **`identites`** ne touche presque rien sur des notices réelles (5 retraits pour 1 940 documents). L'effet visé, l'identité niée, est réel sur les cas construits, mais rare dans ces notices.
+- **Le critère n'est pas modifié après coup.** Une mesure future de ces options demandera un critère préinscrit adapté à un premier rang de cette précision, ou une fois la précision de base relevée. Cette décision est à prendre avant toute nouvelle exécution.
+
+**Archives.** Dans `/mnt/project-files/portee_2712/` : `base_mesure_6388902.tar.xz` et `portee_2712_mesure.tar.xz`. Ce dernier contient :
+- les sorties des quatre bras ;
+- les comptes ;
+- l'outil `outils/mesure/portee_2712.py` et ses tests, gardés hors du dépôt ;
+- les feuilles ;
+- les réponses ;
+- l'adjudication ;
+- la clé, à usage interne.
+
+Les restaurations sont testées, et les archives sont inscrites au registre de conservation.
