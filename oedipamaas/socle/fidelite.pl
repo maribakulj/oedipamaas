@@ -21,6 +21,8 @@
                                      role(_, lieu|instrument, _) (relation_generalisee(Prep, Role) ; C21 derrière l'interrupteur interrupteur_detecteur(c21, _))
       C24        corriger_lot3/2     (dans le même prédicat, après C20 et C21, sur les seules lignes de type gabarit) la parenthèse non classée dont les mots ne sont pas lus :
                                      parenthese_non_lue(C), la garde de requetes_iconclass:parentheses_non_lues/3 étendue au gabarit
+      FCR        corriger_complements/2 (sur l'ensemble, après le lot 3 ; § FCR ci-dessous) un mot du libellé qui n'est pas représenté :
+                                     complement_non_represente(Mots)
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
@@ -144,6 +146,13 @@
                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
 
+    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.1 ;
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
+    l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
+    complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
+    corriger_statut_de_definition/7, D5). Détecteur seul : ni Q_s, ni Q_n, ni type, ni famille ne changent. Il ne s'applique
+    qu'aux lignes compilee (I1, I5 : toute autre ligne est rendue telle quelle), de type ni gabarit (D2), ni individu, ni recit (biographie facultative).
+
     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
     ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9 et C15 à C19 ajoutent aussi leur raison
     à une partielle, sans changer son statut).
@@ -171,7 +180,8 @@
                       corriger_lot3/2, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
                       detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
-                      parenthese_gabarit_non_lue/4 ]).
+                      parenthese_gabarit_non_lue/4,
+                      corriger_complements/2, raisons_fcr/5, corriger_statut_de_definition/7 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -186,6 +196,7 @@
 :- use_module(libelles_iconclass, []).
 :- use_module(arbre, []).
 :- use_module(interpretation, []).          % lieu_case/1, instrument_case/1 (lot 3 : C20, C21)
+:- use_module(bilan_mots, []).              % FCR : le bilan des mots du libellé
 
 % --- les mots -------------------------------------------------------------------------------------------------------------
 
@@ -1182,3 +1193,46 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
     ->  member(E-X, Ps), \+ preposition_source(Ts, Role, E, X, _, _), Cause = introuvable
     ;   member(_-_, Ps), Cause = sans_lecture
     ).
+
+% --- FCR : un mot du libellé non représenté interdit compilee (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ------------------
+
+% raisons_fcr(+Type, +N, +L, +F, -Raisons) : [complement_non_represente(Mots)] quand des mots de la lecture de la partie 1 ne sont ni dispensés par leur
+% fonction ni représentés par la suffisante F (bilan_mots:reste_non_represente/5) ; [] sinon
+raisons_fcr(Type, N, L, F, Rs) :-
+    (   requetes_iconclass:lecture_corrigee(N, L, Ph) -> true
+    ;   throw(error(existence_error(lecture, N-L), context(fidelite:raisons_fcr/5, 'une ligne compilee doit avoir sa lecture')))
+    ),
+    atomes_de_la_formule(F, As),
+    bilan_mots:reste_non_represente(L, Type, Ph, As, Mots),
+    ( Mots == [] -> Rs = [] ; Rs = [complement_non_represente(Mots)] ).
+
+% corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 (la suffisante est alors finale), ligne par
+% ligne. Seule une compilee dans le champ peut changer : elle devient partielle. Un détecteur en erreur ou en échec la rend aussi partielle
+% (detecteur_en_erreur(fcr, E), detecteur_en_echec(fcr)) : jamais un silence.
+corriger_complements(Cs0, Cs) :-
+    must_be(list, Cs0),
+    maplist(ligne_fcr, Cs0, Cs).
+ligne_fcr(compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
+    S = requete(_, F), \+ bilan_mots:type_hors_champ(T, _), !,
+    detecter_lot2(fcr, raisons_fcr(T), N, L, F, Rn),                          % (l'enveloppe commune des lots : erreur ou échec nommés)
+    (   Rn == [] -> C = compilation(N, L, T, S, Ne, compilee, Rs, Fa)
+    ;   append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1),
+        C = compilation(N, L, T, S, Ne, partielle, Rs1, Fa)
+    ).
+ligne_fcr(C, C).
+
+% corriger_statut_de_definition(+N, +L, +Statut0, +Raisons0, -Statut, -Raisons, -Examen) : D5, le statut de definitions_index (lu par projection.pl) reçoit
+% LA MÊME raison que la ligne de requetes_index : celle du détecteur sur la suffisante de requetes_iconclass:compiler/3 pour la même notation et la même
+% langue, quel que soit le statut de cette ligne. Seule une définition compilee peut changer. Examen dit ce qui a été fait, rien ne se tait :
+%   non_demande        la définition n'était pas compilee ;
+%   examinee           le bilan a été fait sur la suffisante de la requête ;
+%   hors_champ(Motif)  gabarit (D2), individu ou recit (biographie) : inchangée ;
+%   sans_suffisante    la requête n'en a pas (non prise en charge, invalide) : rien à comparer à l'arbre, inchangée.
+corriger_statut_de_definition(N, L, compilee, Rs0, St, Rs, Examen) :- !,
+    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, _, _, Fa)),
+    (   S = requete(_, _)
+    ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+        corriger_complements([compilation(N, L, T, S, Ne, compilee, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
+    ;   Examen = sans_suffisante, St = compilee, Rs = Rs0
+    ).
+corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).

@@ -3,7 +3,9 @@
         swipl outils/definitions/compiler_definitions.pl BASE
     Écrit BASE/definitions_index.pl :
       definition(N, Langue, Def)               definitions:definition/3
-      statut(N, Langue, Statut, Raisons)       compilation:statut/5 ; une notation sans définition : non_prise_en_charge
+      statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : une compilee dont un mot
+                                               n'est pas représenté par la suffisante de la requête est partielle) ; une notation sans définition :
+                                               non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
     et les comptes par type et par statut sur la sortie d'erreur.
     NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
@@ -22,6 +24,7 @@ main :-
     atom_concat(Base, '/libelles_lus', Lus), load_files(Lus, []),
     atom_concat(Base, '/ressources.qlf', Res), load_files(Res, []),
     use_module(socle(definitions)), use_module(socle(compilation)),
+    use_module(socle(requetes_iconclass)), use_module(socle(fidelite), []),          % FCR, D5 : la suffisante de la requête
     % 1. les définitions
     forall(( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), definitions:type_libelle(N, T), member(L, [en, fr]),
              libelles_lus:partie(N, L, 1, _, _, _, _) ),
@@ -29,14 +32,18 @@ main :-
            ->  assertz(definitions_index:definition(N, L, Def)), compter(T, ok)
            ;   assertz(sans_definition(N, L, T)), compter(T, echec)
            )),
-    % 2. statuts et sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
+    % 2. les statuts : compilation:statut/5, puis FCR (D5) : une définition compilee dont un mot du libellé n'est pas représenté par la
+    % suffisante de la requête est partielle (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
+    findall(N-L-Def, definitions_index:definition(N, L, Def), Lignes),
+    concurrent_maplist(statut_de_la_ligne, Lignes, Statuts),
+    % 3. l'écriture, avec les sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
     atom_concat(Base, '/definitions_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
         ( format(S, ":- module(definitions_index, [definition/3, statut/4, sens/5]).~n:- encoding(utf8).~n", []),
           format(S, ":- discontiguous definition/3, statut/4, sens/5.~n", []),
-          forall(definitions_index:definition(N, L, Def),
+          forall(member(l(N, L, Def, St, Rs, _, _), Statuts),
                  ( format(S, "definition(~q, ~q, ~q).~n", [N, L, Def]),
-                   compilation:statut(N, L, Def, St, Rs), format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
+                   format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
                    compter(statut, St),
                    compilation:mots_de_definition(Def, Ws),
                    forall(member(W, Ws),
@@ -47,8 +54,20 @@ main :-
                    compter(statut, non_prise_en_charge) )) ),
         close(S)),
     forall(compte(T, K, V), format(user_error, "~w ~w ~d~n", [T, K, V])),
+    comptes_fcr(Statuts),
     % l'empreinte du code qui a compilé et de ses entrées (libelles_lus, ressources, Iconclass, WordNet) : socle/empreinte_code.pl
     ecrire_empreinte_du_programme(Base, definitions_index, [], []).
+
+% l(N, L, Def, Statut, Raisons, Avant, Examen) : le statut final, celui de compilation:statut/5 (Avant), et ce que FCR a examiné
+statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen)) :-
+    compilation:statut(N, L, Def, St0, Rs0),
+    fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen).
+
+% les définitions que FCR fait passer de compilee à partielle, et ce qu'il a examiné des compilee (examinee, hors_champ, sans_suffisante)
+comptes_fcr(Statuts) :-
+    aggregate_all(count, member(l(_, _, _, partielle, _, compilee, _), Statuts), NP),
+    findall(E, member(l(_, _, _, _, _, compilee, E), Statuts), Es0), msort(Es0, Es), clumped(Es, Cl),
+    format(user_error, "FCR : ~d definitions compilee passent a partielle ; examen des compilee : ~q~n", [NP, Cl]).
 
 :- dynamic compte/3, sans_definition/3.
 compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).

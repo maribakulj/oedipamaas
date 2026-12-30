@@ -38,6 +38,8 @@
     compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas.
     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 11) : fidelite:corriger_lot3/2,
     après le lot 2, au même endroit ; et remplace/2 ne tient plus pour couverte une préposition de lieu_case/1 ou d'instrument_case/1.
+    FCR (complement_non_represente(Mots) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) : fidelite:corriger_complements/2, après le lot 3, au même endroit : un mot
+    du libellé que ni sa fonction dans l'arbre ne dispense ni la suffisante ne représente rend la ligne partielle ; compiler/3, seul, ne l'applique pas.
     F-28 R3 : après ces étapes d'ensemble (la dernière comprise), les raisons finales de chaque ligne repassent par renforcement:controler_compilations/1
     (une note renforcee(R) hors registre est une erreur, jamais un repli), dans compiler_avec_voisins/3 comme dans compiler_tout.pl, avant toute écriture.
 
@@ -317,8 +319,10 @@ compiler_avec_voisins(N, L, C) :-
     % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
-    fidelite:corriger_lot3(Cs2, Cs),
-    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
+    fidelite:corriger_lot3(Cs2, Cs3),
+    % FCR, APRÈS le lot 3 (la suffisante est finale) : une compilee dont un mot n'est pas représenté devient partielle
+    fidelite:corriger_complements(Cs3, Cs),
+    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, FCR) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
 
