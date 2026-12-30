@@ -136,13 +136,18 @@ comptes_du_lot3(Cs2, Cs) :-
     format(user_error, "lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : ~q~n", [SansPrep]).
 
 % comptes_fcr(+AvantFcr, +ApresFcr) : sur la sortie d'erreur, les lignes que FCR fait passer de compilee à partielle, par type et par langue, et celles
-% dont le détecteur a échoué ou levé une erreur (elles sont partielles : jamais en silence)
+% dont le détecteur a échoué ou levé une erreur (elles sont partielles : jamais en silence). F-28, L2 : la transition dit aussi la part renforcée de ces
+% lignes d'avant (renforcement:part_compilee/2 sur leurs raisons d'avant).
 comptes_fcr(Cs0, Cs) :-
     maplist([A, B, A-B]>>true, Cs0, Cs, Paires),
-    findall(T-L, member(compilation(_, L, T, _, _, compilee, _, _)-compilation(_, _, _, _, _, partielle, _, _), Paires), Ps0),
-    length(Ps0, NP), msort(Ps0, Ps), clumped(Ps, Cl),
+    findall(T-L-Part, ( member(compilation(_, L, T, _, _, compilee, RsAvant, _)-compilation(_, _, _, _, _, partielle, _, _), Paires),
+                        renforcement:part_compilee(RsAvant, Part) ), Perdues3),
+    findall(T-L, member(T-L-_, Perdues3), Perdues),
+    aggregate_all(count, member(_-_-renforcee(_), Perdues3), NRenf),
+    length(Perdues, NP), msort(Perdues, Ks), clumped(Ks, ParTypeLangue),
+    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
     aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), ( memberchk(detecteur_en_echec(fcr), Rs) ; memberchk(detecteur_en_erreur(fcr, _), Rs) ) ), NE),
-    format(user_error, "FCR : ~d lignes compilee passent a partielle (type-langue : nombre) : ~q ; detecteur en echec ou en erreur : ~d~n", [NP, Cl, NE]).
+    format(user_error, "FCR : ~d lignes compilee passent a partielle (type-langue : nombre) : ~q ; dont ~d renforcees avant (part renforcee : ~1f %) ; detecteur en echec ou en erreur : ~d~n", [NP, ParTypeLangue, NRenf, PartRenf, NE]).
 
 % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
 %   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;
