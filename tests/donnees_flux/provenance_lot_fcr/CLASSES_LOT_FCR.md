@@ -1,0 +1,28 @@
+# Classes d'écarts autorisés : lot FCR (spécification v0.2, sha256 2ea0f235853f663a…), écrites AVANT toute production
+
+Arbre de départ : l'arbre « après » de l'étape 0 (`arbre_apres_lot_etape0.json`, 6dd1c4fb89b9957a4611c875e2db11fca60339d6).
+Arbre après : le même, augmenté du seul diff du lot FCR (fichiers moteur ; ni docs ni tests).
+
+Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, « ligne déjà partielle ») et des règles de sortie existantes. Aucune n'est tirée d'une sortie.
+
+- **K1. Empreinte.** La feuille `versions.base` (l'index des requêtes change) : lignes de sortie des lots, mode `--texte`, manifestes.
+- **K2. Ligne d'index `compilee` -> `partielle`** (la ligne reçoit `complement_non_represente(Mots)` à la fin de ses raisons ; les notes `recuperee(_)`
+  en sont retirées, comme aux lots précédents). Pour un code dont la ligne est dans ce cas :
+  - K2a `compilation.statut` `compilee` -> `partielle` ;
+  - K2b `compilation.raisons` : la raison ajoutée à la fin ;
+  - K2c la raison de non-établissement `compilation_partielle` apparaît, avec le même statut et les mêmes raisons ;
+  - K2d conséquences de la règle d'usage 2 existante (étape 0 : une requête non `compilee` ne donne pas `appui_lexical_direct`) :
+    `usage.classe` -> `exploratoire`, `usage.raison`, et le compteur `codes_appui_lexical_direct_sans_appui_lexical` du manifeste, recalculable
+    depuis les lignes de la sortie.
+- **K3. Ligne d'index déjà `partielle`** (information, sans autre effet) : la seule raison `complement_non_represente(Mots)` à la fin de
+  `compilation.raisons`, et sa recopie dans le détail de la raison de non-établissement `compilation_partielle`. Statut, usage inchangés.
+
+Interdit (arrêt de la procédure) : tout code ajouté, retiré ou déplacé ; tout changement de statut de code, de preuve, d'hypothèse, de formule
+(suffisante, nécessaire), de type, de famille, de qualification, d'erreur ; tout changement des récapitulatifs ; toute raison
+`detecteur_en_echec` ou `detecteur_en_erreur`.
+
+Index (FCR-3) : `requetes_index.pl` ne change que par K2 et K3 ; `definitions_index.pl` ne change que par `compilee` -> `partielle` avec la raison, ou
+par la raison ajoutée à une définition déjà `partielle` ; `libelles_lus.pl` identique.
+
+Lignes attendues d'après la spécification : 31A2523 en (`against`, `other`), 48C812 fr (`derrière`) ; toute autre ligne que la v0.2 ajoute est listée
+après production, avec sa cause (mot et fonction dans l'arbre).

@@ -1,0 +1,514 @@
+diff --git a/oedipamaas/socle/bilan_mots.pl b/oedipamaas/socle/bilan_mots.pl
+new file mode 100644
+index 00000000..c2de1a27
+--- /dev/null
++++ b/oedipamaas/socle/bilan_mots.pl
+@@ -0,0 +1,244 @@
++/*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
++    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.2 du 30/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
++
++    Le principe : un mot n'est dispensé de représentation que par SA FONCTION DANS L'ARBRE (étiquette, traits, relation de dépendance de
++    l'analyseur), jamais par sa forme ni par sa classe de cause (I2, I3). La liste des dispenses par la fonction est FERMÉE. Ce module ne
++    consulte aucune liste de mots fermés (sujets:ferme/2 et definitions:mot_ferme/1 n'y servent pas). Deux exceptions, déclarées par la
++    spécification : le métalangage de l'adaptateur, dispensé en tête de libellé seulement (D4), et l'adverbe de fréquence que la
++    ressource déclare (necessaire_separee:frequence/2, D1).
++
++        bilan_des_mots(+Langue, +Type, +Phrases, +Atomes, -Bilan)
++          Phrases  la lecture que le compilateur lit (requetes_iconclass:lecture_corrigee/3)
++          Atomes   les atomes de la suffisante FINALE
++          Bilan    une entrée mot(P, I, Forme, Categorie) par mot de la lecture, dans l'ordre : le bilan est total (I3)
++        reste_non_represente(+Langue, +Type, +Phrases, +Atomes, -Mots)
++          les formes du texte (telles que l'analyseur les donne) des mots du reste, dans l'ordre du libellé, répétitions comprises.
++
++    Categorie :
++      dispense(Classe)
++          positionnelles (l'adaptateur Iconclass) :
++            contexte_avant_deux_points    type classe : avant le dernier « : » (definitions:defini/2 ne lit pas ces mots ; C5 en juge)
++            exemple                       un segment « e.g. » (requetes_iconclass:ids_d_exemples/2 : les segments que le compilateur écarte)
++            titre_cite                    le titre cité en tête (R1 : requetes_iconclass:ids_du_titre_cite/2)
++            metalangage_en_tete           D4 : le métalangage en tête de ce qui est lu (après des déterminants ou de la ponctuation seuls)
++          par la fonction (classes fermées de UD ; liste fermée) :
++            ponctuation                   PUNCT ou relation punct
++            article                       DET avec PronType=Art, ou avec Definite et sans PronType ; jamais un possessif
++            coordination                  cc
++            auxiliaire, copule            aux, cop
++            subordonnant_completive       mark sous ccomp, csubj ou xcomp
++            expletif                      expl (les réfléchis que l'analyseur rattache ainsi)
++            relatif                       PRON ou DET avec PronType=Rel
++          choix de la spécification :
++            frequence                     D1 : advmod de fréquence déclaré par la ressource
++      represente(Comment)
++            variable   le mot porte la variable d'une entité ou d'un événement de la suffisante (e_P_I, v_P_I)
++            atome      un atome porte le mot (requetes_iconclass:couvert_etendu/5, la couverture de C2)
++            relation   une adposition : la relation qu'elle introduit est dans la suffisante (une relation de même préposition vers la
++                       variable de son complément, un rôle de ce complément, ou une identité)
++            compose    une adposition : un même terme porte l'adposition et son complément (« mal de tête », un nom en plusieurs mots)
++      reste(Classe)
++            negation, particule, complement_pronominal, adposition, mot(Etiquette)
++
++    Une unité (dépendants fixed, flat, goeswith d'une tête) est d'un seul tenant : elle prend la catégorie de sa tête, elle est
++    représentée si l'un de ses membres l'est, et tous ses mots sont nommés si elle est dans le reste. Les dispenses positionnelles se
++    lisent mot par mot.
++
++    Ce module ne change rien : fidelite:corriger_complements/2 en fait une raison. Il appelle requetes_iconclass (qualifié, sans
++    import : requetes_iconclass importe fidelite, qui importe ce module).
++
++    LIMITES (v0.2) : la partie 1 du libellé seulement (les parties de gabarit et de « ~ » ne sont pas dans la lecture reçue) ; les
++    types gabarit (D2), individu et recit (la biographie est facultative par la grammaire d'Iconclass, FONDEMENTS § 3) sont hors champ
++    (type_hors_champ/1) ; un atome couvre un mot par ses termes, sans compter les occurrences (deux fois le même mot : une seule
++    représentation suffit aux deux).  */
++:- module(bilan_mots, [ bilan_des_mots/5, reste_non_represente/5, type_hors_champ/2 ]).
++:- encoding(utf8).
++:- use_module(library(lists)).
++:- use_module(library(apply)).
++:- use_module(library(error)).
++:- use_module(definitions, []).
++:- use_module(necessaire_separee, []).
++:- use_module(raisonnement, []).
++
++% type_hors_champ(?Type, ?Motif) : les lignes dont le bilan n'est pas demandé
++type_hors_champ(gabarit, d2).                       % la branche gabarit ne lit pas le libellé (D2, hors du périmètre)
++type_hors_champ(individu, biographie).              % la biographie d'un individu est facultative (FONDEMENTS § 3)
++type_hors_champ(recit, biographie).
++
++reste_non_represente(L, Type, Ph, Atomes, Mots) :-
++    bilan_des_mots(L, Type, Ph, Atomes, Bilan),
++    findall(F, member(mot(_, _, F, reste(_)), Bilan), Mots).
++
++bilan_des_mots(L, Type, Ph, Atomes, Bilan) :-
++    must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph), must_be(list, Atomes),
++    b_setval(definitions_langue, L),                                % la langue du lemme (definitions:lemme/3)
++    findall(Entrees, ( nth1(P, Ph, phrase(Ms)), bilan_de_la_phrase(ctx(L, Type, Ph, Atomes), P, Ms, Entrees) ), Parts),
++    append(Parts, Bilan).
++
++bilan_de_la_phrase(Ctx, P, Ms, Entrees) :-
++    Ctx = ctx(_, Type, Ph, _),
++    dispenses_positionnelles(Type, Ph, P, Ms, Positions),
++    maplist(avec_tete_d_unite(Ms), Ms, Paires),
++    findall(T, member(_-T, Paires), Ts0), sort(Ts0, Tetes),
++    maplist(categorie_d_unite(Ctx, P, Ms, Paires), Tetes, Cats),
++    maplist(entree(P, Positions, Cats), Paires, Entrees).
++
++entree(P, Positions, Cats, M-T, mot(P, I, F, Cat)) :-
++    M = mot(I, F, _, _, _, _, _, _, _),
++    (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe) ; memberchk(T-Cat, Cats) ).
++
++% --- les unités (fixed, flat, goeswith) -------------------------------------------------------------------------------
++
++avec_tete_d_unite(Ms, M, M-T) :- tete_d_unite(Ms, M, T).
++tete_d_unite(Ms, M, T) :-
++    M = mot(I, _, _, _, _, H, D, _, _),
++    (   base(D, B), memberchk(B, [fixed, flat, goeswith]), tete_de(Ms, H, Mh)
++    ->  tete_d_unite(Ms, Mh, T)
++    ;   T = I
++    ).
++
++base(D, B) :- ( sub_atom(D, A, _, _, ':') -> sub_atom(D, 0, A, _, B) ; B = D ).
++tete_de(Ms, H, M) :- H > 0, M = mot(H, _, _, _, _, _, _, _, _), memberchk(M, Ms).
++
++categorie_d_unite(Ctx, P, Ms, Paires, T, T-Cat) :-
++    M = mot(T, _, _, _, _, _, _, _, _), memberchk(M, Ms),
++    (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
++    ;   member(Membre-T, Paires), represente(Ctx, P, Ms, Membre, Comment) -> Cat = represente(Comment)
++    ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
++    ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
++    ).
++
++% --- les dispenses positionnelles de l'adaptateur ---------------------------------------------------------------------
++
++dispenses_positionnelles(Type, Ph, P, Ms, Positions) :-
++    contexte(Type, P, Ms, Ctx),
++    requetes_iconclass:ids_d_exemples(Ms, Exs),
++    ( P == 1, Ph = [phrase(Mt)|_] -> requetes_iconclass:ids_du_titre_cite(Mt, Tit) ; Tit = [] ),
++    ( P == 1 -> append(Ctx, Tit, Avant), metalangage_en_tete(Ms, Avant, Meta) ; Meta = [] ),
++    findall(I-C, ( member(mot(I, _, _, _, _, _, _, _, _), Ms),
++                   (   memberchk(I, Ctx) -> C = contexte_avant_deux_points
++                   ;   memberchk(I, Exs) -> C = exemple
++                   ;   memberchk(I, Tit) -> C = titre_cite
++                   ;   memberchk(I, Meta) -> C = metalangage_en_tete
++                   ) ),
++            Positions).
++
++% le contexte que la branche classe ne lit pas : tout ce qui précède le dernier « : » de la première phrase (definitions:defini/2)
++contexte(classe, 1, Ms, Ids) :- !,
++    definitions:defini(Ms, Lus),
++    findall(I, ( member(M, Ms), \+ memberchk(M, Lus), arg(1, M, I) ), Ids).
++contexte(_, _, _, []).
++
++% D4 : le métalangage, seulement tant que rien d'autre qu'un déterminant ou de la ponctuation ne le précède dans ce qui est lu
++metalangage_en_tete([], _, []).
++metalangage_en_tete([M|Ms], Avant, Ids) :-
++    M = mot(I, F, _, C, _, _, _, _, _),
++    (   memberchk(I, Avant) -> metalangage_en_tete(Ms, Avant, Ids)
++    ;   requetes_iconclass:metalangage_mot(F) -> Ids = [I|Ids1], metalangage_en_tete(Ms, Avant, Ids1)
++    ;   memberchk(C, ['DET', 'PUNCT']) -> metalangage_en_tete(Ms, Avant, Ids)
++    ;   Ids = []
++    ).
++
++% --- les dispenses par la fonction dans l'arbre -----------------------------------------------------------------------
++
++fonction_dispensee(_, mot(_, _, _, C, _, _, D, _, _), ponctuation) :-
++    ( C == 'PUNCT' ; base(D, punct) ), !.
++fonction_dispensee(Ms, mot(_, _, _, C, Tr, H, D, _, _), Classe) :-
++    \+ memberchk('Polarity'='Neg', Tr),                             % une négation n'est d'aucune classe dispensée
++    base(D, B),
++    (   C == 'DET', article(Tr) -> Classe = article
++    ;   B == cc -> Classe = coordination
++    ;   B == aux -> Classe = auxiliaire
++    ;   B == cop -> Classe = copule
++    ;   B == mark, completive(Ms, H) -> Classe = subordonnant_completive
++    ;   B == expl -> Classe = expletif
++    ;   memberchk(C, ['PRON', 'DET']), memberchk('PronType'='Rel', Tr) -> Classe = relatif
++    ), !.
++
++article(Tr) :-
++    \+ memberchk('ExtPos'='PRON', Tr),
++    \+ memberchk('Poss'='Yes', Tr),                                  % le déterminant possessif n'est pas un article
++    (   memberchk('PronType'='Art', Tr) -> true
++    ;   memberchk('Definite'=_, Tr), \+ memberchk('PronType'=_, Tr)
++    ).
++
++completive(Ms, H) :- tete_de(Ms, H, mot(_, _, _, _, _, _, D, _, _)), base(D, B), memberchk(B, [ccomp, csubj, xcomp]).
++
++% --- la représentation ------------------------------------------------------------------------------------------------
++
++represente(ctx(L, _, Ph, Atomes), P, Ms, M, Comment) :-
++    (   adposition(M)
++    ->  adposition_representee(L, P, Ms, M, Atomes, Comment)        % une adposition n'est couverte QUE par la relation qu'elle introduit
++    ;   M = mot(I, _, _, _, _, _, _, _, _), variable_du_mot(Atomes, P, I) -> Comment = variable
++    ;   definitions:lemme(L, M, W), requetes_iconclass:couvert_etendu(L, Ph, Atomes, M, W) -> Comment = atome
++    ).
++
++adposition(mot(_, _, _, C, _, _, D, _, _)) :-
++    ( C == 'ADP' ; base(D, case) ), D \== 'compound:prt', \+ base(D, mark), !.
++
++variable_du_mot(Atomes, P, I) :-
++    member(A, Atomes), arg(_, A, T), T = v(V), fidelite:position_de_variable(V, P, I), !.
++
++adposition_representee(L, P, Ms, M, Atomes, Comment) :-
++    M = mot(_, _, _, _, _, H, _, _, _), tete_de(Ms, H, Co),
++    formes(L, M, Wm),
++    (   relation_introduite(Atomes, P, H, Wm) -> Comment = relation
++    ;   formes(L, Co, Wc), compose_commun(Atomes, Wm, Wc) -> Comment = compose
++    ).
++
++relation_introduite(Atomes, P, H, Formes) :-
++    member(A, Atomes),
++    (   A = relation(_, R, v(V)), atom(R), downcase_atom(R, Rm), memberchk(Rm, Formes)
++    ;   A = role(_, _, v(V))
++    ;   A = meme(v(V), _)
++    ;   A = meme(_, v(V))
++    ),
++    fidelite:position_de_variable(V, P, H), !.
++
++% un même terme (type, nom, propriété…) porte un mot de l'adposition et un mot de son complément
++compose_commun(Atomes, Fa, Fc) :-
++    member(A, Atomes), terme_de(A, T), mots_du_terme(T, Ws),
++    member(Wa, Fa), mots_du_terme(Wa, [Na]), memberchk(Na, Ws),           % « d' » : le mot « d » d'un nom « Pierre d'Alcantara »
++    member(Wc, Fc), mots_du_terme(Wc, Pc), Pc \== [Na], subset(Pc, Ws), Pc \== [], !.
++terme_de(nom(_, Ks), K) :- !, member(K, Ks).
++terme_de(A, T) :- A \= relation(_, _, _), arg(_, A, T), atom(T).
++
++mots_du_terme(T, Ws) :-
++    requetes_iconclass:mots_du_terme(T, Ws0), maplist(normalise, Ws0, Ws).
++
++normalise(W, N) :- ( raisonnement:normaliser_nom(W, N) -> true ; N = W ).
++
++formes(L, M, Formes) :-
++    M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, Fm), definitions:lemme(L, M, W), sort([Fm, W], Formes).
++
++% --- le choix D1 ------------------------------------------------------------------------------------------------------
++
++adverbe_de_frequence(ctx(L, _, _, _), mot(_, F, _, _, _, _, D, _, _)) :-
++    base(D, advmod), necessaire_separee:frequence(L, Fs), downcase_atom(F, W), memberchk(W, Fs), !.
++
++% --- la classe d'un mot du reste --------------------------------------------------------------------------------------
++
++classe_du_reste(Ms, M, Classe) :-
++    M = mot(_, _, _, C, Tr, H, D, _, _),
++    (   memberchk('Polarity'='Neg', Tr) -> Classe = negation
++    ;   D == 'compound:prt' -> Classe = particule
++    ;   ( C == 'PRON' ; C == 'DET' ) -> Classe = complement_pronominal
++    ;   sous_complement_pronominal(Ms, M) -> Classe = complement_pronominal
++    ;   adposition(M)
++    ->  ( tete_de(Ms, H, Co), tete_pronominale(Co) -> Classe = complement_pronominal ; Classe = adposition )
++    ;   Classe = mot(C)
++    ).
++
++% une tête pronominale : un pronom (ni relatif ni réfléchi) ou un déterminant employé comme pronom (ExtPos=PRON)
++tete_pronominale(mot(_, _, _, C, Tr, _, _, _, _)) :-
++    (   C == 'PRON', \+ memberchk('PronType'='Rel', Tr), \+ memberchk('Reflex'='Yes', Tr)
++    ;   C == 'DET', memberchk('ExtPos'='PRON', Tr)
++    ), !.
++sous_complement_pronominal(Ms, mot(_, _, _, _, _, H, _, _, _)) :-
++    tete_de(Ms, H, Mh),
++    (   Mh = mot(_, _, _, _, _, _, D, _, _), tete_pronominale(Mh), position_de_complement(D) -> true
++    ;   sous_complement_pronominal(Ms, Mh)
++    ).
++
++% les relations d'un complément (un argument ou un modifieur nominal), sous-types compris
++position_de_complement(D) :- D \== 'nmod:poss', base(D, B), memberchk(B, [nmod, obl, obj, iobj, conj, appos]).
+diff --git a/oedipamaas/socle/fidelite.pl b/oedipamaas/socle/fidelite.pl
+index c4d00145..d3c4b636 100644
+--- a/oedipamaas/socle/fidelite.pl
++++ b/oedipamaas/socle/fidelite.pl
+@@ -21,6 +21,8 @@
+                                      role(_, lieu|instrument, _) (relation_generalisee(Prep, Role) ; C21 derrière l'interrupteur interrupteur_detecteur(c21, _))
+       C24        corriger_lot3/2     (dans le même prédicat, après C20 et C21, sur les seules lignes de type gabarit) la parenthèse non classée dont les mots ne sont pas lus :
+                                      parenthese_non_lue(C), la garde de requetes_iconclass:parentheses_non_lues/3 étendue au gabarit
++      FCR        corriger_complements/2 (sur l'ensemble, après le lot 3 ; § FCR ci-dessous) un mot du libellé qui n'est pas représenté :
++                                     complement_non_represente(Mots)
+     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
+     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
+     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
+@@ -144,8 +146,16 @@
+                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
+     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
+ 
++    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.2 ;
++    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
++    l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
++    complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
++    corriger_statut_de_definition/7, D5). Détecteur seul : ni Q_s, ni Q_n, ni type, ni famille ne changent. Une ligne compilee
++    devient partielle ; une ligne déjà partielle reçoit aussi la raison, à la fin, sans autre effet ; toute autre ligne est rendue
++    telle quelle (I1, I5). Hors champ : gabarit (D2), individu et recit (biographie facultative).
++
+     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
+-    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9 et C15 à C19 ajoutent aussi leur raison
++    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9, C15 à C19 et FCR ajoutent aussi leur raison
+     à une partielle, sans changer son statut).
+ 
+     LOT 1 DE RÉCUPÉRATION CONSTRUCTIVE (chantier A ; SPEC_LOT1.md, D-R0-éq) : une garde dont le critère écrit montre qu'elle ne signale
+@@ -171,7 +181,8 @@
+                       corriger_lot3/2, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
+                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
+                       detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
+-                      parenthese_gabarit_non_lue/4 ]).
++                      parenthese_gabarit_non_lue/4,
++                      corriger_complements/2, raisons_fcr/5, corriger_statut_de_definition/7 ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+@@ -186,6 +197,7 @@
+ :- use_module(libelles_iconclass, []).
+ :- use_module(arbre, []).
+ :- use_module(interpretation, []).          % lieu_case/1, instrument_case/1 (lot 3 : C20, C21)
++:- use_module(bilan_mots, []).              % FCR : le bilan des mots du libellé
+ 
+ % --- les mots -------------------------------------------------------------------------------------------------------------
+ 
+@@ -1182,3 +1194,54 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
+     ->  member(E-X, Ps), \+ preposition_source(Ts, Role, E, X, _, _), Cause = introuvable
+     ;   member(_-_, Ps), Cause = sans_lecture
+     ).
++
++% --- FCR : un mot du libellé non représenté interdit compilee (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ------------------
++
++% raisons_fcr(+Type, +N, +L, +F, -Raisons) : [complement_non_represente(Mots)] quand des mots de la lecture de la partie 1 ne sont ni dispensés par leur
++% fonction ni représentés par la suffisante F (bilan_mots:reste_non_represente/5) ; [] sinon
++raisons_fcr(Type, N, L, F, Rs) :-
++    (   requetes_iconclass:lecture_corrigee(N, L, Ph) -> true
++    ;   throw(error(existence_error(lecture, N-L), context(fidelite:raisons_fcr/5, 'une ligne compilee doit avoir sa lecture')))
++    ),
++    atomes_de_la_formule(F, As),
++    bilan_mots:reste_non_represente(L, Type, Ph, As, Mots),
++    ( Mots == [] -> Rs = [] ; Rs = [complement_non_represente(Mots)] ).
++
++% corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 (la suffisante est alors finale), ligne par
++% ligne, dans le champ. Une compilee dont le reste n'est pas vide devient partielle (les notes recuperee(_) en sont retirées, comme aux lots 2 et 3) ;
++% une partielle reçoit la raison à la fin, pour information, sans autre changement ; les autres statuts sont rendus tels quels. Un détecteur en erreur
++% ou en échec est une raison comme une autre (detecteur_en_erreur(fcr, E), detecteur_en_echec(fcr)) : jamais un silence.
++corriger_complements(Cs0, Cs) :-
++    must_be(list, Cs0),
++    maplist(ligne_fcr, Cs0, Cs).
++ligne_fcr(compilation(N, L, T, S, Ne, St0, Rs, Fa), compilation(N, L, T, S, Ne, St, Rs1, Fa)) :-
++    memberchk(St0, [compilee, partielle]),
++    S = requete(_, F), \+ bilan_mots:type_hors_champ(T, _), !,
++    detecter_lot2(fcr, raisons_fcr(T), N, L, F, Rn),                          % (l'enveloppe commune des lots : erreur ou échec nommés)
++    avec_raisons_fcr(Rn, St0, Rs, St, Rs1).
++ligne_fcr(C, C).
++
++avec_raisons_fcr([], St, Rs, St, Rs) :- !.
++avec_raisons_fcr(Rn, compilee, Rs, partielle, Rs1) :- !, append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1).
++avec_raisons_fcr(Rn, partielle, Rs, partielle, Rs1) :- append(Rs, Rn, Rs1).
++
++% corriger_statut_de_definition(+N, +L, +Statut0, +Raisons0, -Statut, -Raisons, -Examen) : D5 (lecture b), la définition de definitions_index (lu par
++% projection.pl) reçoit la raison selon son propre bilan, à la compilation de la définition : le bilan se fait sur la suffisante de la requête de
++% requetes_iconclass:compiler/3 (sans les corrections d'ensemble, que la chaîne ne connaît pas encore à cette étape), quand cette requête est compilee.
++% Une définition compilee devient partielle ; une définition déjà partielle reçoit la raison à la fin, pour information. Quand compiler/3 ne rend pas la
++% requête compilee, rien n'est ajouté : la définition porte des mots que cette requête perd (« sovereign »), et la raison ne serait pas vraie d'elle. Une
++% ligne de requête rendue partielle par une correction d'ensemble (C14, lots 2 et 3, voisinage) est compilee pour compiler/3 : sa définition est examinée
++% sur la suffisante d'avant ces corrections. Examen dit ce qui a été fait, rien ne se tait :
++%   non_demande                  la définition n'est ni compilee ni partielle ;
++%   examinee                     le bilan a été fait sur la suffisante de la requête compilee ;
++%   hors_champ(Motif)            gabarit (D2), individu ou recit (biographie) : inchangée ;
++%   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée.
++corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
++    memberchk(St0, [compilee, partielle]), !,
++    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)),
++    (   Sq == compilee
++    ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
++        corriger_complements([compilation(N, L, T, S, Ne, St0, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
++    ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
++    ).
++corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index 51009d37..a6248168 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -38,6 +38,9 @@
+     compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas.
+     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 11) : fidelite:corriger_lot3/2,
+     après le lot 2, au même endroit ; et remplace/2 ne tient plus pour couverte une préposition de lieu_case/1 ou d'instrument_case/1.
++    FCR (complement_non_represente(Mots) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) : fidelite:corriger_complements/2, après le lot 3, au même endroit : un mot
++    du libellé que ni sa fonction dans l'arbre ne dispense ni la suffisante ne représente rend la ligne partielle (une ligne déjà partielle reçoit aussi la
++    raison) ; compiler/3, seul, ne l'applique pas.
+     F-28 R3 : après ces étapes d'ensemble (la dernière comprise), les raisons finales de chaque ligne repassent par renforcement:controler_compilations/1
+     (une note renforcee(R) hors registre est une erreur, jamais un repli), dans compiler_avec_voisins/3 comme dans compiler_tout.pl, avant toute écriture.
+ 
+@@ -317,8 +320,10 @@ compiler_avec_voisins(N, L, C) :-
+     % lot 2 (C15 à C19), APRÈS C14, ligne par ligne : ajoute des raisons (la ligne devient partielle), ne change ni Q_s ni Q_n
+     fidelite:corriger_lot2(Cs14, Cs2),
+     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
+-    fidelite:corriger_lot3(Cs2, Cs),
+-    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3) : renforcee(R) hors registre = erreur, avant de rendre C
++    fidelite:corriger_lot3(Cs2, Cs3),
++    % FCR, APRÈS le lot 3 (la suffisante est finale) : une compilee dont un mot n'est pas représenté devient partielle ; une partielle reçoit la raison
++    fidelite:corriger_complements(Cs3, Cs),
++    renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, FCR) : renforcee(R) hors registre = erreur, avant de rendre C
+     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
+     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+ 
+diff --git a/outils/definitions/compiler_definitions.pl b/outils/definitions/compiler_definitions.pl
+index 3024f903..af7f7b7b 100644
+--- a/outils/definitions/compiler_definitions.pl
++++ b/outils/definitions/compiler_definitions.pl
+@@ -3,7 +3,9 @@
+         swipl outils/definitions/compiler_definitions.pl BASE
+     Écrit BASE/definitions_index.pl :
+       definition(N, Langue, Def)               definitions:definition/3
+-      statut(N, Langue, Statut, Raisons)       compilation:statut/5 ; une notation sans définition : non_prise_en_charge
++      statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : quand la requête compilee perd un
++                                               mot, la définition reçoit la raison ; compilee devient partielle, une partielle le reste) ; une notation
++                                               sans définition : non_prise_en_charge
+       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
+     et les comptes par type et par statut sur la sortie d'erreur.
+     NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
+@@ -22,6 +24,8 @@ main :-
+     atom_concat(Base, '/libelles_lus', Lus), load_files(Lus, []),
+     atom_concat(Base, '/ressources.qlf', Res), load_files(Res, []),
+     use_module(socle(definitions)), use_module(socle(compilation)),
++    use_module(socle(requetes_iconclass)), use_module(socle(fidelite), []),          % FCR, D5 : la suffisante de la requête
++    use_module(socle(renforcement), []),                                             % F-28, L2 : la part renforcée des comptes
+     % 1. les définitions
+     forall(( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), definitions:type_libelle(N, T), member(L, [en, fr]),
+              libelles_lus:partie(N, L, 1, _, _, _, _) ),
+@@ -29,14 +33,18 @@ main :-
+            ->  assertz(definitions_index:definition(N, L, Def)), compter(T, ok)
+            ;   assertz(sans_definition(N, L, T)), compter(T, echec)
+            )),
+-    % 2. statuts et sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
++    % 2. les statuts : compilation:statut/5, puis FCR (D5) : une définition compilee ou partielle dont la requête (compiler/3, compilee) perd un mot du
++    % libellé reçoit la raison (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
++    findall(N-L-Def, definitions_index:definition(N, L, Def), Lignes),
++    concurrent_maplist(statut_de_la_ligne, Lignes, Statuts),
++    % 3. l'écriture, avec les sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
+     atom_concat(Base, '/definitions_index.pl', Sortie),
+     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
+         ( format(S, ":- module(definitions_index, [definition/3, statut/4, sens/5]).~n:- encoding(utf8).~n", []),
+           format(S, ":- discontiguous definition/3, statut/4, sens/5.~n", []),
+-          forall(definitions_index:definition(N, L, Def),
++          forall(member(l(N, L, Def, St, Rs, _, _), Statuts),
+                  ( format(S, "definition(~q, ~q, ~q).~n", [N, L, Def]),
+-                   compilation:statut(N, L, Def, St, Rs), format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
++                   format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
+                    compter(statut, St),
+                    compilation:mots_de_definition(Def, Ws),
+                    forall(member(W, Ws),
+@@ -47,8 +55,26 @@ main :-
+                    compter(statut, non_prise_en_charge) )) ),
+         close(S)),
+     forall(compte(T, K, V), format(user_error, "~w ~w ~d~n", [T, K, V])),
++    comptes_fcr(Statuts),
+     % l'empreinte du code qui a compilé et de ses entrées (libelles_lus, ressources, Iconclass, WordNet) : socle/empreinte_code.pl
+     ecrire_empreinte_du_programme(Base, definitions_index, [], []).
+ 
++% l(N, L, Def, Statut, Raisons, Avant, Examen) : le statut final, celui de compilation:statut/5 (Avant), et ce que FCR a examiné
++statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen)) :-
++    compilation:statut(N, L, Def, St0, Rs0),
++    fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen).
++
++% les définitions que FCR fait passer de compilee à partielle, les définitions déjà partielles qui reçoivent la raison, et ce qu'il a examiné des
++% compilee et des partielle (examinee, hors_champ, requete_non_compilee).
++% F-28, L2 : la transition dit aussi leur part renforcée (les notes renforcee(_) d'avant restent dans les raisons : FCR n'en retire aucune).
++comptes_fcr(Statuts) :-
++    findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
++    length(Perdues, NP),
++    aggregate_all(count, member(renforcee(_), Perdues), NRenf),
++    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
++    aggregate_all(count, ( member(l(_, _, _, partielle, Rs1, partielle, _), Statuts), memberchk(complement_non_represente(_), Rs1) ), NA),
++    findall(St0-E, ( member(l(_, _, _, _, _, St0, E), Statuts), E \== non_demande ), Es0), msort(Es0, Es), clumped(Es, Cl),
++    format(user_error, "FCR : ~d definitions compilee passent a partielle, dont ~d renforcees avant (part renforcee : ~1f %) ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NRenf, PartRenf, NA, Cl]).
++
+ :- dynamic compte/3, sans_definition/3.
+ compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).
+diff --git a/outils/requetes/compiler_tout.pl b/outils/requetes/compiler_tout.pl
+index 781ac0a9..6a9d5b64 100644
+--- a/outils/requetes/compiler_tout.pl
++++ b/outils/requetes/compiler_tout.pl
+@@ -35,6 +35,8 @@
+     partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.
+ 
+     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; § 11 du même document) : fidelite:corriger_lot3/2, après le lot 2, même règle.
++    FCR (complement_non_represente(Mots) ; § 13 du même document) : fidelite:corriger_complements/2, après le lot 3, sur les lignes compilee (qui passent
++    à partielle) et partielle (qui reçoivent la raison, pour information).
+     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
+     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
+ 
+@@ -77,7 +79,9 @@ main :-
+     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
+     fidelite:corriger_lot2(Cs14, Cs2),
+     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
+-    fidelite:corriger_lot3(Cs2, Cs),
++    fidelite:corriger_lot3(Cs2, Cs3),
++    % FCR (un mot non représenté interdit compilee) : après le lot 3, la suffisante est finale ; ligne par ligne, avec ou sans registre
++    fidelite:corriger_complements(Cs3, Cs),
+     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
+     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
+     atom_concat(Base, '/requetes_index.pl', Sortie),
+@@ -105,7 +109,8 @@ main :-
+     % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
+     fidelite:atomes_sans_position(Cs, SansPosition),
+     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
+-    comptes_du_lot3(Cs2, Cs),
++    comptes_du_lot3(Cs2, Cs3),
++    comptes_fcr(Cs3, Cs),
+     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
+ 
+ % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
+@@ -131,6 +136,25 @@ comptes_du_lot3(Cs2, Cs) :-
+     fidelite:atomes_sans_preposition(Cs, SansPrep),
+     format(user_error, "lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : ~q~n", [SansPrep]).
+ 
++% comptes_fcr(+AvantFcr, +ApresFcr) : sur la sortie d'erreur, les lignes que FCR fait passer de compilee à partielle, par type et par langue, les lignes
++% déjà partielles qui reçoivent la raison, et celles dont le détecteur a échoué ou levé une erreur (jamais en silence). F-28, L2 : la transition dit
++% aussi la part renforcée de ces lignes d'avant (renforcement:part_compilee/2 sur leurs raisons d'avant).
++comptes_fcr(Cs0, Cs) :-
++    maplist([A, B, A-B]>>true, Cs0, Cs, Paires),
++    findall(T-L-Part, ( member(compilation(_, L, T, _, _, compilee, RsAvant, _)-compilation(_, _, _, _, _, partielle, _, _), Paires),
++                        renforcement:part_compilee(RsAvant, Part) ), Perdues3),
++    findall(T-L, member(T-L-_, Perdues3), Perdues),
++    aggregate_all(count, member(_-_-renforcee(_), Perdues3), NRenf),
++    length(Perdues, NP), msort(Perdues, Ks), clumped(Ks, ParTypeLangue),
++    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
++    aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), ( memberchk(detecteur_en_echec(fcr), Rs) ; memberchk(detecteur_en_erreur(fcr, _), Rs) ) ), NE),
++    aggregate_all(count, member(compilation(_, _, _, _, _, partielle, _, _)-compilation(_, _, _, _, _, partielle, _, _), Paires), NDeja),
++    findall(N, ( member(compilation(N, _, _, _, _, partielle, _, _)-compilation(_, _, _, _, _, partielle, Rs2, _), Paires),
++                 memberchk(complement_non_represente(_), Rs2) ), Ajouts),
++    length(Ajouts, NA),
++    format(user_error, "FCR : ~d lignes compilee passent a partielle (type-langue : nombre) : ~q ; dont ~d renforcees avant (part renforcee : ~1f %) ; detecteur en echec ou en erreur : ~d~n", [NP, ParTypeLangue, NRenf, PartRenf, NE]),
++    format(user_error, "FCR : ~d lignes deja partielles (sur ~d) recoivent la raison, pour information~n", [NA, NDeja]).
++
+ % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
+ %   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;
+ %   - motif « importe » : chaque ligne non désignée qui porte une raison defaut_de_ressource_importe (S1) ;
