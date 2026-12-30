@@ -320,7 +320,7 @@ Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`)
 spécification `SPEC_COMPLEMENT_NON_REPRESENTE.md` v0.3 ; les références de la v0.2, jamais poussées, sont remplacées). La sortie change légitimement : la raison `complement_non_represente(Mots)` s'ajoute à la fin des raisons de l'index (une ligne
 `compilee` devient `partielle`, une ligne déjà `partielle` la reçoit pour information) et l'empreinte de l'index dans `versions.base`. Même procédure : classes
 écrites et gelées AVANT toute production (`provenance_lot_fcr/CLASSES_LOT_FCR.md`, sha256 `13daaa5f…`) ; l'arbre « après » de la neuvième étape
-(`6dd1c4fb…`, `arbre_apres_lot_etape0.json`), **augmenté du seul diff du lot** (`provenance_lot_fcr/lot_fcr.diff` : `git diff a6267f35 48d30322`, restreint à
+(`6dd1c4fb…`, `arbre_apres_lot_etape0.json`), **augmenté du seul diff du lot** (`provenance_lot_fcr/lot_fcr.diff` : `git diff a6267f35 9f9294a4`, restreint à
 cinq fichiers moteur, ni docs ni tests), appliqué en trois voies. Chaque écart entre la résolution et le diff du lot est listé ligne à ligne
 (`provenance_lot_fcr/controle_hunks.txt`) :
 
@@ -346,7 +346,7 @@ catégorie dans le bilan et leur fonction dans l'arbre, est dans `provenance_lot
 `compilation.raisons` et dans sa recopie (139 dans `descriptions_ci`, 12 dans `avec_fautes`, 4 en mode texte). Aucun statut de code, preuve, hypothèse,
 nécessaire, usage, compteur ou récapitulatif ne change.
 
-**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_fcr.json` ; arbre résultant `779e9f960eaa79144d6150146821009053eebeec`. Les cinq fichiers
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_fcr.json` ; arbre résultant `666b83614f6043f1171226d7361fb72a566322fd`. Les cinq fichiers
 résolus sont dans `provenance_lot_fcr/`. La description a été rejouée depuis un clone neuf : sept références identiques octet pour octet.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr.json`).

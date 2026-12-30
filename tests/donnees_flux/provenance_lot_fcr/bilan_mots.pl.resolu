@@ -38,7 +38,8 @@
             atome      un atome porte le mot (requetes_iconclass:couvert_etendu/5, la couverture de C2)
             relation   une adposition en case, ou une locution prépositive (tête en case ou mark) : la relation qu'elle introduit est
                        dans la suffisante (une relation de même préposition vers la variable de son complément, un rôle de ce
-                       complément, ou une identité). Aucune autre adposition n'est couverte par un rôle de son gouverneur
+                       complément, ou une identité). Aucune autre adposition n'est couverte par un rôle de son gouverneur, et un mot en mark
+                       ne l'est pas non plus par le nom d'une relation (elle appartient à une autre occurrence)
             compose    une adposition : un même terme porte l'adposition et son complément (« mal de tête », un nom en plusieurs mots)
       reste(Classe)
             negation, particule, complement_pronominal, adposition, mot(Etiquette)
@@ -180,8 +181,14 @@ represente(ctx(L, _, Ph, Atomes), P, Ms, M, Comment) :-
     (   adposition(M)
     ->  adposition_representee(L, P, Ms, M, Atomes, Comment)        % une adposition n'est couverte QUE par une relation ou un composé
     ;   M = mot(I, _, _, _, _, _, _, _, _), variable_du_mot(Atomes, P, I) -> Comment = variable
-    ;   definitions:lemme(L, M, W), requetes_iconclass:couvert_etendu(L, Ph, Atomes, M, W) -> Comment = atome
+    ;   definitions:lemme(L, M, W), atomes_porteurs(M, Atomes, As), requetes_iconclass:couvert_etendu(L, Ph, As, M, W) -> Comment = atome
     ).
+
+% un mot en mark (hors complétive, déjà dispensé) n'est pas couvert par le nom d'une relation : la couverture par la relation est réservée à case (la relation
+% de même préposition appartient à une autre occurrence)
+atomes_porteurs(mot(_, _, _, _, _, _, D, _, _), Atomes, As) :-
+    (   base(D, mark) -> exclude(relation_atome, Atomes, As) ; As = Atomes ).
+relation_atome(relation(_, _, _)).
 
 adposition(mot(_, _, _, C, _, _, D, _, _)) :-
     ( C == 'ADP' ; base(D, case) ), D \== 'compound:prt', \+ base(D, mark), !.
