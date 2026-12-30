@@ -872,45 +872,45 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.1. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.2. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
 Chaque mot de la lecture de la partie 1 est d'une seule catégorie : **dispensé**, **représenté** par la suffisante finale, ou dans le **reste**.
-Un reste non vide donne la raison `complement_non_represente(Mots)` et la ligne devient `partielle`. Le détecteur ne change ni suffisante, ni nécessaire,
-ni type, ni famille ; il ne touche que les lignes `compilee`. Il s'applique après le lot 3, dans `compiler_tout.pl` et `compiler_avec_voisins/3`.
-`definitions_index` reçoit la même raison (`fidelite:corriger_statut_de_definition/7`) quand la requête de `compiler/3` est `compilee` et que le détecteur
-la retient. Une définition dont la requête de `compiler/3` n'est pas `compilee` n'est pas examinée. Les corrections d'ensemble (C14, lots 2 et 3,
-voisinage) ne sont pas connues à cette étape : une définition peut recevoir la raison alors que sa ligne de requête, déjà partielle pour une autre cause, ne
-la porte pas.
+Un reste non vide donne la raison `complement_non_represente(Mots)`, où `Mots` est la liste des formes du texte, dans l'ordre. Une ligne `compilee` devient
+`partielle` ; une ligne déjà `partielle` reçoit la raison à la fin, pour information ; les autres lignes ne changent pas. Le détecteur ne change ni
+suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et `compiler_avec_voisins/3`.
 
-Un mot n'est dispensé que par sa fonction dans l'arbre :
+`definitions_index` reçoit la raison selon son propre bilan, à la compilation de la définition (`fidelite:corriger_statut_de_definition/7`) : définition
+`compilee` (qui devient `partielle`) ou déjà `partielle`, quand la requête de `compiler/3` est `compilee` et que le détecteur retient des mots sur sa
+suffisante. Quand `compiler/3` ne rend pas la requête `compilee`, la définition n'est pas examinée. Les corrections d'ensemble (C14, lots 2 et 3,
+voisinage) ne sont pas connues à cette étape : une définition peut recevoir la raison alors que sa ligne de requête, rendue partielle par l'une d'elles,
+porte un autre reste.
+
+Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 
 | Dispense | Critère |
 |---|---|
-| ponctuation | PUNCT, relation `punct`, ou jeton sans lettre ni chiffre |
-| article | DET avec `PronType=Art`, ou `Definite` sans `PronType` ; jamais avec `ExtPos=PRON` |
+| ponctuation | PUNCT ou relation `punct` |
+| article | DET avec `PronType=Art`, ou `Definite` sans `PronType` ; jamais avec `ExtPos=PRON` ni `Poss=Yes` |
 | coordination, auxiliaire, copule, explétif | relations `cc`, `aux`, `cop`, `expl` |
 | subordonnant d'une complétive | `mark` sous `ccomp`, `csubj` ou `xcomp` |
-| réfléchi, relatif | PRON avec `Reflex=Yes` ; PRON ou DET avec `PronType=Rel` |
+| relatif | PRON ou DET avec `PronType=Rel` |
 | contexte avant « : » | type `classe` seulement |
 | exemple, titre cité, métalangage | en position : segment « e.g. », titre cité en tête, métalangage en tête de ce qui est lu (D4) |
 | fréquence (D1) | `advmod` déclaré par `necessaire_separee:frequence/2` |
-| palier 2 (D3, mesuré, non traité) | possessif, pronom hors complément, déterminant non article, `mark` ou SCONJ d'une circonstancielle, mot étranger (X) |
 
-Une négation (`Polarity=Neg`) n'est d'aucune classe dispensée. Une unité (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête.
+Tout autre mot non représenté est nommé, sans égard à sa forme : possessifs, « à » + infinitif, mots étrangers, « all », subordonnant d'une
+circonstancielle, réfléchi hors `expl`, « etc. » final, numéro d'une référence coupée. Une négation (`Polarity=Neg`) n'est d'aucune classe dispensée. Une
+unité (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête, et tous ses mots sont nommés si elle est dans le reste.
 
 Un mot est représenté s'il porte la variable d'une entité ou d'un événement, ou si un atome le porte (la couverture de C2). Une **adposition** n'est
 représentée que si la relation qu'elle introduit l'est : une relation de même préposition vers la variable de son complément, un rôle de ce complément,
-une identité, ou un terme qui porte à la fois l'adposition et le complément.
+une identité, ou un terme qui porte à la fois l'adposition et le complément. Une adposition dont le complément a une variable sans la relation est nommée.
 
 ### 13.2 Limites
 
-- La partie 1 seulement : les parties de gabarit et de « ~ » ne sont pas dans le bilan.
-- Hors champ : `gabarit` (D2, à trancher) ; `individu` et `recit` (biographie facultative, `FONDEMENTS.md`, § 3).
+- La partie 1 seulement : les parties de gabarit, de « ~ » et les parties de rang supérieur à 1 ne sont pas dans le bilan.
+- Hors champ : `gabarit` (D2) ; `individu` et `recit` (biographie facultative, `FONDEMENTS.md`, § 3).
 - Un atome couvre un mot par ses termes, sans compter les occurrences.
-- Une référence dont la parenthèse a été coupée par « - » (« (Genesis 1:26 ») n'est pas dans les dispenses de l'adaptateur : son numéro est nommé. À trancher.
 - La dispense d'un segment d'exemple vaut par phrase de la lecture : quand l'analyseur coupe après « p.ex. », les mots de l'exemple sont nommés.
-- Définitions : la portée de D5 est à confirmer. Trois lectures, en définitions qui perdent `compilee` (Stanza ; UDPipe) : seulement celles dont la ligne
-  de requête reçoit la raison (63 ; 57) ; celle retenue, `compiler/3` `compilee` (274 ; 280) ; toute définition `compilee` contre la suffisante de sa
-  requête, quel que soit le statut de celle-ci (5 974, Stanza), dont beaucoup pour des mots que la définition porte pourtant.
