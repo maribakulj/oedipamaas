@@ -4,22 +4,29 @@
 
 D18 bis (`DECISIONS.md`, appliquée le 25/11) veut que les libellés d'Iconclass soient lus par Stanza 1.10.1 à la compilation.
 Les textes restent lus par UDPipe 1 au moteur. Or les bases de référence `base_ref_2312` à `base_ref_2712b` ont lu les libellés
-avec UDPipe 1 (`reconstruire_chaine.pl --udpipe`), parce que Stanza n'était pas installé dans le conteneur. Leurs recettes le
-déclarent comme un écart en citant D18, déjà remplacée par D18 bis. Aucune décision ne l'a voulu.
+avec UDPipe 1 (`reconstruire_chaine.pl --udpipe`). Seule la recette de `base_ref_2312` le déclare comme un écart (« Stanza
+n'est pas installé »), en citant D18, déjà remplacée par D18 bis ; celle de `base_ref_2412` y renvoie ; celles de `base_ref_2412b`
+à `base_ref_2712b` ne le disent pas. Aucune décision ne l'a voulu.
 
 La CI ne l'a pas vu. Les tests qui l'auraient montré demandent une base compilée et se sautaient en silence. Tri des échecs :
 `/mnt/project-files/chemin_2612/tests_masques_2712/` (privé).
 
 ## L'effet, à code identique
 
-Au commit `960998de`, une base Stanza (`base_ref_2712s`) a été comparée à une base UDPipe construite pour ce seul usage.
+Chaque ligne compare les deux analyseurs au même commit ; les commits diffèrent d'une ligne à l'autre.
 
-| | UDPipe | Stanza |
-|---|---|---|
-| `test_compilation_fidelite.pl` | 272 / 314 | 314 / 314 |
-| requêtes `compilee` | 9 825 | 10 699 |
-| compilées sous un seul analyseur | 1 058 | 1 932 |
-| compilées sous les deux, suffisante différente | 788 | 788 |
+| | commit | UDPipe | Stanza |
+|---|---|---|---|
+| `test_compilation_fidelite.pl` | `652be28` (`base_ref_2712b` contre les analyses Stanza du 19/12) | 272 / 314 | 314 / 314 |
+| requêtes `compilee` | `0f5ed897` (`base_cmp_udpipe_0f5ed897` contre `base_ref_2712s`) | 9 825 | 10 699 |
+| compilées sous un seul analyseur | `0f5ed897` | 1 058 | 1 932 |
+| compilées sous les deux, suffisante différente | `0f5ed897` | 788 | 788 |
+
+Les attentes de `test_compilation_fidelite.pl` ont été établies sous Stanza : le test mesure l'écart à D18 bis, pas une justesse
+absolue de l'un ou l'autre analyseur.
+
+La remesure de C0 qui suit est faite au commit `960998de`, avec `base_ref_2712s` reconstruite à ce commit et une base UDPipe
+construite pour ce seul usage (`base_cmp_udpipe_960998de`).
 
 Sur la configuration C0 du chemin complet (K `p1_022`, 400 textes T-c5), le fil du banc a jugé 755 codes à l'aveugle. Ce sont
 des jugements par modèle, pas une qualification. Résultat dans la case « compilée × mot égal » :
@@ -27,6 +34,10 @@ des jugements par modèle, pas une qualification. Résultat dans la case « comp
 - fr : 62,6 % sous Stanza contre 67,9 % sous UDPipe. L'écart, −5,3 points, est tranché : Stanza fait entrer 190 codes, moins
   justes, et en fait sortir 68.
 - en : 63,4 % contre 64,8 %. L'écart n'est pas tranché.
+
+Les cellules publiées le 24/12 (61 % fr, 68 % en, étape 0) portaient sur la case sans filtre de schéma et un autre estimateur :
+elles ne se comparent pas directement à ces valeurs. Rappel sur la moitié P-comp de R-B (tous codes produits) : fr 37,0 % sous
+Stanza contre 34,3 % sous UDPipe ; en 43,8 % des deux côtés (`/mnt/project-files/c0_stanza_jugements_2812/`).
 
 Les obstacles cumulés gardent la même structure : FAMILLE bloque 100 % des codes, et aucun code n'a un seul obstacle ou moins.
 

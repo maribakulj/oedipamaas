@@ -156,7 +156,7 @@ verifier_drapeau_stanza(HorsD18bis, Udpipe) :-
     (   HorsD18bis == true, Udpipe == true
     ->  refus_de_drapeau('--stanza-hors-d18bis', '--stanza-hors-d18bis porte sur la version de Stanza : il n\'a pas de sens avec --udpipe')
     ;   HorsD18bis \== true, getenv('OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS', V), V \== '', V \== '0'
-    ->  refus_de_drapeau('OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS', 'la variable OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS est posée dans l\'environnement : la retirer, ou le dire par --stanza-hors-d18bis (ce n\'est alors pas une base de référence)')
+    ->  refus_de_drapeau('OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS', 'la variable OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS est posée dans l\'environnement : la retirer, ou, pour une lecture par Stanza seulement (jamais avec --udpipe), le dire par --stanza-hors-d18bis (ce n\'est alors pas une base de référence)')
     ;   true
     ).
 refus_de_drapeau(Quoi, Message) :-
