@@ -1,4 +1,4 @@
-/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.1, option
+/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.2, option
     OEDIPAMAAS_SURETE=discours. Tests écrits d'après la seule spécification, par un autre agent que l'implémenteur.
     Aucune valeur attendue ne vient d'une sortie du moteur. Les phrases sont inventées ; les analyses
     (donnees_portee/arbres_discours.pl) sont celles d'UDPipe, recopiées telles quelles.
@@ -21,7 +21,9 @@
     NON TESTÉ, parce que la spécification ne tranche pas : « vit » (voir) ; les mots étiquetés PROPN dans une fiche
     technique ; le sens retenu pour la racine « metal » (un complément « bronze » : les alliages sont ou non dessous) ;
     « Cette lettre » (WOLF donne à « lettre » un sens de personne, qui l'exclut de D3-a ; D3-b et D3-d ne disent pas si
-    un démonstratif les vaut) ; le sort d'un complément non ancré d'un objet ancré (D3-c, « fan »).
+    un démonstratif les vaut) ; le sort d'un complément non ancré d'un objet ancré (D3-c, « fan ») ; les titres dont
+    la tête nomme une œuvre tout en disant le sujet (« Danse paysanne », « Peasant dance » : « danse » est sous la racine
+    art et n'a ni sens de personne ni de lieu, D4 la retire ; contraire à l'attente des titres, à arbitrer).
 
     PRÉREQUIS. Les tests de l'effet demandent OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf : WordNet 3.0 et WOLF) ;
     sans elle ils sont SAUTÉS, avec un message. Le test du chemin du noyau demande en plus OEDIPAMAAS_UDPIPE et
@@ -32,6 +34,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(random)).
+
 :- use_module(library(process)).
 :- use_module(library(readutil)).
 :- encoding(utf8).
@@ -168,6 +171,11 @@ garde(d1, d1_surrounded_en,  ['king', 'surrounded', 'soldiers']).
 garde(d1, d1_partit_fr,      ['roi', 'partit', 'ville']).              % 1.1 : toute forme en -it d'un infinitif en -ir
 garde(d1, d1_ouvrit_fr,      ['roi', 'ouvrit', 'porte']).
 garde(d1, d1_couvrit_fr,     ['soldat', 'couvrit', 'mort']).
+% 1.2 : « -it » d'un infinitif en « -ire » (grammaire du français : pas de pendant anglais)
+retire(d1, d1_mit_fr,        ['roi', 'mit', 'couronne']).             % « mettre » : ni -ir ni -ire
+retire(d1, d1_ecrivirent_fr, ['moines', 'écrivirent', 'lettre']).      % pluriel : pas une forme en -it
+garde(d1, d1_ecrivit_fr,     ['moine', 'écrivit', 'lettre']).
+garde(d1, d1_conduisit_fr,   ['ange', 'conduisit', 'enfant']).
 
 ancre(d1, d1_ancre_fr,       ['homme']).
 ancre(d1, d1_ancre_en,       ['man']).
@@ -227,6 +235,22 @@ ancre(d2, d2_image_en,       ['artist']).                              % exemple
 ancre(d2, d2_gravure_fr,     ['peintre']).
 ancre(d2, d2_voit_fr,        ['artiste']).
 ancre(d2, d2_shows_en,       ['artist']).
+% 1.2 : possédé
+retire(d2, d2_possede_en,     ['painter']).                            % « his painter »
+retire(d2, d2_possede2_en,    ['sculptor']).                           % « her sculptor »
+retire(d2, d2_possede_fr,     ['peintre']).                            % « son peintre »
+% 1.2 : « compound d'un nom propre » ; le nom propre complément ne fait pas un groupe
+retire(d2, d2_parisx_en,      ['painter']).                            % « Paris painter Elmer Tovan »
+garde(d2, d2_parisx_en,       ['Tovan', 'dog']).
+garde(d2, d2_paris_en,        ['painter']).                            % exemple : « a Paris painter »
+garde(d2, d2_rome_en,         ['engraver']).
+garde(d2, d2_london_en,       ['sculptor']).
+garde(d2, d2_venise_fr,       ['peintre']).
+% 1.2 : « as » / « comme » d'un verbe qui a un objet (le modèle)
+garde(d2, d2_asobj_en,        ['sculptor', 'brother']).                % exemple : « Anna paints her brother as a sculptor »
+garde(d2, d2_asobj_fr,        ['sculpteur', 'frère']).
+garde(d2, d2_asobj2_en,       ['painter', 'child']).
+garde(d2, d2_asobj2_fr,       ['peintre', 'enfant']).
 ancre(d2, d2_comme2_fr,      ['illustrateur']).                       % « est présenté comme » : l'ancre l'emporte (§ 1)
 
 % --- D3, l'objet désigné ---
@@ -276,6 +300,14 @@ ancre(d3b, d3b_photo_en,       ['sculpture']).
 ancre(d3b, d3b_photo_fr,       ['sculpture']).
 ancre(d3b, d3a_neg2_en,        ['sculpture']).                         % « is not painted » : ancrée, et la propriété niée
 garde(d3b, d3b_adrawing_en,    ['drawing', 'table']).
+% 1.2 : de la classe oeuvre, avec un sens de personne ou de lieu : ne nomme pas une œuvre
+garde(d3b, d3b_nu_en,          ['nude']).                              % personne
+garde(d3b, d3b_nu_fr,          ['nu']).
+garde(d3b, d3b_vierge_fr,      ['vierge']).
+garde(d3b, d3b_paysage_en,     ['landscape']).                         % lieu
+garde(d3b, d3b_paysage_fr,     ['paysage']).
+garde(d3b, d3b_figure_en,      ['figure']).                            % « each », personne
+garde(d3b, d3b_figure_fr,      ['figure']).
 
 % D3-c : les compléments de classe oeuvre et leurs compound
 retire(d3c, d3c_set_en,        ['set', 'paintings', 'fan']).           % exemple : « this set of fan paintings »
@@ -313,6 +345,38 @@ garde(d3d, d3d_foret_fr,       ['forêt', 'lion']).
 garde(d3d, d3d_dans_en,        ['lion']).
 garde(d3d, d3d_sur_fr,         ['oiseau']).
 garde(d3d, d3d_contenant_fr,   ['lion']).
+% 1.2 : l'œuvre désignée demande un lien établi
+garde(d3d, d3d_livre_ouvert_en, ['book']).                             % « The book lies open on the table »
+garde(d3d, d3d_livre_ouvert_fr, ['livre']).
+garde(d3d, d3d_admbook_en,     ['book']).
+garde(d3d, d3d_admlivre_fr,    ['livre']).
+garde(d3d, d3d_admcol_en,      ['column']).
+garde(d3d, d3d_admcolonne_fr,  ['colonne']).
+garde(d3d, d3d_admfruit_en,    ['fruit']).
+garde(d3d, d3d_admfruits_fr,   ['fruits']).
+% 1.2 : le sujet d'une figuration doit nommer une œuvre ou avoir un sens d'écrit
+garde(d3d, d3d_figfemme_en,    ['woman', 'lion']).
+garde(d3d, d3d_figfemme_fr,    ['femme', 'lion']).
+garde(d3d, d3d_figarbre_en,    ['tree', 'nest']).
+garde(d3d, d3d_figarbre_fr,    ['arbre', 'nid']).
+retire(d3d, d3d_figlivre_en,   ['book']).                              % un livre qui montre : sens d'écrit
+retire(d3d, d3d_figlivre_fr,   ['livre']).
+retire(d3d, d3d_figcarte_en,   ['card']).
+retire(d3d, d3d_figcarte_fr,   ['carte']).
+garde(d3d, d3d_figlivre_en,    ['lion']).
+garde(d3d, d3d_figlivre_fr,    ['lion']).
+
+% les noms auxquels X2 donne la portée « oeuvre » et que la 1.2 garde : la restriction n'est pas vide (vérifié sous
+% « portees »)
+x2_donne_oeuvre(d3d_livre_ouvert_en, 'book').     x2_donne_oeuvre(d3d_livre_ouvert_fr, 'livre').
+x2_donne_oeuvre(d3d_admbook_en, 'book').          x2_donne_oeuvre(d3d_admlivre_fr, 'livre').
+x2_donne_oeuvre(d3d_admcol_en, 'column').         x2_donne_oeuvre(d3d_admcolonne_fr, 'colonne').
+x2_donne_oeuvre(d3d_admfruit_en, 'fruit').        x2_donne_oeuvre(d3d_admfruits_fr, 'fruits').
+x2_donne_oeuvre(d3d_figfemme_en, 'woman').        x2_donne_oeuvre(d3d_figfemme_fr, 'femme').
+x2_donne_oeuvre(d3d_figarbre_en, 'tree').         x2_donne_oeuvre(d3d_figarbre_fr, 'arbre').
+x2_donne_oeuvre(d3b_nu_en, 'nude').               x2_donne_oeuvre(d3b_nu_fr, 'nu').
+x2_donne_oeuvre(d3b_paysage_en, 'landscape').     x2_donne_oeuvre(d3b_paysage_fr, 'paysage').
+x2_donne_oeuvre(d3b_vierge_fr, 'vierge').         x2_donne_oeuvre(titre_nm_fr, 'fruits').
 ancre(d3d, d3d_photo_en,       ['frame']).
 ancre(d3d, d3d_photo_fr,       ['cadre']).
 
@@ -388,6 +452,62 @@ garde(d4, d4_compl_det_en,     ['photograph', 'sculpture']).           % racine 
 garde(d4, d4_parataxe_en,      ['Statue', 'bronze', 'lion']).          % verbe conjugué hors d'une subordonnée
 garde(d4, d4_principal_fr,     ['Gravure']).
 garde(d4, d4_principal2_fr,    ['Gravure', 'lion']).
+% 1.2 : la racine et la liste : « nomme une œuvre » ; la carte à jouer hors de matiere_ou_outil
+retire(d4, d4_peinture_fr,     ['Peinture', 'soie']).
+retire(d4, d4_painting_en,     ['painting', 'silk']).
+retire(d4, d4_figure_fr,       ['Dessin']).
+retire(d4, d4_figure_en,       ['drawing']).
+retire(d4, d4_grpay_fr,        ['Gravure']).
+retire(d4, d4_grpay_en,        ['engraving']).
+retire(d4, d4_parchemin_fr,    ['Soie']).                              % « parchemin » : déjà oeuvre sans l'option
+retire(d4, d4_parchemin_en,    ['Parchment', 'silk']).
+retire(d4, d4_sculproi_fr,     ['Sculpture']).
+retire(d4, d4_sculproi_en,     ['Sculpture']).
+retire(d4, d4_grreine_fr,      ['Gravure']).
+retire(d4, d4_grreine_en,      ['engraving']).
+garde(d4, d4_relief_fr,        ['Relief', 'marbre']).                  % « relief » : sens de personne, pas une fiche
+garde(d4, d4_paysage_fr,       ['Paysage']).                           % lieu
+garde(d4, d4_figure_fr,        ['figure']).                            % dans la liste, ne nomme pas une œuvre
+garde(d4, d4_figure_en,        ['figure']).
+garde(d4, d4_grpay_fr,         ['paysage']).
+garde(d4, d4_grpay_en,         ['landscape']).
+garde(d4, d4_rois_en,          ['Kings', 'queens']).                   % exemple : rois et reines
+garde(d4, d4_kingqueen_en,     ['king', 'queen']).
+garde(d4, d4_rois_fr,          ['rois', 'reine']).
+garde(d4, d4_valet_fr,         ['roi']).
+garde(d4, d4_sculproi_fr,      ['roi']).
+garde(d4, d4_sculproi_en,      ['king']).
+garde(d4, d4_grreine_fr,       ['reine']).
+garde(d4, d4_grreine_en,       ['queen']).
+
+% --- les titres iconographiques : des phrases sans verbe dont le sujet doit rester --------------------------------------
+titre(titre_vc_fr,  ['Vierge', 'Enfant']).       titre(titre_vc_en,  ['Virgin', 'Child']).
+titre(titre_kq_fr,  ['Roi', 'reine']).           titre(titre_kq_en,  ['King', 'queen']).
+titre(titre_na_fr,  ['Nu', 'lit']).              titre(titre_na_en,  ['Nude', 'bed']).
+titre(titre_na_fr2, ['nu', 'lit']).              titre(titre_nb_en2, ['nude', 'bed']).
+titre(titre_lr_fr,  ['Paysage', 'rivière']).     titre(titre_lr_en,  ['Landscape', 'river']).
+titre(titre_lr_en2, ['River', 'landscape']).
+titre(titre_ms_fr,  ['Scène', 'marché']).        titre(titre_ms_en,  ['Market', 'scene']).
+titre(titre_sc_fr,  ['Scène', 'bataille']).      titre(titre_sc_en,  ['scene']).
+titre(titre_hw_fr,  ['Tête', 'femme']).          titre(titre_hw_en,  ['woman']).
+titre(titre_bm_fr,  ['homme']).                  titre(titre_bm_en,  ['man']).
+titre(titre_sg_fr,  ['Georges', 'dragon']).      titre(titre_sg_en,  ['George', 'dragon']).
+titre(titre_am_fr,  ['Adoration', 'mages']).     titre(titre_am_en,  ['Adoration', 'Magi']).
+titre(titre_mc_fr,  ['Mère', 'enfant']).         titre(titre_mc_en,  ['Mother', 'child']).
+titre(titre_vc_en2, ['Mother', 'child']).
+titre(titre_dv_fr,  ['Enfant', 'paysage']).      titre(titre_dv_en,  ['Virgin', 'Child', 'landscape']).
+titre(titre_dv_fr2, ['Vierge', 'Enfant']).       titre(titre_dv_en2, ['Virgin', 'Child']).
+titre(titre_ll_fr,  ['Lion']).                   titre(titre_ll_en,  ['Lion', 'lioness']).
+titre(titre_nm_fr,  ['Nature', 'fruits']).       titre(titre_sl_en,  ['life', 'fruit']).
+titre(titre_an_fr,  ['Annonciation']).           titre(titre_an_en,  ['Annunciation']).
+titre(titre_cr_fr,  ['Crucifixion']).            titre(titre_cr_en,  ['Crucifixion']).
+titre(titre_rh_fr,  ['Cavalier', 'cheval']).     titre(titre_rh_en,  ['Rider', 'horse']).
+titre(titre_fb_fr2, ['Femme', 'bain']).          titre(titre_wb_en,  ['bathing']).
+titre(titre_fe_fr,  ['Fuite', 'Égypte']).        titre(titre_fe_en,  ['Egypt']).
+titre(titre_pmp_fr, ['Peintre', 'modèle']).      titre(titre_pm_en,  ['Painter', 'model']).
+titre(titre_sa_fr,  ['Berger', 'ange']).         titre(titre_sa_en,  ['Shepherd', 'angel']).
+titre(titre_fp_fr,  ['Figure', 'paysage']).      titre(titre_fp_en,  ['Figure', 'landscape']).
+titre(titre_np_fr,  ['paysage']).                titre(titre_np_en,  ['Nude', 'landscape']).
 
 % les exemples de la spécification dont l'analyse ne porte rien d'observable : la seule promesse vérifiable est que le
 % nom n'appuie rien (il n'est plus « represente ») et que rien d'autre ne change
@@ -447,6 +567,10 @@ test(ancre,  [forall(un_mot(d2, ancre, Id, M))])  :- verifie_ancre(Id, M).
 test(retire, [forall(( member(R, [d3a, d3b, d3c, d3d]), un_mot(R, retire, Id, M) ))]) :- verifie_retire(Id, M).
 test(garde,  [forall(( member(R, [d3a, d3b, d3c, d3d]), un_mot(R, garde, Id, M) ))])  :- verifie_garde(Id, M).
 test(ancre,  [forall(( member(R, [d3a, d3b, d3c, d3d]), un_mot(R, ancre, Id, M) ))])  :- verifie_ancre(Id, M).
+test(restriction_non_vide, [forall(x2_donne_oeuvre(Id, M))]) :-
+    lire_d([portees], description, Id, F), assertions_du_mot(F, Id, M, As),
+    assertion(Id-M-oui_non(As) \== Id-M-oui_non([])),
+    ( member(A, As), portee_de(F, A, oeuvre) -> R = oui ; R = non ), assertion(Id-M-R == Id-M-oui).
 % D3-d est défini par X2 : sous « portees » (la règle en vigueur), ces noms ont la portée oeuvre
 test(premisse_x2, [forall(un_mot(d3d, retire, Id, M))]) :-
     lire_d([portees], description, Id, F), assertions_du_mot(F, Id, M, As),
@@ -469,6 +593,11 @@ test(exemples_non_observables, [forall(( specification_non_observable(Id, Mots),
 test(premisse_matieres_ancrees, [forall(( member(Id, [d4_fond_fr, d4_fond_en]), retire(d4, Id, Ms), member(M, Ms) ))]) :-
     lire_d([], notice, Id, Fn), assertions_du_mot(Fn, Id, M, As), assertion(a_represente(Fn, As)).
 :- end_tests(discours_d4_fiche).
+
+% 1.2 : un titre sans verbe garde son sujet (un test par mot)
+:- begin_tests(discours_titres, [condition(base_la(_))]).
+test(sujet_reste, [forall(( titre(Id, Mots), member(M, Mots) ))]) :- verifie_garde(Id, M).
+:- end_tests(discours_titres).
 
 % =====================================================================================================================
 % § 1 et § 3 : les invariants
@@ -572,7 +701,8 @@ test(premisse_ancres, [forall(( ancre(_, Id, Ms), member(M, Ms) ))]) :-
 % donc les garder par ses corrections
 test(premisse_corrections_d1,
      [forall(member(Id-M, [d1_accomp_fr-enfant, d1_accomp2_fr-femme, d1_benit_pp_fr-moine, d1_guerit_fr-malade,
-                           d1_ensevelit_fr-chevalier, d1_partit_fr-roi, d1_ouvrit_fr-roi, d1_couvrit_fr-soldat]))]) :-
+                           d1_ensevelit_fr-chevalier, d1_partit_fr-roi, d1_ouvrit_fr-roi, d1_couvrit_fr-soldat,
+                           d1_ecrivit_fr-moine, d1_conduisit_fr-ange]))]) :-
     once(reference_sans(Id, passe_narratif, F)), assertions_du_mot(F, Id, M, As),
     assertion(( member(A, As), memberchk(portee(A, non_ancre), F) )).
 % § 1 : ce qu'on attend retiré (hors D4) n'est pas ancré par l'ancrage restreint
@@ -589,6 +719,11 @@ test(premisse_negation_d1,
     assertions_du_mot(F0, Id, M, As),
     assertion(( member(A, As), niee(F0, A), memberchk(portee(A, represente), F0),
                 memberchk(portee(A, non_ancre), F) )).
+test(premisse_titres, [forall(( titre(Id, Ms), member(M, Ms) ))]) :-
+    once(reference_sans(Id, description, F0)), assertions_du_mot(F0, Id, M, As),
+    ( a_represente(F0, As) -> R = oui ; R = non ), assertion(Id-M-R == Id-M-oui).
+test(au_moins_vingt_titres_par_langue, [forall(member(La, [fr, en]))]) :-
+    aggregate_all(count, ( titre(Id, _), cas_disc(Id, La, _, _) ), N), assertion(N >= 20).
 test(tables_couvrent_les_deux_langues,
      [forall(( member(R, [d1, d2, d3a, d3b, d3c, d3d, d4]), member(Table, [retire, garde]),
                member(La, [fr, en]) ))]) :-
@@ -793,11 +928,11 @@ verifier_p(C) :-
 terme(en, matiere, silk).    terme(en, matiere, wool).
 terme(en, oeuvre, statue).   terme(en, oeuvre, sculpture).
 terme(en, neutre, zorblax).
-terme(en, autre, lion).      terme(en, autre, rose).
+terme(en, autre, lion).      terme(en, autre, rose).      terme(en, autre, king).
 terme(fr, matiere, soie).    terme(fr, matiere, laine).
 terme(fr, oeuvre, statue).   terme(fr, oeuvre, sculpture).
 terme(fr, neutre, zorblax).
-terme(fr, autre, lion).      terme(fr, autre, rose).
+terme(fr, autre, lion).      terme(fr, autre, rose).      terme(fr, autre, roi).
 
 % f(Langue, Liste, Compléments, Déterminant) : la liste est la racine et ses conj, les compléments des nmod de la racine
 tirer_f(f(La, Items, Comps, Det)) :-
@@ -809,7 +944,7 @@ tirer_f(f(La, Items, Comps, Det)) :-
 phrase_f(f(La, [_-M1|Reste], Comps, Det), Js) :-
     R = j(t1, M1, M1, 'NOUN', [], racine, root),
     (   Det == oui
-    ->  ( La == en -> A = a ; member(M1-G, [soie-f, laine-f, statue-f, sculpture-f, zorblax-m, lion-m, rose-f]),
+    ->  ( La == en -> A = a ; member(M1-G, [soie-f, laine-f, statue-f, sculpture-f, zorblax-m, lion-m, rose-f, roi-m]),
                              ( G == f -> A = une ; A = un ) ),
         Debut = [j(d0, A, A, 'DET', ['Definite'='Ind','PronType'='Art'], t1, det), R]
     ;   Debut = [R] ),
