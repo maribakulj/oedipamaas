@@ -131,7 +131,7 @@
 :- use_module(arbre).
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
-:- use_module(designation_relationnelle, []).
+:- use_module(designation_relationnelle, [corriger_designation_relationnelle/2]).
 :- use_module(empreinte_code, []).
 :- use_module(coordination_classes, []).
 
@@ -753,7 +753,7 @@ compiler_avec_voisins(N, L, C) :-
     fidelite:corriger_complements(Cs4, Cs5),
     % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5) : la dernière étape d'ensemble, APRÈS
     % toutes les corrections (coordination et FCR ne voient pas la branche), comme compiler_tout.pl
-    designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs),
+    corriger_designation_relationnelle(Cs5, Cs),
     renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, coordination, FCR) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
