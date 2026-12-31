@@ -146,7 +146,7 @@
                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
 
-    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8 ;
+    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 ;
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
     l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
     complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
@@ -1251,9 +1251,10 @@ corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
     corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen, _).
 
 % corriger_statut_de_definition(..., -Origine) : d'où vient un examen impossible, pour que compiler_definitions.pl distingue l'examen impossible
-% « inconnu » (v0.7.1 : il arrête la commande sans l'option de la coordination) de celui que la v0.8 (M5) déclare, qui ne l'arrête pas.
-%   levee_par_compiler    compiler/3 a levé une exception ou a échoué (inconnu) ;
-%   absorbee_par_compiler compiler/3 a rendu la requête invalide avec exception(E) ou echec (M5) ;
+% qui arrête la commande sans l'option de la coordination (v0.7.1) de celui qui ne l'arrête pas.
+%   levee_par_compiler    compiler/3 a levé une exception ou a échoué : arrêt sans l'option ;
+%   absorbee_par_compiler compiler/3 a rendu la requête invalide avec exception(E) ou echec (M5) : une exception absorbée (Examen =
+%                         requete_en_erreur(E)) arrête comme une exception levée (v0.8.1), un echec absorbé (requete_en_echec) n'arrête rien ;
 %   aucune                l'examen n'est pas impossible.
 corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen, Origine) :-
     memberchk(St0, [compilee, partielle]), !,

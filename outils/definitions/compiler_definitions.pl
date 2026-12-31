@@ -9,8 +9,9 @@
                                                définition : non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
     et les comptes par type et par statut sur la sortie d'erreur. Sans --coordination-classes, un examen impossible « inconnu » de FCR (compiler/3 lève
-    ou échoue) arrête la commande en erreur avant toute écriture (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1). L'examen impossible que la v0.8 (M5)
-    déclare (requête invalide avec exception(E) ou echec) n'arrête rien : il est compté et imprimé.
+    ou échoue, ou rend la requête invalide avec exception(E) : v0.8.1) imprime les lignes et arrête la commande en erreur avant toute écriture
+    (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1). L'examen impossible connu de la v0.8 (M5), une requête invalide avec echec, n'arrête rien : il est
+    compté et imprimé.
     --coordination-classes : l'option de la coordination des classes (socle/coordination_classes.pl), désactivée par défaut ;
     l'empreinte porte alors le paramètre coordination_classes. Tout autre argument est une erreur.
     NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
@@ -83,13 +84,13 @@ statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen, Origine)) :-
     fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen, Origine).
 
 % refuser_les_examens_impossibles_sans_option(+Statuts) : sans --coordination-classes, aucun examen impossible « inconnu » n'est attendu (SPEC v0.7.1 ;
-% v0.8, M5 : celui d'une requête invalide avec exception(E) ou echec est connu et n'arrête rien) : s'il en survient
-% au moins un, les lignes sont imprimées et la commande s'arrête en erreur AVANT d'ouvrir definitions_index.pl : ni index ni empreinte ne sont écrits (pas de
+% celui d'une requête invalide avec echec (M5) est connu et n'arrête rien ; une exception absorbée dans compiler_/7 est traitée comme une exception
+% levée, v0.8.1) : s'il en survient au moins un, les lignes sont imprimées et la commande s'arrête en erreur AVANT d'ouvrir definitions_index.pl : ni index ni empreinte ne sont écrits (pas de
 % base dégradée en silence). Avec l'option, ils sont le défaut documenté (43C7123 fr) : comptés, imprimés, index écrit (comptes_fcr/1).
 refuser_les_examens_impossibles_sans_option(Statuts) :-
     (   coordination_classes:coordination_classes_active
     ->  true
-    ;   aggregate_all(count, member(l(_, _, _, _, _, _, _, levee_par_compiler), Statuts), NI),
+    ;   aggregate_all(count, ( member(l(_, _, _, _, _, _, Examen, Origine), Statuts), arrete_sans_option(Origine, Examen) ), NI),
         (   NI =:= 0
         ->  true
         ;   comptes_des_examens_impossibles(Statuts),
@@ -97,6 +98,10 @@ refuser_les_examens_impossibles_sans_option(Statuts) :-
                         context(main/0, 'sans --coordination-classes, aucun examen impossible n''est connu : definitions_index.pl n''est pas ecrit')))
         )
     ).
+
+% arrete_sans_option(+Origine, +Examen) : l'examen impossible qui arrête la commande sans --coordination-classes
+arrete_sans_option(levee_par_compiler, _).
+arrete_sans_option(absorbee_par_compiler, requete_en_erreur(_)).
 
 % raisons_a_ecrire(+Raisons, -Ecrites) : SPEC v0.7.1 (déterminisme) : les variables libres d'une raison (le contexte d'une exception) sont nommées à
 % l'écriture, sur une copie ; leur nom _NNNN viendrait de l'adresse du terme. Une raison sans variable s'écrit à l'identique.
