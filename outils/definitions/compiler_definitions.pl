@@ -4,8 +4,8 @@
     Écrit BASE/definitions_index.pl :
       definition(N, Langue, Def)               definitions:definition/3
       statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : quand la requête compilee perd un
-                                               mot, la définition reçoit la raison ; compilee devient partielle, une partielle le reste) ; une notation
-                                               sans définition : non_prise_en_charge
+                                               mot, ou ne peut pas être examinée (compiler/3 lève ou échoue), la définition reçoit la raison ; compilee devient
+                                               partielle, une partielle le reste) ; une notation sans définition : non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
     et les comptes par type et par statut sur la sortie d'erreur.
     --coordination-classes : l'option de la coordination des classes (socle/coordination_classes.pl), désactivée par défaut ;
@@ -77,8 +77,11 @@ statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen)) :-
     fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen).
 
 % les définitions que FCR fait passer de compilee à partielle, les définitions déjà partielles qui reçoivent la raison, et ce qu'il a examiné des
-% compilee et des partielle (examinee, hors_champ, requete_non_compilee). Les lignes dont compiler/3 a levé une exception (requete_en_erreur) sont
-% inchangées, comptées à part et imprimées une à une (comptes_des_requetes_en_erreur/1) ; rien n'est imprimé de plus quand il n'y en a aucune.
+% compilee et des partielle (examinee, hors_champ, requete_non_compilee). Les définitions dont l'examen est impossible (compiler/3 a levé une exception :
+% requete_en_erreur ; ou échoué : requete_en_echec) ne sont pas dans cet examen : elles sont comptées à part et imprimées une à une
+% (comptes_des_examens_impossibles/1) ; rien n'est imprimé de plus quand il n'y en a aucune. Celles qui étaient compilee sont aussi dans le premier compte
+% (elles passent à partielle, avec detecteur_en_erreur(fcr, E) ou detecteur_en_echec(fcr)), avec la part renforcée de L2 ; la liste à part ne recompte pas
+% les passages : elle dit le statut avant et après de chaque définition.
 % F-28, L2 : la transition dit aussi leur part renforcée (les notes renforcee(_) d'avant restent dans les raisons : FCR n'en retire aucune).
 comptes_fcr(Statuts) :-
     findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
@@ -86,18 +89,22 @@ comptes_fcr(Statuts) :-
     aggregate_all(count, member(renforcee(_), Perdues), NRenf),
     (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
     aggregate_all(count, ( member(l(_, _, _, partielle, Rs1, partielle, _), Statuts), memberchk(complement_non_represente(_), Rs1) ), NA),
-    findall(St0-E, ( member(l(_, _, _, _, _, St0, E), Statuts), E \== non_demande, E \= requete_en_erreur(_) ), Es0), msort(Es0, Es), clumped(Es, Cl),
+    findall(St0-E, ( member(l(_, _, _, _, _, St0, E), Statuts), E \== non_demande, E \= requete_en_erreur(_), E \== requete_en_echec ), Es0), msort(Es0, Es), clumped(Es, Cl),
     format(user_error, "FCR : ~d definitions compilee passent a partielle, dont ~d renforcees avant (part renforcee : ~1f %) ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NRenf, PartRenf, NA, Cl]),
-    comptes_des_requetes_en_erreur(Statuts).
+    comptes_des_examens_impossibles(Statuts).
 
-comptes_des_requetes_en_erreur(Statuts) :-
-    findall(e(N, L, St0, E), member(l(N, L, _, _, _, St0, requete_en_erreur(E)), Statuts), Erreurs),
-    (   Erreurs == [] -> true
-    ;   length(Erreurs, NE),
-        format(user_error, "FCR : ~d definitions dont la requete a leve une erreur (requete_en_erreur) : inchangees, non examinees~n", [NE]),
-        forall(member(e(N, L, St0, E), Erreurs),
-               format(user_error, "FCR : requete_en_erreur ~q ~q (statut ~w) : ~q~n", [N, L, St0, E]))
-    ).
+comptes_des_examens_impossibles(Statuts) :-
+    findall(e(N, L, St0, St, E), member(l(N, L, _, St, _, St0, requete_en_erreur(E)), Statuts), Erreurs),
+    findall(e(N, L, St0, St, echec), member(l(N, L, _, St, _, St0, requete_en_echec), Statuts), Echecs),
+    compter_les_examens_impossibles(requete_en_erreur, Erreurs),
+    compter_les_examens_impossibles(requete_en_echec, Echecs).
+
+compter_les_examens_impossibles(_, []) :- !.
+compter_les_examens_impossibles(Examen, Lignes) :-
+    length(Lignes, NL),
+    format(user_error, "FCR : ~d definitions non examinees (~w), chacune recoit la raison du detecteur :~n", [NL, Examen]),
+    forall(member(e(N, L, St0, St, E), Lignes),
+           format(user_error, "FCR : ~w ~q ~q (statut ~w -> ~w) : ~q~n", [Examen, N, L, St0, St, E])).
 
 :- dynamic compte/3, sans_definition/3.
 compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).

@@ -872,7 +872,7 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.6 du 31/12)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (et v0.7 pour D5). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
@@ -895,10 +895,14 @@ suffisante. Quand `compiler/3` ne rend pas la requête `compilee`, la définitio
 voisinage) ne sont pas connues à cette étape : une définition peut recevoir la raison alors que sa ligne de requête, rendue partielle par l'une d'elles,
 porte un autre reste.
 
-Quand `compiler/3` lève une exception, la définition est rendue inchangée, sans examen, avec `Examen = requete_en_erreur(E)` ; `compiler_definitions.pl`
-compte ces définitions à part et les imprime une à une, avec l'exception. Une note `renforcee(R)` hors registre n'est pas dans ce cas : elle est relancée
-(`renforcement:relancer_si_hors_registre/1`, R3 bis) et arrête la commande, comme dans `compiler_tout.pl`. Cas connu : avec l'option de la coordination des
-classes, `compiler/3` lève `coordination_mal_formee` sur `43C7123` fr (défaut de la règle, non corrigé : `docs/mesures/COORDINATION_DE_CLASSE_2612.md`).
+Quand `compiler/3` lève une exception E ou échoue, l'examen est impossible et la définition n'est pas tenue pour vérifiée (v0.7 ; retrait pur) : une
+définition `compilee` devient `partielle` avec la raison `detecteur_en_erreur(fcr, E)` (échec : `detecteur_en_echec(fcr)`), ses notes `recuperee(_)`
+retirées ; une définition `partielle` reçoit la raison à la fin. `Examen = requete_en_erreur(E)` (échec : `requete_en_echec`) ;
+`compiler_definitions.pl` compte ces définitions à part et les imprime une à une. Laisser la définition inchangée garderait un `compilee` que FCR n'a
+pas pu vérifier. Une note `renforcee(R)` hors registre n'est pas dans ce cas : elle est relancée (`renforcement:relancer_si_hors_registre/1`, R3 bis) et
+arrête la commande, comme dans `compiler_tout.pl`. Le cas où `compiler/3` réussit sans rendre la requête `compilee` ne change pas
+(`requete_non_compilee`, rien n'est ajouté). Cas connu : avec l'option de la coordination des classes, `compiler/3` lève `coordination_mal_formee` sur
+`43C7123` fr (défaut de la règle, non corrigé : `docs/mesures/COORDINATION_DE_CLASSE_2612.md`).
 
 Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 

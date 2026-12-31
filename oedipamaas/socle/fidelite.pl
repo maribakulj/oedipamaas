@@ -1239,17 +1239,25 @@ avec_raisons_fcr(Rn, partielle, Rs, partielle, Rs1) :- append(Rs, Rn, Rs1).
 %   hors_champ(Motif)            gabarit (D2), individu ou recit (biographie) : inchangée ;
 %   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée ;
 %   requete_en_erreur(E)         compiler/3 a levé l'exception E (ex. : coordination_mal_formee, avec l'option de la coordination des classes) :
-%                                inchangée. Comme compiler_tout.pl (R3 bis), une note renforcee(R) hors registre est d'abord relancée
-%                                (renforcement:relancer_si_hors_registre/1) : elle arrête la commande. compiler_definitions.pl compte et imprime ce cas.
+%                                l'examen est impossible, la définition n'est pas tenue pour vérifiée : raison detecteur_en_erreur(fcr, E) ;
+%   requete_en_echec             compiler/3 a échoué : de même, raison detecteur_en_echec(fcr).
+% Dans ces deux derniers cas (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7), comme pour tout détecteur en erreur ou en échec (avec_raisons_fcr/5) : une compilee
+% devient partielle (les notes recuperee(_) sont retirées), une partielle reçoit la raison à la fin. compiler_definitions.pl les compte et les imprime à
+% part. Une exception que renforcement:relancer_si_hors_registre/1 relance (R3 bis : une note renforcee(R) hors registre) est relancée : elle arrête la
+% commande.
 corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
     memberchk(St0, [compilee, partielle]), !,
-    catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)), E,
-          ( renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) )),     % R3 bis : hors registre = arrêt ; sinon, l'examen le dit
-    (   nonvar(Erreur)
-    ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception), St = St0, Rs = Rs0
-    ;   Sq == compilee
-    ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
-        corriger_complements([compilation(N, L, T, S, Ne, St0, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
-    ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)), E,
+              ( renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) ))   % R3 bis : hors registre = arrêt
+    ->  (   nonvar(Erreur)
+        ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception),
+            avec_raisons_fcr([detecteur_en_erreur(fcr, Exception)], St0, Rs0, St, Rs)
+        ;   Sq == compilee
+        ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+            corriger_complements([compilation(N, L, T, S, Ne, St0, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
+        ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+        )
+    ;   Examen = requete_en_echec,
+        avec_raisons_fcr([detecteur_en_echec(fcr)], St0, Rs0, St, Rs)
     ).
 corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).
