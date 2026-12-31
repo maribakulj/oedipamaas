@@ -64,7 +64,7 @@ contexte_image(P1s, Ctx) :-
 descendants_de(M-P, D0, D) :-
     ( D0 == t -> empty_assoc(E0) ; E0 = D0 ),
     prefixes(M, As),
-    foldl([A, X0, X]>>( A == M -> X = X0 ; ( get_assoc(A, X0, Q), Q >= P -> X = X0 ; put_assoc(A, X0, P, X) ) ),
+    foldl({M, P}/[A, X0, X]>>( A == M -> X = X0 ; ( get_assoc(A, X0, Q), Q >= P -> X = X0 ; put_assoc(A, X0, P, X) ) ),
           As, E0, D).
 
 numerote([], _, _, _, _, Vus, Vus, []).

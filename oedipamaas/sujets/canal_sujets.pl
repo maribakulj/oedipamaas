@@ -54,7 +54,7 @@ traiter_lot(Entree, Sortie, Table) :-
     valider_manifeste(MD, Es),
     (   Es == [] -> true ; throw(error(manifeste_non_conforme(Es), context(traiter_lot/3, _))) ),
     atom_concat(Sortie, '.manifeste.json', FM),
-    ecrire_fichier_atomique(FM, [O]>>( ecrire_json(O, Manifeste), nl(O) )).
+    ecrire_fichier_atomique(FM, {Manifeste}/[O]>>( ecrire_json(O, Manifeste), nl(O) )).
 
 % la sortie est écrite sous SORTIE.partiel, renommée à la fin normale, supprimée sur échec ou erreur (D16 : ecrire_fichier_atomique/2)
 ecrire_sortie(Sortie, Docs, Versions, c(ND, NSD, NDecl, Statuts)) :-

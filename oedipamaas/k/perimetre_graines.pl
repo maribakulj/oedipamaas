@@ -89,6 +89,6 @@ cloture_wordnet(Depart, Aretes, Selection) :-
 cloture_([], Vus, _, Vus).
 cloture_([C|Reste], Vus, Parents, Sel) :-
     (   get_assoc(C, Parents, Ps) -> true ; Ps = [] ),
-    exclude([P]>>memberchk(P, Vus), Ps, Nouveaux0), sort(Nouveaux0, Nouveaux),
+    exclude({Vus}/[P]>>memberchk(P, Vus), Ps, Nouveaux0), sort(Nouveaux0, Nouveaux),
     append(Vus, Nouveaux, Vus1), append(Reste, Nouveaux, Reste1),
     cloture_(Reste1, Vus1, Parents, Sel).
