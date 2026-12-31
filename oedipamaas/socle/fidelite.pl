@@ -21,6 +21,8 @@
                                      role(_, lieu|instrument, _) (relation_generalisee(Prep, Role) ; C21 derrière l'interrupteur interrupteur_detecteur(c21, _))
       C24        corriger_lot3/2     (dans le même prédicat, après C20 et C21, sur les seules lignes de type gabarit) la parenthèse non classée dont les mots ne sont pas lus :
                                      parenthese_non_lue(C), la garde de requetes_iconclass:parentheses_non_lues/3 étendue au gabarit
+      FCR        corriger_complements/2 (sur l'ensemble, après le lot 3 ; § FCR ci-dessous) un mot du libellé qui n'est pas représenté :
+                                     complement_non_represente(Mots)
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
     se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
@@ -144,8 +146,16 @@
                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
 
+    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.4 ;
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
+    l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
+    complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
+    corriger_statut_de_definition/7, D5). Détecteur seul : ni Q_s, ni Q_n, ni type, ni famille ne changent. Une ligne compilee
+    devient partielle ; une ligne déjà partielle reçoit aussi la raison, à la fin, sans autre effet ; toute autre ligne est rendue
+    telle quelle (I1, I5). Hors champ : gabarit (D2), individu et recit (biographie facultative).
+
     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
-    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9 et C15 à C19 ajoutent aussi leur raison
+    ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées (C8, C9, C15 à C19 et FCR ajoutent aussi leur raison
     à une partielle, sans changer son statut).
 
     LOT 1 DE RÉCUPÉRATION CONSTRUCTIVE (chantier A ; SPEC_LOT1.md, D-R0-éq) : une garde dont le critère écrit montre qu'elle ne signale
@@ -171,7 +181,8 @@
                       corriger_lot3/2, raisons_lot3/4, relation_generalisee_lieu/4, relation_generalisee_instrument/4,
                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
                       detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
-                      parenthese_gabarit_non_lue/4 ]).
+                      parenthese_gabarit_non_lue/4,
+                      corriger_complements/2, raisons_fcr/5, corriger_statut_de_definition/7 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -186,6 +197,7 @@
 :- use_module(libelles_iconclass, []).
 :- use_module(arbre, []).
 :- use_module(interpretation, []).          % lieu_case/1, instrument_case/1 (lot 3 : C20, C21)
+:- use_module(bilan_mots, []).              % FCR : le bilan des mots du libellé
 
 % --- les mots -------------------------------------------------------------------------------------------------------------
 
@@ -1182,3 +1194,54 @@ atome_sans_preposition(N, L, Role, Ps, Cause) :-
     ->  member(E-X, Ps), \+ preposition_source(Ts, Role, E, X, _, _), Cause = introuvable
     ;   member(_-_, Ps), Cause = sans_lecture
     ).
+
+% --- FCR : un mot du libellé non représenté interdit compilee (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) ------------------
+
+% raisons_fcr(+Type, +N, +L, +F, -Raisons) : [complement_non_represente(Mots)] quand des mots de la lecture de la partie 1 ne sont ni dispensés par leur
+% fonction ni représentés par la suffisante F (bilan_mots:reste_non_represente/5) ; [] sinon
+raisons_fcr(Type, N, L, F, Rs) :-
+    (   requetes_iconclass:lecture_corrigee(N, L, Ph) -> true
+    ;   throw(error(existence_error(lecture, N-L), context(fidelite:raisons_fcr/5, 'une ligne compilee doit avoir sa lecture')))
+    ),
+    atomes_de_la_formule(F, As),
+    bilan_mots:reste_non_represente(L, Type, Ph, As, Mots),
+    ( Mots == [] -> Rs = [] ; Rs = [complement_non_represente(Mots)] ).
+
+% corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 (la suffisante est alors finale), ligne par
+% ligne, dans le champ. Une compilee dont le reste n'est pas vide devient partielle (les notes recuperee(_) en sont retirées, comme aux lots 2 et 3) ;
+% une partielle reçoit la raison à la fin, pour information, sans autre changement ; les autres statuts sont rendus tels quels. Un détecteur en erreur
+% ou en échec est une raison comme une autre (detecteur_en_erreur(fcr, E), detecteur_en_echec(fcr)) : jamais un silence.
+corriger_complements(Cs0, Cs) :-
+    must_be(list, Cs0),
+    maplist(ligne_fcr, Cs0, Cs).
+ligne_fcr(compilation(N, L, T, S, Ne, St0, Rs, Fa), compilation(N, L, T, S, Ne, St, Rs1, Fa)) :-
+    memberchk(St0, [compilee, partielle]),
+    S = requete(_, F), \+ bilan_mots:type_hors_champ(T, _), !,
+    detecter_lot2(fcr, raisons_fcr(T), N, L, F, Rn),                          % (l'enveloppe commune des lots : erreur ou échec nommés)
+    avec_raisons_fcr(Rn, St0, Rs, St, Rs1).
+ligne_fcr(C, C).
+
+avec_raisons_fcr([], St, Rs, St, Rs) :- !.
+avec_raisons_fcr(Rn, compilee, Rs, partielle, Rs1) :- !, append(Rs, Rn, Rs0), sans_recuperation(Rs0, Rs1).
+avec_raisons_fcr(Rn, partielle, Rs, partielle, Rs1) :- append(Rs, Rn, Rs1).
+
+% corriger_statut_de_definition(+N, +L, +Statut0, +Raisons0, -Statut, -Raisons, -Examen) : D5 (lecture b), la définition de definitions_index (lu par
+% projection.pl) reçoit la raison selon son propre bilan, à la compilation de la définition : le bilan se fait sur la suffisante de la requête de
+% requetes_iconclass:compiler/3 (sans les corrections d'ensemble, que la chaîne ne connaît pas encore à cette étape), quand cette requête est compilee.
+% Une définition compilee devient partielle ; une définition déjà partielle reçoit la raison à la fin, pour information. Quand compiler/3 ne rend pas la
+% requête compilee, rien n'est ajouté : la définition porte des mots que cette requête perd (« sovereign »), et la raison ne serait pas vraie d'elle. Une
+% ligne de requête rendue partielle par une correction d'ensemble (C14, lots 2 et 3, voisinage) est compilee pour compiler/3 : sa définition est examinée
+% sur la suffisante d'avant ces corrections. Examen dit ce qui a été fait, rien ne se tait :
+%   non_demande                  la définition n'est ni compilee ni partielle ;
+%   examinee                     le bilan a été fait sur la suffisante de la requête compilee ;
+%   hors_champ(Motif)            gabarit (D2), individu ou recit (biographie) : inchangée ;
+%   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée.
+corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
+    memberchk(St0, [compilee, partielle]), !,
+    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)),
+    (   Sq == compilee
+    ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+        corriger_complements([compilation(N, L, T, S, Ne, St0, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
+    ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+    ).
+corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).
