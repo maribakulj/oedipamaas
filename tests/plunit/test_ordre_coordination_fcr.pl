@@ -11,9 +11,14 @@
             par la coordination ;
         S2  le compte « FCR : N lignes compilee passent à partielle … dont K renforcées avant » de compiler_tout.pl se fait entre la liste
             juste avant FCR (après la coordination) et la liste après FCR ;
-        S3  si requetes_iconclass:compiler/3 lève une exception pendant fidelite:corriger_statut_de_definition/7 (D5) : une exception que
-            renforcement:relancer_si_hors_registre/1 relance est relancée ; toute autre rend la définition inchangée (statut et raisons) avec
-            Examen = requete_en_erreur(E), et la compilation des définitions ne s'arrête pas.
+        S3  SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7 (31/12, SHA-256 55044c97925cd5747945cd8932d007444bde2e6a2e109be3dc50a325eab544a5 ;
+            /home/user/donnees/etudes/fidelite_complements_3012/) : D5, quand requetes_iconclass:compiler/3 ne peut pas rendre la requête
+            pendant fidelite:corriger_statut_de_definition/7. Une exception que renforcement:relancer_si_hors_registre/1 relance est
+            relancée. Toute autre exception E, ou un échec, est un examen impossible : une définition compilee devient partielle avec la
+            raison detecteur_en_erreur(fcr, E) (échec : detecteur_en_echec(fcr)), ses notes recuperee(_) retirées ; une définition partielle
+            reçoit la raison à la fin ; Examen = requete_en_erreur(E) (échec : requete_en_echec), imprimé par compiler_definitions.pl. Rien
+            ne gagne compilee ; la compilation des définitions ne s'arrête pas. Cas distinct : compiler/3 réussit sans rendre la requête
+            compilee, rien n'est ajouté (requete_non_compilee).
     Les attendus viennent de cette spécification, jamais des sorties du code testé. Le code n'est lu que pour ses noms, ses signatures et le
     format des lignes qu'il écrit.
 
@@ -28,7 +33,7 @@
     Les notations factices disent leur profil : z.S.C.F.K (lignes de requête) : S = c (compilee), p (partielle), n (non_prise_en_charge) ;
     C = a (pas de coordination), r (renforce), q (rend partielle, suffisante inchangée), b (renforce et rend partielle) ; F = f (FCR trouve un
     reste), g (aucun reste), h (FCR pose une note hors registre, pour le contrôle R3) ; K : un numéro. d.S.M.K (définitions) : S = c, p, n ; M = garde, reste, partielle (requête partielle), erreur
-    (compiler/3 lève une exception ordinaire), hors_registre (compiler/3 lève l'exception que R3 bis relance).
+    (compiler/3 lève une exception ordinaire), echec (compiler/3 échoue), hors_registre (compiler/3 lève l'exception que R3 bis relance).
 
     GÉNÉRATEURS. Graine fixée 20261231 et graine variable OEDIPAMAAS_GRAINE (défaut : l'horloge), écrite sur la sortie d'erreur.  */
 :- encoding(utf8).
@@ -139,6 +144,7 @@ doublure_compiler(N, L, C) :-
     ;   existence_error(profil, N)
     ).
 
+requete_de_definition(echec, _, _, _) :- !, fail.
 requete_de_definition(erreur, _, _, _) :- !, throw(error(type_error(integer, a), context(essai/0, erreur_ordinaire))).
 requete_de_definition(hors_registre, _, _, _) :- !, throw(error(renforcement(regle_hors_registre(r_essai)), _)).
 requete_de_definition(M, N, L, compilation(N, L, classe, requete(N, F), requete(N, F), St, Rs, classe-union)) :-
@@ -442,14 +448,14 @@ test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
 :- end_tests(comptes_fcr).
 
 % ================================================================================================================================
-% S3 : D5, une exception de compiler/3
+% S3 : D5, une requête que compiler/3 ne peut pas rendre (v0.7)
 % ================================================================================================================================
 
-% compiler/3 lève E, quelle que soit la ligne
-avec_exception(E, But) :-
+% compiler/3 lève E (Issue = leve(E)) ou échoue (Issue = echoue), quelle que soit la ligne
+avec_issue(Issue, But) :-
     setup_call_cleanup(
-        ( nb_setval(ocf_exception, E),
-          wrap_predicate(requetes_iconclass:compiler(_, _, _), ocf_exc, _, ( nb_getval(ocf_exception, X), throw(X) )) ),
+        ( nb_setval(ocf_issue, Issue),
+          wrap_predicate(requetes_iconclass:compiler(_, _, _), ocf_exc, _, ( nb_getval(ocf_issue, leve(X)) -> throw(X) ; fail )) ),
         once(But),
         unwrap_predicate(requetes_iconclass:compiler/3, ocf_exc)).
 
@@ -460,22 +466,44 @@ a_relancer(E) :- nonvar(E), E = error(renforcement(regle_hors_registre(_)), _).
 meme_exception(E, E2) :- E = error(F, _), !, nonvar(E2), E2 = error(F2, _), F2 =@= F.
 meme_exception(E, E2) :- E2 =@= E.
 
-% verifier_d5(+St0, +Rs0, +E) : le comportement attendu pour l'exception E
-verifier_d5(St0, Rs0, E) :-
-    avec_exception(E,
+% le statut et les raisons attendus d'un examen impossible (v0.7) : Raison est la raison du détecteur
+apres_examen_impossible(compilee, Rs0, Raison, partielle, Rs) :- exclude([R]>>(R = recuperee(_)), Rs0, Rs1), append(Rs1, [Raison], Rs).
+apres_examen_impossible(partielle, Rs0, Raison, partielle, Rs) :- append(Rs0, [Raison], Rs).
+
+examiner(St0, Rs0, Issue, R) :-
+    avec_issue(Issue,
         catch(( fidelite:corriger_statut_de_definition('d.c.x.1', en, St0, Rs0, St, Rs, Examen)
               -> R = rendu(St, Rs, Examen) ; R = echec ),
-              X, R = leve(X))),
+              X, R = leve(X))).
+
+% verifier_d5(+St0, +Rs0, +E) : le comportement attendu quand compiler/3 lève E
+verifier_d5(St0, Rs0, E) :-
+    examiner(St0, Rs0, leve(E), R),
     (   a_relancer(E)
-    ->  assertion(( R = leve(X2), meme_exception(E, X2) ))
-    ;   assertion(( R = rendu(St1, Rs1, requete_en_erreur(E1)), St1 == St0, Rs1 == Rs0, meme_exception(E, E1) ))
+    ->  assertion(( R = leve(X), meme_exception(E, X) ))
+    ;   assertion(( R = rendu(St, Rs, Examen), Examen = requete_en_erreur(E1), meme_exception(E, E1),
+                    apres_examen_impossible(St0, Rs0, detecteur_en_erreur(fcr, E1), StA, RsA), St == StA, Rs =@= RsA ))
     ).
+
+% verifier_d5_echec(+St0, +Rs0) : le comportement attendu quand compiler/3 échoue
+verifier_d5_echec(St0, Rs0) :-
+    examiner(St0, Rs0, echoue, R),
+    apres_examen_impossible(St0, Rs0, detecteur_en_echec(fcr), StA, RsA),
+    assertion(R == rendu(StA, RsA, requete_en_echec)).
 
 :- begin_tests(d5_exception).
 
-test(exception_ordinaire_definition_inchangee,
-     [forall(member(St0-Rs0, [compilee-[], partielle-[adjectif_perdu(a), x]]))]) :-
+test(exception_ordinaire_definition_partielle_avec_la_raison,
+     [forall(member(St0-Rs0, [compilee-[], compilee-[x, renforcee(coordination_de_classe)], partielle-[adjectif_perdu(a), x]]))]) :-
     verifier_d5(St0, Rs0, error(type_error(integer, a), context(essai/0, _))).
+% limite : les notes recuperee(_) d'une définition compilee qui devient partielle sont retirées, les autres raisons restent dans l'ordre
+test(les_notes_de_recuperation_sont_retirees,
+     [forall(member(Rs0, [[recuperee(l11_verbe_seul)], [a, recuperee(l11_verbe_seul), b, recuperee(autre)]]))]) :-
+    verifier_d5(compilee, Rs0, boum),
+    verifier_d5_echec(compilee, Rs0).
+test(echec_de_compiler,
+     [forall(member(St0-Rs0, [compilee-[], partielle-[adjectif_perdu(a), x]]))]) :-
+    verifier_d5_echec(St0, Rs0).
 test(regle_hors_registre_est_relancee, [forall(member(St0, [compilee, partielle]))]) :-
     verifier_d5(St0, [x], error(renforcement(regle_hors_registre(r_essai)), _)).
 % limite : les voisines de l'exception relancée ne le sont pas
@@ -488,38 +516,52 @@ test(les_autres_exceptions_ne_sont_pas_relancees,
                          boum, "boum", 42 ]))]) :-
     verifier_d5(compilee, [], E).
 % témoin : une définition ni compilee ni partielle n'est pas examinée (compiler/3 n'est pas demandé)
-test(statut_non_examine, [forall(member(St0, [non_prise_en_charge, invalide]))]) :-
-    avec_exception(boum, fidelite:corriger_statut_de_definition('d.n.x.1', en, St0, [y], St, Rs, Examen)),
-    assertion(St-Rs-Examen == St0-[y]-non_demande).
-% témoin : sans exception, l'examen n'est pas « requete_en_erreur »
-test(sans_exception_examen_ordinaire, [setup(installer_les_doublures), cleanup(retirer_les_doublures)]) :-
-    fidelite:corriger_statut_de_definition('d.c.partielle.1', en, compilee, [], St, Rs, Examen), !,
-    assertion(St-Rs-Examen == compilee-[]-requete_non_compilee(partielle)).
+test(statut_non_examine,
+     [forall((member(St0, [non_prise_en_charge, invalide]), member(Issue, [leve(boum), echoue])))]) :-
+    examiner(St0, [y], Issue, R), assertion(R == rendu(St0, [y], non_demande)).
+% témoin, cas distinct : compiler/3 réussit sans rendre la requête compilee, rien n'est ajouté
+test(requete_non_compilee_rien_n_est_ajoute,
+     [forall(member(St0-Rs0, [compilee-[], partielle-[x]])), setup(installer_les_doublures), cleanup(retirer_les_doublures)]) :-
+    fidelite:corriger_statut_de_definition('d.c.partielle.1', en, St0, Rs0, St, Rs, Examen), !,
+    assertion(St-Rs-Examen == St0-Rs0-requete_non_compilee(partielle)).
 
 test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
     format(user_error, "graine (D5) : ~w~n", [G]),
     set_random(seed(G)),
     forall(between(1, 200, _),
-           ( exception_au_hasard(2, E), random_member(St0, [compilee, partielle]), random_member(Rs0, [[], [a], [a, b(c)]]),
-             verifier_d5(St0, Rs0, E) )).
+           ( random_member(St0, [compilee, partielle]),
+             random_member(Rs0, [[], [a], [a, b(c)], [recuperee(l11_verbe_seul)], [a, recuperee(r), b]]),
+             ( random_between(1, 8, 1) -> verifier_d5_echec(St0, Rs0) ; exception_au_hasard(2, E), verifier_d5(St0, Rs0, E) ) )).
 
-% compiler_definitions.pl ne s'arrête pas : toutes les lignes sont écrites, celles dont la requête lève une exception sont inchangées
+% compiler_definitions.pl ne s'arrête pas : toutes les lignes sont écrites ; celles dont la requête ne peut pas être rendue portent la raison,
+% aucune ne gagne compilee, et la sortie d'erreur les nomme
 test(la_compilation_des_definitions_continue) :-
     L = ['d.c.erreur.1'-en, 'd.c.reste.2'-en, 'd.p.erreur.3'-en, 'd.c.garde.4'-en, 'd.p.reste.5'-en, 'd.c.partielle.6'-en,
-         'd.n.erreur.7'-en, 'd.c.erreur.8'-en],
-    compiler_definitions(L, r(Code, Err, Statuts)), exiger_code(Code, Err),
-    f_union(F), Raison = complement_non_represente([vu(F)]),
-    msort(Statuts, Obtenus),
-    msort([ 'd.c.erreur.1'-en-compilee-[], 'd.c.reste.2'-en-partielle-[Raison], 'd.p.erreur.3'-en-partielle-[adjectif_perdu(vieux)],
-            'd.c.garde.4'-en-compilee-[], 'd.p.reste.5'-en-partielle-[adjectif_perdu(vieux), Raison], 'd.c.partielle.6'-en-compilee-[],
-            'd.n.erreur.7'-en-non_prise_en_charge-[pas_de_lecture], 'd.c.erreur.8'-en-compilee-[] ], Attendus),
-    assertion(Obtenus == Attendus).
+         'd.n.erreur.7'-en, 'd.c.erreur.8'-en, 'd.c.echec.9'-en, 'd.p.echec.10'-en, 'd.n.echec.11'-en],
+    compiler_definitions(L, r(Code, Err, Statuts0)), exiger_code(Code, Err),
+    f_union(F), Reste = complement_non_represente([vu(F)]),
+    Erreur = detecteur_en_erreur(fcr, type_error(integer, a)), Echec = detecteur_en_echec(fcr),
+    maplist(normaliser, Statuts0, Statuts1), msort(Statuts1, Obtenus),
+    msort([ 'd.c.erreur.1'-en-partielle-[Erreur], 'd.c.reste.2'-en-partielle-[Reste],
+            'd.p.erreur.3'-en-partielle-[adjectif_perdu(vieux), Erreur], 'd.c.garde.4'-en-compilee-[],
+            'd.p.reste.5'-en-partielle-[adjectif_perdu(vieux), Reste], 'd.c.partielle.6'-en-compilee-[],
+            'd.n.erreur.7'-en-non_prise_en_charge-[pas_de_lecture], 'd.c.erreur.8'-en-partielle-[Erreur],
+            'd.c.echec.9'-en-partielle-[Echec], 'd.p.echec.10'-en-partielle-[adjectif_perdu(vieux), Echec],
+            'd.n.echec.11'-en-non_prise_en_charge-[pas_de_lecture] ], Attendus),
+    assertion(Obtenus == Attendus),
+    assertion(sub_string(Err, _, _, _, "requete_en_erreur")),
+    assertion(sub_string(Err, _, _, _, "requete_en_echec")).
 test(la_regle_hors_registre_arrete_la_compilation_des_definitions) :-
     L = ['d.c.garde.1'-en, 'd.c.hors_registre.2'-en],
     avec_dossier(D, ( fausse_base(D, L), lancer(D, 'outils/definitions/compiler_definitions.pl', [D], Code, Err) )),
     assertion(Code \== 0), assertion(sub_string(Err, _, _, _, "regle_hors_registre")).
 
 :- end_tests(d5_exception).
+
+% le contexte d'une erreur écrite dans l'index n'est pas fixé : on ne garde que le terme formel
+normaliser(N-L-St-Rs0, N-L-St-Rs) :- maplist(normaliser_raison, Rs0, Rs).
+normaliser_raison(detecteur_en_erreur(fcr, error(F, _)), detecteur_en_erreur(fcr, F)) :- !.
+normaliser_raison(R, R).
 
 exception_au_hasard(P, E) :-
     random_member(Forme, [atome, entier, chaine, erreur, erreur, hors_registre, hors_registre, renforcement, compose]),
