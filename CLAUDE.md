@@ -43,8 +43,9 @@ vérifiables. Pas de LLM à l'exécution. Tout le travail (docs, commits, PR) es
 - **L'oracle, les références et les critères d'acceptation ne se modifient jamais d'après les sorties du moteur.** On ne
   désactive aucun test. On garde les mesures défavorables et anciennes. Pas de repli silencieux.
 - **Périmètre symbolique** (SYM-31 du registre) : les expérimentations neuro-symboliques, l'entraînement de réseaux de
-  neurones et les représentations sémantiques apprises relèvent du projet Neuroedipamaas. On ne les introduit pas ici sans
-  décision explicite de la propriétaire. Stanza et UDPipe restent autorisés dans leur rôle défini.
+  neurones et le développement de représentations sémantiques apprises relèvent du projet Neuroedipamaas. On ne les
+  introduit pas ici sans décision explicite de la propriétaire. Les analyseurs déjà prévus, notamment Stanza et UDPipe,
+  restent autorisés dans leur rôle défini. Le moteur ne dépend d'aucune API générative distante.
 - **Les décisions de la propriétaire ne sont prises par aucun agent.** On les formule, avec leurs options.
 - **Aucune information personnelle de la propriétaire** dans une requête extérieure. Aucun identifiant de modèle dans
   les fichiers du dépôt, hormis le frontmatter des agents et le journal des délégations.

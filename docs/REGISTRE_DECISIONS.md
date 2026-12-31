@@ -1616,8 +1616,11 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
 - *Glose de l'orchestrateur :* SEL-20 (SEL.Q2) reprend sa portée du 20/12 : méthodes neuronales en comparaison, hors ligne,
   jamais dépendances du moteur ni références de vérité. Les instructions ne nomment pas les méthodes statistiques sans
   apprentissage neuronal ni représentation apprise (fréquences, par exemple) : elles restent régies par SEL-20 et SEN-24.
+- *Glose de l'orchestrateur, D20 (`DECISIONS.md`, 25/11) :* elle admettait de petits modèles neuronaux locaux pour la
+  syntaxe, le sens des mots et la paraphrase. Les analyseurs prévus demeurent. Lecture prudente : un modèle de sens ou de
+  paraphrase relève de Neuroedipamaas, sauf décision explicite. D20 est donc remplacée en partie.
 - *Glose de l'orchestrateur :* les autres paragraphes des instructions ont été comparés au registre. Ils le confirment, sans
-  autre contradiction. Produire des annotations utilisables pour entraîner un modèle (objectif du 15/12) reste possible ;
+  autre contradiction que D20 et NEU-31. Produire des annotations utilisables pour entraîner un modèle (objectif du 15/12) reste possible ;
   l'entraînement lui-même relève de l'autre projet.
 
 ### Compatibilité avec les décisions antérieures
@@ -1629,6 +1632,7 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
 | SEL-20 (SEL.Q2) : méthodes neuronales « en évaluation hors ligne, […] sans en faire des dépendances du moteur ni des références de vérité » | **maintenue** : élargie par NEU-31, puis rétablie dans sa portée par SYM-31 |
 | SEN-24 : « approches symboliques de désambiguïsation lexicale » | **maintenue** (SYM-31) |
 | HL-23, ORI-24, SEL-25, PRI-26 : hors ligne, sans LLM à l'exécution | **maintenues** et confirmées par SYM-31 |
+| D20 (25/11) : petits modèles neuronaux locaux au moteur | **remplacée en partie** par SYM-31 : les analyseurs syntaxiques demeurent, pas les modèles de sens ni de paraphrase |
 | BUT-23 : proposition de définitions écrites par un modèle de langage retirée | **maintenue** |
 | OBJ-20, PERF-20 : pas de compétition contre des modèles neuronaux ; pas de dépendance à des GPU | **maintenues** |
 | PRI-25 (ordre), PRI-26 (priorités) | **remplacées** par PRI-31 pour les priorités ; leurs principes demeurent, dont le refus des pertes de rappel injustifiées |
@@ -1679,7 +1683,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | type de l'œuvre : contenu ou non | PER-31 : deux périmètres distincts à étudier, conventions fixées avant les prochaines mesures | 31/12 |
 | ancrage déictique (« ce personnage ») | PER-31 : expérimentation sous option désactivée | 31/12 |
 | un seul membre et le code du groupe (fils de Noé) ; partition de `Tetes` | REL-31 : non, proposition conditionnelle distincte au plus ; option (a), mot à mot | 31/12 |
-| neuro-symbolique, entraînement de réseaux de neurones, représentations apprises (dont B4 du bilan du 16/12) | SYM-31 : hors d'Oedipamaas, dans le projet Neuroedipamaas, sauf décision explicite ; Stanza et UDPipe restent autorisés dans leur rôle (remplace NEU-31) | 31/12 |
+| neuro-symbolique, entraînement de réseaux de neurones, représentations apprises | SYM-31 : hors d'Oedipamaas, dans le projet Neuroedipamaas, sauf décision explicite ; Stanza et UDPipe restent autorisés dans leur rôle (remplace NEU-31) | 31/12 |
 
 ### 2. Choix techniques réversibles (orchestrateur)
 
