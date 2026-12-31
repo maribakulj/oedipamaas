@@ -24,13 +24,18 @@
     différentes. Un seul symbole par orbite est essayé (des automorphismes vérifiés). Au-delà de feuilles_max/1 marquages essayés, une
     erreur (resource_error), jamais une forme non canonique.
 
-    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16) : le constructeur relationnelle/4 et ses
-    atomes sont gardés, et ces atomes suivent les règles ci-dessus (le mot d'une relation reste écrit ; les membres du « ou » des
-    marques sont gardés, leur nombre dépend de la langue). Dans r(Nombre, Tete, Tetes, Ks), le nombre de la notation est gardé ; la
-    tête, les lemmes de son synset et les clés de la notation sont des emplacements de mots, avec la même partition d'égalité : la
-    tête est le mot de l'atome type, les deux listes sont comparées comme ensembles, comme nom/2 (Ks est donc le même emplacement
-    que le nom de notation qui porte les mêmes clés). L'ordre des atomes d'une branche est fixé par la grammaire (requetes.pl) : il
-    n'est pas trié.
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 16, 16.1 et 17.3) : le constructeur relationnelle/4
+    et ses atomes sont gardés, et ces atomes suivent les règles ci-dessus (le mot d'une relation reste écrit ; les membres du « ou »
+    des marques sont gardés, leur nombre dépend de la langue). Dans r(Nombre, Tete, Tetes, Ks), le nombre de la notation est gardé ;
+    la partition d'égalité des emplacements porte sur toute la requête, branche comprise :
+      - Tete est un emplacement de mot (c'est le mot de l'atome type) ;
+      - chaque élément de Tetes est un emplacement de mot, au même titre que Tete et que le mot de type/2, propriete/2, evenement/2
+        et genre/1 : le même mot reçoit le même mot abstrait partout. Tetes est un ensemble : ni l'ordre ni les répétitions de ses
+        éléments ne changent la signature, le nombre d'éléments distincts la change. Il s'écrit comme la liste de ses mots abstraits,
+        par indices croissants (w2 avant w10) ;
+      - Ks est un seul emplacement de nom, comparé comme ensemble, comme nom/2 : le même que le nom de notation qui porte les mêmes
+        clés, jamais celui d'un élément de Tetes, même de graphie identique.
+    L'ordre des atomes d'une branche est fixé par la grammaire (requetes.pl) : il n'est pas trié.
 */
 :- module(signature_famille, [ signature/3, empreinte_signature/2, signature_valide/1 ]).
 :- encoding(utf8).
@@ -84,8 +89,8 @@ signature_valide(Sig) :-
 % l'inverse de abstraite/2, les indices des mots servant de mots ; un atome de requête inconnu échoue
 concrete(et(Fs0), et(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
 concrete(ou(Fs0), ou(Fs)) :- !, is_list(Fs0), maplist(concrete, Fs0, Fs).
-concrete(relationnelle(P, r(Nb, Tete, Tetes, Ks), X, Fs0), relationnelle(v(P), r(Nb, Tete, [Tetes], [Ks]), v(X), Fs)) :- !,
-    is_list(Fs0), maplist(concrete, Fs0, Fs).
+concrete(relationnelle(P, r(Nb, Tete, Tetes, Ks), X, Fs0), relationnelle(v(P), r(Nb, Tete, Tetes, [Ks]), v(X), Fs)) :- !,
+    is_list(Fs0), maplist(concrete, Fs0, Fs).                  % Tetes non liste ou mal formé : refusé par bien_formee/2
 concrete(type(X, W), type(v(X), W)).
 concrete(nom(X, W), nom(v(X), [W])).
 concrete(propriete(X, W), propriete(v(X), W)).
@@ -99,11 +104,12 @@ concrete(nombre(X, N), nombre(v(X), N)).
 
 % --- L'abstraction des mots --------------------------------------------------------------------------------------------------
 
-% un emplacement de mots devient le symbole m(Contenu) : le mot, ou l'ensemble des variantes d'un nom
+% un emplacement de mots devient le symbole m(Contenu) : le mot, ou l'ensemble des variantes d'un nom. Tetes devient l'ensemble
+% ens(Symboles), un symbole par mot distinct : partout, ses éléments sont traités sans ordre
 abstraite(et(Fs0), et(Fs)) :- !, maplist(abstraite, Fs0, Fs).
 abstraite(ou(Fs0), ou(Fs)) :- !, maplist(abstraite, Fs0, Fs).
-abstraite(relationnelle(P, r(Nb, Tete, Tetes0, Ks0), X, Fs0), relationnelle(P, r(Nb, m(Tete), m(Tetes), m(Ks)), X, Fs)) :- !,
-    sort(Tetes0, Tetes), sort(Ks0, Ks), maplist(abstraite, Fs0, Fs).
+abstraite(relationnelle(P, r(Nb, Tete, Tetes0, Ks0), X, Fs0), relationnelle(P, r(Nb, m(Tete), ens(Ms), m(Ks)), X, Fs)) :- !,
+    sort(Tetes0, Tetes), maplist(emplacement_de_mot, Tetes, Ms), sort(Ks0, Ks), maplist(abstraite, Fs0, Fs).
 abstraite(type(X, W), type(X, m(W))) :- !.
 abstraite(nom(X, Ks0), nom(X, m(Ks))) :- !, sort(Ks0, Ks).
 abstraite(propriete(X, W), propriete(X, m(W))) :- !.
@@ -115,6 +121,7 @@ abstraite(meme(X, Y), meme(X, Y)) :- !.
 abstraite(distincts(X, Y), distincts(X, Y)) :- !.
 abstraite(nombre(X, N), nombre(X, N)) :- !.
 abstraite(G, _) :- domain_error(atome_de_requete, G).
+emplacement_de_mot(W, m(W)).
 
 connecteur(T, C, Fs) :- ( T = et(Fs) -> C = et ; T = ou(Fs) -> C = ou ).
 % la branche relationnelle n'est pas un connecteur : ses atomes sont parcourus, dans leur ordre
@@ -219,9 +226,10 @@ appliquer(Sigma, T, S) :-
     ).
 normal(T, N) :-
     (   connecteur(T, C, Fs) -> maplist(normal, Fs, Ns0), msort(Ns0, Ns), N =.. [C, Ns]
-    ;   branche(T, P, R, X, Fs) -> maplist(normal, Fs, Ns), branche(N, P, R, X, Ns)
+    ;   branche(T, P, R, X, Fs) -> normal_en_tete(R, R1), maplist(normal, Fs, Ns), branche(N, P, R1, X, Ns)
     ;   N = T
     ).
+normal_en_tete(r(Nb, Tete, ens(Ms0), Ks), r(Nb, Tete, ens(Ms), Ks)) :- msort(Ms0, Ms).
 
 individualiser(Vs, Col, V, Col1) :-
     findall(U-C1, ( member(U, Vs), get_assoc(U, Col, C), ( U == V -> C1 is 2 * C ; C1 is 2 * C + 1 ) ), Ps),
@@ -245,8 +253,8 @@ occurrences(T, Col, Chemin, Occs, Fin) :-
         foldl(occurrences_du_membre(Col, [K|Chemin]), Fs, Occs, Fin)
     ;   branche(T, _, R, _, Fs)              % les variables de la branche sont celles de ses atomes ; R porte des emplacements de mots
     ->  forme(T, Col, K),
-        R =.. [_|Args],
-        findall(V-o(Chemin, K, I), ( nth1(I, Args, V), symbole(V) ), Ici),
+        R =.. [_|Args],                      % les éléments de Tetes ont tous la même position : l'ensemble n'a pas d'ordre
+        findall(V-o(Chemin, K, I), ( nth1(I, Args, A), symbole_d_en_tete(A, V) ), Ici),
         append(Ici, Occs1, Occs),
         foldl(occurrences_du_membre(Col, [K|Chemin]), Fs, Occs1, Fin)
     ;   T =.. [_|Args],
@@ -256,17 +264,21 @@ occurrences(T, Col, Chemin, Occs, Fin) :-
     ).
 
 occurrences_du_membre(Col, Chemin, F, Occs, Fin) :- occurrences(F, Col, Chemin, Occs, Fin).
+symbole_d_en_tete(ens(Ms), V) :- !, member(V, Ms).
+symbole_d_en_tete(V, V) :- symbole(V).
 
 % la forme d'un nœud sous un marquage : les symboles remplacés par leur couleur, les membres des connecteurs triés
 forme(T, Col, F) :-
     (   connecteur(T, C, Fs) -> maplist({Col}/[X, Y]>>forme_(X, Col, Y), Fs, Gs0), msort(Gs0, Gs), F =.. [C, Gs]
     ;   branche(T, P, R, X, Fs)
     ->  argument(P, Col, P1), argument(X, Col, X1), maplist({Col}/[A, B]>>forme_(A, Col, B), Fs, Gs),
-        R =.. [Nr|As], maplist({Col}/[A, B]>>argument(A, Col, B), As, Bs), R1 =.. [Nr|Bs], branche(F, P1, R1, X1, Gs)
+        R =.. [Nr|As], maplist(forme_d_en_tete(Col), As, Bs), R1 =.. [Nr|Bs], branche(F, P1, R1, X1, Gs)
     ;   T =.. [N|Args], maplist({Col}/[X, Y]>>argument(X, Col, Y), Args, Bs), F =.. [N|Bs]
     ).
 forme_(T, Col, F) :- forme(T, Col, F).
 argument(X, Col, Y) :- ( symbole(X) -> get_assoc(X, Col, C), Y = c(C) ; Y = X ).
+forme_d_en_tete(Col, ens(Ms), ens(Cs)) :- !, maplist(forme_d_en_tete(Col), Ms, Cs0), msort(Cs0, Cs).
+forme_d_en_tete(Col, A, B) :- argument(A, Col, B).
 
 % la forme sans mots abstraits ni variables (tous les symboles d'une même couleur ; les mots de relation restent) : la clé de tri première
 squelette(T, S) :-
@@ -276,15 +288,19 @@ squelette(T, S) :-
     ).
 
 % l'arbre dont les membres sont rangés par (squelette, forme marquée) ; sous un marquage discret, deux membres de même clé sont
-% identiques à l'ordre près de leurs propres membres
+% identiques à l'ordre près de leurs propres membres. Les éléments de Tetes sont rangés par couleur : les mots non encore nommés
+% sont donc nommés dans cet ordre, qui ne dépend pas de leur graphie
 ordonner(T, Col, O) :-
     (   connecteur(T, C, Fs)
     ->  findall(k(S, F)-M, ( member(M, Fs), squelette(M, S), forme(M, Col, F) ), KMs), keysort(KMs, Tries),
         pairs_values(Tries, Ms0), maplist({Col}/[M, P]>>ordonner(M, Col, P), Ms0, Ms), O =.. [C, Ms]
     ;   branche(T, P, R, X, Fs)
-    ->  maplist({Col}/[M, N]>>ordonner(M, Col, N), Fs, Ms), branche(O, P, R, X, Ms)
+    ->  ordonner_en_tete(R, Col, R1), maplist({Col}/[M, N]>>ordonner(M, Col, N), Fs, Ms), branche(O, P, R1, X, Ms)
     ;   O = T
     ).
+ordonner_en_tete(r(Nb, Tete, ens(Ms0), Ks), Col, r(Nb, Tete, ens(Ms), Ks)) :-
+    map_list_to_pairs(couleur(Col), Ms0, Ps0), keysort(Ps0, Ps), pairs_values(Ps, Ms).
+couleur(Col, S, C) :- get_assoc(S, Col, C).
 
 % v1, v2… pour les variables et w1, w2… pour les mots, par première apparition
 renommer(T, R) :- renommer(T, R, [], _).
@@ -294,6 +310,10 @@ renommer(S, A, M0, M) :- symbole(S), !,
         aggregate_all(count, ( member(S0-_, M0), compound_name_arity(S0, F, 1) ), L), I is L + 1,
         atom_concat(P, I, A), M = [S-A|M0]
     ).
+% Tetes s'écrit comme la liste de ses mots abstraits, par indices croissants (l'ordre des nombres, non celui des atomes)
+renommer(ens(Ms), Ws, M0, M) :- !,
+    renommer(Ms, Ws0, M0, M),
+    map_list_to_pairs(indice_de_mot, Ws0, Ps0), keysort(Ps0, Ps), pairs_values(Ps, Ws).
 renommer(T, R, M0, M) :-
     (   is_list(T) -> foldl([X, Y, A, B]>>renommer(X, Y, A, B), T, R, M0, M)
     ;   compound(T) -> T =.. [F|As], foldl([X, Y, A, B]>>renommer(X, Y, A, B), As, Bs, M0, M), R =.. [F|Bs]
@@ -302,3 +322,4 @@ renommer(T, R, M0, M) :-
 
 prefixe(v, v).
 prefixe(m, w).
+indice_de_mot(W, I) :- atom_concat(w, N, W), atom_number(N, I), !.
