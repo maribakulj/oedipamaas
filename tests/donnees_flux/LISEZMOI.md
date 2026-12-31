@@ -380,6 +380,9 @@ récapitulatifs sont identiques.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr_v08.json`).
 
+**FCR v0.8.1** (après revue : classes de membres sous M1, référent du gouverneur sous M2, arrêt sur exception absorbée sous M5) : les références ne
+changent pas, l'index des requêtes de la base de la CI étant le même à l'octet (`a1a78dba…`). L'arbre de la onzième étape reste celui de la v0.8.
+
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
 (l'empreinte SHA-256 des sources du noyau, dont `oedipamaas.pl` : elle change avec tout changement de ce fichier). Tout le reste (codes,

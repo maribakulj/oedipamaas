@@ -3,7 +3,9 @@
 Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, sections v0.7, v0.7.1 et v0.8 (sha256 `1ab9f75943dce711…`). Code : main `d0c569ab` + M1, M2, M4,
 M5, M6 ; M3 est une limite écrite (`docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 13.2).
 
-## Résultat
+Les sections qui suivent, jusqu'à « v0.8.1 », sont la mesure de la **v0.8** et ne sont pas modifiées. La version livrée est la v0.8.1, mesurée en fin de document.
+
+## Résultat (v0.8)
 
 - I1 (retrait pur contre main) : **0 écart** dans les deux lectures (Stanza, UDPipe), pour l'index des requêtes (avec et sans registre) et pour celui des
   définitions. Aucune ligne ne gagne `compilee`.
@@ -233,3 +235,78 @@ Les échecs de `test_fcr_spec` viennent de la v0.8, les tests n'ont pas été mo
    les bases mesurées. M5 s'applique aussi aux types hors champ de FCR (texte littéral de la spécification).
 5. **M2 porte aussi sur la relation**, au-delà de la proposition de la revue v0.3 § 4.3 (la spécification le demande) : 23 lignes et 1 `compilee` de
    plus avec Stanza qu'un resserrement limité aux rôles et identités.
+
+## v0.8.1 (après la revue ciblée) : mesure de la version livrée
+
+Spécification : section v0.8.1 (sha256 `13a6cffe93b64182…`), qui tranche les points ci-dessus. Revue ciblée de la v0.8 :
+`/mnt/project-files/revues_3112/fcr_v08/REVUE_FCR_v08.md`, aucun bloquant. Code : `c9d996f4`.
+
+- **M1 (option c)** : sous une tête dispensée (fonction ou fréquence), seuls les membres d'une classe que le principe dispense héritent. **Aucune
+  ligne ne change** : dans les bases, les seuls membres non pleins hors des classes fermées sont les 46 « / » de « et/ou » (Stanza), tous entre deux
+  `CCONJ`, et aucune tête de fréquence n'a de membre.
+- **M2 (option b)** : un gouverneur sans variable a pour référent l'atome unique (`nom` ou type composé) qui le représente.
+- **M5 (option c)** : sans `--coordination-classes`, une exception absorbée arrête `compiler_definitions.pl` ; un `echec` absorbé ne l'arrête pas.
+  Aucune ligne `exception(` dans les bases : aucun effet sur les index.
+
+Bases : Stanza, copie de `base_ref_3112t` (« avant » : ses index) ; UDPipe, chaîne entière refaite depuis `base_ref_2712b` (« avant » : les index
+`index_avant/udpipe/` de l'archive v8, construits sur `d0c569ab`). Toutes les chaînes passent `--controle`.
+
+### I1 contre main
+
+**0 écart** dans les six index, avec le comparateur de l'implémenteur (`i1_suite.pl`) et avec celui de l'auditeur (`i1_audit.pl`, qui ne dépend pas de
+l'ordre des lignes). Aucune ligne ne gagne `compilee`.
+
+| Index | Lignes changées | `compilee` → `partielle` (raison) | mots ajoutés à la raison existante | raison ajoutée à une `partielle` |
+|---|---|---|---|---|
+| Stanza, requêtes (avec et sans registre) | 552 | 1 (M2) | 410 | 141 |
+| Stanza, définitions | 322 | 1 (M2) + 303 (M5) | 0 | 18 (M5) |
+| UDPipe, requêtes (avec et sans registre) | 568 | 2 (M2) | 433 | 133 |
+| UDPipe, définitions | 632 | 3 (M2) + 583 (M5) | 0 | 1 (M2) + 45 (M5) |
+
+### Comptes `compilee`
+
+| Variante | main | v0.8 | v0.8.1 | en, v0.8.1 | fr, v0.8.1 |
+|---|---|---|---|---|---|
+| Stanza, requêtes | 10555 | 10553 | 10554 | 5405 | 5149 |
+| Stanza, requêtes sans registre | 10632 | 10630 | 10631 | 5440 | 5191 |
+| Stanza, définitions | 63058 | 62753 | 62754 | 31463 | 31291 |
+| UDPipe, requêtes | 9703 | 9701 | 9701 | 5059 | 4642 |
+| UDPipe, requêtes sans registre | 9779 | 9777 | 9777 | 5094 | 4683 |
+| UDPipe, définitions | 60323 | 59737 | 59737 | 29498 | 30239 |
+
+### Ce qui change par rapport à la v0.8
+
+Seuls des mots sont retirés des raisons, tous par M2 (option b) ; aucun n'est ajouté.
+
+| Index | Lignes | Mots retirés |
+|---|---|---|
+| Stanza, requêtes (avec et sans registre) | 23 | « of » 21, « in » 1, « as » 1 |
+| Stanza, définitions | 1 | « of » (`11H(JOHN OF GOD)` en) |
+| UDPipe, requêtes (avec et sans registre) | 26 | « de » 8, « of » 8, « en tant que » 4, « en » 2, « comme », « devant », « with », « à » 1 chacun |
+| UDPipe, définitions | 0 | |
+
+**`11H(JOHN OF GOD)` en** : `compilee` avec Stanza, dans les requêtes (avec et sans registre) et les définitions, comme sur main. Avec UDPipe, la
+définition est `compilee` et la requête est `partielle` pour `divergence_des_langues`, une autre raison, inchangée.
+
+### Références du flux
+
+Inchangées : l'index des requêtes de la base de la CI est le même à l'octet que sous la v0.8 (`a1a78dba…`) ; les définitions gardent 22 raisons de M5.
+
+### Tests
+
+| Ce qui a été joué | Résultat |
+|---|---|
+| Tests indépendants v0.8.1 (`test_fcr_v08`, commit `0287130f`, graine 20261231, base Stanza), sur une copie de la branche, non modifiés | 51 (+140) réussis |
+| `test_fcr_spec` (version `6e082019` du testeur, graine 20261231), Stanza et UDPipe, sur les mêmes copies | 200 (+722) réussis dans chaque lecture |
+| Job `chaine-complete-sur-extraits` | 88 réussis, 0 échec |
+| Job `tests` (`python -m pytest -q`) | 2327 réussis, 217 sautés, 1 échec : `test_defauts_ressource`, le même que sur main (registre du conteneur à 139 entrées, 157 attendues) |
+
+Les tests de la branche de code (`tests/plunit/test_fcr_spec.pl`) sont encore ceux de main : les versions à jour sont sur la branche du testeur et
+doivent être intégrées avec le code.
+
+### Limites de la v0.8.1
+
+Écrites au § 13.2 de `COMPILATION_CORRECTIONS_CONSERVATRICES.md` : le « de » partitif lu comme `case` est nommé à tort (73C74221 et 71T35 fr,
+UDPipe) ; une relation que la suffisante met sur le sujet du verbe gouverneur laisse la préposition nommée ; une `resource_error` absorbée par
+`detecter_lot2/6` ou `necessaire_separee` reste hors de ce lot. Avec `--coordination-classes`, une `resource_error` absorbée dans `compiler_/7` donne
+`detecteur_en_erreur` sans être relancée.
