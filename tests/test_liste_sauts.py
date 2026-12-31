@@ -3,7 +3,9 @@
 PASSE1 et PASSE2 sont des lignes REPRISES TELLES QUELLES des journaux de la répétition locale du job de nuit (passe 1 : tous les
 fichiers ; passe 2 : ceux rejoués avec OEDIPAMAAS_CI_BASE)."""
 import importlib.util
+import os
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -166,3 +168,40 @@ test(retire, [condition(fail)]) :- true.
     assert elements(journal, "essai.pl") == ["noms:message", "noms:retire", "vue"]
     assert raison(journal, "essai.pl", "vue") == "condition dit(vue) fausse : test_essai (vue) : SAUTÉ (ressource absente)"
     assert raison(journal, "essai.pl", "noms:message") == "SAUTÉ : dans le corps"
+
+
+# les annonces de tests/plunit/aide_r.pl : la clé d'un prérequis (lecteur, commande) n'est pas un groupe
+PREREQUIS_D0B = r"""\
+  tests/test_plunit.py:64: SautPlunit: test_d0b_genres.pl : test_d0b_genres : prérequis lecteur : SAUTÉ ([OEDIPAMAAS_BASE absente (dossier de la base compilée)] ; OEDIPAMAAS_CI_CHAINE=1 absente)
+  tests/test_plunit.py:64: SautPlunit: test_d0b_genres.pl : test_d0b_genres : prérequis commande : SAUTÉ ([OEDIPAMAAS_BASE absente (dossier de la base compilée)] ; OEDIPAMAAS_CI_CHAINE=1 absente)
+  tests/test_plunit.py:64: SautPlunit: test_d0b_genres.pl : PLUNIT-SAUT unit(d0b_a3_lecteur) : condition lecteur_ou_saut fausse
+  tests/test_plunit.py:64: SautPlunit: test_d0b_genres.pl : PLUNIT-SAUT unit(d0b_a1_a2) : condition commande_ou_saut fausse
+"""
+
+
+def test_un_prerequis_absent_n_est_pas_un_groupe():
+    assert elements(PREREQUIS_D0B, "test_d0b_genres.pl") == ["d0b_a1_a2", "d0b_a3_lecteur"]
+    for groupe, cle in (("d0b_a3_lecteur", "lecteur"), ("d0b_a1_a2", "commande")):
+        r = raison(PREREQUIS_D0B, "test_d0b_genres.pl", groupe)
+        assert r.startswith(f"condition {cle}_ou_saut fausse ; annonce du fichier : ")
+        assert f"test_d0b_genres : prérequis {cle} : SAUTÉ ([OEDIPAMAAS_BASE absente" in r
+
+
+@pytest.mark.skipif(shutil.which("swipl") is None, reason="swipl absent")
+@pytest.mark.parametrize("predicat, cle", [("chaine_ou_saut", "lecteur"), ("commande_ou_saut", "commande")])
+def test_le_message_reel_de_aide_r_est_lu_comme_une_annonce_de_fichier(tmp_path, predicat, cle):
+    """Lie le format écrit (tests/plunit/aide_r.pl) au format lu. chaine_ou_saut : aucun prérequis ; commande_ou_saut : prérequis
+    réunis en apparence, mais une base sans requetes_index.pl (son propre message)."""
+    from test_plunit import sauts_annonces
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("OEDIPAMAAS_BASE", "OEDIPAMAAS_UDPIPE", "OEDIPAMAAS_MODELES", "OEDIPAMAAS_CI_CHAINE")}
+    if predicat == "commande_ou_saut":
+        env.update(OEDIPAMAAS_BASE=str(tmp_path), OEDIPAMAAS_UDPIPE=shutil.which("swipl"), OEDIPAMAAS_MODELES=str(tmp_path))
+    aide = (Path(__file__).resolve().parent / "plunit" / "aide_r.pl").as_posix()
+    r = subprocess.run(["swipl", "-g", f"use_module('{aide}')", "-g", f"\\+ aide_r:{predicat}('test_d0b_genres', {cle})", "-t", "halt"],
+                       capture_output=True, encoding="utf-8", cwd=tmp_path, env={**env, "LANG": "C.UTF-8"})
+    assert r.returncode == 0 and "Warning" not in r.stderr, r.stderr
+    annonces = [a for saut in sauts_annonces(r.stderr) for a in liste_sauts.analyser(saut)]
+    assert [(genre, element) for genre, element, _ in annonces] == [("generale", "")], r.stderr
+    assert annonces[0][2].startswith(f"test_d0b_genres : prérequis {cle} : SAUTÉ (")
+

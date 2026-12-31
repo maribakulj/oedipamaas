@@ -37,11 +37,13 @@ manque('OEDIPAMAAS_BASE absente (dossier de la base compilée)') :- \+ base(_).
 manque('OEDIPAMAAS_UDPIPE absent ou non exécutable') :- \+ ( getenv('OEDIPAMAAS_UDPIPE', U), U \== '', access_file(U, execute) ).
 manque('OEDIPAMAAS_MODELES absent') :- \+ ( getenv('OEDIPAMAAS_MODELES', M), exists_directory(M) ).
 
+% Le second argument est la clé d'un prérequis (lecteur, commande), pas un groupe plunit : le message le dit, et ne l'écrit pas entre
+% parenthèses, forme que outils/ci/liste_sauts.py lit comme « fichier (groupe) : SAUTÉ ».
 chaine_ou_saut(Nom, Groupe) :-
     prerequis_manquants(Ms),
     (   Ms == [] -> true
     ;   chaine_voulue -> true
-    ;   format(user_error, "~w (~w) : SAUTÉ (~w ; OEDIPAMAAS_CI_CHAINE=1 absente)~n", [Nom, Groupe, Ms]), fail
+    ;   format(user_error, "~w : prérequis ~w : SAUTÉ (~w ; OEDIPAMAAS_CI_CHAINE=1 absente)~n", [Nom, Groupe, Ms]), fail
     ).
 
 % commande_ou_saut(+Nom, +Groupe) : comme chaine_ou_saut/2, et la base porte la chaîne complète (requetes_index.pl), sans laquelle la commande ne tourne pas
@@ -50,7 +52,7 @@ commande_ou_saut(Nom, Groupe) :-
     (   prerequis_manquants([]) -> true ; chaine_voulue ),      % les prérequis manquants avec CI_CHAINE=1 : la commande échouera, bruyamment
     (   ( prerequis_manquants([]), base(B), directory_file_path(B, 'requetes_index.pl', F), \+ exists_file(F) )
     ->  (   chaine_voulue -> true
-        ;   format(user_error, "~w (~w) : SAUTÉ (la base ~w ne porte pas requetes_index.pl : la commande ne peut pas tourner ; OEDIPAMAAS_CI_CHAINE=1 absente)~n", [Nom, Groupe, B]), fail )
+        ;   format(user_error, "~w : prérequis ~w : SAUTÉ (la base ~w ne porte pas requetes_index.pl : la commande ne peut pas tourner ; OEDIPAMAAS_CI_CHAINE=1 absente)~n", [Nom, Groupe, B]), fail )
     ;   true ).
 
 % base_pour_commande(-B) : la base de OEDIPAMAAS_BASE, qui doit porter la chaîne complète (requetes_index.pl) pour que la COMMANDE tourne ; sinon une
