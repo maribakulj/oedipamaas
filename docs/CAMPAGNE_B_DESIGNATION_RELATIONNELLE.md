@@ -233,7 +233,7 @@ conditions, et elles l'emportent sur les §§ 1 à 6 en cas de contradiction.
   une entité qui a une relation par une marque de P-2 vers une autre entité. La branche ne vaut pas pour une tête e qui
   est elle-même le complément, par une marque de P-2, d'une autre entité (« the wife of Noah's son » : « son » n'est pas
   la figure codée).
-- **P-7, somme de groupes et partitif.** Décision provisoire du coordinateur, modifiable par Marcel : un membre seul ne
+- **P-7, somme de groupes et partitif** (confirmé le 31/12 pour le membre seul : § 17). Décision du coordinateur : un membre seul ne
   désigne pas le groupe (D-R5), et une coordination de possesseurs (« the sons of Noah and Lot », « the sons of Noah and
   of Lot ») ou un partitif (« two of Noah's sons ») ne désigne pas non plus la notation. Ces cas restent des pertes
   déclarées, présentées comme une politique de codage en attente de la décision de la propriétaire, et non comme des
@@ -430,7 +430,7 @@ Le renommage d'un contrôle d'invariance, qui remplace les mots en gardant la pa
 `relationnelle/4`. Un renommage qui s'arrête à la branche rompt le partage de `Ks` avec l'en-tête, et un tel contrôle
 ne prouve rien sur une requête à branche.
 
-**Limite ouverte (27/12).** L'écriture commitée ne fait pas partager aux éléments de `Tetes` le mot abstrait d'un
+**Limite ouverte (27/12 ; tranchée le 31/12 : § 17.3).** L'écriture commitée ne fait pas partager aux éléments de `Tetes` le mot abstrait d'un
 même mot hors de la branche : le code lit `Tetes` comme un seul ensemble, comme les clés d'un `nom/2`. Avec `Tete = fils`
 et `Tetes = [son]`, `type(p,son)` et `type(p,homme)` au dehors donnent ainsi la même signature. Avec `Tete = son`, elles
 diffèrent, car le mot du dehors partage alors le mot abstrait de la tête. En sens inverse, `Tetes` partage le mot abstrait
@@ -447,4 +447,41 @@ refuse toute entrée `famille_justifiee(Sig, LQ)` dont la chaîne `Sig` contient
 est l'erreur `domain_error(famille_sans_branche, E)`, où `E` est l'entrée entière. Il est levé après le contrôle de
 forme et avant celui de `signature_valide/1`. Comme toute erreur de la politique, il n'est jamais ignoré : la politique
 entière est refusée, et rien ne se certifie par elle. Une politique sans aucune entrée à branche se comporte exactement
-comme avant. Cette garde se lève par décision, en même temps que le choix entre (a) et (b).
+comme avant. Cette garde se lève par décision, en même temps que le choix entre (a) et (b) (remplacé par le § 17.4 : la garde reste).
+
+## 17. Décisions de la propriétaire du 31/12 et leurs suites
+
+**17.1 Membre seul.** La mention d'un individu n'établit pas la présence de son groupe : nommer Noé n'établit pas ses
+fils. La présence d'un seul fils ne l'établit pas non plus. Le choix du § 9 (P-7) n'est donc plus provisoire pour le membre
+seul et le partitif. L'appartenance partielle pourra alimenter des propositions **distinctes et conditionnelles** : c'est un
+lot séparé, hors de cette PR.
+
+**17.2 Somme de groupes.** La décision ne parle pas de « the sons of Noah and Lot ». L'exclusion de la coordination
+reste donc une abstention technique de l'orchestrateur (rattachement ambigu du second nom), et une perte déclarée.
+
+**17.3 `Tetes` mot à mot (option (a) du § 16.1, décidée).** Cette section remplace la « limite ouverte » du § 16.1.
+Dans l'en-tête `r(Nombre, Tete, Tetes, Ks)` :
+
+- **chaque élément** de `Tetes` est un emplacement de mot, au même titre que `Tete`, que le mot de `type/2`, de
+  `propriete/2`, de `evenement/2` et de `genre/1`. Le même mot reçoit le même mot abstrait partout, dans la branche et au
+  dehors ;
+- `Tetes` reste un ensemble : ni l'ordre ni les répétitions de ses éléments ne changent la signature. Son nombre
+  d'éléments distincts, lui, la change ;
+- `Tetes` s'écrit comme la **liste** de ses mots abstraits (`[w1]`, `[w1,w3]`), dans l'ordre de la forme canonique ;
+- `Ks` reste un seul emplacement, comparé comme ensemble, comme les variantes de `nom/2`. Il n'est égal qu'à un autre
+  emplacement de nom de mêmes variantes, jamais à un élément de `Tetes`, même de graphie identique. La seconde facette du
+  § 16.1 disparaît donc ;
+- une forme écrite où `Tetes` n'est pas une liste, ou n'est pas dans l'ordre canonique, n'est pas une signature valide.
+
+Exemples. Avec `Tete = fils` et `Tetes = [son]`, `type(p,son)` et `type(p,homme)` au dehors donnent deux signatures
+différentes. Une requête où `Tete` est dans `Tetes` et une requête où elle n'y est pas ont des signatures différentes.
+
+**17.4 La garde du § 16.2 reste.** La propriétaire demande aussi (CE7 et CE8) que la distinction ou la coréférence des
+entités soit représentée dans les signatures **avant toute approbation concernée**. Une requête à branche porte
+plusieurs entités (la personne figurée et le possesseur) : elle est concernée. La garde n'est donc pas levée par le § 17.3. Elle se
+lèvera quand les signatures porteront cette distinction.
+
+**17.5 Place dans la chaîne, après FCR et la coordination des classes.** `corriger_designation_relationnelle` reste la
+dernière étape d'ensemble : après le lot 3, la coordination, puis FCR. FCR juge ainsi la suffisante sans la branche,
+comme sur main : la branche ne peut ni représenter un mot, ni rendre une ligne `compilee`. Le contrôle des raisons
+(R3) porte sur la liste finale. L'ordre est le même dans `compiler_tout.pl` et dans `compiler_avec_voisins/3`.
