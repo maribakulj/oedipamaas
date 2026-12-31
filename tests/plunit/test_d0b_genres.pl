@@ -43,9 +43,12 @@
 
     PRÉREQUIS : OEDIPAMAAS_BASE (la base compilée ; pour la COMMANDE, avec requetes_index.pl), OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES, swipl. Un prérequis absent est un saut
     déclaré sur la sortie d'erreur ; avec OEDIPAMAAS_CI_CHAINE=1 c'est un échec. Une chaîne de base périmée est refusée par la commande (code 2) sauf
-    OEDIPAMAAS_INDEX_PERIME=accepter dans l'environnement (ce fichier ne la pose jamais lui-même). Les références A1/A2 dépendent de la base : celle qui a servi est dite en
-    tête de donnees_d0b/(fichiers .attendu_e0935dc.pl) (versions.base) ; une autre base fait échouer A1/A2 sur `versions/base` (le test le dit).  */
+    OEDIPAMAAS_INDEX_PERIME=accepter dans l'environnement (ce fichier ne la pose que pour les commandes sur la base des références, aide_ref_1912.pl). Les références
+    A1/A2 dépendent de la base : celle qui a servi est dite en tête de donnees_d0b/(fichiers .attendu_e0935dc.pl) (versions.base). A1 (ligne identique à la 1.4) tourne
+    sur cette base, désignée par OEDIPAMAAS_BASE_REF_1912, avec la liste FERMÉE des changements admis depuis la 1.4 (aide_ref_1912.pl) ; les autres critères
+    tournent sur OEDIPAMAAS_BASE.  */
 :- use_module(aide_r).
+:- use_module(aide_ref_1912).
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/protocole', []).
 :- use_module(library(plunit)).
@@ -224,13 +227,61 @@ a1_docs(Docs) :- donnees('a1.entree.jsonl', F), docs_du_fichier(F, Docs).
 a1_lot(S-M) :- a1_docs(Docs), lot(a1_noyau, Docs, [], S-M).
 a2_lot(S-M) :- a1_docs(Docs), lot(a1_historique, Docs, ['--raisonneur', 'historique-t1t2'], S-M).
 
-% A1 : mêmes empreintes, champ par champ, qu'en 1.4 (hors protocole, versions.regles, couts_ms, lecture), pour les documents description et inconnu hors strict
+% A1 : mêmes empreintes, champ par champ, qu'en 1.4 (hors protocole, versions.regles, couts_ms, lecture), pour les documents description et inconnu hors strict,
+% sur la base des références et aux seuls changements admis près (aide_ref_1912.pl : liste fermée)
 test(a1_ligne_identique_a_la_1_4) :-
-    a1_lot(Sorties-_), donnees('a1_noyau.attendu_e0935dc.pl', A), aide_r:lire_attendu_fichier(A, Attendu),
+    a1_lot_ref(Sorties), donnees('a1_noyau.attendu_e0935dc.pl', A), aide_r:lire_attendu_fichier(A, Attendu),
     a1_docs(Docs), length(Docs, N), assertion(length(Sorties, N)),
-    findall(Pb, ( member(S, Sorties), aide_r:comparer_sortie(S, Attendu, noyau, Pb) ), Pbs),
+    findall(Pb, ( member(S, Sorties), comparer_ref_1912(S, Attendu, Pb) ), Pbs),
     (   Pbs == [] -> true ; forall(member(P, Pbs), format(user_error, "  écart : ~p~n", [P])) ),
     assertion(Pbs == []).
+
+a1_lot_ref(Sorties) :-
+    a1_docs(Docs), lot_sur_base_ref(a1_noyau_ref, Docs, Exit, Sorties, Err),
+    (   Exit == 0 -> true ; format(user_error, "  la commande a rendu le code ~w : ~s~n", [Exit, Err]), throw(error(commande_en_echec(Exit), _)) ).
+
+% témoins de la liste fermée (sur des codes écrits à la main, sans commande). C_partiel : un code de définition partielle tel que la 1.9 l'écrit
+code_essai(StatutCompilation, Classe, Raison,
+           _{notation: "11A", complet: true, compilation: _{statut: StatutCompilation, raisons: []},
+             exploitabilite: _{exploitable: false, raisons: []},
+             satisfaction: _{statut: "etabli", preuves: [_{terme: "p", rang: 1, temoins: [], type_preuve: "mot_egal", sans_lien_lexical: false}]},
+             usage: _{classe: Classe, appui_lexical: "mot_egal_type", raison: Raison, nature: "presentation", rang: 1, sans_lien_lexical: false}}).
+code_essai_1_4(StatutCompilation, Raison,
+               _{notation: "11A", complet: true, compilation: _{statut: StatutCompilation, raisons: []},
+                 exploitabilite: _{exploitable: false, raisons: []},
+                 satisfaction: _{statut: "etabli", preuves: [_{terme: "p"}]},
+                 usage: _{classe: "appui_lexical_direct", appui_lexical: "mot_egal_type", raison: Raison, nature: "presentation"}}).
+raison_retrogradee("règle 3 : statut etabli, au moins une preuve acceptée ; pas appui_lexical_direct : définition partielle (compilation partielle)").
+raison_1_4("règle 2 : statut etabli, code complet, appui lexical mot_egal_type").
+raison_1_6("règle 2 : statut etabli, code complet, définition compilée, appui lexical mot_egal_type").
+ramene(C0, C) :- ramener_a_la_1_4(_{codes: [C0]}, S), S.codes = [C].
+meme_json(A, B) :- aide_r:canon_sha(A, H1), aide_r:canon_sha(B, H2), H1 == H2.
+% positif : champs 1.7 à 1.9 ignorés ; partielle rétrogradée et compilee avec « définition compilée » reviennent à la forme 1.4
+test(a1_admis_positif) :-
+    raison_retrogradee(R3), raison_1_4(R14), raison_1_6(R16),
+    code_essai("partielle", "exploratoire", R3, P0), ramene(P0, P), code_essai_1_4("partielle", R14, AttP), assertion(meme_json(P, AttP)),
+    code_essai("compilee", "appui_lexical_direct", R16, C0), ramene(C0, C), code_essai_1_4("compilee", R14, AttC), assertion(meme_json(C, AttC)).
+% négatif : la rétrogradation d'un code compilee ou non_prise_en_charge n'est pas admise ; un champ non listé reste un écart
+test(a1_admis_negatif, [forall(member(St, ["compilee", "non_prise_en_charge"]))]) :-
+    raison_retrogradee(R3), code_essai(St, "exploratoire", R3, C0), ramene(C0, C),
+    assertion(C.usage.classe == "exploratoire"), assertion(C.usage.raison == R3).
+test(a1_admis_champ_hors_liste) :-
+    raison_retrogradee(R3), raison_1_4(R14), code_essai("partielle", "exploratoire", R3, P0),
+    ramene(P0.put(champ_invente, 1), P), code_essai_1_4("partielle", R14, Att),
+    assertion(\+ meme_json(P, Att)), assertion(P.champ_invente == 1).
+% limite : « rang » n'est ignoré qu'à ses emplacements documentés ; une autre raison sur un code partiel n'est pas restituée
+test(a1_admis_limite) :-
+    raison_retrogradee(R3), code_essai("partielle", "exploratoire", R3, P0),
+    ramene(P0.put(rang, 1), P1), assertion(P1.rang == 1),
+    code_essai("partielle", "exploratoire", "règle 3 : statut etabli, au moins une preuve acceptée", Q0), ramene(Q0, Q),
+    assertion(Q.usage.classe == "exploratoire").
+% témoin sur les lignes réelles : un changement hors liste fait sortir `codes` en écart (la comparaison n'est pas vide)
+test(a1_temoin_sur_la_sortie) :-
+    a1_lot_ref(Sorties), donnees('a1_noyau.attendu_e0935dc.pl', A), aide_r:lire_attendu_fichier(A, Attendu),
+    member(S, Sorties), S.codes = [C|Cs], !,
+    get_dict(document, S, Id),
+    assertion(\+ comparer_ref_1912(S, Attendu, champ_different(Id, codes))),
+    assertion(comparer_ref_1912(S.put(codes, [C.put(champ_invente, "x")|Cs]), Attendu, champ_different(Id, codes))).
 
 % A1/point 5 : le champ `lecture` : genre effectif, ancrage, strict
 test(a1_lecture_ecrite) :-

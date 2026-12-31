@@ -32,8 +32,11 @@
 
     PRÉREQUIS : OEDIPAMAAS_BASE (la base compilée ; pour la COMMANDE, avec requetes_index.pl), OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES, swipl. Un prérequis absent est un
     saut déclaré sur la sortie d'erreur ; avec OEDIPAMAAS_CI_CHAINE=1 c'est un échec. Une chaîne de base périmée est refusée par la commande (code 2) sauf
-    OEDIPAMAAS_INDEX_PERIME=accepter dans l'environnement (ce fichier ne la pose jamais lui-même).  */
+    OEDIPAMAAS_INDEX_PERIME=accepter dans l'environnement (ce fichier ne la pose que pour la commande sur la base des références, aide_ref_1912.pl).
+    R3 (sortie identique) tourne sur la base des références, désignée par OEDIPAMAAS_BASE_REF_1912, avec la liste FERMÉE des changements admis depuis la
+    1.4 (aide_ref_1912.pl) ; les autres critères tournent sur OEDIPAMAAS_BASE.  */
 :- use_module(aide_r).
+:- use_module(aide_ref_1912).
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/protocole', []).
 :- use_module(library(plunit)).
@@ -352,16 +355,27 @@ lire_refs(S, Refs) :-
 % la sortie : les empreintes champ par champ de la commande sur r3.entree.jsonl, avant le lot (r3.attendu_e0935dc.pl), hors protocole, couts_ms, lecture
 % et versions.regles ; les sous-champs de `versions` ajoutés par le lot (l'empreinte de la liste M, § 4.2 point 4) sont tolérés et affichés
 test(r3_sortie_identique) :-
+    r3_lot_ref(Sorties, Attendu),
+    assertion(length(Sorties, 14)),
+    findall(Pb, ( member(Sortie, Sorties), comparer_ref_1912(Sortie, Attendu, Pb) ), Pbs),
+    (   Pbs == [] -> true ; forall(member(P, Pbs), format(user_error, "  écart : ~p~n", [P])) ),
+    assertion(Pbs == []).
+% témoin : un changement hors de la liste fermée sur une ligne réelle fait sortir `codes` en écart
+test(r3_temoin_sur_la_sortie) :-
+    r3_lot_ref(Sorties, Attendu),
+    member(S, Sorties), S.codes = [C|Cs], !,
+    get_dict(document, S, Id),
+    assertion(\+ comparer_ref_1912(S, Attendu, champ_different(Id, codes))),
+    assertion(comparer_ref_1912(S.put(codes, [C.put(champ_invente, "x")|Cs]), Attendu, champ_different(Id, codes))).
+
+% la commande sur r3.entree.jsonl et la base des références
+r3_lot_ref(Sorties, Attendu) :-
     donnees('r3.entree.jsonl', E), donnees('r3.attendu_e0935dc.pl', A),
     read_file_to_string(E, T, [encoding(utf8)]), split_string(T, "\n", "\r", Ls0), exclude(==(""), Ls0, Ls),
     maplist(json_ligne, Ls, Docs),
-    aide_r:lot_fichier_exit(Docs, [], [], Exit, Sorties, _, Err, _),
+    lot_sur_base_ref(r3_ref, Docs, Exit, Sorties, Err),
     (   Exit == 0 -> true ; format(user_error, "  la commande a rendu le code ~w : ~s~n", [Exit, Err]), throw(error(commande_en_echec(Exit), _)) ),
-    aide_r:lire_attendu_fichier(A, Attendu),
-    assertion(length(Sorties, 14)),
-    findall(Pb, ( member(Sortie, Sorties), aide_r:comparer_sortie(Sortie, Attendu, noyau, Pb) ), Pbs),
-    (   Pbs == [] -> true ; forall(member(P, Pbs), format(user_error, "  écart : ~p~n", [P])) ),
-    assertion(Pbs == []).
+    aide_r:lire_attendu_fichier(A, Attendu).
 
 
 :- end_tests(d_r_r3_commande).
