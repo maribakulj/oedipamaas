@@ -106,7 +106,8 @@ main :-
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
         ( format(S, ":- module(requetes_index, [requete_compilee/8]).~n:- encoding(utf8).~n", []),
           forall(member(C, Cs), ( C = compilation(A, B, T, Su, Ne, St, Rs, Fa),
-                                  format(S, "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).~n", [A, B, T, Su, Ne, St, Rs, Fa]) )) ),
+                                  raisons_a_ecrire(Rs, RsEcrites),
+                                  format(S, "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).~n", [A, B, T, Su, Ne, St, RsEcrites, Fa]) )) ),
         close(S)),
     % l'empreinte du code qui a compilé et de ses entrées : tout est chargé (le compilateur, ses modules, la commande qui charge la base)
     ( Opt = [Lim1|_] -> Params0 = [limite(Lim1)] ; Params0 = [] ),
@@ -131,6 +132,11 @@ main :-
     comptes_du_lot3(Cs2, Cs3),
     comptes_fcr(Cs4, Cs),                                         % la liste juste avant FCR : après la coordination (Cs4 = Cs3 sans l'option)
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
+
+% raisons_a_ecrire(+Raisons, -Ecrites) : SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1 (déterminisme) : les variables libres d'une raison (le contexte d'une
+% exception : exception(E), detecteur_en_erreur(_, E)) sont nommées à l'écriture, sur une copie ; leur nom _NNNN viendrait de l'adresse du terme. Une
+% raison sans variable s'écrit à l'identique.
+raisons_a_ecrire(Raisons, Ecrites) :- copy_term(Raisons, Ecrites), numbervars(Ecrites, 0, _, [singletons(true)]).
 
 % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
 % (notation, langue) qui passent de compilee à partielle par rôles réduits et par langue, et les atomes dont la préposition source est introuvable (aucune raison :

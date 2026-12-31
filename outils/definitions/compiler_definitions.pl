@@ -7,7 +7,8 @@
                                                mot, ou ne peut pas être examinée (compiler/3 lève ou échoue), la définition reçoit la raison ; compilee devient
                                                partielle, une partielle le reste) ; une notation sans définition : non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
-    et les comptes par type et par statut sur la sortie d'erreur.
+    et les comptes par type et par statut sur la sortie d'erreur. Sans --coordination-classes, un examen impossible de FCR (compiler/3 lève ou échoue)
+    arrête la commande en erreur avant toute écriture (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1).
     --coordination-classes : l'option de la coordination des classes (socle/coordination_classes.pl), désactivée par défaut ;
     l'empreinte porte alors le paramètre coordination_classes. Tout autre argument est une erreur.
     NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
@@ -41,6 +42,7 @@ main :-
     % libellé reçoit la raison (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
     findall(N-L-Def, definitions_index:definition(N, L, Def), Lignes),
     concurrent_maplist(statut_de_la_ligne, Lignes, Statuts),
+    refuser_les_examens_impossibles_sans_option(Statuts),            % v0.7.1 : avant toute écriture
     % 3. l'écriture, avec les sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
     atom_concat(Base, '/definitions_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
@@ -48,7 +50,8 @@ main :-
           format(S, ":- discontiguous definition/3, statut/4, sens/5.~n", []),
           forall(member(l(N, L, Def, St, Rs, _, _), Statuts),
                  ( format(S, "definition(~q, ~q, ~q).~n", [N, L, Def]),
-                   format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
+                   raisons_a_ecrire(Rs, RsEcrites),
+                   format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, RsEcrites]),
                    compter(statut, St),
                    compilation:mots_de_definition(Def, Ws),
                    forall(member(W, Ws),
@@ -75,6 +78,27 @@ options(Argv, _) :-
 statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen)) :-
     compilation:statut(N, L, Def, St0, Rs0),
     fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen).
+
+% refuser_les_examens_impossibles_sans_option(+Statuts) : sans --coordination-classes, aucun examen impossible n'est connu (SPEC v0.7.1) : s'il en survient
+% au moins un, les lignes sont imprimées et la commande s'arrête en erreur AVANT d'ouvrir definitions_index.pl : ni index ni empreinte ne sont écrits (pas de
+% base dégradée en silence). Avec l'option, ils sont le défaut documenté (43C7123 fr) : comptés, imprimés, index écrit (comptes_fcr/1).
+refuser_les_examens_impossibles_sans_option(Statuts) :-
+    (   coordination_classes:coordination_classes_active
+    ->  true
+    ;   aggregate_all(count, ( member(l(_, _, _, _, _, _, Examen), Statuts), examen_impossible(Examen) ), NI),
+        (   NI =:= 0
+        ->  true
+        ;   comptes_des_examens_impossibles(Statuts),
+            throw(error(examens_impossibles_sans_option(NI),
+                        context(main/0, 'sans --coordination-classes, aucun examen impossible n''est connu : definitions_index.pl n''est pas ecrit')))
+        )
+    ).
+examen_impossible(requete_en_erreur(_)).
+examen_impossible(requete_en_echec).
+
+% raisons_a_ecrire(+Raisons, -Ecrites) : SPEC v0.7.1 (déterminisme) : les variables libres d'une raison (le contexte d'une exception) sont nommées à
+% l'écriture, sur une copie ; leur nom _NNNN viendrait de l'adresse du terme. Une raison sans variable s'écrit à l'identique.
+raisons_a_ecrire(Raisons, Ecrites) :- copy_term(Raisons, Ecrites), numbervars(Ecrites, 0, _, [singletons(true)]).
 
 % les définitions que FCR fait passer de compilee à partielle, les définitions déjà partielles qui reçoivent la raison, et ce qu'il a examiné des
 % compilee et des partielle (examinee, hors_champ, requete_non_compilee). Les définitions dont l'examen est impossible (compiler/3 a levé une exception :

@@ -1244,11 +1244,11 @@ avec_raisons_fcr(Rn, partielle, Rs, partielle, Rs1) :- append(Rs, Rn, Rs1).
 % Dans ces deux derniers cas (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7), comme pour tout détecteur en erreur ou en échec (avec_raisons_fcr/5) : une compilee
 % devient partielle (les notes recuperee(_) sont retirées), une partielle reçoit la raison à la fin. compiler_definitions.pl les compte et les imprime à
 % part. Une exception que renforcement:relancer_si_hors_registre/1 relance (R3 bis : une note renforcee(R) hors registre) est relancée : elle arrête la
-% commande.
+% commande. De même error(resource_error(_), _) (v0.7.1 : mémoire, pile) : c'est l'environnement, pas la ligne (relancer_si_ressource/1).
 corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
     memberchk(St0, [compilee, partielle]), !,
     (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)), E,
-              ( renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) ))   % R3 bis : hors registre = arrêt
+              ( relancer_si_ressource(E), renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) ))   % hors registre et ressource = arrêt
     ->  (   nonvar(Erreur)
         ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception),
             avec_raisons_fcr([detecteur_en_erreur(fcr, Exception)], St0, Rs0, St, Rs)
@@ -1261,3 +1261,6 @@ corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
         avec_raisons_fcr([detecteur_en_echec(fcr)], St0, Rs0, St, Rs)
     ).
 corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).
+
+% relancer_si_ressource(+E) : relance E si c'est error(resource_error(_), _) ; réussit sinon (abort et halt, eux, repassent d'eux-mêmes après catch/3)
+relancer_si_ressource(E) :- ( subsumes_term(error(resource_error(_), _), E) -> throw(E) ; true ).
