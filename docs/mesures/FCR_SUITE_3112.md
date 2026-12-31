@@ -204,6 +204,7 @@ seule l'empreinte de l'index (`versions.base`) change ; 0 feuille hors classe.
 
 | Ce qui a été joué | Résultat |
 |---|---|
+| Tests indépendants v0.8 du testeur (`test_fcr_v08`, commit `62fc2837`, graine 4242, base Stanza du lot), joués sur une copie de la branche, non modifiés | 37 réussis (+108 sous-tests), 0 échec |
 | Job `chaine-complete-sur-extraits` (pytest de la chaîne, base de la CI et K construits depuis le code du lot) | 88 réussis, 0 échec |
 | Job `tests` (`python -m pytest -q`, avant le commit) | 2326 réussis, 217 sautés, 2 échecs (ci-dessous) |
 | `test_sujets_impl`, unité `separation`, après le commit | 7/7 (l'échec du job venait du diff non commité dans `oedipamaas/socle`) |
