@@ -336,6 +336,9 @@ parole, nom d'œuvre objet de « représente »). Le critère est fixé avant la
 
 ## 4. Mesure
 
+**Depuis le 31/12**, toute nouvelle mesure de ces règles suit les conventions et le critère de
+`docs/PERIMETRES_INDEXATION.md`. La mesure du 30/12 garde le sien.
+
 On ne mesure une construction que lorsqu'une règle l'implémente. Pour chacune :
 - un lot ciblé de notices de développement neuves, tirées du corpus de la campagne B hors des textes déjà mesurés, et
   sélectionnées par un repère de surface ;
