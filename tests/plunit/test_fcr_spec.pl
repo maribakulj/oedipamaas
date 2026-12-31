@@ -264,22 +264,31 @@ verifier_non_nommes(Lib, Ph, C, Mots) :-
 % jamais non plus sur une ligne `invalide` ou `non_prise_en_charge` (v0.3), et une expression `fixed` nommée l'est en entier (`flat` : la tête nommée
 % entraîne ses membres). v0.5 : la comparaison se fait par POSITION, non par forme (deux « Venus » sont deux mots). Mots ne porte que des formes : il
 % est bien formé s'il existe UN choix de positions, dans l'ordre du texte, une par entrée, qui respecte les unités
+% v0.8 (M1) : une tête dispensée par sa fonction ne dispense plus son unité ; un membre `fixed` d'une telle tête, non dispensé par sa propre
+% fonction, peut être nommé sans elle (« well » de « as well as »)
 forme_valide(Ph, St, Rs) :-
     findall(M, member(complement_non_represente(M), Rs), Mss),
     (   Mss == [] -> true
     ;   Mss = [Mots], is_list(Mots), Mots \== [], St == partielle,
         maplist(forme_atome, Mots, As),
         findall(p(S, I, F, D, H), ( nth1(S, Ph, phrase(Ms)), member(mot(I, F, _, _, _, H, D, _, _), Ms) ), Places),
-        once(( plongement(As, Places, Nommes), unites_coherentes(Places, Nommes) ))
+        once(( plongement(As, Places, Nommes), unites_coherentes(Ph, Places, Nommes) ))
     ).
 % plongement(+Formes, +Places, -Nommes) : les places nommées, clés Phrase-Position
 plongement([], _, []).
 plongement([A|As], [p(S, I, F, _, _)|Ps], [S-I|Ns]) :- F == A, plongement(As, Ps, Ns).
 plongement([A|As], [_|Ps], Ns) :- plongement([A|As], Ps, Ns).
 % v0.3 : les mots d'une unité `fixed` sont tous nommés ou aucun ; une tête nommée ne laisse aucun membre `flat` hors de Mots
-unites_coherentes(Places, Nommes) :-
-    forall(( member(p(S, I, _, fixed, H), Places) ), ( memberchk(S-I, Nommes) -> memberchk(S-H, Nommes) ; \+ memberchk(S-H, Nommes) )),
+unites_coherentes(Ph, Places, Nommes) :-
+    forall(( member(p(S, I, _, fixed, H), Places) ),
+           ( memberchk(S-I, Nommes) -> ( memberchk(S-H, Nommes) -> true ; sous_tete_dispensee(Ph, S, I) ) ; \+ memberchk(S-H, Nommes) )),
     forall(( member(p(S, I, _, D, H), Places), memberchk(D, [flat, 'flat:name', 'flat:foreign']), memberchk(S-H, Nommes) ), memberchk(S-I, Nommes)).
+
+% v0.8 (M1) : le mot I de la phrase S est membre d'une unité dont la tête est dispensée par sa fonction, et ne l'est pas par la sienne
+sous_tete_dispensee(Ph, S, I) :-
+    nth1(S, Ph, phrase(Ms)), M = mot(I, _, _, _, _, _, _, _, _), memberchk(M, Ms),
+    tete_de_l_unite(M, Ms, T), T \== M, dispense_fonction(_, T, Ms), \+ dispense_fonction(_, M, Ms).
+tete_de_l_unite(M, Ms, T) :- ( membre_d_unite(M, Ms, H) -> tete_de_l_unite(H, Ms, T) ; T = M ).
 
 % verifier_suite_nommee(+Libelle, +Ph, +Compilation, +Mots) : I3 sur des mots qu'aucune dispense ne couvre : chacun est porté par la suffisante ou nommé ;
 % au moins un n'est porté par aucun atome (précondition : le montage discrimine), la ligne est alors `partielle`
@@ -2067,12 +2076,18 @@ lire_definitions(V, Sts, Defs) :-
     findall((N-L)-D, member(definition(N, L, D), Ts), Defs0), sort(Defs0, Defs),          % deux valeurs pour une clé font échouer list_to_assoc/2
     assertion(Sts \== []).
 
+% v0.8 (M5) : les raisons de FCR sur une définition sont aussi celles de l'examen impossible
+raison_fcr_de_definition(complement_non_represente(_)).
+raison_fcr_de_definition(detecteur_en_erreur(F, _)) :- F == fcr.
+raison_fcr_de_definition(detecteur_en_echec(F)) :- F == fcr.
+a_une_raison_fcr(Rs) :- member(R, Rs), raison_fcr_de_definition(R), !.
+
 ecart_definition(St-Rs, St1-Rs1, Quoi) :-
     (   St1 \== St, \+ ( St == compilee, St1 == partielle ) -> Quoi = statut(St, St1)
-    ;   exclude([R]>>(R = complement_non_represente(_)), Rs1, Rs1b), Rs1b \== Rs -> Quoi = raisons(Rs, Rs1)
-    ;   St \== St1, \+ memberchk(complement_non_represente(_), Rs1) -> Quoi = partielle_sans_raison
-    ;   St1 == compilee, memberchk(complement_non_represente(_), Rs1) -> Quoi = compilee_avec_reste
-    ;   memberchk(St1, [invalide, non_prise_en_charge]), memberchk(complement_non_represente(_), Rs1) -> Quoi = raison_sur(St1)
+    ;   exclude(raison_fcr_de_definition, Rs1, Rs1b), Rs1b \== Rs -> Quoi = raisons(Rs, Rs1)
+    ;   St \== St1, \+ a_une_raison_fcr(Rs1) -> Quoi = partielle_sans_raison
+    ;   St1 == compilee, a_une_raison_fcr(Rs1) -> Quoi = compilee_avec_reste
+    ;   memberchk(St1, [invalide, non_prise_en_charge]), a_une_raison_fcr(Rs1) -> Quoi = raison_sur(St1)
     ).
 
 :- begin_tests(fcr_index_definitions, [condition(definitions_donnees)]).
