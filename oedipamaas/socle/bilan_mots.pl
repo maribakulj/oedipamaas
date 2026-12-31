@@ -31,6 +31,7 @@
                                           la règle de case
             coordination                  cc
             auxiliaire, copule            aux, cop
+            subordonnant_completive       mark sous ccomp, csubj ou xcomp
             expletif                      expl (les réfléchis que l'analyseur rattache ainsi)
             relatif                       PRON ou DET avec PronType=Rel
           choix de la spécification :
@@ -42,7 +43,7 @@
             relation   une adposition en case : la relation qu'elle introduit est dans la suffisante (une relation de même préposition
                        vers la variable de son complément, un rôle de ce complément, ou une identité). Aucune autre adposition n'est
                        couverte par un rôle de son gouverneur
-            lien       un mark (mot seul ou locution), sous quelque fonction que soit son prédicat : un atome relie le prédicat
+            lien       un mark non dispensé (sous advcl ou acl, ou une locution en mark) : un atome relie le prédicat
                        subordonné à son gouverneur dans l'arbre (relation ou rôle entre leurs deux variables, ou propriete du
                        gouverneur qui porte le mot du prédicat). Jamais par une identité meme, un rôle sans ce lien, ou un nom
             compose    une adposition en case : un même terme porte l'adposition et son complément (« mal de tête », un nom en
@@ -138,8 +139,8 @@ unite_representee(Ctx, Occ, Paires, M, Comment) :-
     ;   represente(Ctx, Occ, M, Comment)
     ).
 
-% les mark que la règle du lien concerne (v0.4) : le mot seul dont le prédicat est sous advcl, acl ou une complétive (ccomp, csubj, xcomp),
-% un conjoint prenant la fonction du premier ; et toute locution en mark. Un mark sous une autre fonction (un nom propre pris pour un mark,
+% les mark que la règle du lien concerne (v0.4, option (c)) : le mot seul dont le prédicat est sous advcl, acl ou une complétive (le mark d'une
+% complétive est dispensé avant, liste fermée), un conjoint prenant la fonction du premier ; et toute locution en mark non dispensée. Un mark sous une autre fonction (un nom propre pris pour un mark,
 % une analyse fautive) suit la règle commune : variable ou atome, jamais un nom de relation
 mark_subordonnant(Ms, Paires, M) :-
     M = mot(_, _, _, _, _, H, D, _, _), base(D, mark),
@@ -209,19 +210,22 @@ metalangage_en_tete([M|Ms], Avant, Ids) :-
 
 fonction_dispensee(_, mot(_, _, _, C, _, _, D, _, _), ponctuation) :-
     ( C == 'PUNCT' ; base(D, punct) ), !.
-fonction_dispensee(_, mot(_, _, _, C, Tr, _, D, _, _), Classe) :-
+fonction_dispensee(Ms, mot(_, _, _, C, Tr, H, D, _, _), Classe) :-
     \+ memberchk('Polarity'='Neg', Tr),                             % une négation n'est d'aucune classe dispensée
     base(D, B),
     (   C == 'DET', B == det, article(Tr) -> Classe = article
     ;   B == cc -> Classe = coordination
     ;   B == aux -> Classe = auxiliaire
     ;   B == cop -> Classe = copule
+    ;   B == mark, completive(Ms, H) -> Classe = subordonnant_completive
     ;   B == expl -> Classe = expletif
     ;   memberchk(C, ['PRON', 'DET']), memberchk('PronType'='Rel', Tr) -> Classe = relatif
     ), !.
 
 article(Tr) :-                                                      % le déterminant possessif n'est pas un article
     memberchk('PronType'='Art', Tr), \+ memberchk('Poss'='Yes', Tr).
+
+completive(Ms, H) :- tete_de(Ms, H, mot(_, _, _, _, _, _, D, _, _)), base(D, B), memberchk(B, [ccomp, csubj, xcomp]).
 
 % --- la représentation ------------------------------------------------------------------------------------------------
 

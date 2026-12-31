@@ -901,6 +901,7 @@ Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 | ponctuation | PUNCT ou relation `punct` |
 | article | DET avec `PronType=Art`, **en fonction `det` seulement** ; jamais avec `Poss=Yes`. « au » en `case` suit la règle de `case` |
 | coordination, auxiliaire, copule, explétif | relations `cc`, `aux`, `cop`, `expl` |
+| subordonnant d'une complétive | `mark` sous `ccomp`, `csubj` ou `xcomp` |
 | relatif | PRON ou DET avec `PronType=Rel` |
 | contexte avant « : » | type `classe` seulement |
 | exemple | en position : un segment que le compilateur écarte (`definitions:segment_exemple/1`) **et** dont la marque est suivie de sa ponctuation (« e.g. », « eg. », « ex. », « p. ex. », « exemple : », « example : ») ; « ex » sans point (« ex-voto ») n'introduit rien |
@@ -926,8 +927,8 @@ Une **adposition** n'est représentée que par une relation ou par un composé :
   son gouverneur ;
 - par un terme de l'occurrence du complément qui porte à la fois l'adposition et son complément.
 
-Un **`mark`** dont le prédicat est sous `advcl`, `acl` ou une complétive (`ccomp`, `csubj`, `xcomp` ; un conjoint prend la fonction du premier), et toute
-locution en `mark`, ne sont représentés que si un atome relie le prédicat subordonné à son gouverneur : une relation ou un rôle entre leurs deux variables,
+Un **`mark`** non dispensé — son prédicat est sous `advcl` ou `acl` (un conjoint prend la fonction du premier ; le `mark` d'une complétive est
+dispensé) — et toute locution en `mark` non dispensée ne sont représentés que si un atome relie le prédicat subordonné à son gouverneur : une relation ou un rôle entre leurs deux variables,
 ou une `propriete` du gouverneur qui porte le mot du prédicat (« corne à boire »). Jamais par une identité, un rôle sans ce lien, un composé ou un nom.
 Un `mark` sous une autre fonction (analyse fautive) suit la règle commune.
 
@@ -947,8 +948,11 @@ dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `
   représentés.
 - L'occurrence d'un atome se déduit des positions de ses variables et de l'arbre : le compilateur n'écrit pas la provenance de ses atomes. Un atome
   d'un composé formé à travers un trait d'union (« snake-bites » : `snakebite`) ne couvre pas ses parties (la couverture de C2 ne le fait pas).
-- Le lien d'un `mark` entre deux événements n'existe pas dans le langage des requêtes : le `mark` d'un verbe subordonné à un verbe est donc presque
-  toujours nommé.
+- Le langage des requêtes n'a pas de lien entre deux événements : le `mark` d'une circonstancielle rattachée à un verbe est donc presque toujours
+  nommé.
+- Le `mark` d'une complétive reste dispensé. La phrase de la v0.4 sur les `mark` cite aussi la complétive : l'autre lecture (le `mark` d'une complétive
+  couvert par le seul lien) est à trancher ; elle ne change aucun statut mesuré sur l'index, seulement les mots de la raison.
+- Le second `mark` d'une coordination de complétives (prédicat en `conj`) n'est pas dispensé : il est nommé, comme en v0.3.
 - Le partitif « de la » que l'analyseur rattache en `det` a pour tête « de », ADP sans `PronType` : l'unité est nommée, bien que « la » porte
   `PronType=Art`.
 - La dispense d'un segment d'exemple vaut par phrase de la lecture : quand l'analyseur coupe après « p.ex. », les mots de l'exemple sont nommés.
