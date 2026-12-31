@@ -95,7 +95,7 @@ refuser_les_examens_impossibles_sans_option(Statuts) :-
         ->  true
         ;   comptes_des_examens_impossibles(Statuts),
             throw(error(examens_impossibles_sans_option(NI),
-                        context(main/0, 'sans --coordination-classes, aucun examen impossible n''est connu : definitions_index.pl n''est pas ecrit')))
+                        context(main/0, 'sans --coordination-classes, le seul examen impossible connu est l''echec absorbe : definitions_index.pl n''est pas ecrit')))
         )
     ).
 

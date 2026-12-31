@@ -1072,3 +1072,29 @@ Définitions `compilee` avant FCR, par examen (D5) :
 
 Précision sur les verdicts manuels du diagnostic (un seul juge, non revus), R/(R+N) parmi les lignes perdues : 48/52 (Stanza), 37/39 (UDPipe), comme en
 v0.3. Les lignes perdues sans verdict n'ont pas été jugées.
+
+## 14. Les mots de genre : seuls ils sont des prédicats sur l'œuvre (31/12)
+
+La règle C3 (§ 2) disait déjà que seuls les mots de `genre/1` et `genre_mode/1` deviennent `genre(W)` ; le compilateur n'en appliquait que la
+raison, et écrivait chaque mot plein en `genre(W)`, en disjonction (une huile sur toile appuyait « symbolic representations of painting »).
+`genre(W)` dit ce qu'**est** l'œuvre ; le sujet du genre (« portraits of musicians ») dit ce qu'elle **montre**, et une requête de genre n'a pas
+d'atome pour cela : le mot du sujet est perdu, et la requête le dit (C3, FCR). Le noyau ne change pas.
+
+- **G1.** Une unité de la définition donne `genre(W)` à la suffisante si elle est `genre(W)`, ou `mot(W)` avec W dans `genre/1` ou `genre_mode/1`, ou
+  un composé de plusieurs mots (séparés par des blancs) dont la tête est dans `genre/1` : le dernier mot en anglais (« symbolic representation »),
+  le premier en français (« vue panoramique »). Un mot à trait d'union (« self-portrait ») est un seul mot : il n'est de genre que s'il est dans les listes.
+- **G2.** Aucun mot de genre : suffisante et nécessaire `aucune`, `non_prise_en_charge`, raison `genre_sans_mot_de_genre`. Ni `invalide` ni un échec.
+- **G3.** La nécessaire reste l'ancienne disjonction de tous les mots, plus faible, quand une suffisante existe : la restreindre pourrait créer des
+  réfutations.
+- **G4.** La raison C3 garde son critère (sans les composés) : aucune ligne ne gagne `compilee`.
+- **G5** (option `--coordination-classes`). Le même filtre vaut dans chaque terme. Un terme exigé sans mot de genre, ou sans lecture, rend sa
+  conjonction indicible : sans juxtaposition, G2 ; dans une juxtaposition, la conjonction disparaît de la disjonction (raison
+  `coordination_incomplete`), et G2 s'il ne reste rien. Un terme exigé n'est jamais abandonné seul.
+
+Limites :
+- le sujet du genre n'est pas représenté ;
+- `genre(represent)` ou `genre(representation)` seuls sont très généraux ;
+- avec l'option, le filtre vaut aussi à l'intérieur d'un terme : un terme qui mêle un mot de genre et des mots du sujet ne garde que le mot de
+  genre. C'est le cas quand le mot de genre est distribué depuis le contexte (« representation of the Trinity: hand, cross and dove » donne
+  `genre(representation)` à chaque terme) : la suffisante est alors plus faible qu'avant et ne l'implique pas (4 lignes). Point ouvert :
+  `docs/mesures/GENRE_OEUVRE_3112.md`.
