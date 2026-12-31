@@ -1,10 +1,10 @@
-# Classes d'écarts autorisés : lot FCR (spécification v0.4, sha256 8eda07b5872d106e…), écrites AVANT toute production de la v0.4
+# Classes d'écarts autorisés : lot FCR (spécification v0.6, sha256 e7e7bea0529d5e24…), écrites AVANT toute production de la v0.6
 
 Arbre de départ : l'arbre « après » de l'étape 0 (`arbre_apres_lot_etape0.json`, 6dd1c4fb89b9957a4611c875e2db11fca60339d6).
-Arbre après : le même, augmenté du seul diff du lot FCR (fichiers moteur ; ni docs ni tests). Cette liste remplace celle écrite pour la v0.3
-(`13daaa5f…`), qui reste dans l'historique avec ses références (commit 2ebc2c65) ; les références comparées « avant » sont toujours celles de l'étape 0.
+Arbre après : le même, augmenté du seul diff du lot FCR (fichiers moteur ; ni docs ni tests). Cette liste remplace celle écrite pour la v0.4, qui
+reste dans l'historique avec ses références (commit 066ea046) ; les références comparées « avant » sont toujours celles de l'étape 0.
 
-Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, v0.2, v0.3, v0.4) et des règles de sortie existantes. Aucune n'est tirée d'une sortie de la base de la CI.
+Tirées de la spécification (FCR-2, FCR-3, I1, I5, D5, v0.2 à v0.6) et des règles de sortie existantes. Aucune n'est tirée d'une sortie de la base de la CI.
 
 - **K1. Empreinte.** La feuille `versions.base` (l'index des requêtes change) : lignes de sortie des lots, mode `--texte`, manifestes.
 - **K2. Ligne d'index `compilee` -> `partielle`** (la ligne reçoit `complement_non_represente(Mots)` à la fin de ses raisons ; les notes `recuperee(_)`
@@ -28,5 +28,5 @@ par la raison ajoutée à une définition déjà `partielle` ; `libelles_lus.pl`
 
 Lignes attendues d'après la spécification : 31A2523 en (`against`, `each`, `other`), 48C812 fr (`derrière`) ; toute autre ligne est listée après
 production, avec sa cause (mot, catégorie du bilan et fonction dans l'arbre).
-Par rapport aux références v0.3, des mots peuvent entrer dans `Mots` (occurrence, lien des `mark`, article hors `det`, exemples) ou en sortir
-(`mark` couvert par le lien) : chaque écart avec la v0.3 est listé après production.
+Par rapport aux références v0.4, des mots peuvent entrer dans `Mots` (occurrence d'un terme composé, unité étrangère) ou en sortir (`mark` d'une
+complétive coordonnée, `mark` couvert par le lien, nom en plusieurs mots épelé) : chaque écart avec la v0.4 est listé après production.

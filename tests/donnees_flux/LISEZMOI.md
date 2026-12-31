@@ -317,10 +317,10 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
 
 **Provenance, dixième étape : FCR** (un mot du libellé non représenté interdit `compilee` : `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 13 ;
-spécification `SPEC_COMPLEMENT_NON_REPRESENTE.md` v0.4 ; les références de la v0.2 et de la v0.3 sont remplacées). La sortie change légitimement : la raison `complement_non_represente(Mots)` s'ajoute à la fin des raisons de l'index (une ligne
+spécification `SPEC_COMPLEMENT_NON_REPRESENTE.md` v0.6 ; les références de la v0.2 et de la v0.3 sont remplacées, celles de la v0.4 sont reproduites à l'identique). La sortie change légitimement : la raison `complement_non_represente(Mots)` s'ajoute à la fin des raisons de l'index (une ligne
 `compilee` devient `partielle`, une ligne déjà `partielle` la reçoit pour information) et l'empreinte de l'index dans `versions.base`. Même procédure : classes
-écrites et gelées AVANT toute production (`provenance_lot_fcr/CLASSES_LOT_FCR.md`, sha256 `fd99389f…`) ; l'arbre « après » de la neuvième étape
-(`6dd1c4fb…`, `arbre_apres_lot_etape0.json`), **augmenté du seul diff du lot** (`provenance_lot_fcr/lot_fcr.diff` : `git diff a6267f35 03b78571`, restreint à
+écrites et gelées AVANT toute production (`provenance_lot_fcr/CLASSES_LOT_FCR.md`, sha256 `14cb2a4b…`) ; l'arbre « après » de la neuvième étape
+(`6dd1c4fb…`, `arbre_apres_lot_etape0.json`), **augmenté du seul diff du lot** (`provenance_lot_fcr/lot_fcr.diff` : `git diff a6267f35 75804d5f`, restreint à
 cinq fichiers moteur, ni docs ni tests), appliqué en trois voies. Chaque écart entre la résolution et le diff du lot est listé ligne à ligne
 (`provenance_lot_fcr/controle_hunks.txt`) :
 
@@ -344,10 +344,10 @@ catégorie dans le bilan et leur fonction dans l'arbre, est dans `provenance_lot
 2 manifestes) ; **deux codes** passent de `compilee` à `partielle` (`31A2523`, document en-05, `[against,each,other]` ; `48C812`, document fr-05,
 `[derrière]`), avec la raison de non-établissement `compilation_partielle` ; 155 occurrences de codes déjà partiels reçoivent la raison dans
 `compilation.raisons` et dans sa recopie (139 dans `descriptions_ci`, 12 dans `avec_fautes`, 4 en mode texte). Par rapport aux références de la v0.3,
-aucun code des sorties ne change (seule l'empreinte de l'index) ; dans l'index, 7 lignes de requêtes et 1 définition changent. Aucun statut de code, preuve, hypothèse,
+aucun code des sorties ne change (seule l'empreinte de l'index) ; dans l'index, 7 lignes de requêtes et 1 définition changent. Par rapport aux références de la v0.4, rien ne change : index (`89e7cbf3…`), définitions et les sept fichiers sont identiques octet pour octet (la v0.6 ne concerne aucune ligne de ces extraits). Aucun statut de code, preuve, hypothèse,
 nécessaire, usage, compteur ou récapitulatif ne change.
 
-**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_fcr.json` ; arbre résultant `1541f60cd9c8d234225edfdbc866a1b11e5c0fb5`. Les cinq fichiers
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_fcr.json` ; arbre résultant `de1891f85dcd08da8335397f74bb76c9e65ff499`. Les cinq fichiers
 résolus sont dans `provenance_lot_fcr/`. La description a été rejouée depuis un clone neuf : sept références identiques octet pour octet.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr.json`).
