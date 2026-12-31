@@ -63,6 +63,10 @@
     l'index d'avant d'un autre état de la ressource est refusé (charger_avant). Sans base : groupes SAUTÉS, avec un
     avertissement. Avec une base donnée, une donnée absente ou refusée fait échouer le test nommé
     heritage_noms_donnees:donnees_d_acceptation_presentes_et_chargees (les groupes sur la base réelle ne sont alors pas joués).
+    INVARIANT SOUS STANZA (groupe heritage_noms_invariant_stanza) : « aucune ligne ne gagne compilee » est en défaut sous la lecture
+    Stanza pour 73A237 en ; échec ATTENDU et NOMMÉ (décision G3 ; la spécification ne s'amende que sur un principe général vérifié).
+    Même contrôle que memes_lignes_et_invariants (violation/4), sur cette seule ligne : avant = l'index Stanza sans E-H
+    (OEDIPAMAAS_HERITAGE_AVANT_STANZA), après = requetes_index.pl de la base intégrale OEDIPAMAAS_BASE.
     OEDIPAMAAS_INDEX_APRES (requetes_index.pl reconstruit avec le nouveau code) active le contrôle sur
     l'index complet ; sans elle il est sauté, avec un avertissement.
     GÉNÉRATIF. Graine 20261226, ou OEDIPAMAAS_GRAINE_HERITAGE ; taille 150, ou OEDIPAMAAS_TAILLE_HERITAGE (par strate) ;
@@ -853,6 +857,30 @@ test(donnees_d_acceptation_presentes_et_chargees) :-
     ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION REFUSEE : il faut la base d'avant E-H (OEDIPAMAAS_HERITAGE_BASE, base_ref_2712b) ; chargement : ~q~n", [E]), fail ).
 :- end_tests(heritage_noms_donnees).
 :- endif.
+
+:- if(base_demandee).
+:- begin_tests(heritage_noms_invariant_stanza).
+test(aucune_ligne_ne_gagne_compilee_73A237_en) :-
+    index_stanza(avant, P0), index_stanza(apres, P1),
+    lire_lignes(P0, L0), lire_lignes(P1, L1),
+    findall(R, member(('73A237'-en)-R, L0), [R0]), findall(R, member(('73A237'-en)-R, L1), [R1]),
+    % précondition : avant E-H, la ligne n'est pas compilee
+    assertion(R0 = l(_, _, _, partielle, _)),
+    findall(X, violation(oui, R0, R1, X), Vs),
+    (   Vs == [] -> true ; format(user_error, "73A237 en (invariant de SPEC_HERITAGE_NOMS, lecture Stanza) : ~q~n", [Vs]) ),
+    assertion(Vs == []).
+:- end_tests(heritage_noms_invariant_stanza).
+:- endif.
+
+index_stanza(Cote, P) :-
+    (   chemin_stanza(Cote, P), exists_file(P) -> true
+    ;   variable_stanza(Cote, V),
+        format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION MANQUANTE : ~w (index Stanza, ~w l'heritage) ; ce test ECHOUE~n", [V, Cote]), fail
+    ).
+chemin_stanza(avant, P) :- getenv('OEDIPAMAAS_HERITAGE_AVANT_STANZA', P), P \== ''.
+chemin_stanza(apres, P) :- getenv('OEDIPAMAAS_BASE', B), B \== '', atomic_list_concat([B, '/requetes_index.pl'], P).
+variable_stanza(avant, 'OEDIPAMAAS_HERITAGE_AVANT_STANZA').
+variable_stanza(apres, 'OEDIPAMAAS_BASE/requetes_index.pl').
 
 :- begin_tests(heritage_noms_reel, [condition(base_disponible), setup(charger)]).
 
