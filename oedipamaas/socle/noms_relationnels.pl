@@ -33,7 +33,8 @@
                                sans_elision/2,           % +Mot, -Mot
                                genitif/2,                % +Mot, -MotSansMarque
                                lemmes_nom/2,             % +Mot, -Lemmes
-                               titre/1, mot_ferme/1, alphabetique/1
+                               titre/1, mot_ferme/1, alphabetique/1,
+                               elision_retiree/2         % +MotMinuscule, -Mot : definitions.pl (prefixe_de_formes/3)
                              ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
