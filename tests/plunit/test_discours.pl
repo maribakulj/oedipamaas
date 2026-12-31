@@ -654,7 +654,7 @@ chaine_ou_saut :-
 % la commande croirait WOLF déjà chargé
 enfant_noyau(Base, Langue, Texte) :-
     abolir_la_base_vide,
-    use_module('../../oedipamaas/socle/oedipamaas', []),
+    dossier_discours(D), directory_file_path(D, '../../oedipamaas/socle/oedipamaas', Moteur), use_module(Moteur, []),
     setenv('OEDIPAMAAS_SURETE', discours),
     oedipamaas:assertions_de_figure(Base, _{id: "x", texte: Texte, langue: Langue, genre: "description"}, Fs),
     forall(( member(entite(E, T, _), Fs), memberchk(portee(E, P), Fs) ), format("~w=~w~n", [T, P])).

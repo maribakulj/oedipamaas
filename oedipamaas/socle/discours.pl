@@ -75,7 +75,10 @@ nom_commun(t(_, _, _, _, 'NOUN', _, _, _, _, _)).
 
 praticien_nomme(Ts, La, T) :-
     nom_commun(T), mots_lus(T, Ms), dans_la_classe(La, Ms, praticien),
-    once(( interpretation:designe(Ts, T) ; groupe_avec_un_nom_propre(Ts, T) )).
+    once(( interpretation:designe(Ts, T) ; possede(Ts, T) ; groupe_avec_un_nom_propre(Ts, T) )).
+
+% designe/2 ne voit pas `nmod:poss` (enfant/5 compare la relation de base) : « His painter »
+possede(Ts, t(S, I, _, _, _, _, _, _, _, _)) :- member(t(S, _, _, _, _, _, I, 'nmod:poss', _, _), Ts), !.
 
 % apposition, compound ou flat dans un sens ou dans l'autre ; attribut d'un sujet nom propre ; complément en « as »,
 % « comme », « en tant que » d'un verbe dont le sujet est un nom propre
@@ -110,7 +113,7 @@ objet_designe(Ts, La, X) :-
     member(T, Ts), candidat_objet(T),
     (   ( d3_a(Ts, La, T) ; d3_b(Ts, La, T) )
     ->  ( X = T ; complement_d_oeuvre(Ts, La, T, X) )                 % D3-c
-    ;   d3_d(Ts, T), X = T
+    ;   d3_d(Ts, La, T), X = T
     ).
 
 % D3-a : « this cup », « cette assiette », sauf si le lemme est déjà apparu avec un déterminant indéfini, ou si le nom a un sens de
@@ -164,11 +167,14 @@ preposition_de_lieu(Ts, S, I) :-
 % D3-d : les trois cas où la règle X2 (portees) donne à un nom la portée oeuvre hors de l'option doute, écrits ici non_ancre. Comme dans
 % X2 (interpretation:portee_du_discours/3 et portee_nominale/3), le complément d'un style et l'auteur désigné, qui y reçoivent une autre
 % portée, n'en sont pas
-d3_d(Ts, T) :-
+d3_d(Ts, La, T) :-
     \+ interpretation:complement_d_un_style(Ts, T),
     \+ ( interpretation:auteur_de_l_oeuvre(T), interpretation:designe(Ts, T) ),
     (   oeuvre_designee(Ts, T)
-    ;   interpretation:sujet_d_une_figuration(Ts, T)
+    ;   interpretation:sujet_d_une_figuration(Ts, T),               % « A woman shows a child a book » : une figure, non une image
+        mots_lus(T, Ms),
+        (   dans_la_classe(La, Ms, oeuvre) -> true                 % « affiche » a aussi un sens de personne dans WOLF
+        ;   \+ dans_un_fichier(La, Ms, ['noun.person', 'noun.animal']) )
     ;   interpretation:contenant_de_la_scene(Ts, T), interpretation:l_oeuvre_certaine(T)
     ), !.
 

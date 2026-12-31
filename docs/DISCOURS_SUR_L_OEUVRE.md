@@ -40,7 +40,7 @@ deux corrections de grammaire, qui valent sous `discours` seulement. Une asserti
 
 **D2, le praticien nommé.** Un nom dont un sens est de la classe `praticien` (racines : painter, sculptor, photographer,
 printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, sans ses hyponymes) est retiré :
-- s'il est désigné (`designe/2`) : règle X2 en vigueur, « the artist » ;
+- s'il est désigné (`designe/2` : règle X2 en vigueur, « the artist ») ou possédé (`nmod:poss`, « his painter ») ;
 - ou s'il forme un groupe avec un nom propre : apposition, `compound` ou `flat` dans un sens ou dans l'autre (« the British artist
   X », « X, a master draftsman »), attribut dont le sujet est un nom propre (« X is an artist »), ou complément en « as » /
   « comme » / « en tant que » d'un verbe dont le sujet est un nom propre.
@@ -56,12 +56,13 @@ printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, s
 - D3-c : si `T` relève de D3-a ou D3-b, ses compléments (`nmod` sans préposition de lieu, `compound`) qui sont eux-mêmes de la classe
   `oeuvre`, et leurs `compound` (« this set of fan paintings ») ;
 - D3-d : les trois cas où la règle X2 (`portees`) donne à un nom la portée `oeuvre` hors de l'option `doute` : l'œuvre désignée, le sujet d'une figuration (« une affiche
-  montre… »), le contenant de la scène (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
+  montre… », jamais un nom qui a un sens de personne ou
+  d'animal, sauf s'il nomme une œuvre), le contenant de la scène (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
 
 **D4, la fiche technique.** Une phrase sans verbe conjugué hors d'une subordonnée ou d'une participiale, dont la racine n'a ni sujet, ni objet, ni auxiliaire, dont la racine n'a pas de déterminant et n'est pas un nom de pont. Sa
 **liste** est faite de la racine et de ses `conj` ; ses **compléments**, des `nmod`, `appos`, `compound`, `flat` et `obl` nominaux
 de la liste, avec leurs `conj` et `nmod`. Soit la classe `matiere_ou_outil` (racines : writing implement, nib, ink, pigment, coloring
-material, paint, applicator, fabric, paper comme matière, metal, plant material, building material, plumbago). Un nom absent de la ressource est neutre. La phrase est une fiche
+material, paint, applicator, fabric, paper comme matière, metal, plant material, building material, plumbago). Un nom absent de la ressource est neutre ; il compte hors des deux classes. La phrase est une fiche
 technique si :
 - la racine est de la classe `oeuvre` (« Dessin au crayon ») ; ou
 - deux noms au moins de la liste et des compléments sont de la classe `matiere_ou_outil`, ou un seul avec un nom neutre, et au plus la moitié de la liste est
