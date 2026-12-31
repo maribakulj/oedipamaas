@@ -841,7 +841,7 @@ date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et X
   protocole définitif est validé avant l'ouverture de tout scellé.
 
 ### SEL-20. Sélection contextuelle
-- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée. SEL.Q2 remplacée en partie par NEU-31 (§ XXIV).
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée. SEL.Q2 remplacée en partie par NEU-31, puis rétablie par SYM-31 (31/12, § XXIV).
 - **SEL.Q1 (= CAH.Q11) :** deux agents indépendants et adjudication, cible de 25 % de contre-annotation humaine répartie
   entre langues.
 - **SEL.Q2 :** comparaisons avec des méthodes neuronales autorisées en évaluation hors ligne, sous réserve des licences,
@@ -1466,8 +1466,8 @@ décidée.
 ## XXIV. Arbitrages et orientations du 31/12
 
 Message de la propriétaire du 31/12, 20 h 45 UTC, « à la suite de l'analyse des derniers développements » (douze points,
-repris dans leur ordre). Tous les points ci-dessous : **auteur :** propriétaire ; **état :** décidée. Les passages entre
-guillemets sont ses termes. La compatibilité avec les décisions antérieures est au tableau final de cette section.
+repris dans leur ordre). Tous les points ci-dessous : **auteur :** propriétaire ; **état :** décidée, sauf mention contraire (NEU-31 et un point de
+PRI-31 sont remplacés par SYM-31). Les passages entre guillemets sont ses termes. La compatibilité avec les décisions antérieures est au tableau final de cette section.
 
 ### OBJ-31. Objectif prioritaire (point 1)
 - La priorité est « un premier chemin complet, fiable et reproductible, allant d'une description réelle d'œuvre à des codes
@@ -1542,6 +1542,7 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
   satisfaites. »
 
 ### NEU-31. Méthodes statistiques et neuronales (point 8)
+- **État : remplacée par SYM-31** le même jour (instructions du projet, 21 h 48 UTC). Le texte d'origine reste ci-dessous.
 - « Je souhaite revenir explicitement sur la restriction générale des méthodes statistiques et neuronales. »
 - **Conservé :** « un noyau de raisonnement logique formel, déterministe et vérifiable ». « En revanche, je ne vois aucune
   raison scientifique d'interdire par principe l'emploi de réseaux de neurones ou de méthodes statistiques pour améliorer
@@ -1589,6 +1590,7 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
   garantir leur sauvegarde indépendante et démontrer la restauration effective des archives chiffrées. »
 
 ### PRI-31. Suite du travail (point 12)
+- *Le point (4) relève désormais du projet Neuroedipamaas (SYM-31) ; les cinq autres demeurent.*
 - **Le prochain cycle se concentre principalement sur :** (1) la fidélité de la compilation ; (2) la qualification d'une
   première famille bilingue ; (3) l'amélioration de l'analyse sémantique ; (4) l'expérimentation d'approches
   neuro-symboliques ; (5) la validation sur des descriptions réelles d'œuvres ; (6) la résolution des problèmes
@@ -1597,19 +1599,40 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
   être déduit des orientations existantes ». « Les décisions techniques courantes et réversibles doivent être prises de
   manière autonome, documentées et évaluées. »
 
+### SYM-31. Périmètre symbolique du projet (instructions du 31/12, 21 h 48 UTC)
+- **Source :** instructions générales du projet, réécrites par la propriétaire une heure après le message ci-dessus (copie :
+  `/mnt/project-files/registre_3112/INSTRUCTIONS_PROJET_3112_2248.md`). **Remplace NEU-31** et le point (4) de PRI-31.
+- « Oedipamaas est un projet d'intelligence artificielle symbolique. » Le noyau Prolog « doit rester déterministe,
+  vérifiable, autonome et indépendant d'un LLM » (§ 3).
+- « Les expérimentations de nature neuro-symbolique, l'entraînement de réseaux de neurones et le développement de
+  représentations sémantiques apprises relèvent d'un autre projet, Neuroedipamaas. Ne pas transférer ces chantiers dans
+  Oedipamaas sans décision explicite du responsable du projet. »
+- Raison donnée : « préserver l'indépendance scientifique entre ces deux approches, afin de permettre une comparaison
+  rigoureuse de leurs capacités, de leurs limites, de leurs garanties et de leurs coûts ».
+- « Les analyseurs linguistiques déjà prévus par l'architecture et les décisions du projet, notamment Stanza et UDPipe,
+  restent autorisés dans leur rôle défini. »
+- « Une comparaison avec un LLM n'est pas interdite, mais elle ne constitue pas un objectif central du projet. » Le
+  fonctionnement normal du moteur ne dépend ni d'un LLM ni d'une API générative distante (§ 9).
+- *Glose de l'orchestrateur :* SEL-20 (SEL.Q2) reprend sa portée du 20/12 : méthodes neuronales en comparaison, hors ligne,
+  jamais dépendances du moteur ni références de vérité. Les instructions ne nomment pas les méthodes statistiques sans
+  apprentissage neuronal ni représentation apprise (fréquences, par exemple) : elles restent régies par SEL-20 et SEN-24.
+- *Glose de l'orchestrateur :* les autres paragraphes des instructions ont été comparés au registre. Ils le confirment, sans
+  autre contradiction. Produire des annotations utilisables pour entraîner un modèle (objectif du 15/12) reste possible ;
+  l'entraînement lui-même relève de l'autre projet.
+
 ### Compatibilité avec les décisions antérieures
 
 *Glose de l'orchestrateur, demandée par la propriétaire (point 12).* Aucune contradiction n'oblige à une nouvelle décision.
 
 | décision antérieure | effet du 31/12 |
 |---|---|
-| SEL-20 (SEL.Q2) : méthodes neuronales « en évaluation hors ligne, […] sans en faire des dépendances du moteur ni des références de vérité » | **remplacée en partie** par NEU-31 : elles peuvent aussi proposer des interprétations, en expérimentation contrôlée. « Ni des références de vérité » demeure, ainsi que la réserve des licences. Lecture prudente : aucune dépendance de la production avant qualification ; l'expérience reste sous option désactivée (INT-31) |
-| SEN-24 : « approches symboliques de désambiguïsation lexicale » | **élargie** par NEU-31 |
-| HL-23, ORI-24, SEL-25, PRI-26 : hors ligne, sans LLM à l'exécution | **maintenues** ; NEU-31 autorise des modèles neuronaux, non un LLM à la place du moteur |
-| BUT-23 : proposition de définitions écrites par un modèle de langage retirée | **maintenue** pour des définitions écrites comme connaissances ; NEU-31 permet qu'un modèle propose une lecture d'un libellé, identifiée comme telle |
-| OBJ-20, PERF-20 : pas de compétition contre des modèles neuronaux ; pas de dépendance à des GPU | **maintenues** ; NEU-31 garde la maîtrise du coût de calcul parmi les objectifs centraux |
+| SEL-20 (SEL.Q2) : méthodes neuronales « en évaluation hors ligne, […] sans en faire des dépendances du moteur ni des références de vérité » | **maintenue** : élargie par NEU-31, puis rétablie dans sa portée par SYM-31 |
+| SEN-24 : « approches symboliques de désambiguïsation lexicale » | **maintenue** (SYM-31) |
+| HL-23, ORI-24, SEL-25, PRI-26 : hors ligne, sans LLM à l'exécution | **maintenues** et confirmées par SYM-31 |
+| BUT-23 : proposition de définitions écrites par un modèle de langage retirée | **maintenue** |
+| OBJ-20, PERF-20 : pas de compétition contre des modèles neuronaux ; pas de dépendance à des GPU | **maintenues** |
 | PRI-25 (ordre), PRI-26 (priorités) | **remplacées** par PRI-31 pour les priorités ; leurs principes demeurent, dont le refus des pertes de rappel injustifiées |
-| REO-26 : un seul chantier principal, les autres en pause sauf s'ils servent ce chemin ou le rappel | **confirmée** dans son objet (OBJ-31) et **élargie** par PRI-31 (l'expérimentation neuro-symbolique s'ajoute) |
+| REO-26 : un seul chantier principal, les autres en pause sauf s'ils servent ce chemin ou le rappel | **confirmée** dans son objet (OBJ-31) |
 | PRI-26, REO-26 : réserve sur la PR #132 | **levée** par REL-31, sous les conditions de fusion |
 | E2-25 (Q-C, option A pour le français) | **précisée** par MUL-31 : une clôture locale française est recevable aux conditions de CLO-26 |
 | VER-26 : A à titre conservatoire, puis C | **maintenue et précisée** par MUL-31 : passer à C ; trois états de version à distinguer |
@@ -1640,7 +1663,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | O3.Q1 (avec O3.Q8) : ce qu'une règle automatique peut retirer | LEX-20 : seulement après qualification indépendante, contre-annotation et seuil fixé d'avance | 20/12 |
 | LIC.Q4 (= SEL.Q6) : DBnary et le partage à l'identique | SEL-20 : traité comme BY-SA en attendant confirmation | 20/12 |
 | LIC.Q1 : contacts avec les auteurs | SEL-20 : demandes préparées, jamais envoyées automatiquement ; l'envoi reste à la propriétaire | 20/12 |
-| SEL.Q2, O3.Q6, LIC.Q8 (artefacts appris, B4 du bilan) | SEL-20 (SEL.Q2) : évaluation hors ligne seulement, jamais dépendance du moteur ni référence de vérité ; remplacée en partie par NEU-31 | 20/12, 31/12 |
+| SEL.Q2, O3.Q6, LIC.Q8 (artefacts appris, B4 du bilan) | SEL-20 (SEL.Q2) : évaluation hors ligne seulement, jamais dépendance du moteur ni référence de vérité ; confirmé par SYM-31 | 20/12, 31/12 |
 | SEL.Q9 | réglée par correction de la prémisse (C8 du bilan) : B3 = politique `historique` | 16/12 |
 | F-12.lecture | F-12 | 17/12 |
 | Q-A, Q-B, Q-C, Q-D, Q-E, Q-F, Q-G (étape 2, `docs/ETAPE2_SENS_LIBELLES.md`) | E2-25 | 25/12 |
@@ -1656,7 +1679,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | type de l'œuvre : contenu ou non | PER-31 : deux périmètres distincts à étudier, conventions fixées avant les prochaines mesures | 31/12 |
 | ancrage déictique (« ce personnage ») | PER-31 : expérimentation sous option désactivée | 31/12 |
 | un seul membre et le code du groupe (fils de Noé) ; partition de `Tetes` | REL-31 : non, proposition conditionnelle distincte au plus ; option (a), mot à mot | 31/12 |
-| emploi de modèles statistiques ou neuronaux (dont B4 du bilan du 16/12) | NEU-31 : expérimentations contrôlées autorisées ; ils proposent, le noyau établit | 31/12 |
+| neuro-symbolique, entraînement de réseaux de neurones, représentations apprises (dont B4 du bilan du 16/12) | SYM-31 : hors d'Oedipamaas, dans le projet Neuroedipamaas, sauf décision explicite ; Stanza et UDPipe restent autorisés dans leur rôle (remplace NEU-31) | 31/12 |
 
 ### 2. Choix techniques réversibles (orchestrateur)
 
