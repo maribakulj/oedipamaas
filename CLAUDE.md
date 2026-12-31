@@ -42,11 +42,15 @@ vérifiables. Pas de LLM à l'exécution. Tout le travail (docs, commits, PR) es
   leurs scripts de construction : la liste est au § 3 de `docs/ORGANISATION_AGENTS.md`.
 - **L'oracle, les références et les critères d'acceptation ne se modifient jamais d'après les sorties du moteur.** On ne
   désactive aucun test. On garde les mesures défavorables et anciennes. Pas de repli silencieux.
+- **Modèles statistiques et neuronaux** (NEU-31 du registre) : admis en expérimentation contrôlée, hors ligne et sous option
+  désactivée. Ils proposent des interprétations, identifiées comme telles ; le noyau Prolog en établit les conséquences.
+  Une prédiction n'est ni une preuve ni une connaissance. Toujours pas de LLM à l'exécution.
 - **Les décisions de la propriétaire ne sont prises par aucun agent.** On les formule, avec leurs options.
 - **Aucune information personnelle de la propriétaire** dans une requête extérieure. Aucun identifiant de modèle dans
   les fichiers du dépôt, hormis le frontmatter des agents et le journal des délégations.
 - **Commits :** un message en français. Les **PR :** un corps en français. **Intégration** (INT-20b du registre) : une PR
   est fusionnée dès que ses tests passent sur `main` à jour, que la revue nécessaire est faite sans point bloquant, que
   les invariants et décisions sont respectés et que ses résultats et limites sont documentés ; elle ne reste ouverte que
-  pour une raison explicite. L'intégration est centralisée dans un seul fil. **Fusions :** des commits de fusion, avec
+  pour une raison explicite. Une expérimentation non qualifiée entre sous une option désactivée, sans effet sur la
+  production (INT-31). L'intégration est centralisée dans un seul fil. **Fusions :** des commits de fusion, avec
   un contrôle de la CI de `main` après chacune.
