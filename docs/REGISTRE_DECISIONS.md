@@ -841,7 +841,7 @@ date (`ORI-20`, `INT-20`…). Pas de nouveaux numéros F-, comme aux § XII et X
   protocole définitif est validé avant l'ouverture de tout scellé.
 
 ### SEL-20. Sélection contextuelle
-- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée.
+- **Date :** 20/12. **Auteur :** propriétaire. **État :** décidée. SEL.Q2 remplacée en partie par NEU-31 (§ XXIV).
 - **SEL.Q1 (= CAH.Q11) :** deux agents indépendants et adjudication, cible de 25 % de contre-annotation humaine répartie
   entre langues.
 - **SEL.Q2 :** comparaisons avec des méthodes neuronales autorisées en évaluation hors ligne, sous réserve des licences,
@@ -1144,7 +1144,7 @@ ATT-24 (§ XIX). Tous les points ci-dessous : **auteur :** propriétaire ; **ét
   les gains.
 
 ### GRA-24. Compilation et interprétation grammaticale
-- **PR #95 suspendue dans sa forme actuelle** (confirmé). Le passif réduit devient un cas d'étude d'un mécanisme plus
+- **PR #95 suspendue dans sa forme actuelle** (confirmé ; *fermée sans fusion le 31/12, § XXIV, INT-31*). Le passif réduit devient un cas d'étude d'un mécanisme plus
   général d'interprétation des structures grammaticales et d'attribution des rôles sémantiques : rechercher les
   principes communs aux constructions actives, passives, participiales, nominalisées et elliptiques, plutôt que des
   corrections indépendantes pour chacune.
@@ -1274,7 +1274,8 @@ résultats négatifs sont documentés. Les questions Q-A à Q-G sont celles de `
   complexité combinatoire. Les 2 291 définitions anglaises et 2 544 définitions françaises dont les seuls obstacles
   identifiés concernent les rôles (`docs/mesures/ETAPE1_LECTURES_2412.md`) sont une piste prioritaire.
 - Un **mécanisme général** pour les constructions actives, passives, participiales, nominalisées et elliptiques, et non
-  une accumulation de correctifs spécifiques. La **PR #95 reste suspendue** dans sa forme actuelle.
+  une accumulation de correctifs spécifiques. La **PR #95 reste suspendue** dans sa forme actuelle (*fermée sans
+  fusion le 31/12, § XXIV, INT-31*).
 
 ### SEL-25. Sélection contextuelle des sens
 - Poursuite validée des expérimentations sur la combinaison B2-Lesk. Le gain de 4,6 points en français (PR #122) est
@@ -1299,6 +1300,7 @@ résultats négatifs sont documentés. Les questions Q-A à Q-G sont celles de `
 - **Faire vérifier le script de tirage indépendant avant toute nouvelle qualification.**
 
 ### PRI-25. Priorité aux améliorations effectives
+- *Ordre des priorités remplacé par PRI-31 (31/12).*
 - Analyser rapidement les **160 classifications erronées** préparées dans l'étape 0
   (`docs/mesures/ETAPE0_REGLE_DE_SORTIE_2412.md`) : identifier les causes effectives des erreurs, et pas uniquement les
   indicateurs présents dans les preuves.
@@ -1419,7 +1421,8 @@ ci-dessous : **auteur :** propriétaire ; **état :** décidée.
   avant la résolution des problèmes identifiés.
 - Le prochain objectif demeure un **premier ensemble substantiel de codes certifiés**, avec une précision qualifiée, un
   rappel mesuré et un coût computationnel raisonnable.
-- *Révisé par REO-26 (26/12, après-midi) pour l'organisation du travail.*
+- *Révisé par REO-26 (26/12, après-midi) pour l'organisation du travail ; priorités remplacées par PRI-31, et réserve sur la PR #132 levée par REL-31
+  sous les conditions de fusion (31/12).*
 - Œdipamaas doit rester un moteur généraliste de raisonnement linguistique et sémantique, hors ligne, sans LLM à l'exécution et
   sans accumulation de règles ad hoc propres à Iconclass.
 - *Glose de l'orchestrateur :* voir aussi PRI-25 (ordre des priorités du 25/12).
@@ -1452,21 +1455,182 @@ décidée.
 - *Glose de l'orchestrateur :* la proposition se présentait comme un changement des priorités du 26/12 (PRI-26) ; son
   acceptation en révise donc l'organisation. La liste des problèmes de PRI-26 n'est pas retirée par le message, mais les
   chantiers qui les traitent ne continuent que s'ils servent le chemin ou le rappel, sauf les travaux en cours, qui doivent
-  se finir proprement. La réserve de PRI-26 sur la PR #132 demeure.
+  se finir proprement. La réserve de PRI-26 sur la PR #132 demeure
+  *(levée le 31/12 par REL-31, sous les conditions de fusion)*.
 - *Glose de l'orchestrateur (exécution) :* le chantier principal est le fil « Construire un chemin complet vers un code
   fiable ». Les travaux en cours (les PR #139, #142 et #132 notamment) vont à leur terme avec leurs critères, sans
   raccourci. La politique de fusion (INT-20b) est inchangée.
 
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 26/12, 15 h)
+## XXIV. Arbitrages et orientations du 31/12
+
+Message de la propriétaire du 31/12, 20 h 45 UTC, « à la suite de l'analyse des derniers développements » (douze points,
+repris dans leur ordre). Tous les points ci-dessous : **auteur :** propriétaire ; **état :** décidée. Les passages entre
+guillemets sont ses termes. La compatibilité avec les décisions antérieures est au tableau final de cette section.
+
+### OBJ-31. Objectif prioritaire (point 1)
+- La priorité est « un premier chemin complet, fiable et reproductible, allant d'une description réelle d'œuvre à des codes
+  Iconclass correctement justifiés, en français et en anglais ».
+- « La sophistication du noyau logique, le nombre de définitions compilées, le nombre de tests ou la quantité de
+  documentation ne constituent pas en eux-mêmes des indicateurs de réussite. Ils doivent être au service de la qualité
+  effective de l'indexation. »
+
+### PUB-31. Publication et certification des codes : Q-P1, Q-P2, Q-P3 (point 2)
+Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas celui de la campagne A, § XII.)
+- **Q-P1 : option C pour le premier pilote** (publication sous hypothèse, seulement pour l'inventaire du mot égal et la
+  désignation) ; **B conservée « comme orientation générale à étudier à terme »** (toute nature d'hypothèse, strate par
+  strate).
+- **Q-P2 :** « j'autorise l'étude et la qualification distincte des liens lexicaux français non attestés, sans jamais les
+  présenter comme des connaissances attestées ».
+- **Q-P3 : non.** « Les codes conditionnels, même empiriquement qualifiés, ne doivent pas être confondus avec les codes
+  établis dans les jalons J1, J2 et V1. »
+- **Trois catégories distinctes :** codes établis ; codes conditionnels empiriquement qualifiés ; propositions
+  exploratoires non qualifiées.
+- « Aucune modification opportuniste des seuils ni aucun contournement des obstacles de fidélité ne sont autorisés. »
+- *Glose de l'orchestrateur :* Q-P2 autorise l'étude et la qualification ; le message ne dit pas qu'une strate française
+  ainsi qualifiée est publiable dans le pilote, dont l'option C exclut toute connaissance non attestée. Lecture prudente
+  retenue : elle ne l'est pas sans décision.
+
+### MUL-31. Architecture multilingue et clôture lexicale (point 3)
+- **Lecture de CLO-26 pour Q-C' confirmée :** « Une clôture locale peut être étudiée aussi bien en français qu'en anglais,
+  dans un périmètre explicitement défini, indépendamment évalué et révisable. » Aucune « déclaration arbitraire
+  d'exhaustivité lexicale ».
+- **Divergences entre versions d'un libellé :** « poursuivre vers l'option C de VER-26 : évaluer la fidélité des différentes
+  versions, sans préséance systématique de l'anglais ». **Distinguer une version non formalisée, une version absente et une
+  version contradictoire.**
+- *Glose de l'orchestrateur :* les mentions « lecture à confirmer par la propriétaire » de `docs/ETAPE2_SENS_LIBELLES.md` et
+  `docs/ARCHITECTURE_MULTILINGUE.md` sur Q-C' sont donc levées. L'option A de VER-26 reste la règle conservatoire tant que
+  C n'est pas en place.
+
+### IDE-31. Identité des entités et familles, CE7/CE8 (point 4)
+- « Des variables différentes ne doivent pas nécessairement désigner des individus différents. Inversement, leur coréférence
+  ne peut pas être autorisée systématiquement. »
+- La distinction doit être **représentée explicitement** lorsqu'elle résulte de la cardinalité, de l'incompatibilité sémantique ou
+  de la construction linguistique. Ses exemples : « un lion et un animal », « un lion et un agneau » et « deux lions » ne
+  présentent pas les mêmes contraintes d'identité.
+- À intégrer « dans les signatures et les protocoles de qualification des familles avant toute approbation concernée ».
+
+### FID-31. Fidélité des définitions et D5 (point 5)
+- Poursuivre **en priorité** le travail sur la fidélité des définitions et des requêtes compilées. Les résultats de FCR sont
+  encourageants, mais « les quelque 49 718 définitions compilées non examinées constituent une limite importante ».
+- **Étudier un mécanisme de fidélité propre aux définitions**, indépendamment du statut de leur requête correspondante.
+- « Une définition ne doit jamais être considérée comme intégralement compilée lorsqu'une information sémantique
+  essentielle disparaît. »
+
+### PER-31. Contenu représenté et type de l'œuvre (point 6)
+- **Distinguer explicitement :** ce que l'œuvre représente ; le type, le support, la technique ou les caractéristiques
+  formelles de l'œuvre elle-même ; les entités simplement mentionnées dans son contexte historique, documentaire ou
+  biographique. Toutes peuvent intéresser l'indexation patrimoniale, « mais elles ne doivent pas être confondues ».
+- **Étudier deux périmètres d'indexation distincts**, le contenu représenté et les caractéristiques de l'œuvre, « avec des
+  preuves et des évaluations séparées ». « Les conventions devront être fixées avant les prochaines mesures. »
+- **Expressions déictiques** (« ce personnage ») : « je valide l'expérimentation sous option désactivée avant toute
+  activation générale » (*glose de l'orchestrateur :* c'est l'option (c) de `docs/PORTEE_NEGATION_MODALITE.md`).
+- *Glose de l'orchestrateur :* répond à la question du « type de l'œuvre » (`docs/mesures/FIGURATION_2512.md`) pour les
+  mesures à venir. Les mesures déjà faites gardent leur verdict : F2 à F4 et les options de portée restent non
+  qualifiées et désactivées (EVA-31 interdit de changer un critère après observation des résultats).
+- *Exécution :* conventions proposées par l'orchestrateur dans `docs/PERIMETRES_INDEXATION.md` (PR #174), avec le critère
+  des règles de filtrage (EVA-31).
+
+### REL-31. Désignations relationnelles et PR #132 (point 7)
+- « La mention d'un individu n'établit pas à elle seule la présence du groupe auquel il appartient. » La mention de Noé
+  n'établit pas celle de ses fils ; la présence d'un seul fils de Noé n'établit pas automatiquement le groupe.
+- L'appartenance partielle « peut néanmoins alimenter des propositions distinctes, explicitement conditionnelles ».
+- **Partition de `Tetes` dans les signatures relationnelles : option (a), mot à mot**, « en conservant les identités
+  lexicales entre la branche relationnelle et le reste de la requête ».
+- « Achever les vérifications nécessaires et intégrer la PR #132 dès que ses véritables conditions de fusion sont
+  satisfaites. »
+
+### NEU-31. Méthodes statistiques et neuronales (point 8)
+- « Je souhaite revenir explicitement sur la restriction générale des méthodes statistiques et neuronales. »
+- **Conservé :** « un noyau de raisonnement logique formel, déterministe et vérifiable ». « En revanche, je ne vois aucune
+  raison scientifique d'interdire par principe l'emploi de réseaux de neurones ou de méthodes statistiques pour améliorer
+  la construction des représentations sémantiques. »
+- **Autorisé : des expérimentations contrôlées**, notamment sur la désambiguïsation lexicale ; l'attribution des rôles
+  sémantiques ; la résolution des coréférences ; la reconnaissance et la désambiguïsation des entités ; l'extraction des
+  relations ; la distinction entre contenu représenté et contenu mentionné ; la compréhension et la compilation des libellés
+  Iconclass.
+- **Architecture neuro-symbolique à envisager :** « les modèles neuronaux proposent des interprétations et le noyau Prolog
+  établit les conséquences logiques de ces interprétations ». Les prédictions neuronales « doivent rester identifiables
+  comme telles et ne doivent pas être assimilées à des preuves ou à des connaissances certaines ».
+- **Limites :** ne pas « remplacer Oedipamaas par un LLM, ni rendre son fonctionnement dépendant d'une API générative
+  distante. L'autonomie, la maîtrise du coût de calcul, la traçabilité et la reproductibilité demeurent des objectifs
+  centraux. »
+- *Glose de l'orchestrateur :* HL-23 (hors ligne, sans LLM à l'exécution) n'est pas retirée par le message et reste en
+  vigueur. Une prédiction neuronale entre donc comme hypothèse nommée, avec le modèle et sa version ; elle ne produit aucun
+  code établi (lecture prudente retenue), et n'entre pas dans le K de production.
+
+### EVA-31. Évaluation (point 9)
+- Privilégier « les mesures de bout en bout sur des descriptions réelles », avec une distinction rigoureuse entre données
+  de développement et données indépendantes de qualification.
+- Distinguer les annotations produites par des modèles des annotations humaines. « Un accord entre plusieurs LLM ne
+  constitue pas à lui seul une validation scientifique indépendante. »
+- **Critères des règles de filtrage :** réflexion méthodologique autorisée, « à condition de fixer prospectivement les
+  seuils, les tailles d'échantillon et les critères de non-régression ». « Il ne faut pas modifier les critères après
+  observation des résultats pour faire passer une expérience. »
+
+### INT-31. Intégration continue et organisation du travail (point 10)
+- Les problèmes de reproductibilité liés à Stanza et UDPipe et les tests précédemment sautés « doivent être traités
+  sérieusement ». Les versions des analyseurs, modèles linguistiques, ressources lexicales et dépendances déterminantes
+  « doivent être identifiées et reproductibles ».
+- « Une CI verte sur extraits ne suffit pas lorsque la modification concerne la compilation ou le raisonnement sur la base
+  intégrale. »
+- « Je ne veux plus d'une accumulation inutile de PR ouvertes. » « Dès qu'une PR est complète, relue, conforme aux décisions et que ses
+  tests requis passent, elle doit être fusionnée sans attendre un nouvel arbitrage de ma part. »
+- « Les expérimentations non qualifiées peuvent être intégrées sous une option explicitement désactivée si elles ne
+  modifient pas le comportement de production. »
+- « Limiter la multiplication des chantiers documentaires et privilégier les développements produisant des gains
+  fonctionnels mesurables. »
+- *Exécution (intégration) :* la règle des tests sur base complète est dans `docs/INTEGRATION.md`. La PR #95, suspendue
+  par GRA-24 et GRA-25, est fermée sans fusion et sa branche est gardée ; les raisons sont dans son corps.
+
+### CONS-31. Conservation des données (point 11)
+- « Je n'autorise pas encore la suppression irréversible des archives en clair ou des clés de qualification. Il faut d'abord
+  garantir leur sauvegarde indépendante et démontrer la restauration effective des archives chiffrées. »
+
+### PRI-31. Suite du travail (point 12)
+- **Le prochain cycle se concentre principalement sur :** (1) la fidélité de la compilation ; (2) la qualification d'une
+  première famille bilingue ; (3) l'amélioration de l'analyse sémantique ; (4) l'expérimentation d'approches
+  neuro-symboliques ; (5) la validation sur des descriptions réelles d'œuvres ; (6) la résolution des problèmes
+  d'intégration et de reproductibilité.
+- La propriétaire n'est sollicitée que « lorsque subsiste un véritable arbitrage scientifique ou stratégique qui ne peut pas
+  être déduit des orientations existantes ». « Les décisions techniques courantes et réversibles doivent être prises de
+  manière autonome, documentées et évaluées. »
+
+### Compatibilité avec les décisions antérieures
+
+*Glose de l'orchestrateur, demandée par la propriétaire (point 12).* Aucune contradiction n'oblige à une nouvelle décision.
+
+| décision antérieure | effet du 31/12 |
+|---|---|
+| SEL-20 (SEL.Q2) : méthodes neuronales « en évaluation hors ligne, […] sans en faire des dépendances du moteur ni des références de vérité » | **remplacée en partie** par NEU-31 : elles peuvent aussi proposer des interprétations, en expérimentation contrôlée. « Ni des références de vérité » demeure, ainsi que la réserve des licences. Lecture prudente : aucune dépendance de la production avant qualification ; l'expérience reste sous option désactivée (INT-31) |
+| SEN-24 : « approches symboliques de désambiguïsation lexicale » | **élargie** par NEU-31 |
+| HL-23, ORI-24, SEL-25, PRI-26 : hors ligne, sans LLM à l'exécution | **maintenues** ; NEU-31 autorise des modèles neuronaux, non un LLM à la place du moteur |
+| BUT-23 : proposition de définitions écrites par un modèle de langage retirée | **maintenue** pour des définitions écrites comme connaissances ; NEU-31 permet qu'un modèle propose une lecture d'un libellé, identifiée comme telle |
+| OBJ-20, PERF-20 : pas de compétition contre des modèles neuronaux ; pas de dépendance à des GPU | **maintenues** ; NEU-31 garde la maîtrise du coût de calcul parmi les objectifs centraux |
+| PRI-25 (ordre), PRI-26 (priorités) | **remplacées** par PRI-31 pour les priorités ; leurs principes demeurent, dont le refus des pertes de rappel injustifiées |
+| REO-26 : un seul chantier principal, les autres en pause sauf s'ils servent ce chemin ou le rappel | **confirmée** dans son objet (OBJ-31) et **élargie** par PRI-31 (l'expérimentation neuro-symbolique s'ajoute) |
+| PRI-26, REO-26 : réserve sur la PR #132 | **levée** par REL-31, sous les conditions de fusion |
+| E2-25 (Q-C, option A pour le français) | **précisée** par MUL-31 : une clôture locale française est recevable aux conditions de CLO-26 |
+| VER-26 : A à titre conservatoire, puis C | **maintenue et précisée** par MUL-31 : passer à C ; trois états de version à distinguer |
+| QC-4, V1-24, V1-24b : jalons sur les codes certifiés | **maintenues** ; PUB-31 (Q-P3) exclut les codes conditionnels. Aucun code n'était établi au 26/12 (`docs/CHEMIN_COMPLET_2612.md`, § 5) |
+| ATT-24, ATT-24b : accord de deux ressources, sinon abstention | **maintenues** pour l'attestation ; PUB-31 (Q-P2) ouvre une étude à part |
+| QC-1b : contre-annotation par un modèle, pour le moment | **maintenue** ; EVA-31 demande de distinguer ces jugements des annotations humaines ; un accord entre plusieurs LLM ne vaut pas, à lui seul, validation scientifique indépendante |
+| Q-R2, Q-R4 : ancrage des genres non descriptifs, codes de sujet séparés | **maintenues** ; PER-31 ajoute le périmètre des caractéristiques de l'œuvre et une expérience d'ancrage déictique, désactivée |
+| INT-20b, CONS-25, DOC-26 | **maintenues** ; INT-31 ajoute l'option désactivée pour l'expérimental, et la base intégrale quand la compilation ou le raisonnement change |
+| GRA-24, GRA-25 : PR #95 suspendue, mécanisme général à rechercher | **maintenues** quant au mécanisme général ; la suspension devient une fermeture |
+| CONS-26 : n'effacer ni les clés ni les archives en clair avant confirmation | **maintenue** (CONS-31) |
+
+---
+
+## État des questions (tenu à jour ; dernière mise à jour : 31/12)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XXIII d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XXIV d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
@@ -1476,7 +1640,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | O3.Q1 (avec O3.Q8) : ce qu'une règle automatique peut retirer | LEX-20 : seulement après qualification indépendante, contre-annotation et seuil fixé d'avance | 20/12 |
 | LIC.Q4 (= SEL.Q6) : DBnary et le partage à l'identique | SEL-20 : traité comme BY-SA en attendant confirmation | 20/12 |
 | LIC.Q1 : contacts avec les auteurs | SEL-20 : demandes préparées, jamais envoyées automatiquement ; l'envoi reste à la propriétaire | 20/12 |
-| SEL.Q2, O3.Q6, LIC.Q8 (artefacts appris, B4 du bilan) | SEL-20 (SEL.Q2) : évaluation hors ligne seulement, jamais dépendance du moteur ni référence de vérité | 20/12 |
+| SEL.Q2, O3.Q6, LIC.Q8 (artefacts appris, B4 du bilan) | SEL-20 (SEL.Q2) : évaluation hors ligne seulement, jamais dépendance du moteur ni référence de vérité ; remplacée en partie par NEU-31 | 20/12, 31/12 |
 | SEL.Q9 | réglée par correction de la prémisse (C8 du bilan) : B3 = politique `historique` | 16/12 |
 | F-12.lecture | F-12 | 17/12 |
 | Q-A, Q-B, Q-C, Q-D, Q-E, Q-F, Q-G (étape 2, `docs/ETAPE2_SENS_LIBELLES.md`) | E2-25 | 25/12 |
@@ -1486,6 +1650,13 @@ Questions du bilan du 16/12 tranchées depuis :
 | codes certifiés sans clôture des inventaires de sens (options A, B, C) | CLO-26 : A dans des périmètres explicites et évalués indépendamment, B quand les garanties le permettent | 26/12 |
 | modes de la sortie à deux rangs | RNG-26 : mode opérationnel (premier rang seul, déclaré) et mode exploratoire | 26/12 |
 | organisation du travail : un chemin complet vers un code fiable | REO-26 : proposition de l'orchestrateur acceptée ; les travaux en cours doivent se finir proprement | 26/12 |
+| Q-P1, Q-P2, Q-P3 (`docs/CHEMIN_COMPLET_2612.md`, § 5) : publication sous hypothèse et jalons | PUB-31 : C pour le premier pilote, B à étudier ; liens français non attestés étudiés à part ; les codes conditionnels ne comptent pas dans les jalons | 31/12 |
+| Q-C' : clôture locale en français | MUL-31 : lecture de CLO-26 confirmée | 31/12 |
+| CE7/CE8 : identité des variables dans les familles | IDE-31 : distinction explicite quand elle est justifiée, avant toute approbation | 31/12 |
+| type de l'œuvre : contenu ou non | PER-31 : deux périmètres distincts à étudier, conventions fixées avant les prochaines mesures | 31/12 |
+| ancrage déictique (« ce personnage ») | PER-31 : expérimentation sous option désactivée | 31/12 |
+| un seul membre et le code du groupe (fils de Noé) ; partition de `Tetes` | REL-31 : non, proposition conditionnelle distincte au plus ; option (a), mot à mot | 31/12 |
+| emploi de modèles statistiques ou neuronaux (dont B4 du bilan du 16/12) | NEU-31 : expérimentations contrôlées autorisées ; ils proposent, le noyau établit | 31/12 |
 
 ### 2. Choix techniques réversibles (orchestrateur)
 
@@ -1549,3 +1720,4 @@ Formulées par des études ; **la propriétaire ne les a pas tranchées**. Le ra
 | CLO-1 | raisonner relativement au périmètre d'une clôture, sans supposer son extension globale | B-20 | après la mesure d'utilité du pilote ; aucune modification du noyau avant |
 | CE-H | extension de C_E aux conclusions sous hypothèses | QB5-1 | à traiter séparément, sans extrapoler les garanties |
 | R-docs | qualification des genres `notice` et descriptions mixtes pour l'entraînement | R-20 | après mesure des réserves sur de véritables notices |
+| PUB-31.fr | une strate française dont les liens non attestés auraient été qualifiés est-elle publiable, comme code conditionnel ? | PUB-31 (Q-P1 et Q-P2) | seulement si l'étude donne une strate au seuil ; d'ici là, non publiable |
