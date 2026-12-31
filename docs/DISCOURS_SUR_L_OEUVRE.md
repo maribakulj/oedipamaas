@@ -57,7 +57,7 @@ printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, s
   `oeuvre`, et leurs `compound` (« this set of fan paintings ») ;
 - D3-d : les trois cas où la règle X2 (`portees`) donne à un nom la portée `oeuvre` hors de l'option `doute` : l'œuvre désignée, le sujet d'une figuration (« une affiche
   montre… », jamais un nom qui a un sens de personne ou
-  d'animal, sauf s'il nomme une œuvre), le contenant de la scène (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
+  d'animal, sauf s'il est de la classe `oeuvre` ou a un sens d'écrit, `noun.communication` : « poster », « affiche »), le contenant de la scène (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
 
 **D4, la fiche technique.** Une phrase sans verbe conjugué hors d'une subordonnée ou d'une participiale, dont la racine n'a ni sujet, ni objet, ni auxiliaire, dont la racine n'a pas de déterminant et n'est pas un nom de pont. Sa
 **liste** est faite de la racine et de ses `conj` ; ses **compléments**, des `nmod`, `appos`, `compound`, `flat` et `obl` nominaux

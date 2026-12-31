@@ -173,7 +173,7 @@ d3_d(Ts, La, T) :-
     (   oeuvre_designee(Ts, T)
     ;   interpretation:sujet_d_une_figuration(Ts, T),               % « A woman shows a child a book » : une figure, non une image
         mots_lus(T, Ms),
-        (   dans_la_classe(La, Ms, oeuvre) -> true                 % « affiche » a aussi un sens de personne dans WOLF
+        (   ( dans_la_classe(La, Ms, oeuvre) ; dans_un_fichier(La, Ms, ['noun.communication']) ) -> true   % « une affiche », « poster »
         ;   \+ dans_un_fichier(La, Ms, ['noun.person', 'noun.animal']) )
     ;   interpretation:contenant_de_la_scene(Ts, T), interpretation:l_oeuvre_certaine(T)
     ), !.
