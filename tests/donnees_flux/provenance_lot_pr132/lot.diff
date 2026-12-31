@@ -1,5 +1,5 @@
 diff --git a/oedipamaas/socle/assertions.pl b/oedipamaas/socle/assertions.pl
-index 8276c525f693995ec9f9ee6eeb50bf513496463f..6b4f1e81689f7bf71be54f21b1312b00afb9356b 100644
+index 8276c525..6b4f1e81 100644
 --- a/oedipamaas/socle/assertions.pl
 +++ b/oedipamaas/socle/assertions.pl
 @@ -110,6 +110,15 @@ erreur(Fs, evenement_inconnu(F)) :-
@@ -48,7 +48,7 @@ index 8276c525f693995ec9f9ee6eeb50bf513496463f..6b4f1e81689f7bf71be54f21b1312b00
  mot_de(entite(_, W, _), W). mot_de(nom(_, _, W, _), W). mot_de(propriete(_, _, W, _), W).
  mot_de(evenement(_, W, _), W). mot_de(relation(_, _, W, _, _), W).
 diff --git a/oedipamaas/socle/codage.pl b/oedipamaas/socle/codage.pl
-index 06da849e7a62dbb78ea4937eba20e926d9f7d742..22d9e32a7e7f927f9366833a8b70cdf8244bf6be 100644
+index 06da849e..22d9e32a 100644
 --- a/oedipamaas/socle/codage.pl
 +++ b/oedipamaas/socle/codage.pl
 @@ -106,6 +106,7 @@ reindexer :- retractall(cle(_, _, _)), retractall(indexe), indexer.
@@ -78,7 +78,7 @@ index 06da849e7a62dbb78ea4937eba20e926d9f7d742..22d9e32a7e7f927f9366833a8b70cdf8
  mot_du_graphe(G, a, W) :- member(propriete(_, _, W, _), G), atom(W).
  mot_du_graphe(G, v, W) :- member(evenement(_, W, _), G), atom(W).
 diff --git a/oedipamaas/socle/definitions.pl b/oedipamaas/socle/definitions.pl
-index f05561b7875fb8230f02403d215ec78d44436c58..32bf78d001e5b86825056cb5834f26abd5e39d0c 100644
+index f05561b7..32bf78d0 100644
 --- a/oedipamaas/socle/definitions.pl
 +++ b/oedipamaas/socle/definitions.pl
 @@ -41,6 +41,8 @@
@@ -373,7 +373,7 @@ index f05561b7875fb8230f02403d215ec78d44436c58..32bf78d001e5b86825056cb5834f26ab
  heritage(Type, _, _, []) :- memberchk(Type, [individu, recit, rubrique]), !.
 diff --git a/oedipamaas/socle/designation_relationnelle.pl b/oedipamaas/socle/designation_relationnelle.pl
 new file mode 100644
-index 0000000000000000000000000000000000000000..5e9d19a2949ed4b6013e0e027d10b09aa9d0559a
+index 00000000..5e9d19a2
 --- /dev/null
 +++ b/oedipamaas/socle/designation_relationnelle.pl
 @@ -0,0 +1,158 @@
@@ -536,7 +536,7 @@ index 0000000000000000000000000000000000000000..5e9d19a2949ed4b6013e0e027d10b09a
 +prefixe_commun([C|As], [C|Bs], P) :- !, prefixe_commun(As, Bs, P0), P is P0 + 1.
 +prefixe_commun(_, _, 0).
 diff --git a/oedipamaas/socle/inclusion.pl b/oedipamaas/socle/inclusion.pl
-index aeb630d063b384ea3b174469d2e91615d967519f..446f27fb6bee3b420b55d77bba2dd05e17f5706d 100644
+index aeb630d0..446f27fb 100644
 --- a/oedipamaas/socle/inclusion.pl
 +++ b/oedipamaas/socle/inclusion.pl
 @@ -41,6 +41,12 @@
@@ -580,7 +580,7 @@ index aeb630d063b384ea3b174469d2e91615d967519f..446f27fb6bee3b420b55d77bba2dd05e
  cas_liste([], []).
  cas_liste([F|Fs], As) :- cas_de(F, A1), cas_liste(Fs, A2), append(A1, A2, As).
 diff --git a/oedipamaas/socle/interpretation.pl b/oedipamaas/socle/interpretation.pl
-index afa64d3a4f15244903a4e4cce76bacab7a60e60c..a574a3095b8c73dc4e9fb735e4048a6369c50850 100644
+index afa64d3a..a574a309 100644
 --- a/oedipamaas/socle/interpretation.pl
 +++ b/oedipamaas/socle/interpretation.pl
 @@ -7,7 +7,9 @@
@@ -1013,7 +1013,7 @@ index afa64d3a4f15244903a4e4cce76bacab7a60e60c..a574a3095b8c73dc4e9fb735e4048a63
  
  fait(_, Ents, entite(E, Tete, passage_nom(Ms))) :- member(ent(E, Tete, _, _, Ms), Ents).
 diff --git a/oedipamaas/socle/noms_joints.pl b/oedipamaas/socle/noms_joints.pl
-index dc91c851515b491fe0cffd5f468decee00a225ad..de5ece149ca904f0ed2159f05a658a39883f8b7f 100644
+index dc91c851..de5ece14 100644
 --- a/oedipamaas/socle/noms_joints.pl
 +++ b/oedipamaas/socle/noms_joints.pl
 @@ -16,11 +16,25 @@
@@ -1108,7 +1108,7 @@ index dc91c851515b491fe0cffd5f468decee00a225ad..de5ece149ca904f0ed2159f05a658a39
 +    forall(member(K, Cles), format(S, "~w(~q).~n", [P, K])).
 diff --git a/oedipamaas/socle/noms_relationnels.pl b/oedipamaas/socle/noms_relationnels.pl
 new file mode 100644
-index 0000000000000000000000000000000000000000..27574016b710c9b7f3fc40b54a69a004985c3501
+index 00000000..27574016
 --- /dev/null
 +++ b/oedipamaas/socle/noms_relationnels.pl
 @@ -0,0 +1,307 @@
@@ -1420,7 +1420,7 @@ index 0000000000000000000000000000000000000000..27574016b710c9b7f3fc40b54a69a004
 +lien_de_forme(L) :- memberchk(L, ['OF', 'DE', 'DU', 'DES']), !.
 +lien_de_forme(L) :- atom_concat('D\'', _, L).
 diff --git a/oedipamaas/socle/oedipamaas.pl b/oedipamaas/socle/oedipamaas.pl
-index 245caf96ed7e5bfa6f8cfb4ca41ba39291a25c37..593083a4ed5c1d37b8712d0463ca0930481817dc 100644
+index 245caf96..593083a4 100644
 --- a/oedipamaas/socle/oedipamaas.pl
 +++ b/oedipamaas/socle/oedipamaas.pl
 @@ -96,14 +96,22 @@ charger_ressources(Base) :-
@@ -1500,7 +1500,7 @@ index 245caf96ed7e5bfa6f8cfb4ca41ba39291a25c37..593083a4ed5c1d37b8712d0463ca0930
  % le calcul d'un document : le lecteur, puis le noyau (codage.pl), qui certifie chaque preuve par le vérificateur.
  % Res : ok(Codes, Ecartes, SansSuffisante, Complet, Cause, Phase, PreuvesAvantInterruption) | interrompu(Phase) | echec(Code, Msg)
 diff --git a/oedipamaas/socle/requetes.pl b/oedipamaas/socle/requetes.pl
-index 3d3878f70c26b39e221d53748678d451586380ff..032bad431ee5de1198e1dc14e1b735fff4499d79 100644
+index 3d3878f7..032bad43 100644
 --- a/oedipamaas/socle/requetes.pl
 +++ b/oedipamaas/socle/requetes.pl
 @@ -5,6 +5,19 @@
@@ -1609,10 +1609,10 @@ index 3d3878f70c26b39e221d53748678d451586380ff..032bad431ee5de1198e1dc14e1b735ff
 +selection(relationnelle(_, _, _, Fs), Sel) :- !, selection(et(Fs), Sel).
  selection(A, [A]).
 diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
-index 39864b66bb41c008451f7a049be34cddc4e0508f..5b2808d77b8aa616c2b36979d6ee366bdfd71e71 100644
+index 1eafd77d..65af6630 100644
 --- a/oedipamaas/socle/requetes_iconclass.pl
 +++ b/oedipamaas/socle/requetes_iconclass.pl
-@@ -89,6 +89,7 @@
+@@ -92,6 +92,7 @@
  :- use_module(arbre).
  :- use_module(fidelite, []).
  :- use_module(necessaire_separee, []).
@@ -1620,22 +1620,20 @@ index 39864b66bb41c008451f7a049be34cddc4e0508f..5b2808d77b8aa616c2b36979d6ee366b
  :- use_module(empreinte_code, []).
  
  compiler(N, L, Compilation) :-
-@@ -275,8 +276,10 @@ compiler_avec_voisins(N, L, C) :-
-     fidelite:corriger_lot2(Cs14, Cs2),
+@@ -279,7 +280,9 @@ compiler_avec_voisins(N, L, C) :-
      % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
-     fidelite:corriger_lot3(Cs2, Cs),
--    (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
--    ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
-+    (   member(C0b, Cs), C0b = compilation(N, L, _, _, _, _, _, _) -> true
-+    ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ),
-+    % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl
-+    designation_relationnelle:corriger_designation_relationnelle([C0b], [C]).
+     fidelite:corriger_lot3(Cs2, Cs3),
+     % FCR, APRÈS le lot 3 (la suffisante est finale) : une compilee dont un mot n'est pas représenté devient partielle ; une partielle reçoit la raison
+-    fidelite:corriger_complements(Cs3, Cs),
++    fidelite:corriger_complements(Cs3, Cs5),
++    % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl (§ 17.5)
++    designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs),
+     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
+     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
  
- % univers_de_la_collision(+Cs0, -Univers) : L11s, B4 (fidelite:lever_verbes_seuls/3) se décide sur un univers GLOBAL (PRECISIONS_1612, A1) : toutes les lignes
- % de l'index de la base CHARGÉ (requetes_index:requete_compilee/8), de même langue, de statut compilee ou partielle, quelle que soit leur place dans la
 diff --git a/oedipamaas/socle/ressources_designation.pl b/oedipamaas/socle/ressources_designation.pl
 new file mode 100644
-index 0000000000000000000000000000000000000000..4e5bfca5cddc27d537443a70e1abc5871bbd3a83
+index 00000000..4e5bfca5
 --- /dev/null
 +++ b/oedipamaas/socle/ressources_designation.pl
 @@ -0,0 +1,89 @@
@@ -1729,7 +1727,7 @@ index 0000000000000000000000000000000000000000..4e5bfca5cddc27d537443a70e1abc587
 +
 +racine_personne(100007846).     % person, individual (person.n.01)
 diff --git a/oedipamaas/socle/satisfaction.pl b/oedipamaas/socle/satisfaction.pl
-index f4c96168d5978f9ed612ec9f46ae2e1f7924b9e5..165a9ddc8b0736ab56e32864f45443783b9d4c01 100644
+index f4c96168..165a9ddc 100644
 --- a/oedipamaas/socle/satisfaction.pl
 +++ b/oedipamaas/socle/satisfaction.pl
 @@ -68,6 +68,15 @@
@@ -2151,7 +2149,7 @@ index f4c96168d5978f9ed612ec9f46ae2e1f7924b9e5..165a9ddc8b0736ab56e32864f4544378
  % =================================================================================================================
  % Le lien lexical de 0.3, pour les K au format 0.3 (K:sens/3, connaissances_en/fr) : l'option de sûreté X2 du lecteur
 diff --git a/oedipamaas/socle/satisfaction_reference.pl b/oedipamaas/socle/satisfaction_reference.pl
-index da606b0d967a5e6db93ed8ccc62ed28dfe1fe32f..5271136485261012ee41ba9d58c02b2f9d7c9c2e 100644
+index da606b0d..52711364 100644
 --- a/oedipamaas/socle/satisfaction_reference.pl
 +++ b/oedipamaas/socle/satisfaction_reference.pl
 @@ -30,6 +30,16 @@
@@ -2532,7 +2530,7 @@ index da606b0d967a5e6db93ed8ccc62ed28dfe1fe32f..5271136485261012ee41ba9d58c02b2f
      memberchk(P-j(_, J, _), Jc), justifications(Sel, Co, Jc, Js).
 diff --git a/oedipamaas/socle/tete_personne_reference.pl b/oedipamaas/socle/tete_personne_reference.pl
 new file mode 100644
-index 0000000000000000000000000000000000000000..2e7d6478e4206063c06c6d13f70dded509785106
+index 00000000..2e7d6478
 --- /dev/null
 +++ b/oedipamaas/socle/tete_personne_reference.pl
 @@ -0,0 +1,139 @@
@@ -2676,7 +2674,7 @@ index 0000000000000000000000000000000000000000..2e7d6478e4206063c06c6d13f70dded5
 +    findall(Y, ( ( member(coref(X, Y), G) ; member(coref(Y, X), G) ), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
 +    append(Ys, Vus, Vus1), append(Ys, Pile, Pile1), fermer(G, Pile1, Vus1, Cl).
 diff --git a/oedipamaas/socle/verificateur.pl b/oedipamaas/socle/verificateur.pl
-index a76e8017faf393fd68a5d00b8d7adf966d367d54..01f94358ac61cec0aba579aee5e9606e686e7a7e 100644
+index a76e8017..01f94358 100644
 --- a/oedipamaas/socle/verificateur.pl
 +++ b/oedipamaas/socle/verificateur.pl
 @@ -22,6 +22,15 @@
@@ -2990,7 +2988,7 @@ index a76e8017faf393fd68a5d00b8d7adf966d367d54..01f94358ac61cec0aba579aee5e9606e
  % Ret(O, Cle, Ks) : les individus de Dom(LT, Cle) reliés, par des alias quelconques, à un individu de Cibles(LQ, Ks). Il ne dépend que de
  % (Cle, Ks), jamais du lien cité.
 diff --git a/outils/noms_joints/construire_noms_joints.pl b/outils/noms_joints/construire_noms_joints.pl
-index 78d5856ace3120bf4a20da5e50af56cb55911c2b..3f95466c2dd07e05ad91e634adc0a3680ec0f805 100644
+index 78d5856a..3f95466c 100644
 --- a/outils/noms_joints/construire_noms_joints.pl
 +++ b/outils/noms_joints/construire_noms_joints.pl
 @@ -1,6 +1,6 @@
@@ -3021,10 +3019,10 @@ index 78d5856ace3120bf4a20da5e50af56cb55911c2b..3f95466c2dd07e05ad91e634adc0a368
 +    format(user_error, "~d noms joints, ~d noms relationnels~n", [N, NR]),
      ecrire_empreinte_du_programme(Base, noms_joints_index, [], []).
 diff --git a/outils/requetes/compiler_tout.pl b/outils/requetes/compiler_tout.pl
-index 0d341c1d97c6660d0480bbdbd940e1087d693149..b288beb9079439a5a85fb5966c114ed21f6ddeb0 100644
+index e8535c2f..1d66a2db 100644
 --- a/outils/requetes/compiler_tout.pl
 +++ b/outils/requetes/compiler_tout.pl
-@@ -31,6 +31,7 @@
+@@ -33,6 +33,7 @@
  :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
  :- use_module(socle(oedipamaas)).
  :- use_module(socle(empreinte_code)).
@@ -3032,15 +3030,24 @@ index 0d341c1d97c6660d0480bbdbd940e1087d693149..b288beb9079439a5a85fb5966c114ed2
  
  main :-
      current_prolog_flag(argv, [Base|Opt]),
-@@ -56,7 +57,10 @@ main :-
-     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
-     fidelite:corriger_lot2(Cs14, Cs2),
+@@ -60,7 +61,10 @@ main :-
      % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
--    fidelite:corriger_lot3(Cs2, Cs),
-+    fidelite:corriger_lot3(Cs2, Cs3),
+     fidelite:corriger_lot3(Cs2, Cs3),
+     % FCR (un mot non représenté interdit compilee) : après le lot 3, la suffisante est finale ; ligne par ligne, avec ou sans registre
+-    fidelite:corriger_complements(Cs3, Cs),
++    fidelite:corriger_complements(Cs3, Cs5),
 +    % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) : la dernière étape d'ensemble, APRÈS toutes les
 +    % corrections, qui ne voient pas la branche ; la liste contrôlée ci-dessous est celle qui est écrite
-+    corriger_designation_relationnelle(Cs3, Cs),
++    corriger_designation_relationnelle(Cs5, Cs),
      get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
      atom_concat(Base, '/requetes_index.pl', Sortie),
      setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
+@@ -83,7 +87,7 @@ main :-
+     fidelite:atomes_sans_position(Cs, SansPosition),
+     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
+     comptes_du_lot3(Cs2, Cs3),
+-    comptes_fcr(Cs3, Cs).
++    comptes_fcr(Cs3, Cs5).
+ 
+ % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
+ % (notation, langue) qui passent de compilee à partielle par rôles réduits et par langue, et les atomes dont la préposition source est introuvable (aucune raison :

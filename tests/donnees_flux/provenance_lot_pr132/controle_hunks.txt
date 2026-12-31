@@ -1,93 +1,49 @@
-# PR 132 (R-P v3.4 et désignation relationnelle) : résolutions, fichier par fichier (départ : lot_etape0, arbre 6dd1c4fb)
+# PR 132 (R-P v3.4 et désignation relationnelle) : le lot reporté sur l'arbre porté après FCR (départ : lot_fcr, arbre de1891f8)
 
-## Portage 1 (portage_1_d0b.diff) : D0-b, la seule transmission des options du lecteur, et coref_atteint/3 (origine : main, commit 0fb526dc)
-oedipamaas/socle/interpretation.pl : interpreter/7 (+Options : must_be(list), b_setval(interpretation_options)), interpreter/6 l'appelle
-avec [] ; option_de_lecture/1 et coref_atteint/3 recopiés de main 343dbcee. AUCUNE règle de D0-b (ancrage requis, récit rapporté,
-marqueurs, mode strict, protocole 1.5) n'est portée.
-oedipamaas/socle/oedipamaas.pl : options_de_lecture([]) (la liste que la commande passe au lecteur) et l'appel interpreter/7 de calcul_noyau_.
-Le texte est écrit à la main : le commit d'origine ne se reporte pas seul (il mêle le mécanisme et les règles).
+Portages 1 et 2 : les diffs portage_1_d0b.diff et portage_2_rj.diff, inchangés, s'appliquent sans conflit (FCR ne touche aucun de
+leurs fichiers). Le lot : lot_sur_etape0.diff (le lot résolu sur l'arbre porté de la neuvième étape ; ses résolutions sont dans
+controle_hunks_sur_etape0.txt, toujours valables), appliqué en trois voies sur le nouvel arbre porté. Deux fichiers en conflit,
+ceux que FCR a changés, résolus dans l'ordre du § 17.5 (lot 3, FCR, désignation relationnelle) :
 
-## Portage 2 (portage_2_rj.diff) : R-J (D1c), PR 107 (git diff 0ed963ac^1 0ed963ac, restreint à oedipamaas/ et outils/), en trois voies
-definitions.pl, interpretation.pl, noms_propres.pl, noms_joints.pl (nouveau), construire_noms_joints.pl (nouveau) : sans conflit.
-empreinte_code.pl : conflit 1 (en-tête) : seules les deux lignes de R-J (« des produits périmés, l'annexe puis les maillons ») ; la phrase du
-hachage unique par contrôle n'est pas reprise. Conflit 2 : controler_chaine/3 garde son corps, avec [noms_joints_index|Chaine] ; ni le
-hachage unique (controler_maillon/6, sha256_une_fois/4) ni registre_present/1 (C14).
-oedipamaas.pl : conflit 1 : seule la ligne de commentaire de R-J avant charger_chemin ; parcourir/7 et une_ligne/5 (le flux) non repris.
-Conflit 2 : la version de l'arbre (lire_la_figure, options_de_lecture/4, lecture_du_document, assertions_de_figure : absents de cette version ;
-la seule ligne de R-J de ce bloc est dans assertions_de_figure).
-reconstruire_chaine.pl : le lexique est construit avant les maillons ; ni --sans-registre ni verifier_registre/2 (C14) : la ligne
-« chaine_a_refaire -> verifier_registre » est retirée et reconstruire/5 (et non /6) est appelé.
-construire_base_ci.sh : seuls les deux fichiers du lexique dans la liste des produits exigés ; ni sans_registre ni liens morphosémantiques.
+- oedipamaas/socle/requetes_iconclass.pl : dans compiler_avec_voisins/3, FCR rend Cs5, puis la désignation relationnelle rend la
+  liste où la compilation demandée est prise (le lot précédent l'appliquait à la seule compilation demandée ; l'étape est ligne par
+  ligne). La coordination des classes et le contrôle R3 (F-28) sont absents de cet arbre.
+- outils/requetes/compiler_tout.pl : de même ; comptes_fcr/2 reçoit les listes juste avant et juste après FCR (Cs3, Cs5).
 
-## Le lot (lot.diff) : git diff 343dbcee e7e1e44d, 19 fichiers, en trois voies sur l'arbre porté
-Non pris (ne changent pas la sortie et absents de l'arbre) : signature_famille.pl, outils/mesure/requete_fermee.pl, outils/noyau/injection.py.
-fidelite.pl : AUCUNE ligne (l'unique hunk modifie cles_propres/3, de la section C14, absente ; même précédent que le lot D2).
-interpretation.pl : l'en-tête reçoit les quatre lignes du lot sur ses deux options (pas la documentation des autres options de main) ;
-la section du lot vient après coref_atteint.
-oedipamaas.pl : ressources_designation ajouté à la liste des sources de versions.regles ; les deux options du lot
-(noms_relationnels(true), designation_relationnelle(true)) passées dans options_de_lecture([...]) ; ni compter_les_marqueurs/4 ni
-charger_ressources_du_lecteur/1 (leurs seuls appelants, D0 et D0-b, sont absents).
-requetes_iconclass.pl, compiler_tout.pl : sans renforcement:controler_compilations/1 ni son use_module (F-28, absent).
-satisfaction.pl : la clause du lot « Ai = dr(_, nom(_, _)) » sans la clause G1 de main (sans effet : politique historique) ; refutation :
-atome_i/1 (ligne du lot) sur la version de l'arbre (documentaire(Src) sans la justification J de main).
-Les autres fichiers : sans conflit.
-
-## Contrôle des lignes (diff du lot contre ce que l'arbre porté reçoit ; multiensembles des lignes ajoutées et retirées)
-== oedipamaas/socle/assertions.pl : lot +24 -0 ; reçu +24 -0 ; écarts 0
-== oedipamaas/socle/codage.pl : lot +5 -1 ; reçu +5 -1 ; écarts 0
-== oedipamaas/socle/definitions.pl : lot +145 -44 ; reçu +145 -44 ; écarts 0
-== oedipamaas/socle/designation_relationnelle.pl : lot +158 -0 ; reçu +158 -0 ; écarts 0
-== oedipamaas/socle/fidelite.pl : lot +6 -2 ; reçu +0 -0 ; écarts 8
-   [ligne du lot non ajoutée] % premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K),
-   [ligne du lot non ajoutée] % sans le possesseur d'un nom relationnel (R-P), avec les formes relationnelles de la langue L (R-P3).
-   [ligne du lot non ajoutée]     append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks2),
-   [ligne du lot non ajoutée]     definitions:sans_possesseur(N, Kn, Ks2, Ks3),                                            % R-P : comme conditions/7
-   [ligne du lot non ajoutée]     definitions:formes_de_la_personne(N, L, Kn, Fs),                                         % R-P3 : comme conditions/7
-   [ligne du lot non ajoutée]     append(Ks3, Fs, Ks4), sort(Ks4, Ks).
-   [ligne du lot non retirée] % premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K).
-   [ligne du lot non retirée]     append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks).
-== oedipamaas/socle/inclusion.pl : lot +14 -5 ; reçu +14 -5 ; écarts 0
-== oedipamaas/socle/interpretation.pl : lot +385 -2 ; reçu +385 -2 ; écarts 0
-== oedipamaas/socle/noms_joints.pl : lot +53 -8 ; reçu +53 -8 ; écarts 0
-== oedipamaas/socle/noms_relationnels.pl : lot +307 -0 ; reçu +307 -0 ; écarts 0
-== oedipamaas/socle/oedipamaas.pl : lot +43 -10 ; reçu +23 -7 ; écarts 31
-   [ligne du lot non ajoutée]     ).
-   [ligne du lot non ajoutée] 
-   [ligne du lot non ajoutée]                               ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration,
-   [ligne du lot non ajoutée]                               signature_famille]), Dx = Dir
-   [ligne du lot non ajoutée]     (   getenv('OEDIPAMAAS_ANCRAGE', v2)
-   [ligne du lot non ajoutée]     ->  Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true), variante_ancrage(v2)]
-   [ligne du lot non ajoutée]     ;   Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true)]
-   [ligne du lot non ajoutée]     ;   A = analyse(Phrases, _), compter_les_marqueurs(Ctx, Doc, Phrases, N) -> true
-   [ligne du lot non ajoutée] % le compte seul, sous les options de lire_la_figure/5 moins les traits de la désignation relationnelle : ce sont des faits en plus, sans
-   [ligne du lot non ajoutée] % effet sur les marqueurs, et ils demandent WordNet et WOLF
-   [ligne du lot non ajoutée] compter_les_marqueurs(Ctx, Doc, Phrases, N) :-
-   [ligne du lot non ajoutée]     texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
-   [ligne du lot non ajoutée]     options_de_lecture(Ctx, Doc, G, Os0),
-   [ligne du lot non ajoutée]     exclude(==(designation_relationnelle(true)), Os0, Os),
-   [ligne du lot non ajoutée]     interpretation:interpreter(Texte, L, G, 0, Phrases, _, Os, N).
-   [ligne du lot non ajoutée]     charger_ressources_du_lecteur(BaseA),                     % le lexique (R-J), WordNet et WOLF (les titres de personne, D-R7)
-   [ligne du lot non ajoutée] % ce que le lecteur consulte sous les options de la commande : le lexique des noms joints, et WordNet et WOLF pour les titres de
-   [ligne du lot non ajoutée] % personne de la désignation relationnelle. Une ressource absente de la base est une erreur (aucun repli).
-   [ligne du lot non ajoutée] charger_ressources_du_lecteur(Base) :-
-   [ligne du lot non ajoutée]     charger_ressources(Base),
-   [ligne du lot non ajoutée]     (   predicate_property(ressources:wolf(_, _), defined) -> true
-   [ligne du lot non ajoutée]     ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)])
-   [ligne ajoutée hors du lot]                               ressources_designation, connaissances_commun, connaissances_en, connaissances_fr]), Dx = Dir
-   [ligne ajoutée hors du lot] options_de_lecture([noms_relationnels(true), designation_relationnelle(true)]).
-   [ligne du lot non retirée]                               connaissances_commun, connaissances_en, connaissances_fr, figuration, signature_famille]), Dx = Dir
-   [ligne du lot non retirée]     (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
-   [ligne du lot non retirée]     ;   Os0 = [ancrage(A), recit_rapporte(true)]
-   [ligne du lot non retirée]     ;   A = analyse(Phrases, _), lire_la_figure(Ctx, Doc, Phrases, _, N) -> true
-   [ligne du lot non retirée]     (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
-   [ligne retirée hors du lot]                               connaissances_commun, connaissances_en, connaissances_fr]), Dx = Dir
-   [ligne retirée hors du lot] options_de_lecture([]).
-== oedipamaas/socle/requetes.pl : lot +49 -1 ; reçu +49 -1 ; écarts 0
-== oedipamaas/socle/requetes_iconclass.pl : lot +5 -2 ; reçu +5 -2 ; écarts 0
-== oedipamaas/socle/ressources_designation.pl : lot +89 -0 ; reçu +89 -0 ; écarts 0
-== oedipamaas/socle/satisfaction.pl : lot +214 -25 ; reçu +214 -25 ; écarts 0
-== oedipamaas/socle/satisfaction_reference.pl : lot +226 -17 ; reçu +226 -17 ; écarts 0
-== oedipamaas/socle/tete_personne_reference.pl : lot +139 -0 ; reçu +139 -0 ; écarts 0
-== oedipamaas/socle/verificateur.pl : lot +171 -4 ; reçu +171 -4 ; écarts 0
-== outils/noms_joints/construire_noms_joints.pl : lot +6 -5 ; reçu +6 -5 ; écarts 0
-== outils/requetes/compiler_tout.pl : lot +5 -1 ; reçu +5 -1 ; écarts 0
+## Contrôle des lignes (lot_sur_etape0.diff contre lot.diff ; multiensembles des lignes ajoutées et retirées)
+== oedipamaas/socle/assertions.pl : précédent +24 -0 ; reçu +24 -0 ; écarts 0
+== oedipamaas/socle/codage.pl : précédent +5 -1 ; reçu +5 -1 ; écarts 0
+== oedipamaas/socle/definitions.pl : précédent +145 -44 ; reçu +145 -44 ; écarts 0
+== oedipamaas/socle/designation_relationnelle.pl : précédent +158 -0 ; reçu +158 -0 ; écarts 0
+== oedipamaas/socle/inclusion.pl : précédent +14 -5 ; reçu +14 -5 ; écarts 0
+== oedipamaas/socle/interpretation.pl : précédent +385 -2 ; reçu +385 -2 ; écarts 0
+== oedipamaas/socle/noms_joints.pl : précédent +53 -8 ; reçu +53 -8 ; écarts 0
+== oedipamaas/socle/noms_relationnels.pl : précédent +307 -0 ; reçu +307 -0 ; écarts 0
+== oedipamaas/socle/oedipamaas.pl : précédent +23 -7 ; reçu +23 -7 ; écarts 0
+== oedipamaas/socle/requetes.pl : précédent +49 -1 ; reçu +49 -1 ; écarts 0
+== oedipamaas/socle/requetes_iconclass.pl : précédent +5 -2 ; reçu +4 -1 ; écarts 10
+   [ligne ajoutée par le lot précédent, pas par celui-ci]     (   member(C0b, Cs), C0b = compilation(N, L, _, _, _, _, _, _) -> true
+   [ligne ajoutée par le lot précédent, pas par celui-ci]     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ),
+   [ligne ajoutée par le lot précédent, pas par celui-ci]     % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl
+   [ligne ajoutée par le lot précédent, pas par celui-ci]     designation_relationnelle:corriger_designation_relationnelle([C0b], [C]).
+   [ligne ajoutée par ce lot seulement]     fidelite:corriger_complements(Cs3, Cs5),
+   [ligne ajoutée par ce lot seulement]     % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl (§ 17.5)
+   [ligne ajoutée par ce lot seulement]     designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs),
+   [ligne retirée par le lot précédent, pas par celui-ci]     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
+   [ligne retirée par le lot précédent, pas par celui-ci]     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+   [ligne retirée par ce lot seulement]     fidelite:corriger_complements(Cs3, Cs),
+== oedipamaas/socle/ressources_designation.pl : précédent +89 -0 ; reçu +89 -0 ; écarts 0
+== oedipamaas/socle/satisfaction.pl : précédent +214 -25 ; reçu +214 -25 ; écarts 0
+== oedipamaas/socle/satisfaction_reference.pl : précédent +226 -17 ; reçu +226 -17 ; écarts 0
+== oedipamaas/socle/tete_personne_reference.pl : précédent +139 -0 ; reçu +139 -0 ; écarts 0
+== oedipamaas/socle/verificateur.pl : précédent +171 -4 ; reçu +171 -4 ; écarts 0
+== outils/noms_joints/construire_noms_joints.pl : précédent +6 -5 ; reçu +6 -5 ; écarts 0
+== outils/requetes/compiler_tout.pl : précédent +5 -1 ; reçu +6 -2 ; écarts 8
+   [ligne ajoutée par le lot précédent, pas par celui-ci]     fidelite:corriger_lot3(Cs2, Cs3),
+   [ligne ajoutée par le lot précédent, pas par celui-ci]     corriger_designation_relationnelle(Cs3, Cs),
+   [ligne ajoutée par ce lot seulement]     fidelite:corriger_complements(Cs3, Cs5),
+   [ligne ajoutée par ce lot seulement]     corriger_designation_relationnelle(Cs5, Cs),
+   [ligne ajoutée par ce lot seulement]     comptes_fcr(Cs3, Cs5).
+   [ligne retirée par le lot précédent, pas par celui-ci]     fidelite:corriger_lot3(Cs2, Cs),
+   [ligne retirée par ce lot seulement]     fidelite:corriger_complements(Cs3, Cs),
+   [ligne retirée par ce lot seulement]     comptes_fcr(Cs3, Cs).
