@@ -1,11 +1,16 @@
 /*  Compile les définitions de toutes les notations (docs/FONDEMENTS.md, § 3), hors ligne, depuis la lecture des
     libellés (outils/definitions/lire_libelles.pl) :
-        swipl outils/definitions/compiler_definitions.pl BASE
+        swipl outils/definitions/compiler_definitions.pl BASE [--coordination-classes]
     Écrit BASE/definitions_index.pl :
       definition(N, Langue, Def)               definitions:definition/3
-      statut(N, Langue, Statut, Raisons)       compilation:statut/5 ; une notation sans définition : non_prise_en_charge
+      statut(N, Langue, Statut, Raisons)       compilation:statut/5, puis FCR (fidelite:corriger_statut_de_definition/7 : quand la requête compilee perd un
+                                               mot, ou ne peut pas être examinée (compiler/3 lève ou échoue), la définition reçoit la raison ; compilee devient
+                                               partielle, une partielle le reste) ; une notation sans définition : non_prise_en_charge
       sens(N, Langue, Mot, Synsets, Origines)  compilation:sens_de_mot/5, pour chaque mot de la définition
-    et les comptes par type et par statut sur la sortie d'erreur.
+    et les comptes par type et par statut sur la sortie d'erreur. Sans --coordination-classes, un examen impossible de FCR (compiler/3 lève ou échoue)
+    arrête la commande en erreur avant toute écriture (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1).
+    --coordination-classes : l'option de la coordination des classes (socle/coordination_classes.pl), désactivée par défaut ;
+    l'empreinte porte alors le paramètre coordination_classes. Tout autre argument est une erreur.
     NB : la lecture des libellés est à refaire quand libelles_iconclass.pl change (prétraitement, type).
     Écrit aussi BASE/definitions_index.code.empreinte (le code chargé et les fichiers de la base lus, dont libelles_lus.pl) : la
     commande refuse une chaîne de la base que le code chargé n'a pas produite (outils/base/reconstruire_chaine.pl).  */
@@ -13,15 +18,19 @@
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
+:- use_module(socle(coordination_classes), []).
 
 :- dynamic definitions_index:definition/3.
 
 main :-
-    current_prolog_flag(argv, [Base|_]),
+    current_prolog_flag(argv, Argv),
+    options(Argv, Base),
     oedipamaas:charger_base(Base),
     atom_concat(Base, '/libelles_lus', Lus), load_files(Lus, []),
     atom_concat(Base, '/ressources.qlf', Res), load_files(Res, []),
     use_module(socle(definitions)), use_module(socle(compilation)),
+    use_module(socle(requetes_iconclass)), use_module(socle(fidelite), []),          % FCR, D5 : la suffisante de la requête
+    use_module(socle(renforcement), []),                                             % F-28, L2 : la part renforcée des comptes
     % 1. les définitions
     forall(( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), definitions:type_libelle(N, T), member(L, [en, fr]),
              libelles_lus:partie(N, L, 1, _, _, _, _) ),
@@ -29,14 +38,20 @@ main :-
            ->  assertz(definitions_index:definition(N, L, Def)), compter(T, ok)
            ;   assertz(sans_definition(N, L, T)), compter(T, echec)
            )),
-    % 2. statuts et sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
+    % 2. les statuts : compilation:statut/5, puis FCR (D5) : une définition compilee ou partielle dont la requête (compiler/3, compilee) perd un mot du
+    % libellé reçoit la raison (fidelite:corriger_statut_de_definition/7). En parallèle : chaque ligne recompile sa requête.
+    findall(N-L-Def, definitions_index:definition(N, L, Def), Lignes),
+    concurrent_maplist(statut_de_la_ligne, Lignes, Statuts),
+    refuser_les_examens_impossibles_sans_option(Statuts),            % v0.7.1 : avant toute écriture
+    % 3. l'écriture, avec les sens (le sens bilingue lit la définition de l'autre langue, le sens hiérarchique celles des ancêtres)
     atom_concat(Base, '/definitions_index.pl', Sortie),
     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
         ( format(S, ":- module(definitions_index, [definition/3, statut/4, sens/5]).~n:- encoding(utf8).~n", []),
           format(S, ":- discontiguous definition/3, statut/4, sens/5.~n", []),
-          forall(definitions_index:definition(N, L, Def),
+          forall(member(l(N, L, Def, St, Rs, _, _), Statuts),
                  ( format(S, "definition(~q, ~q, ~q).~n", [N, L, Def]),
-                   compilation:statut(N, L, Def, St, Rs), format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, Rs]),
+                   raisons_a_ecrire(Rs, RsEcrites),
+                   format(S, "statut(~q, ~q, ~q, ~q).~n", [N, L, St, RsEcrites]),
                    compter(statut, St),
                    compilation:mots_de_definition(Def, Ws),
                    forall(member(W, Ws),
@@ -47,8 +62,73 @@ main :-
                    compter(statut, non_prise_en_charge) )) ),
         close(S)),
     forall(compte(T, K, V), format(user_error, "~w ~w ~d~n", [T, K, V])),
+    comptes_fcr(Statuts),
     % l'empreinte du code qui a compilé et de ses entrées (libelles_lus, ressources, Iconclass, WordNet) : socle/empreinte_code.pl
-    ecrire_empreinte_du_programme(Base, definitions_index, [], []).
+    coordination_classes:parametres_de_coordination([], Params),
+    ecrire_empreinte_du_programme(Base, definitions_index, [], Params).
+
+% BASE, et l'option --coordination-classes, seule option connue (une faute de frappe ne construit pas l'index sans elle en silence)
+options([Base], Base) :- !.
+options([Base, '--coordination-classes'], Base) :- !,
+    coordination_classes:activer_coordination_classes.
+options(Argv, _) :-
+    throw(error(domain_error(arguments, Argv), context(main/0, 'usage : compiler_definitions.pl BASE [--coordination-classes]'))).
+
+% l(N, L, Def, Statut, Raisons, Avant, Examen) : le statut final, celui de compilation:statut/5 (Avant), et ce que FCR a examiné
+statut_de_la_ligne(N-L-Def, l(N, L, Def, St, Rs, St0, Examen)) :-
+    compilation:statut(N, L, Def, St0, Rs0),
+    fidelite:corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen).
+
+% refuser_les_examens_impossibles_sans_option(+Statuts) : sans --coordination-classes, aucun examen impossible n'est connu (SPEC v0.7.1) : s'il en survient
+% au moins un, les lignes sont imprimées et la commande s'arrête en erreur AVANT d'ouvrir definitions_index.pl : ni index ni empreinte ne sont écrits (pas de
+% base dégradée en silence). Avec l'option, ils sont le défaut documenté (43C7123 fr) : comptés, imprimés, index écrit (comptes_fcr/1).
+refuser_les_examens_impossibles_sans_option(Statuts) :-
+    (   coordination_classes:coordination_classes_active
+    ->  true
+    ;   aggregate_all(count, ( member(l(_, _, _, _, _, _, Examen), Statuts), examen_impossible(Examen) ), NI),
+        (   NI =:= 0
+        ->  true
+        ;   comptes_des_examens_impossibles(Statuts),
+            throw(error(examens_impossibles_sans_option(NI),
+                        context(main/0, 'sans --coordination-classes, aucun examen impossible n''est connu : definitions_index.pl n''est pas ecrit')))
+        )
+    ).
+examen_impossible(requete_en_erreur(_)).
+examen_impossible(requete_en_echec).
+
+% raisons_a_ecrire(+Raisons, -Ecrites) : SPEC v0.7.1 (déterminisme) : les variables libres d'une raison (le contexte d'une exception) sont nommées à
+% l'écriture, sur une copie ; leur nom _NNNN viendrait de l'adresse du terme. Une raison sans variable s'écrit à l'identique.
+raisons_a_ecrire(Raisons, Ecrites) :- copy_term(Raisons, Ecrites), numbervars(Ecrites, 0, _, [singletons(true)]).
+
+% les définitions que FCR fait passer de compilee à partielle, les définitions déjà partielles qui reçoivent la raison, et ce qu'il a examiné des
+% compilee et des partielle (examinee, hors_champ, requete_non_compilee). Les définitions dont l'examen est impossible (compiler/3 a levé une exception :
+% requete_en_erreur ; ou échoué : requete_en_echec) ne sont pas dans cet examen : elles sont comptées à part et imprimées une à une
+% (comptes_des_examens_impossibles/1) ; rien n'est imprimé de plus quand il n'y en a aucune. Celles qui étaient compilee sont aussi dans le premier compte
+% (elles passent à partielle, avec detecteur_en_erreur(fcr, E) ou detecteur_en_echec(fcr)), avec la part renforcée de L2 ; la liste à part ne recompte pas
+% les passages : elle dit le statut avant et après de chaque définition.
+% F-28, L2 : la transition dit aussi leur part renforcée (les notes renforcee(_) d'avant restent dans les raisons : FCR n'en retire aucune).
+comptes_fcr(Statuts) :-
+    findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
+    length(Perdues, NP),
+    aggregate_all(count, member(renforcee(_), Perdues), NRenf),
+    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
+    aggregate_all(count, ( member(l(_, _, _, partielle, Rs1, partielle, _), Statuts), memberchk(complement_non_represente(_), Rs1) ), NA),
+    findall(St0-E, ( member(l(_, _, _, _, _, St0, E), Statuts), E \== non_demande, E \= requete_en_erreur(_), E \== requete_en_echec ), Es0), msort(Es0, Es), clumped(Es, Cl),
+    format(user_error, "FCR : ~d definitions compilee passent a partielle, dont ~d renforcees avant (part renforcee : ~1f %) ; ~d definitions deja partielles recoivent la raison ; examen (statut-examen) : ~q~n", [NP, NRenf, PartRenf, NA, Cl]),
+    comptes_des_examens_impossibles(Statuts).
+
+comptes_des_examens_impossibles(Statuts) :-
+    findall(e(N, L, St0, St, E), member(l(N, L, _, St, _, St0, requete_en_erreur(E)), Statuts), Erreurs),
+    findall(e(N, L, St0, St, echec), member(l(N, L, _, St, _, St0, requete_en_echec), Statuts), Echecs),
+    compter_les_examens_impossibles(requete_en_erreur, Erreurs),
+    compter_les_examens_impossibles(requete_en_echec, Echecs).
+
+compter_les_examens_impossibles(_, []) :- !.
+compter_les_examens_impossibles(Examen, Lignes) :-
+    length(Lignes, NL),
+    format(user_error, "FCR : ~d definitions non examinees (~w), chacune recoit la raison du detecteur :~n", [NL, Examen]),
+    forall(member(e(N, L, St0, St, E), Lignes),
+           format(user_error, "FCR : ~w ~q ~q (statut ~w -> ~w) : ~q~n", [Examen, N, L, St0, St, E])).
 
 :- dynamic compte/3, sans_definition/3.
 compter(T, K) :- ( retract(compte(T, K, V0)) -> V is V0 + 1 ; V = 1 ), assertz(compte(T, K, V)).

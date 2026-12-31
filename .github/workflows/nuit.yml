@@ -1,0 +1,241 @@
+name: nuit
+
+# La BASE INTÉGRALE, construite comme une base de référence, puis TOUS les tests plunit dessus. NON BLOQUANT : ce workflow ne tourne ni sur
+# une PR ni sur un push, et ne doit JAMAIS figurer parmi les contrôles obligatoires de la branche.
+#
+# Pourquoi : les fichiers plunit qui demandent une base compilée ou UDPipe se sautent dans tests.yml (extraits redistribuables seulement).
+# Le compte rendu (sauts compris) est publié en artefact.
+#
+# Quand : chaque nuit et à la demande, mais seulement si les tests n'ont pas encore été menés JUSQU'AU BOUT sur la tête de main. Le
+# marqueur est l'artefact nuit-tests-joues-<SHA>, posé quand les deux passes plunit ont tourné en entier, vertes ou ROUGES : des tests en
+# échec ne se rejouent pas sur le même commit. Un échec avant les tests (téléchargement, construction), une annulation ou une échéance ne
+# posent rien : le commit est rejoué la nuit suivante. Un lancement à la main peut forcer ; lancé sur une autre branche que main, il
+# s'exécute toujours. L'artefact vit 90 jours : passé ce délai sans nouveau commit, les tests sont rejoués.
+#
+# Ce qui est épinglé : SWI-Prolog, Python et paquets pip (action environnement-ci) ; torch et Stanza (outils/ci/requirements-nuit*.txt) ;
+# Iconclass, WordNet, WOLF (empreintes de tests/donnees_ci/MANIFESTE.json) ; modèles de Stanza (outils/ci/stanza_modeles.sha256) ; UDPipe,
+# ses modèles et les liens morphosémantiques (les valeurs de tests.yml, lues là). En cache : ce qui est redistribuable et le binaire d'UDPipe ;
+# jamais les modèles d'UDPipe ni les liens de Princeton, et aucun d'eux n'entre dans l'artefact (journaux seulement).
+on:
+  schedule:
+    - cron: "37 1 * * *"
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Exécuter même si les tests ont déjà été menés au bout sur ce commit"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  changement:
+    name: ce commit reste-t-il à tester ?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read      # lister les artefacts (le marqueur du commit)
+    outputs:
+      executer: ${{ steps.comparer.outputs.executer }}
+    steps:
+      - name: Chercher le marqueur « tests menés au bout » de la tête
+        id: comparer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCER: ${{ inputs.forcer }}
+        run: |
+          set -euo pipefail
+          executer=oui
+          marqueurs="non consultés"
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$FORCER" != true ]; then
+            # seuls comptent les marqueurs posés par une exécution sur main de CE dépôt. Une API muette ou une réponse inattendue
+            # font échouer le job : pas de repli vers « inchangé »
+            marqueurs="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=nuit-tests-joues-$GITHUB_SHA&per_page=100" \
+                          --jq '[.artifacts[] | select(.workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id and (.expired | not))] | length')"
+            [[ "$marqueurs" =~ ^[0-9]+$ ]] || { echo "réponse inattendue de l'API : « $marqueurs »" >&2; exit 1; }
+            if [ "$marqueurs" != 0 ]; then executer=non; fi
+          fi
+          echo "executer=$executer" >> "$GITHUB_OUTPUT"
+          echo "Tête : $GITHUB_SHA ; marqueurs « tests menés au bout » : $marqueurs ; exécuter : $executer" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  base-integrale:
+    name: base intégrale et tous les tests plunit
+    needs: changement
+    if: needs.changement.outputs.executer == 'oui'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      SOURCES: /home/runner/nuit/sources
+      EPHEMERE: /home/runner/nuit/ephemere
+      BASE_NUIT: /home/runner/nuit/base
+      JOURNAUX: /home/runner/nuit/journaux
+      CACHE_PIP: /home/runner/nuit/pip
+      UDPIPE_BIN: /home/runner/udpipe-ci/udpipe
+    steps:
+      # historique complet : des tests prennent leur référence dans un commit passé, et le registre des défauts est sur donnees/banc-graphes
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false   # aucune étape n'écrit ni ne relit le dépôt avec le jeton
+      - name: "Environnement de référence (Python, SWI-Prolog, pip : versions fixées et contrôlées)"
+        uses: ./.github/actions/environnement-ci
+        with:
+          swipl: reference
+
+      - name: Paquets de Stanza et torch (cache des roues)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        with:
+          path: ${{ env.CACHE_PIP }}
+          key: nuit-pip-${{ hashFiles('outils/ci/requirements-nuit.txt', 'outils/ci/requirements-nuit-torch.txt') }}
+      - name: Stanza 1.10.1 et torch 2.15.0 (versions exactes, empreintes contrôlées)
+        env:
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+        run: |
+          set -euo pipefail
+          python -m pip install --cache-dir "$CACHE_PIP" --require-hashes --no-deps --only-binary=:all: \
+            --index-url https://download.pytorch.org/whl/cpu -r outils/ci/requirements-nuit-torch.txt
+          python -m pip install --cache-dir "$CACHE_PIP" --require-hashes --no-deps --only-binary=:all: -r outils/ci/requirements-nuit.txt
+          python -m pip check
+          python -c 'import stanza, torch; assert (stanza.__version__, torch.__version__) == ("1.10.1", "2.15.0+cpu")'
+
+      - name: Épingle d'UDPipe (lue dans tests.yml)
+        run: |
+          set -euo pipefail
+          commit="$(sed -n 's/^  UDPIPE_COMMIT: *\([0-9a-f]\{40\}\).*/\1/p' .github/workflows/tests.yml)"
+          test -n "$commit"
+          echo "UDPIPE_COMMIT=$commit" >> "$GITHUB_ENV"
+      - name: UDPipe 1 (binaire compilé, en cache)
+        id: cache-udpipe
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        with:
+          path: ${{ env.UDPIPE_BIN }}
+          key: udpipe-bin-${{ env.UDPIPE_COMMIT }}-ubuntu-24.04
+      - name: UDPipe 1 (compilation depuis le commit épinglé)
+        if: steps.cache-udpipe.outputs.cache-hit != 'true'
+        env:
+          GIT_LFS_SKIP_SMUDGE: "1"
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "$UDPIPE_BIN")" && cd "$(dirname "$UDPIPE_BIN")"
+          git init -q udpipe-src && cd udpipe-src
+          git remote add origin https://github.com/ufal/udpipe
+          git fetch -q --depth 1 origin "$UDPIPE_COMMIT"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$UDPIPE_COMMIT"
+          (cd src && make -j"$(nproc)" exe)
+          cp src/udpipe "$UDPIPE_BIN"
+
+      - name: Sources redistribuables (cache)
+        id: cache-sources
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        with:
+          path: ${{ env.SOURCES }}
+          key: nuit-sources-${{ hashFiles('outils/ci/telecharger_sources_nuit.sh', 'outils/ci/stanza_modeles.sha256', 'tests/donnees_ci/MANIFESTE.json') }}
+      - name: Télécharger et contrôler les sources
+        run: |
+          set -euo pipefail
+          mkdir -p "$JOURNAUX"
+          bash outils/ci/telecharger_sources_nuit.sh "$SOURCES" "$EPHEMERE" 2>&1 | tee "$JOURNAUX/telechargement.log"
+      - name: Sources redistribuables (enregistrement du cache)
+        if: steps.cache-sources.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830   # v4.3.0
+        with:
+          path: ${{ env.SOURCES }}
+          key: ${{ steps.cache-sources.outputs.cache-primary-key }}
+
+      - name: Base intégrale (libellés lus par Stanza)
+        id: base
+        run: |
+          set -euo pipefail
+          git show origin/donnees/banc-graphes:registre_ressources/registre.jsonl > "$EPHEMERE/registre.jsonl"
+          git show origin/donnees/banc-graphes:registre_ressources/VERSION > "$EPHEMERE/VERSION"
+          bash outils/ci/construire_base_integrale.sh "$SOURCES" "$EPHEMERE" "$EPHEMERE/registre.jsonl" "$BASE_NUIT" 2>&1 \
+            | tee "$JOURNAUX/construction.log"
+          cp "$BASE_NUIT"/manifeste-*.json "$JOURNAUX/"
+          (cd "$BASE_NUIT" && sha256sum -- *.pl *.empreinte) > "$JOURNAUX/SHA256SUMS_base"
+
+      - name: Tous les fichiers plunit (base intégrale et UDPipe posés)
+        id: passe1
+        env:
+          OEDIPAMAAS_BASE: ${{ env.BASE_NUIT }}
+          OEDIPAMAAS_UDPIPE: ${{ env.UDPIPE_BIN }}
+          OEDIPAMAAS_MODELES: ${{ env.EPHEMERE }}/udpipe-modeles
+          OEDIPAMAAS_STANZA: ${{ env.SOURCES }}/stanza
+          OEDIPAMAAS_K_SAUTER: "1"      # pas de ressources de K (AAT, DBnary) ici : la tranche verticale est sautée, et le saut est écrit
+        run: bash outils/ci/passe_plunit.sh "$JOURNAUX/plunit.log" --junitxml="$JOURNAUX/plunit.xml"
+
+      # Ces fichiers lisent OEDIPAMAAS_CI_BASE, et non OEDIPAMAAS_BASE : sans cette seconde passe, des groupes entiers seraient sautés.
+      # test_inv_nec_chaine_ci et test_lot1_noms_chaine_ci n'y sont pas : ce sont des tests de la chaîne sur EXTRAITS (ils exigent
+      # OEDIPAMAAS_CI_CHAINE=1 et la base de la CI) ; tests.yml les joue. Ici ils se sautent, et le saut est écrit.
+      - name: Fichiers plunit qui lisent OEDIPAMAAS_CI_BASE (même base)
+        id: passe2
+        if: ${{ !cancelled() && steps.base.outcome == 'success' }}
+        env:
+          OEDIPAMAAS_BASE: ${{ env.BASE_NUIT }}
+          OEDIPAMAAS_CI_BASE: ${{ env.BASE_NUIT }}
+          OEDIPAMAAS_UDPIPE: ${{ env.UDPIPE_BIN }}
+          OEDIPAMAAS_MODELES: ${{ env.EPHEMERE }}/udpipe-modeles
+          OEDIPAMAAS_STANZA: ${{ env.SOURCES }}/stanza
+        run: |
+          bash outils/ci/passe_plunit.sh "$JOURNAUX/plunit_ci_base.log" --junitxml="$JOURNAUX/plunit_ci_base.xml" \
+            -k "d0_titre or d0b_dr_impl or e2_passe_narratif"
+
+      # Le marqueur que lit le job « changement » : seulement quand les DEUX passes ont tourné jusqu'au bout, vertes ou rouges.
+      - name: Marqueur « tests menés au bout »
+        id: marqueur
+        if: ${{ !cancelled() && steps.passe1.outputs.terminee == 'oui' && steps.passe2.outputs.terminee == 'oui' }}
+        run: printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/nuit-tests-joues"
+      - name: Marqueur (artefact)
+        if: ${{ !cancelled() && steps.marqueur.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: nuit-tests-joues-${{ github.sha }}
+          path: ${{ runner.temp }}/nuit-tests-joues
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
+
+      # La liste des tests sautés n'est tenue nulle part à la main : elle se régénère ici, des avertissements SautPlunit des deux
+      # passes (groupes à l'intérieur des fichiers compris), et part dans l'artefact (sauts_plunit.tsv). Un fichier rejoué par la
+      # seconde passe n'est compté que d'après elle. Journal absent ou tronqué : « LISTE INCOMPLÈTE », étape en échec.
+      - name: Liste des sauts plunit
+        if: always()
+        run: |
+          set -euo pipefail
+          ls "$JOURNAUX"/plunit*.log >/dev/null 2>&1 || { echo "aucun journal plunit : liste non produite"; exit 0; }
+          python outils/ci/liste_sauts.py "$JOURNAUX/sauts_plunit.tsv" "$JOURNAUX/plunit.log" "$JOURNAUX/plunit_ci_base.log" \
+            | tee "$JOURNAUX/sauts_plunit.resume"
+
+      - name: Résumé
+        if: always()      # aussi à l'échéance du job : un compte rendu partiel vaut mieux qu'aucun
+        run: |
+          {
+            echo "### Base intégrale et tests plunit ($GITHUB_SHA)"
+            for f in "$JOURNAUX"/plunit.log "$JOURNAUX"/plunit_ci_base.log; do
+              [ -f "$f" ] || { echo "- $(basename "$f") : absent (étape non jouée)"; continue; }
+              echo
+              echo "#### $(basename "$f")"
+              echo '```'
+              grep -E '^FAILED |^=+ .*(passed|failed).*=+$' "$f" || true
+              echo '```'
+            done
+            if [ -f "$JOURNAUX/sauts_plunit.resume" ]; then
+              echo
+              echo "Sauts plunit (sauts_plunit.tsv dans l'artefact) :"
+              sed 's/^/- /' "$JOURNAUX/sauts_plunit.resume"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compte rendu (artefact)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: compte-rendu-nuit-${{ github.sha }}
+          path: ${{ env.JOURNAUX }}
+          retention-days: 30
+          if-no-files-found: warn      # un échec avant le premier journal garde sa propre erreur

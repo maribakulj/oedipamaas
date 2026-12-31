@@ -52,14 +52,14 @@ demande par le système.
 
 ## 3. La perte d'un fils
 
-Signal (dont le tueur de mémoire du noyau), épuisement des piles, exception sortie du codage, sortie anormale : le pilote voit
+Signal (dont le tueur de mémoire du noyau), épuisement des piles qui tue le fils, sortie anormale : le pilote voit
 la fin du tube, lit la cause (`wait`), et
 
 1. écrit sur la sortie d'erreur une ligne nommant le fils, le document (identifiant et numéro de ligne), la tentative et la
    cause observée (la perte est aussi consignée dans `S.jsonl.pertes.json`, voir plus bas) ;
 2. à la première perte, relance le document **une fois** dans un fils neuf ;
 3. à la seconde, écrit à la place du document une ligne `erreur_interne` conforme au protocole (avec `declarations` s'il a un
-   titre), qui nomme les deux causes ; le lot continue et le code de sortie vaut 1.
+   titre et qu'elle peut être établie), qui nomme les deux causes (sauf si la garde a dû la remplacer, voir plus bas) ; le lot continue et le code de sortie vaut 1.
 
 **Une perte suivie d'une relance réussie ne laisse dans `S.jsonl` que la ligne normale du document** (une ligne par document,
 identique à la série), et le manifeste de la commande ne change pas (objet fermé du protocole). Les pertes sont consignées à
@@ -81,6 +81,16 @@ côté, dans **`S.jsonl.pertes.json`**, écrit à chaque lot terminé, liste vid
   une seule opération : un arrêt brutal entre les deux laisse `S.jsonl` sans fichier de pertes, jamais avec celui d'une autre
   sortie. Un lot qui échoue avant ce point laisse intacts la sortie, le manifeste et le fichier de pertes précédents. La
   commande en série ne connaît pas ce fichier : relancée sur le même `S.jsonl`, elle le laisse en place.
+
+Une exception levée pendant l'établissement de la ligne d'un document (dans le calcul ou hors de lui) n'est pas une perte de
+fils : le fils la rattrape par la même garde que la commande en série (`ligne_gardee/5`, docs/AUTOCHARGEMENT_DELAI.md) et rend
+la ligne `erreur_interne` du document, identique à celle de la série ; le document n'est pas relancé. La construction de la
+ligne abandonnée par le pilote est elle aussi gardée : une faute propre au document (y compris dans la validation de cette ligne)
+donne une ligne `erreur_interne`, et le lot continue ; la ligne porte alors le message de la garde, et les causes de la perte restent
+sur la sortie d'erreur et dans `S.jsonl.pertes.json`. Une faute qui empêcherait d'établir même la ligne de remplacement, pour tout
+document (par exemple une validation cassée pour toute ligne), reste une perte du lot, visible (code 2) : c'est la limite écrite
+dans docs/AUTOCHARGEMENT_DELAI.md. Conséquence voulue (même comportement qu'en série) : un épuisement de ressources rattrapé dans
+le fils ne donne plus de seconde chance dans un fils neuf.
 
 Un fils vérifie d'abord que les alarmes sonnent : le délai par document de la commande en dépend, et le fil d'alarmes de
 `library(time)` n'est pas copié par `fork`. Si le pilote en avait lancé un avant de créer ses fils, tout le lot échoue

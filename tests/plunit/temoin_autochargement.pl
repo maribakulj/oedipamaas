@@ -1,4 +1,4 @@
-/*  Témoin de tests/plunit/test_autochargement_chaine_ci.pl (ce n'est pas un test) : le point d'entrée de la commande publique
+/*  Témoin de tests/plunit/test_autochargement_chaine_ci_rp.pl (ce n'est pas un test) : le point d'entrée de la commande publique
     (comme socle/commande.pl), plus un journal des autochargements de SWI-Prolog. Le code testé n'est pas modifié : l'enveloppe est posée
     de l'extérieur, sur '$autoload':verbose_autoload/2 (le point par où passe tout autochargement, avant qu'il soit fait).
 
