@@ -35,6 +35,8 @@
     partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.
 
     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; § 11 du même document) : fidelite:corriger_lot3/2, après le lot 2, même règle.
+    FCR (complement_non_represente(Mots) ; § 13 du même document) : fidelite:corriger_complements/2, après le lot 3, sur les lignes compilee (qui passent
+    à partielle) et partielle (qui reçoivent la raison, pour information).
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
@@ -77,7 +79,9 @@ main :-
     % lot 2 (C15 à C19) : après C14, ligne par ligne, y compris sans registre (la décision ne dépend ni du registre ni des voisines)
     fidelite:corriger_lot2(Cs14, Cs2),
     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
-    fidelite:corriger_lot3(Cs2, Cs),
+    fidelite:corriger_lot3(Cs2, Cs3),
+    % FCR (un mot non représenté interdit compilee) : après le lot 3, la suffisante est finale ; ligne par ligne, avec ou sans registre
+    fidelite:corriger_complements(Cs3, Cs),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
@@ -105,7 +109,8 @@ main :-
     % P-9 : la trace comptée des atomes meme et contre/against que C16, C17 et C19 ne couvrent pas (variable sans position : variable d'aspect)
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
-    comptes_du_lot3(Cs2, Cs),
+    comptes_du_lot3(Cs2, Cs3),
+    comptes_fcr(Cs3, Cs),
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
@@ -130,6 +135,25 @@ comptes_du_lot3(Cs2, Cs) :-
     format(user_error, "lot 3 : ~d lignes compilee passent a partielle (roles-langue : nombre) : ~q ; dont ~d renforcees avant (part renforcee : ~1f %)~n", [NP, ParLangue, NRenf, PartRenf]),
     fidelite:atomes_sans_preposition(Cs, SansPrep),
     format(user_error, "lot 3 : atomes sans preposition source, sans raison (statut-role-cause-nombre) : ~q~n", [SansPrep]).
+
+% comptes_fcr(+AvantFcr, +ApresFcr) : sur la sortie d'erreur, les lignes que FCR fait passer de compilee à partielle, par type et par langue, les lignes
+% déjà partielles qui reçoivent la raison, et celles dont le détecteur a échoué ou levé une erreur (jamais en silence). F-28, L2 : la transition dit
+% aussi la part renforcée de ces lignes d'avant (renforcement:part_compilee/2 sur leurs raisons d'avant).
+comptes_fcr(Cs0, Cs) :-
+    maplist([A, B, A-B]>>true, Cs0, Cs, Paires),
+    findall(T-L-Part, ( member(compilation(_, L, T, _, _, compilee, RsAvant, _)-compilation(_, _, _, _, _, partielle, _, _), Paires),
+                        renforcement:part_compilee(RsAvant, Part) ), Perdues3),
+    findall(T-L, member(T-L-_, Perdues3), Perdues),
+    aggregate_all(count, member(_-_-renforcee(_), Perdues3), NRenf),
+    length(Perdues, NP), msort(Perdues, Ks), clumped(Ks, ParTypeLangue),
+    (   NP =:= 0 -> PartRenf = 0.0 ; PartRenf is 100.0 * NRenf / NP ),
+    aggregate_all(count, ( member(compilation(_, _, _, _, _, _, Rs, _), Cs), ( memberchk(detecteur_en_echec(fcr), Rs) ; memberchk(detecteur_en_erreur(fcr, _), Rs) ) ), NE),
+    aggregate_all(count, member(compilation(_, _, _, _, _, partielle, _, _)-compilation(_, _, _, _, _, partielle, _, _), Paires), NDeja),
+    findall(N, ( member(compilation(N, _, _, _, _, partielle, _, _)-compilation(_, _, _, _, _, partielle, Rs2, _), Paires),
+                 memberchk(complement_non_represente(_), Rs2) ), Ajouts),
+    length(Ajouts, NA),
+    format(user_error, "FCR : ~d lignes compilee passent a partielle (type-langue : nombre) : ~q ; dont ~d renforcees avant (part renforcee : ~1f %) ; detecteur en echec ou en erreur : ~d~n", [NP, ParTypeLangue, NRenf, PartRenf, NE]),
+    format(user_error, "FCR : ~d lignes deja partielles (sur ~d) recoivent la raison, pour information~n", [NA, NDeja]).
 
 % releve_des_defauts(+Base, +ApresVoisinage, +ApresC14, +Opt) : le relevé BASE/requetes_index.defauts.tsv, UNE LIGNE PAR LIGNE D'INDEX :
 %   - motif « designee » : chaque ligne (notation, langue) que le registre désigne, avec son statut avant et après C14 (changée ou non) ;
