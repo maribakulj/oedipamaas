@@ -950,6 +950,9 @@ dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `
   d'un composé formé à travers un trait d'union (« snake-bites » : `snakebite`) ne couvre pas ses parties (la couverture de C2 ne le fait pas).
 - Le langage des requêtes n'a pas de lien entre deux événements : le `mark` d'une circonstancielle rattachée à un verbe est donc presque toujours
   nommé.
+- Le lien d'un `mark` se lit sur l'arbre : une relation ou un rôle entre la tête du `mark` et sa tête syntaxique le couvre, même quand l'analyse est
+  fautive (relative prise pour une circonstancielle, complément nominal pris pour un prédicat) et que l'atome vient d'une autre construction.
+  Exemple : 11H(LAMBERT)68 fr (UDPipe), « alors qu'il est généralement à genoux » est couvert par la relation `à` entre « Lambert » et « genoux ».
 - Le `mark` d'une complétive reste dispensé. La phrase de la v0.4 sur les `mark` cite aussi la complétive : l'autre lecture (le `mark` d'une complétive
   couvert par le seul lien) est à trancher ; elle ne change aucun statut mesuré sur l'index, seulement les mots de la raison.
 - Le second `mark` d'une coordination de complétives (prédicat en `conj`) n'est pas dispensé : il est nommé, comme en v0.3.
