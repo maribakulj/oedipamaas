@@ -40,6 +40,9 @@
     texte la rattache à l'image) ; `inconnu` est lu comme une description, et, en mode strict, comme un genre non descriptif. Chaque ligne du
     noyau qui a un texte de figure écrit `lecture` {genre, ancrage, strict, marqueurs_sans_portee} (ce dernier : les occurrences d'un marqueur de la liste M qui n'ont ouvert
     aucune portée). Le récit rapporté (marqueurs_recit.pl) est actif pour tous les genres.
+    La coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md) : --coordination-classes, DÉSACTIVÉE par défaut. Elle active la
+    règle et son entrée au registre de renforcement (coordination_classes.pl) et n'accepte qu'une base dont les définitions et les
+    requêtes ont été construites avec la même option (sinon index_perime) ; sans elle, rien ne change.
     Ce que le texte figure ou mentionne (docs/FIGURATION_ET_MENTION.md) : --figuration f1,f2,f3,f4,f5 (un sous-ensemble ; le noyau seulement ;
     DÉSACTIVÉE par défaut : sans elle, la sortie ne change pas). versions.reglages.figuration la dit ; avec --diagnostic (ou l'option de
     document `diagnostic`), lecture.figuration donne la trace des requalifications.
@@ -88,6 +91,7 @@
 :- use_module(protocole).
 :- use_module(sortie_noyau).
 :- use_module(empreinte_code).
+:- use_module(coordination_classes, []).
 :- use_module(autochargement, [resoudre_autochargements/0]).     % après yall : empreinte_code le charge
 :- use_module(preference, [preparer_politique/3, texte_du_refus_d_en_tete/2, controler_registre/0]).
 
@@ -171,6 +175,7 @@ usage(Texte) :-
     Texte = "usage : swipl oedipamaas/socle/commande.pl --base BASE (--texte T [--langue fr|en] | --entree E.jsonl --sortie S.jsonl)
          [--genre G] [--raisonneur noyau|historique-t1t2] [--k historique|DOSSIER [--k-convention d30] [--k-essai]]
          [--budget N] [--delai-ms N] [--diagnostic] [--strict] [--experience passe_narratif] [--figuration f1,f2,f3,f4,f5] [--stanza DOSSIER] [--preference historique|rang_traduction_cumule]
+         [--coordination-classes]
        swipl oedipamaas/socle/commande.pl --aide | --version
   --base BASE          le dossier de la base compilée (obligatoire)
   --texte T            un seul document ; sa ligne de sortie va sur la sortie standard (--langue fr par défaut)
@@ -212,6 +217,11 @@ usage(Texte) :-
                        represente en source, portee represente en non_ancre, modalite affirme en non_affirme ; une assertion niée
                        (polarite neg) n'est pas réécrite. Quand elle est demandée, chaque ligne dit versions.reglages.figuration, et,
                        avec le diagnostic, lecture.figuration (la trace). Sans l'option, la sortie ne change pas
+  --coordination-classes  la coordination des classes (un « et » d'un libellé de classe ou de genre exige ses termes ;
+                       docs/preuves/COORDINATION_DE_CLASSE.md) ; DÉSACTIVÉE par défaut (le noyau seulement). Ses critères de mesure ne sont
+                       pas tenus (docs/mesures/COORDINATION_DE_CLASSE_2612.md). La base doit avoir été construite avec la même option
+                       (outils/base/reconstruire_chaine.pl BASE --coordination-classes), sinon refus index_perime. Sans l'option, la sortie ne
+                       change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
   OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; identites et oeuvre_sujet
@@ -221,7 +231,7 @@ usage(Texte) :-
 options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience,
                      figuration]).
 regle_de_figuration(R) :- memberchk(R, [f1, f2, f3, f4, f5]).
-options_booleennes([diagnostic, strict, aide, version, 'k-essai']).
+options_booleennes([diagnostic, strict, aide, version, 'k-essai', 'coordination-classes']).
 
 % analyser_argv(+Argv, -Opts) : un dict ; une option inconnue, sans valeur ou invalide lève usage(format(Fmt, Args))
 analyser_argv(Argv, Opts) :-
@@ -275,6 +285,7 @@ valider_options(O) :-
     valider_options_strict(O),
     valider_options_experience(O),
     valider_options_figuration(O),
+    valider_options_coordination(O),
     valider_options_k(O).
 
 % --strict : le noyau seulement (la baseline lit sans genre ni ancrage : aucune option sans effet)
@@ -294,6 +305,13 @@ valider_options_experience(O) :-
         ->  throw(usage(format("--experience ne vaut que pour le noyau : la baseline n'a pas de lecture par genre", [])))
         ;   true
         )
+    ;   true
+    ).
+
+% --coordination-classes : le noyau seulement (aucune option sans effet)
+valider_options_coordination(O) :-
+    (   get_dict('coordination-classes', O, true), get_dict(raisonneur, O, 'historique-t1t2')
+    ->  throw(usage(format("--coordination-classes ne vaut que pour le noyau : la baseline n'emploie pas l'index des requêtes", [])))
     ;   true
     ).
 
@@ -381,6 +399,8 @@ code_de_sortie(Lignes, Code) :-
 
 executer(Opts, Code) :-
     get_dict(base, Opts, Base),
+    % avant tout chargement : le contrôle de la chaîne de la base compare les empreintes à ce réglage
+    ( get_dict('coordination-classes', Opts, true) -> coordination_classes:activer_coordination_classes ; true ),
     ( get_dict(stanza, Opts, Sd) -> setenv('OEDIPAMAAS_STANZA', Sd) ; true ),
     ( get_dict(raisonneur, Opts, R0), R0 == 'historique-t1t2' -> Raisonneur = historique ; Raisonneur = noyau ),
     ( get_dict(genre, Opts, G) -> true ; G = inconnu ),

@@ -6,7 +6,7 @@
     Avant eux, le lexique des noms joints, noms_joints_index.pl (outils/noms_joints/construire_noms_joints.pl), que definitions_index et
     requetes_index lisent : il est (re)construit s'il est périmé, s'il manque alors qu'un maillon est à refaire, ou avec --tout.
 
-        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--stanza-hors-d18bis] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]
+        swipl outils/base/reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--stanza-hors-d18bis] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs] [--coordination-classes]
 
     BASE        le dossier de la base : il doit contenir iconclass.qlf, wordnet.qlf et ressources.qlf (compilés avant : docs/INSTALLATION.md,
                 « Base compilée »). Un dossier de liens vers ceux d'une autre base convient : les fichiers de la chaîne y sont écrits
@@ -36,6 +36,10 @@
                 pas un maillon de la chaîne des requêtes : il ne lit aucun produit de la base, et la commande ne le contrôle que pour la
                 politique de préférence qui le demande (--preference rang_traduction_cumule). Sans --rangs, rien ne change.
 
+    --coordination-classes  l'option de la coordination des classes (socle/coordination_classes.pl), DÉSACTIVÉE PAR DÉFAUT : elle est passée à
+                compiler_definitions.pl et à compiler_tout.pl, et le contrôle attend le paramètre coordination_classes dans l'empreinte de ces
+                deux produits. Changer le réglage d'une base (avec ou sans) les reconstruit tous les deux.
+
     Avant de reconstruire un maillon, le script supprime ses fichiers dérivés (.code.empreinte, .qlf, .qlf.empreinte) et son .pl si c'est
     un lien. Pas de repli : une étape qui échoue arrête le script (code 1), et la chaîne n'est déclarée à jour qu'après un contrôle
     réussi. Durées indicatives (4 cœurs) : libelles_lus 30 à 90 minutes avec Stanza (139 000 libellés), definitions_index et
@@ -43,6 +47,7 @@
 :- initialization(main, main).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
 :- use_module(socle(empreinte_code)).
+:- use_module(socle(coordination_classes), []).
 :- use_module('../definitions/analyseur_libelles').
 :- use_module(library(main)).
 :- use_module(library(process)).
@@ -61,7 +66,7 @@ programme(rangs_sens, 'outils/preference/construire_rangs.pl').
 main(Argv) :-
     argv_options(Argv, Positionnels, Opts),
     (   Positionnels = [Base0] -> true
-    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--stanza-hors-d18bis] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs]')))
+    ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : reconstruire_chaine.pl BASE [--tout | --depuis=PRODUIT] [--udpipe --base-ci] [--stanza-hors-d18bis] [--analyses=FICHIER] [--sans-registre] [--controle] [--rangs] [--coordination-classes]')))
     ),
     option(udpipe(Udpipe), Opts, false), option(base_ci(BaseCi), Opts, false),
     must_be(boolean, Udpipe), must_be(boolean, BaseCi),
@@ -79,6 +84,8 @@ main(Argv) :-
     option(controle(Controle), Opts, false), option(analyses(Analyses0), Opts, aucune),
     option(sans_registre(SansRegistre), Opts, false), must_be(boolean, SansRegistre),
     option(rangs(Rangs), Opts, false), must_be(boolean, Rangs),
+    option(coordination_classes(Coordination), Opts, false), must_be(boolean, Coordination),
+    ( Coordination == true -> coordination_classes:activer_coordination_classes ; true ),   % avant tout contrôle de la chaîne
     must_be(boolean, Tout), must_be(boolean, Controle),
     (   Depuis \== auto -> must_be(oneof(Chaine), Depuis) ; true ),
     controler_chaine(Base, Racine, MaillonsAvant),
@@ -236,7 +243,11 @@ reconstruire(P, Base, Racine, Lecture, Analyses, SansRegistre) :-
     supprimer_derives(P, Base),
     programme(P, Rel), directory_file_path(Racine, Rel, Prog),
     findall(E, ( P == libelles_lus, environnement_de_lecture(Lecture, Copie, E) ), Env),
-    (   P == requetes_index, SansRegistre == true -> Args = [Prog, Base, '--sans-registre'] ; Args = [Prog, Base] ),
+    (   P == requetes_index, SansRegistre == true -> Args0 = [Prog, Base, '--sans-registre'] ; Args0 = [Prog, Base] ),
+    (   memberchk(P, [definitions_index, requetes_index]), coordination_classes:coordination_classes_active
+    ->  append(Args0, ['--coordination-classes'], Args)
+    ;   Args = Args0
+    ),
     get_time(T0),
     setup_call_cleanup(
         process_create(path(swipl), Args, [process(Pid), cwd(Racine), environment(Env)]),

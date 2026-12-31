@@ -872,7 +872,7 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.6 du 31/12)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (et v0.7, v0.7.1 pour D5). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
@@ -880,7 +880,8 @@ Chaque mot de la lecture de la partie 1 est d'une seule catégorie : **dispensé
 Un reste non vide donne la raison `complement_non_represente(Mots)`, où `Mots` est la liste des formes du texte, dans l'ordre. Une ligne `compilee` devient
 `partielle` ; une ligne déjà `partielle` reçoit la raison à la fin, pour information ; les autres lignes (`non_prise_en_charge`, `invalide`) ne changent
 pas. Le détecteur ne change ni suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et
-`compiler_avec_voisins/3`.
+`compiler_avec_voisins/3`. Avec l'option de la coordination des classes (désactivée par défaut), il s'applique après elle, qui peut changer la
+suffisante : coordination, puis FCR, puis le contrôle R3. Les comptes de FCR se font contre la liste qui le précède.
 
 La raison FCR ne retire aucune raison. Elle ne retire une note `recuperee(_)` que lorsqu'elle retire le statut `compilee` (lot 1 : la note n'est portée
 que par une ligne `compilee`) ; un tel retrait se liste à chaque mesure.
@@ -893,6 +894,25 @@ comme les autres ; un mot dispensé ou représenté n'y est pas, même si une au
 suffisante. Quand `compiler/3` ne rend pas la requête `compilee`, la définition n'est pas examinée (§ 13.2). Les corrections d'ensemble (C14, lots 2 et 3,
 voisinage) ne sont pas connues à cette étape : une définition peut recevoir la raison alors que sa ligne de requête, rendue partielle par l'une d'elles,
 porte un autre reste.
+
+Quand `compiler/3` lève une exception E ou échoue, l'examen est impossible et la définition n'est pas tenue pour vérifiée (v0.7 ; retrait pur) : une
+définition `compilee` devient `partielle` avec la raison `detecteur_en_erreur(fcr, E)` (échec : `detecteur_en_echec(fcr)`), ses notes `recuperee(_)`
+retirées ; une définition `partielle` reçoit la raison à la fin. `Examen = requete_en_erreur(E)` (échec : `requete_en_echec`) ;
+`compiler_definitions.pl` compte ces définitions à part et les imprime une à une. Laisser la définition inchangée garderait un `compilee` que FCR n'a
+pas pu vérifier. Une note `renforcee(R)` hors registre n'est pas dans ce cas : elle est relancée (`renforcement:relancer_si_hors_registre/1`, R3 bis) et
+arrête la commande, comme dans `compiler_tout.pl`. Le cas où `compiler/3` réussit sans rendre la requête `compilee` ne change pas
+(`requete_non_compilee`, rien n'est ajouté). Cas connu : avec l'option de la coordination des classes, `compiler/3` lève `coordination_mal_formee` sur
+`43C7123` fr (défaut de la règle, non corrigé : `docs/mesures/COORDINATION_DE_CLASSE_2612.md`).
+
+Précisions de la v0.7.1 :
+- `error(resource_error(_), _)` (mémoire, pile) levée par `compiler/3` est toujours relancée dans D5, comme abort et halt : c'est l'environnement, pas la
+  ligne.
+- Sans l'option de la coordination des classes, aucun examen impossible n'est connu : s'il en survient au moins un, `compiler_definitions.pl` imprime les
+  lignes concernées et s'arrête en erreur, sans écrire `definitions_index.pl` ni son empreinte. Avec l'option, ils sont comptés et imprimés, et l'index
+  est écrit.
+- Déterminisme : les raisons sont écrites dans `definitions_index.pl` et `requetes_index.pl` après `copy_term` et
+  `numbervars(…, 0, _, [singletons(true)])` (`compiler_definitions.pl`, `compiler_tout.pl`). La variable libre du contexte d'une exception s'écrit `_` ;
+  une ligne sans variable ne change pas d'un octet.
 
 Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 
@@ -953,6 +973,9 @@ dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `
 - **Définitions non examinées (D5)** : une définition `compilee` dont la requête de `compiler/3` n'est pas `compilee` n'est pas examinée : 49 718
   sous Stanza et 47 950 sous UDPipe (détail au § 13.3). `projection.pl` les lit. Un bilan propre à la définition, sur les termes de `def/5`, est un travail à
   reprendre : c'est une décision de conception (la notion de « représenté » n'y est pas définie).
+- **Exception ou échec absorbé dans `compiler_/7` (DN-1, non tranchée)** : la requête est alors `invalide` (`[exception(E)]` ou `[echec]`), `compiler/3`
+  réussit, et D5 la traite comme `requete_non_compilee(invalide)` : la définition n'est pas touchée (303 définitions `compilee` dans `base_ref_3112s`).
+  La traiter comme un examen impossible changerait `main` : à décider à la suite de la PR 172.
 - **Mot représenté par sa seule variable** : la variable d'une entité ou d'un événement suffit, même quand aucun atome ne porte la forme ni le lemme du
   mot (mots étrangers d'un nom ; « St. » lu par UDPipe, que l'atome `st` porte sans son point ; un « l' » pris pour un nom propre). Ces mots sont comptés
   représentés.

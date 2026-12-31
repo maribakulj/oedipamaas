@@ -59,7 +59,8 @@
                             sha256_fichier/2,             % +Fichier, -Sha256 (les octets)
                             texte_du_refus/3,             % +Base, +[Produit-Raison], -Texte
                             maillons_en_chaine/2,         % +[Produit-Raison], -Chaine (courte : la marque des résultats)
-                            paliers_de_l_environnement/1  % -[Palier] : OEDIPAMAAS_NECESSAIRE_PALIERS validée (necessaire_separee.pl)
+                            paliers_de_l_environnement/1,  % -[Palier] : OEDIPAMAAS_NECESSAIRE_PALIERS validée (necessaire_separee.pl)
+                            controler_coordination_du_produit/2 % +Base, +Produit : le produit a été construit avec le réglage de ce processus
                           ]).
 :- encoding(utf8).
 :- use_module(library(crypto)).
@@ -255,9 +256,10 @@ texte_du_refus(Base, Maillons, Texte) :-
     must_be(list, Maillons),
     findall(L, ( member(P-R, Maillons), raison_en_texte(P, R, T), format(string(L), "~w.pl : ~s", [P, T]) ), Ls),
     atomic_list_concat(Ls, " ; ", Liste),
+    ( coordination_demandee -> Option = ' --coordination-classes' ; Option = '' ),
     format(string(Texte),
-           "la chaîne de la base (~w) n'a pas été produite par le code chargé : ~w. La reconstruire : swipl outils/base/reconstruire_chaine.pl ~w (docs/INSTALLATION.md ; quelques minutes, davantage si les libellés sont à relire ; ajouter --sans-registre pour une base sans registre des défauts, C14). Pour une expérience seulement, OEDIPAMAAS_INDEX_PERIME=accepter la laisse servir ; la sortie porte alors versions.reglages.index_perime.",
-           [Base, Liste, Base]).
+           "la chaîne de la base (~w) n'a pas été produite par le code chargé : ~w. La reconstruire : swipl outils/base/reconstruire_chaine.pl ~w~w (docs/INSTALLATION.md ; quelques minutes, davantage si les libellés sont à relire ; ajouter --sans-registre pour une base sans registre des défauts, C14). Pour une expérience seulement, OEDIPAMAAS_INDEX_PERIME=accepter la laisse servir ; la sortie porte alors versions.reglages.index_perime.",
+           [Base, Liste, Base, Option]).
 
 raison_en_texte(P, sans_empreinte_de_code, T) :-
     format(string(T), "il ne porte aucune empreinte du code qui l'a produit (~w.code.empreinte absent : un produit antérieur à ce contrôle)", [P]).
@@ -265,6 +267,8 @@ raison_en_texte(P, empreinte_illisible, T) :- format(string(T), "son empreinte d
 raison_en_texte(P, empreinte_incoherente, T) :- format(string(T), "son empreinte du code (~w.code.empreinte) est incohérente (altérée)", [P]).
 raison_en_texte(P, absent_de_la_base, T) :- format(string(T), "~w.pl est absent de la base", [P]).
 raison_en_texte(_, produit_remplace, "son empreinte du code est celle d'un autre fichier (le produit a été remplacé depuis sa production)").
+raison_en_texte(_, parametre(coordination_classes(Attendu)), T) :- !,
+    texte_de_coordination(Attendu, T).
 raison_en_texte(_, parametre(P), T) :-
     format(string(T), "il a été produit avec un autre réglage que celui du code chargé (~w ; OEDIPAMAAS_NECESSAIRE_PALIERS)", [P]).
 raison_en_texte(P, registre_ajoute, T) :-
@@ -290,11 +294,23 @@ raison_courte(R, R).
 % Le palier de la compilation séparée de la condition nécessaire change requetes_index.pl sans changer un seul fichier source : il est écrit
 % dans les paramètres de l'empreinte (compiler_tout.pl) et un index produit avec un autre palier est périmé (perime(parametre(P))).
 
+% L'option --coordination-classes (coordination_classes.pl), désactivée par défaut, change definitions_index.pl et requetes_index.pl sans
+% changer un fichier source : compiler_definitions.pl et compiler_tout.pl écrivent le paramètre coordination_classes quand elle est active.
+% Un produit construit avec l'option est périmé sans elle, et l'inverse : parametre(coordination_classes(Attendu)).
+parametre_perime(Produit, Ps, coordination_classes(Attendu)) :-
+    memberchk(Produit, [definitions_index, requetes_index]),
+    ( coordination_demandee -> Attendu = true ; Attendu = false ),
+    ( memberchk(coordination_classes, Ps) -> Trouve = true ; Trouve = false ),
+    Trouve \== Attendu, !.
 % compiler_tout.pl n'écrit paliers(Ps) que si le palier n'est pas le défaut [p1] : un paramètre absent vaut [p1].
 parametre_perime(requetes_index, Ps, paliers(Attendus)) :- !,
     paliers_de_l_environnement_ou_drapeau(Attendus),
     (   memberchk(paliers(Trouves), Ps) -> true ; Trouves = [p1] ),
     Trouves \== Attendus.
+
+% le drapeau posé par coordination_classes.pl (absent si ce module n'est pas chargé). Lu ici sans dépendre de ce module : le noyau charge
+% empreinte_code.pl (preference.pl) et ne doit charger ni le registre de renforcement ni l'analyse corrigée (docs/NOYAU.md, indépendance).
+coordination_demandee :- current_prolog_flag(oedipamaas_coordination_classes, true).
 
 paliers_de_l_environnement_ou_drapeau(Ps) :-
     (   current_prolog_flag(necessaire_paliers, Ps0) -> Ps = Ps0 ; paliers_de_l_environnement(Ps) ).
@@ -306,4 +322,24 @@ paliers_de_l_environnement(Ps) :-
     ->  split_string(V, ", ", " ", Ps0), exclude(==(""), Ps0, Ps1), findall(A, ( member(S, Ps1), atom_string(A, S) ), Ps),
         (   forall(member(A, Ps), memberchk(A, [p1])) -> true ; domain_error(necessaire_paliers, V) )
     ;   Ps = [p1]
+    ).
+
+texte_de_coordination(true, "il a été produit sans l'option --coordination-classes, qui est demandée (le reconstruire avec l'option, ou retirer l'option)").
+texte_de_coordination(false, "il a été produit avec l'option --coordination-classes, qui n'est pas demandée (le reconstruire sans elle, ou la demander)").
+
+% controler_coordination_du_produit(+Base, +Produit) : pour un programme qui lit un produit sans contrôler la chaîne (calculer_typage.pl) :
+% le paramètre coordination_classes de son empreinte doit être celui du processus. Sans empreinte : accepté sans l'option (comme avant),
+% refusé avec elle (rien ne dit alors que le produit a été construit avec). Une empreinte illisible est une erreur.
+controler_coordination_du_produit(Base, Produit) :-
+    must_be(atom, Base), must_be(oneof([definitions_index, requetes_index]), Produit),
+    fichier_empreinte_produit(Base, Produit, F),
+    (   exists_file(F)
+    ->  lire_terme(F, T),
+        (   nonvar(T), T = code_produit(2, Produit, _, _, _, _, Ps), is_list(Ps) -> true ; domain_error(empreinte_de_code, F) )
+    ;   Ps = []
+    ),
+    (   parametre_perime(Produit, Ps, coordination_classes(Attendu))
+    ->  texte_de_coordination(Attendu, Texte),
+        throw(error(domain_error(coordination_classes_du_produit(Produit), Base), context(controler_coordination_du_produit/2, Texte)))
+    ;   true
     ).
