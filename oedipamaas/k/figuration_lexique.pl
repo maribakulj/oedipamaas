@@ -207,6 +207,10 @@ racine_figuration(matiere_ou_outil, 114991712).            % plant material : «
 racine_figuration(matiere_ou_outil, 114786479).            % building material : « material used for constructing buildings »
 racine_figuration(matiere_ou_outil, 114796575).            % graphite, black lead, plumbago
 
+% hors_fermeture(Classe, Synset) : ce synset et ses hyponymes ne sont pas de la classe, bien qu'une racine les atteigne. WordNet range la
+% carte à jouer sous la matière papier, et sous elle le roi, la reine et le valet
+hors_fermeture(matiere_ou_outil, 103963982).               % playing card : « one of a set of 52 pieces of stiff paper »
+
 % --- Les supports nus -----------------------------------------------------------------------------------------------------------
 % Des racines de support_ou_representation qui ne sont pas des représentations : une feuille ou un cadre ne « disent » pas un sujet
 % (« le cadre du tableau »). L'exception de la représentation (F3) et l'attestation de F5 valent pour les autres racines de la classe.
@@ -228,7 +232,9 @@ membres(Classe, Ss) :-
     ( sans_fermeture(Classe) -> Ds = Rs ; descendants(Rs, Ds) ),
     findall(S, racine_seule(Classe, S), Seules),
     findall(S, ( inclut(Classe, C2), membres(C2, L), member(S, L) ), Incluses),
-    append([Ds, Seules, Incluses], Tous), sort(Tous, Ss).
+    append([Ds, Seules, Incluses], Tous), sort(Tous, Ss0),
+    findall(H, hors_fermeture(Classe, H), Hs),
+    ( Hs == [] -> Ss = Ss0 ; descendants(Hs, Exclus), subtract(Ss0, Exclus, Ss) ).
 
 membre(communiquer, S) :- !,
     wordnet:lexfile(S, 'verb.communication').
@@ -237,7 +243,8 @@ membre(Classe, S) :-
     (   member(A, As), racine_figuration(Classe, A)
     ;   racine_seule(Classe, S)
     ;   inclut(Classe, C2), membre(C2, S)
-    ).
+    ),
+    \+ ( hors_fermeture(Classe, H), ancetres(S, As1), memberchk(H, As1) ).
 
 sans_fermeture(non_visible).                               % § 3 : synsets déclarés seulement
 

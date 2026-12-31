@@ -1,4 +1,4 @@
-# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.1, 31/12, option désactivée)
+# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.2, 31/12, option désactivée)
 
 **Origine.** Une mesure sur 1 400 notices neuves (31/12, jugements par modèle, conventions de
 `docs/PERIMETRES_INDEXATION.md`) a donné, pour la meilleure case du moteur, 19 % de codes justes en anglais et 31 % en
@@ -35,40 +35,44 @@ Elle ne change rien quand il est déjà requis.
 deux corrections de grammaire, qui valent sous `discours` seulement. Une assertion niée n'est pas réécrite (le § 1 l'emporte) :
 - en français, être + participe passé n'est un passé composé que pour les verbes qui se conjuguent avec être (classe grammaticale
   `auxiliaire_etre` du lexique de lecture) ou les pronominaux. « Elle est accompagnée d'un enfant » est un passif présent ;
-- une forme en `-it` d'un infinitif en `-ir`, à la troisième personne du singulier et sans auxiliaire, analysée au passé simple, est aussi un présent
+- une forme en `-it` d'un infinitif en `-ir` ou `-ire` (« écrit », et « guérit » que l'analyseur ramène à « guérire »), à la troisième personne du singulier et sans auxiliaire, analysée au passé simple, est aussi un présent
   (« il bénit », « elle saisit »). Elle n'est pas tenue pour passée. « Partit » et « ouvrit » en bénéficient à tort : on retire moins.
 
 **D2, le praticien nommé.** Un nom dont un sens est de la classe `praticien` (racines : painter, sculptor, photographer,
 printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, sans ses hyponymes) est retiré :
 - s'il est désigné (`designe/2` : règle X2 en vigueur, « the artist ») ou possédé (`nmod:poss`, « his painter ») ;
-- ou s'il forme un groupe avec un nom propre : apposition, `compound` ou `flat` dans un sens ou dans l'autre (« the British artist
+- ou s'il forme un groupe avec un nom propre : apposition ou `flat` dans un sens ou dans l'autre, `compound` d'un nom propre (« the British artist
   X », « X, a master draftsman »), attribut dont le sujet est un nom propre (« X is an artist »), ou complément en « as » /
-  « comme » / « en tant que » d'un verbe dont le sujet est un nom propre.
+  « comme » / « en tant que » d'un verbe sans objet dont le sujet est un nom propre.
 
-« Un peintre à son chevalet » reste figuré.
+« Un peintre à son chevalet » reste figuré, comme « a Paris painter » (le nom propre est le complément) et le modèle de « Anna paints
+her brother as a sculptor ».
 
 **D3, l'objet désigné.** Un nom commun `T`, qui n'est pas un nom de pont (`nom_de_pont/1`), est retiré :
 - D3-a : s'il a un déterminant `PronType=Dem`, et un sens d'artefact ou d'écrit (fichiers `noun.artifact`,
   `noun.communication`) : « this cup », « cette assiette ». Il ne l'est pas si le même lemme est déjà apparu avec un déterminant indéfini,
   ni s'il a un sens de personne ou d'animal (`noun.person`, `noun.animal` : « this dog » a aussi un sens d'objet) ;
-- D3-b : s'il est de la classe `oeuvre` (`support_ou_representation`, plus les racines art, printmaking) et sujet défini
+- D3-b : s'il **nomme une œuvre** : il est de la classe `oeuvre` (`support_ou_representation`, plus les racines art, printmaking) et n'a
+  aucun sens de personne ni de lieu (`noun.person`, `noun.location` : la Vierge, le nu, le paysage disent le sujet) ; et s'il est sujet défini
   ou possédé (« the sculpture », « her sculptures ») ou précédé de « each » / « chaque » ;
 - D3-c : si `T` relève de D3-a ou D3-b, ses compléments (`nmod` sans préposition de lieu, `compound`) qui sont eux-mêmes de la classe
   `oeuvre`, et leurs `compound` (« this set of fan paintings ») ;
-- D3-d : les trois cas où la règle X2 (`portees`) donne à un nom la portée `oeuvre` hors de l'option `doute` : l'œuvre désignée, le sujet d'une figuration (« une affiche
-  montre… », jamais un nom qui a un sens de personne ou
-  d'animal, sauf s'il est de la classe `oeuvre` ou a un sens d'écrit, `noun.communication` : « poster », « affiche »), le contenant de la scène (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
+- D3-d : s'il est l'œuvre désignée de la règle X2 (`designe/2`, hors objet d'une action de figure), quand le lien avec l'œuvre est établi
+  (`l_oeuvre_certaine/1`, ou il nomme une œuvre) : un sens seulement possible de création y rangerait les fruits, la colonne et le livre ; ou le
+  sujet d'une figuration de X2 (« une affiche montre… »), s'il nomme une œuvre ou a un sens d'écrit (`noun.communication`) ; ou le contenant de la
+  scène de X2 (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
 
 **D4, la fiche technique.** Une phrase sans verbe conjugué hors d'une subordonnée ou d'une participiale, dont la racine n'a ni sujet, ni objet, ni auxiliaire, dont la racine n'a pas de déterminant et n'est pas un nom de pont. Sa
 **liste** est faite de la racine et de ses `conj` ; ses **compléments**, des `nmod`, `appos`, `compound`, `flat` et `obl` nominaux
 de la liste, avec leurs `conj` et `nmod`. Soit la classe `matiere_ou_outil` (racines : writing implement, nib, ink, pigment, coloring
 material, paint, applicator, fabric, paper comme matière, metal, plant material, building material, plumbago). Un nom absent de la ressource est neutre ; il compte hors des deux classes. La phrase est une fiche
 technique si :
-- la racine est de la classe `oeuvre` (« Dessin au crayon ») ; ou
+- la racine nomme une œuvre (D3-b : « Dessin au crayon », et non « Vierge et Enfant ») ; ou
 - deux noms au moins de la liste et des compléments sont de la classe `matiere_ou_outil`, ou un seul avec un nom neutre, et au plus la moitié de la liste est
   hors des deux classes (« Plume et encre brune », « Fusain sur papier »).
 
-On retire alors, dans la liste, les noms de l'une des deux classes ; dans les compléments, ceux de `matiere_ou_outil` seulement (« Projet
+La carte à jouer et ses hyponymes (roi, reine, valet), que WordNet range sous la matière papier, sont hors de la classe.
+On retire alors, dans la liste, les noms qui sont de `matiere_ou_outil` ou qui nomment une œuvre ; dans les compléments, ceux de `matiere_ou_outil` seulement (« Projet
 d'architecture » garde l'architecture). « Dessin d'un lion » garde le lion ; « Petites fleurs
 jaunes » ne change pas. L'analyseur se trompe souvent sur la catégorie de la racine (« Fusain » en adjectif, « Lavis » en verbe) :
 la règle accepte toute catégorie, pourvu qu'il n'y ait ni sujet, ni objet, ni auxiliaire.
@@ -84,6 +88,14 @@ la règle accepte toute catégorie, pourvu qu'il n'y ait ni sujet, ni objet, ni 
   et I-REFUTATION reste une condition de l'activation.
 
 ## 4. Ce qu'on en attend, et ses limites
+
+Pertes connues, trouvées en revue et gardées :
+- le peintre ou le sculpteur désigné est retiré même s'il est le sujet (« Le peintre travaille à son chevalet ») ou l'attribut iconographique
+  d'un saint (« Saint Luc, peintre ») ; « tiroir » et « drawer » ont un sens de dessinateur ;
+- un objet montré avec un démonstratif ou une statue sujet peut être dans l'image (« this church overlooks the river », « the statue stands in a
+  garden ») ;
+- en anglais, « put » et « lay » présents sont lus comme passés ;
+- avec l'expérience `passe_narratif`, les corrections de D1 valent aussi pour elle : elle retire alors moins qu'elle seule.
 
 Estimation sur les 480 codes de développement jugés, au niveau de la lecture, avec un prototype hors dépôt : en anglais, 19 % à
 29 % de justes, 91 codes non justes retirés et 4 justes perdus sur 46 ; en français, 31 % à 36 %, 44 non justes

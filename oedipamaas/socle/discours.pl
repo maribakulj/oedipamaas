@@ -69,6 +69,11 @@ sens_lu(La, Ms, S) :- member(M, Ms), interpretation:sens_nominal(La, M, S).
 dans_la_classe(La, Ms, Classe) :- sens_lu(La, Ms, S), classe_figuration(Classe, S), !.
 dans_un_fichier(La, Ms, Fichiers) :- sens_lu(La, Ms, S), wordnet:lexfile(S, F), memberchk(F, Fichiers), !.
 
+% un nom d'œuvre : de la classe oeuvre, sans aucun sens de personne ni de lieu. WordNet range la madone, l'idole, le nu et le paysage parmi
+% les œuvres : « Vierge et Enfant », « Nu assis » et « Paysage avec un pont » disent le sujet
+nomme_une_oeuvre(La, Ms) :-
+    member(M, Ms), dans_la_classe(La, [M], oeuvre), \+ dans_un_fichier(La, [M], ['noun.person', 'noun.location']), !.
+
 nom_commun(t(_, _, _, _, 'NOUN', _, _, _, _, _)).
 
 % --- D2, le praticien nommé ------------------------------------------------------------------------------------------------
@@ -80,10 +85,10 @@ praticien_nomme(Ts, La, T) :-
 % designe/2 ne voit pas `nmod:poss` (enfant/5 compare la relation de base) : « His painter »
 possede(Ts, t(S, I, _, _, _, _, _, _, _, _)) :- member(t(S, _, _, _, _, _, I, 'nmod:poss', _, _), Ts), !.
 
-% apposition, compound ou flat dans un sens ou dans l'autre ; attribut d'un sujet nom propre ; complément en « as »,
+% apposition ou flat dans un sens ou dans l'autre, compound d'un nom propre (dans « A Paris painter », le nom propre est le complément) ; attribut d'un sujet nom propre ; complément en « as »,
 % « comme », « en tant que » d'un verbe dont le sujet est un nom propre
 groupe_avec_un_nom_propre(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
-    interpretation:enfant(Ts, S, I, Rel, X), memberchk(Rel, [appos, compound, flat]), interpretation:propre(X).
+    interpretation:enfant(Ts, S, I, Rel, X), memberchk(Rel, [appos, flat]), interpretation:propre(X).
 groupe_avec_un_nom_propre(Ts, t(S, _, _, _, _, _, H, R, _, _)) :-
     H > 0, interpretation:rel_de_base(R, RB), memberchk(RB, [appos, compound, flat]),
     interpretation:jeton(Ts, S, H, X), interpretation:propre(X).
@@ -92,6 +97,7 @@ groupe_avec_un_nom_propre(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
 groupe_avec_un_nom_propre(Ts, t(S, I, _, _, _, _, H, _, _, _)) :-
     H > 0, en_qualite_de(Ts, S, I),
     interpretation:jeton(Ts, S, H, V), V = t(_, _, _, _, C, _, _, _, _, _), memberchk(C, ['VERB', 'AUX']),
+    \+ interpretation:enfant(Ts, S, H, obj, _),               % « Anna paints her brother as a sculptor » : le modèle
     sujet_nom_propre(Ts, S, H).
 
 sujet_nom_propre(Ts, S, I) :-
@@ -136,7 +142,7 @@ d3_b(Ts, La, T) :-
     T = t(S, I, _, _, _, _, _, R, _, _),
     once(( chaque(Ts, S, I)
          ; interpretation:rel_de_base(R, nsubj), defini_ou_possede(Ts, S, I) )),
-    mots_lus(T, Ms), dans_la_classe(La, Ms, oeuvre).
+    mots_lus(T, Ms), nomme_une_oeuvre(La, Ms).
 
 determinant(Ts, S, I, D) :- interpretation:enfant(Ts, S, I, det, D).
 
@@ -170,16 +176,16 @@ preposition_de_lieu(Ts, S, I) :-
 d3_d(Ts, La, T) :-
     \+ interpretation:complement_d_un_style(Ts, T),
     \+ ( interpretation:auteur_de_l_oeuvre(T), interpretation:designe(Ts, T) ),
-    (   oeuvre_designee(Ts, T)
+    (   oeuvre_designee(Ts, La, T)
     ;   interpretation:sujet_d_une_figuration(Ts, T),               % « A woman shows a child a book » : une figure, non une image
         mots_lus(T, Ms),
-        (   ( dans_la_classe(La, Ms, oeuvre) ; dans_un_fichier(La, Ms, ['noun.communication']) ) -> true   % « une affiche », « poster »
-        ;   \+ dans_un_fichier(La, Ms, ['noun.person', 'noun.animal']) )
+        ( nomme_une_oeuvre(La, Ms) ; dans_un_fichier(La, Ms, ['noun.communication']) )   % « une affiche montre », « a poster shows »
     ;   interpretation:contenant_de_la_scene(Ts, T), interpretation:l_oeuvre_certaine(T)
     ), !.
 
-oeuvre_designee(Ts, T) :-
-    (   interpretation:option_surete(certain) -> interpretation:l_oeuvre_certaine(T) ; interpretation:l_oeuvre(T) ),
+% le lien doit être établi : un sens seulement possible de création fait du livre, de la colonne et des fruits des « œuvres » dans X2
+oeuvre_designee(Ts, La, T) :-
+    (   interpretation:l_oeuvre_certaine(T) -> true ; mots_lus(T, Ms), nomme_une_oeuvre(La, Ms) ),
     interpretation:designe(Ts, T),
     \+ interpretation:objet_d_une_action_de_figure(Ts, T).
 
@@ -239,7 +245,7 @@ classer(La, Racine, T, c(M, O, N)) :-
     (   T == Racine -> T = t(_, _, Fo, L, _, _, _, _, _, _), lemme_et_forme(L, Fo, Ms) ; mots_lus(T, Ms) ),
     ( sens_lu(La, Ms, _) -> N = false ; N = true ),
     ( dans_la_classe(La, Ms, matiere_ou_outil) -> M = true ; M = false ),
-    ( dans_la_classe(La, Ms, oeuvre) -> O = true ; O = false ).
+    ( nomme_une_oeuvre(La, Ms) -> O = true ; O = false ).
 
 % la racine est de la classe oeuvre ; ou deux noms au moins de la liste et des compléments sont de la classe matiere_ou_outil
 % (ou un seul avec un nom neutre), et au plus la moitié de la liste est hors des deux classes (un nom neutre l'est aussi : on retire moins)

@@ -2239,14 +2239,14 @@ pn_etre_au_present(Ts, P, t(_, IA, _, LA, _, _, _, _, _, _)) :-
 pn_reflechi(X) :- trait(X, 'Reflex', 'Yes'), !.
 pn_reflechi(t(_, _, Fo, _, _, _, _, _, _, _)) :- downcase_atom(Fo, F), memberchk(F, [se, 's\'', 's’']).
 
-% (2) une forme en « -it » d'un infinitif en « -ir », à la troisième personne du singulier et sans auxiliaire, est aussi un présent (« il bénit ») :
+% (2) une forme en « -it » d'un infinitif en « -ir » ou « -ire », à la troisième personne du singulier et sans auxiliaire, est aussi un présent (« il bénit ») :
 % le passé simple que l'analyseur lit (Tense=Past) n'est pas tenu pour passé ; l'imparfait (Tense=Imp) n'est pas concerné.
 pn_present_en_it(Ts, P, P) :-
     option_de_portee(discours), b_getval(interpretation_langue, fr),
     P = t(S, I, Fo, L, _, _, _, _, _, _),
     trait(P, 'Tense', 'Past'), trait(P, 'Person', '3'), trait(P, 'Number', 'Sing'),
     downcase_atom(Fo, F), sub_atom(F, _, 2, 0, it),
-    sub_atom(L, _, 2, 0, ir),
+    ( sub_atom(L, _, 2, 0, ir) -> true ; sub_atom(L, _, 3, 0, ire) ),
     \+ ( enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux) ).
 
 % les formes finies d'un prédicat : lui-même, s'il est VerbForm=Fin, et ses auxiliaires et copules qui le sont
