@@ -1,33 +1,36 @@
-/*  TESTS DE SPÉCIFICATION de FCR v0.8 : points M1, M2, M4 (restauration de la langue) et M5.
+/*  TESTS DE SPÉCIFICATION de FCR v0.8.1 : points M1, M2, M4 (restauration de la langue) et M5.
 
-    SPÉCIFICATION. SPEC_COMPLEMENT_NON_REPRESENTE.md, section v0.8 (31/12), SHA-256 de la version lue :
-    1ab9f75943dce71189b7a9f2d5efdf8066c6aadc2fe6d808d5bd1a0f8ea6923a (/home/user/donnees/etudes/fidelite_complements_3012/), avec, pour ce
-    qu'elle ne change pas, docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13.1. Contre-exemples de la contre-vérification de la PR 172
+    SPÉCIFICATION. SPEC_COMPLEMENT_NON_REPRESENTE.md, sections v0.8 et v0.8.1 (31/12), SHA-256 de la version lue :
+    13a6cffe93b64182ddaef42c29ffe65ac24d3d183a2a5782163dfefa081d75c6 (/home/user/donnees/etudes/fidelite_complements_3012/), avec, pour ce
+    qu'elles ne changent pas, docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13.1. La v0.8.1 prévaut. Contre-exemples de la contre-vérification de la PR 172
     (§ 5 : a1_flat_sous_article, a2_flat_sous_ponctuation, a5_case_autre_tete) et de la revue D5 (ce_exception_absorbee).
 
-      M1  une unité (flat, fixed, compound, composé) dont la tête est dispensée par sa fonction ne dispense que ceux de ses membres qui sont
-          eux-mêmes dispensables par leur propre fonction ou catégorie. Un membre plein (NOUN, PROPN, VERB, ADJ, NUM, ADV) doit être
-          couvert, sinon il est nommé.
+      M1  une unité (flat, fixed, compound, composé) dont la tête est dispensée, par sa fonction ou par la fréquence (D1, v0.8.1), ne
+          dispense que ceux de ses membres qui sont d'une classe que le principe dispense déjà : article (PronType=Art), ponctuation
+          (PUNCT, et SYM « / » entre deux coordonnants), ADP, CCONJ, SCONJ, AUX, PART non négative, relatif. Tout autre membre (plein,
+          PRON ou DET qui n'est ni article ni relatif, X, INTJ, autre SYM) doit être couvert, sinon il est nommé.
       M2  le `case` d'un complément n'est couvert que par un atome qui relie ce complément à SON gouverneur : rôle de l'événement du
           gouverneur, relation depuis le référent du gouverneur, ou identité entre eux ; un rôle d'un autre événement ne le couvre pas.
+          v0.8.1 : un gouverneur sans variable propre a pour référent la variable de l'atome (`nom` ou type composé) qui représente son
+          occurrence ; cet atome doit être unique, sinon lecture stricte. Limite écrite : la relation portée par le sujet d'un verbe
+          gouverneur ne couvre pas (« man sitting on horse »).
       M4  la valeur précédente de definitions_langue est retrouvée à la sortie de bilan_des_mots/5, y compris en cas d'échec ou
           d'exception.
       M5  quand compiler/3 rend la requête `invalide` avec `exception(E)` ou `echec`, l'examen D5 est impossible : compilee devient
           partielle avec detecteur_en_erreur(fcr, E) (resp. detecteur_en_echec(fcr)), une partielle reçoit la raison ; Examen =
-          requete_en_erreur(E) / requete_en_echec. Les autres requêtes non compilées : requete_non_compilee(Statut), sans raison. Sans
-          l'option de la coordination, ces examens n'arrêtent pas compiler_definitions.pl.
+          requete_en_erreur(E) / requete_en_echec. Les autres requêtes non compilées : requete_non_compilee(Statut), sans raison. v0.8.1 :
+          sans l'option de la coordination, un `[echec]` absorbé n'arrête pas compiler_definitions.pl ; une `exception(E)` absorbée
+          l'arrête comme une exception levée (lignes imprimées, aucun index) ; avec l'option, l'index est écrit.
 
     ATTENDUS. Établis d'après la spécification, sur des analyses et des atomes écrits à la main ; jamais d'après les sorties du code testé.
     Le code n'a été lu que pour ses noms, ses signatures et ses formats (mot/9, compilation/8, atomes de la suffisante, lignes écrites).
 
     CE QUE LE FICHIER NE DÉCIDE PAS (spécification muette ou à préciser ; aucun attendu) :
-      - M1 : membre d'une catégorie ni pleine ni ponctuation (ADP, SCONJ, CCONJ, DET, PRON, PART, AUX, INTJ, SYM, X), par exemple le
-        « que » de « ainsi que » ou les deux « as » de « as well as » ; membre `goeswith` ; tête dispensée par la fréquence (D1) ;
-      - M2 : gouverneur verbal et relation partant du sujet ou du nom que le verbe modifie (« man sitting on horse » rendu par
-        relation(homme, on, cheval)) ; lien par une chaîne d'identités (`meme` transitif) ; complément racine d'une phrase à copule et relation depuis son sujet ; format du nom de relation d'une
-        locution ;
-      - M5 : erreur de ressource ou règle hors registre ABSORBÉE dans compiler_/7 : relancer (v0.7.1) ou examen impossible (v0.8) ? Le test
-        accepte les deux et refuse seulement que la définition reste inchangée.
+      - M1 : membre `goeswith` ;
+      - M2 : lien par une chaîne d'identités (`meme` transitif) ; complément racine d'une phrase à copule et relation depuis son sujet ;
+        format du nom de relation d'une locution ; atome simple (non composé) qui représenterait un gouverneur sans variable ;
+      - M5 : erreur de ressource ou règle hors registre ABSORBÉE dans compiler_/7, au niveau de D5 : relancer (v0.7.1) ou rendre
+        l'examen impossible (v0.8) ; le test accepte les deux et refuse seulement que la définition reste inchangée.
     UNE LECTURE PRISE (à confirmer) : un complément conjoint (`conj`) a le gouverneur du premier conjoint (UD ; § 13.1 pour `mark`, v0.6).
 
     MONTAGE. Sans OEDIPAMAAS_BASE, la morphologie (WordNet) est remplacée par une doublure déclarée : aucun lemme autre que la forme (les
@@ -212,6 +215,81 @@ test(tete_ainsi_reste_dispensee) :-
 :- end_tests(v08_m1).
 
 % ================================================================================================================================
+% M1, v0.8.1 : les membres non pleins, et la tête dispensée par la fréquence
+% ================================================================================================================================
+
+% « man and MEMBRE dog » : MEMBRE en `fixed` sous « and » (cc)
+sous_et(Membre, [N, w(and, and, 'CCONJ', [], 4, cc), Membre, D], [type(v(e_1_1), man), type(v(e_1_4), dog)]) :-
+    n(man, 0, root, N), n(dog, 1, conj, D).
+
+% nommés : classes que le principe ne dispense pas
+m1n(x, w(cetera, cetera, 'X', [], 2, fixed)).
+m1n(intj, w(alas, alas, 'INTJ', [], 2, fixed)).
+m1n(pron, w(others, other, 'PRON', ['PronType'='Ind'], 2, fixed)).
+m1n(det_ni_article_ni_relatif, w(all, all, 'DET', ['PronType'='Tot'], 2, fixed)).
+m1n(det_demonstratif, w(this, this, 'DET', ['PronType'='Dem'], 2, fixed)).
+m1n(autre_sym, w('%', '%', 'SYM', [], 2, fixed)).
+m1n(barre_hors_de_deux_coordonnants, w('/', '/', 'SYM', [], 2, fixed)).            % « and / dog » : un seul coordonnant voisin
+m1n(particule_negative, w(not, not, 'PART', ['Polarity'='Neg'], 2, fixed)).
+
+% hérités : classes que le principe dispense
+m1h(article, w(the, the, 'DET', ['PronType'='Art'], 2, fixed)).
+m1h(adposition, w(than, than, 'ADP', [], 2, fixed)).
+m1h(subordonnant, w(que, que, 'SCONJ', [], 2, fixed)).
+m1h(coordonnant, w(or, or, 'CCONJ', [], 2, fixed)).
+m1h(auxiliaire, w(be, be, 'AUX', [], 2, fixed)).
+m1h(particule_non_negative, w(to, to, 'PART', [], 2, fixed)).
+m1h(relatif_pronom, w(which, which, 'PRON', ['PronType'='Rel'], 2, fixed)).
+m1h(relatif_determinant, w(whose, whose, 'DET', ['PronType'='Rel'], 2, fixed)).
+m1h(ponctuation, w(',', ',', 'PUNCT', [], 2, fixed)).
+
+% « man and / or dog » : la barre entre deux coordonnants est héritée
+barre_entre_coordonnants([N, w(and, and, 'CCONJ', [], 5, cc), w('/', '/', 'SYM', [], 2, Rel), w(or, or, 'CCONJ', [], 2, Rel), D],
+                         [type(v(e_1_1), man), type(v(e_1_5), dog)], Rel) :-
+    member(Rel, [fixed, flat]), n(man, 0, root, N), n(dog, 1, conj, D).
+
+% « man sit often MEMBRE » : la tête « often » est dispensée par la fréquence (D1)
+sous_souvent(Membre, [N, V, w(often, often, 'ADV', [], 2, advmod), Membre], [type(v(e_1_1), man), evenement(v(v_1_2), sit)]) :-
+    n(man, 0, root, N), vb(sit, 1, acl, V).
+
+f1n(adverbe, w(enough, enough, 'ADV', [], 3, fixed)).
+f1n(nom, w(times, time, 'NOUN', [], 3, flat)).
+f1n(pron, w(others, other, 'PRON', ['PronType'='Ind'], 3, fixed)).
+f1n(x, w(cetera, cetera, 'X', [], 3, fixed)).
+f1h(adposition, w(than, than, 'ADP', [], 3, fixed)).
+f1h(subordonnant, w(que, que, 'SCONJ', [], 3, fixed)).
+f1h(ponctuation, w(',', ',', 'PUNCT', [], 3, fixed)).
+
+:- begin_tests(v081_m1, [setup(morphologie_en_place), cleanup(morphologie_retiree)]).
+
+test(membre_non_dispensable_nomme, [forall(m1n(Cas, M))]) :-
+    sous_et(M, Ws, As), M = w(F, _, _, _, _, _), verifier_reste(Cas, en, Ws, As, [F]).
+test(membre_d_une_classe_dispensee_herite, [forall(m1h(Cas, M))]) :-
+    sous_et(M, Ws, As), verifier_reste(Cas, en, Ws, As, []).
+test(barre_entre_deux_coordonnants, [forall(barre_entre_coordonnants(Ws, As, Rel))]) :-
+    verifier_reste(barre(Rel), en, Ws, As, []).
+% limite : la barre sous un article, sans coordonnant autour, est nommée
+test(barre_sous_un_article) :-
+    art(the, 3, D), n(man, 0, root, N),
+    verifier_reste(barre_sous_article, en, [D, w('/', '/', 'SYM', [], 1, flat), N], [type(v(e_1_3), man)], ['/']).
+% limite : un membre non plein couvert par son propre atome n'est pas nommé
+test(membre_non_plein_couvert, [forall(member(M, [w(cetera, cetera, 'X', [], 2, fixed), w(others, other, 'PRON', [], 2, fixed)]))]) :-
+    sous_et(M, Ws, As), M = w(_, Lm, _, _, _, _), verifier_reste(couvert(Lm), en, Ws, [type(v(e_1_3), Lm)|As], []).
+
+test(frequence_membre_nomme, [forall(f1n(Cas, M))]) :-
+    sous_souvent(M, Ws, As), M = w(F, _, _, _, _, _), verifier_reste(frequence(Cas), en, Ws, As, [F]).
+% témoins : la tête de fréquence reste dispensée, seule ou avec un membre d'une classe dispensée, ou couvert
+test(frequence_membre_dispense, [forall(f1h(Cas, M))]) :-
+    sous_souvent(M, Ws, As), verifier_reste(frequence(Cas), en, Ws, As, []).
+test(frequence_seule_et_membre_couvert) :-
+    n(man, 0, root, N), vb(sit, 1, acl, V), S = w(often, often, 'ADV', [], 2, advmod),
+    verifier_reste(seule, en, [N, V, S], [type(v(e_1_1), man), evenement(v(v_1_2), sit)], []),
+    sous_souvent(w(times, time, 'NOUN', [], 3, flat), Ws, As),
+    verifier_reste(couvert, en, Ws, [type(v(e_1_4), time)|As], []).
+
+:- end_tests(v081_m1).
+
+% ================================================================================================================================
 % M2 : le `case` d'un complément n'est couvert que par un atome qui relie ce complément à SON gouverneur
 % ================================================================================================================================
 
@@ -286,6 +364,72 @@ test(temoin_relie_au_gouverneur, [forall(m2t(Cas, Ws, As, Att))]) :- verifier_re
 :- end_tests(v08_m2).
 
 % ================================================================================================================================
+% M2, v0.8.1 : le référent d'un gouverneur sans variable propre
+% ================================================================================================================================
+
+% « John of God of Granada , man » : « God » (3) gouverne « Granada » (5) et n'a pas de variable ; « man » (7) porte une autre variable
+s_john([J, w(of, of, 'ADP', [], 3, case), G, w(of, of, 'ADP', [], 5, case), V, w(',', ',', 'PUNCT', [], 7, punct), M]) :-
+    pn('John', 0, root, J), pn('God', 1, nmod, G), pn('Granada', 3, nmod, V), n(man, 1, appos, M).
+% les atomes communs, sans celui qui représente « God »
+a_john([nom(v(e_1_5), ['GRANADA']), type(v(e_1_7), man)]).
+
+john(nom_compose_unique, [nom(v(e_1_1), ['JOHN OF GOD']), relation(v(e_1_1), of, v(e_1_5))], []).
+john(identite_depuis_le_nom_compose, [nom(v(e_1_1), ['JOHN OF GOD']), meme(v(e_1_1), v(e_1_5))], []).
+% négatifs : un autre référent, une autre préposition
+john(relation_d_un_autre_referent, [nom(v(e_1_1), ['JOHN OF GOD']), relation(v(e_1_7), of, v(e_1_5))], [of]).
+john(relation_d_une_autre_preposition, [nom(v(e_1_1), ['JOHN OF GOD']), relation(v(e_1_1), near, v(e_1_5))], [of]).
+% le gouverneur a sa propre variable : rien ne change (la relation doit partir d'elle)
+john(gouverneur_avec_variable_relation_du_compose, [nom(v(e_1_1), ['JOHN OF GOD']), type(v(e_1_3), god), relation(v(e_1_1), of, v(e_1_5))], [of]).
+john(gouverneur_avec_variable_sa_relation, [nom(v(e_1_1), ['JOHN OF GOD']), type(v(e_1_3), god), relation(v(e_1_3), of, v(e_1_5))], []).
+% deux atomes représentent l'occurrence : lecture stricte
+john(deux_atomes_possibles, [nom(v(e_1_1), ['JOHN OF GOD']), nom(v(e_1_7), ['JOHN OF GOD']), relation(v(e_1_1), of, v(e_1_5))], [of]).
+% aucun atome ne représente « God » : il est dans le reste, et les deux « of » aussi
+john(aucun_atome, [nom(v(e_1_1), ['JOHN']), relation(v(e_1_1), of, v(e_1_5))], [of, 'God', of]).
+
+% le même point avec un type composé : « maid of honour of queen »
+s_maid([M, w(of, of, 'ADP', [], 3, case), H, w(of, of, 'ADP', [], 5, case), Q]) :-
+    n(maid, 0, root, M), n(honour, 1, nmod, H), n(queen, 3, nmod, Q).
+maid(type_compose_unique, [type(v(e_1_1), 'maid of honour'), type(v(e_1_5), queen), relation(v(e_1_1), of, v(e_1_5))], []).
+maid(type_compose_sans_lien, [type(v(e_1_1), 'maid of honour'), type(v(e_1_5), queen)], [of]).
+
+:- begin_tests(v081_m2, [setup(morphologie_en_place), cleanup(morphologie_retiree)]).
+
+test(john_of_god, [forall(john(Cas, As0, Att))]) :-
+    s_john(Ws), a_john(A), append(As0, A, As), verifier_reste(Cas, en, Ws, As, Att).
+test(type_compose, [forall(maid(Cas, As, Att))]) :- s_maid(Ws), verifier_reste(Cas, en, Ws, As, Att).
+% limite écrite (v0.8.1) : la relation portée par le sujet du verbe gouverneur ne couvre pas
+test(limite_man_sitting_on_horse) :-
+    n(man, 0, root, N), vb(sit, 1, acl, V), p(on, 4, P), n(horse, 2, obl, H),
+    verifier_reste(sujet_du_verbe, en, [N, V, P, H],
+                   [type(v(e_1_1), man), evenement(v(v_1_2), sit), type(v(e_1_4), horse), relation(v(e_1_1), on, v(e_1_4))], [on]).
+% propriété à graines : l'état du gouverneur et l'origine de la relation, sur des noms et des prépositions tirés au sort
+test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
+    format(user_error, "graine (v081 M2 referent) : ~w~n", [G]), set_random(seed(G)),
+    forall(between(1, 150, K), ( ligne_referent(Ws, As, Att), verifier_reste(referent(G, K), en, Ws, As, Att) )).
+
+:- end_tests(v081_m2).
+
+% « X of Y P Z , man » : Y gouverne Z ; état de Y : porté par un composé unique, par deux, ou avec sa propre variable
+ligne_referent(Ws, Atomes, Attendu) :-
+    random_permutation(['Zog', 'Blim', 'Quor', 'Vash', 'Nelt', 'Korv'], [X, Y, Z|_]),
+    random_member(P, [of, near, behind, under, on, in]),
+    pn(X, 0, root, WX), pn(Y, 1, nmod, WY), pn(Z, 3, nmod, WZ), n(man, 1, appos, WM),
+    Ws = [WX, w(of, of, 'ADP', [], 3, case), WY, w(P, P, 'ADP', [], 5, case), WZ, w(',', ',', 'PUNCT', [], 7, punct), WM],
+    upcase_atom(Z, MZ), atomic_list_concat([X, of, Y], ' ', XY0), upcase_atom(XY0, XY),
+    random_member(Etat, [unique, unique, deux, propre]),
+    random_member(Source, [compose, propre, tiers, aucune]),
+    Base = [nom(v(e_1_1), [XY]), nom(v(e_1_5), [MZ]), type(v(e_1_7), man)],
+    (   Etat == deux -> E = [nom(v(e_1_7), [XY])] ; Etat == propre -> downcase_atom(Y, Yb), E = [type(v(e_1_3), Yb)] ; E = [] ),
+    (   Source == compose -> R = [relation(v(e_1_1), P, v(e_1_5))]
+    ;   Source == propre, Etat == propre -> R = [relation(v(e_1_3), P, v(e_1_5))]
+    ;   Source == tiers, Etat \== deux -> R = [relation(v(e_1_7), P, v(e_1_5))]
+    ;   R = [] ),
+    append([Base, E, R], Atomes),
+    (   Etat == unique, Source == compose -> Attendu = []
+    ;   Etat == propre, Source == propre -> Attendu = []
+    ;   Attendu = [P] ).
+
+% ================================================================================================================================
 % Les générateurs
 % ================================================================================================================================
 
@@ -294,7 +438,7 @@ graine_variable(G) :-
     ;   get_time(Now), G is truncate(Now * 1000) mod 1000000000 ).
 graines(Gs) :- graine_variable(G), Gs = [20261231, G].
 
-% --- M1 : une tête dispensée, des membres ; le reste attendu est la liste exacte des membres pleins non couverts ----------------------------
+% --- M1 : une tête dispensée, des membres ; le reste attendu est la liste exacte des membres jugés (v0.8.1) non couverts --------------------
 
 % contexte(Genre, Debut, Atomes) : Debut se termine par la tête dispensée ; Fin = les mots après les membres (positions relatives)
 tete_dispensee(Genre, Contexte, Tete, Gouv, Atomes) :-
@@ -310,29 +454,40 @@ tete_dispensee_(completive(D), M, A, [M, S, R], w(that, that, 'SCONJ', [], 3, ma
                 [A, evenement(v(v_1_2), say), evenement(v(v_1_3), rain)]) :- vb(say, 1, acl, S), vb(rain, 2, D, R).
 tete_dispensee_(relatif, M, A, [M, V], w(who, who, 'PRON', ['PronType'='Rel'], 2, nsubj), aucun, [A, evenement(v(v_1_2), bark)]) :-
     vb(bark, 1, 'acl:relcl', V).
+tete_dispensee_(frequence, M, A, [M, V], w(often, often, 'ADV', [], 2, advmod), aucun, [A, evenement(v(v_1_2), sit)]) :- vb(sit, 1, acl, V).
 
 genre_de_tete(G) :-
-    random_member(G0, [article, ponctuation, cc, aux, cop, expletif, completive, relatif]),
+    random_member(G0, [article, ponctuation, cc, aux, cop, expletif, completive, relatif, frequence]),
     ( G0 == completive -> random_member(D, [ccomp, xcomp, csubj]), G = completive(D) ; G = G0 ).
 
-% un membre : forme unique par rang ; 'PUNCT' est dispensable par sa catégorie
-membre(K, IT, IM, Rel, w(F, F, U, [], IT, Rel), Couvert, IM, U) :-
-    random_member(U, ['NOUN', 'PROPN', 'VERB', 'ADJ', 'NUM', 'ADV', 'PUNCT']),
+% un membre : forme unique par rang ; Sort = juge (couvert, sinon nommé) ou herite (classe que le principe dispense)
+espece('NOUN', 'NOUN', [], juge).          espece('PROPN', 'PROPN', [], juge).        espece('VERB', 'VERB', [], juge).
+espece('ADJ', 'ADJ', [], juge).            espece('NUM', 'NUM', [], juge).            espece('ADV', 'ADV', [], juge).
+espece('X', 'X', [], juge).                espece('INTJ', 'INTJ', [], juge).          espece('SYM', 'SYM', [], juge).
+espece('PRON', 'PRON', ['PronType'='Prs'], juge).                                     espece('DET', 'DET', ['PronType'='Dem'], juge).
+espece(part_neg, 'PART', ['Polarity'='Neg'], juge).
+espece(article, 'DET', ['PronType'='Art'], herite).                                   espece(relatif, 'PRON', ['PronType'='Rel'], herite).
+espece('ADP', 'ADP', [], herite).          espece('CCONJ', 'CCONJ', [], herite).      espece('SCONJ', 'SCONJ', [], herite).
+espece('AUX', 'AUX', [], herite).          espece('PART', 'PART', [], herite).        espece('PUNCT', 'PUNCT', [], herite).
+
+membre(K, IT, IM, Rel, w(F, F, U, Tr, IT, Rel), Couvert, IM, U, Sort) :-
+    findall(E-U0-Tr0-S0, espece(E, U0, Tr0, S0), Especes), random_member(_-U-Tr-Sort, Especes),
     ( U == 'NUM' -> N is 20 + K, atom_number(F, N) ; U == 'PUNCT' -> nth1(K, ['.', ',', ';', ':', '!'], F)
+    ; U == 'SYM' -> nth1(K, ['%', '#', '+', '=', '&'], F)
     ; nth1(K, [zog, blim, quor, vash, nelt], F) ),
-    ( U == 'PUNCT' -> Couvert = non ; random_member(Couvert, [oui, non, non]) ).
+    ( Sort == herite -> Couvert = non ; random_member(Couvert, [oui, non, non]) ).
 
 ligne_m1(Ws, Atomes, Attendu) :-
     genre_de_tete(G), tete_dispensee(G, Debut, Tete, _, A0),
     length(Debut, ND), IT is ND + 1,
     random_between(1, 4, NM), numlist(1, NM, Ks),
     random_member(Rel, [flat, 'flat:name', 'flat:foreign', fixed]),
-    maplist({IT, Rel}/[K, W, Extra]>>( IM is IT + K, membre(K, IT, IM, Rel, W, C, IM, U),
-                                       Extra = m(IM, W, C, U) ), Ks, Membres, Infos),
+    maplist({IT, Rel}/[K, W, Extra]>>( IM is IT + K, membre(K, IT, IM, Rel, W, C, IM, U, Sort),
+                                       Extra = m(IM, W, C, U, Sort) ), Ks, Membres, Infos),
     append([Debut, [Tete], Membres], Ws),
-    findall(A, ( member(m(I, w(F, _, _, _, _, _), oui, U), Infos), atome_couvrant(U, I, F, A) ), Couvrants),
+    findall(A, ( member(m(I, w(F, _, _, _, _, _), oui, U, _), Infos), atome_couvrant(U, I, F, A) ), Couvrants),
     append(A0, Couvrants, Atomes),
-    findall(F, ( member(m(_, w(F, _, _, _, _, _), non, U), Infos), U \== 'PUNCT' ), Attendu).
+    findall(F, member(m(_, w(F, _, _, _, _, _), non, _, juge), Infos), Attendu).
 atome_couvrant('VERB', I, F, A) :- !, ev(I, F, A).
 atome_couvrant(_, I, F, A) :- t(I, F, A).
 
@@ -415,16 +570,15 @@ relie(Noeuds, Atomes, noeud(H, nom, G, P-_, _)) :-
 
 complement(noeud(_, nom, _, _-_, _)).
 
-% la lecture LARGE, que la spécification ne décide pas : par fermeture des identités `meme`, ou depuis le nom que le verbe gouverneur
-% modifie (« sujet »). Une ligne où un complément est relié au large sans l'être au sens strict est écartée du domaine généré
+% la lecture LARGE, que la spécification ne décide pas : par fermeture des identités `meme`. Une ligne où un complément est relié au large
+% sans l'être au sens strict est écartée du domaine généré (la relation depuis le sujet d'un verbe gouverneur, elle, est décidée : v0.8.1)
 identiques(Atomes, Xs0, Xs) :-
     (   member(meme(A, B), Atomes), ( memberchk(A, Xs0), \+ memberchk(B, Xs0), Y = B ; memberchk(B, Xs0), \+ memberchk(A, Xs0), Y = A )
     ->  identiques(Atomes, [Y|Xs0], Xs)
     ;   Xs = Xs0 ).
 relie_au_large(Noeuds, Atomes, noeud(H, nom, G, P-_, _)) :-
     var_de(Noeuds, G, XG), ent(H, XH),
-    ( memberchk(noeud(G, verbe, S, _, _), Noeuds) -> ent(S, XS), Refs0 = [XG, XS] ; Refs0 = [XG] ),
-    identiques(Atomes, Refs0, Refs), identiques(Atomes, [XH], Hs),
+    identiques(Atomes, [XG], Refs), identiques(Atomes, [XH], Hs),
     (   member(Y, Hs), memberchk(Y, Refs)
     ;   member(X, Refs), member(Y, Hs), ( memberchk(relation(X, P, Y), Atomes) ; X = XG, memberchk(role(X, _, Y), Atomes) )
     ), !.
@@ -738,8 +892,8 @@ test(temoin_invalide_d_une_autre_raison) :-
 % M5 : compiler_definitions.pl sans l'option ne s'arrête pas pour ces examens (et s'arrête toujours pour une exception non absorbée)
 % ================================================================================================================================
 
-% d.S.M.K : S = c (compilee) | p (partielle) ; M = absexc (compiler_/7 lève), absech (compiler_/7 échoue), autre (invalide d'une autre
-% raison), levee (compiler/3 lève), partreq (requête partielle)
+% d.S.M.K : S = c (compilee) | p (partielle) ; M = absexc (compiler_/7 lève), absres (compiler_/7 lève une erreur de ressource), absech
+% (compiler_/7 échoue), autre (invalide d'une autre raison), levee (compiler/3 lève), partreq (requête partielle)
 profil_v08(N, S, M) :- atomic_list_concat([d, S, M, _], '.', N).
 statut_v08(c, compilee, []).
 statut_v08(p, partielle, [adjectif_perdu(vieux)]).
@@ -761,6 +915,7 @@ statut_d_essai_v08(N, St, Rs) :- profil_v08(N, S, _), statut_v08(S, St, Rs).
 compiler_d_essai_v08(N, Type, F, Fn, Rs) :-
     profil_v08(N, _, M),
     (   M == absexc -> exception_de_bout_en_bout(E), throw(E)
+    ;   M == absres -> throw(error(resource_error(memory), _))
     ;   M == absech -> fail
     ;   Type = classe, F = aucune, Fn = aucune, Rs = [construction_x] ).
 requete_d_essai_v08(N, L, C, Vrai) :-
@@ -834,10 +989,25 @@ verifier_index(Option, Ns) :-
     findall(N, ( member(N, Ns), profil_v08(N, _, M), memberchk(M, [absexc, absech]), \+ sub_string(Err, _, _, _, N) ), NonImprimees),
     assertion(NonImprimees == []).
 
+% v0.8.1 : sans l'option, une exception absorbée arrête la commande, ses lignes imprimées, sans index
+verifier_arret(Ns) :-
+    compiler_definitions_v08(sans, Ns, r(Code, Err, Texte, _)),
+    ( Code \== 0 -> true ; format(user_error, "~n  compiler_definitions.pl (sans) ~q : code 0, attendu un arret~n", [Ns]) ),
+    assertion(Code \== 0), assertion(Texte == absent),
+    findall(N, ( member(N, Ns), profil_v08(N, _, absexc), \+ sub_string(Err, _, _, _, N) ), NonImprimees),
+    assertion(NonImprimees == []).
+
 :- begin_tests(v08_m5_commande).
 
-test(sans_option_exception_absorbee_index_ecrit) :-
-    verifier_index(sans, ['d.c.absexc.1', 'd.c.partreq.2', 'd.p.absexc.3']).
+test(sans_option_exception_absorbee_arrete_sans_index,
+     [forall(member(Ns, [['d.c.absexc.1', 'd.c.partreq.2', 'd.p.absexc.3'], ['d.p.absexc.1']]))]) :-
+    verifier_arret(Ns).
+% limite : un échec absorbé à côté d'une exception absorbée ne l'efface pas
+test(sans_option_exception_et_echec_absorbes_arrete) :- verifier_arret(['d.c.absech.1', 'd.c.absexc.2', 'd.c.autre.3']).
+% limite : une erreur de ressource absorbée arrête aussi la commande sans l'option (relancée, ou comptée comme exception absorbée)
+test(sans_option_ressource_absorbee_arrete) :-
+    compiler_definitions_v08(sans, ['d.c.autre.1', 'd.c.absres.2'], r(Code, _, Texte, _)),
+    assertion(Code \== 0), assertion(Texte == absent).
 test(sans_option_echec_absorbe_index_ecrit) :-
     verifier_index(sans, ['d.c.absech.1', 'd.p.absech.2', 'd.c.autre.3']).
 test(avec_option_index_ecrit) :-
@@ -851,16 +1021,18 @@ test(temoin_exception_non_absorbee_arrete_encore, [forall(member(Ns, [['d.c.leve
 % limite : l'exception absorbée porte une variable libre ; deux constructions écrivent les mêmes octets
 test(memes_octets_avec_une_variable_dans_l_exception) :-
     Ns = ['d.c.absexc.1', 'd.p.absexc.2'],
-    compiler_definitions_v08(sans, Ns, r(C1, E1, T1, _)), ( C1 == 0 -> true ; format(user_error, "~s~n", [E1]) ),
-    compiler_definitions_v08(sans, Ns, r(C2, _, T2, _)),
+    compiler_definitions_v08(avec, Ns, r(C1, E1, T1, _)), ( C1 == 0 -> true ; format(user_error, "~s~n", [E1]) ),
+    compiler_definitions_v08(avec, Ns, r(C2, _, T2, _)),
     assertion(C1-C2 == 0-0), assertion(T1 \== absent), assertion(T1 == T2),
     assertion(( T1 \== absent, sub_string(T1, _, _, _, "detecteur_en_erreur(fcr,") )).
 test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
     format(user_error, "graine (v08 commande) : ~w~n", [G]), set_random(seed(G)),
     forall(between(1, 3, _),
            ( random_between(2, 10, NB), numlist(1, NB, Ks),
-             maplist([K, N]>>( random_member(S, [c, c, p]), random_member(M, [absexc, absech, autre, partreq]), Num is 100 + K,
-                               atomic_list_concat([d, S, M, Num], '.', N) ), Ks, Ns),
-             verifier_index(sans, Ns) )).
+             random_member(Modes, [[absech, autre, partreq], [absexc, absech, autre, partreq]]),
+             maplist({Modes}/[K, N]>>( random_member(S, [c, c, p]), random_member(M, Modes), Num is 100 + K,
+                                       atomic_list_concat([d, S, M, Num], '.', N) ), Ks, Ns),
+             (   member(N0, Ns), profil_v08(N0, _, absexc) -> verifier_arret(Ns), verifier_index(avec, Ns)
+             ;   verifier_index(sans, Ns) ) )).
 
 :- end_tests(v08_m5_commande).
