@@ -1,4 +1,4 @@
-# Contrôle ligne à ligne : lot FCR (git diff a6267f35 9f9294a4, cinq fichiers moteur) contre le diff appliqué à l'arbre de départ (6dd1c4fb -> 666b83614f6043f1171226d7361fb72a566322fd)
+# Contrôle ligne à ligne : lot FCR (git diff a6267f35 f61ee5f6, cinq fichiers moteur) contre le diff appliqué à l'arbre de départ (6dd1c4fb -> e5061b86f7c61203c03645bd74463bb9b9d13eef)
 
 ## oedipamaas/socle/bilan_mots.pl : 0 lignes du lot non reprises, 0 lignes de résolution hors du lot
 

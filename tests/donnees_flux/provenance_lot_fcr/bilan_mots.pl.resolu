@@ -1,5 +1,5 @@
 /*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
-    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.3 du 30/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.4 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
 
     Le principe : un mot n'est dispensé de représentation que par SA FONCTION DANS L'ARBRE (étiquette, traits, relation de dépendance de
     l'analyseur), jamais par sa forme ni par sa classe de cause (I2, I3). La liste des dispenses par la fonction est FERMÉE. Ce module ne
@@ -20,41 +20,56 @@
       dispense(Classe)
           positionnelles (l'adaptateur Iconclass) :
             contexte_avant_deux_points    type classe : avant le dernier « : » (definitions:defini/2 ne lit pas ces mots ; C5 en juge)
-            exemple                       un segment « e.g. » (requetes_iconclass:ids_d_exemples/2 : les segments que le compilateur écarte)
+            exemple                       un segment que le compilateur écarte (definitions:segment_exemple/1) et dont la marque est suivie
+                                          de sa ponctuation (« e.g. », « ex. », « p. ex. », « example : ») ; « ex » sans point (« ex-voto »)
+                                          n'introduit rien
             metalangage_en_tete           D4 : le métalangage en tête de ce qui est lu (après des déterminants ou de la ponctuation seuls)
           (un titre cité n'est dispensé par rien : il est nommé s'il n'est pas représenté)
           par la fonction (classes fermées de UD ; liste fermée) :
             ponctuation                   PUNCT ou relation punct
-            article                       DET avec PronType=Art ; jamais un possessif
+            article                       DET avec PronType=Art, dans sa fonction det seulement ; jamais un possessif. « au » en case suit
+                                          la règle de case
             coordination                  cc
             auxiliaire, copule            aux, cop
-            subordonnant_completive       mark sous ccomp, csubj ou xcomp
             expletif                      expl (les réfléchis que l'analyseur rattache ainsi)
             relatif                       PRON ou DET avec PronType=Rel
           choix de la spécification :
             frequence                     D1 : advmod de fréquence déclaré par la ressource
       represente(Comment)
             variable   le mot porte la variable d'une entité ou d'un événement de la suffisante (e_P_I, v_P_I)
-            atome      un atome porte le mot (requetes_iconclass:couvert_etendu/5, la couverture de C2)
-            relation   une adposition en case, ou une locution prépositive (tête en case ou mark) : la relation qu'elle introduit est
-                       dans la suffisante (une relation de même préposition vers la variable de son complément, un rôle de ce
-                       complément, ou une identité). Aucune autre adposition n'est couverte par un rôle de son gouverneur, et un mot en mark
-                       ne l'est pas non plus par le nom d'une relation (elle appartient à une autre occurrence)
-            compose    une adposition : un même terme porte l'adposition et son complément (« mal de tête », un nom en plusieurs mots)
+            atome      un atome DE SON OCCURRENCE porte le mot (requetes_iconclass:couvert_etendu/5, la couverture de C2) ; le nom d'une
+                       relation ou d'un rôle (« de », « agent ») ne porte jamais aucun mot
+            relation   une adposition en case : la relation qu'elle introduit est dans la suffisante (une relation de même préposition
+                       vers la variable de son complément, un rôle de ce complément, ou une identité). Aucune autre adposition n'est
+                       couverte par un rôle de son gouverneur
+            lien       un mark (mot seul ou locution), sous quelque fonction que soit son prédicat : un atome relie le prédicat
+                       subordonné à son gouverneur dans l'arbre (relation ou rôle entre leurs deux variables, ou propriete du
+                       gouverneur qui porte le mot du prédicat). Jamais par une identité meme, un rôle sans ce lien, ou un nom
+            compose    une adposition en case : un même terme porte l'adposition et son complément (« mal de tête », un nom en
+                       plusieurs mots)
       reste(Classe)
             negation, particule, complement_pronominal, adposition, mot(Etiquette)
 
+    L'OCCURRENCE (v0.4) : un atome vient de l'occurrence d'un mot d'une phrase quand une de ses variables (e_P_I, v_P_I) est dans cette
+    phrase et que, parmi les occurrences du même mot (même forme ou même lemme, non dispensées par leur position), ce mot est le premier
+    au rang que voici, comme le compilateur bâtit ses atomes (interpretation.pl) : la distance dans l'arbre à la variable ; à distance
+    égale, un descendant du mot de la variable avant un autre ; puis l'ordre du texte. Pour propriete(x, p), le mot de x vient APRÈS les
+    autres (la propriété est dite par un dépendant de x, ou par le prédicat dont x est le sujet ; le mot de x dit le type). Un atome sans
+    position dans la partie 1 (le nom hérité d'un ancêtre, nom(v(personne), …), un aspect a1_…, v(p)) ne vient d'aucune occurrence ;
+    genre(W), sans variable, vaut pour la première occurrence du mot et pour elle seule.
+
     Une unité (dépendants fixed, flat, goeswith d'une tête) est d'un seul tenant : elle prend la catégorie de sa tête (représentée si sa
-    TÊTE l'est), et tous ses mots sont nommés si elle est dans le reste. Une locution prépositive (unité fixed ou flat dont la tête est en
-    case ou mark) n'est représentée que par la relation qu'elle introduit. Les dispenses positionnelles se lisent mot par mot.
+    TÊTE l'est), et tous ses mots sont nommés si elle est dans le reste. Une locution (unité fixed ou flat dont la tête est en case ou
+    mark) n'est représentée que par la relation qu'elle introduit (case) ou par le lien (mark). Les dispenses positionnelles se lisent
+    mot par mot.
 
     Ce module ne change rien : fidelite:corriger_complements/2 en fait une raison. Il appelle requetes_iconclass (qualifié, sans
     import : requetes_iconclass importe fidelite, qui importe ce module).
 
     LIMITES : la partie 1 du libellé seulement (les parties de gabarit et de « ~ » ne sont pas dans la lecture reçue) ; les
     types gabarit (D2), individu et recit (la biographie est facultative par la grammaire d'Iconclass, FONDEMENTS § 3) sont hors champ
-    (type_hors_champ/1) ; un atome couvre un mot par ses termes, sans compter les occurrences (deux fois le même mot : une seule
-    représentation suffit aux deux).  */
+    (type_hors_champ/1) ; l'occurrence d'un atome se déduit des positions de ses variables et de l'arbre, non d'une provenance écrite
+    par le compilateur ; un mot qui porte la variable d'une entité est représenté même si aucun atome n'en porte la forme.  */
 :- module(bilan_mots, [ bilan_des_mots/5, reste_non_represente/5, type_hors_champ/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
@@ -84,7 +99,7 @@ bilan_de_la_phrase(Ctx, P, Ms, Entrees) :-
     dispenses_positionnelles(Type, P, Ms, Positions),
     maplist(avec_tete_d_unite(Ms), Ms, Paires),
     findall(T, member(_-T, Paires), Ts0), sort(Ts0, Tetes),
-    maplist(categorie_d_unite(Ctx, P, Ms, Paires), Tetes, Cats),
+    maplist(categorie_d_unite(Ctx, P, Ms, Paires, Positions), Tetes, Cats),
     maplist(entree(P, Positions, Cats), Paires, Entrees).
 
 entree(P, Positions, Cats, M-T, mot(P, I, F, Cat)) :-
@@ -104,20 +119,38 @@ tete_d_unite(Ms, M, T) :-
 base(D, B) :- ( sub_atom(D, A, _, _, ':') -> sub_atom(D, 0, A, _, B) ; B = D ).
 tete_de(Ms, H, M) :- H > 0, M = mot(H, _, _, _, _, _, _, _, _), memberchk(M, Ms).
 
-categorie_d_unite(Ctx, P, Ms, Paires, T, T-Cat) :-
+categorie_d_unite(Ctx, P, Ms, Paires, Positions, T, T-Cat) :-
     M = mot(T, _, _, _, _, _, _, _, _), memberchk(M, Ms),
     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
-    ;   unite_representee(Ctx, P, Ms, Paires, M, Comment) -> Cat = represente(Comment)
+    ;   unite_representee(Ctx, occ(P, Ms, Positions), Paires, M, Comment) -> Cat = represente(Comment)
     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
     ).
 
-% une unité est représentée si sa TÊTE l'est ; une locution prépositive ne l'est que par la relation qu'elle introduit
-unite_representee(Ctx, P, Ms, Paires, M, Comment) :-
-    (   locution_prepositive(Ms, Paires, M)
-    ->  Ctx = ctx(L, _, _, Atomes), adposition_representee(L, P, Ms, M, Atomes, Comment)
-    ;   represente(Ctx, P, Ms, M, Comment)
+% une unité est représentée si sa TÊTE l'est ; une locution en case ne l'est que par la relation qu'elle introduit, une locution en mark
+% que par le lien
+unite_representee(Ctx, Occ, Paires, M, Comment) :-
+    Occ = occ(_, Ms, _),
+    (   mark_subordonnant(Ms, Paires, M)
+    ->  lien_de_subordination(Ctx, Occ, M), Comment = lien
+    ;   locution_prepositive(Ms, Paires, M)
+    ->  adposition_representee(Ctx, Occ, M, Comment)
+    ;   represente(Ctx, Occ, M, Comment)
     ).
+
+% les mark que la règle du lien concerne (v0.4) : le mot seul dont le prédicat est sous advcl, acl ou une complétive (ccomp, csubj, xcomp),
+% un conjoint prenant la fonction du premier ; et toute locution en mark. Un mark sous une autre fonction (un nom propre pris pour un mark,
+% une analyse fautive) suit la règle commune : variable ou atome, jamais un nom de relation
+mark_subordonnant(Ms, Paires, M) :-
+    M = mot(_, _, _, _, _, H, D, _, _), base(D, mark),
+    (   locution_prepositive(Ms, Paires, M) -> true
+    ;   predicat_gouverne(Ms, H, mot(_, _, _, _, _, _, Dh, _, _)), base(Dh, B), memberchk(B, [advcl, acl, ccomp, csubj, xcomp])
+    ).
+
+% le mot qui porte la fonction du prédicat en H : H lui-même, ou le premier conjoint de la coordination dont H fait partie
+predicat_gouverne(Ms, H, P) :-
+    tete_de(Ms, H, M), M = mot(_, _, _, _, _, H1, D, _, _),
+    ( base(D, conj) -> predicat_gouverne(Ms, H1, P) ; P = M ).
 
 % une tête en case ou mark qui a un membre fixed ou flat (« en tant que », « alors que », « according to »)
 locution_prepositive(Ms, Paires, mot(T, _, _, _, _, _, D, _, _)) :-
@@ -129,7 +162,7 @@ locution_prepositive(Ms, Paires, mot(T, _, _, _, _, _, D, _, _)) :-
 
 dispenses_positionnelles(Type, P, Ms, Positions) :-
     contexte(Type, P, Ms, Ctx),
-    requetes_iconclass:ids_d_exemples(Ms, Exs),
+    exemples(Ms, Exs),
     ( P == 1 -> metalangage_en_tete(Ms, Ctx, Meta) ; Meta = [] ),
     findall(I-C, ( member(mot(I, _, _, _, _, _, _, _, _), Ms),
                    (   memberchk(I, Ctx) -> C = contexte_avant_deux_points
@@ -143,6 +176,24 @@ contexte(classe, 1, Ms, Ids) :- !,
     definitions:defini(Ms, Lus),
     findall(I, ( member(M, Ms), \+ memberchk(M, Lus), arg(1, M, I) ), Ids).
 contexte(_, _, _, []).
+
+% les exemples : les segments que le compilateur écarte (definitions:segment_exemple/1) ET dont la marque est SUIVIE DE SA PONCTUATION (v0.4 :
+% « dispensés seulement si ») : definitions:segment_exemple/1 admet « ex » ou « example » sans rien après (« ex-voto »), une dispense par la forme (I2)
+exemples(Ms, Ids) :-
+    definitions:segments(Ms, Ss),
+    findall(I, ( member(S, Ss), introduit_un_exemple(S), member(mot(I, _, _, _, _, _, _, _, _), S) ), Ids).
+
+introduit_un_exemple(S) :-
+    definitions:segment_exemple(S),
+    findall(W, ( member(mot(_, F, _, _, _, _, _, _, _), S), downcase_atom(F, W) ), Fs),
+    marque_ponctuee(Fs), !.
+
+marque_ponctuee(['e.g.'|_]).
+marque_ponctuee(['e', '.', 'g', P|_]) :- ponctuation_de_marque(P).
+marque_ponctuee(['p', '.', 'ex', P|_]) :- ponctuation_de_marque(P).
+marque_ponctuee([M, P|_]) :- memberchk(M, [eg, ex, example, exemple]), ponctuation_de_marque(P).
+ponctuation_de_marque('.').
+ponctuation_de_marque(':').
 
 % D4 : le métalangage, seulement tant que rien d'autre qu'un déterminant ou de la ponctuation ne le précède dans ce qui est lu
 metalangage_en_tete([], _, []).
@@ -158,14 +209,13 @@ metalangage_en_tete([M|Ms], Avant, Ids) :-
 
 fonction_dispensee(_, mot(_, _, _, C, _, _, D, _, _), ponctuation) :-
     ( C == 'PUNCT' ; base(D, punct) ), !.
-fonction_dispensee(Ms, mot(_, _, _, C, Tr, H, D, _, _), Classe) :-
+fonction_dispensee(_, mot(_, _, _, C, Tr, _, D, _, _), Classe) :-
     \+ memberchk('Polarity'='Neg', Tr),                             % une négation n'est d'aucune classe dispensée
     base(D, B),
-    (   C == 'DET', article(Tr) -> Classe = article
+    (   C == 'DET', B == det, article(Tr) -> Classe = article
     ;   B == cc -> Classe = coordination
     ;   B == aux -> Classe = auxiliaire
     ;   B == cop -> Classe = copule
-    ;   B == mark, completive(Ms, H) -> Classe = subordonnant_completive
     ;   B == expl -> Classe = expletif
     ;   memberchk(C, ['PRON', 'DET']), memberchk('PronType'='Rel', Tr) -> Classe = relatif
     ), !.
@@ -173,22 +223,16 @@ fonction_dispensee(Ms, mot(_, _, _, C, Tr, H, D, _, _), Classe) :-
 article(Tr) :-                                                      % le déterminant possessif n'est pas un article
     memberchk('PronType'='Art', Tr), \+ memberchk('Poss'='Yes', Tr).
 
-completive(Ms, H) :- tete_de(Ms, H, mot(_, _, _, _, _, _, D, _, _)), base(D, B), memberchk(B, [ccomp, csubj, xcomp]).
-
 % --- la représentation ------------------------------------------------------------------------------------------------
 
-represente(ctx(L, _, Ph, Atomes), P, Ms, M, Comment) :-
+represente(Ctx, Occ, M, Comment) :-
+    Ctx = ctx(L, _, Ph, Atomes), Occ = occ(P, _, _),
     (   adposition(M)
-    ->  adposition_representee(L, P, Ms, M, Atomes, Comment)        % une adposition n'est couverte QUE par une relation ou un composé
+    ->  adposition_representee(Ctx, Occ, M, Comment)        % une adposition n'est couverte QUE par une relation ou un composé
     ;   M = mot(I, _, _, _, _, _, _, _, _), variable_du_mot(Atomes, P, I) -> Comment = variable
-    ;   definitions:lemme(L, M, W), atomes_porteurs(M, Atomes, As), requetes_iconclass:couvert_etendu(L, Ph, As, M, W) -> Comment = atome
+    ;   definitions:lemme(L, M, W), atomes_de_l_occurrence(Ctx, Occ, M, As),
+        requetes_iconclass:couvert_etendu(L, Ph, As, M, W) -> Comment = atome
     ).
-
-% un mot en mark (hors complétive, déjà dispensé) n'est pas couvert par le nom d'une relation : la couverture par la relation est réservée à case (la relation
-% de même préposition appartient à une autre occurrence)
-atomes_porteurs(mot(_, _, _, _, _, _, D, _, _), Atomes, As) :-
-    (   base(D, mark) -> exclude(relation_atome, Atomes, As) ; As = Atomes ).
-relation_atome(relation(_, _, _)).
 
 adposition(mot(_, _, _, C, _, _, D, _, _)) :-
     ( C == 'ADP' ; base(D, case) ), D \== 'compound:prt', \+ base(D, mark), !.
@@ -196,13 +240,14 @@ adposition(mot(_, _, _, C, _, _, D, _, _)) :-
 variable_du_mot(Atomes, P, I) :-
     member(A, Atomes), arg(_, A, T), T = v(V), fidelite:position_de_variable(V, P, I), !.
 
-% la couverture par la relation est réservée à case, et à mark pour la locution prépositive (adposition/1 écarte tout autre mark) : un « de » det ou un
-% « à » advmod n'est pas couvert par le rôle de son gouverneur
-adposition_representee(L, P, Ms, M, Atomes, Comment) :-
+% la couverture par la relation est réservée à case : un « de » det ou un « à » advmod n'est pas couvert par le rôle de son gouverneur ;
+% un mark ne passe jamais ici (unite_representee/5)
+adposition_representee(Ctx, Occ, M, Comment) :-
+    Ctx = ctx(L, _, _, Atomes), Occ = occ(P, Ms, _),
     M = mot(_, _, _, _, _, H, D, _, _), tete_de(Ms, H, Co),
     formes(L, M, Wm),
-    (   base(D, B), memberchk(B, [case, mark]), relation_introduite(Atomes, P, H, Wm) -> Comment = relation
-    ;   formes(L, Co, Wc), compose_commun(Atomes, Wm, Wc) -> Comment = compose
+    (   base(D, case), relation_introduite(Atomes, P, H, Wm) -> Comment = relation
+    ;   formes(L, Co, Wc), atomes_de_l_occurrence(Ctx, Occ, Co, As), compose_commun(As, Wm, Wc) -> Comment = compose
     ).
 
 relation_introduite(Atomes, P, H, Formes) :-
@@ -213,6 +258,65 @@ relation_introduite(Atomes, P, H, Formes) :-
     ;   A = meme(_, v(V))
     ),
     fidelite:position_de_variable(V, P, H), !.
+
+% le lien qu'un mark introduit (v0.4, option (c)) : un atome relie le prédicat subordonné (la tête H du mark) à son gouverneur G (la tête de H ;
+% pour un conjoint, celle du premier conjoint) :
+% une relation ou un rôle entre les deux variables, ou une propriete du gouverneur qui porte le mot du prédicat (« corne à boire »).
+% Jamais meme, jamais un rôle ou une relation qui n'a qu'un des deux bouts
+lien_de_subordination(Ctx, Occ, mot(_, _, _, _, _, H, _, _, _)) :-
+    Ctx = ctx(L, _, Ph, Atomes), Occ = occ(P, Ms, _),
+    tete_de(Ms, H, Sub), predicat_gouverne(Ms, H, mot(_, _, _, _, _, G, _, _, _)), G > 0,
+    (   member(A, Atomes), ( A = relation(v(X), _, v(Y)) ; A = role(v(X), _, v(Y)) ),
+        relie_positions(P, X, Y, H, G) -> true
+    ;   definitions:lemme(L, Sub, W), atomes_de_l_occurrence(Ctx, Occ, Sub, As),
+        member(propriete(v(Xg), Q), As), fidelite:position_de_variable(Xg, P, G),
+        requetes_iconclass:couvert_etendu(L, Ph, [propriete(v(Xg), Q)], Sub, W) -> true
+    ).
+relie_positions(P, X, Y, H, G) :-
+    fidelite:position_de_variable(X, P, I), fidelite:position_de_variable(Y, P, J),
+    ( I == H, J == G -> true ; I == G, J == H ).
+
+% --- l'occurrence d'un atome (v0.4) -----------------------------------------------------------------------------------
+
+% les atomes qui peuvent porter le mot M de la phrase P : sans les noms de relation et de rôle ; ceux qui viennent de l'occurrence de M
+atomes_de_l_occurrence(Ctx, Occ, M, As) :-
+    Ctx = ctx(L, _, _, Atomes), Occ = occ(P, Ms, Positions),
+    rivaux(L, Ms, Positions, M, Rivaux),
+    include(de_l_occurrence(P, Ms, M, Rivaux), Atomes, As).
+
+de_l_occurrence(P, Ms, mot(I, _, _, _, _, _, _, _, _), Rivaux, A) :-
+    A \= relation(_, _, _), A \= role(_, _, _),
+    (   A = genre(_) -> \+ ( member(J, Rivaux), J < I )                        % sans variable : la première occurrence
+    ;   positions_de_l_atome(A, P, Xs), Xs \== [],
+        rang(Ms, A, Xs, I, R),
+        \+ ( member(J, Rivaux), rang(Ms, A, Xs, J, Rj), Rj @< R )
+    ).
+
+positions_de_l_atome(A, P, Xs) :-
+    findall(X, ( arg(_, A, T), nonvar(T), T = v(V), fidelite:position_de_variable(V, P, X) ), Xs).
+
+% le rang du mot I pour l'atome A de variables aux mots Xs : r(Soi, Distance, Direction, I), le plus petit est l'occurrence d'où vient l'atome
+rang(Ms, A, Xs, I, r(Soi, D, Dir, I)) :-
+    ( A = propriete(_, _), memberchk(I, Xs) -> Soi = 1 ; Soi = 0 ),
+    findall(D0-Dir0, ( member(X, Xs), distance(Ms, I, X, D0, Dir0) ), DDs), msort(DDs, [D-Dir|_]).
+
+% les autres occurrences du même mot dans la phrase (même forme ou même lemme), hors celles qu'une dispense positionnelle écarte
+rivaux(L, Ms, Positions, M, Is) :-
+    M = mot(I, _, _, _, _, _, _, _, _), formes(L, M, Fm),
+    findall(J, ( member(M1, Ms), M1 = mot(J, _, _, _, _, _, _, _, _), J \== I, \+ memberchk(J-_, Positions),
+                 formes(L, M1, F1), meme_mot(Fm, F1) ), Is).
+meme_mot(Fa, Fb) :- member(F, Fa), memberchk(F, Fb), !.
+
+% le nombre d'arcs de l'arbre entre le mot I et le mot X (la racine 0 comprise) ; Dir = 0 si I est X ou un de ses descendants, 1 sinon
+distance(Ms, I, X, D, Dir) :-
+    length(Ms, N), ancetres(Ms, N, I, As), ancetres(Ms, N, X, Bs),
+    once(( nth0(Da, As, C), nth0(Db, Bs, C) )), D is Da + Db,
+    ( Db =:= 0 -> Dir = 0 ; Dir = 1 ).
+ancetres(_, _, 0, [0]) :- !.
+ancetres(Ms, N, I, [I|As]) :-
+    (   N > 0, memberchk(mot(I, _, _, _, _, H, _, _, _), Ms) -> N1 is N - 1, ancetres(Ms, N1, H, As)
+    ;   throw(error(domain_error(arbre_de_dependance, Ms), context(bilan_mots:ancetres/4, 'une tête absente ou un cycle')))
+    ).
 
 % un même terme (type, nom, propriété…) porte un mot de l'adposition et un mot de son complément
 compose_commun(Atomes, Fa, Fc) :-
@@ -241,7 +345,7 @@ classe_du_reste(Ms, M, Classe) :-
     M = mot(_, _, _, C, Tr, H, D, _, _),
     (   memberchk('Polarity'='Neg', Tr) -> Classe = negation
     ;   D == 'compound:prt' -> Classe = particule
-    ;   ( C == 'PRON' ; C == 'DET' ) -> Classe = complement_pronominal
+    ;   ( C == 'PRON' ; C == 'DET', \+ base(D, case) ) -> Classe = complement_pronominal
     ;   sous_complement_pronominal(Ms, M) -> Classe = complement_pronominal
     ;   adposition(M)
     ->  ( tete_de(Ms, H, Co), tete_pronominale(Co) -> Classe = complement_pronominal ; Classe = adposition )
