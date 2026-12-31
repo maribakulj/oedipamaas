@@ -181,13 +181,12 @@ renommer(F, G) :-
 
 % remplacer_mots(+F, -G) : d'autres mots, à partition d'égalité des emplacements gardée (v0.3) : chaque mot distinct devient un mot neuf
 % distinct, chaque ensemble de variantes un ensemble neuf distinct (la longueur change aussi) ; les mots de relation restent.
-% § 16.1 : la partition porte aussi sur la branche relationnelle(P, r(Nombre, Tete, Tetes, Ks), X, Atomes) : ses atomes, Tete, chaque
-% élément de Tetes (un mot : même image que Tete ou qu'un atome qui porte ce mot) et Ks (l'ensemble de variantes, partagé avec l'atome
-% nom de la notation). Nombre, les marques et les variables restent. Les mots d'un en-tête sont des atomes : pas de concept entier.
-% L'image mot à mot des éléments de Tetes garde la partition quand Tetes se lit élément par élément. Lu comme un seul ensemble (la
-% lecture du code, limite ouverte du § 16.1), elle ne la garde pas toujours : si Tetes égale, comme ensemble, les clés d'un nom (Ks ou
-% nom/2), Tetes va sur des mots et le nom sur un ensemble neuf, et la signature du code change : une fausse alarme du témoin, non une
-% fausse acceptation. Le générateur ne produit pas ce cas (lemmes et clés disjoints).
+% §§ 16.1 et 17.3 : la partition porte aussi sur la branche relationnelle(P, r(Nombre, Tete, Tetes, Ks), X, Atomes) : ses atomes, Tete,
+% chaque élément de Tetes (un emplacement de mot : même image que Tete et que tout atome type, propriete, evenement ou genre qui porte ce
+% mot) et Ks (un seul emplacement de nom, l'ensemble de ses variantes, partagé avec l'atome nom de la notation). Nombre, les marques et
+% les variables restent. Les mots d'un en-tête sont des atomes : pas de concept entier.
+% Un élément de Tetes (mot(W)) n'est jamais confondu avec un ensemble de clés (noms(S)), même de graphie identique : les deux reçoivent
+% des images indépendantes. L'image d'un mot est un atome, celle d'un nom une liste.
 remplacer_mots(F, G) :-
     findall(C, contenu_de(F, C), Cs0), sort(Cs0, Cs),
     random_permutation([chien, cheval, 'saint georges', 'épée', 1000, w, v1, w1, w2], Reserve0),
@@ -452,7 +451,7 @@ test(signature_calculable, [forall(ordre(Nom, Ms, Par))]) :-
 
 :- end_tests(signature_chargement).
 
-% --- Le témoin lui-même sur la branche relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 2 et 16.1) -----------------
+% --- Le témoin lui-même sur la branche relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 2, 16.1 et 17.3) -----------------
 % Ces tests portent sur l'instrument (remplacer_mots, melanger, renommer), pas sur le moteur : sans eux, un renommage qui s'arrête à
 % la branche passerait inaperçu sur une base sans branche.
 
@@ -461,9 +460,10 @@ contre_exemple(ou([nom(v(p), Ks), relationnelle(v(p), r(pluriel, martyr, [martyr
                         [type(v(p), martyr), relation(v(p), of, v(dr_x1)), nom(v(dr_x1), ['MOROCCO'])])])) :-
     Ks = ['MARTYRS OF MOROCCO', 'FRANCISCAN MARTYRS'].
 
-% les emplacements de mot d'une requête, dans l'ordre de lecture, écrits d'après § 16.1 : un mot seul, ou un ensemble de variantes
+% les emplacements de mot d'une requête, dans l'ordre de lecture, écrits d'après §§ 16.1 et 17.3 : un mot seul, ou un ensemble de variantes
 places(et(Fs), Ps) :- !, places_de(Fs, Ps).
 places(ou(Fs), Ps) :- !, places_de(Fs, Ps).
+% § 17.3 : Tetes se lit élément par élément, chaque élément est un emplacement de mot ; Ks est un emplacement de nom
 places(relationnelle(_, r(_, T, Ts, Ks), _, As), [mot(T)|Ps]) :- !,
     findall(mot(W), member(W, Ts), P1), sort(Ks, S), places_de(As, P2), append([P1, [noms(S)], P2], Ps).
 places(type(_, W), [mot(W)]) :- !.
@@ -497,9 +497,10 @@ renommage_conforme(F, G) :-
     assertion(requetes:bien_formee(requete(g, G), [])).
 ossature_egale(F, G) :- ossature(F, A), ossature(G, B), A =@= B.
 
-% requêtes à branche tirées au hasard : mots et clés pris dans de petits ensembles, pour que les partages soient fréquents
+% requêtes à branche tirées au hasard : mots et clés pris dans de petits ensembles, pour que les partages soient fréquents ; des clés
+% de même graphie qu'un lemme (§ 17.3 : jamais égales à un élément de Tetes)
 lemme(W) :- random_member(W, [martyr, son, daughter, lion]).
-cles(Ks) :- random_member(Ks, [['NOAH'], ['LOT'], ['NOAH\'S SONS', 'SONS OF NOAH'], ['ADAM', 'ADAMO']]).
+cles(Ks) :- random_member(Ks, [['NOAH'], ['LOT'], ['NOAH\'S SONS', 'SONS OF NOAH'], ['ADAM', 'ADAMO'], [son], [martyr, son]]).
 branche_alea(X, relationnelle(v(p), r(Nb, T, Ts, Ks), v(X), [type(v(p), T), D, nom(v(X), KsX)])) :-
     random_member(Nb, [singulier, pluriel]), lemme(T), cles(Ks), cles(KsX),
     random_between(1, 3, N), length(Ts, N), maplist(lemme, Ts),
@@ -557,6 +558,23 @@ test(limites_tetes_multiples_marques_mot_partage_dehors) :-
              assertion(\+ ( sub_term(X, G), integer(X) )),
              assertion(( sub_term(R, G), nonvar(R), R = relation(_, de, _) )),
              assertion(( sub_term(R2, G), nonvar(R2), R2 = relation(_, d, _) )) )).
+% § 17.3 : un élément de Tetes et des clés de même graphie sont deux emplacements de sortes différentes. Positif : l'élément garde
+% l'image de Tete et du mot du dehors. Négatif : il ne reçoit pas l'image des clés. Limite : les clés égalent Tetes comme ensemble.
+test(un_element_de_tetes_n_est_pas_un_ensemble_de_cles) :-
+    Ks = [son, child],
+    F = ou([nom(v(p), Ks), type(v(p), child),
+            relationnelle(v(p), r(pluriel, son, [son, child], Ks), v(dr_x1),
+                          [type(v(p), son), relation(v(p), of, v(dr_x1)), nom(v(dr_x1), [son])])]),
+    forall(between(0, 100, Graine),
+           ( set_random(seed(Graine)), remplacer_mots(F, G),
+             renommage_conforme(F, G),
+             G = ou([nom(_, Cles), type(_, Dehors), relationnelle(_, r(_, T, [E1, E2], Cles2), _, [type(_, T2), _, nom(_, KsX)])]),
+             assertion(( E1 == T, T2 == T, E2 == Dehors, E1 \== E2 )),
+             assertion(( is_list(Cles), Cles2 == Cles )), assertion(( is_list(KsX), KsX \== Cles )),
+             assertion(( atom(E1), atom(E2) )),
+             % négatif : un renommage qui donnerait à Tetes l'image des clés romprait la partition, et le contrôle le verrait
+             G = ou([N1, N2, relationnelle(P, r(Nb, T, _, Cles2), X, As)]),
+             partition(F, I), partition(ou([N1, N2, relationnelle(P, r(Nb, T, Cles, Cles2), X, As)]), J), assertion(I \== J) )).
 test(generateur_temoin_branche_graine_fixee) :- campagne_temoin(2612, 500).
 test(generateur_temoin_branche_graine_variable) :- graine_variable(G), campagne_temoin(G, 500).
 

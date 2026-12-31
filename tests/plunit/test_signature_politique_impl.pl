@@ -408,13 +408,15 @@ signature_de_main(scene, ou([type(v(x), a), et([propriete(v(x), r), genre(g), me
 
 :- begin_tests(signature_branche).
 
-test(forme_ecrite, [true(S == "signature(individu,ou([nom(v1,w1),relationnelle(v1,r(pluriel,w2,w3,w1),v2,[type(v1,w2),ou([relation(v1,'\\'s',v2),relation(v1,of,v2)]),nom(v2,w4)])]))")]) :-
+test(forme_ecrite, [true(S == "signature(individu,ou([nom(v1,w1),relationnelle(v1,r(pluriel,w2,[w2],w1),v2,[type(v1,w2),ou([relation(v1,'\\'s',v2),relation(v1,of,v2)]),nom(v2,w3)])]))")]) :-
     avec_branche(pluriel, son, [son], ['SONS OF NOAH'], ['NOAH'], F), q(F, Q), signature(individu, Q, S),
     assertion(signature_valide(S)).
+% § 17.3 : les mots ne comptent pas, mais le nombre d'éléments distincts de Tetes compte
 test(le_mot_de_la_tete_ne_compte_pas, [true(S1 == S2)]) :-
     avec_branche(pluriel, son, [son], ['SONS OF NOAH'], ['NOAH'], F1),
-    avec_branche(pluriel, daughter, [daughter, girl], ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS'], ['ORION', 'ORIONE'], F2),
-    sig(F1, S1), sig(F2, S2).
+    avec_branche(pluriel, daughter, [daughter], ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS'], ['ORION', 'ORIONE'], F2),
+    avec_branche(pluriel, daughter, [daughter, girl], ['DAUGHTERS OF ORION', 'ORION\'S DAUGHTERS'], ['ORION', 'ORIONE'], F3),
+    sig(F1, S1), sig(F2, S2), sig(F3, S3), assertion(S3 \== S1).
 test(le_nombre_et_la_branche_distinguent, [true(N == 3)]) :-
     avec_branche(pluriel, son, [son], [k], [x], F1), avec_branche(singulier, son, [son], [k], [x], F2),
     maplist(sig, [F1, F2, nom(v(p), [k])], Ss), sort(Ss, Distinctes), length(Distinctes, N).
@@ -432,9 +434,9 @@ test(deux_branches_ordre_et_noms, [true(S1 == S2)]) :-
     sig(et([ou([nom(v(p), [k]), B1]), ou([nom(v(q), [l]), B2]), relation(v(q), de, v(p))]), S3),
     assertion(S3 \== S1).
 test(signature_de_branche_non_canonique_refusee,
-     [ forall(member(Avant-Apres, ["r(pluriel,w2,w3,w1)"-"r(pluriel,son,w3,w1)", "r(pluriel,w2,w3,w1)"-"r(duel,w2,w3,w1)",
-                                   "r(pluriel,w2,w3,w1)"-"r(pluriel,w,w,w)", "v2,[type(v1,w2)"-"v3,[type(v1,w2)",
-                                   "nom(v2,w4)]"-"nom(v2,w4),genre(w5)]", "type(v1,w2),ou"-"genre(w2),ou"])) ]) :-
+     [ forall(member(Avant-Apres, ["r(pluriel,w2,[w2],w1)"-"r(pluriel,son,[w2],w1)", "r(pluriel,w2,[w2],w1)"-"r(duel,w2,[w2],w1)",
+                                   "r(pluriel,w2,[w2],w1)"-"r(pluriel,w,[w],w)", "v2,[type(v1,w2)"-"v3,[type(v1,w2)",
+                                   "nom(v2,w3)]"-"nom(v2,w3),genre(w4)]", "type(v1,w2),ou"-"genre(w2),ou"])) ]) :-
     avec_branche(pluriel, son, [son], [k], [x], F), sig(F, S),
     atomic_list_concat([A, B], Avant, S), atomics_to_string([A, Apres, B], Faux),
     assertion(\+ signature_valide(Faux)).
