@@ -20,6 +20,8 @@ main :-
     wrap_predicate('$autoload':verbose_autoload(PI, _), temoin, W, ( noter(J, PI), call(W) )),
     (   getenv('SONDE', '1')
     ->  (   predicate_property(assertions:valider(_, _), defined) -> true ; throw(error(existence_error(procedure, assertions:valider/2), _)) ),
+        % le module de la sonde n'hérite que de `system` : aucun import de `user` ne peut lui fournir le prédicat
+        set_module(sonde_autochargement:base(system)),
         wrap_predicate(assertions:valider(_, _), sonde, C, ( sonder, call(C) ))
     ;   true ),
     current_prolog_flag(argv, Argv), oedipamaas:main(Argv).
@@ -35,5 +37,9 @@ noter(J, PI) :-
 
 sonder :-
     (   nb_current(delai_actif, true), \+ sondee
-    ->  assertz(sondee), ignore(sonde_autochargement:max_assoc(t, _, _))
+    ->  assertz(sondee),
+        % ce fichier est sous la racine du dépôt : la résolution des autochargements du moteur (avant le premier document) le
+        % parcourt et résout tout appel écrit. Le but est donc construit à l'exécution (comme temoin_autochargement_delai.pl)
+        atom_concat(max_, assoc, Nom), But =.. [Nom, t, _, _],
+        ignore(sonde_autochargement:But)
     ;   true ).
