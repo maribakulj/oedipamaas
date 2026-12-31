@@ -1,7 +1,7 @@
 /*  TESTS DE SPÉCIFICATION de FCR : un mot du libellé non représenté interdit le statut `compilee`.
 
-    SPÉCIFICATION. SPEC_COMPLEMENT_NON_REPRESENTE.md v0.4 (31/12), SHA-256 8eda07b5872d106ed645a11b12d07bfa297956c673539c1bbf702d829e68f820
-    (/home/user/donnees/etudes/fidelite_complements_3012/), citée « FCR-n », « In », « Dn », « Principe », « v0.2 », « v0.3 » ou « v0.4 » (la version la
+    SPÉCIFICATION. SPEC_COMPLEMENT_NON_REPRESENTE.md v0.5 (31/12), SHA-256 fd93e4080e7bf5a68c015f27ba22c76d750c2d71d790ff07dd13cf2466a315ee
+    (/home/user/donnees/etudes/fidelite_complements_3012/), citée « FCR-n », « In », « Dn », « Principe », « v0.2 », « v0.3 », « v0.4 » ou « v0.5 » (la version la
     plus récente prévaut). « B1 », « B2 », « I2-a », « I2-b » désignent les constats de la revue ciblée (fidelite_complements_3012/revue_v03/), dont
     la v0.4 tire ses quatre premières phrases. Le diagnostic (diagnostic/DIAGNOSTIC.md) a servi à choisir des libellés ; aucun de ses verdicts n'est un attendu : chaque mot attendu
     est établi ici d'après la spécification, sur l'arbre et sur la suffisante (que FCR ne change pas, FCR-3). Le code testé n'a servi qu'à lire des
@@ -9,9 +9,11 @@
     attendu dépend de ce que porte la suffisante (v0.3 : « représenté = porté par un atome »), la précondition est vérifiée sur compiler/3, sans FCR.
 
     ATTENDUS. Un mot est DISPENSÉ par sa fonction seulement (liste fermée) : article (DET portant PronType=Art, v0.3 ; le trait Definite seul ne suffit
-    pas ; dans sa seule fonction det, v0.4), ponctuation, cc, aux, cop, expl, relatif, adposition `case` dont la relation est couverte, `mark` (complétive
-    comprise, v0.4) seulement si un atome relie le prédicat subordonné à son gouverneur ; dispenses de l'adaptateur, positionnelles (métalangage en tête de
-    libellé, exemple introduit par « e.g. », « ex. » ou « p. ex. » avec sa ponctuation, v0.4, contexte avant « : » en classe) ; un mot n'est représenté que
+    pas ; dans sa seule fonction det, v0.4), ponctuation, cc, aux, cop, expl, relatif, adposition `case` dont la relation est couverte, `mark` d'une
+    complétive (ccomp, xcomp, csubj ; v0.5) ; hors complétive (advcl, acl), un `mark` n'est couvert que si un atome relie le prédicat subordonné à son
+    gouverneur (v0.4) ; dispenses de l'adaptateur, positionnelles (métalangage en tête de
+    libellé, exemple introduit par « e.g. », « ex. » ou « p. ex. » avec sa ponctuation, v0.4, qui ne continue pas au-delà de la phrase, v0.5, contexte avant
+    « : » en classe) ; un mot n'est représenté que
     par un atome issu de son occurrence (v0.4) ; advmod de fréquence déclaré (D1). Tout autre mot est représenté par un
     atome de la suffisante, ou nommé dans complement_non_represente(Mots) (I3, qui prévaut sur D3), même s'il est déjà nommé par une autre raison (v0.3) ;
     la ligne est alors `partielle` (FCR-2), et une ligne déjà `partielle` reçoit aussi la raison ; jamais une ligne `non_prise_en_charge` ou `invalide`
@@ -19,12 +21,15 @@
     introduit l'est ; les membres d'une unité non représentée sont tous nommés (v0.3). Un titre cité n'est dispensé par aucune fonction (v0.3).
 
     FORME DE Mots (v0.2). La liste des formes du texte, dans l'ordre ; les tests exigent la liste EXACTE quand le montage la détermine entièrement, et une
-    seule raison de ce nom par ligne. Une forme est acceptée en atome ou en chaîne (type non fixé).
+    seule raison de ce nom par ligne. Une forme est acceptée en atome ou en chaîne (type non fixé). Deux occurrences de même forme sont deux entrées, et les
+    contraintes d'unité se jugent par POSITION, non par forme (v0.5). Un atome porte UNE occurrence : à deux occurrences et un atome, la seconde est
+    nommée (v0.5).
 
     CE QUE LE FICHIER NE DÉCIDE PAS (spécification muette ou à préciser ; aucun attendu) : adposition `from`, `with`… d'un complément qu'une relation
     d'une AUTRE adposition mentionne (revue § 4.3) ; membres d'une unité dont la tête est dispensée (cc…) et non représentée (l'oracle I3 les dispense avec elle) ; membre `flat`/`fixed` d'une
     tête représentée qu'une autre raison (non_couvert) nomme (« représentée par sa tête » contre « figure aussi dans Mots ») ; référence entre parenthèses
-    FERMÉES ; parties R > 1, individus, récits (hors v0.2).
+    FERMÉES ; parties R > 1, individus, récits (hors v0.2) ; `mark` d'un mot rattaché autrement que par advcl, acl ou une complétive (nmod…) : la
+    lecture large est prise (couvert par un atome qui relie ce mot à son gouverneur).
     À CONFIRMER : le métalangage en tête de libellé reste dispensé (D4, Principe), bien que la raison metalangage le nomme ; la v0.3 (« un mot déjà nommé
     par une autre raison, metalangage, figure aussi dans Mots ») est lue ici comme portant sur le métalangage HORS tête, seul non dispensé.
 
@@ -38,6 +43,8 @@
                            métalangage hors tête, statuts sans raison
       fcr_oracle           l'oracle I3 sur des arbres et des atomes écrits à la main (sans base)
       fcr_v04_*            v0.4 : occurrence, mark, article en case, exemples
+      fcr_v05              v0.5 : mark de complétive dispensé, deux occurrences pour un atome, exemple coupé par la phrase, forme de Mots par position,
+                           et un générateur propre à ces quatre points
       fcr_invariants       I1, I3, I4, I5, D2 sur les montages
       fcr_cas_reel         31A2523, lectures des deux analyseurs
       fcr_generateur       arbres composés, graine fixée et graine variable
@@ -254,31 +261,45 @@ verifier_non_nommes(Lib, Ph, C, Mots) :-
     (   Nommes == [] -> true ; raisons(C, Rs), format(user_error, "~n  libelle ~w : ~w ne devait pas etre nomme ; raisons ~q~n", [Lib, Mots, Rs]), fail ).
 
 % la forme de Mots, sur n'importe quelle ligne (v0.2) : au plus une raison, liste non vide de formes du texte dans l'ordre, jamais sur une ligne `compilee`,
-% jamais non plus sur une ligne `invalide` ou `non_prise_en_charge`
-% (v0.3), et une expression `fixed` nommée l'est en entier (`flat` : la tête nommée entraîne ses membres)
+% jamais non plus sur une ligne `invalide` ou `non_prise_en_charge` (v0.3), et une expression `fixed` nommée l'est en entier (`flat` : la tête nommée
+% entraîne ses membres). v0.5 : la comparaison se fait par POSITION, non par forme (deux « Venus » sont deux mots). Mots ne porte que des formes : il
+% est bien formé s'il existe UN choix de positions, dans l'ordre du texte, une par entrée, qui respecte les unités
 forme_valide(Ph, St, Rs) :-
     findall(M, member(complement_non_represente(M), Rs), Mss),
     (   Mss == [] -> true
     ;   Mss = [Mots], is_list(Mots), Mots \== [], St == partielle,
         maplist(forme_atome, Mots, As),
-        findall(F, ( mot_de(Ph, mot(_, F, _, _, _, _, _, _, _)) ), Texte),
-        sous_suite(As, Texte),
-        fixed_entieres(Ph, As),
-        flat_entieres(Ph, As)
+        findall(p(S, I, F, D, H), ( nth1(S, Ph, phrase(Ms)), member(mot(I, F, _, _, _, H, D, _, _), Ms) ), Places),
+        once(( plongement(As, Places, Nommes), unites_coherentes(Places, Nommes) ))
     ).
-sous_suite([], _).
-sous_suite([X|Xs], [Y|Ys]) :- ( X == Y -> sous_suite(Xs, Ys) ; sous_suite([X|Xs], Ys) ).
-% jugé seulement quand les deux formes sont uniques dans la phrase (sinon la liste ne dit pas laquelle est nommée)
-fixed_entieres(Ph, As) :-
-    forall(( member(phrase(Ms), Ph), member(mot(_, F, _, _, _, H, fixed, _, _), Ms), member(mot(H, Fh, _, _, _, _, _, _, _), Ms),
-             unique_forme(Ms, F), unique_forme(Ms, Fh) ),
-           ( memberchk(F, As) -> memberchk(Fh, As) ; \+ memberchk(Fh, As) )).
-% v0.3 : les membres d'une unité non représentée sont tous nommés ; une tête nommée ne laisse aucun membre `flat` hors de Mots
-flat_entieres(Ph, As) :-
-    forall(( member(phrase(Ms), Ph), member(mot(_, F, _, _, _, H, D, _, _), Ms), memberchk(D, [flat, 'flat:name', 'flat:foreign']),
-             member(mot(H, Fh, _, _, _, _, _, _, _), Ms), unique_forme(Ms, F), unique_forme(Ms, Fh), memberchk(Fh, As) ),
-           memberchk(F, As)).
-unique_forme(Ms, F) :- findall(x, member(mot(_, F, _, _, _, _, _, _, _), Ms), [_]).
+% plongement(+Formes, +Places, -Nommes) : les places nommées, clés Phrase-Position
+plongement([], _, []).
+plongement([A|As], [p(S, I, F, _, _)|Ps], [S-I|Ns]) :- F == A, plongement(As, Ps, Ns).
+plongement([A|As], [_|Ps], Ns) :- plongement([A|As], Ps, Ns).
+% v0.3 : les mots d'une unité `fixed` sont tous nommés ou aucun ; une tête nommée ne laisse aucun membre `flat` hors de Mots
+unites_coherentes(Places, Nommes) :-
+    forall(( member(p(S, I, _, fixed, H), Places) ), ( memberchk(S-I, Nommes) -> memberchk(S-H, Nommes) ; \+ memberchk(S-H, Nommes) )),
+    forall(( member(p(S, I, _, D, H), Places), memberchk(D, [flat, 'flat:name', 'flat:foreign']), memberchk(S-H, Nommes) ), memberchk(S-I, Nommes)).
+
+% verifier_suite_nommee(+Libelle, +Ph, +Compilation, +Mots) : I3 sur des mots qu'aucune dispense ne couvre : chacun est porté par la suffisante ou nommé ;
+% au moins un n'est porté par aucun atome (précondition : le montage discrimine), la ligne est alors `partielle`
+verifier_suite_nommee(Lib, Ph, C, Mots) :-
+    maplist(mot_attendu(Ph), Mots, Ms), mots_fcr(C, Fs), statut(C, St), raisons(C, Rs),
+    (   suffisante(C, F) -> atomes_de(F, As) ; As = [] ),
+    exclude({Ph, As}/[M]>>porte_par_un_atome(Ph, M, As), Ms, Perdus),
+    assertion(Perdus \== []),
+    (   St == partielle, forall(member(M1, Perdus), est_nomme(Fs, M1)) -> true
+    ;   format(user_error, "~n  libelle ~w : ~w doivent etre portes ou nommes ; statut ~w, raisons ~q, atomes ~q~n", [Lib, Mots, St, Rs, As]), fail
+    ).
+
+% completive_dispensee(+Cle, +Langue, +Mots, +Marks) : le mark n'est pas nommé ; si tous les AUTRES mots sont dispensés ou portés (l'oracle I3 sur la
+% suffisante, sans aucun Mots), la ligne n'a pas la raison du tout
+completive_dispensee(Cle, L, Ws, Marks) :-
+    compiler_mots(Cle, L, Ws, Ph, C), verifier_non_nommes(Cle, Ph, C, Marks),
+    (   suffisante(C, F), residu(genre, L, Ph, F, [], []) -> assertion(\+ a_fcr(C)) ; true ).
+
+% le nombre d'entrées de Mots de cette forme (casse indifférente)
+entrees(C, Forme, N) :- raisons_fcr(C, Mss), append(Mss, Mots), aggregate_all(count, ( member(M, Mots), forme_atome(M, A), downcase_atom(A, Forme) ), N).
 
 perte_arbre(Cle, An, Attendus) :-
     compiler_arbre(Cle, An, C), montage(Cle, An, _, _, Txt, Ph), !, verifier_perte(Txt-An, Ph, C, Attendus).
@@ -515,10 +536,10 @@ test(coordination_cc, [forall(( member(Cle, [cc_en, cc_or_en]), deux(An) ))]) :-
 test(auxiliaire_et_copule, [forall(( member(Cle, [lion_sleeping, lion_dort, king_old, roi_vieux, cop_dog]), deux(An) ))]) :-
     intacte_arbre(Cle, An).
 
-% mark d'une complétive (ccomp, xcomp, csubj). ATTENDU RENVERSÉ par la v0.4 (« un mark sous advcl, acl ou complétive […] n'est couvert que si un atome
-% relie le prédicat subordonné à son gouverneur »), qui l'emporte sur la dispense « mark d'une complétive » du Principe : la suffisante de ces montages ne
-% relie pas les deux prédicats (précondition vérifiée), le mark est donc nommé
-test(mark_completive_sans_lien, [forall(member(Cle-L-G-H-Ws-M,
+% mark d'une complétive (ccomp, xcomp, csubj) : DISPENSÉ (Principe, liste fermée ; v0.5 retire la mention « ou complétive » de la v0.4, erreur de
+% rédaction : l'attendu de la v0.4 est inversé). La suffisante de ces montages ne relie pas les deux prédicats (précondition vérifiée) : la dispense ne
+% vient que de la fonction
+test(mark_completive_dispensee, [forall(member(Cle-L-G-H-Ws-M,
         [ csubj-fr-6-4-[w(que, que, 'SCONJ', [], 4, mark), w(le, le, 'DET', ['PronType'='Art'], 3, det), w(roi, roi, 'NOUN', [], 4, nsubj),
                     w(dort, dormir, 'VERB', ['VerbForm'='Fin'], 6, csubj), w(est, 'être', 'AUX', [], 6, cop), w('étrange', 'étrange', 'ADJ', [], 0, root)]-que,
           ccomp-en-2-5-[w(man, man, 'NOUN', [], 0, root), w(knowing, know, 'VERB', ['VerbForm'='Ger'], 1, acl), w(that, that, 'SCONJ', [], 5, mark),
@@ -527,7 +548,7 @@ test(mark_completive_sans_lien, [forall(member(Cle-L-G-H-Ws-M,
                     w(sleep, sleep, 'VERB', ['VerbForm'='Inf'], 2, xcomp)]-to ]))]) :-
     atom_concat(mark_, Cle, K), atom_concat(pre_, K, Kp), precondition_montage(Kp, L, Ws, F), atomes_de(F, As),
     assertion(\+ ( member(A, As), lien_de_subordination(A, 1, H, G, []) )),
-    compiler_mots(K, L, Ws, Ph, C), verifier_nomme(Cle, Ph, C, [M], []).
+    completive_dispensee(K, L, Ws, [M]).
 
 test(expletif, [forall(deux(An))]) :- intacte_arbre(expl_en, An), intacte_arbre(expl_fr, An).
 
@@ -682,15 +703,15 @@ test(all_positif, [forall(member(Cle-Ms, [all_en-[all], tous_fr-[tous], all_advm
 test(all_negatif) :- intacte_v02(sans_all).
 test(all_limite_prontype_tot) :- perte_v02(all_tot, [all]).
 
-% « à » (« to ») suivi d'un infinitif sans atome qui relie les deux prédicats : nommé (le négatif, mark lié : fcr_v04_mark)
+% « à » (« to ») suivi d'un infinitif circonstanciel sans atome qui relie les deux prédicats : nommé (le négatif, mark lié : fcr_v04_mark)
 test(a_infinitif_positif, [forall(member(Cle-M, [a_advcl-'à', to_advcl-to]))]) :- nomme_v02(Cle, [M], []).
-% attendus renversés par la v0.4 : la complétive n'est plus dispensée
-test(a_infinitif_completive_sans_lien) :- nomme_v02(a_xcomp, ['à'], []).
-test(a_infinitif_limite_deux_marks) :- nomme_v02(de_xcomp_a_advcl, [de, 'à'], []).
+% v0.5 : sous xcomp (complétive) « à » est dispensé ; dans le même libellé, le mark circonstanciel reste nommé et celui de la complétive non
+test(a_infinitif_completive_dispensee) :- compiler_v02(a_xcomp, Ph, C), verifier_non_nommes(a_xcomp, Ph, C, ['à']).
+test(a_infinitif_limite_deux_marks) :- nomme_v02(de_xcomp_a_advcl, ['à'], [de]).
 
 % mark d'une circonstancielle
 test(mark_circonstancielle_positif, [forall(member(Cle-M, [while_advcl-while, quand_advcl-quand]))]) :- nomme_v02(Cle, [M], []).
-test(mark_circonstancielle_limite_avec_completive) :- nomme_v02(that_while, [that, while], []).
+test(mark_circonstancielle_limite_avec_completive) :- nomme_v02(that_while, [while], [that]).
 
 % mots étrangers
 test(mot_etranger_positif) :- compiler_v02(etranger, Ph, C), verifier_nomme_ou_porte(etranger, Ph, C, [memento, mori]).
@@ -866,20 +887,23 @@ test(metalangage_hors_tete_dans_mots) :-
 %   - positions : par phrase ;
 %   - occurrence (v0.4) : un atome ne porte que l'occurrence la plus proche, dans l'arbre, de sa variable ; le libellé d'une relation ou d'un rôle ne porte
 %     aucun mot (B2) ; une entrée de Mots ne nomme qu'un mot ;
-%   - mark (v0.4) : sous advcl, acl ou complétive, couvert seulement par un atome qui relie le prédicat subordonné à son gouverneur ; jamais par `meme`
-%     ni par un rôle sans ce lien (un mot étiqueté mark mais porté par son propre atome est représenté) ;
+%   - mark : d'une complétive (ccomp, xcomp, csubj, et leurs coordonnés), dispensé (v0.5) ; sous advcl ou acl, couvert seulement par un atome qui relie
+%     le prédicat subordonné à son gouverneur (v0.4), jamais par `meme` ni par un rôle sans ce lien (un mot étiqueté mark mais porté par son propre
+%     atome est représenté) ;
 %   - un nom ou un composé de plusieurs mots écrit tel quel dans le texte porte tous les mots de la suite ;
 %   - la même forme ou le même lemme l'emporte sur un radical commun ;
 %   - article (v0.4) : dispensé dans sa seule fonction det ; en `case`, la règle de `case`.
+%   - v0.5 : un atome porte UNE occurrence (à égale distance, ou sans variable comme genre/1 : la première du texte ; la seconde est signalée), deux atomes
+%     de même valeur en portent deux (portees_de_la_phrase/4) ; le segment d'un exemple ne continue pas au-delà de la phrase du marqueur.
 % Largesses restantes, sur des points que la spécification ne tranche pas : un `case` est couvert par toute relation ou tout rôle de son complément ; une
-% virgule qui suit immédiatement le marqueur d'exemple ne ferme pas le segment ; à égale distance, deux occurrences sont toutes deux portées ; un atome
-% sans variable (genre/1) porte toutes les occurrences ; le pronom interrogatif d'une relative vaut « relatif ». Ce qu'il signale est un manque.
+% virgule qui suit immédiatement le marqueur d'exemple ne ferme pas le segment ; le pronom interrogatif d'une relative vaut « relatif ». Ce qu'il
+% signale est un manque.
 
 % residu(+Type, +Langue, +Phrases, +Suffisante, +Mots, -Residu) : les mots ni dispensés, ni représentés, ni nommés, Phrase-Position-Forme-Étiquette-Fonction
 residu(Type, L, Ph, F, Mots, Residu) :-
     atomes_de(F, As), numeroter(Ph, Phs), dispenses_positionnelles(Type, Phs, Pos),
-    findall(S-I-W-U-D, ( member(S-Ms, Phs), member(M, Ms), M = mot(I, W, _, U, _, _, D, _, _),
-                         \+ dispense_fonction(L, M, Ms), \+ memberchk(S-I, Pos), \+ couvert(L, S, M, Ms, As) ), R0),
+    findall(S-I-W-U-D, ( member(S-Ms, Phs), portees_de_la_phrase(S, Ms, As, Portees), member(M, Ms), M = mot(I, W, _, U, _, _, D, _, _),
+                         \+ dispense_fonction(L, M, Ms), \+ memberchk(S-I, Pos), \+ couvert(L, S, M, Ms, As, Portees) ), R0),
     retirer_nommes(Mots, Phs, R0, Residu).
 numeroter(Ph, Phs) :- findall(S-Ms, nth1(S, Ph, phrase(Ms)), Phs).
 
@@ -896,9 +920,9 @@ fonction(D, Base) :- ( D == Base -> true ; atom_concat(Base, ':', P), atom_conca
 membre_d_unite(mot(_, _, _, _, _, H, D, _, _), Ms, Tete) :-
     memberchk(D, [fixed, flat, 'flat:name', 'flat:foreign', goeswith]),
     Tete = mot(H, _, _, _, _, _, _, _, _), memberchk(Tete, Ms).
-couvert(L, S, M, Ms, As) :-
-    (   membre_d_unite(M, Ms, Tete) -> ( dispense_fonction(L, Tete, Ms) -> true ; couvert(L, S, Tete, Ms, As) )
-    ;   represente(S, M, Ms, As)
+couvert(L, S, M, Ms, As, Portees) :-
+    (   membre_d_unite(M, Ms, Tete) -> ( dispense_fonction(L, Tete, Ms) -> true ; couvert(L, S, Tete, Ms, As, Portees) )
+    ;   represente(S, M, Ms, As, Portees)
     ).
 
 dispense_fonction(L, mot(_, F, _, U, T, H, D, _, _), Ms) :-
@@ -908,13 +932,15 @@ dispense_fonction(L, mot(_, F, _, U, T, H, D, _, _), Ms) :-
     ;   memberchk('PronType'='Rel', T)
     ;   memberchk('PronType'='Int', T), member(mot(H, _, _, _, _, _, 'acl:relcl', _, _), Ms)
     ;   D == advmod, necessaire_separee:frequence(L, Fs), downcase_atom(F, W), memberchk(W, Fs)
+    ;   fonction(D, mark), gouverneur(Ms, H, _, Dep), member(B, [ccomp, xcomp, csubj]), fonction(Dep, B)      % v0.5 : complétive
     ), !.
 
 % v0.3 et v0.4 : porté par un atome de la suffisante, issu de l'occurrence du mot
-represente(S, M, Ms, As) :-
+represente(S, M, Ms, As) :- portees_de_la_phrase(S, Ms, As, Ids), represente(S, M, Ms, As, Ids).
+represente(S, M, Ms, As, Portees) :-
     M = mot(I, _, _, _, _, H, D, _, _),
     (   member(A, As), sub_term(V, A), atom(V), variable_du_mot(V, S, I) -> true        % le mot lui-même porte un atome
-    ;   member(A, As), porte(A, S, M, Ms) -> true
+    ;   memberchk(I, Portees) -> true                                                   % la valeur d'un atome porte cette occurrence
     ;   fonction(D, mark) -> relie_subordonnee(S, H, Ms, As)
     ;   fonction(D, case), member(A, As), lie(A, S, H) -> true
     ).
@@ -923,11 +949,10 @@ lie(A, S, H) :-
     ( A = relation(v(X), _, v(Y)) ; A = role(v(X), _, v(Y)) ; A = meme(v(X), v(Y)) ),
     ( variable_du_mot(X, S, H) -> true ; variable_du_mot(Y, S, H) ).
 
-% le mark de H (le prédicat subordonné, sous advcl, acl ou complétive) n'est couvert que si un atome relie H à son gouverneur G ; un prédicat
+% le mark de H (le prédicat subordonné, hors complétive) n'est couvert que si un atome relie H à son gouverneur G ; un prédicat
 % coordonné a le gouverneur du premier conjoint (UD)
 relie_subordonnee(S, H, Ms, As) :-
-    memberchk(mot(H, Fh, Lh, _, _, _, _, _, _), Ms), gouverneur(Ms, H, G, Dep), G > 0,
-    once(( member(B, [advcl, acl, ccomp, xcomp, csubj]), fonction(Dep, B) )),
+    memberchk(mot(H, Fh, Lh, _, _, _, _, _, _), Ms), gouverneur(Ms, H, G, _), G > 0,
     member(A, As), lien_de_subordination(A, S, H, G, [Fh, Lh]), !.
 gouverneur(Ms, H, G, Dep) :-
     memberchk(mot(H, _, _, _, _, G0, D0, _, _), Ms), ( fonction(D0, conj) -> gouverneur(Ms, G0, G, Dep) ; G = G0, Dep = D0 ).
@@ -937,11 +962,35 @@ lien_de_subordination(propriete(v(X), P), S, _, G, Formes) :-
     variable_du_mot(X, S, G), atom(P), mots_de(P, Ts), member(T, Ts), member(W0, Formes), mots_de(W0, Ws), member(W, Ws), proche(W, T).
 entre(X, Y, S, H, G) :- ( variable_du_mot(X, S, H), variable_du_mot(Y, S, G) -> true ; variable_du_mot(X, S, G), variable_du_mot(Y, S, H) ).
 
-% porte(+Atome, +Phrase, +Mot, +Mots) : la valeur de l'atome porte CETTE occurrence du mot. Jamais le libellé d'une relation ni d'un rôle.
-porte(A, S, M, Ms) :-
+% portees_de_la_phrase(+Phrase, +Mots, +Atomes, -Positions) : les occurrences portées par la VALEUR d'un atome. Jamais le libellé d'une relation ni d'un
+% rôle. UN atome porte UNE occurrence (v0.5) de chaque mot de sa valeur (la suite entière d'un nom ou d'un composé écrit tel quel compte pour une) : la
+% plus proche de sa variable ; à égalité, un mot qu'aucun autre atome ne désigne par sa variable, puis la suite la plus longue, puis la première du
+% texte. Deux atomes portent des occurrences différentes quand ils le peuvent : les suites longues sont placées d'abord ; celui qui arrive après prend
+% une occurrence libre à distance égale, ou voisine de sa variable (distance 1 au plus : la variable d'une `propriete` est celle du mot modifié, pas
+% celle du modifieur), jamais une occurrence plus éloignée
+portees_de_la_phrase(S, Ms, As, Ids) :-
+    findall(Min-N-K-DCs, ( nth1(K, As, A), candidats_de(A, K, As, S, Ms, DCs), DCs = [Min-_-N-_|_] ), Ls0), msort(Ls0, Ls),
+    attribuer(Ls, [], Pris), findall(I, member(I-_, Pris), Ids0), sort(Ids0, Ids).
+% un échec de plus par partie de valeur (chaque mot d'un nom de plusieurs mots, chaque nom d'un nom(_, [..]))
+candidats_de(A, K, As, S, Ms, DCs) :-
     A \= relation(_, _, _), A \= role(_, _, _), compound(A), positions_de(A, S, Js),
-    valeur_de(A, V), occurrences_portees(V, Ms, Cands), plus_proches(Js, Ms, Cands, Ids),
-    M = mot(I, _, _, _, _, _, _, _, _), memberchk(I, Ids).
+    valeur_de(A, V), occurrences_portees(V, Ms, Cands),
+    findall(D-Autre-N-C, ( member(C, Cands), distance_a(Js, Ms, C, D), designe_par_un_autre(C, S, K, As, Autre), length(C, Len), N is -Len ), DCs0),
+    sort(DCs0, DCs).
+designe_par_un_autre(C, S, K, As, 1) :-
+    member(I, C), nth1(K2, As, A2), K2 \== K, sub_term(V, A2), atom(V), variable_du_mot(V, S, I), !.
+designe_par_un_autre(_, _, _, _, 0).
+distance_a(libre, _, _, 0) :- !.
+distance_a(Js, Ms, C, D) :- aggregate_all(min(D0), ( member(I, C), member(J, Js), distance(Ms, I, J, D0) ), D).
+attribuer([], Pris, Pris).
+attribuer([Min-_-K-DCs|Ls], Pris, R) :-
+    (   member(D-_-_-C, DCs), libre_pour(C, K, Pris), ( D =:= Min -> true ; D =< 1 ) -> true
+    ;   DCs = [_-_-_-C|_]
+    ),
+    findall(I-K, member(I, C), Nouveaux), append(Nouveaux, Pris, Pris1),
+    attribuer(Ls, Pris1, R).
+% libre pour l'atome K : aucun AUTRE atome ne porte déjà ces positions
+libre_pour(C, K, Pris) :- \+ ( member(I, C), member(I-K2, Pris), K2 \== K ).
 valeur_de(nom(_, Ks), K) :- !, member(K, Ks).
 valeur_de(nombre(_, K), K) :- !.
 valeur_de(A, X) :- arg(_, A, X), atom(X).
@@ -969,13 +1018,11 @@ occurrences_portees(V, Ms, Cands) :-
 valeur_exacte(T, F, Lm) :- member(W0, [F, Lm]), mots_de(W0, Ws), memberchk(T, Ws), !.
 suite_portee([], _, []).
 suite_portee([T|Ts], [mot(I, F, Lm, _, _, _, _, _, _)|Ms], [I|Is]) :- valeur_porte(T, F, Lm), suite_portee(Ts, Ms, Is).
+% un article à l'intérieur de la suite est sauté (« coucher du soleil » porte « coucher de soleil ») ; jamais en tête de suite
+suite_portee(Ts, [mot(_, _, _, 'DET', Traits, _, _, _, _), M|Ms], Is) :-
+    Ts = [_|_], memberchk('PronType'='Art', Traits), suite_portee(Ts, [M|Ms], Is), Is = [_|_].
 soude(T, F1, L1, F2, L2) :-
     member(A, [F1, L1]), member(B, [F2, L2]), atom_concat(A, B, AB), mots_de(AB, [T]), !.
-plus_proches(libre, _, Cands, Ids) :- !, append(Cands, Ids).
-plus_proches(Js, Ms, Cands, Ids) :-
-    findall(D-C, ( member(C, Cands), aggregate_all(min(D0), ( member(I, C), member(J, Js), distance(Ms, I, J, D0) ), D) ), DCs),
-    DCs \== [], pairs_keys(DCs, Ds), min_list(Ds, Min),
-    findall(I, ( member(Min-C, DCs), member(I, C) ), Ids).
 distance(Ms, I, J, D) :- chaine(Ms, I, A), chaine(Ms, J, B), aggregate_all(min(Da + Db), ( nth0(Da, A, X), nth0(Db, B, X) ), D).
 chaine(_, 0, [0]) :- !.
 chaine(Ms, I, [I|R]) :- ( memberchk(mot(I, _, _, _, _, H, _, _, _), Ms) -> chaine(Ms, H, R) ; R = [] ).
@@ -989,22 +1036,22 @@ avant_deux_points(classe, Plat, S-I) :-
     append(Avant, [C|Apres], Plat), C = _-mot(_, ':', _, _, _, _, _, _, _), \+ memberchk(_-mot(_, ':', _, _, _, _, _, _, _), Apres), !,
     member(S-mot(I, _, _, _, _, _, _, _, _), Avant).
 dans_un_exemple(Plat, S-I) :-
-    append(_, Suite, Plat), Suite = [S0-_|_], marqueur(Formes), prefixe(Formes, Suite, Marque, Reste),
+    append(_, Suite, Plat), marqueur(Formes), prefixe(Formes, Suite, Marque, Reste), last(Marque, S0-_),
     ( member(S-mot(I, _, _, _, _, _, _, _, _), Marque) ; segment_d_exemple(Reste, S0, Seg), member(S-mot(I, _, _, _, _, _, _, _, _), Seg) ).
 marqueur(['e.g.']).  marqueur(['e.g']).  marqueur([e, '.', g, '.']).  marqueur([e, '.', g]).
 marqueur(['p.ex.']). marqueur(['p.ex', '.']). marqueur([p, '.', ex, '.']). marqueur(['p.', 'ex.']). marqueur(['p.', ex, '.']).
 marqueur(['ex.']).   marqueur([ex, '.']).
 prefixe([], R, [], R).
 prefixe([F|Fs], [S-M|Ts], [S-M|P], R) :- M = mot(_, F0, _, _, _, _, _, _, _), downcase_atom(F0, F), prefixe(Fs, Ts, P, R).
-% la ponctuation du marqueur (« : ») est passée ; puis le segment, jusqu'au séparateur
-segment_d_exemple([S-mot(_, F, _, _, _, _, _, _, _)|Ts], _, Seg) :- memberchk(F, [':', ',']), !, segment_d_exemple(Ts, S, Seg).
+% la ponctuation du marqueur (« : ») est passée ; puis le segment, jusqu'au séparateur, sans dépasser la phrase du marqueur (v0.5)
+segment_d_exemple([S-mot(_, F, _, _, _, _, _, _, _)|Ts], S, Seg) :- memberchk(F, [':', ',']), !, segment_d_exemple(Ts, S, Seg).
 segment_d_exemple(Ts, S, Seg) :- corps_d_exemple(Ts, S, Seg).
 corps_d_exemple([], _, []).
 corps_d_exemple([S-M|Ts], S0, Seg) :-
     M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, W),
-    (   S \== S0, F \== ':' -> Seg = []                          % une autre phrase, sauf coupure entre le marqueur et son « : »
+    (   S \== S0 -> Seg = []
     ;   memberchk(W, [',', ';', and, or, et, ou, '&']) -> Seg = []
-    ;   Seg = [S-M|R], corps_d_exemple(Ts, S, R)
+    ;   Seg = [S-M|R], corps_d_exemple(Ts, S0, R)
     ).
 metalangage_adaptateur([other, others, autre, autres, specific, 'spécifique', various, divers, aspect, aspects, etc]).
 metalangage_de_tete([1-Ms|_], 1-I) :- suite_de_tete(Ms, I).
@@ -1062,11 +1109,16 @@ test(oracle_exemple_marqueurs, [forall(member(C, [ex_point, ex_colle, p_ex, p_ex
     once(exemple_oracle(C, Ws, A)), residu_de(genre, en, Ws, A, [], R), assertion(R == []).
 test(oracle_exemple_sans_point, [forall(member(C-R, [ex_sans_point-[1-3, 1-4], ex_voto-[1-3, 1-4, 1-5]]))]) :-
     once(exemple_oracle(C, Ws, A)), residu_de(genre, en, Ws, A, [], R0), assertion(R0 == R).
-% limite : le segment d'un marqueur coupé de son « : » par la phrase continue dans la phrase suivante
+% limite (v0.5, attendu inversé) : l'exemple coupé de son marqueur par la phrase ne continue pas ; la suite est signalée
 test(oracle_exemple_deux_phrases) :-
     o(man, 0, root, W1), ot(',', 'PUNCT', 1, punct, W2), ot('p.ex', 'ADV', 1, advmod, W3), ot('.', 'PUNCT', 1, punct, W4),
     ot(':', 'PUNCT', 2, punct, V1), o(doves, 0, root, V2),
-    residu_de(genre, fr, [[W1, W2, W3, W4], [V1, V2]], [type(v(e_1_1), man)], [], R), assertion(R == []).
+    residu_de(genre, fr, [[W1, W2, W3, W4], [V1, V2]], [type(v(e_1_1), man)], [], R), assertion(R == [2-2]).
+% positif : dans la phrase du marqueur, dispensé ; négatif : la phrase suivante, signalée (« e.g. | Sunday observance »)
+test(oracle_exemple_phrase, [forall(member(Pss-R, [[[M1, C1, E1, S1, S2]]-[], [[M1, C1, E1], [S1, S2]]-[2-1, 2-2]]))]) :-
+    o(commandments, 0, root, M1), ot(',', 'PUNCT', 1, punct, C1), ot('e.g.', 'X', 1, appos, E1), o('Sunday', 2, compound, S1),
+    o(observance, 0, root, S2),
+    residu_de(genre, en, Pss, [type(v(e_1_1), commandments)], [], R0), assertion(R0 == R).
 
 % contexte avant « : » : en `classe` seulement ; le dernier « : » compte
 test(oracle_contexte_deux_points, [forall(member(T-R, [classe-[], genre-[1-1, 1-3], scene-[1-1, 1-3]]))]) :-
@@ -1129,10 +1181,23 @@ atomes_mark(role_sans_gouverneur, [role(v(v_1_3), agent, v(e_1_4)), type(v(e_1_4
 atomes_mark(propriete_d_un_autre, [type(v(e_1_4), roi), propriete(v(e_1_4), boire)], [1-2]).
 atomes_mark(propriete_d_un_autre_mot, [propriete(v(e_1_1), vide), evenement(v(v_1_3), boire)], [1-2]).
 
-test(oracle_mark, [forall(( atomes_mark(Cas, As, R), member(Dep, [acl, advcl, xcomp]) ))]) :-
+test(oracle_mark, [forall(( atomes_mark(Cas, As, R), member(Dep, [acl, advcl]) ))]) :-
     o(corne, 0, root, W1), ot('à', 'ADP', 3, mark, W2), ot(boire, 'VERB', 1, Dep, W3), o(roi, 1, nmod, W4),
     residu_de(genre, fr, [W1, W2, W3, W4], [type(v(e_1_1), corne)|As], [roi], R0),
     ( R0 == R -> true ; format(user_error, "~n  oracle mark ~w ~w : ~q~n", [Cas, Dep, R0]), fail ).
+% v0.5 : complétive (xcomp, ccomp, csubj, et le coordonné d'une complétive) : dispensé quels que soient les atomes (positif) ; le coordonné d'une
+% circonstancielle ne l'est pas (négatif) ; limite : locution en mark d'une complétive, membres compris
+test(oracle_mark_completive, [forall(member(Dep, [xcomp, ccomp, csubj, 'csubj:pass']))]) :-
+    o(corne, 0, root, W1), ot('à', 'ADP', 3, mark, W2), ot(boire, 'VERB', 1, Dep, W3),
+    residu_de(genre, fr, [W1, W2, W3], [type(v(e_1_1), corne), evenement(v(v_1_3), boire)], [], R), assertion(R == []).
+test(oracle_mark_coordonne_completive, [forall(member(Dep-R, [ccomp-[], advcl-[1-2, 1-5]]))]) :-
+    o(homme, 0, root, W1), ot(que, 'SCONJ', 3, mark, W2), ot(boire, 'VERB', 1, Dep, W3), ot(et, 'CCONJ', 6, cc, W4), ot(que, 'SCONJ', 6, mark, W5),
+    ot(lire, 'VERB', 3, conj, W6),
+    residu_de(genre, fr, [W1, W2, W3, W4, W5, W6], [type(v(e_1_1), homme), evenement(v(v_1_3), boire), evenement(v(v_1_6), lire)], [], R0),
+    assertion(R0 == R).
+test(oracle_mark_completive_locution) :-
+    o(homme, 0, root, W1), ot(afin, 'ADP', 4, mark, W2), ot(que, 'SCONJ', 2, fixed, W3), ot(dort, 'VERB', 1, ccomp, W4),
+    residu_de(genre, fr, [W1, W2, W3, W4], [type(v(e_1_1), homme), evenement(v(v_1_4), dort)], [], R), assertion(R == []).
 % locution en mark : ses membres suivent la tête
 test(oracle_locution_mark, [forall(member(At-R, [propriete(v(e_1_1), dort)-[], type(v(e_1_1), homme)-[1-2, 1-3]]))]) :-
     o(homme, 0, root, W1), ot(tandis, 'SCONJ', 4, mark, W2), ot(que, 'SCONJ', 2, fixed, W3), ot(dort, 'VERB', 1, advcl, W4),
@@ -1160,6 +1225,69 @@ test(oracle_exact_avant_radical, [forall(member(A-B, [death-deathbed, blindness-
 test(oracle_compose_a_trait_d_union) :-
     o(fire, 3, compound, W1), ot('-', 'PUNCT', 3, punct, W2), o(place, 0, root, W3),
     residu_de(genre, en, [W1, W2, W3], [type(v(e_1_3), fireplace)], [], R), assertion(R == []).
+
+% v0.5, deux occurrences : un atome n'en porte qu'une (la seconde est signalée), deux atomes les portent toutes deux ; limite : à égale distance de la
+% variable, et pour un atome sans variable (genre/1)
+occurrences_oracle(un_atome, [type(v(e_1_1), letter), propriete(v(e_1_1), initial)], [1-4]).
+occurrences_oracle(deux_atomes, [type(v(e_1_1), letter), propriete(v(e_1_1), initial), type(v(e_1_4), initial)], []).
+occurrences_oracle(sans_variable, [type(v(e_1_1), letter), genre(initial)], [1-4]).
+test(oracle_deux_occurrences, [forall(occurrences_oracle(_, As, R))]) :-
+    o(letter, 0, root, W1), o(initial, 1, amod, W2), ot(',', 'PUNCT', 4, punct, W3), o(initial, 1, amod, W4),
+    residu_de(genre, en, [W1, W2, W3, W4], As, [], R0), assertion(R0 == R).
+
+% v0.5, deux atomes, deux occurrences : la variable d'une propriété est celle du nom modifié (« saint Kilian comme saint patron », « return … returning ») :
+% aucune n'est signalée (positif) ; un mot d'un composé (« two-wheeled ») ne porte pas un « two » éloigné (négatif) ; limite : trois occurrences, deux atomes
+test(oracle_deux_atomes_positif) :-
+    o(saint, 0, root, W1), ot(saint, 'ADJ', 3, amod, W2), o(patron, 1, nmod, W3),
+    residu_de(genre, fr, [W1, W2, W3], [type(v(e_1_1), saint), type(v(e_1_3), patron), propriete(v(e_1_3), saint)], [], R), assertion(R == []).
+test(oracle_deux_atomes_meme_variable) :-
+    o(return, 0, root, W1), W2 = w(returning, return, 'VERB', [], 1, acl),
+    residu_de(genre, en, [W1, W2], [type(v(e_1_1), return), propriete(v(e_1_1), return)], [], R), assertion(R == []).
+% un nom à plusieurs formes porte la suite entière ; un nom soudé dont les mots sont séparés (« old man ») porte chacun d'eux
+test(oracle_nom_a_plusieurs_formes) :-
+    o('Antony', 0, root, W1), ot(of, 'ADP', 3, case, W2), ot('Padua', 'PROPN', 1, nmod, W3),
+    residu_de(genre, en, [W1, W2, W3], [nom(v(e_1_1), ['ANTONY', 'ANTONY OF PADUA'])], [], R), assertion(R == []).
+test(oracle_nom_soude_separe) :-
+    o(old, 3, amod, W1), ot(',', 'PUNCT', 1, punct, W2), o(man, 0, root, W3),
+    residu_de(genre, en, [W1, W2, W3], [type(v(e_1_3), 'old man')], [], R), assertion(R == []).
+test(oracle_valeurs_differentes_ne_se_disputent_pas) :-        % « chemin de fer ; chemin de fer » avec un atome « fer » en plus
+    o(chemin, 0, root, W1), ot(de, 'ADP', 3, case, W2), o(fer, 1, nmod, W3), o(chemin, 1, conj, W4), ot(de, 'ADP', 6, case, W5), o(fer, 4, nmod, W6),
+    residu_de(genre, fr, [W1, W2, W3, W4, W5, W6], [type(v(e_1_6), fer), type(v(e_1_4), 'chemin de fer'), type(v(e_1_1), 'chemin de fer')], [], R),
+    assertion(R == []).
+% placement : le nom long d'abord (« tea garden, garden restaurant ») ; à égale distance, le mot qu'aucun autre atome ne désigne
+test(oracle_placement_nom_long) :-
+    o(tea, 2, compound, W1), o(garden, 0, root, W2), ot(',', 'PUNCT', 2, punct, W3), o(garden, 5, amod, W4), o(restaurant, 2, conj, W5),
+    residu_de(genre, en, [W1, W2, W3, W4, W5], [type(v(e_1_5), restaurant), propriete(v(e_1_5), garden), type(v(e_1_2), 'tea garden')], [], R),
+    assertion(R == []).
+test(oracle_placement_mot_designe) :-
+    o(juifs, 0, root, W1), o(vie, 1, appos, W2), ot(juive, 'ADJ', 2, amod, W3),
+    residu_de(genre, fr, [W1, W2, W3], [type(v(e_1_2), vie), propriete(v(e_1_2), juive), nom(v(e_1_1), ['JUIFS'])], [], R), assertion(R == []).
+test(oracle_suite_avec_article) :-        % la suite saute l'article : le « de » de la suite est porté, l'autre « de » (advmod) ne l'est pas
+    ot(de, 'ADV', 2, advmod, W1), o(coucher, 0, root, W2), ot(de, 'ADP', 5, case, W3), oa(le, 5, det, W4), o(soleil, 2, nmod, W5),
+    residu_de(genre, fr, [W1, W2, W3, W4, W5], [type(v(e_1_2), 'coucher de soleil')], [], R), assertion(R == [1-1]).
+test(oracle_composant_ne_porte_pas_un_mot_eloigne) :-
+    ot('two-wheeled', 'ADJ', 2, amod, W1), o(vehicle, 0, root, W2), ot(drawn, 'VERB', 2, acl, W3), ot(two, 'NUM', 5, nummod, W4), o(animals, 3, obl, W5),
+    residu_de(genre, en, [W1, W2, W3, W4, W5],
+              [type(v(e_1_2), vehicle), type(v(e_1_5), animal), propriete(v(e_1_2), 'two-wheeled'), evenement(v(v_1_3), draw)], [], R),
+    assertion(R == [1-4]).
+test(oracle_trois_occurrences_deux_atomes) :-
+    o(initial, 0, root, W1), o(initial, 1, amod, W2), o(initial, 1, amod, W3),
+    residu_de(genre, en, [W1, W2, W3], [type(v(e_1_1), initial), propriete(v(e_1_1), initial)], [], R), assertion(R == [1-3]).
+
+% v0.5, forme de Mots par position : deux « Venus » dans deux phrases (92C4111 en) ; la tête flat entraîne son membre à SA position seulement
+places_venus([phrase(M1), phrase(M2)]) :-
+    mots_lus([w('Venus', 'Venus', 'ADV', [], 2, advmod), w(standing, stand, 'VERB', [], 0, root)], _, M1),
+    mots_lus([w('Venus', 'Venus', 'PROPN', [], 0, root), w('Marina', 'Marina', 'PROPN', [], 1, flat)], _, M2).
+test(forme_par_position_positif, [forall(member(Ms, [['Venus'], ['Venus', 'Venus', 'Marina'], ['Marina'], [standing, 'Venus', 'Marina']]))]) :-
+    places_venus(Ph), assertion(forme_valide(Ph, partielle, [complement_non_represente(Ms)])).
+test(forme_par_position_negatif, [forall(member(Ms, [['Venus', 'Venus'], ['Marina', 'Venus'], [standing, 'Venus'], ['Venus', 'Venus', 'Venus'], []]))]) :-
+    places_venus(Ph), assertion(\+ forme_valide(Ph, partielle, [complement_non_represente(Ms)])).
+% limite : la locution fixed répétée ; les membres se comptent par position
+test(forme_par_position_limite_fixed, [forall(member(Ms-V, [[each, other]-oui, [each, other, each, other]-oui, [each, each, other]-non, [other]-non,
+                                                             [each]-non]))]) :-
+    mots_lus([w(each, each, 'DET', [], 0, root), w(other, other, 'ADJ', [], 1, fixed), w(each, each, 'DET', [], 1, conj),
+              w(other, other, 'ADJ', [], 3, fixed)], _, M),
+    ( forme_valide([phrase(M)], partielle, [complement_non_represente(Ms)]) -> O = oui ; O = non ), assertion(O == V).
 
 % article : det dispensé ; case suit la relation ; conj n'est pas dispensé
 test(oracle_article_case, [forall(member(As-R, [[type(v(e_1_1), homme), type(v(e_1_3), jardin), relation(v(e_1_1), au, v(e_1_3))]-[],
@@ -1265,8 +1393,12 @@ test(occurrence_limite_trois) :- perte_v04(occ_old_trois, [very, 8-old]).
 % « corne à boire », « métier à tisser », « outil pour écrire » (Stanza, acl) : la propriété du nom relie le verbe à son gouverneur
 test(mark_lie_reel, [forall(member(N-P, ['41C3211'-boire, '47H463'-tisser, '49L5'-'écrire']))]) :-
     precondition_reelle(N, stanza, fr, [propriete(v(e_1_1), P)]), intacte_reelle(N, stanza, fr).
-% les mêmes libellés lus par UDPipe : deux événements sans lien (« à » sous xcomp : complétive ; « pour » sous advcl)
-test(mark_sans_lien_reel, [forall(member(N-M, ['41C3211'-'à', '47H463'-'à', '49L5'-pour]))]) :- perte_reelle(N, udpipe, fr, [M]).
+% les mêmes libellés lus par UDPipe : deux événements sans lien. « pour » sous advcl : nommé. « à » sous xcomp (complétive) : dispensé (v0.5 ;
+% attendu de la v0.4 inversé), et rien d'autre n'est à nommer
+test(mark_sans_lien_reel) :- perte_reelle('49L5', udpipe, fr, [pour]).
+test(mark_completive_reelle_dispensee, [forall(member(N, ['41C3211', '47H463']))]) :-
+    compiler_reel(N, udpipe, fr, C), fcr_arbre_reel(N, udpipe, fr, Txt, Ph), !,
+    verifier_non_nommes(N-Txt, Ph, C, ['à']), assertion(\+ a_fcr(C)).
 test(mark_lie_role_et_propriete, [forall(member(Cle-Mod, [mark_role-[role(v(v_1_4), agent, v(e_1_2))], mark_propriete-[propriete(v(e_1_1), sleep)]]))]) :-
     precondition_v04(Cle, Mod), intacte_v04(Cle).
 % « tandis que » : la locution entière est nommée
@@ -1299,15 +1431,224 @@ test(article_hors_det, [forall(member(Cle-Ms, [art_conj-[des], art_reparandum-[l
 % le marqueur suivi de sa ponctuation introduit l'exemple
 test(exemple_marqueurs_positif, [forall(member(Cle, [eg_point, ex_point, p_ex]))]) :- intacte_v04(Cle).
 % « e.g.: X » (73D25, genre) : X est l'exemple ; ce qui précède le « : » n'est dispensé qu'en `classe`
-test(exemple_deux_points_reel, [forall(( member(L-Oui-Non, [en-[of, 'Supper']-[apostles, replaced, people],
-                                                        fr-['Cène']-['apôtres', 'remplacés', personnes]]), deux(An) ))]) :-
+test(exemple_deux_points_reel, [forall(member(An-L-Oui-Non, [udpipe-en-[of, 'Supper']-[apostles, replaced, people],
+                                                            stanza-en-[of, 'Supper']-[apostles, replaced, people],
+                                                            stanza-fr-['Cène']-['apôtres', 'remplacés', personnes]]))]) :-
     nomme_reel('73D25', An, L, Oui, Non).
+% UDPipe français coupe la phrase après « p.ex. » : la suite est nommée (v0.5 ; attendu de la v0.4 inversé)
+test(exemple_deux_points_coupe_reel) :- nomme_reel('73D25', udpipe, fr, ['Cène', 'apôtres', 'remplacés', personnes], []).
 % négatif : « ex » sans point n'introduit rien
 test(exemple_ex_sans_point, [forall(member(Cle, [ex_sans_point, ex_mot_seul]))]) :- perte_v04(Cle, [ex, spaniel]).
 % limite : « ex-voto » coupé en « ex » « -voto » (UDPipe)
 test(exemple_ex_voto_reel) :- nomme_reel('11D316', udpipe, en, [ex, '-voto'], [the]).
 
 :- end_tests(fcr_v04_exemples).
+
+% ================================================================================================================================
+% Ce que la v0.5 tranche : complétive, deux occurrences pour un atome, exemple coupé par la phrase, position
+% ================================================================================================================================
+v05(cc_xcomp, en, [w(man, man, 'NOUN', [], 0, root), w(wanting, want, 'VERB', ['VerbForm'='Ger'], 1, acl), w(to, to, 'PART', [], 4, mark),
+                   w(sleep, sleep, 'VERB', ['VerbForm'='Inf'], 2, xcomp), w(and, and, 'CCONJ', [], 7, cc), w(to, to, 'PART', [], 7, mark),
+                   w(dream, dream, 'VERB', ['VerbForm'='Inf'], 4, conj)]).
+v05(ccomp_fr, fr, [w(homme, homme, 'NOUN', [], 0, root), w(sachant, savoir, 'VERB', ['VerbForm'='Part'], 1, acl), w(que, que, 'SCONJ', [], 5, mark),
+                   w(chiens, chien, 'NOUN', [], 5, nsubj), w(dorment, dormir, 'VERB', ['VerbForm'='Fin'], 2, ccomp)]).
+v05(cc_ccomp_fr, fr, [w(homme, homme, 'NOUN', [], 0, root), w(sachant, savoir, 'VERB', ['VerbForm'='Part'], 1, acl), w(que, que, 'SCONJ', [], 4, mark),
+                      w(dorment, dormir, 'VERB', ['VerbForm'='Fin'], 2, ccomp), w(et, et, 'CCONJ', [], 7, cc), w(que, que, 'SCONJ', [], 7, mark),
+                      w(courent, courir, 'VERB', ['VerbForm'='Fin'], 4, conj)]).
+% deux occurrences, un atome : « lettre initiale , initiale » (en français : en anglais, ce montage donne une ligne `invalide`, avec ou sans FCR)
+v05(occ_un_atome, fr, [w(lettre, lettre, 'NOUN', [], 0, root), w(initiale, initial, 'ADJ', [], 1, amod), w(',', ',', 'PUNCT', [], 4, punct),
+                       w(initiale, initial, 'ADJ', [], 1, amod)]).
+v05(occ_trois, fr, [w(lettre, lettre, 'NOUN', [], 0, root), w(initiale, initial, 'ADJ', [], 1, amod), w(',', ',', 'PUNCT', [], 4, punct),
+                    w(initiale, initial, 'ADJ', [], 1, amod), w(',', ',', 'PUNCT', [], 6, punct), w(initiale, initial, 'ADJ', [], 1, amod)]).
+% deux occurrences, deux atomes : chacune la sienne (« red hat with a red feather »)
+v05(occ_deux_atomes, en, [w(red, red, 'ADJ', [], 2, amod), w(hat, hat, 'NOUN', [], 0, root), w(with, with, 'ADP', [], 6, case),
+                          w(a, a, 'DET', ['PronType'='Art'], 6, det), w(red, red, 'ADJ', [], 6, amod), w(feather, feather, 'NOUN', [], 2, nmod)]).
+
+% un mot d'un composé (« two-wheeled », « demi-nu ») n'est pas l'occurrence d'un mot libre de même forme (v0.4 : occurrence)
+v05(compose_two, en, [w('two-wheeled', 'two-wheeled', 'ADJ', [], 2, amod), w(vehicle, vehicle, 'NOUN', [], 0, root), w(drawn, draw, 'VERB', ['VerbForm'='Part'], 2, acl),
+                      w(by, by, 'ADP', [], 6, case), w(two, two, 'NUM', ['NumType'='Card'], 6, nummod), w(animals, animal, 'NOUN', [], 3, 'obl:agent')]).
+v05(sans_compose_two, en, [w(old, old, 'ADJ', [], 2, amod), w(vehicle, vehicle, 'NOUN', [], 0, root), w(drawn, draw, 'VERB', ['VerbForm'='Part'], 2, acl),
+                           w(by, by, 'ADP', [], 6, case), w(two, two, 'NUM', ['NumType'='Card'], 6, nummod), w(animals, animal, 'NOUN', [], 3, 'obl:agent')]).
+
+compiler_v05(Cle, L, Ws, Ph, C) :- v05(Cle, L, Ws), !, atom_concat(v05_, Cle, K), compiler_mots(K, L, Ws, Ph, C).
+
+% le nombre d'atomes de la suffisante dont la valeur contient le mot (un terme répété à l'identique compte une fois ; un nom soudé, « old man », porte
+% chacun de ses mots ; accents et casse indifférents)
+atomes_portant(C, Mot, N) :-
+    suffisante(C, F), atomes_de(F, As0), sort(As0, As), mots_de(Mot, [J]),
+    aggregate_all(count, ( member(A, As), once(( valeur_de_atome(A, V), mots_de(V, Ts), memberchk(J, Ts) )) ), N).
+valeur_de_atome(A, V) :- compound(A), A \= relation(_, _, _), A \= role(_, _, _), valeur_de(A, V), atom(V).
+
+% un libellé à plusieurs phrases : positions de caractères suivies d'une phrase à l'autre
+mots_lus_phrases(Wss, Net, Ph) :- phrases_lues(Wss, 0, Ts, Ph), atomic_list_concat(Ts, ' ', Net).
+phrases_lues([], _, [], []).
+phrases_lues([Ws|Wss], D0, [T|Ts], [phrase(Ms)|Ph]) :-
+    mots_lus(Ws, T, Ms0),
+    maplist({D0}/[mot(I, F, Lm, U, Tr, H, Dp, A, B), mot(I, F, Lm, U, Tr, H, Dp, A1, B1)]>>( A1 is A + D0, B1 is B + D0 ), Ms0, Ms),
+    atom_length(T, Len), D1 is D0 + Len + 1,
+    phrases_lues(Wss, D1, Ts, Ph).
+compiler_phrases(Cle, L, Wss, Ph, C) :-
+    mots_lus_phrases(Wss, Net, Ph), atomic_list_concat(['F9FCR_h_v05', Cle], '_', N),
+    compiler_partie(N, L, [libelles_lus:partie(N, L, 1, propre, Net, [], Ph)], C).
+
+exemple_coupe(en, [[W1, W2, W3, W4, W5, W6], [V1, V2, V3]]) :-
+    n(man, 0, root, W1), p(with, 4, W2), art(a, 4, W3), n(dog, 1, nmod, W4), ponct(',', 6, W5), x('e.g.', 1, appos, W6),
+    art(a, 2, V1), n(spaniel, 0, root, V2), ponct('.', 2, V3).
+exemple_coupe(deux_points, [[W1, W2, W3, W4, W5, W6], [V0, V1, V2]]) :-
+    n(man, 0, root, W1), p(with, 4, W2), art(a, 4, W3), n(dog, 1, nmod, W4), ponct(',', 6, W5), x('e.g.', 1, appos, W6),
+    ponct(':', 3, V0), art(a, 3, V1), n(spaniel, 0, root, V2).
+exemple_entier([[W1, W2, W3, W4, W5, W6, V1, V2]]) :-
+    n(man, 0, root, W1), p(with, 4, W2), art(a, 4, W3), n(dog, 1, nmod, W4), ponct(',', 8, W5), x('e.g.', 8, advmod, W6),
+    art(a, 8, V1), n(spaniel, 4, appos, V2).
+
+:- begin_tests(fcr_v05, [condition(base_donnee)]).
+
+% complétive : le mark n'est pas nommé, y compris celui d'un xcomp coordonné (limite) et en français sous ccomp
+test(completive_coordonnee) :- v05(cc_xcomp, L, Ws), completive_dispensee(v05_cc_xcomp, L, Ws, [3-to, 6-to]).
+test(completive_coordonnee_ccomp_fr) :- v05(cc_ccomp_fr, L, Ws), completive_dispensee(v05_cc_ccomp_fr, L, Ws, [3-que, 6-que]).
+test(completive_ccomp_fr) :- v05(ccomp_fr, L, Ws), completive_dispensee(v05_ccomp_fr, L, Ws, [que]).
+% négatif : hors complétive, le mark sans lien reste nommé (fcr_v02:mark_circonstancielle_*, fcr_v04_mark)
+
+% deux occurrences, un atome : la seconde est nommée (positif), deux sur trois (limite) ; deux atomes : aucune (négatif)
+test(occurrence_un_atome, [forall(member(Cle-N, [occ_un_atome-1, occ_trois-2]))]) :-
+    compiler_v05(Cle, _, _, Ph, C), atomes_portant(C, initial, NA), assertion(NA =:= 1),
+    statut(C, St), entrees(C, initiale, NE), raisons(C, Rs),
+    (   St == partielle, NE =:= N -> true
+    ;   format(user_error, "~n  libelle ~w : attendu ~d « initiale » nommes ; obtenu statut ~w, raisons ~q, phrases ~q~n", [Cle, N, St, Rs, Ph]), fail
+    ).
+test(occurrence_deux_atomes_negatif) :-
+    compiler_v05(occ_deux_atomes, _, _, _, C), atomes_portant(C, red, NA), assertion(NA =:= 2), verifier_intacte(occ_deux_atomes, C).
+% 49L17 (cité par la v0.5) : « lettre initiale, initiales », les deux lectures : « initiales » est nommé, lui seul
+test(occurrence_49L17, [forall(deux(An))]) :-
+    compiler_reel('49L17', An, fr, C), fcr_arbre_reel('49L17', An, fr, _, Ph), !,
+    suffisante(C, F), atomes_de(F, As0), sort(As0, As),
+    assertion(aggregate_all(count, ( member(A, As), valeur_de_atome(A, V), downcase_atom(V, W), sub_atom(W, 0, _, _, initial) ), 1)),
+    verifier_perte('49L17'-An, Ph, C, [4-initiales]).
+% 11F4411 (cité par la v0.5) : « … l'enfant Jésus ; Jésus debout ». Attendu : autant de « Jésus » nommés qu'il y a d'occurrences de plus que d'atomes.
+% UDPipe : un atome, la seconde est nommée. Stanza : deux atomes (deux branches), rien à nommer
+test(occurrence_11F4411, [forall(member(An-NA, [udpipe-1, stanza-2]))]) :-
+    compiler_reel('11F4411', An, fr, C), atomes_portant(C, 'jésus', NAo), assertion(NAo =:= NA),
+    statut(C, St), entrees(C, 'jésus', N), raisons(C, Rs),
+    (   St == partielle, N =:= 2 - NA -> true
+    ;   format(user_error, "~n  11F4411 ~w : attendu ~d « Jésus » nommes ; statut ~w, raisons ~q~n", [An, 2 - NA, St, Rs]), fail
+    ).
+
+% exemple coupé par l'analyseur : la suite est nommée (positif), y compris quand la coupe tombe entre le marqueur et son « : » (limite)
+test(exemple_coupe, [forall(member(Cle, [en, deux_points]))]) :-
+    exemple_coupe(Cle, Wss), compiler_phrases(Cle, en, Wss, Ph, C), verifier_suite_nommee(exemple-Cle, Ph, C, [spaniel]).
+% négatif : dans la même phrase, l'exemple reste dispensé
+test(exemple_entier_negatif) :- exemple_entier(Wss), compiler_phrases(entier, en, Wss, _, C), verifier_intacte(exemple_entier, C).
+% libellés réels coupés après le marqueur (UDPipe)
+test(exemple_coupe_reel, [forall(member(N-L-Ms, ['11Q16'-en-['Sunday', observance], '11E4'-fr-[rayon, 'lumière'],
+                                                  '11D314'-fr-['Saint-Voult', 'Lucques']]))]) :-
+    compiler_reel(N, udpipe, L, C), fcr_arbre_reel(N, udpipe, L, Txt, Ph), !,
+    verifier_suite_nommee(N-Txt, Ph, C, Ms).
+% « world tour, e.g.: world cruise » coupé après « : » : la suite est portée par la suffisante, elle n'a pas à être nommée
+test(exemple_coupe_reel_porte) :-
+    compiler_reel('46C543', udpipe, en, C), fcr_arbre_reel('46C543', udpipe, en, _, Ph), !,
+    precondition_reelle('46C543', udpipe, en, [type(v(e_2_2), cruise)]), verifier_non_nommes('46C543', Ph, C, [cruise]).
+
+% un composé ne porte pas un mot libre de même forme : reproduction minimale (positif), la même sans composé (négatif, le nombre est déjà nommé), et les
+% libellés réels de l'index (limite : nom composé « demi-nu », « sick-bed », « coup de pied », titre latin cité)
+test(composant_ne_couvre_pas, [forall(member(Cle, [compose_two, sans_compose_two]))]) :-
+    compiler_v05(Cle, _, _, Ph, C), verifier_suite_nommee(Cle, Ph, C, [two]).
+test(composant_ne_couvre_pas_reel, [forall(member(N-L-Attendu, ['46C1422'-en-[5-two], '73D3161'-fr-[18-nu], '71H812'-en-[9-sick],
+                                                                '43C71464'-fr-[4-'d\''], '11L61'-fr-[2-'De', 3-'Civitate', 4-'Dei']]))]) :-
+    compiler_reel(N, stanza, L, C), fcr_arbre_reel(N, stanza, L, Txt, Ph), !, verifier_nomme(N-Txt, Ph, C, Attendu, []).
+
+% 49B4213 (UDPipe) : « … l''Accipies', 'accipies tanti doctoris dogmata sacra' » : le nom porte la première occurrence ; la seconde, tête d'une unité
+% `flat:foreign`, n'a pas d'atome : elle et ses membres sont nommés (v0.3 : unité et titre cité ; v0.5 : deux occurrences, un atome)
+test(occurrence_titre_cite_reel) :-
+    compiler_reel('49B4213', udpipe, fr, C), fcr_arbre_reel('49B4213', udpipe, fr, Txt, Ph), !,
+    verifier_nomme('49B4213'-Txt, Ph, C, [11-tanti, 12-doctoris, 13-dogmata, 14-sacra], []).
+
+% 92C4111 (en, UDPipe) : deux « Venus » ; la forme de Mots se juge par position
+test(forme_92C4111, [forall(member(L, [en, fr]))]) :-
+    compiler_reel('92C4111', udpipe, L, C), fcr_arbre_reel('92C4111', udpipe, L, _, Ph), !,
+    statut(C, St), raisons(C, Rs),
+    (   forme_valide(Ph, St, Rs) -> true ; format(user_error, "~n  92C4111 ~w : ~w ~q~n", [L, St, Rs]), fail ).
+
+% générateur des quatre points de la v0.5 : une tête, un adjectif répété (en français), un participe suivi d'une complétive, une circonstancielle, un
+% exemple dans la phrase ou coupé (en anglais). Attendu, par la spécification : mark complétif jamais nommé ; mark circonstanciel nommé ; adjectif répété nommé autant de fois qu'il a
+% d'occurrences de plus que d'atomes ; aucun mot hors bilan (I3, oracle) ; forme de Mots par position
+tirer_v05(L, t(Rep, Compl, Circ, Ex)) :-
+    ( L == fr -> random_between(1, 3, Rep) ; Rep = 1 ),
+    random_member(Compl, [aucune, ccomp, xcomp]),
+    ( maybe(0.4) -> Circ = oui ; Circ = non ),
+    ( L == en -> random_member(Ex, [aucun, entier, coupe]) ; Ex = aucun ).
+
+lexique_v05(en, hat-hat, red-red, knowing-know, that-that, wanting-want, to-to, sleep-sleep, while-while, fleeing-flee).
+lexique_v05(fr, chapeau-chapeau, rouge-rouge, sachant-savoir, que-que, voulant-vouloir, de-de, dormir-dormir, quand-quand, fuyant-fuir).
+
+% les mots de la phrase principale, la tête au rang 1 ; chaque bloc s'ajoute à la suite
+construire_v05(L, t(Rep, Compl, Circ, Ex), Wss) :-
+    lexique_v05(L, T-TL, A-AL, K-KL, Que-QueL, V-VL, To-ToL, S-SL, Wh-WhL, Fu-FuL),
+    B0 = [w(T, TL, 'NOUN', [], 0, root), w(A, AL, 'ADJ', [], 1, amod)],
+    repeter(Rep, A, AL, B0, B1),
+    completive(Compl, K-KL, Que-QueL, V-VL, To-ToL, S-SL, B1, B2),
+    circonstancielle(Circ, Fu-FuL, Wh-WhL, S-SL, B2, B3),
+    exemple_v05(Ex, B3, Wss).
+repeter(1, _, _, B, B) :- !.
+repeter(N, A, AL, B0, B) :-
+    length(B0, Lg), J is Lg + 2,
+    append(B0, [w(',', ',', 'PUNCT', [], J, punct), w(A, AL, 'ADJ', [], 1, amod)], B1),
+    N1 is N - 1, repeter(N1, A, AL, B1, B).
+completive(aucune, _, _, _, _, _, B, B).
+completive(ccomp, K-KL, Que-QueL, _, _, S-SL, B0, B) :-
+    length(B0, Lg), P is Lg + 1, Pred is Lg + 3,
+    append(B0, [w(K, KL, 'VERB', ['VerbForm'='Ger'], 1, acl), w(Que, QueL, 'SCONJ', [], Pred, mark), w(S, SL, 'VERB', [], P, ccomp)], B).
+completive(xcomp, _, _, V-VL, To-ToL, S-SL, B0, B) :-
+    length(B0, Lg), P is Lg + 1, Pred is Lg + 3,
+    append(B0, [w(V, VL, 'VERB', ['VerbForm'='Ger'], 1, acl), w(To, ToL, 'PART', [], Pred, mark), w(S, SL, 'VERB', ['VerbForm'='Inf'], P, xcomp)], B).
+circonstancielle(non, _, _, _, B, B).
+circonstancielle(oui, Fu-FuL, Wh-WhL, S-SL, B0, B) :-
+    length(B0, Lg), P is Lg + 1, Pred is Lg + 3,
+    append(B0, [w(Fu, FuL, 'VERB', ['VerbForm'='Ger'], 1, acl), w(Wh, WhL, 'SCONJ', [], Pred, mark), w(S, SL, 'VERB', [], P, advcl)], B).
+exemple_v05(aucun, B, [B]).
+exemple_v05(entier, B0, [B]) :-
+    length(B0, Lg), E is Lg + 2, Sp is Lg + 4,
+    append(B0, [w(',', ',', 'PUNCT', [], E, punct), w('e.g.', 'e.g.', 'X', [], Sp, advmod), w(a, a, 'DET', ['PronType'='Art'], Sp, det),
+                w(spaniel, spaniel, 'NOUN', [], 1, appos)], B).
+exemple_v05(coupe, B0, [B, [w(a, a, 'DET', ['PronType'='Art'], 2, det), w(spaniel, spaniel, 'NOUN', [], 0, root)]]) :-
+    length(B0, Lg), E is Lg + 2,
+    append(B0, [w(',', ',', 'PUNCT', [], E, punct), w('e.g.', 'e.g.', 'X', [], 1, appos)], B).
+
+cas_v05(S, K, L, Verdict) :-
+    tirer_v05(L, T), T = t(Rep, Compl, Circ, Ex), construire_v05(L, T, Wss), atomic_list_concat([gen, S, K, L], '_', Cle),
+    compiler_phrases(Cle, L, Wss, Ph, C), statut(C, St), raisons(C, Rs),
+    (   memberchk(St, [invalide, non_prise_en_charge]) -> ( a_fcr(C) -> Verdict = echec(T, raison_sur(St)) ; Verdict = ecarte(St) )
+    ;   findall(Manque, manque_v05(L, Rep, Compl, Circ, Ex, Ph, C, Manque), Manques),
+        (   Manques == [] -> Verdict = ok ; Verdict = echec(T, Manques-Rs) )
+    ).
+manque_v05(L, _, Compl, _, _, Ph, C, mark_completif_nomme(M)) :-
+    Compl \== aucune, lexique_v05(L, _, _, _, Que-_, _, To-_, _, _, _), ( Compl == ccomp -> M = Que ; M = To ),
+    mot_attendu(Ph, M, Mot), mots_fcr(C, Fs), est_nomme(Fs, Mot).
+manque_v05(L, _, _, oui, _, _, C, mark_circonstanciel_tu(M)) :-
+    lexique_v05(L, _, _, _, _, _, _, _, M-_, _), downcase_atom(M, Min), entrees(C, Min, 0).
+manque_v05(L, Rep, _, _, _, _, C, repetition(A, NE, NA)) :-
+    lexique_v05(L, _, A-_, _, _, _, _, _, _, _), atomes_portant(C, A, NA), entrees(C, A, NE), NE =\= max(0, Rep - NA).
+manque_v05(_, _, _, _, coupe, Ph, C, suite_tue(spaniel)) :-
+    mot_attendu(Ph, spaniel, M), suffisante(C, F), atomes_de(F, As), \+ porte_par_un_atome(Ph, M, As), mots_fcr(C, Fs), \+ est_nomme(Fs, M).
+manque_v05(L, _, _, _, _, Ph, C, bilan(R)) :-
+    statut(C, St), memberchk(St, [compilee, partielle]), suffisante(C, F), raisons_fcr(C, Mss), append(Mss, Mots),
+    residu(genre, L, Ph, F, Mots, R), R \== [].
+manque_v05(_, _, _, _, _, Ph, C, forme(Rs)) :- statut(C, St), raisons(C, Rs), \+ forme_valide(Ph, St, Rs).
+
+jouer_v05(S) :-
+    set_random(seed(S)),
+    findall(V, ( between(1, 80, K), ( K mod 2 =:= 0 -> L = en ; L = fr ), cas_v05(S, K, L, V) ), Vs),
+    include(=(ok), Vs, Ok), include([E]>>(E = ecarte(_)), Vs, Ec), include([E]>>(E = echec(_, _)), Vs, Ko),
+    length(Ok, NOk), length(Ec, NEc), length(Ko, NKo),
+    format(user_error, "test_fcr_spec generateur v0.5 graine ~d : ~d conformes, ~d ecartes, ~d en echec~n", [S, NOk, NEc, NKo]),
+    ( NEc > 0 -> findall(R, member(ecarte(R), Ec), Rsn), sort(Rsn, RsU), format(user_error, "  raisons des ecartes : ~q~n", [RsU]) ; true ),
+    forall(limit(3, member(echec(T1, M1), Ko)), format(user_error, "  contre-exemple : ~q ~q~n", [T1, M1])),
+    assertion(NOk + NKo >= 64), assertion(NKo =:= 0).
+
+test(v05_graine_fixee) :- jouer_v05(20261231).
+test(v05_graine_variable) :-
+    graine_variable(S), format(user_error, "test_fcr_spec v0.5 : graine variable ~d (OEDIPAMAAS_GRAINE=~d la rejoue)~n", [S, S]), jouer_v05(S).
+
+:- end_tests(fcr_v05).
 
 % ================================================================================================================================
 % Invariants sur les montages
@@ -1678,6 +2019,14 @@ test(forme_de_mots_de_l_index) :-
     length(Ko, NK),
     (   NK =:= 0 -> true ; findall(E, limit(20, member(E, Ko)), Ex), format(user_error, "  ~d lignes a Mots mal forme, exemples : ~q~n", [NK, Ex]), fail ).
 
+% v0.5 : sur l'index entier, aucune forme dont TOUTES les occurrences du libellé sont des marks de complétive (ou leurs membres fixed) n'est nommée
+test(completive_jamais_nommee_de_l_index) :-
+    index_avant_apres, charger_libelles,
+    findall(N-L-F, ( apres(N, L, l(_, _, _, _, Rs, _)), member(complement_non_represente(Mots), Rs),
+                     requetes_iconclass:lecture_corrigee(N, L, Ph), member(M, Mots), forme_atome(M, F), seulement_completive(Ph, F) ), Ko0),
+    sort(Ko0, Ko), length(Ko, NK),
+    (   NK =:= 0 -> true ; findall(E, limit(20, member(E, Ko)), Ex), format(user_error, "  ~d formes en mark de completive nommees, exemples : ~q~n", [NK, Ex]), fail ).
+
 % I3 sur toutes les lignes compilee et partielle d'après, partie 1 du libellé (hors gabarit, individus, récits : hors v0.2)
 test(i3_bilan_de_l_index) :-
     index_avant_apres, charger_libelles,
@@ -1694,6 +2043,13 @@ test(i3_bilan_de_l_index) :-
     (   Vs == [] -> true ; findall(V, limit(25, member(V, Vs)), Ex), forall(member(V1, Ex), format(user_error, "  ~q~n", [V1])), fail ).
 
 :- end_tests(fcr_index).
+
+seulement_completive(Ph, F) :-
+    findall(Ms-M, ( member(phrase(Ms), Ph), member(M, Ms), M = mot(_, G, _, _, _, _, _, _, _), G == F ), Occ), Occ \== [],
+    forall(member(Ms1-M1, Occ), mark_de_completive(Ms1, M1)).
+mark_de_completive(Ms, M) :-
+    ( membre_d_unite(M, Ms, Tete) -> true ; Tete = M ),
+    Tete = mot(_, _, _, _, _, H, D, _, _), fonction(D, mark), gouverneur(Ms, H, _, Dep), member(B, [ccomp, xcomp, csubj]), fonction(Dep, B), !.
 
 charger_libelles :-
     charger,
