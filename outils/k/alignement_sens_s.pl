@@ -53,6 +53,7 @@
 :- use_module(library(ordsets)).
 :- use_module(library(pairs)).
 :- use_module(library(error)).
+:- use_module('../../oedipamaas/socle/option_fermee').
 :- use_module('../../oedipamaas/k/cles').      % module du moteur, lu seulement (outil expérimental hors moteur)
 :- use_module(alignement_sens).
 
@@ -64,7 +65,7 @@ noms_appui_s([casse, pivot, sens_source, sens_source_sans_f17, faux, tout, tout_
 
 version_suffixe('0_1').
 id_variante_s(Nom, Id) :-
-    noms_variantes_s(Ns), must_be(oneof(Ns), Nom), version_suffixe(V),
+    noms_variantes_s(Ns), parmi(Ns, Nom), version_suffixe(V),
     atomic_list_concat([o3s, Nom, V], '_', Id).
 
 % --- les seuils (fichiers séparés, empreints avant la mesure) -----------------------------------------------------------------
