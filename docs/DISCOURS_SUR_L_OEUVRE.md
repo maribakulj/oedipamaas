@@ -1,4 +1,4 @@
-# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.2, 31/12, option désactivée)
+# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.3, 31/12, option désactivée)
 
 **Origine.** Une mesure sur 1 400 notices neuves (31/12, jugements par modèle, conventions de
 `docs/PERIMETRES_INDEXATION.md`) a donné, pour la meilleure case du moteur, 19 % de codes justes en anglais et 31 % en
@@ -32,11 +32,14 @@ Option `discours` de `OEDIPAMAAS_SURETE`, désactivée par défaut, sur le chemi
 Elle ne change rien quand il est déjà requis.
 
 **D1, le récit.** Une assertion d'une proposition au passé fini est retirée : c'est l'expérience `passe_narratif`, reprise telle quelle, avec
-deux corrections de grammaire, qui valent sous `discours` seulement. Une assertion niée n'est pas réécrite (le § 1 l'emporte) :
+trois corrections de grammaire, qui valent sous `discours` seulement. Une assertion niée n'est pas réécrite (le § 1 l'emporte) :
 - en français, être + participe passé n'est un passé composé que pour les verbes qui se conjuguent avec être (classe grammaticale
   `auxiliaire_etre` du lexique de lecture) ou les pronominaux. « Elle est accompagnée d'un enfant » est un passif présent ;
 - une forme en `-it` d'un infinitif en `-ir` ou `-ire` (« écrit », et « guérit » que l'analyseur ramène à « guérire »), à la troisième personne du singulier et sans auxiliaire, analysée au passé simple, est aussi un présent
-  (« il bénit », « elle saisit »). Elle n'est pas tenue pour passée. « Partit » et « ouvrit » en bénéficient à tort : on retire moins.
+  (« il bénit », « elle saisit »). Elle n'est pas tenue pour passée. « Partit » et « ouvrit » en bénéficient à tort : on retire moins ;
+- en anglais, un nom commun singulier sans déterminant n'est pas le sujet d'une phrase au passé : la forme en `-ed` qui le suit est un
+  participe de titre (« Nude seated on a bed », « Woman dressed in white »). Un premier mot lu comme nom propre, seul, vaut
+  nom commun s'il en est un dans la ressource. « Interest renewed » et « Rose painted » en bénéficient à tort.
 
 **D2, le praticien nommé.** Un nom dont un sens est de la classe `praticien` (racines : painter, sculptor, photographer,
 printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, sans ses hyponymes) est retiré :
@@ -71,7 +74,8 @@ technique si :
 - deux noms au moins de la liste et des compléments sont de la classe `matiere_ou_outil`, ou un seul avec un nom neutre, et au plus la moitié de la liste est
   hors des deux classes (« Plume et encre brune », « Fusain sur papier »).
 
-La carte à jouer et ses hyponymes (roi, reine, valet), que WordNet range sous la matière papier, sont hors de la classe.
+La carte à jouer et ses hyponymes (roi, reine, valet), que WordNet range sous la matière papier, sont hors de la classe ; de
+même la danse, hors de la classe `oeuvre` : elle est un art et un sujet (« Danse paysanne »).
 On retire alors, dans la liste, les noms qui sont de `matiere_ou_outil` ou qui nomment une œuvre ; dans les compléments, ceux de `matiere_ou_outil` seulement (« Projet
 d'architecture » garde l'architecture). « Dessin d'un lion » garde le lion ; « Petites fleurs
 jaunes » ne change pas. L'analyseur se trompe souvent sur la catégorie de la racine (« Fusain » en adjectif, « Lavis » en verbe) :

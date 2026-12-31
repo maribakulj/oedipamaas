@@ -211,6 +211,9 @@ racine_figuration(matiere_ou_outil, 114796575).            % graphite, black lea
 % carte à jouer sous la matière papier, et sous elle le roi, la reine et le valet
 hors_fermeture(matiere_ou_outil, 103963982).               % playing card : « one of a set of 52 pieces of stiff paper »
 
+% la danse est un art et un sujet : « Danse paysanne »
+hors_fermeture(oeuvre, 107020538).                         % dance : « an artistic form of nonverbal communication »
+
 % --- Les supports nus -----------------------------------------------------------------------------------------------------------
 % Des racines de support_ou_representation qui ne sont pas des représentations : une feuille ou un cadre ne « disent » pas un sujet
 % (« le cadre du tableau »). L'exception de la représentation (F3) et l'attestation de F5 valent pour les autres racines de la classe.
