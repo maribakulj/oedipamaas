@@ -1,4 +1,4 @@
-# Le lexique de la négation et de la modalité dans les ressources (spécification 1.4, 26/12)
+# Le lexique de la négation et de la modalité dans les ressources (spécification 1.5, 27/12)
 
 ## 1. Objet
 
@@ -62,7 +62,7 @@ Les 8 autres sont des documents interrompus par le délai d'un côté au moins. 
 s'achèvent tous, et leurs sorties sont identiques dans les deux réglages. Les bancs de la CI passent. Les sorties sont
 archivées dans `/mnt/project-files/figuration_2512/lexique_288_2612.tar.xz`, à usage interne.
 
-**Classes ajoutées pour la portée (1.3, 1.4), à implémenter (pas encore sur main).** Ces classes grammaticales servent aux options `identites` et
+**Classes ajoutées pour la portée (1.3 à 1.5), à implémenter (pas encore sur main).** Ces classes grammaticales servent aux options `identites` et
 `oeuvre_sujet` de `docs/PORTEE_NEGATION_MODALITE.md` (0.5). Aucune n'est close. Comme les autres classes grammaticales,
 elles n'ont pas de provenance par entrée : un commentaire du module renvoie à la portée.
 - `copule` : être (fr), be (en), comparée au **lemme**. C'est la seule classe du module qui sert à un **ajout** (la
@@ -72,6 +72,8 @@ elles n'ont pas de provenance par entrée : un commentaire du module renvoie à 
 - `negation_composee` : longer (en), dans « no longer ».
 - `adverbe_de_lieu` : derrière, devant, près, loin (fr) ; behind, beside, near, far (en). Elle n'écarte qu'une lecture
   d'identité.
+- `partitif` : de, d' (fr). Il introduit l'objet nié (« ne représente pas de lion ») sous l'option `oeuvre_sujet`.
+- `auxiliaire_du_temps` : avoir (fr), have (en). Un `aux` de cette classe ne rend pas la construction modale (1.5).
 
 ## 4. Étape B : des classes ouvertes tirées des ressources (après l'étape A, mesurée)
 
@@ -90,6 +92,7 @@ notice, négation avec copule) fait l'objet d'une spécification à part.
 
 ## Historique
 
+- 1.5 (27/12) : classes `partitif` et `auxiliaire_du_temps`, sorties du code du moteur.
 - 1.4 (26/12) : classes `negation_composee` et `adverbe_de_lieu` ; description des classes dans le corps.
 - 1.3 (26/12) : classes grammaticales `copule`, `focalisation` et `correction`, pour les options `identites` et `oeuvre_sujet` de `docs/PORTEE_NEGATION_MODALITE.md` 0.4 ; le test d'inventaire exact sera étendu à ces seuls mots.
 - 1.2 (26/12, revue de la PR #139) : verbes d'existence déplacés ; lexique dans l'empreinte du chemin historique.

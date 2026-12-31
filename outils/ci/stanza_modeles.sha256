@@ -1,0 +1,19 @@
+# Empreintes SHA-256 des modèles de Stanza 1.10.1 (chaînes en et fr) qui ont lu les libellés de la base de référence du 27/12 ; resources.json
+# compris. Contrôlées par outils/ci/telecharger_sources_nuit.sh : un modèle différent arrête le job (aucun repli).
+5d8cb2306650e4fc2b4f7517cc0fb33b38269e05bbf8d05e712e481471052225  ./en/backward_charlm/1billion.pt
+138d8d22bb0425e99dfbccb98bc0cfeb30dc53dca3d3d1cb54fa0b49e3ba1e43  ./en/depparse/combined_charlm.pt
+8a32ac2226dda8ea5d30f2a15fe3f835639977f299cfda315ce1b8a656596fd2  ./en/forward_charlm/1billion.pt
+e3cb21e3c97a514d102fcc95e78fbc2ab838bc7b306a48029022f35caba1aa2c  ./en/lemma/combined_nocharlm.pt
+5f7579111def1f6212c98fa8154ff964bf0eafb9218845ecfa3a1d5a931be237  ./en/mwt/combined.pt
+e9952f2e2943a583cb7af7150140ec66197bbe046b671fe020324b0f877190eb  ./en/pos/combined_charlm.pt
+edde4c195f91ba45aab3f3a6254202011f284559da8a5ead5e62ce522f819c5e  ./en/pretrain/conll17.pt
+6280da0f82125c267e22f5fb912c4e090cb02804232d17a2df9a174df7c8fef1  ./en/tokenize/combined.pt
+3ae24cade5cdca7d68193196a942a177af81fbc5d3b5ebb4550ff7b89023b09c  ./fr/backward_charlm/newswiki.pt
+b1c3208b96c0aabb84d5ddc2e62ed6105e5a654d3a0aa30341c9230db5f7fb24  ./fr/depparse/combined_charlm.pt
+a6874f7670f84c8bd9e57d5dcbafdfe7d7cbae2457c79975040709f1d69ca119  ./fr/forward_charlm/newswiki.pt
+2a6a41b23076e69b8982f9023339330ccd5d539f2efdc873a6bc99c94d210cfc  ./fr/lemma/combined_nocharlm.pt
+b371696d3b9f5d6a33cf9984b0109cefa6eb62eeea0eb9a31611fc77e12cd0b3  ./fr/mwt/combined.pt
+0014814e01a39dc5fb4986a4db3d7e064ce075e2d3c5b44f58ea9985ce4b89a8  ./fr/pos/combined_charlm.pt
+c8c456c1a48fba32d4ab827ae7d3fec40457f58ead7e1977b6267afc37474a3c  ./fr/pretrain/conll17.pt
+a176ca2901b2d541826d17fd436258c326fd2c640ef7d2df7eaf639e5d4aa34b  ./fr/tokenize/combined.pt
+3efb2833a67c0184fac2ea9986c04f9585bfb89fb943a4ab1a6bcbed641d6be0  ./resources.json

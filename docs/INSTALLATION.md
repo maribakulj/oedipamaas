@@ -83,7 +83,11 @@ La CI (`.github/workflows/tests.yml`) n'a pas les ressources intégrales : elles
 volumineuses. Elle a deux jobs.
 
 - `tests` : `python -m pytest -q` avec `OEDIPAMAAS_K_SAUTER=1`. Les tests qui demandent les ressources intégrales sont sautés, la
-  tranche verticale de K (`test_k_verticale`) explicitement. **Ce job ne qualifie rien.**
+  tranche verticale de K (`test_k_verticale`) explicitement. **Ce job ne qualifie rien.** Il clone l'historique complet
+  (`fetch-depth: 0`) : des tests prennent leur référence dans un commit passé. Chaque groupe ou test plunit dont
+  la condition est fausse, et chaque saut écrit (« SAUTÉ », « saute : »...), est un avertissement `SautPlunit` dans le compte rendu de
+  pytest (`tests/plunit_sauts.pl`) ; un contrôle omis dans le corps d'un test réussi avec une autre formulation, ou sans rien écrire,
+  n'est pas signalé. Une condition qui lève une erreur ou appelle un prédicat inexistant fait échouer le test.
 - `chaine-complete-sur-extraits` : la chaîne complète sur de petits extraits **redistribuables** (`tests/donnees_ci/`, moins de 2 Mo ;
   la licence de chacun est dans son dossier et dans `tests/donnees_ci/LICENCES.md`) : base compilée
   (`outils/ci/construire_base_ci.sh`), K (`swipl oedipamaas/k/construire.pl --config oedipamaas/k/configs/ci.pl --sortie DOSSIER`,
@@ -92,7 +96,7 @@ volumineuses. Elle a deux jobs.
   des codes. Un prérequis absent y est un échec (`OEDIPAMAAS_CI_CHAINE=1`), jamais un saut. Le jeu étant un extrait, le K de la CI déclare
   `perimetre_restreint` (un lexique partiel pour le français et l'anglais) et porte `usage(tests)` (la commande ne l'accepte qu'avec
   `--k-essai`) ; les trois maillons dérivés du code de la base de la CI (`libelles_lus`, `definitions_index`, `requetes_index`) sont produits
-  par `outils/base/reconstruire_chaine.pl --tout --udpipe`, puis contrôlés (`--controle`), et le lot est refusé (`index_perime`) si l'un manque
+  par `outils/base/reconstruire_chaine.pl --tout --udpipe --base-ci`, puis contrôlés (`--controle`), et le lot est refusé (`index_perime`) si l'un manque
   de son empreinte de code.
 
 Le lecteur : les modèles d'UDPipe (CC BY-NC-SA 4.0) ne se redistribuent pas. Le job compile UDPipe depuis son commit épinglé
@@ -333,7 +337,7 @@ entrées.
 
 | maillon | programme | entrées (fichiers de la base lus) |
 |---|---|---|
-| `libelles_lus.pl` : les libellés d'Iconclass analysés (parties, analyse syntaxique, type) | `outils/definitions/lire_libelles.pl` | `iconclass.qlf`, `wordnet.qlf` ; Stanza (D18), ou UDPipe 1 avec `OEDIPAMAAS_LIBELLES_UDPIPE=1` |
+| `libelles_lus.pl` : les libellés d'Iconclass analysés (parties, analyse syntaxique, type) | `outils/definitions/lire_libelles.pl` | `iconclass.qlf`, `wordnet.qlf` ; Stanza (D18 bis), ou, pour la CI et les essais, UDPipe 1 avec `OEDIPAMAAS_LIBELLES_UDPIPE=1` et `OEDIPAMAAS_LIBELLES_BASE_CI=1` |
 | `definitions_index.pl` : les définitions, statuts et sens de chaque notation | `outils/definitions/compiler_definitions.pl` | `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
 | `requetes_index.pl` : une requête compilée par notation et par langue (81 394 faits) | `outils/requetes/compiler_tout.pl` | `definitions_index.pl`, `libelles_lus.pl`, `ressources.qlf`, `iconclass.qlf`, `wordnet.qlf` |
 
@@ -351,7 +355,8 @@ swipl outils/base/reconstruire_chaine.pl $B             # à partir du premier m
 swipl outils/base/reconstruire_chaine.pl $B --tout      # les trois maillons
 swipl outils/base/reconstruire_chaine.pl $B --depuis=requetes_index      # ou definitions_index, libelles_lus
 swipl outils/base/reconstruire_chaine.pl $B --controle  # ne reconstruit rien : dit les maillons périmés (code de sortie 1 s'il y en a)
-swipl outils/base/reconstruire_chaine.pl $B --udpipe    # libellés lus par UDPipe 1 (la CI : OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES)
+swipl outils/base/reconstruire_chaine.pl $B --udpipe --base-ci    # libellés lus par UDPipe 1 : la CI et les essais, jamais une base de référence
+swipl outils/base/reconstruire_chaine.pl $B --stanza-hors-d18bis    # expérience : Stanza autre que 1.10.1, jamais une base de référence
 swipl outils/base/reconstruire_chaine.pl $B --sans-registre    # requetes_index sans C14 (la CI) ; sans cette option, $B/defauts_ressource.pl est exigé
 swipl outils/requetes/defauts_ressource.pl REGISTRE.jsonl $B     # produit $B/defauts_ressource.pl (C14 ; registre des défauts de la ressource)
 ```
@@ -366,9 +371,17 @@ il pointe n'est jamais écrit), lance son programme (une étape qui échoue arr�
 fait la commande. Durées (4 cœurs) : `requetes_index` 1 à 2 minutes, `definitions_index` quelques minutes, `libelles_lus` des heures avec
 Stanza (139 000 libellés ; mesuré : plus de 3 minutes par lot de 500 sur une machine chargée). Pour pouvoir refaire `libelles_lus` après
 un changement du seul code de prétraitement ou de typologie (`libelles_iconclass.pl`), sans changer d'analyseur,
-`OEDIPAMAAS_LIBELLES_ANALYSES=ANCIEN/libelles_lus.pl` réemploie les analyses de l'ancien fichier pour tout texte déjà analysé (même langue,
-même texte prétraité) et n'analyse que les textes nouveaux : 25 secondes, aucun texte nouveau, lors de la mesure du 07/12 (l'analyseur
-doit être le même : l'outil ne le vérifie pas ; le paramètre est enregistré dans l'empreinte). Pour garder une ancienne chaîne (une
+`OEDIPAMAAS_LIBELLES_ANALYSES=ANCIEN/libelles_lus.pl` (ou `--analyses=`) réemploie les analyses de l'ancien fichier pour tout texte déjà analysé (même langue,
+même texte prétraité) et n'analyse que les textes nouveaux : 25 secondes, aucun texte nouveau, lors de la mesure du 07/12.
+
+**L'analyseur des libellés.** Il est inscrit dans `libelles_lus.pl` (`analyseur_des_libelles/1`), dans `manifeste-libelles.json` et, par son
+nom, dans `libelles_lus.code.empreinte` : `udpipe1`, ou Stanza avec sa version et l'empreinte de chaque fichier de modèles chargé. Des
+analyses ne sont réemployées que si l'analyseur de l'ancien fichier est établi et égal à celui qui lirait les textes nouveaux ; un fichier
+Stanza antérieur, qui n'inscrit ni version ni modèles, est refusé (il faut relire sans réemploi). Stanza et ses modèles s'installent par
+l'extra `lecture` de `pyproject.toml` et `stanza.download` (dossier : `OEDIPAMAAS_STANZA`, à défaut `/home/user/donnees/stanza`) ; absents,
+la reconstruction échoue avant de rien supprimer, sans repli vers UDPipe. Une version de Stanza autre que 1.10.1 (D18 bis) est refusée
+de même ; `--stanza-hors-d18bis` (`lire_libelles.pl` : `OEDIPAMAAS_LIBELLES_STANZA_HORS_D18BIS=1`) l'admet pour une expérience, inscrite
+dans `manifeste-libelles.json` (`stanza_hors_d18bis`) : ce n'est pas une base de référence. Pour garder une ancienne chaîne (une
 référence), ne pas écraser le dossier : construire un dossier de liens vers les fichiers de la base, avec ses propres maillons.
 
 **L'empreinte.** Chaque programme écrit, avec son produit, `PRODUIT.code.empreinte` : le sha256 du produit, de chaque fichier source

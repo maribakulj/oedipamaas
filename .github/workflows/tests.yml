@@ -43,7 +43,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       # Les actions sont épinglées par SHA de commit (le tag est en commentaire) : un tag peut être déplacé, un commit non.
+      # Historique complet : des tests prennent leur référence dans un commit passé (git show, git archive : bdfba75 pour F-27, e53ed50,
+      # 6c9eadb, 64837c01…). Avec un clone d'un seul commit (le défaut), ils se sautaient et le job restait vert.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          fetch-depth: 0
       - name: "Environnement de référence (Python, SWI-Prolog, pip : versions fixées et contrôlées)"
         uses: ./.github/actions/environnement-ci
         with:
@@ -149,13 +153,17 @@ jobs:
     name: compat-swipl (${{ matrix.canal }})
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # 90 et non 60 : la suite prenait déjà 33 à 54 min sur les PR du 27/12, et la PR 161 ajoute environ 5 min de tests de la chaîne
+    # (autochargement sous délai, garde du lot parallèle) ; un coureur lent dépassait 60 min sans aucun échec (aucun test retiré)
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         canal: [stable, devel]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with:
+          fetch-depth: 0      # même raison que dans le job `tests`
       - name: Environnement de compatibilité (SWI-Prolog du PPA ${{ matrix.canal }}, Python et pip épinglés)
         uses: ./.github/actions/environnement-ci
         with:

@@ -869,3 +869,139 @@ n'est plus comptée comme un passage dû à C14 (40 passages au lieu de 41 ; 39 
 le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests/plunit/test_defauts_ressource.pl` le
 vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
 raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
+
+## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.6 du 31/12)
+
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+
+### 13.1 Règle
+
+Chaque mot de la lecture de la partie 1 est d'une seule catégorie : **dispensé**, **représenté** par la suffisante finale, ou dans le **reste**.
+Un reste non vide donne la raison `complement_non_represente(Mots)`, où `Mots` est la liste des formes du texte, dans l'ordre. Une ligne `compilee` devient
+`partielle` ; une ligne déjà `partielle` reçoit la raison à la fin, pour information ; les autres lignes (`non_prise_en_charge`, `invalide`) ne changent
+pas. Le détecteur ne change ni suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et
+`compiler_avec_voisins/3`.
+
+La raison FCR ne retire aucune raison. Elle ne retire une note `recuperee(_)` que lorsqu'elle retire le statut `compilee` (lot 1 : la note n'est portée
+que par une ligne `compilee`) ; un tel retrait se liste à chaque mesure.
+
+Le bilan ne dépend pas des autres raisons de la ligne. Un mot du reste qu'une autre raison nomme aussi (`non_couvert`, `metalangage`) est dans `Mots`
+comme les autres ; un mot dispensé ou représenté n'y est pas, même si une autre raison le nomme.
+
+`definitions_index` reçoit la raison selon son propre bilan, à la compilation de la définition (`fidelite:corriger_statut_de_definition/7`) : définition
+`compilee` (qui devient `partielle`) ou déjà `partielle`, quand la requête de `compiler/3` est `compilee` et que le détecteur retient des mots sur sa
+suffisante. Quand `compiler/3` ne rend pas la requête `compilee`, la définition n'est pas examinée (§ 13.2). Les corrections d'ensemble (C14, lots 2 et 3,
+voisinage) ne sont pas connues à cette étape : une définition peut recevoir la raison alors que sa ligne de requête, rendue partielle par l'une d'elles,
+porte un autre reste.
+
+Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
+
+| Dispense | Critère |
+|---|---|
+| ponctuation | PUNCT ou relation `punct` |
+| article | DET avec `PronType=Art`, **en fonction `det` seulement** ; jamais avec `Poss=Yes`. « au » en `case` suit la règle de `case` |
+| coordination, auxiliaire, copule, explétif | relations `cc`, `aux`, `cop`, `expl` |
+| subordonnant d'une complétive | `mark` sous `ccomp`, `csubj` ou `xcomp`, ou sous un conjoint d'un tel prédicat (la fonction se lit par `conj`) |
+| relatif | PRON ou DET avec `PronType=Rel` |
+| contexte avant « : » | type `classe` seulement |
+| exemple | en position : un segment que le compilateur écarte (`definitions:segment_exemple/1`) **et** dont la marque est suivie de sa ponctuation (« e.g. », « eg. », « ex. », « p. ex. », « exemple : », « example : ») ; « ex » sans point (« ex-voto ») n'introduit rien |
+| métalangage | en tête de ce qui est lu (D4) |
+| fréquence (D1) | `advmod` déclaré par `necessaire_separee:frequence/2` |
+
+Tout autre mot non représenté est nommé, sans égard à sa forme : possessifs, « à » + infinitif, mots étrangers, titre cité, « all », réfléchi hors `expl`,
+« etc. » final, numéro d'une référence coupée. Une négation (`Polarity=Neg`) n'est d'aucune classe dispensée.
+
+Un mot est représenté s'il porte la variable d'une entité ou d'un événement, ou si un atome **de son occurrence** le porte (la couverture de C2), y compris
+dans une référence coupée. Le nom d'une relation ou d'un rôle ne porte aucun mot.
+
+**L'occurrence.** Un atome vient de l'occurrence d'un mot quand une de ses variables est dans la phrase du mot et que ce mot est l'occurrence de l'un de ses
+termes (type, nom, propriété, événement) :
+
+- **terme composé** (plusieurs morceaux, « two-wheeled », « coup de pied », un nom en plusieurs mots ; ou deux mots voisins écrits soudés) que la phrase
+  épelle par une suite de mots (formes, lemmes ou singuliers ; la ponctuation et les déterminants intercalés sont passés) : il ne couvre que les mots de
+  cette suite, jamais un mot libre de même forme ailleurs ;
+- **terme simple**, ou composé que la phrase n'épelle pas : parmi les occurrences du même mot (même forme ou même lemme, apostrophes et guillemets ôtés,
+  un mot à trait d'union restant entier ; non dispensées par leur position), ce mot est le premier : par la distance dans l'arbre à la variable, puis un
+  descendant du mot de la variable avant un autre, puis l'ordre du texte. Pour `propriete(x, p)`, le mot de `x` passe après les autres.
+
+Un atome sans position dans la partie 1 (le nom hérité d'un ancêtre `nom(v(personne), …)`, un aspect `a1_…`) ne vient d'aucune occurrence ; `genre(W)`,
+sans variable, vaut pour la première occurrence. Chaque occurrence est jugée seule : un titre cité ou une unité étrangère répétés sont nommés en entier
+quand aucun atome ne vient d'eux, mots déjà `non_couvert` compris.
+
+Une **adposition** n'est représentée que par une relation ou par un composé :
+
+- en `case` seulement, par la relation qu'elle introduit : une relation de même préposition vers la variable de son complément (un génitif porté par
+  `relation(_, '\'', _)` en est une), un rôle de ce complément, ou une identité. Un « de » `det` ou un « à » `advmod` n'est pas couvert par le rôle de
+  son gouverneur ;
+- par un terme de l'occurrence du complément qui porte à la fois l'adposition et son complément ; quand la phrase épelle ce terme, les deux mots sont
+  dans la même suite (le « d' » de « d'un coup de pied » n'est pas le « de » de `coup de pied`).
+
+Un **`mark`** non dispensé dont le prédicat est sous `advcl` ou `acl` (un conjoint prend la fonction du premier), et toute locution en `mark` non
+dispensée, ne sont représentés que si un atome relie le prédicat subordonné à son gouverneur : une relation ou un rôle entre leurs deux variables, ou une
+`propriete` du gouverneur qui porte le mot du prédicat (« corne à boire »). Jamais par une identité, un rôle sans ce lien, un composé ou un nom.
+Un `mark` rattaché à un autre mot (`nmod`, `obj`, `obl`…) est représenté par le même lien entre ce mot et son gouverneur, ou, comme tout mot, par son
+propre atome.
+
+Une **unité** (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête : elle est représentée si sa tête l'est, et tous ses mots sont nommés si elle est
+dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `case` ou `mark`) n'est représentée que par la relation qu'elle introduit
+(`case`) ou par le lien (`mark`).
+
+### 13.2 Limites
+
+- La partie 1 seulement : les parties de gabarit, de « ~ » et les parties de rang supérieur à 1 ne sont pas dans le bilan.
+- Hors champ : `gabarit` (D2) ; `individu` et `recit` (biographie facultative, `FONDEMENTS.md`, § 3).
+- **Définitions non examinées (D5)** : une définition `compilee` dont la requête de `compiler/3` n'est pas `compilee` n'est pas examinée : 49 718
+  sous Stanza et 47 950 sous UDPipe (détail au § 13.3). `projection.pl` les lit. Un bilan propre à la définition, sur les termes de `def/5`, est un travail à
+  reprendre : c'est une décision de conception (la notion de « représenté » n'y est pas définie).
+- **Mot représenté par sa seule variable** : la variable d'une entité ou d'un événement suffit, même quand aucun atome ne porte la forme ni le lemme du
+  mot (mots étrangers d'un nom ; « St. » lu par UDPipe, que l'atome `st` porte sans son point ; un « l' » pris pour un nom propre). Ces mots sont comptés
+  représentés.
+- L'occurrence d'un atome se déduit des positions de ses variables, de l'arbre et du texte : le compilateur n'écrit pas la provenance de ses atomes. Un
+  atome d'un composé formé à travers un trait d'union (« snake-bites » : `snakebite`) ne couvre pas ses parties (la couverture de C2 ne le fait pas).
+- **Composé non épelé** : un terme composé dont la phrase ne porte pas la suite (composé discontinu, « young or adult man » : `young man` ; « card and
+  dice games » : `card game` ; « du » non découpé) couvre par ses morceaux, au premier rang : il peut alors couvrir un mot libre de même forme. Sous le
+  code de la v0.6, 37 mots (Stanza) et 39 (UDPipe) des lignes de l'index avec registre ne sont représentés que par cette voie ; les retirer nommerait
+  des composés discontinus légitimes.
+- **Deux occurrences, un atome** (49L17 « lettre initiale, initiales » ; 11F4411) : la seconde occurrence est nommée (retrait sûr).
+- **Le lien couvre le `mark`, pas le sens du mot** : un mot plein pris pour un `mark` est couvert dès qu'une relation relie les deux bouts. Exemple
+  (UDPipe) : 96B547 fr, « le Rameau d'or' à l'entrée » ; « or' », lu comme un `mark`, est tenu pour représenté par la relation entre « Rameau » et
+  « entrée », alors que l'or n'est dans aucun atome. La définition reste `compilee`, comme sur `main`.
+- Le langage des requêtes n'a pas de lien entre deux événements : le `mark` d'une circonstancielle rattachée à un verbe est donc presque toujours
+  nommé.
+- Le lien d'un `mark` se lit sur l'arbre : une relation ou un rôle entre la tête du `mark` et sa tête syntaxique le couvre, même quand l'analyse est
+  fautive (relative prise pour une circonstancielle, complément nominal pris pour un prédicat) et que l'atome vient d'une autre construction.
+  Exemple : 11H(LAMBERT)68 fr (UDPipe), « alors qu'il est généralement à genoux » est couvert par la relation `à` entre « Lambert » et « genoux ».
+- Le partitif « de la » que l'analyseur rattache en `det` a pour tête « de », ADP sans `PronType` : l'unité est nommée, bien que « la » porte
+  `PronType=Art`.
+- La dispense d'un segment d'exemple vaut par phrase de la lecture : quand l'analyseur coupe après « p.ex. », les mots de l'exemple sont nommés.
+- `definitions:segment_exemple/1`, que le compilateur et C2 emploient, prend encore « ex » ou « example » sans ponctuation pour une marque d'exemple : le
+  corriger changerait des suffisantes, hors de FCR. Il ne reconnaît pas « e.g » suivi d'un point séparé, ni « p.ex » d'un seul jeton (découpages
+  d'UDPipe) : ces marques et leurs exemples restent nommés.
+
+### 13.3 Mesures (v0.6, index entiers ; « avant » = `main` b7818347 sans FCR)
+
+Bases : `base_ref_3012s` (Stanza), `base_ref_2712b` (UDPipe). Comparaison ligne à ligne : aucun écart à I1 (seul `compilee` → `partielle` ; type,
+formules, famille et autres raisons inchangés), aucune note `recuperee` retirée, aucun détecteur en échec.
+
+Lignes `compilee`, avant → après :
+
+| | Stanza | UDPipe |
+|---|---|---|
+| requêtes, avec registre | 10 699 → 10 555 (−144) | 9 825 → 9 703 (−122) |
+| requêtes, sans registre | 10 776 → 10 632 (−144) | 9 901 → 9 779 (−122) |
+| définitions | 63 460 → 63 058 (−402) | 60 714 → 60 323 (−391) |
+
+Lignes déjà `partielle` qui reçoivent la raison : requêtes 14 046 (Stanza) et 16 813 (UDPipe), avec ou sans registre ; définitions 29 et 21.
+
+Définitions `compilee` avant FCR, par examen (D5) :
+
+| | Stanza | UDPipe |
+|---|---|---|
+| examinées | 10 459 | 9 658 |
+| hors champ (biographie, D2) | 1 838 + 1 445 | 1 831 + 1 275 |
+| non examinées, requête `partielle` | 37 982 | 36 298 |
+| non examinées, requête `non_prise_en_charge` | 11 432 | 11 067 |
+| non examinées, requête `invalide` | 304 | 585 |
+
+Précision sur les verdicts manuels du diagnostic (un seul juge, non revus), R/(R+N) parmi les lignes perdues : 48/52 (Stanza), 37/39 (UDPipe), comme en
+v0.3. Les lignes perdues sans verdict n'ont pas été jugées.

@@ -316,6 +316,42 @@ lexical ; 24 codes compilés de `descriptions_ci` ne changent que de raison. Auc
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_etape0.json`).
 
+**Provenance, dixième étape : FCR** (un mot du libellé non représenté interdit `compilee` : `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 13 ;
+spécification `SPEC_COMPLEMENT_NON_REPRESENTE.md` v0.6 ; les références de la v0.2 et de la v0.3 sont remplacées, celles de la v0.4 sont reproduites à l'identique). La sortie change légitimement : la raison `complement_non_represente(Mots)` s'ajoute à la fin des raisons de l'index (une ligne
+`compilee` devient `partielle`, une ligne déjà `partielle` la reçoit pour information) et l'empreinte de l'index dans `versions.base`. Même procédure : classes
+écrites et gelées AVANT toute production (`provenance_lot_fcr/CLASSES_LOT_FCR.md`, sha256 `14cb2a4b…`) ; l'arbre « après » de la neuvième étape
+(`6dd1c4fb…`, `arbre_apres_lot_etape0.json`), **augmenté du seul diff du lot** (`provenance_lot_fcr/lot_fcr.diff` : `git diff a6267f35 75804d5f`, restreint à
+cinq fichiers moteur, ni docs ni tests), appliqué en trois voies. Chaque écart entre la résolution et le diff du lot est listé ligne à ligne
+(`provenance_lot_fcr/controle_hunks.txt`) :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/bilan_mots.pl` (nouveau) | diff du lot, sans conflit ; identique, octet pour octet, à celui de la branche |
+| `oedipamaas/socle/fidelite.pl` | conflits de contexte résolus : l'export `parenthese_gabarit_non_lue/4` (C24, absent ici) n'est pas repris |
+| `oedipamaas/socle/requetes_iconclass.pl` | conflit de contexte résolu : `corriger_complements(Cs3, Cs)` après le lot 3 ; `renforcement:controler_compilations/1` (F-28, absent ici) n'est pas repris |
+| `outils/requetes/compiler_tout.pl` | conflits de contexte résolus : ni le relevé C14 ni la part renforcée de F-28 L2 (`renforcement:part_compilee/2`, absent ici) ne sont repris |
+| `outils/definitions/compiler_definitions.pl` | s'applique sans conflit ; la part renforcée de F-28 L2 (module `renforcement` absent ici) est retirée à la main |
+
+Contrôles : (1) **périmètre** : seuls ces cinq fichiers changent ; (2) **prédicats indéfinis** : la même liste dans les deux arbres (56 entrées, parcours du code
+des modules de `socle/` chargés) ; (3) base de la CI construite dans une extraction de chacun des deux arbres ; les `libelles_lus.pl` sont identiques
+(commentaires à part) ; (4) l'arbre AVANT, avec sa base, reproduit les sept références de la neuvième étape **octet pour octet** ; (5) écarts dans les classes :
+0 feuille hors classe.
+
+Écarts : l'index passe de `7abde957…` à `89e7cbf3…`. **326 lignes** de `requetes_index.pl` changent, par la seule raison ajoutée : **10** passent de `compilee`
+à `partielle` (`25H232` en, `31A2523` en, `42B` en et fr, `45C17` en, `46A163` fr, `48B2` fr, `48C812` en et fr, `71S22` fr) et **316**, déjà `partielle`, la reçoivent ;
+18 définitions de `definitions_index.pl` passent de `compilee` à `partielle`, aucune définition déjà partielle ne la reçoit. Chaque ligne, avec ses mots, leur
+catégorie dans le bilan et leur fonction dans l'arbre, est dans `provenance_lot_fcr/lignes_et_causes.tsv`. Dans les sorties : `versions.base` (17 lignes et
+2 manifestes) ; **deux codes** passent de `compilee` à `partielle` (`31A2523`, document en-05, `[against,each,other]` ; `48C812`, document fr-05,
+`[derrière]`), avec la raison de non-établissement `compilation_partielle` ; 155 occurrences de codes déjà partiels reçoivent la raison dans
+`compilation.raisons` et dans sa recopie (139 dans `descriptions_ci`, 12 dans `avec_fautes`, 4 en mode texte). Par rapport aux références de la v0.3,
+aucun code des sorties ne change (seule l'empreinte de l'index) ; dans l'index, 7 lignes de requêtes et 1 définition changent. Par rapport aux références de la v0.4, rien ne change : index (`89e7cbf3…`), définitions et les sept fichiers sont identiques octet pour octet (la v0.6 ne concerne aucune ligne de ces extraits). Aucun statut de code, preuve, hypothèse,
+nécessaire, usage, compteur ou récapitulatif ne change.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_fcr.json` ; arbre résultant `de1891f85dcd08da8335397f74bb76c9e65ff499`. Les cinq fichiers
+résolus sont dans `provenance_lot_fcr/`. La description a été rejouée depuis un clone neuf : sept références identiques octet pour octet.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr.json`).
+
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
 (l'empreinte SHA-256 des sources du noyau, dont `oedipamaas.pl` : elle change avec tout changement de ce fichier). Tout le reste (codes,

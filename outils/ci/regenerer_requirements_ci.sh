@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Régénère outils/ci/requirements-ci-build.txt et outils/ci/requirements-ci.txt (versions exactes + empreintes SHA-256) à partir de
-# outils/ci/requirements-ci-build.in et outils/ci/requirements-ci.in.
+# Régénère outils/ci/requirements-ci-build.txt, outils/ci/requirements-ci.txt et outils/ci/requirements-nuit.txt (versions exactes +
+# empreintes SHA-256) à partir des fichiers .in du même nom.
 #
-#   outils/ci/regenerer_requirements_ci.sh            # écrit les deux fichiers .txt
+#   outils/ci/regenerer_requirements_ci.sh            # écrit les fichiers .txt
 #   outils/ci/regenerer_requirements_ci.sh --verifier # n'écrit rien : échoue si un fichier diffère de ce qui serait écrit
 #
 # Les empreintes viennent de l'API JSON de PyPI (https://pypi.org/pypi/PAQUET/VERSION/json, champ digests.sha256). On garde
 # celles de ce que la CI peut installer : la distribution source (sdist), les roues « py3-none-any » et, pour les paquets
-# compilés, les roues cp313 manylinux x86_64. Une plateforme qui n'est pas celle-là n'a donc pas de candidat : pip échoue
+# compilés, les roues cp313 ou abi3 manylinux x86_64. Une plateforme qui n'est pas celle-là n'a donc pas de candidat : pip échoue
 # (--require-hashes), il ne se rabat sur rien.
 # Demande : bash, curl, jq. Aucun paquet n'est installé ni téléchargé : seules les métadonnées sont lues.
 set -euo pipefail
@@ -35,7 +35,8 @@ generer() {
         | select(.yanked | not)
         | select( .packagetype == "sdist"
                   or (.filename | test("-py[23]?-none-any\\.whl$"))
-                  or (.filename | test("-cp313-cp313-manylinux[^ ]*x86_64[^ ]*\\.whl$")) )
+                  or (.filename | test("-cp313-cp313-manylinux[^ ]*x86_64[^ ]*\\.whl$"))
+                  or (.filename | test("-cp3[0-9]+-abi3-manylinux[^ ]*x86_64[^ ]*\\.whl$")) )
         | "\(.digests.sha256) \(.filename)"' | sort -k2)"
       [ -n "$hachages" ] || { echo "$nom==$version : aucun fichier utilisable par la CI" >&2; exit 1; }
       n=$(echo "$hachages" | wc -l)
@@ -60,6 +61,7 @@ generer() {
 
 generer "$ICI/requirements-ci-build.in" "$ICI/requirements-ci-build.txt"
 generer "$ICI/requirements-ci.in" "$ICI/requirements-ci.txt"
+generer "$ICI/requirements-nuit.in" "$ICI/requirements-nuit.txt"
 if [ "$verifier" = 1 ]; then
-  [ "$ecart" = 0 ] && echo "requirements-ci-build.txt et requirements-ci.txt sont à jour." || { echo "ÉCART : régénérer (sans --verifier)" >&2; exit 1; }
+  [ "$ecart" = 0 ] && echo "requirements-ci-build.txt, requirements-ci.txt et requirements-nuit.txt sont à jour." || { echo "ÉCART : régénérer (sans --verifier)" >&2; exit 1; }
 fi

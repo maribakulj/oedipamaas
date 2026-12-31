@@ -151,6 +151,8 @@ n'est pas une preuve de figuration.
   (lot D-r, point 4).
 - A2. Le chemin historique est inchangé à l'octet près (hors `protocole`, et hors `versions.regles` et
   `historique.versions.regles`, l'empreinte du code, qui change avec toute modification des sources : précision du 19/12).
+  **Amendé le 30/12 (A2-D0b, `DECISIONS.md`)** : sont aussi admis les seuls champs d'une liste fermée tirée du protocole en
+  vigueur (`tests/plunit/donnees_d0b/champs_documentes.pl`), à leur valeur documentée ; tout autre champ ajouté fait échouer le test.
 - A3. Genre `notice`, `cartel`, `savant` (et `inconnu` strict) : un texte sans aucun rattachement à l'image (« Le
   Sacrifice d'Isaac. », « Abraham sacrifie son fils Isaac. », « Saint Jérôme, vers 1603. ») ne donne **aucun code ≥
   `conditionnel`** ; un texte rattaché (« On y voit un ange qui retient le bras d'Abraham. », « The painting shows a

@@ -302,15 +302,15 @@ parametre_perime(Produit, Ps, coordination_classes(Attendu)) :-
     ( coordination_demandee -> Attendu = true ; Attendu = false ),
     ( memberchk(coordination_classes, Ps) -> Trouve = true ; Trouve = false ),
     Trouve \== Attendu, !.
-% le drapeau posé par coordination_classes.pl (absent si ce module n'est pas chargé). Lu ici sans dépendre de ce module : le noyau charge
-% empreinte_code.pl (preference.pl) et ne doit charger ni le registre de renforcement ni l'analyse corrigée (docs/NOYAU.md, indépendance).
-coordination_demandee :- current_prolog_flag(oedipamaas_coordination_classes, true).
-
 % compiler_tout.pl n'écrit paliers(Ps) que si le palier n'est pas le défaut [p1] : un paramètre absent vaut [p1].
 parametre_perime(requetes_index, Ps, paliers(Attendus)) :- !,
     paliers_de_l_environnement_ou_drapeau(Attendus),
     (   memberchk(paliers(Trouves), Ps) -> true ; Trouves = [p1] ),
     Trouves \== Attendus.
+
+% le drapeau posé par coordination_classes.pl (absent si ce module n'est pas chargé). Lu ici sans dépendre de ce module : le noyau charge
+% empreinte_code.pl (preference.pl) et ne doit charger ni le registre de renforcement ni l'analyse corrigée (docs/NOYAU.md, indépendance).
+coordination_demandee :- current_prolog_flag(oedipamaas_coordination_classes, true).
 
 paliers_de_l_environnement_ou_drapeau(Ps) :-
     (   current_prolog_flag(necessaire_paliers, Ps0) -> Ps = Ps0 ; paliers_de_l_environnement(Ps) ).
