@@ -1,12 +1,13 @@
-% La garde mécanique sur les familles à branche, écrite d'après docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md § 16.2 (et la limite
-% ouverte du § 16.1 qui la motive), sans lire l'implémentation. La règle :
+% La garde mécanique sur les familles à branche, écrite d'après docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md § 16.2 (que le § 17.4
+% maintient), sans lire l'implémentation. La règle :
 %   - controler_entree/1 refuse toute entrée famille_justifiee(Sig, LQ) dont la chaîne Sig contient la sous-chaîne « relationnelle( » ;
 %   - l'erreur est domain_error(famille_sans_branche, E), E l'entrée entière ;
 %   - elle est levée après le contrôle de forme et avant celui de signature_valide/1 ;
 %   - elle n'est jamais ignorée : la politique entière est refusée, et rien ne se certifie par elle ;
 %   - une politique sans entrée à branche se comporte exactement comme avant.
 % Sans base. Graine des générateurs : 2712, et une graine variable, reproductible par OEDIPAMAAS_GRAINE_GARDE.
-% La garde se lève par décision (§ 16.2), avec le choix (a) ou (b) du § 16.1 : ce fichier se revoit alors.
+% Le § 17.3 a tranché le choix (a) ; la garde reste (§ 17.4) et se lèvera quand les signatures porteront la distinction des entités :
+% ce fichier se revoit alors.
 :- encoding(utf8).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -48,7 +49,7 @@ sig_valide(scene, et([type(v(q), a), nom(v(p), [b, c]), relation(v(p), of, v(q))
            "signature(scene,et([nom(v1,w1),type(v2,w2),relation(v1,of,v2)]))").
 
 % signature à branche canonique, reprise de test_signature_politique_impl.pl (test forme_ecrite)
-sig_branche("signature(individu,ou([nom(v1,w1),relationnelle(v1,r(pluriel,w2,w3,w1),v2,[type(v1,w2),ou([relation(v1,'\\'s',v2),relation(v1,of,v2)]),nom(v2,w4)])]))").
+sig_branche("signature(individu,ou([nom(v1,w1),relationnelle(v1,r(pluriel,w2,[w2],w1),v2,[type(v1,w2),ou([relation(v1,'\\'s',v2),relation(v1,of,v2)]),nom(v2,w3)])]))").
 requete_branche(requete(n, ou([nom(v(p), ['SONS OF NOAH']),
                                relationnelle(v(p), r(pluriel, son, [son], ['SONS OF NOAH']), v(dr_x1),
                                              [type(v(p), son),
