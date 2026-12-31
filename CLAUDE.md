@@ -44,7 +44,8 @@ vérifiables. Pas de LLM à l'exécution. Tout le travail (docs, commits, PR) es
   désactive aucun test. On garde les mesures défavorables et anciennes. Pas de repli silencieux.
 - **Modèles statistiques et neuronaux** (NEU-31 du registre) : admis en expérimentation contrôlée. Ils proposent des
   interprétations, identifiées comme telles ; le noyau Prolog en établit les conséquences. Leurs prédictions ne sont ni
-  des preuves ni des connaissances certaines. Pas d'API générative distante ; toujours pas de LLM à l'exécution.
+  des preuves ni des connaissances certaines. Le moteur ne dépend
+  d'aucune API générative distante ; toujours pas de LLM à l'exécution.
 - **Les décisions de la propriétaire ne sont prises par aucun agent.** On les formule, avec leurs options.
 - **Aucune information personnelle de la propriétaire** dans une requête extérieure. Aucun identifiant de modèle dans
   les fichiers du dépôt, hormis le frontmatter des agents et le journal des délégations.

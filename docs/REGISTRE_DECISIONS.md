@@ -1506,7 +1506,7 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
 ### IDE-31. Identité des entités et familles, CE7/CE8 (point 4)
 - « Des variables différentes ne doivent pas nécessairement désigner des individus différents. Inversement, leur coréférence
   ne peut pas être autorisée systématiquement. »
-- La distinction est **représentée explicitement** lorsqu'elle résulte de la cardinalité, de l'incompatibilité sémantique ou
+- La distinction doit être **représentée explicitement** lorsqu'elle résulte de la cardinalité, de l'incompatibilité sémantique ou
   de la construction linguistique. Ses exemples : « un lion et un animal », « un lion et un agneau » et « deux lions » ne
   présentent pas les mêmes contraintes d'identité.
 - À intégrer « dans les signatures et les protocoles de qualification des familles avant toute approbation concernée ».
@@ -1525,7 +1525,7 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
 - **Étudier deux périmètres d'indexation distincts**, le contenu représenté et les caractéristiques de l'œuvre, « avec des
   preuves et des évaluations séparées ». « Les conventions devront être fixées avant les prochaines mesures. »
 - **Expressions déictiques** (« ce personnage ») : « je valide l'expérimentation sous option désactivée avant toute
-  activation générale » (option (c) de `docs/PORTEE_NEGATION_MODALITE.md`).
+  activation générale » (*glose de l'orchestrateur :* c'est l'option (c) de `docs/PORTEE_NEGATION_MODALITE.md`).
 - *Glose de l'orchestrateur :* répond à la question du « type de l'œuvre » (`docs/mesures/FIGURATION_2512.md`) pour les
   mesures à venir. Les mesures déjà faites gardent leur verdict : F2 à F4 et les options de portée restent non
   qualifiées et désactivées (EVA-31 interdit de changer un critère après observation des résultats).
@@ -1543,7 +1543,9 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
 
 ### NEU-31. Méthodes statistiques et neuronales (point 8)
 - « Je souhaite revenir explicitement sur la restriction générale des méthodes statistiques et neuronales. »
-- **Conservé :** « un noyau de raisonnement logique formel, déterministe et vérifiable ».
+- **Conservé :** « un noyau de raisonnement logique formel, déterministe et vérifiable ». « En revanche, je ne vois aucune
+  raison scientifique d'interdire par principe l'emploi de réseaux de neurones ou de méthodes statistiques pour améliorer
+  la construction des représentations sémantiques. »
 - **Autorisé : des expérimentations contrôlées**, notamment sur la désambiguïsation lexicale ; l'attribution des rôles
   sémantiques ; la résolution des coréférences ; la reconnaissance et la désambiguïsation des entités ; l'extraction des
   relations ; la distinction entre contenu représenté et contenu mentionné ; la compréhension et la compilation des libellés
@@ -1651,7 +1653,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | Q-P1, Q-P2, Q-P3 (`docs/CHEMIN_COMPLET_2612.md`, § 5) : publication sous hypothèse et jalons | PUB-31 : C pour le premier pilote, B à étudier ; liens français non attestés étudiés à part ; les codes conditionnels ne comptent pas dans les jalons | 31/12 |
 | Q-C' : clôture locale en français | MUL-31 : lecture de CLO-26 confirmée | 31/12 |
 | CE7/CE8 : identité des variables dans les familles | IDE-31 : distinction explicite quand elle est justifiée, avant toute approbation | 31/12 |
-| type de l'œuvre : contenu ou non | PER-31 : deux périmètres distincts, conventions fixées avant les prochaines mesures | 31/12 |
+| type de l'œuvre : contenu ou non | PER-31 : deux périmètres distincts à étudier, conventions fixées avant les prochaines mesures | 31/12 |
 | ancrage déictique (« ce personnage ») | PER-31 : expérimentation sous option désactivée | 31/12 |
 | un seul membre et le code du groupe (fils de Noé) ; partition de `Tetes` | REL-31 : non, proposition conditionnelle distincte au plus ; option (a), mot à mot | 31/12 |
 | emploi de modèles statistiques ou neuronaux (dont B4 du bilan du 16/12) | NEU-31 : expérimentations contrôlées autorisées ; ils proposent, le noyau établit | 31/12 |
