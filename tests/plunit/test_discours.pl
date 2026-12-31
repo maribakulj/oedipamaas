@@ -1,4 +1,4 @@
-/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.0, option
+/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.1, option
     OEDIPAMAAS_SURETE=discours. Tests écrits d'après la seule spécification, par un autre agent que l'implémenteur.
     Aucune valeur attendue ne vient d'une sortie du moteur. Les phrases sont inventées ; les analyses
     (donnees_portee/arbres_discours.pl) sont celles d'UDPipe, recopiées telles quelles.
@@ -18,9 +18,10 @@
     « elle saisit » sont analysés au présent : ils ne mettent pas à l'épreuve la correction, que « Un moine bénit la
     foule », « Le Christ guérit un malade » et « Le chevalier ensevelit le mort » (analysés au passé) portent.
 
-    NON TESTÉ, parce que la spécification ne tranche pas : « -it » des infinitifs en -ir dont le présent diffère
-    (partit, couvrit, ouvrit) et « vit » (voir) ; les mots étiquetés PROPN dans une fiche technique ; le sens retenu
-    pour la racine « metal » ; le sort d'un complément non ancré d'un objet ancré (D3-c, « fan »).
+    NON TESTÉ, parce que la spécification ne tranche pas : « vit » (voir) ; les mots étiquetés PROPN dans une fiche
+    technique ; le sens retenu pour la racine « metal » (un complément « bronze » : les alliages sont ou non dessous) ;
+    « Cette lettre » (WOLF donne à « lettre » un sens de personne, qui l'exclut de D3-a ; D3-b et D3-d ne disent pas si
+    un démonstratif les vaut) ; le sort d'un complément non ancré d'un objet ancré (D3-c, « fan »).
 
     PRÉREQUIS. Les tests de l'effet demandent OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf : WordNet 3.0 et WOLF) ;
     sans elle ils sont SAUTÉS, avec un message. Le test du chemin du noyau demande en plus OEDIPAMAAS_UDPIPE et
@@ -143,6 +144,10 @@ retire(d1, d1_montrait_fr,   ['montrait']).
 retire(d1, d1_showed_en,     ['showed']).
 retire(d1, d1_neg_fr,        ['roi']).                                 % l'assertion niée, voir negation_intacte
 retire(d1, d1_neg_en,        ['king']).
+retire(d1, d1_neg_avoir_fr,   ['soldat', 'lion']).                     % sujet et objet d'un passé nié, eux non niés
+retire(d1, d1_neg_objet_en,   ['soldier', 'lion']).
+retire(d1, d1_saint_en,       ['George', 'dragon']).                   % l'entité part avec son nom/4
+retire(d1, d1_saint_fr,       ['Georges', 'dragon']).
 
 garde(d1, d1_accomp_fr,      ['accompagnée', 'enfant']).               % exemple de la spécification (passif présent)
 garde(d1, d1_accomp2_fr,     ['femme', 'accompagnée', 'enfant']).
@@ -160,6 +165,9 @@ garde(d1, d1_kills_en,       ['soldier', 'kills', 'lion']).
 garde(d1, d1_haskilled_en,   ['man', 'killed', 'lion']).               % « reprise telle quelle » : present perfect
 garde(d1, d1_crowned_en,     ['man', 'crowned', 'angel']).
 garde(d1, d1_surrounded_en,  ['king', 'surrounded', 'soldiers']).
+garde(d1, d1_partit_fr,      ['roi', 'partit', 'ville']).              % 1.1 : toute forme en -it d'un infinitif en -ir
+garde(d1, d1_ouvrit_fr,      ['roi', 'ouvrit', 'porte']).
+garde(d1, d1_couvrit_fr,     ['soldat', 'couvrit', 'mort']).
 
 ancre(d1, d1_ancre_fr,       ['homme']).
 ancre(d1, d1_ancre_en,       ['man']).
@@ -185,7 +193,6 @@ retire(d2, d2_attr_fr,       ['sculpteur']).
 retire(d2, d2_as_en,         ['printmaker']).                          % as / comme / en tant que
 retire(d2, d2_as2_en,        ['sculptor']).
 retire(d2, d2_comme_fr,      ['photographe']).
-retire(d2, d2_comme2_fr,     ['illustrateur']).
 retire(d2, d2_entantque_fr,  ['peintre']).
 retire(d2, d2_photo_en,      ['sculptor']).                            % nom propre ancré, praticien non
 
@@ -220,16 +227,14 @@ ancre(d2, d2_image_en,       ['artist']).                              % exemple
 ancre(d2, d2_gravure_fr,     ['peintre']).
 ancre(d2, d2_voit_fr,        ['artiste']).
 ancre(d2, d2_shows_en,       ['artist']).
+ancre(d2, d2_comme2_fr,      ['illustrateur']).                       % « est présenté comme » : l'ancre l'emporte (§ 1)
 
 % --- D3, l'objet désigné ---
 % D3-a : démonstratif et sens d'artefact ou d'écrit
 retire(d3a, d3a_cup_en,       ['cup']).                                % exemple : « this cup »
 retire(d3a, d3a_assiette_fr,  ['assiette']).                           % exemple : « cette assiette »
-retire(d3a, d3a_lettre_fr,    ['lettre']).
 retire(d3a, d3a_inscr_en,     ['inscription']).                        % écrit seulement
 retire(d3a, d3a_inscr_fr,     ['inscription']).
-retire(d3a, d3a_dog_en,       ['dog']).                                % « un seul sens dans la classe suffit »
-retire(d3a, d3a_chien_fr,     ['chien']).
 retire(d3a, d3a_neg_en,       ['cup']).
 garde(d3a, d3a_cup_en,        ['lion']).
 garde(d3a, d3a_assiette_fr,   ['lion']).
@@ -239,8 +244,10 @@ garde(d3a, d3a_lion_en,       ['lion', 'tree']).                       % ni arte
 garde(d3a, d3a_lion_fr,       ['lion', 'arbre']).
 garde(d3a, d3a_woman_en,      ['woman', 'book']).
 garde(d3a, d3a_moine_fr,      ['moine', 'route']).
-garde(d3a, d3a_dog_en,        ['tree']).
-garde(d3a, d3a_chien_fr,      ['arbre']).
+garde(d3a, d3a_dog_en,        ['dog', 'tree']).                       % 1.1 : sens d'animal (« this dog »)
+garde(d3a, d3a_chien_fr,      ['chien', 'arbre']).
+garde(d3a, d3a_man_en,        ['man', 'rose']).                        % 1.1 : sens de personne
+garde(d3a, d3a_homme_fr,      ['homme', 'rose']).
 garde(d3a, d3a_portrait_en,   ['portrait', 'lion']).                   % nom de pont
 garde(d3a, d3a_image_fr,      ['image', 'lion']).
 ancre(d3a, d3a_photo_en,      ['cup']).
@@ -255,7 +262,8 @@ retire(d3b, d3b_each_en,       ['statue']).                            % « each
 retire(d3b, d3b_chaque_fr,     ['statue']).
 retire(d3b, d3b_painting_en,   ['painting']).
 retire(d3b, d3b_tableau_fr,    ['tableau']).
-retire(d3b, d3a_neg2_en,       ['sculpture']).
+retire(d3b, d3b_drawing_en,    ['drawing']).                           % 1.1 : la forme, le lemme étant « draw »
+retire(d3b, d3b_herdrawing_en, ['drawing']).
 garde(d3b, d3b_sculpture2_en,  ['sculpture', 'garden']).               % indéfini
 garde(d3b, d3b_sculpture2_fr,  ['sculpture', 'jardin']).
 garde(d3b, d3b_holds_en,       ['statue', 'woman']).                   % défini, objet d'une action de figure
@@ -266,6 +274,8 @@ garde(d3b, d3b_painting_en,    ['lion']).
 garde(d3b, d3b_tableau_fr,     ['lion']).
 ancre(d3b, d3b_photo_en,       ['sculpture']).
 ancre(d3b, d3b_photo_fr,       ['sculpture']).
+ancre(d3b, d3a_neg2_en,        ['sculpture']).                         % « is not painted » : ancrée, et la propriété niée
+garde(d3b, d3b_adrawing_en,    ['drawing', 'table']).
 
 % D3-c : les compléments de classe oeuvre et leurs compound
 retire(d3c, d3c_set_en,        ['set', 'paintings', 'fan']).           % exemple : « this set of fan paintings »
@@ -291,6 +301,7 @@ retire(d3d, d3d_admire_fr,     ['statue']).
 retire(d3d, d3d_cadre_fr,      ['cadre']).
 retire(d3d, d3d_dans_en,       ['photograph']).                        % contenant de la scène
 retire(d3d, d3d_sur_fr,        ['statue']).
+retire(d3d, d3d_contenant_fr,  ['fresque']).                           % contenant de la scène, en français
 garde(d3d, d3d_plate_en,       ['man']).
 garde(d3d, d3d_affiche_fr,     ['femme']).
 garde(d3d, d3d_child_en,       ['woman', 'child']).                    % destinataire : une action de figure
@@ -301,6 +312,7 @@ garde(d3d, d3d_foret_en,       ['forest', 'lion']).
 garde(d3d, d3d_foret_fr,       ['forêt', 'lion']).
 garde(d3d, d3d_dans_en,        ['lion']).
 garde(d3d, d3d_sur_fr,         ['oiseau']).
+garde(d3d, d3d_contenant_fr,   ['lion']).
 ancre(d3d, d3d_photo_en,       ['frame']).
 ancre(d3d, d3d_photo_fr,       ['cadre']).
 
@@ -309,8 +321,8 @@ retire(d4, d4_plume_fr,        ['Plume']).                             % exemple
 retire(d4, d4_dlion_fr,        ['Dessin']).                            % exemple : « Dessin d'un lion »
 retire(d4, d4_gravure_fr,      ['Gravure']).                           % racine de la classe oeuvre
 retire(d4, d4_lion_fr,         ['Gravure']).
-retire(d4, d4_statue_en,       ['Statue', 'bronze']).
-retire(d4, d4_marbre_fr,       ['Sculpture', 'marbre']).
+retire(d4, d4_statue_en,       ['Statue']).                            % « bronze » : voir NON TESTÉ
+retire(d4, d4_marbre_fr,       ['Sculpture']).
 retire(d4, d4_soie_fr,         ['Plume', 'soie']).                     % deux matières
 retire(d4, d4_silk_en,         ['Silk', 'wool']).
 retire(d4, d4_pen_en,          ['pen']).
@@ -325,6 +337,20 @@ retire(d4, d4_fond_fr,         ['Soie', 'laine']).                     % D4 ne r
 retire(d4, d4_fond_en,         ['Silk', 'wool']).
 retire(d4, d4_neg_fr,          ['Gravure']).
 retire(d4, d4_neg_en,          ['Sculpture']).
+retire(d4, d4_drawing_en,      ['drawing', 'Pencil']).                 % 1.1 : racine lue par sa forme (lemme « drawe »)
+retire(d4, d4_encre_fr,        ['Plume', 'encre']).                    % 1.1 : forme « encre », lemme « encrer »
+retire(d4, d4_projet_fr,       ['Projet']).                            % exemple : « Projet d'architecture »
+retire(d4, d4_compl_statue_fr, ['Gravure']).
+retire(d4, d4_compl_statue_en, ['Sculpture']).
+retire(d4, d4_compl_marbre_fr, ['Dessin']).
+retire(d4, d4_compl_print_en,  ['Print']).
+retire(d4, d4_compl_soie_fr,   ['Sculpture', 'soie']).                 % complément de matiere_ou_outil : retiré
+retire(d4, d4_compl_soie_en,   ['Statue', 'silk']).
+retire(d4, d4_part_fr,         ['Gravure']).                           % participiale tolérée
+retire(d4, d4_part_en,         ['Statue']).
+retire(d4, d4_relcl_fr,        ['Dessin']).                            % relative : verbe conjugué et sujet tolérés
+retire(d4, d4_relcl_en,        ['Sculpture']).
+retire(d4, d4_aux_fr,          ['Sculpture']).                         % auxiliaire dans la subordonnée
 garde(d4, d4_dlion_fr,         ['lion']).                              % « garde le lion »
 garde(d4, d4_lion_fr,          ['lion']).                              % « et eux seuls »
 garde(d4, d4_tiers_fr,         ['lions']).
@@ -344,6 +370,24 @@ garde(d4, d4_det_en,           ['pen', 'silk']).
 garde(d4, d4_verbe_fr,         ['plume', 'soie']).                     % verbe conjugué et sujet
 garde(d4, d4_verbe_en,         ['Silk', 'table']).
 garde(d4, d4_pont_fr,          ['soie', 'laine']).                     % racine nom de pont
+% 1.1 : un complément de la classe oeuvre seule reste
+garde(d4, d4_projet_fr,        ['architecture']).                      % exemple : « garde l'architecture »
+garde(d4, d4_project_en,       ['Project', 'architecture']).           % « project » hors des classes : pas une fiche
+garde(d4, d4_compl_statue_fr,  ['statue']).
+garde(d4, d4_compl_statue_en,  ['statue']).
+garde(d4, d4_compl_marbre_fr,  ['sculpture', 'marbre']).
+garde(d4, d4_compl_print_en,   ['statue', 'marble']).
+garde(d4, d4_marbre_fr,        ['marbre']).
+garde(d4, d4_encre_fr,         ['statue']).
+garde(d4, d4_aux_fr,           ['marbre', 'lion']).
+garde(d4, d4_relcl_en,         ['marble', 'lion']).
+garde(d4, d4_relcl_fr,         ['lion']).
+garde(d4, d4_part_fr,          ['lion']).
+garde(d4, d4_part_en,          ['lion']).
+garde(d4, d4_compl_det_en,     ['photograph', 'sculpture']).           % racine avec déterminant
+garde(d4, d4_parataxe_en,      ['Statue', 'bronze', 'lion']).          % verbe conjugué hors d'une subordonnée
+garde(d4, d4_principal_fr,     ['Gravure']).
+garde(d4, d4_principal2_fr,    ['Gravure', 'lion']).
 
 % les exemples de la spécification dont l'analyse ne porte rien d'observable : la seule promesse vérifiable est que le
 % nom n'appuie rien (il n'est plus « represente ») et que rien d'autre ne change
@@ -358,6 +402,10 @@ niee_attendue(d3a_neg_en, 'cup').
 niee_attendue(d3a_neg2_en, 'sculpture').
 niee_attendue(d4_neg_fr,  'cadre').
 niee_attendue(d4_neg_en,  'frame').
+niee_attendue(d1_neg_etre_fr,   'tombé').
+niee_attendue(d1_neg_avoir_fr,  'tué').
+niee_attendue(d1_neg_objet_en,  'kill').
+niee_attendue(d1_neg_passif_en, 'Peter').                              % la propriété niée « crucified »
 
 verifie_retire(Id, Mot) :-
     sans(Id, F0), disc(Id, Fs),
@@ -399,11 +447,21 @@ test(ancre,  [forall(un_mot(d2, ancre, Id, M))])  :- verifie_ancre(Id, M).
 test(retire, [forall(( member(R, [d3a, d3b, d3c, d3d]), un_mot(R, retire, Id, M) ))]) :- verifie_retire(Id, M).
 test(garde,  [forall(( member(R, [d3a, d3b, d3c, d3d]), un_mot(R, garde, Id, M) ))])  :- verifie_garde(Id, M).
 test(ancre,  [forall(( member(R, [d3a, d3b, d3c, d3d]), un_mot(R, ancre, Id, M) ))])  :- verifie_ancre(Id, M).
+% D3-d est défini par X2 : sous « portees » (la règle en vigueur), ces noms ont la portée oeuvre
+test(premisse_x2, [forall(un_mot(d3d, retire, Id, M))]) :-
+    lire_d([portees], description, Id, F), assertions_du_mot(F, Id, M, As),
+    assertion(( member(A, As), portee_de(F, A, oeuvre) )).
 :- end_tests(discours_d3_objet).
 
 :- begin_tests(discours_d4_fiche, [condition(base_la(_))]).
 test(retire, [forall(un_mot(d4, retire, Id, M))]) :- verifie_retire(Id, M).
 test(garde,  [forall(un_mot(d4, garde, Id, M))])  :- verifie_garde(Id, M).
+% 1.1, « retirer un nom, c'est retirer son entité, ses nom/4 et ses propriétés » : le nom/4 existe et suit l'entité
+test(nom_suit_l_entite, [forall(member(Id-Mot, [d1_saint_en-'George', d1_saint_fr-'Georges']))]) :-
+    sans(Id, F0), disc(Id, Fs), assertions_du_mot(F0, Id, Mot, As),
+    findall(N, ( member(nom(N, _, _, _), F0), memberchk(N, As) ), Noms), assertion(Noms \== []),
+    forall(member(N, Noms), ( portee_de(F0, N, P0), portee_de(Fs, N, P),
+                              assertion(Id-P0-P == Id-represente-non_ancre) )).
 test(exemples_non_observables, [forall(( specification_non_observable(Id, Mots), member(M, Mots) ))]) :-
     sans(Id, F0), disc(Id, Fs), assertions_du_mot(F0, Id, M, As), assertion(As \== []),
     forall(member(A, As), ( portee_de(Fs, A, P), assertion(Id-M-P \== Id-M-represente) )).
@@ -514,9 +572,23 @@ test(premisse_ancres, [forall(( ancre(_, Id, Ms), member(M, Ms) ))]) :-
 % donc les garder par ses corrections
 test(premisse_corrections_d1,
      [forall(member(Id-M, [d1_accomp_fr-enfant, d1_accomp2_fr-femme, d1_benit_pp_fr-moine, d1_guerit_fr-malade,
-                           d1_ensevelit_fr-chevalier]))]) :-
+                           d1_ensevelit_fr-chevalier, d1_partit_fr-roi, d1_ouvrit_fr-roi, d1_couvrit_fr-soldat]))]) :-
     once(reference_sans(Id, passe_narratif, F)), assertions_du_mot(F, Id, M, As),
     assertion(( member(A, As), memberchk(portee(A, non_ancre), F) )).
+% § 1 : ce qu'on attend retiré (hors D4) n'est pas ancré par l'ancrage restreint
+test(premisse_retire_non_ancre,
+     [forall(( retire(R, Id, Ms), R \== d4, member(M, Ms) ))]) :-
+    once(reference_sans(Id, description, F0)), once(reference_sans(Id, notice, Fn)),
+    assertions_du_mot(F0, Id, M, As),
+    findall(A, ( member(A, As), memberchk(portee(A, represente), F0), memberchk(portee(A, represente), Fn) ), Ancrees),
+    assertion(Id-M-Ancrees == Id-M-[]).
+% la règle « une assertion niée n'est pas réécrite » n'est pas vide : passe_narratif, telle quelle, la réécrirait
+test(premisse_negation_d1,
+     [forall(member(Id-M, [d1_neg_avoir_fr-'tué', d1_neg_objet_en-kill, d1_neg_passif_en-'Peter']))]) :-
+    once(reference_sans(Id, description, F0)), once(reference_sans(Id, passe_narratif, F)),
+    assertions_du_mot(F0, Id, M, As),
+    assertion(( member(A, As), niee(F0, A), memberchk(portee(A, represente), F0),
+                memberchk(portee(A, non_ancre), F) )).
 test(tables_couvrent_les_deux_langues,
      [forall(( member(R, [d1, d2, d3a, d3b, d3c, d3d, d4]), member(Table, [retire, garde]),
                member(La, [fr, en]) ))]) :-
@@ -526,13 +598,15 @@ test(tables_couvrent_les_deux_langues,
 % --- « Une ressource absente est une erreur » : dans un processus à part, sans base -----------------------------------
 
 % le processus fils : Mode = sans_wordnet (ni WordNet ni WOLF) | sans_wolf (WordNet minuscule, pas de WOLF)
+abolir_wordnet :-
+    forall(member(N/A, [s/6, hyp/2, ins/2, sim/2, mp/2, mm/2, ms/2, lexfile/2, der/4, per/4]), abolish(wordnet:N/A)).
+abolir_la_base_vide :- abolish(ressources:wolf/2), abolir_wordnet.
+
 % aide_portee déclare les prédicats de la base « dynamic » (vides, ils échoueraient sans rien dire) : ils sont abolis
 % ici, pour que la base absente le soit comme à l'exécution (prédicat inexistant).
 enfant_ressource(Mode, Id, Surete) :-
     abolish(ressources:wolf/2),
-    (   Mode == sans_wordnet
-    ->  forall(member(N/A, [s/6, hyp/2, ins/2, sim/2, mp/2, mm/2, ms/2, lexfile/2, der/4, per/4]), abolish(wordnet:N/A))
-    ;   true ),
+    ( Mode == sans_wordnet -> abolir_wordnet ; true ),
     (   Mode == sans_wolf
     ->  assertz(wordnet:s(100000001, 1, cup, n, 1, 0)), assertz(wordnet:lexfile(100000001, 'noun.artifact')),
         assertz(wordnet:hyp(100000001, 100000002))
@@ -576,7 +650,10 @@ chaine_ou_saut :-
     ;   format(user_error, "test_discours : SAUTÉ (chemin du noyau : il manque la base, UDPipe ou ses modèles)~n", []),
         fail ).
 
+% comme pour les ressources absentes, les déclarations « dynamic » d'aide_portee sont abolies : avec un wolf/2 vide,
+% la commande croirait WOLF déjà chargé
 enfant_noyau(Base, Langue, Texte) :-
+    abolir_la_base_vide,
     use_module('../../oedipamaas/socle/oedipamaas', []),
     setenv('OEDIPAMAAS_SURETE', discours),
     oedipamaas:assertions_de_figure(Base, _{id: "x", texte: Texte, langue: Langue, genre: "description"}, Fs),
@@ -602,15 +679,18 @@ graine(fixee, 20261231).
 graine(variable, G) :-
     (   getenv('OEDIPAMAAS_GRAINE_DISCOURS', A), atom_number(A, G), integer(G) -> true ; G = 11 ).
 
-% nom(Langue, Classe, Forme, Genre) : praticien, objet (artefact hors oeuvre), oeuvre, neutre (ni artefact ni écrit)
+% nom(Langue, Classe, Forme, Genre) : praticien, objet (artefact hors oeuvre), oeuvre, neutre (ni artefact ni écrit),
+% vivant (sens de personne ou d'animal ET sens d'artefact : exclu de D3-a)
 nom_g(en, praticien, painter, x).   nom_g(en, praticien, sculptor, x).  nom_g(en, praticien, artist, x).
 nom_g(en, objet, cup, x).           nom_g(en, objet, box, x).
 nom_g(en, oeuvre, statue, x).       nom_g(en, oeuvre, sculpture, x).
 nom_g(en, neutre, lion, x).
+nom_g(en, vivant, man, x).          nom_g(en, vivant, dog, x).
 nom_g(fr, praticien, peintre, m).   nom_g(fr, praticien, sculpteur, m). nom_g(fr, praticien, artiste, m).
 nom_g(fr, objet, coupe, f).         nom_g(fr, objet, 'boîte', f).
 nom_g(fr, oeuvre, statue, f).       nom_g(fr, oeuvre, sculpture, f).
 nom_g(fr, neutre, lion, m).
+nom_g(fr, vivant, homme, m).        nom_g(fr, vivant, chien, m).
 
 det_g(en, x, indefini, 'A', a, ['Definite'='Ind', 'PronType'='Art']).
 det_g(en, x, defini, 'The', the, ['Definite'='Def', 'PronType'='Art']).
@@ -643,7 +723,7 @@ det_jeton(La, Poss, Forme, Lemme, Tr, j(d, Forme, Lemme, Cat, Tr, n, Rel)) :-
 % les phrases « Det N verbe . » (cadre sujet) et « On voit Det N . » (cadre pont : N est ancré)
 tirer_p(p(La, Cadre, Classe, N, G, TypeDet, Temps, Neg)) :-
     random_member(La, [fr, en]), random_member(Cadre, [sujet, sujet, sujet, pont]),
-    random_member(Classe, [praticien, objet, oeuvre, neutre]),
+    random_member(Classe, [praticien, objet, oeuvre, neutre, vivant]),
     findall(N0-G0, nom_g(La, Classe, N0, G0), Ns), random_member(N-G, Ns),
     random_member(TypeDet, [indefini, defini, demonstratif, possessif]),
     random_member(Temps, [present, present, passe]),
@@ -677,13 +757,13 @@ forme_voir(en, present, see, see).  forme_voir(en, passe, saw, see).
 forme_voir(fr, present, voit, voir). forme_voir(fr, passe, voyait, voir).
 
 % l'attente, d'après les règles, pour le nom dans le cadre sujet : D1 (passé), D2 (praticien désigné), D3-a
-% (démonstratif et artefact : cup, box, statue, sculpture, painter et peintre ont un sens d'artefact), D3-b (oeuvre,
-% sujet défini ou possédé) ; dans le cadre pont, le nom est ancré : jamais retiré
+% (démonstratif et artefact, sans sens de personne ni d'animal : cup, box, statue, sculpture), D3-b (oeuvre, sujet défini
+% ou possédé) ; dans le cadre pont, le nom est ancré : jamais retiré
 attendu_p(p(_, pont, _, _, _, _, _, _), represente) :- !.
-attendu_p(p(_, sujet, Classe, N, _, TD, Temps, _), P) :-
+attendu_p(p(_, sujet, Classe, _, _, TD, Temps, _), P) :-
     (   (   Temps == passe
         ;   Classe == praticien, TD \== indefini
-        ;   TD == demonstratif, ( memberchk(Classe, [objet, oeuvre]) ; memberchk(N, [painter, peintre]) )
+        ;   TD == demonstratif, memberchk(Classe, [objet, oeuvre])
         ;   Classe == oeuvre, TD \== indefini )
     ->  P = non_ancre ; P = represente ).
 
@@ -719,55 +799,68 @@ terme(fr, oeuvre, statue).   terme(fr, oeuvre, sculpture).
 terme(fr, neutre, zorblax).
 terme(fr, autre, lion).      terme(fr, autre, rose).
 
-tirer_f(f(La, Items, Det)) :-
-    random_member(La, [fr, en]), random_between(1, 5, K),
-    findall(C-M, terme(La, C, M), Tous), random_permutation(Tous, Mel), length(Items0, K), append(Items0, _, Mel),
-    Items = Items0,
+% f(Langue, Liste, Compléments, Déterminant) : la liste est la racine et ses conj, les compléments des nmod de la racine
+tirer_f(f(La, Items, Comps, Det)) :-
+    random_member(La, [fr, en]), random_between(1, 5, K), random_member(Kc, [0, 0, 1, 2]),
+    findall(C-M, terme(La, C, M), Tous), random_permutation(Tous, Mel),
+    length(Items, K), length(Comps, Kc), append([Items, Comps, _], Mel),
     random_member(Det, [non, non, non, oui]).
 
-phrase_f(f(La, [_-M1|Reste], Det), Js) :-
+phrase_f(f(La, [_-M1|Reste], Comps, Det), Js) :-
     R = j(t1, M1, M1, 'NOUN', [], racine, root),
     (   Det == oui
     ->  ( La == en -> A = a ; member(M1-G, [soie-f, laine-f, statue-f, sculpture-f, zorblax-m, lion-m, rose-f]),
                              ( G == f -> A = une ; A = un ) ),
         Debut = [j(d0, A, A, 'DET', ['Definite'='Ind','PronType'='Art'], t1, det), R]
     ;   Debut = [R] ),
-    ( La == en -> Et = and ; Et = et ),
+    ( La == en -> Et = and, De = of ; Et = et, De = de ),
     suite(Reste, 2, Et, Suite),
-    append([Debut, Suite, [j(pt, '.', '.', 'PUNCT', [], t1, punct)]], Js).
+    complements(Comps, 1, De, Cs),
+    append([Debut, Suite, Cs, [j(pt, '.', '.', 'PUNCT', [], t1, punct)]], Js).
 suite([], _, _, []).
 suite([_-M|Rs], I, Et, Js) :-
     atom_concat(t, I, T), atom_concat(c, I, C), I1 is I + 1,
     (   Rs == [] -> Sep = j(C, Et, Et, 'CCONJ', [], T, cc) ; Sep = j(C, ',', ',', 'PUNCT', [], T, punct) ),
     Js = [Sep, j(T, M, M, 'NOUN', [], t1, conj)|Js1],
     suite(Rs, I1, Et, Js1).
+complements([], _, _, []).
+complements([_-M|Rs], I, De, [j(P, De, De, 'ADP', [], E, case), j(E, M, M, 'NOUN', [], t1, nmod)|Js]) :-
+    atom_concat(e, I, E), atom_concat(p, I, P), I1 is I + 1,
+    complements(Rs, I1, De, Js).
 
-% § 2, D4
-est_fiche([oeuvre-_|_], non) :- !.
-est_fiche(Items, non) :-
+% § 2, D4 : racine sans déterminant ; racine oeuvre, ou deux matières (liste et compléments), ou une avec un neutre,
+% et au plus la moitié de la LISTE hors des deux classes
+est_fiche([oeuvre-_|_], _, non) :- !.
+est_fiche(Items, Comps, non) :-
     Items \= [oeuvre-_|_],
-    aggregate_n(matiere, Items, Nm), aggregate_n(neutre, Items, Nn),
+    append(Items, Comps, Tous), aggregate_n(matiere, Tous, Nm), aggregate_n(neutre, Tous, Nn),
     findall(x, ( member(C-_, Items), memberchk(C, [neutre, autre]) ), Hs), length(Hs, Nh), length(Items, N),
     ( Nm >= 2 -> true ; Nm =:= 1, Nn >= 1 ),
     2 * Nh =< N.
 aggregate_n(C, Items, N) :- findall(x, member(C-_, Items), L), length(L, N).
 
+% l'assertion du nom après la règle : retirée dans la liste si matiere ou oeuvre, dans les compléments si matiere
+attendu_f(oui, liste, Classe, represente, non_ancre) :- memberchk(Classe, [matiere, oeuvre]), !.
+attendu_f(oui, complement, matiere, represente, non_ancre) :- !.
+attendu_f(_, _, _, P0, P0).
+
 verifier_f(C) :-
-    C = f(La, Items, Det), phrase_f(C, Js),
+    C = f(La, Items, Comps, Det), phrase_f(C, Js),
     lire_j([], description-par_construction, La, Js, F0, T),
     lire_j([discours], description-par_construction, La, Js, Fs, T),
     lire_j([], notice-requis, La, Js, N0, T),
     lire_j([discours], notice-requis, La, Js, Nd, T),
     retrait_seul(C, F0, Fs),
     assertion(C-Nd == C-N0),
-    ( est_fiche(Items, Det) -> Fiche = oui ; Fiche = non ),
-    forall(member(Classe-M, Items),
+    ( est_fiche(Items, Comps, Det) -> Fiche = oui ; Fiche = non ),
+    forall(( member(Role-Noms, [liste-Items, complement-Comps]), member(Classe-M, Noms) ),
            ( findall(E-P0, ( member(entite(E, M, _), F0), memberchk(portee(E, P0), F0) ), Es),
              assertion(C-T-M-premisse(Es) \== C-T-M-premisse([])),
-             forall(member(E-P0, Es), assertion(C-T-M-premisse(P0) == C-T-M-premisse(represente))),
+             % la liste est « represente » sans l'option (un complément peut déjà être « oeuvre » dans la lecture de base)
+             ( Role == liste -> forall(member(E-P0, Es), assertion(C-T-M-premisse(P0) == C-T-M-premisse(represente)))
+             ; true ),
              forall(member(E-P0, Es),
-                    ( ( Fiche == oui, memberchk(Classe, [matiere, oeuvre]), P0 == represente -> Att = non_ancre ; Att = P0 ),
-                      portee_de(Fs, E, P), assertion(C-T-M-P == C-T-M-Att) )) )).
+                    ( attendu_f(Fiche, Role, Classe, P0, Att), portee_de(Fs, E, P), assertion(C-T-M-P == C-T-M-Att) )) )).
 
 :- begin_tests(discours_generateur, [condition(base_la(_))]).
 test(noms_et_determinants, [forall(graine(Nom, G))]) :-
@@ -783,17 +876,23 @@ test(fiches, [forall(graine(Nom, G))]) :-
 test(noms, [forall(graine(_, G))]) :-
     set_random(seed(G)),
     findall(La-K-C, ( between(1, 300, _), tirer_p(p(La, K, C, _, _, _, _, _)) ), L0), sort(L0, L),
-    assertion(length(L, 16)).
+    assertion(length(L, 20)).
 test(fiches, [forall(graine(_, G))]) :-
     set_random(seed(G)),
-    findall(La-F, ( between(1, 300, _), tirer_f(f(La, I, D)), ( est_fiche(I, D) -> F = oui ; F = non ) ), L0),
-    sort(L0, L), assertion(L == [en-non, en-oui, fr-non, fr-oui]).
+    findall(f(La, I, Cs, D), ( between(1, 300, _), tirer_f(f(La, I, Cs, D)) ), Tirs),
+    findall(La-F, ( member(f(La, I, Cs, D), Tirs), ( est_fiche(I, Cs, D) -> F = oui ; F = non ) ), L0),
+    sort(L0, L), assertion(L == [en-non, en-oui, fr-non, fr-oui]),
+    % des fiches avec un complément à retirer et avec un complément oeuvre à garder
+    assertion(( member(f(_, I1, C1, D1), Tirs), est_fiche(I1, C1, D1), memberchk(matiere-_, C1) )),
+    assertion(( member(f(_, I2, C2, D2), Tirs), est_fiche(I2, C2, D2), memberchk(oeuvre-_, C2) )).
 test(fiche_attendue_aux_limites) :-
-    assertion(est_fiche([matiere-a, matiere-b, autre-c, autre-d], non)),           % exactement la moitié
-    assertion(\+ est_fiche([matiere-a, matiere-b, autre-c, autre-d, autre-e], non)),
-    assertion(est_fiche([matiere-a, neutre-b], non)),
-    assertion(\+ est_fiche([matiere-a, autre-b], non)),
-    assertion(est_fiche([oeuvre-a, autre-b, autre-c], non)),
-    assertion(\+ est_fiche([oeuvre-a], oui)),
-    assertion(\+ est_fiche([matiere-a, matiere-b], oui)).
+    assertion(est_fiche([matiere-a, matiere-b, autre-c, autre-d], [], non)),       % exactement la moitié
+    assertion(\+ est_fiche([matiere-a, matiere-b, autre-c, autre-d, autre-e], [], non)),
+    assertion(est_fiche([matiere-a, neutre-b], [], non)),
+    assertion(\+ est_fiche([matiere-a, autre-b], [], non)),
+    assertion(est_fiche([matiere-a], [matiere-b], non)),                           % un complément compte
+    assertion(\+ est_fiche([autre-a], [matiere-b, matiere-c], non)),              % mais pas dans « la moitié de la liste »
+    assertion(est_fiche([oeuvre-a, autre-b, autre-c], [], non)),
+    assertion(\+ est_fiche([oeuvre-a], [], oui)),
+    assertion(\+ est_fiche([matiere-a, matiere-b], [], oui)).
 :- end_tests(discours_tirages).
