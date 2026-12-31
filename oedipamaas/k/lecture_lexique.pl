@@ -32,7 +32,8 @@
     classe_grammaticale(?Langue, ?Classe, ?Cloture)       Cloture : non_etablie
     mot_grammatical(?Langue, ?Classe, ?Forme)             Classe : negation_det, negation_case, negation_cc, negation_adv,
                                                           negation_nominale, alternative_cc, copule, focalisation, correction,
-                                                          negation_composee, adverbe_de_lieu, partitif, auxiliaire_du_temps
+                                                          negation_composee, adverbe_de_lieu, partitif, auxiliaire_du_temps,
+                                                          auxiliaire_etre
     entree_lexicale(?Langue, ?Classe, ?Lemme, ?Valeur, ?Provenance)
                                                           Classe : negation_adj, presence, existence, modal_adv, modal_verbe  */
 :- module(lecture_lexique, [ classe_grammaticale/3,
@@ -67,6 +68,7 @@ classe_grammaticale(en, adverbe_de_lieu,    non_etablie).
 classe_grammaticale(fr, partitif,           non_etablie).
 classe_grammaticale(fr, auxiliaire_du_temps, non_etablie).
 classe_grammaticale(en, auxiliaire_du_temps, non_etablie).
+classe_grammaticale(fr, auxiliaire_etre,    non_etablie).
 
 mot_grammatical(en, negation_det, no).
 mot_grammatical(en, negation_det, neither).
@@ -134,6 +136,41 @@ mot_grammatical(fr, partitif, 'd\'').
 % l'auxiliaire du temps composé, comparé au lemme
 mot_grammatical(fr, auxiliaire_du_temps, avoir).
 mot_grammatical(en, auxiliaire_du_temps, have).
+
+% les verbes qui se conjuguent avec être, comparés au lemme : « être » + leur participe passé est un passé composé (l'option de sûreté
+% discours, docs/DISCOURS_SUR_L_OEUVRE.md, D1 ; hors de cette liste et des pronominaux, c'est un passif présent)
+mot_grammatical(fr, auxiliaire_etre, aller).
+mot_grammatical(fr, auxiliaire_etre, arriver).
+mot_grammatical(fr, auxiliaire_etre, venir).
+mot_grammatical(fr, auxiliaire_etre, revenir).
+mot_grammatical(fr, auxiliaire_etre, devenir).
+mot_grammatical(fr, auxiliaire_etre, redevenir).
+mot_grammatical(fr, auxiliaire_etre, parvenir).
+mot_grammatical(fr, auxiliaire_etre, survenir).
+mot_grammatical(fr, auxiliaire_etre, intervenir).
+mot_grammatical(fr, auxiliaire_etre, advenir).
+mot_grammatical(fr, auxiliaire_etre, partir).
+mot_grammatical(fr, auxiliaire_etre, repartir).
+mot_grammatical(fr, auxiliaire_etre, entrer).
+mot_grammatical(fr, auxiliaire_etre, rentrer).
+mot_grammatical(fr, auxiliaire_etre, sortir).
+mot_grammatical(fr, auxiliaire_etre, ressortir).
+mot_grammatical(fr, auxiliaire_etre, monter).
+mot_grammatical(fr, auxiliaire_etre, remonter).
+mot_grammatical(fr, auxiliaire_etre, descendre).
+mot_grammatical(fr, auxiliaire_etre, redescendre).
+mot_grammatical(fr, auxiliaire_etre, tomber).
+mot_grammatical(fr, auxiliaire_etre, retomber).
+mot_grammatical(fr, auxiliaire_etre, 'naître').
+mot_grammatical(fr, auxiliaire_etre, 'renaître').
+mot_grammatical(fr, auxiliaire_etre, mourir).
+mot_grammatical(fr, auxiliaire_etre, 'décéder').
+mot_grammatical(fr, auxiliaire_etre, rester).
+mot_grammatical(fr, auxiliaire_etre, retourner).
+mot_grammatical(fr, auxiliaire_etre, passer).
+mot_grammatical(fr, auxiliaire_etre, 'apparaître').
+mot_grammatical(fr, auxiliaire_etre, 'échoir').
+mot_grammatical(fr, auxiliaire_etre, 'éclore').
 
 % --- Les adjectifs d'absence ------------------------------------------------------------------------------------------------
 

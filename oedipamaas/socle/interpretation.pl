@@ -43,6 +43,7 @@
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
 :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
+:- use_module(discours, [retirer_le_discours/5]).   % l'option de sûreté discours (docs/DISCOURS_SUR_L_OEUVRE.md)
 
 % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
 % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
@@ -51,6 +52,7 @@
 % lien certain dans K, D30).
 % identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.15 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
+% discours (docs/DISCOURS_SUR_L_OEUVRE.md ; discours.pl) : le chemin du noyau seulement, et l'ancrage acquis par construction ; elle ne fait que retirer.
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
 % --- Lexique grammatical (FR, EN) -----------------------------------------------------------------------------------
@@ -165,14 +167,29 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     identifiants_uniques(Fs01, Fs0),
     qualifier(Ts, Ents, Fs0, Fs10),
     recits(Options, Ts, Ents, Rs, MarqueursSansPortee),    % les portées de M sont calculées AVANT l'ancrage (D-r, amendement 2 du 19/12)
-    ancrer(Genre, FinTitre, Ts, Ents, Rs, Fs10, Fs11),
+    ancrer_le_texte(Genre, FinTitre, Ts, Ents, Rs, Fs10, Fs11, Restreint),
     recit_rapporte(Rs, Ts, Ents, Fs11, Fs12),
     figurer_si_demande(Options, Langue, Ts, Ents, Fs12, Fs13),            % figuré ou mentionné : après les portées et l'ancrage
-    retirer_l_oeuvre_sujet(Fs13, Fs1),                                    % III (option oeuvre_sujet) : après l'ancrage
+    retirer_l_oeuvre_sujet(Fs13, Fs14),                                   % III (option oeuvre_sujet) : après l'ancrage
+    retirer_ce_qui_est_dit_de_l_oeuvre(Restreint, Ts, Ents, Fs14, Fs1),   % l'option discours : en dernier, elle ne fait que retirer
     passages(Texte, Ts, Fs1, Ps),
     append([[texte(Texte), doc(Langue, Genre)], Ps, Fs1], Faits0),
     sort(Faits0, Faits1),
     ordonner(Faits1, Faits).
+
+% L'ancrage du texte, et, sous l'option discours quand il est acquis par construction, l'ancrage restreint (docs/DISCOURS_SUR_L_OEUVRE.md, § 2) devant
+% lequel D1 à D3 cèdent : appliqué aux mêmes assertions et aux mêmes portées de récit, il n'est calculé qu'une fois par texte, l'expérience du
+% passé narratif, si elle est aussi demandée, le partageant. Restreint : restreint(Fr), ou inactif quand l'option n'agit pas.
+ancrer_le_texte(Genre, _, Ts, Ents, Rs, Fs0, Fs, restreint(Fr)) :-
+    option_de_portee(discours), \+ ancrage_requis(Genre), !,
+    ancrer_restreint(Ts, Ents, Rs, Fs0, Fr),
+    (   option_de_lecture(experience(passe_narratif)) -> maplist(pn_portee(Ts, Ents, Fs0, Fr), Fs0, Fs) ; Fs = Fs0 ).
+ancrer_le_texte(Genre, FinTitre, Ts, Ents, Rs, Fs0, Fs, inactif) :-
+    ancrer(Genre, FinTitre, Ts, Ents, Rs, Fs0, Fs).
+
+retirer_ce_qui_est_dit_de_l_oeuvre(inactif, _, _, Fs, Fs).
+retirer_ce_qui_est_dit_de_l_oeuvre(restreint(Fr), Ts, Ents, Fs0, Fs) :-
+    retirer_le_discours(Ts, Ents, Fr, Fs0, Fs).
 
 % l'option figuration(_) et sa trace, contrôlées avant tout calcul
 figuration_valide(Options) :-
@@ -2200,14 +2217,37 @@ pn_clause_passee(Ts, P) :-
     pn_formes_finies(Ts, P, Fins),
     (   Fins \== []
     ->  \+ ( member(F, Fins), trait(F, 'Mood', M), memberchk(M, ['Cnd', 'Sub']) ),   % le conditionnel et le subjonctif ne racontent pas (« aurait tué », « eût tué »)
-        (   member(F, Fins), trait(F, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']) -> true
+        (   member(F, Fins), trait(F, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']), \+ pn_present_en_it(Ts, P, F) -> true
         ;   b_getval(interpretation_langue, fr),                              % le passé composé, en français seulement
             trait(P, 'VerbForm', 'Part'), trait(P, 'Tense', 'Past'),
-            enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux), RA \== 'aux:pass', memberchk(A, Fins), trait(A, 'Tense', 'Pres')
+            enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux), RA \== 'aux:pass', memberchk(A, Fins), trait(A, 'Tense', 'Pres'),
+            \+ pn_etre_au_present(Ts, P, A)
         )
     ;   H > 0, rel_de_base(R, RB), memberchk(RB, [xcomp, conj]),
         jeton(Ts, S, H, Hd), pn_clause_passee(Ts, Hd)
     ), !.
+
+% Deux corrections de grammaire qui valent sous l'option discours seulement (docs/DISCOURS_SUR_L_OEUVRE.md, § 2, D1), en français.
+% (1) « être » + participe passé n'est un passé composé que pour un verbe qui se conjugue avec être (classe auxiliaire_etre du lexique) ou un
+% pronominal ; sinon c'est un passif présent (« elle est accompagnée d'un enfant »)
+pn_etre_au_present(Ts, P, t(_, IA, _, LA, _, _, _, _, _, _)) :-
+    option_de_portee(discours), copule(LA),
+    P = t(S, I, _, LP, _, _, _, _, _, _),
+    \+ mot_de_classe(auxiliaire_etre, LP),
+    \+ ( ( enfant(Ts, S, I, X) ; enfant(Ts, S, IA, X) ), pn_reflechi(X) ).
+
+pn_reflechi(X) :- trait(X, 'Reflex', 'Yes'), !.
+pn_reflechi(t(_, _, Fo, _, _, _, _, _, _, _)) :- downcase_atom(Fo, F), memberchk(F, [se, 's\'', 's’']).
+
+% (2) une forme en « -it » d'un infinitif en « -ir », à la troisième personne du singulier et sans auxiliaire, est aussi un présent (« il bénit ») :
+% le passé simple que l'analyseur lit n'est pas tenu pour passé. Les imparfaits en « -ait » (« il venait ») n'en sont pas.
+pn_present_en_it(Ts, P, P) :-
+    option_de_portee(discours), b_getval(interpretation_langue, fr),
+    P = t(S, I, Fo, L, _, _, _, _, _, _),
+    trait(P, 'Tense', 'Past'), trait(P, 'Person', '3'), trait(P, 'Number', 'Sing'),
+    downcase_atom(Fo, F), sub_atom(F, _, 2, 0, it), \+ sub_atom(F, _, 3, 0, ait),
+    sub_atom(L, _, 2, 0, ir),
+    \+ ( enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux) ).
 
 % les formes finies d'un prédicat : lui-même, s'il est VerbForm=Fin, et ses auxiliaires et copules qui le sont
 pn_formes_finies(Ts, P, Fins) :-

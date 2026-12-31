@@ -33,6 +33,7 @@
 :- use_module(library(error)).
 
 :- dynamic racine_figuration/2.          % les racines sont des faits de la ressource ; les tests en injectent de minuscules
+:- discontiguous racine_figuration/2.
 :- dynamic ancetres_memo/3.              % ancetres_memo(Synset, Generation, Ancetres) : la fermeture des hyperonymes, gardée
 
 % --- Les classes ------------------------------------------------------------------------------------------------------------
@@ -44,6 +45,9 @@ classe(representer).
 classe(communiquer).
 classe(non_visible).
 classe(contenant_ou_collection).
+classe(praticien).                     % docs/DISCOURS_SUR_L_OEUVRE.md, D2
+classe(oeuvre).                        % docs/DISCOURS_SUR_L_OEUVRE.md, D3-b et D4
+classe(matiere_ou_outil).              % docs/DISCOURS_SUR_L_OEUVRE.md, D4
 
 % --- support_ou_representation ----------------------------------------------------------------------------------------------
 % « a creation that is a visual or tangible rendering of someone or something » : la représentation elle-même
@@ -170,6 +174,39 @@ racine_figuration(contenant_ou_collection, 100033615).     % measure, quantity, 
 % « a grouping of a number of similar things » (déjà sous `group` ; déclaré comme le dit le § 3)
 racine_figuration(contenant_ou_collection, 107959943).     % bunch, clump, cluster, clustering
 
+% --- praticien, oeuvre, matiere_ou_outil (docs/DISCOURS_SUR_L_OEUVRE.md 1.0, § 2 ; lus par l'option de sûreté discours) ----------------
+% le praticien d'une image ; les sens d'artiste, non ceux d'ouvrier (peintre en bâtiment, dessinateur industriel)
+racine_figuration(praticien, 110391653).                   % painter : « an artist who paints »
+racine_figuration(praticien, 110566072).                   % sculptor : « an artist who creates sculptures »
+racine_figuration(praticien, 110426749).                   % photographer : « someone who takes photographs professionally »
+racine_figuration(praticien, 110475687).                   % printmaker : « an artist who designs and makes prints »
+racine_figuration(praticien, 110058027).                   % engraver : « a printmaker who prints from an engraved printing plate »
+racine_figuration(praticien, 110029068).                   % draftsman : « an artist skilled at drawing »
+racine_figuration(praticien, 109812068).                   % illustrator : « an artist who makes illustrations »
+% le synset artist lui-même, sans ses hyponymes (qui comptent les musiciens) : « a person whose creative work shows sensitivity and imagination »
+racine_seule(praticien, 109812338).                        % artist, creative person
+
+% la classe oeuvre : support_ou_representation (inclut/2), et les racines art et printmaking
+inclut(oeuvre, support_ou_representation).
+racine_figuration(oeuvre, 102743547).                      % art, fine art : « the products of human creativity; works of art collectively »
+racine_figuration(oeuvre, 100937476).                      % printmaking : « artistic design and manufacture of prints as woodcuts or silkscreens »
+
+% la matière et l'outil d'une fiche technique
+racine_figuration(matiere_ou_outil, 104608567).            % writing implement : « an implement that is used to write »
+racine_figuration(matiere_ou_outil, 103823111).            % nib, pen nib : « the writing point of a pen »
+racine_figuration(matiere_ou_outil, 114917635).            % ink : « a liquid used for printing or writing or drawing »
+racine_figuration(matiere_ou_outil, 114989820).            % pigment : « dry coloring material ... to be mixed with a liquid to produce paint »
+racine_figuration(matiere_ou_outil, 114984973).            % coloring material : « any material used for its color »
+racine_figuration(matiere_ou_outil, 103875218).            % paint : « a substance used as a coating to protect or decorate a surface »
+racine_figuration(matiere_ou_outil, 102730265).            % applicator : « a device for applying a substance »
+racine_figuration(matiere_ou_outil, 103309808).            % fabric : « artifact made by weaving or felting or knitting ... fibers »
+racine_figuration(matiere_ou_outil, 114974264).            % paper (la matière) : « a material made of cellulose pulp »
+racine_figuration(matiere_ou_outil, 114586769).            % alloy, metal : « a mixture containing two or more metallic elements »
+racine_figuration(matiere_ou_outil, 114625458).            % metallic element, metal : « any of several chemical elements ... shiny solids »
+racine_figuration(matiere_ou_outil, 114991712).            % plant material : « material derived from plants »
+racine_figuration(matiere_ou_outil, 114786479).            % building material : « material used for constructing buildings »
+racine_figuration(matiere_ou_outil, 114796575).            % graphite, black lead, plumbago
+
 % --- Les supports nus -----------------------------------------------------------------------------------------------------------
 % Des racines de support_ou_representation qui ne sont pas des représentations : une feuille ou un cadre ne « disent » pas un sujet
 % (« le cadre du tableau »). L'exception de la représentation (F3) et l'attestation de F5 valent pour les autres racines de la classe.
@@ -189,13 +226,18 @@ membres(communiquer, Ss) :- !,
 membres(Classe, Ss) :-
     findall(R, racine_figuration(Classe, R), Rs),
     ( sans_fermeture(Classe) -> Ds = Rs ; descendants(Rs, Ds) ),
-    sort(Ds, Ss).
+    findall(S, racine_seule(Classe, S), Seules),
+    findall(S, ( inclut(Classe, C2), membres(C2, L), member(S, L) ), Incluses),
+    append([Ds, Seules, Incluses], Tous), sort(Tous, Ss).
 
 membre(communiquer, S) :- !,
     wordnet:lexfile(S, 'verb.communication').
 membre(Classe, S) :-
     ( sans_fermeture(Classe) -> As = [S] ; ancetres(S, As) ),
-    member(A, As), racine_figuration(Classe, A).
+    (   member(A, As), racine_figuration(Classe, A)
+    ;   racine_seule(Classe, S)
+    ;   inclut(Classe, C2), membre(C2, S)
+    ).
 
 sans_fermeture(non_visible).                               % § 3 : synsets déclarés seulement
 
