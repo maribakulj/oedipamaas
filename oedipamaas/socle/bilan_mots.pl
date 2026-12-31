@@ -20,8 +20,9 @@
       dispense(Classe)
           positionnelles (l'adaptateur Iconclass) :
             contexte_avant_deux_points    type classe : avant le dernier « : » (definitions:defini/2 ne lit pas ces mots ; C5 en juge)
-            exemple                       un segment (definitions:segments/2) introduit par un marqueur d'exemple suivi de sa ponctuation
-                                          (« e.g. », « ex. », « p. ex. », « example : ») ; « ex » sans point (« ex-voto ») n'introduit rien
+            exemple                       un segment que le compilateur écarte (definitions:segment_exemple/1) et dont la marque est suivie
+                                          de sa ponctuation (« e.g. », « ex. », « p. ex. », « example : ») ; « ex » sans point (« ex-voto »)
+                                          n'introduit rien
             metalangage_en_tete           D4 : le métalangage en tête de ce qui est lu (après des déterminants ou de la ponctuation seuls)
           (un titre cité n'est dispensé par rien : il est nommé s'il n'est pas représenté)
           par la fonction (classes fermées de UD ; liste fermée) :
@@ -176,26 +177,23 @@ contexte(classe, 1, Ms, Ids) :- !,
     findall(I, ( member(M, Ms), \+ memberchk(M, Lus), arg(1, M, I) ), Ids).
 contexte(_, _, _, []).
 
-% les exemples : les segments introduits par un marqueur d'exemple SUIVI DE SA PONCTUATION. definitions:segment_exemple/1, qui admet « ex » ou
-% « example » sans rien après, ne sert pas ici : une dispense par la forme (« ex-voto ») est interdite (I2)
+% les exemples : les segments que le compilateur écarte (definitions:segment_exemple/1) ET dont la marque est SUIVIE DE SA PONCTUATION (v0.4 :
+% « dispensés seulement si ») : definitions:segment_exemple/1 admet « ex » ou « example » sans rien après (« ex-voto »), une dispense par la forme (I2)
 exemples(Ms, Ids) :-
     definitions:segments(Ms, Ss),
     findall(I, ( member(S, Ss), introduit_un_exemple(S), member(mot(I, _, _, _, _, _, _, _, _), S) ), Ids).
 
-introduit_un_exemple(S) :- formes_de_tete(S, Fs), marqueur_d_exemple(Marqueur), append(Marqueur, _, Fs), !.
-formes_de_tete(S, Fs) :- findall(W, ( member(mot(_, F, _, _, _, _, _, _, _), S), downcase_atom(F, W) ), Fs).
+introduit_un_exemple(S) :-
+    definitions:segment_exemple(S),
+    findall(W, ( member(mot(_, F, _, _, _, _, _, _, _), S), downcase_atom(F, W) ), Fs),
+    marque_ponctuee(Fs), !.
 
-marqueur_d_exemple(['e.g.']).
-marqueur_d_exemple(['eg.']).
-marqueur_d_exemple(['ex.']).
-marqueur_d_exemple(['p.ex.']).
-marqueur_d_exemple(['p.', 'ex.']).
-marqueur_d_exemple(['p', '.', 'ex.']).
-marqueur_d_exemple(['p.', 'ex', '.']).
-marqueur_d_exemple(['p', '.', 'ex', '.']).
-marqueur_d_exemple(['e', '.', 'g', '.']).
-marqueur_d_exemple(['e', '.', 'g', ':']).
-marqueur_d_exemple([M, Pt]) :- member(M, ['e.g', eg, ex, example, exemple]), member(Pt, ['.', ':']).
+marque_ponctuee(['e.g.'|_]).
+marque_ponctuee(['e', '.', 'g', P|_]) :- ponctuation_de_marque(P).
+marque_ponctuee(['p', '.', 'ex', P|_]) :- ponctuation_de_marque(P).
+marque_ponctuee([M, P|_]) :- memberchk(M, [eg, ex, example, exemple]), ponctuation_de_marque(P).
+ponctuation_de_marque('.').
+ponctuation_de_marque(':').
 
 % D4 : le métalangage, seulement tant que rien d'autre qu'un déterminant ou de la ponctuation ne le précède dans ce qui est lu
 metalangage_en_tete([], _, []).

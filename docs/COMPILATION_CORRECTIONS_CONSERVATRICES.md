@@ -903,7 +903,7 @@ Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 | coordination, auxiliaire, copule, explétif | relations `cc`, `aux`, `cop`, `expl` |
 | relatif | PRON ou DET avec `PronType=Rel` |
 | contexte avant « : » | type `classe` seulement |
-| exemple | en position : un segment introduit par un marqueur d'exemple **suivi de sa ponctuation** (« e.g. », « eg. », « ex. », « p. ex. », « exemple : », « example : ») ; « ex » sans point (« ex-voto ») n'introduit rien |
+| exemple | en position : un segment que le compilateur écarte (`definitions:segment_exemple/1`) **et** dont la marque est suivie de sa ponctuation (« e.g. », « eg. », « ex. », « p. ex. », « exemple : », « example : ») ; « ex » sans point (« ex-voto ») n'introduit rien |
 | métalangage | en tête de ce qui est lu (D4) |
 | fréquence (D1) | `advmod` déclaré par `necessaire_separee:frequence/2` |
 
@@ -953,4 +953,5 @@ dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `
   `PronType=Art`.
 - La dispense d'un segment d'exemple vaut par phrase de la lecture : quand l'analyseur coupe après « p.ex. », les mots de l'exemple sont nommés.
 - `definitions:segment_exemple/1`, que le compilateur et C2 emploient, prend encore « ex » ou « example » sans ponctuation pour une marque d'exemple : le
-  corriger changerait des suffisantes, hors de FCR.
+  corriger changerait des suffisantes, hors de FCR. Il ne reconnaît pas « e.g » suivi d'un point séparé, ni « p.ex » d'un seul jeton (découpages
+  d'UDPipe) : ces marques et leurs exemples restent nommés.
