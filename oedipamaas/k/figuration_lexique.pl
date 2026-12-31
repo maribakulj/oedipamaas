@@ -174,7 +174,7 @@ racine_figuration(contenant_ou_collection, 100033615).     % measure, quantity, 
 % « a grouping of a number of similar things » (déjà sous `group` ; déclaré comme le dit le § 3)
 racine_figuration(contenant_ou_collection, 107959943).     % bunch, clump, cluster, clustering
 
-% --- praticien, oeuvre, matiere_ou_outil (docs/DISCOURS_SUR_L_OEUVRE.md 1.0, § 2 ; lus par l'option de sûreté discours) ----------------
+% --- praticien, oeuvre, matiere_ou_outil (docs/DISCOURS_SUR_L_OEUVRE.md 1.1, § 2 ; lus par l'option de sûreté discours) ----------------
 % le praticien d'une image ; les sens d'artiste, non ceux d'ouvrier (peintre en bâtiment, dessinateur industriel)
 racine_figuration(praticien, 110391653).                   % painter : « an artist who paints »
 racine_figuration(praticien, 110566072).                   % sculptor : « an artist who creates sculptures »

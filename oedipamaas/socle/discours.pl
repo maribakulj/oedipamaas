@@ -1,4 +1,4 @@
-/*  Ce qu'une notice dit de l'œuvre sans le montrer (docs/DISCOURS_SUR_L_OEUVRE.md 1.0) : option de sûreté `discours` de
+/*  Ce qu'une notice dit de l'œuvre sans le montrer (docs/DISCOURS_SUR_L_OEUVRE.md 1.1) : option de sûreté `discours` de
     OEDIPAMAAS_SURETE, désactivée par défaut.
 
     Des règles qui ne font que retirer : `portee represente` devient `portee non_ancre`, rien d'autre ; une assertion de polarité
@@ -25,14 +25,14 @@ retirer_le_discours(Ts, Ents, Fr, Fs0, Fs) :-
     % D1 : le récit (l'expérience du passé narratif, avec les deux corrections de grammaire de pn_clause_passee/2)
     findall(A, ( member(portee(A, represente), Fs0), memberchk(portee(A, non_ancre), Fr),
                  interpretation:pn_assertion_au_passe(Ts, Ents, Fs0, A) ), D1),
-    % D2 et D3 : les noms retirés, avec leurs propriétés ; D1 à D3 cèdent devant une ancre
+    % D2 et D3 : les noms retirés (entité, nom/4, propriétés) ; D1 à D3 cèdent devant une ancre
     findall(T, ( member(T, Ts), praticien_nomme(Ts, La, T) ; objet_designe(Ts, La, T) ), Noms0),
     sort(Noms0, Noms),
     findall(A, ( member(T, Noms), assertion_du_nom(Ents, Fs0, T, A), memberchk(portee(A, non_ancre), Fr) ), D23),
-    % D4 : la fiche technique ; les noms seuls, sans regarder l'ancrage (un nom lu comme nom propre : aussi son assertion nom)
+    % D4 : la fiche technique ; les noms retirés de même, sans regarder l'ancrage
     findall(T, fiche_technique(Ts, La, T), Fiches0),
     sort(Fiches0, Fiches),
-    findall(A, ( member(T, Fiches), member(ent(E, _, _, T, _), Ents), ( A = E ; member(nom(A, E, _, _), Fs0) ) ), D4),
+    findall(A, ( member(T, Fiches), assertion_du_nom(Ents, Fs0, T, A) ), D4),
     append([D1, D23, D4], As0), sort(As0, As1),
     exclude(niee(Fs0), As1, As),
     maplist(hors_de_l_image(As), Fs0, Fs).
@@ -42,10 +42,10 @@ niee(Fs, A) :- memberchk(polarite(A, neg), Fs).
 hors_de_l_image(As, portee(A, represente), portee(A, non_ancre)) :- ord_memberchk(A, As), !.
 hors_de_l_image(_, F, F).
 
-% les assertions d'un nom : son entité (dont il est le jeton tête) et les propriétés de celle-ci
+% retirer un nom (§ 1) : son entité (dont il est le jeton tête), les nom/4 et les propriétés de celle-ci
 assertion_du_nom(Ents, Fs, T, A) :-
     member(ent(E, _, _, T, _), Ents),
-    ( A = E ; member(propriete(A, E, _, _), Fs) ).
+    ( A = E ; member(nom(A, E, _, _), Fs) ; member(propriete(A, E, _, _), Fs) ).
 
 % les connaissances doivent être là : une classe vide ferait une règle sans effet, en silence
 verifier_ressources(La) :-
@@ -59,16 +59,22 @@ verifier_ressources(La) :-
 
 % --- Les classes (un seul sens suffit : les règles ne font que retirer) ----------------------------------------------------
 
-lemme_dans(La, L, Classe) :- interpretation:sens_nominal(La, L, S), classe_figuration(Classe, S), !.
-artefact_ou_ecrit(La, L) :-
-    interpretation:sens_nominal(La, L, S), wordnet:lexfile(S, F), memberchk(F, ['noun.artifact', 'noun.communication']), !.
+% les mots sous lesquels un jeton est cherché : son lemme ; pour un nom commun, aussi sa forme en minuscules (§ 1 : l'analyseur donne « draw »
+% pour lemme au nom « drawing »)
+mots_lus(t(_, _, Fo, L, C, _, _, _, _, _), Ms) :-
+    (   C == 'NOUN' -> lemme_et_forme(L, Fo, Ms) ; Ms = [L] ).
+lemme_et_forme(L, Fo, Ms) :- downcase_atom(Fo, F), sort([L, F], Ms).
+
+sens_lu(La, Ms, S) :- member(M, Ms), interpretation:sens_nominal(La, M, S).
+dans_la_classe(La, Ms, Classe) :- sens_lu(La, Ms, S), classe_figuration(Classe, S), !.
+dans_un_fichier(La, Ms, Fichiers) :- sens_lu(La, Ms, S), wordnet:lexfile(S, F), memberchk(F, Fichiers), !.
 
 nom_commun(t(_, _, _, _, 'NOUN', _, _, _, _, _)).
 
 % --- D2, le praticien nommé ------------------------------------------------------------------------------------------------
 
 praticien_nomme(Ts, La, T) :-
-    nom_commun(T), T = t(_, _, _, L, _, _, _, _, _, _), lemme_dans(La, L, praticien),
+    nom_commun(T), mots_lus(T, Ms), dans_la_classe(La, Ms, praticien),
     once(( interpretation:designe(Ts, T) ; groupe_avec_un_nom_propre(Ts, T) )).
 
 % apposition, compound ou flat dans un sens ou dans l'autre ; attribut d'un sujet nom propre ; complément en « as »,
@@ -107,11 +113,14 @@ objet_designe(Ts, La, X) :-
     ;   d3_d(Ts, T), X = T
     ).
 
-% D3-a : « this cup », « cette assiette », sauf si le lemme est déjà apparu avec un déterminant indéfini
+% D3-a : « this cup », « cette assiette », sauf si le lemme est déjà apparu avec un déterminant indéfini, ou si le nom a un sens de
+% personne ou d'animal (« this dog » a aussi un sens d'objet)
 d3_a(Ts, La, T) :-
-    T = t(S, I, _, L, _, _, _, _, _, _),
+    T = t(S, I, _, _, _, _, _, _, _, _),
     determinant(Ts, S, I, D), interpretation:trait(D, 'PronType', 'Dem'),
-    artefact_ou_ecrit(La, L),
+    mots_lus(T, Ms),
+    dans_un_fichier(La, Ms, ['noun.artifact', 'noun.communication']),
+    \+ dans_un_fichier(La, Ms, ['noun.person', 'noun.animal']),
     \+ deja_indefini(Ts, T), !.
 
 deja_indefini(Ts, t(S, I, _, L, _, _, _, _, _, _)) :-
@@ -121,10 +130,10 @@ deja_indefini(Ts, t(S, I, _, L, _, _, _, _, _, _)) :-
 
 % D3-b : de la classe oeuvre, sujet défini ou possédé, ou précédé de « each » / « chaque »
 d3_b(Ts, La, T) :-
-    T = t(S, I, _, L, _, _, _, R, _, _),
+    T = t(S, I, _, _, _, _, _, R, _, _),
     once(( chaque(Ts, S, I)
          ; interpretation:rel_de_base(R, nsubj), defini_ou_possede(Ts, S, I) )),
-    lemme_dans(La, L, oeuvre).
+    mots_lus(T, Ms), dans_la_classe(La, Ms, oeuvre).
 
 determinant(Ts, S, I, D) :- interpretation:enfant(Ts, S, I, det, D).
 
@@ -144,24 +153,34 @@ defini_ou_possede(Ts, S, I) :-
 % D3-c : les compléments (nmod sans préposition de lieu, compound) de la classe oeuvre, et leurs compound
 complement_d_oeuvre(Ts, La, t(S, I, _, _, _, _, _, _, _, _), X) :-
     interpretation:enfant(Ts, S, I, Rel, C), memberchk(Rel, [nmod, compound]),
-    candidat_objet(C), C = t(_, IC, _, LC, _, _, _, _, _, _),
+    candidat_objet(C), C = t(_, IC, _, _, _, _, _, _, _, _),
     \+ ( Rel == nmod, preposition_de_lieu(Ts, S, IC) ),
-    lemme_dans(La, LC, oeuvre),
+    mots_lus(C, Ms), dans_la_classe(La, Ms, oeuvre),
     ( X = C ; interpretation:enfant(Ts, S, IC, compound, X), candidat_objet(X) ).
 
 preposition_de_lieu(Ts, S, I) :-
     interpretation:enfant(Ts, S, I, case, t(_, _, _, L, _, _, _, _, _, _)), interpretation:lieu_case(L), !.
 
-% D3-d : l'œuvre désignée de la règle X2 (portees), écrite ici non_ancre
+% D3-d : les trois cas où la règle X2 (portees) donne à un nom la portée oeuvre hors de l'option doute, écrits ici non_ancre. Comme dans
+% X2 (interpretation:portee_du_discours/3 et portee_nominale/3), le complément d'un style et l'auteur désigné, qui y reçoivent une autre
+% portée, n'en sont pas
 d3_d(Ts, T) :-
+    \+ interpretation:complement_d_un_style(Ts, T),
+    \+ ( interpretation:auteur_de_l_oeuvre(T), interpretation:designe(Ts, T) ),
+    (   oeuvre_designee(Ts, T)
+    ;   interpretation:sujet_d_une_figuration(Ts, T)
+    ;   interpretation:contenant_de_la_scene(Ts, T), interpretation:l_oeuvre_certaine(T)
+    ), !.
+
+oeuvre_designee(Ts, T) :-
     (   interpretation:option_surete(certain) -> interpretation:l_oeuvre_certaine(T) ; interpretation:l_oeuvre(T) ),
     interpretation:designe(Ts, T),
-    \+ interpretation:objet_d_une_action_de_figure(Ts, T), !.
+    \+ interpretation:objet_d_une_action_de_figure(Ts, T).
 
 % --- D4, la fiche technique ------------------------------------------------------------------------------------------------
 
-% fiche_technique(+Ts, +La, -T) : T est un nom (de la liste ou des compléments) d'une fiche technique, et de l'une des deux
-% classes matiere_ou_outil et oeuvre
+% fiche_technique(+Ts, +La, -T) : T est un nom retiré d'une fiche technique : dans la liste, de l'une des deux classes
+% matiere_ou_outil et oeuvre ; dans les compléments, de matiere_ou_outil seulement
 fiche_technique(Ts, La, T) :-
     racine_de_fiche(Ts, Racine),
     liste_de_fiche(Ts, Racine, Liste),
@@ -170,18 +189,27 @@ fiche_technique(Ts, La, T) :-
     maplist(classer(La, Racine), Tous, Classes),
     pairs_keys_values(Paires, Tous, Classes),
     est_une_fiche(Racine, Liste, Paires),
-    member(T-c(M, O, _), Paires), ( M == true ; O == true ).
+    (   member(T, Liste), memberchk(T-c(M, O, _), Paires), ( M == true ; O == true )
+    ;   member(T, Complements), memberchk(T-c(true, _, _), Paires)
+    ).
 
-% une phrase sans verbe conjugué (hors de la racine, dont la catégorie est acceptée quelle qu'elle soit), sans sujet, sans
-% objet ni auxiliaire ; la racine n'a pas de déterminant et n'est pas un nom de pont
+% une phrase sans verbe conjugué hors d'une subordonnée ou d'une participiale (la racine exceptée, dont la catégorie est acceptée quelle
+% qu'elle soit), dont la racine n'a ni sujet, ni objet, ni auxiliaire, ni déterminant, et n'est pas un nom de pont
 racine_de_fiche(Ts, Racine) :-
     member(Racine, Ts), Racine = t(S, I, _, L, _, _, 0, _, _, _),
     \+ ( member(X, Ts), X = t(S, IX, _, _, CX, _, _, _, _, _), IX \== I, memberchk(CX, ['VERB', 'AUX']),
-         interpretation:trait(X, 'VerbForm', 'Fin') ),
-    \+ ( member(t(S, _, _, _, _, _, _, R, _, _), Ts), interpretation:rel_de_base(R, RB),
+         interpretation:trait(X, 'VerbForm', 'Fin'), \+ subordonne(Ts, X, []) ),
+    \+ ( member(t(S, _, _, _, _, _, I, R, _, _), Ts), interpretation:rel_de_base(R, RB),
          memberchk(RB, [nsubj, csubj, obj, iobj, aux]) ),
     \+ determinant(Ts, S, I, _),
     \+ interpretation:nom_de_pont(L).
+
+% le jeton, ou l'une de ses têtes, est rattaché comme une proposition subordonnée ou participiale (le chemin des têtes est coupé s'il boucle)
+subordonne(Ts, t(S, I, _, _, _, _, H, R, _, _), Vus) :-
+    \+ memberchk(I, Vus),
+    (   interpretation:rel_de_base(R, RB), memberchk(RB, [acl, advcl, ccomp, csubj, xcomp]) -> true
+    ;   H > 0, interpretation:jeton(Ts, S, H, P), subordonne(Ts, P, [I|Vus])
+    ).
 
 % la liste : la racine et ses conj
 liste_de_fiche(Ts, Racine, [Racine|Cs]) :-
@@ -200,24 +228,20 @@ complements_de_fiche(Ts, Liste, Complements) :-
     append(Directs, Seconds, Cs0), sort(Cs0, Complements).
 
 % c(Matiere, Oeuvre, Neutre) : un nom absent de la ressource est neutre. L'analyseur se trompant sur la catégorie de la
-% racine (« Fusain » en adjectif, « Lavis » en verbe ou en nom propre), une racine qui n'est pas lue comme un nom commun et
-% n'a pas de sens nominal sous son lemme est cherchée sous sa forme en minuscules.
+% racine (« Fusain » en adjectif, « Lavis » en verbe), elle est cherchée sous son lemme et sa forme quelle que soit sa catégorie
 classer(La, Racine, T, c(M, O, N)) :-
-    T = t(_, _, Fo, L0, C, _, _, _, _, _),
-    (   interpretation:sens_nominal(La, L0, _) -> L = L0, N = false
-    ;   T == Racine, C \== 'NOUN', downcase_atom(Fo, F), interpretation:sens_nominal(La, F, _) -> L = F, N = false
-    ;   L = L0, N = true
-    ),
-    ( lemme_dans(La, L, matiere_ou_outil) -> M = true ; M = false ),
-    ( lemme_dans(La, L, oeuvre) -> O = true ; O = false ).
+    (   T == Racine -> T = t(_, _, Fo, L, _, _, _, _, _, _), lemme_et_forme(L, Fo, Ms) ; mots_lus(T, Ms) ),
+    ( sens_lu(La, Ms, _) -> N = false ; N = true ),
+    ( dans_la_classe(La, Ms, matiere_ou_outil) -> M = true ; M = false ),
+    ( dans_la_classe(La, Ms, oeuvre) -> O = true ; O = false ).
 
 % la racine est de la classe oeuvre ; ou deux noms au moins de la liste et des compléments sont de la classe matiere_ou_outil
-% (ou un seul avec un nom neutre), et au plus la moitié de la liste est hors des deux classes
+% (ou un seul avec un nom neutre), et au plus la moitié de la liste est hors des deux classes (un nom neutre l'est aussi : on retire moins)
 est_une_fiche(Racine, Liste, Paires) :-
     memberchk(Racine-c(_, O, _), Paires),
     (   O == true -> true
     ;   aggregate_all(count, member(_-c(true, _, _), Paires), NM),
         ( NM >= 2 -> true ; NM =:= 1, memberchk(_-c(_, _, true), Paires) ),
-        aggregate_all(count, ( member(X, Liste), memberchk(X-c(false, false, false), Paires) ), Hors),
+        aggregate_all(count, ( member(X, Liste), memberchk(X-c(false, false, _), Paires) ), Hors),
         length(Liste, Long), 2 * Hors =< Long
     ).

@@ -1525,8 +1525,9 @@ assertions_de_figure(Base, Doc0, Fs) :-
     atom_string(BaseA, Base),
     (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
     % oeuvre_sujet et discours interrogent WOLF pour le français (docs/PORTEE_NEGATION_MODALITE.md, III ; docs/DISCOURS_SUR_L_OEUVRE.md) :
-    % charger_ressources ne le charge pas
-    (   ( interpretation:option_surete(oeuvre_sujet) ; interpretation:option_surete(discours) ), \+ current_predicate(ressources:wolf/2)
+    % charger_ressources ne le charge pas. Un wolf/2 déclaré sans aucune clause n'est pas un WOLF chargé
+    (   ( interpretation:option_surete(oeuvre_sujet) ; interpretation:option_surete(discours) ),
+        \+ ( predicate_property(ressources:wolf(_, _), number_of_clauses(N)), N > 0 )
     ->  directory_file_path(BaseA, 'ressources.qlf', Wolf), load_files(Wolf, [redefine_module(true)])
     ;   true
     ),

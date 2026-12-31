@@ -2240,12 +2240,12 @@ pn_reflechi(X) :- trait(X, 'Reflex', 'Yes'), !.
 pn_reflechi(t(_, _, Fo, _, _, _, _, _, _, _)) :- downcase_atom(Fo, F), memberchk(F, [se, 's\'', 's’']).
 
 % (2) une forme en « -it » d'un infinitif en « -ir », à la troisième personne du singulier et sans auxiliaire, est aussi un présent (« il bénit ») :
-% le passé simple que l'analyseur lit n'est pas tenu pour passé. Les imparfaits en « -ait » (« il venait ») n'en sont pas.
+% le passé simple que l'analyseur lit (Tense=Past) n'est pas tenu pour passé ; l'imparfait (Tense=Imp) n'est pas concerné.
 pn_present_en_it(Ts, P, P) :-
     option_de_portee(discours), b_getval(interpretation_langue, fr),
     P = t(S, I, Fo, L, _, _, _, _, _, _),
     trait(P, 'Tense', 'Past'), trait(P, 'Person', '3'), trait(P, 'Number', 'Sing'),
-    downcase_atom(Fo, F), sub_atom(F, _, 2, 0, it), \+ sub_atom(F, _, 3, 0, ait),
+    downcase_atom(Fo, F), sub_atom(F, _, 2, 0, it),
     sub_atom(L, _, 2, 0, ir),
     \+ ( enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux) ).
 
