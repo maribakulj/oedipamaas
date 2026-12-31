@@ -1,4 +1,4 @@
-# Une architecture multilingue symétrique pour la confrontation aux notations (proposition 0.3, 26/12)
+# Une architecture multilingue symétrique pour la confrontation aux notations (proposition 0.4, 31/12)
 
 Statut : **proposition de spécification**, écrite par l'architecte formel avant toute implémentation. Elle répond à
 l'arbitrage Q-F du 25/12 (option B, avec les réserves de MUL-25 : `docs/REGISTRE_DECISIONS.md`) et en donne la lecture
@@ -7,6 +7,10 @@ par la présente architecture. Cette lecture attend la confirmation de la propri
 § 10.2). **Q-H est décidée le 26/12** (VER-26 au registre, § 9) : (A) à titre conservatoire, (C) comme orientation de
 fond. **Les clôtures sont arbitrées le 26/12** (CLO-26, § 5.1). Elle ne modifie ni le noyau, ni le vérificateur, ni
 l'oracle, ni l'interpréteur de référence, et elle ne demande au noyau aucune propriété qu'il n'a pas déjà (§ 8).
+
+*Révision 0.4 (31/12).* La propriétaire a confirmé la lecture de CLO-26 pour Q-C' (§ 5.1) et demandé de poursuivre vers
+l'option (C) de VER-26. La règle appliquée par le moteur, sa condition C1 amendée et la première mesure sont dans
+`docs/VERSIONS_LIBELLE.md`.
 
 *Révision 0.2 (26/12).* La fidélité binaire (fidèle, infidèle) de la 0.1 est remplacée par une **relation typée entre
 une version et le concept de la notation** (§ 3). La 0.1 contenait une faute du côté négatif : elle joignait le F d'une
@@ -402,7 +406,7 @@ qualification et les limites soient explicites, et que les clôtures admises res
 **Aucune exception de langue.** CLO-26 ne nomme aucune langue. Une clôture française déclarée dans un périmètre qualifié
 est donc recevable, côté Δ comme côté D, au même titre qu'une clôture anglaise. La question Q-C' de la 0.2 (étape 2,
 § 10.2) est **tranchée par CLO-26 selon une lecture du registre**, dans le sens de sa lecture (b), renforcée par
-l'évaluation indépendante : **lecture à confirmer par la propriétaire**. Elle assouplit en effet la lettre d'une option
+l'évaluation indépendante : **lecture confirmée par la propriétaire le 31/12**. Elle assouplit en effet la lettre d'une option
 que la propriétaire a choisie (Q-C, option A, « jamais en V1 »), et le registre ne la porte pas. Deux raisons la
 portent : CLO-26 est postérieure à Q-C et générale ; le commentaire même de Q-C pose la règle du périmètre pour toute
 langue. Une troisième est plus fragile : une règle qui fermerait le français seul nommerait une langue, ce que MUL-25
@@ -493,7 +497,7 @@ CLO-26 (§ 5.1). Précisément :
    française qualifiée (CLO-26) couvre les points de D (T4), et, pour toute notation, que si chaque version présente
    l'établit, avec ses propres points clos (T5) et sa formalisation (§ 4). Aucune clôture n'étant déclarée au 26/12,
    aucun code n'est `etabli` aujourd'hui, ni pour une description française, ni pour une notation qui a un libellé
-   français. Ce n'est plus une impossibilité de principe en V1 : la lecture stricte de Q-C' est retirée (§ 5.1), selon une lecture du registre à confirmer par la propriétaire.
+   français. Ce n'est plus une impossibilité de principe en V1 : la lecture stricte de Q-C' est retirée (§ 5.1), selon une lecture du registre confirmée par la propriétaire le 31/12.
 
 **Les contre-exemples cherchés, et pourquoi ils n'en sont pas :**
 - *Une autre version couvre le cas.* Elle ne couvre que le ⊥ de Δ (point 2 ci-dessus). Le ⊥ de D reste (T4).
@@ -721,7 +725,7 @@ pour « verbatim » un texte à la première personne qui n'est pas au registre 
 - *Caduc.* L'option (B) ; les ensembles Fid_N et Infid_N de la 0.1 ; la fidélité binaire ; le postulat F± comme règle
   appliquée (§ 3.5).
 - **Les clôtures** sont arbitrées par CLO-26 (§ 5.1) ; la question Q-C' est tranchée par elle selon une lecture du
-  registre, à confirmer par la propriétaire.
+  registre, confirmée par la propriétaire le 31/12.
 
 ## 10. Propriétés à tester (sur des K et des notations construits d'après cette spécification)
 
