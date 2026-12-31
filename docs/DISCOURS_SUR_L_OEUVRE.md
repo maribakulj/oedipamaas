@@ -1,4 +1,4 @@
-# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.0, 31/12, option désactivée)
+# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.1, 31/12, option désactivée)
 
 **Origine.** Une mesure sur 1 400 notices neuves (31/12, jugements par modèle, conventions de
 `docs/PERIMETRES_INDEXATION.md`) a donné, pour la meilleure case du moteur, 19 % de codes justes en anglais et 31 % en
@@ -21,7 +21,10 @@ donne `represente` à l'assertion, elle le garde (« This image depicts the perf
 
 **Aucune liste de mots pleins dans le moteur.** Les classes sont des synsets racines de WordNet, fermés par hyponymie, lus par
 WOLF en français, dans `oedipamaas/k/figuration_lexique.pl`. Un seul sens dans la classe suffit : la règle ne fait que retirer. Une
-ressource absente est une erreur.
+ressource absente est une erreur. Pour un nom commun, on lit les sens de son lemme et ceux de sa forme en minuscules :
+l'analyseur donne « draw » pour lemme au nom « drawing ».
+
+**Retirer un nom**, c'est retirer son entité, ses `nom/4` et ses propriétés.
 
 ## 2. Les règles
 
@@ -29,11 +32,11 @@ Option `discours` de `OEDIPAMAAS_SURETE`, désactivée par défaut, sur le chemi
 Elle ne change rien quand il est déjà requis.
 
 **D1, le récit.** Une assertion d'une proposition au passé fini est retirée : c'est l'expérience `passe_narratif`, reprise telle quelle, avec
-deux corrections de grammaire, qui valent sous `discours` seulement :
+deux corrections de grammaire, qui valent sous `discours` seulement. Une assertion niée n'est pas réécrite (le § 1 l'emporte) :
 - en français, être + participe passé n'est un passé composé que pour les verbes qui se conjuguent avec être (classe grammaticale
   `auxiliaire_etre` du lexique de lecture) ou les pronominaux. « Elle est accompagnée d'un enfant » est un passif présent ;
-- une forme en `-it` d'un infinitif en `-ir`, à la troisième personne du singulier et sans auxiliaire, est aussi un présent
-  (« il bénit », « elle saisit »). Elle n'est pas tenue pour passée.
+- une forme en `-it` d'un infinitif en `-ir`, à la troisième personne du singulier et sans auxiliaire, analysée au passé simple, est aussi un présent
+  (« il bénit », « elle saisit »). Elle n'est pas tenue pour passée. « Partit » et « ouvrit » en bénéficient à tort : on retire moins.
 
 **D2, le praticien nommé.** Un nom dont un sens est de la classe `praticien` (racines : painter, sculptor, photographer,
 printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, sans ses hyponymes) est retiré :
@@ -42,18 +45,20 @@ printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, s
   X », « X, a master draftsman »), attribut dont le sujet est un nom propre (« X is an artist »), ou complément en « as » /
   « comme » / « en tant que » d'un verbe dont le sujet est un nom propre.
 
-Le nom seul est retiré, avec ses propriétés. « Un peintre à son chevalet » reste figuré.
+« Un peintre à son chevalet » reste figuré.
 
-**D3, l'objet désigné.** Un nom commun `T`, qui n'est pas un nom de pont (`nom_de_pont/1`), est retiré, avec ses propriétés :
+**D3, l'objet désigné.** Un nom commun `T`, qui n'est pas un nom de pont (`nom_de_pont/1`), est retiré :
 - D3-a : s'il a un déterminant `PronType=Dem`, et un sens d'artefact ou d'écrit (fichiers `noun.artifact`,
-  `noun.communication`) : « this cup », « cette assiette ». Il ne l'est pas si le même lemme est déjà apparu avec un déterminant indéfini ;
+  `noun.communication`) : « this cup », « cette assiette ». Il ne l'est pas si le même lemme est déjà apparu avec un déterminant indéfini,
+  ni s'il a un sens de personne ou d'animal (`noun.person`, `noun.animal` : « this dog » a aussi un sens d'objet) ;
 - D3-b : s'il est de la classe `oeuvre` (`support_ou_representation`, plus les racines art, printmaking) et sujet défini
   ou possédé (« the sculpture », « her sculptures ») ou précédé de « each » / « chaque » ;
 - D3-c : si `T` relève de D3-a ou D3-b, ses compléments (`nmod` sans préposition de lieu, `compound`) qui sont eux-mêmes de la classe
   `oeuvre`, et leurs `compound` (« this set of fan paintings ») ;
-- D3-d : les cas de l'œuvre désignée de la règle X2 (`portees`), écrits ici `non_ancre`.
+- D3-d : les trois cas où la règle X2 (`portees`) donne à un nom la portée `oeuvre` hors de l'option `doute` : l'œuvre désignée, le sujet d'une figuration (« une affiche
+  montre… »), le contenant de la scène (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
 
-**D4, la fiche technique.** Une phrase sans verbe conjugué, sans sujet, dont la racine n'a pas de déterminant et n'est pas un nom de pont. Sa
+**D4, la fiche technique.** Une phrase sans verbe conjugué hors d'une subordonnée ou d'une participiale, dont la racine n'a ni sujet, ni objet, ni auxiliaire, dont la racine n'a pas de déterminant et n'est pas un nom de pont. Sa
 **liste** est faite de la racine et de ses `conj` ; ses **compléments**, des `nmod`, `appos`, `compound`, `flat` et `obl` nominaux
 de la liste, avec leurs `conj` et `nmod`. Soit la classe `matiere_ou_outil` (racines : writing implement, nib, ink, pigment, coloring
 material, paint, applicator, fabric, paper comme matière, metal, plant material, building material, plumbago). Un nom absent de la ressource est neutre. La phrase est une fiche
@@ -62,7 +67,8 @@ technique si :
 - deux noms au moins de la liste et des compléments sont de la classe `matiere_ou_outil`, ou un seul avec un nom neutre, et au plus la moitié de la liste est
   hors des deux classes (« Plume et encre brune », « Fusain sur papier »).
 
-On retire alors les noms qui sont de l'une des deux classes, et eux seuls. « Dessin d'un lion » garde le lion ; « Petites fleurs
+On retire alors, dans la liste, les noms de l'une des deux classes ; dans les compléments, ceux de `matiere_ou_outil` seulement (« Projet
+d'architecture » garde l'architecture). « Dessin d'un lion » garde le lion ; « Petites fleurs
 jaunes » ne change pas. L'analyseur se trompe souvent sur la catégorie de la racine (« Fusain » en adjectif, « Lavis » en verbe) :
 la règle accepte toute catégorie, pourvu qu'il n'y ait ni sujet, ni objet, ni auxiliaire.
 
