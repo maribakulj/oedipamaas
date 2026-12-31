@@ -35,8 +35,9 @@
     partielle, ou non_prise_en_charge qui a une requête : P-7), avec ou sans registre. Les comptes par raison sont sur la sortie d'erreur.
 
     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; § 11 du même document) : fidelite:corriger_lot3/2, après le lot 2, même règle.
-    FCR (complement_non_represente(Mots) ; § 13 du même document) : fidelite:corriger_complements/2, après le lot 3, sur les lignes compilee (qui passent
-    à partielle) et partielle (qui reçoivent la raison, pour information).
+    FCR (complement_non_represente(Mots) ; § 13 du même document) : fidelite:corriger_complements/2, après le lot 3 et, avec l'option, après la coordination
+    des classes (ci-dessous), sur les lignes compilee (qui passent à partielle) et partielle (qui reçoivent la raison, pour information). L'ordre est :
+    coordination, puis FCR, puis R3. Les comptes de FCR se font contre la liste qui le précède.
     Sortie d'erreur : l'état de l'interrupteur de C21 (fidelite:interrupteur_detecteur/2 : actif par défaut), les lignes d'avant qui passent de compilee à partielle (par détecteur et par
     langue), les lignes qui portent chaque raison (tous statuts), et les atomes dont la préposition source est introuvable (aucune raison ; fidelite:atomes_sans_preposition/2).
 
@@ -44,8 +45,9 @@
     (socle/coordination_classes.pl ; BASE/definitions_index.pl doit avoir été construit avec le même réglage ; requetes_index.code.empreinte
     porte alors le paramètre coordination_classes). Avec elle seulement : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
     renforcée (note renforcee(coordination_de_classe)) et les raisons de la coordination, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
+    FCR vient ensuite, sur la suffisante finale, puis R3.
 
-    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3 et la coordination) passent par renforcement:controler_compilations/1 AVANT l'ouverture
+    F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3, la coordination puis FCR) passent par renforcement:controler_compilations/1 AVANT l'ouverture
     de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
     la commande s'arrête et aucun fichier de l'index n'est écrit.  */
 :- initialization(main, main).
@@ -127,7 +129,7 @@ main :-
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
     comptes_du_lot3(Cs2, Cs3),
-    comptes_fcr(Cs3, Cs),
+    comptes_fcr(Cs4, Cs),                                         % la liste juste avant FCR : après la coordination (Cs4 = Cs3 sans l'option)
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes

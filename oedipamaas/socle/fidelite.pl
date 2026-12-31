@@ -21,7 +21,7 @@
                                      role(_, lieu|instrument, _) (relation_generalisee(Prep, Role) ; C21 derrière l'interrupteur interrupteur_detecteur(c21, _))
       C24        corriger_lot3/2     (dans le même prédicat, après C20 et C21, sur les seules lignes de type gabarit) la parenthèse non classée dont les mots ne sont pas lus :
                                      parenthese_non_lue(C), la garde de requetes_iconclass:parentheses_non_lues/3 étendue au gabarit
-      FCR        corriger_complements/2 (sur l'ensemble, après le lot 3 ; § FCR ci-dessous) un mot du libellé qui n'est pas représenté :
+      FCR        corriger_complements/2 (sur l'ensemble, après le lot 3 et, avec l'option, la coordination ; § FCR ci-dessous) un mot du libellé qui n'est pas représenté :
                                      complement_non_represente(Mots)
     et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
     de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
@@ -198,6 +198,7 @@
 :- use_module(arbre, []).
 :- use_module(interpretation, []).          % lieu_case/1, instrument_case/1 (lot 3 : C20, C21)
 :- use_module(bilan_mots, []).              % FCR : le bilan des mots du libellé
+:- use_module(renforcement, []).            % FCR, D5 : relancer_si_hors_registre/1 (R3 bis)
 
 % --- les mots -------------------------------------------------------------------------------------------------------------
 
@@ -1207,7 +1208,8 @@ raisons_fcr(Type, N, L, F, Rs) :-
     bilan_mots:reste_non_represente(L, Type, Ph, As, Mots),
     ( Mots == [] -> Rs = [] ; Rs = [complement_non_represente(Mots)] ).
 
-% corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 (la suffisante est alors finale), ligne par
+% corriger_complements(+Compilations0, -Compilations) : FCR sur la liste de compilation/8, APRÈS corriger_lot3/2 et, avec l'option de la coordination
+% des classes, APRÈS requetes_iconclass:corriger_coordination/3 (la suffisante est alors finale ; ordre : coordination, puis FCR, puis R3), ligne par
 % ligne, dans le champ. Une compilee dont le reste n'est pas vide devient partielle (les notes recuperee(_) en sont retirées, comme aux lots 2 et 3) ;
 % une partielle reçoit la raison à la fin, pour information, sans autre changement ; les autres statuts sont rendus tels quels. Un détecteur en erreur
 % ou en échec est une raison comme une autre (detecteur_en_erreur(fcr, E), detecteur_en_echec(fcr)) : jamais un silence.
@@ -1235,11 +1237,17 @@ avec_raisons_fcr(Rn, partielle, Rs, partielle, Rs1) :- append(Rs, Rn, Rs1).
 %   non_demande                  la définition n'est ni compilee ni partielle ;
 %   examinee                     le bilan a été fait sur la suffisante de la requête compilee ;
 %   hors_champ(Motif)            gabarit (D2), individu ou recit (biographie) : inchangée ;
-%   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée.
+%   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée ;
+%   requete_en_erreur(E)         compiler/3 a levé l'exception E (ex. : coordination_mal_formee, avec l'option de la coordination des classes) :
+%                                inchangée. Comme compiler_tout.pl (R3 bis), une note renforcee(R) hors registre est d'abord relancée
+%                                (renforcement:relancer_si_hors_registre/1) : elle arrête la commande. compiler_definitions.pl compte et imprime ce cas.
 corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
     memberchk(St0, [compilee, partielle]), !,
-    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)),
-    (   Sq == compilee
+    catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)), E,
+          ( renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) )),     % R3 bis : hors registre = arrêt ; sinon, l'examen le dit
+    (   nonvar(Erreur)
+    ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception), St = St0, Rs = Rs0
+    ;   Sq == compilee
     ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
         corriger_complements([compilation(N, L, T, S, Ne, St0, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
     ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0

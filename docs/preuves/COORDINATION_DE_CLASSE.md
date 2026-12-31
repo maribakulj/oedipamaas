@@ -329,7 +329,7 @@ comitatif est traité comme tout autre : (1) à (5) s'appliquent, avec l'hypoth�
 | `definitions:exigences_en_union/4` | l'union, recalculée, lue par le typage de K (`adaptateur_iconclass:definition_classe/3`) |
 | `requetes_iconclass:compiler/3` | la suffisante, la note, les raisons |
 | `requetes_iconclass:version_union/3` | dans le lot (`compiler_tout.pl`), l'union des lignes que la règle change, pour les étapes d'ensemble |
-| `requetes_iconclass:corriger_coordination/3` | la suffisante, la note et les raisons après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite |
+| `requetes_iconclass:corriger_coordination/3` | la suffisante, la note et les raisons après C8, C9, C14 et les lots 2 et 3 ; C8 et C9 repassent ensuite. Viennent ensuite FCR (`fidelite:corriger_complements/2`), qui lit la suffisante finale, puis R3 : coordination, puis FCR, puis R3 |
 
 La note est émise par le code ; tant que le registre est vide, `compiler/3` lève `regle_hors_registre` sur toute ligne que
 la règle renforce (R3 de F-28 : ni repli, ni ligne silencieuse).

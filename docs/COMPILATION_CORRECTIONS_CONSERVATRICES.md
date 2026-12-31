@@ -880,7 +880,8 @@ Chaque mot de la lecture de la partie 1 est d'une seule catégorie : **dispensé
 Un reste non vide donne la raison `complement_non_represente(Mots)`, où `Mots` est la liste des formes du texte, dans l'ordre. Une ligne `compilee` devient
 `partielle` ; une ligne déjà `partielle` reçoit la raison à la fin, pour information ; les autres lignes (`non_prise_en_charge`, `invalide`) ne changent
 pas. Le détecteur ne change ni suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et
-`compiler_avec_voisins/3`.
+`compiler_avec_voisins/3`. Avec l'option de la coordination des classes (désactivée par défaut), il s'applique après elle, qui peut changer la
+suffisante : coordination, puis FCR, puis le contrôle R3. Les comptes de FCR se font contre la liste qui le précède.
 
 La raison FCR ne retire aucune raison. Elle ne retire une note `recuperee(_)` que lorsqu'elle retire le statut `compilee` (lot 1 : la note n'est portée
 que par une ligne `compilee`) ; un tel retrait se liste à chaque mesure.
@@ -893,6 +894,11 @@ comme les autres ; un mot dispensé ou représenté n'y est pas, même si une au
 suffisante. Quand `compiler/3` ne rend pas la requête `compilee`, la définition n'est pas examinée (§ 13.2). Les corrections d'ensemble (C14, lots 2 et 3,
 voisinage) ne sont pas connues à cette étape : une définition peut recevoir la raison alors que sa ligne de requête, rendue partielle par l'une d'elles,
 porte un autre reste.
+
+Quand `compiler/3` lève une exception, la définition est rendue inchangée, sans examen, avec `Examen = requete_en_erreur(E)` ; `compiler_definitions.pl`
+compte ces définitions à part et les imprime une à une, avec l'exception. Une note `renforcee(R)` hors registre n'est pas dans ce cas : elle est relancée
+(`renforcement:relancer_si_hors_registre/1`, R3 bis) et arrête la commande, comme dans `compiler_tout.pl`. Cas connu : avec l'option de la coordination des
+classes, `compiler/3` lève `coordination_mal_formee` sur `43C7123` fr (défaut de la règle, non corrigé : `docs/mesures/COORDINATION_DE_CLASSE_2612.md`).
 
 Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 
