@@ -38,7 +38,8 @@
     compiler_avec_voisins/3) ; compiler/3, seul, ne les applique pas.
     Lot 3 (C20, C21 : relation_generalisee(Prep, lieu), relation_generalisee(Prep, instrument) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 11) : fidelite:corriger_lot3/2,
     après le lot 2, au même endroit ; et remplace/2 ne tient plus pour couverte une préposition de lieu_case/1 ou d'instrument_case/1.
-    FCR (complement_non_represente(Mots) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) : fidelite:corriger_complements/2, après le lot 3, au même endroit : un mot
+    FCR (complement_non_represente(Mots) ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13) : fidelite:corriger_complements/2, après le lot 3 et, avec
+    l'option de la coordination des classes, après celle-ci (ordre : coordination, puis FCR, puis R3 ; compiler_tout.pl, compiler_avec_voisins/3) : un mot
     du libellé que ni sa fonction dans l'arbre ne dispense ni la suffisante ne représente rend la ligne partielle (une ligne déjà partielle reçoit aussi la
     raison) ; compiler/3, seul, ne l'applique pas.
     F-28 R3 : après ces étapes d'ensemble (la dernière comprise), les raisons finales de chaque ligne repassent par renforcement:controler_compilations/1
@@ -95,9 +96,9 @@
     est distribué aux autres, sauf à un terme qui a déjà un dépendant de même relation, et la ligne est alors partielle
     (partage_non_distribue) (classes ; chaque terme qui le reçoit le
     requiert en plus, et la suffisante implique celle de la lecture locale). La compilation décrite ci-dessus, gardes comprises,
-    se fait sur l'union ; la coordination est appliquée en dernier
-    (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après les étapes
-    d'ensemble). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
+    se fait sur l'union ; la coordination est appliquée après elle
+    (compiler/3 : appliquer_coordination/3 ; compiler_avec_voisins/3 et compiler_tout.pl : corriger_coordination/3, après C8, C9, C14
+    et les lots 2 et 3 ; viennent ensuite FCR, qui lit la suffisante finale, puis R3 : coordination, puis FCR, puis R3). Portée douteuse (coordinateurs mêlés, marqueur d'exception, expression figée de la ressource lexicale) : la
     suffisante est inchangée et la ligne est partielle (portee_coordination_ambigue, coordination_sous_exception,
     coordination_figee). De même quand le libellé porte une coordination et qu'après un comitatif (« with », « avec ») une
     virgule ou un point-virgule sans coordinateur ouvre un autre segment (coordination_portee_comitative) : le groupement
@@ -170,7 +171,8 @@ marque_de_coordination(coordination_incomplete).
 marque_de_coordination(coordination_non_analysee).
 marque_de_coordination(coordination_sous_frequence).
 
-% corriger_coordination(+Compilations0, +Coordinations, -Compilations) : la dernière étape d'ensemble : la coordination de
+% corriger_coordination(+Compilations0, +Coordinations, -Compilations) : la dernière étape d'ensemble qui change une suffisante (viennent
+% ensuite FCR, puis le contrôle R3 : coordination, puis FCR, puis R3) : la coordination de
 % chaque ligne, puis C8 et C9 une seconde fois sur les suffisantes changées (docs/RENFORCEMENT_SUFFISANTE.md, § 2, R6 : les
 % corrections s'appliquent après un renforcement). Les raisons déjà acquises sur l'union restent : une ligne n'y gagne jamais
 % « compilee » (une collision ou une divergence que le renforcement ferait disparaître est gardée). L'appelant contrôle

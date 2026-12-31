@@ -872,7 +872,7 @@ raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un dét
 
 ## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.6 du 31/12)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6. Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (et v0.7 pour D5). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
@@ -880,7 +880,8 @@ Chaque mot de la lecture de la partie 1 est d'une seule catégorie : **dispensé
 Un reste non vide donne la raison `complement_non_represente(Mots)`, où `Mots` est la liste des formes du texte, dans l'ordre. Une ligne `compilee` devient
 `partielle` ; une ligne déjà `partielle` reçoit la raison à la fin, pour information ; les autres lignes (`non_prise_en_charge`, `invalide`) ne changent
 pas. Le détecteur ne change ni suffisante, ni nécessaire, ni type, ni famille. Il s'applique après le lot 3, dans `compiler_tout.pl` et
-`compiler_avec_voisins/3`.
+`compiler_avec_voisins/3`. Avec l'option de la coordination des classes (désactivée par défaut), il s'applique après elle, qui peut changer la
+suffisante : coordination, puis FCR, puis le contrôle R3. Les comptes de FCR se font contre la liste qui le précède.
 
 La raison FCR ne retire aucune raison. Elle ne retire une note `recuperee(_)` que lorsqu'elle retire le statut `compilee` (lot 1 : la note n'est portée
 que par une ligne `compilee`) ; un tel retrait se liste à chaque mesure.
@@ -893,6 +894,15 @@ comme les autres ; un mot dispensé ou représenté n'y est pas, même si une au
 suffisante. Quand `compiler/3` ne rend pas la requête `compilee`, la définition n'est pas examinée (§ 13.2). Les corrections d'ensemble (C14, lots 2 et 3,
 voisinage) ne sont pas connues à cette étape : une définition peut recevoir la raison alors que sa ligne de requête, rendue partielle par l'une d'elles,
 porte un autre reste.
+
+Quand `compiler/3` lève une exception E ou échoue, l'examen est impossible et la définition n'est pas tenue pour vérifiée (v0.7 ; retrait pur) : une
+définition `compilee` devient `partielle` avec la raison `detecteur_en_erreur(fcr, E)` (échec : `detecteur_en_echec(fcr)`), ses notes `recuperee(_)`
+retirées ; une définition `partielle` reçoit la raison à la fin. `Examen = requete_en_erreur(E)` (échec : `requete_en_echec`) ;
+`compiler_definitions.pl` compte ces définitions à part et les imprime une à une. Laisser la définition inchangée garderait un `compilee` que FCR n'a
+pas pu vérifier. Une note `renforcee(R)` hors registre n'est pas dans ce cas : elle est relancée (`renforcement:relancer_si_hors_registre/1`, R3 bis) et
+arrête la commande, comme dans `compiler_tout.pl`. Le cas où `compiler/3` réussit sans rendre la requête `compilee` ne change pas
+(`requete_non_compilee`, rien n'est ajouté). Cas connu : avec l'option de la coordination des classes, `compiler/3` lève `coordination_mal_formee` sur
+`43C7123` fr (défaut de la règle, non corrigé : `docs/mesures/COORDINATION_DE_CLASSE_2612.md`).
 
 Un mot n'est dispensé que par sa fonction dans l'arbre. La liste est fermée :
 
