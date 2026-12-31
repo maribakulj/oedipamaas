@@ -11,14 +11,19 @@
             par la coordination ;
         S2  le compte « FCR : N lignes compilee passent à partielle … dont K renforcées avant » de compiler_tout.pl se fait entre la liste
             juste avant FCR (après la coordination) et la liste après FCR ;
-        S3  SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7 (31/12, SHA-256 55044c97925cd5747945cd8932d007444bde2e6a2e109be3dc50a325eab544a5 ;
-            /home/user/donnees/etudes/fidelite_complements_3012/) : D5, quand requetes_iconclass:compiler/3 ne peut pas rendre la requête
-            pendant fidelite:corriger_statut_de_definition/7. Une exception que renforcement:relancer_si_hors_registre/1 relance est
-            relancée. Toute autre exception E, ou un échec, est un examen impossible : une définition compilee devient partielle avec la
-            raison detecteur_en_erreur(fcr, E) (échec : detecteur_en_echec(fcr)), ses notes recuperee(_) retirées ; une définition partielle
-            reçoit la raison à la fin ; Examen = requete_en_erreur(E) (échec : requete_en_echec), imprimé par compiler_definitions.pl. Rien
-            ne gagne compilee ; la compilation des définitions ne s'arrête pas. Cas distinct : compiler/3 réussit sans rendre la requête
-            compilee, rien n'est ajouté (requete_non_compilee).
+        S3  SPEC_COMPLEMENT_NON_REPRESENTE.md (/home/user/donnees/etudes/fidelite_complements_3012/), v0.7 puis v0.7.1 (31/12, SHA-256 de la
+            version lue : 875f265d74d095ef698c400d741806ab31bab4c17974fbe59dee4de24dd30976) : D5, quand requetes_iconclass:compiler/3 ne peut
+            pas rendre la requête pendant fidelite:corriger_statut_de_definition/7. Une exception que renforcement:relancer_si_hors_registre/1
+            relance est relancée. Toute autre exception E (hors S5), ou un échec, est un examen impossible : une définition compilee devient
+            partielle avec la raison detecteur_en_erreur(fcr, E) (échec : detecteur_en_echec(fcr)), ses notes recuperee(_) retirées ; une
+            définition partielle reçoit la raison à la fin ; Examen = requete_en_erreur(E) (échec : requete_en_echec). Rien ne gagne
+            compilee. Cas distinct : compiler/3 réussit sans rendre la requête compilee, rien n'est ajouté (requete_non_compilee).
+        S4  v0.7.1, B1 : les raisons écrites dans definitions_index.pl et requetes_index.pl le sont après copy_term et
+            numbervars(…, 0, _, [singletons(true)]), aux deux sites d'écriture, jamais dans fidelite.pl. Une ligne sans variable ne change
+            pas d'un octet ; deux constructions identiques écrivent les mêmes octets.
+        S5  v0.7.1, Q3 : error(resource_error(_), _) est toujours relancée par D5.
+        S6  v0.7.1, Q3 : sans --coordination-classes, au moins un examen impossible fait arrêter compiler_definitions.pl en erreur, lignes
+            imprimées, SANS écrire definitions_index.pl. Avec l'option, ils sont comptés, imprimés, et l'index est écrit.
     Les attendus viennent de cette spécification, jamais des sorties du code testé. Le code n'est lu que pour ses noms, ses signatures et le
     format des lignes qu'il écrit.
 
@@ -32,8 +37,9 @@
 
     Les notations factices disent leur profil : z.S.C.F.K (lignes de requête) : S = c (compilee), p (partielle), n (non_prise_en_charge) ;
     C = a (pas de coordination), r (renforce), q (rend partielle, suffisante inchangée), b (renforce et rend partielle) ; F = f (FCR trouve un
-    reste), g (aucun reste), h (FCR pose une note hors registre, pour le contrôle R3) ; K : un numéro. d.S.M.K (définitions) : S = c, p, n ; M = garde, reste, partielle (requête partielle), erreur
-    (compiler/3 lève une exception ordinaire), echec (compiler/3 échoue), hors_registre (compiler/3 lève l'exception que R3 bis relance).
+    reste), g (aucun reste), h (FCR pose une note hors registre, pour le contrôle R3), v (le détecteur de FCR est en erreur, et l'erreur porte
+    des variables libres) ; K : un numéro. d.S.M.K (définitions) : S = c, p, n ; M = garde, reste, partielle (requête partielle), erreur
+    (compiler/3 lève une exception ordinaire), echec (compiler/3 échoue), terme (compiler/3 lève le terme donné par ocf_terme/2), hors_registre (compiler/3 lève l'exception que R3 bis relance).
 
     GÉNÉRATEURS. Graine fixée 20261231 et graine variable OEDIPAMAAS_GRAINE (défaut : l'horloge), écrite sur la sortie d'erreur.  */
 :- encoding(utf8).
@@ -58,7 +64,7 @@
 :- use_module(library(pcre)).
 :- use_module(library(prolog_wrap)).
 
-:- dynamic ocf_dossier/1, ocf_liste_r3/1.
+:- dynamic ocf_dossier/1, ocf_liste_r3/1, ocf_terme/2.
 :- prolog_load_context(directory, D), asserta(ocf_dossier(D)).
 
 % ================================================================================================================================
@@ -130,7 +136,9 @@ doublure(Tete, Corps) :- wrap_predicate(Tete, ocf, _Enveloppe, Corps).
 % la compilation d'une ligne par compiler/3 : sur l'union, puis (sous l'option) la coordination appliquée. Seules comptent ici les
 % marques que version_union/3 lit (la note ou une raison de la coordination) ; la ligne finale est refaite par le code testé
 doublure_compiler(N, L, C) :-
-    (   profil(N, S, Co, _)
+    (   ocf_terme(N, E)
+    ->  throw(E)
+    ;   profil(N, S, Co, _)
     ->  ligne_union(N, L, compilation(N, L, T, Q, Ne, St, Rs0, Fa)),
         (   coordination_classes:coordination_classes_active, S \== n, Co \== a
         ->  coordination_de(Co, appliquer(Su, Ra)),
@@ -144,6 +152,7 @@ doublure_compiler(N, L, C) :-
     ;   existence_error(profil, N)
     ).
 
+requete_de_definition(terme, N, _, _) :- !, ocf_terme(N, E), throw(E).
 requete_de_definition(echec, _, _, _) :- !, fail.
 requete_de_definition(erreur, _, _, _) :- !, throw(error(type_error(integer, a), context(essai/0, erreur_ordinaire))).
 requete_de_definition(hors_registre, _, _, _) :- !, throw(error(renforcement(regle_hors_registre(r_essai)), _)).
@@ -163,6 +172,8 @@ doublure_fcr(Cs0, Cs) :- maplist(fcr_ligne, Cs0, Cs).
 fcr_ligne(compilation(N, L, T, S, Ne, St0, Rs0, Fa), compilation(N, L, T, S, Ne, St, Rs, Fa)) :-
     (   memberchk(St0, [compilee, partielle]), S = requete(_, F), a_un_reste(N)
     ->  St = partielle, append(Rs0, [complement_non_represente([vu(F)])], Rs)
+    ;   profil(N, _, _, v), memberchk(St0, [compilee, partielle]), S = requete(_, _)
+    ->  St = partielle, append(Rs0, [detecteur_en_erreur(fcr, error(erreur_de_detecteur, context(_, _)))], Rs)
     ;   profil(N, _, _, h)                      % négatif de « puis R3 » : FCR pose une note dont la règle n'est pas au registre
     ->  St = St0, append(Rs0, [renforcee(r_posee_par_fcr)], Rs)
     ;   St = St0, Rs = Rs0
@@ -225,7 +236,9 @@ avec_dossier(D, But) :-
 ecrire_fichier(D, Nom, Termes) :-
     directory_file_path(D, Nom, F),
     setup_call_cleanup(open(F, write, S, [encoding(utf8)]),
-        ( format(S, ":- encoding(utf8).~n", []), forall(member(T, Termes), portray_clause(S, T)) ),
+        ( format(S, ":- encoding(utf8).~n", []),
+          % write_canonical, et non portray_clause : un terme '$VAR'(_) donné à lever doit arriver tel quel
+          forall(member(T, Termes), ( write_canonical(S, T), format(S, ".~n", []) )) ),
         close(S)).
 
 lire_termes(F, Ts) :-
@@ -242,12 +255,15 @@ fausse_base(D, Lignes) :-
     directory_file_path(D, 'ressources.pl', R), qcompile(R).
 
 % lancer(+D, +Programme, +Args, -Code, -Erreur) : le programme de outils/, précédé des doublures de ce fichier
-lancer(D, Rel, Args, Code, Err) :-
+lancer(D, Rel, Args, Code, Err) :- lancer(D, Rel, Args, [], Code, Err).
+lancer(D, Rel, Args, Termes, Code, Err) :-
+    findall((:- assertz(ocf_terme(N, E))), member(N-E, Termes), Faits),
     racine(Racine), directory_file_path(Racine, Rel, Prog),
     ocf_dossier(Dt), directory_file_path(Dt, 'test_ordre_coordination_fcr.pl', Ici),
     directory_file_path(D, 'r3.pl', R3),
     ecrire_fichier(D, 'doublures.pl',
-                   [ (:- create_prolog_flag(ocf_fichier_r3, R3, [type(atom)])), (:- ensure_loaded(Ici)), (:- installer_les_doublures) ]),
+                   [ (:- create_prolog_flag(ocf_fichier_r3, R3, [type(atom)])), (:- ensure_loaded(Ici)), (:- installer_les_doublures)
+                   | Faits ]),
     directory_file_path(D, 'doublures.pl', Doublures),
     directory_file_path(D, 'erreur.txt', FErr),
     setup_call_cleanup(
@@ -270,13 +286,44 @@ compiler_tout(Option, Lignes, r(Code, Err, Ecrites, R3)) :-
         directory_file_path(D, 'r3.pl', F3),
         ( exists_file(F3) -> lire_termes(F3, [R3]) ; R3 = absent ) )).
 
-compiler_definitions(Lignes, r(Code, Err, Statuts)) :-
+% compiler_definitions(+Option, +Lignes, +Termes, -r(Code, Erreur, Index, Statuts)) : compiler_definitions.pl sur la base factice, sans
+% ou avec --coordination-classes. Avant le lancement, definitions_index.pl n'existe pas. Index : absent, ou le texte écrit
+compiler_definitions(Option, Lignes, Termes, r(Code, Err, Texte, Statuts)) :-
     avec_dossier(D, (
         fausse_base(D, Lignes),
-        lancer(D, 'outils/definitions/compiler_definitions.pl', [D], Code, Err),
-        directory_file_path(D, 'definitions_index.pl', Index),
-        lire_termes(Index, Ts),
-        findall(N-L-St-Rs, member(statut(N, L, St, Rs), Ts), Statuts) )).
+        directory_file_path(D, 'definitions_index.pl', Index), delete_file(Index),
+        ( Option == avec -> Args = [D, '--coordination-classes'] ; Args = [D] ),
+        lancer(D, 'outils/definitions/compiler_definitions.pl', Args, Termes, Code, Err),
+        (   exists_file(Index)
+        ->  read_file_to_string(Index, Texte, [encoding(utf8)]), lire_termes(Index, Ts),
+            findall(N-L-St-Rs, member(statut(N, L, St, Rs), Ts), Statuts)
+        ;   Texte = absent, Statuts = []
+        ) )).
+
+% compiler_tout_texte(+Lignes, +Termes, -Texte) : requetes_index.pl écrit sans l'option
+compiler_tout_texte(Lignes, Termes, Texte) :-
+    avec_dossier(D, (
+        fausse_base(D, Lignes),
+        lancer(D, 'outils/requetes/compiler_tout.pl', [D, '--sans-registre'], Termes, Code, Err),
+        exiger_code(Code, Err),
+        directory_file_path(D, 'requetes_index.pl', Index),
+        read_file_to_string(Index, Texte, [encoding(utf8)]) )).
+
+% la ligne attendue d'après la spécification : les raisons après copy_term et numbervars(singletons), écrites en ~q
+raisons_a_ecrire(Rs0, Rs) :- copy_term(Rs0, Rs), numbervars(Rs, 0, _, [singletons(true)]).
+ligne_de_statut(N, L, St, Rs0, Ligne) :-
+    raisons_a_ecrire(Rs0, Rs), format(string(Ligne), "statut(~q, ~q, ~q, ~q).", [N, L, St, Rs]).
+ligne_de_requete(N, L, T, S, St, Rs0, Fa, Ligne) :-
+    raisons_a_ecrire(Rs0, Rs), format(string(Ligne), "requete_compilee(~q, ~q, ~q, ~q, ~q, ~q, ~q, ~q).", [N, L, T, S, S, St, Rs, Fa]).
+
+% les lignes attendues qui manquent au texte (chaque ligne attendue avec ce qui a été écrit pour sa notation)
+lignes_absentes(Texte, Attendues, Absentes) :-
+    split_string(Texte, "\n", "", Ecrites),
+    findall(attendue(N, A)-ecrite(Es),
+            ( member(N-A, Attendues), \+ memberchk(A, Ecrites),
+              format(string(Marque), "(~q, ", [N]),
+              findall(E, ( member(E, Ecrites), sub_string(E, _, _, _, Marque), \+ sub_string(E, 0, _, _, "definition(") ), Es) ),
+            Absentes).
 
 exiger_succes(r(Code, Err, Ecrites, _)) :- exiger_code(Code, Err), assertion(Ecrites \== absent).
 exiger_code(Code, Err) :- ( Code == 0 -> true ; format(user_error, "~s~n", [Err]) ), assertion(Code == 0).
@@ -460,7 +507,7 @@ avec_issue(Issue, But) :-
         unwrap_predicate(requetes_iconclass:compiler/3, ocf_exc)).
 
 % ce que renforcement:relancer_si_hors_registre/1 relance, d'après son énoncé (R3 bis)
-a_relancer(E) :- nonvar(E), E = error(renforcement(regle_hors_registre(_)), _).
+a_relancer(E) :- nonvar(E), ( E = error(renforcement(regle_hors_registre(_)), _) -> true ; E = error(resource_error(_), _) ).   % S3, S5
 
 % la même exception (le contexte d'une erreur peut être complété à la levée)
 meme_exception(E, E2) :- E = error(F, _), !, nonvar(E2), E2 = error(F2, _), F2 =@= F.
@@ -512,7 +559,7 @@ test(les_autres_exceptions_ne_sont_pas_relancees,
                          error(renforcement(revue_vide(r)), _),
                          renforcement(regle_hors_registre(r)),
                          error(regle_hors_registre(r), _),
-                         error(resource_error(memory), _),
+                         error(type_error(resource_error, x), _),
                          boum, "boum", 42 ]))]) :-
     verifier_d5(compilee, [], E).
 % témoin : une définition ni compilee ni partielle n'est pas examinée (compiler/3 n'est pas demandé)
@@ -538,7 +585,7 @@ test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
 test(la_compilation_des_definitions_continue) :-
     L = ['d.c.erreur.1'-en, 'd.c.reste.2'-en, 'd.p.erreur.3'-en, 'd.c.garde.4'-en, 'd.p.reste.5'-en, 'd.c.partielle.6'-en,
          'd.n.erreur.7'-en, 'd.c.erreur.8'-en, 'd.c.echec.9'-en, 'd.p.echec.10'-en, 'd.n.echec.11'-en],
-    compiler_definitions(L, r(Code, Err, Statuts0)), exiger_code(Code, Err),
+    compiler_definitions(avec, L, [], r(Code, Err, _, Statuts0)), exiger_code(Code, Err),
     f_union(F), Reste = complement_non_represente([vu(F)]),
     Erreur = detecteur_en_erreur(fcr, type_error(integer, a)), Echec = detecteur_en_echec(fcr),
     maplist(normaliser, Statuts0, Statuts1), msort(Statuts1, Obtenus),
@@ -551,10 +598,10 @@ test(la_compilation_des_definitions_continue) :-
     assertion(Obtenus == Attendus),
     assertion(sub_string(Err, _, _, _, "requete_en_erreur")),
     assertion(sub_string(Err, _, _, _, "requete_en_echec")).
+% sous l'option, seule la relance arrête la commande (S6 ne s'applique pas)
 test(la_regle_hors_registre_arrete_la_compilation_des_definitions) :-
-    L = ['d.c.garde.1'-en, 'd.c.hors_registre.2'-en],
-    avec_dossier(D, ( fausse_base(D, L), lancer(D, 'outils/definitions/compiler_definitions.pl', [D], Code, Err) )),
-    assertion(Code \== 0), assertion(sub_string(Err, _, _, _, "regle_hors_registre")).
+    compiler_definitions(avec, ['d.c.garde.1'-en, 'd.c.hors_registre.2'-en], [], r(Code, Err, Index, _)),
+    assertion(Code \== 0), assertion(sub_string(Err, _, _, _, "regle_hors_registre")), assertion(Index == absent).
 
 :- end_tests(d5_exception).
 
@@ -564,7 +611,7 @@ normaliser_raison(detecteur_en_erreur(fcr, error(F, _)), detecteur_en_erreur(fcr
 normaliser_raison(R, R).
 
 exception_au_hasard(P, E) :-
-    random_member(Forme, [atome, entier, chaine, erreur, erreur, hors_registre, hors_registre, renforcement, compose]),
+    random_member(Forme, [atome, entier, chaine, erreur, erreur, hors_registre, hors_registre, ressource, ressource, renforcement, compose]),
     exception_au_hasard(Forme, P, E).
 exception_au_hasard(atome, _, E) :- random_member(E, [boum, echec, time_limit_exceeded, regle_hors_registre]).
 exception_au_hasard(entier, _, E) :- random_between(-5, 5, E).
@@ -575,5 +622,202 @@ exception_au_hasard(erreur, _, error(F, _)) :-
 exception_au_hasard(hors_registre, _, error(renforcement(regle_hors_registre(R)), _)) :- random_member(R, [r, s(t), "u", 3]).
 exception_au_hasard(renforcement, _, error(renforcement(M), _)) :-
     random_member(M, [preuve_absente(r, p), revue_vide(r), regle_en_double(r), regle_mal_formee(r, p, v)]).
+exception_au_hasard(ressource, _, error(resource_error(R), C)) :-
+    random_member(R, [memory, stack, table_space, c_stack, x(1)]), random_member(C, [_, context(_, _), context(a/0, plein)]).
 exception_au_hasard(compose, P, E) :-
     (   P > 0 -> P1 is P - 1, exception_au_hasard(P1, X), random_member(E, [f(X), erreur(X), renforcement(X)]) ; E = f(a) ).
+
+% ================================================================================================================================
+% S5 : une erreur de ressource est relancée par D5
+% ================================================================================================================================
+
+% une vraie pile débordée : compiler/3 récurse sans fin, dans un fil dont la pile est bornée
+recurser(N, [N|L]) :- M is N + 1, recurser(M, L).
+
+:- begin_tests(d5_ressource).
+
+test(erreur_de_ressource_relancee,
+     [forall((member(St0-Rs0, [compilee-[], partielle-[adjectif_perdu(a)]]),
+              member(E, [ error(resource_error(memory), _), error(resource_error(stack), context(a/0, plein)),
+                          error(resource_error(table_space), _), error(resource_error(_), _) ])))]) :-
+    examiner(St0, Rs0, leve(E), R), assertion(( R = leve(X), meme_exception(E, X) )).
+% négatif : ce qui ressemble à une erreur de ressource sans en être une reste un examen impossible
+test(les_voisines_ne_sont_pas_relancees,
+     [forall(member(E, [ resource_error(memory), error(resource_error, _), error(type_error(resource_error, x), _),
+                         error(f(resource_error(memory)), _), f(error(resource_error(memory), _)) ]))]) :-
+    examiner(compilee, [], leve(E), R),
+    assertion(( R = rendu(partielle, [detecteur_en_erreur(fcr, _)], requete_en_erreur(_)) )).
+% limite : une définition qui n'est pas examinée ne demande rien à compiler/3
+test(statut_non_examine, [forall(member(St0, [non_prise_en_charge, invalide]))]) :-
+    examiner(St0, [y], leve(error(resource_error(memory), _)), R), assertion(R == rendu(St0, [y], non_demande)).
+% limite : un débordement de pile réel
+test(debordement_de_pile_reel_relance) :-
+    setup_call_cleanup(
+        wrap_predicate(requetes_iconclass:compiler(_, _, _), ocf_pile, _, user:recurser(0, _)),
+        ( thread_create(( catch(( fidelite:corriger_statut_de_definition('d.c.x.1', en, compilee, [], St, _, _)
+                                -> R = rendu(St) ; R = echec ), X, R = leve(X)),
+                          thread_exit(R) ), Id, [stack_limit(8 000 000)]),
+          thread_join(Id, Issue) ),
+        unwrap_predicate(requetes_iconclass:compiler/3, ocf_pile)),
+    assertion(Issue = exited(leve(error(resource_error(_), _)))).
+test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
+    format(user_error, "graine (ressource) : ~w~n", [G]),
+    set_random(seed(G)),
+    forall(between(1, 100, _),
+           ( exception_au_hasard(ressource, 0, E), random_member(St0, [compilee, partielle]), verifier_d5(St0, [a], E) )).
+% de bout en bout : même sous l'option, la commande s'arrête et n'écrit pas l'index
+test(la_compilation_des_definitions_s_arrete) :-
+    compiler_definitions(avec, ['d.c.garde.1'-en, 'd.c.terme.2'-en], ['d.c.terme.2'-error(resource_error(memory), _)],
+                         r(Code, Err, Index, _)),
+    assertion(Code \== 0), assertion(sub_string(Err, _, _, _, "memory")), assertion(Index == absent).
+
+:- end_tests(d5_ressource).
+
+% ================================================================================================================================
+% S6 : sans l'option, un examen impossible arrête la commande sans écrire l'index
+% ================================================================================================================================
+
+examen_impossible(N) :- profil_def(N, S, M), S \== n, memberchk(M, [erreur, echec]).
+
+% verifier_s6(+Lignes) : sans l'option, arrêt sans index dès un examen impossible, les lignes concernées imprimées ; sinon index écrit.
+% Avec l'option, l'index est toujours écrit
+verifier_s6(Lignes) :-
+    include([N-_]>>examen_impossible(N), Lignes, Impossibles),
+    compiler_definitions(sans, Lignes, [], r(Code, Err, Index, _)),
+    (   Impossibles == []
+    ->  exiger_code(Code, Err), assertion(Index \== absent)
+    ;   assertion(Code \== 0), assertion(Index == absent),
+        findall(N, ( member(N-_, Impossibles), \+ sub_string(Err, _, _, _, N) ), NonImprimees), assertion(NonImprimees == [])
+    ),
+    compiler_definitions(avec, Lignes, [], r(Code2, Err2, Index2, Statuts)),
+    exiger_code(Code2, Err2), assertion(Index2 \== absent),
+    length(Lignes, NL), length(Statuts, NS), assertion(NS == NL).
+
+:- begin_tests(d5_sans_option).
+
+test(une_exception_arrete_sans_ecrire) :- verifier_s6(['d.c.garde.1'-en, 'd.c.erreur.2'-en, 'd.c.reste.3'-en]).
+test(un_echec_arrete_sans_ecrire) :- verifier_s6(['d.c.garde.1'-en, 'd.c.echec.2'-en]).
+% limite : une définition déjà partielle compte aussi ; toutes les lignes concernées sont imprimées
+test(toutes_les_lignes_concernees_sont_imprimees) :-
+    verifier_s6(['d.p.erreur.11'-en, 'd.p.echec.22'-en, 'd.c.erreur.33'-en, 'd.c.garde.44'-en, 'd.c.echec.55'-en]).
+% négatif : sans examen impossible (les lignes non_prise_en_charge ne sont pas examinées), la commande écrit l'index
+test(sans_examen_impossible_l_index_est_ecrit) :-
+    verifier_s6(['d.c.garde.1'-en, 'd.c.reste.2'-en, 'd.c.partielle.3'-en, 'd.p.reste.4'-en, 'd.n.erreur.5'-en, 'd.n.echec.6'-en]).
+% un index déjà présent n'est ni tronqué ni réécrit
+test(un_index_existant_reste_intact) :-
+    L = ['d.c.erreur.1'-en],
+    avec_dossier(D, (
+        fausse_base(D, L),
+        directory_file_path(D, 'definitions_index.pl', Index),
+        setup_call_cleanup(open(Index, write, O), write(O, 'sentinelle.\n'), close(O)),
+        read_file_to_string(Index, Avant, []),
+        lancer(D, 'outils/definitions/compiler_definitions.pl', [D], Code, _),
+        read_file_to_string(Index, Apres, []) )),
+    assertion(Code \== 0), assertion(Apres == Avant).
+test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
+    format(user_error, "graine (sans option) : ~w~n", [G]),
+    set_random(seed(G)),
+    forall(between(1, 4, _),
+           ( random_between(1, 12, Nb), numlist(1, Nb, Ks),
+             random_member(Modes, [[garde, reste, partielle], [garde, reste, partielle, erreur, echec]]),
+             maplist({Modes}/[K, N-en]>>( random_member(S, [c, c, p, n]), random_member(M, Modes), Num is 100 + K,
+                                  atomic_list_concat([d, S, M, Num], '.', N) ), Ks, Lignes),
+             verifier_s6(Lignes) )).
+
+:- end_tests(d5_sans_option).
+
+% ================================================================================================================================
+% S4 : les octets écrits
+% ================================================================================================================================
+
+% des termes à variables libres, partagées ou seules
+terme_a_variables(error(type_error(integer, a), context(_, _))).
+terme_a_variables(error(domain_error(d, V), context(essai/0, f(V, _, _)))).
+terme_a_variables(f(X, Y, X, Y, _)).
+terme_a_variables(error(coordination_mal_formee('43C7123'-fr), context(appliquer_coordination/3, _))).
+terme_clos(error(type_error(integer, 'A b'), context(essai/0, "é \"q\""))).
+terme_clos(f('$VAR'(1), 'Maj', [], "", -3, 'été')).
+
+lignes_de_termes(Termes, Lignes, Paires) :-
+    findall(N-en-S-E,
+            ( nth1(I, Termes, S-E), atomic_list_concat([d, S, terme, I], '.', N) ), Qs),
+    findall(N-en, member(N-_-_-_, Qs), Lignes), findall(N-E, member(N-_-_-E, Qs), Paires).
+
+% definitions_index.pl : chaque ligne attendue est là, à l'octet, et une seconde construction écrit les mêmes octets
+verifier_octets_des_definitions(Termes) :-
+    lignes_de_termes(Termes, Lignes, Paires),
+    findall(N-Ligne,
+            ( member(N-E, Paires), profil_def(N, S, _), statut_de(S, St0), raisons_initiales(S, Rs0),
+              apres_examen_impossible(St0, Rs0, detecteur_en_erreur(fcr, E), St, Rs), ligne_de_statut(N, en, St, Rs, Ligne) ),
+            Attendues),
+    compiler_definitions(avec, Lignes, Paires, r(Code, Err, Texte, _)), exiger_code(Code, Err), assertion(Texte \== absent),
+    lignes_absentes(Texte, Attendues, Absentes), assertion(Absentes == []),
+    compiler_definitions(avec, Lignes, Paires, r(_, _, Texte2, _)), assertion(Texte2 == Texte).
+
+% requetes_index.pl : compiler/3 lève le terme (ligne invalide, exception(E)) ; le détecteur de FCR en erreur (ligne v) ; une ligne close
+verifier_octets_des_requetes(Termes) :-
+    findall(N-E, ( nth1(I, Termes, E), atomic_list_concat([z, c, a, g, I], '.', N) ), Paires),
+    findall(N-en, member(N-_, Paires), Lx),
+    Lignes = ['z.c.a.v.901'-en, 'z.p.a.v.902'-en, 'z.c.a.g.903'-en | Lx],
+    findall(N-Ligne, ( member(N-E, Paires), ligne_de_requete(N, en, inconnu, aucune, invalide, [exception(E)], aucune, Ligne) ), A1),
+    findall(N-Ligne,
+            ( member(N-St-Rs, [ 'z.c.a.v.901'-partielle-[marque_lot3, detecteur_en_erreur(fcr, error(erreur_de_detecteur, context(_, _)))],
+                                'z.p.a.v.902'-partielle-[adjectif_perdu(vieux), marque_lot3,
+                                                         detecteur_en_erreur(fcr, error(erreur_de_detecteur, context(_, _)))],
+                                'z.c.a.g.903'-compilee-[marque_lot3] ]),
+              f_union(F), ligne_de_requete(N, en, classe, requete(N, F), St, Rs, classe-union, Ligne) ),
+            A2),
+    append(A1, A2, Attendues),
+    compiler_tout_texte(Lignes, Paires, Texte),
+    lignes_absentes(Texte, Attendues, Absentes), assertion(Absentes == []),
+    compiler_tout_texte(Lignes, Paires, Texte2), assertion(Texte2 == Texte).
+
+terme_au_hasard(Vars, P, T) :-
+    (   P > 0, random_between(1, 3, 1)
+    ->  P1 is P - 1, terme_au_hasard(Vars, P1, A), terme_au_hasard(Vars, P1, B), random_member(T, [f(A), g(A, B), [A, B], context(A, B)])
+    ;   random_between(1, 6, K), terme_feuille(K, Vars, T)
+    ).
+terme_feuille(1, Vars, V) :- random_member(V, Vars).      % partagée (peut n'apparaître qu'une fois)
+terme_feuille(2, _, _).                                   % seule
+terme_feuille(3, Vars, V) :- random_member(V, Vars).
+terme_feuille(4, _, 'Atome à écrire').
+terme_feuille(5, _, "chaîne").
+terme_feuille(6, _, 7).
+exception_a_variables(error(domain_error(d, A), context(essai/0, B))) :-
+    Vars = [_, _, _], terme_au_hasard(Vars, 3, A), terme_au_hasard(Vars, 3, B).
+
+:- begin_tests(octets_stables).
+
+test(definitions_variables_libres_partagees_et_seules) :-
+    findall(c-E, terme_a_variables(E), A), findall(p-E, terme_a_variables(E), B), append(A, B, Ts),
+    verifier_octets_des_definitions(Ts).
+% négatif : une ligne sans variable ne change pas d'un octet
+test(definitions_lignes_closes_inchangees) :-
+    findall(c-E, terme_clos(E), A), findall(p-E, terme_clos(E), B), append(A, B, Ts),
+    verifier_octets_des_definitions(Ts).
+% limite : beaucoup de lignes, compilées en parallèle
+test(definitions_beaucoup_de_lignes) :-
+    findall(S-E, ( between(1, 60, _), member(S, [c, p]), terme_a_variables(E) ), Ts),
+    verifier_octets_des_definitions(Ts).
+test(requetes_variables_libres_partagees_et_seules) :-
+    findall(E, terme_a_variables(E), Ts), verifier_octets_des_requetes(Ts).
+test(requetes_lignes_closes_inchangees) :-
+    findall(E, terme_clos(E), Ts), f_union(F),
+    findall(N-en, ( nth1(I, Ts, _), atomic_list_concat([z, c, a, g, I], '.', N) ), Lx),
+    findall(N-E, ( nth1(I, Ts, E), atomic_list_concat([z, c, a, g, I], '.', N) ), Paires),
+    findall(N-Ligne, ( member(N-E, Paires), ligne_de_requete(N, en, inconnu, aucune, invalide, [exception(E)], aucune, Ligne) ), A1),
+    ligne_de_requete('z.c.a.g.903', en, classe, requete('z.c.a.g.903', F), compilee, [marque_lot3], classe-union, L903),
+    compiler_tout_texte(['z.c.a.g.903'-en|Lx], Paires, Texte),
+    lignes_absentes(Texte, ['z.c.a.g.903'-L903|A1], Absentes), assertion(Absentes == []).
+% numbervars est à l'écriture, jamais dans fidelite.pl : D5 rend ses raisons avec leurs variables
+test(d5_rend_des_variables_libres) :-
+    examiner(compilee, [], leve(f(X, X, _)), rendu(_, [detecteur_en_erreur(fcr, E)], _)),
+    assertion(E =@= f(Y, Y, _)).
+test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
+    format(user_error, "graine (octets) : ~w~n", [G]),
+    set_random(seed(G)),
+    findall(S-E, ( between(1, 30, _), random_member(S, [c, p]), exception_a_variables(E) ), Ts),
+    verifier_octets_des_definitions(Ts),
+    pairs_values(Ts, Es), verifier_octets_des_requetes(Es).
+
+:- end_tests(octets_stables).
