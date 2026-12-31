@@ -166,8 +166,6 @@ notation	langue	type	statut_avant	mots	causes (forme:UPOS:deprel:categorie)
 '41A713'	fr	scene	partielle	[dessus,de,'etc.']	dessus:ADV:advmod:mot('ADV') ; de:ADP:case:adposition ; etc.:X:root:mot('X')
 '41A76'	en	scene	partielle	[furniture,to,on,in]	furniture:ADJ:root:mot('ADJ') ; to:PART:mark:mot('PART') ; on:ADP:obl:adposition ; in:ADP:conj:adposition
 '41A76'	fr	scene	partielle	[meubles,pour,dessus,dedans]	meubles:ADJ:root:mot('ADJ') ; pour:ADP:mark:mot('ADP') ; dessus:ADV:advmod:mot('ADV') ; dedans:ADP:conj:adposition
-'41C111'	fr	scene	partielle	[à]	à:ADP:mark:mot('ADP')
-'41C121'	fr	scene	partielle	[à]	à:ADP:mark:mot('ADP')
 '41C3'	en	classe	partielle	[etc]	etc:X:conj:mot('X')
 '41C3'	fr	classe	partielle	[vaisselle,'etc.']	vaisselle:ADJ:parataxis:mot('ADJ') ; etc.:X:appos:mot('X')
 '41C351'	fr	classe	partielle	[surtout]	surtout:ADV:advmod:mot('ADV')
