@@ -801,14 +801,38 @@ nom_au_seul_pluriel(K) :-
     once(noms_joints_index:nombre_relationnel(K, pluriel)),
     \+ ( noms_joints_index:nombre_relationnel(K, N), N \== pluriel ).
 
-% le nombre de la tête H, par le premier indice qui décide : un déterminant qui porte un nombre ; sinon, pour une graphie la
-% même aux deux nombres, l'apposition à un nom propre, et elle seule (l'analyseur ne ferait que deviner : son trait Number
-% ne décide pas) ; pour une graphie qui distingue les nombres, le trait Number. Sinon indécidable : échec
+% le nombre de la tête H, par le premier indice qui décide : 1 et 2, nombre_du_contexte/3 ; 3 et 4, pour une graphie qui
+% distingue les nombres, nombre_de_la_forme/2. Sinon indécidable : échec
 nombre_dans_le_texte(Ts, H, N) :-
-    (   nombre_du_determinant(Ts, H, N0) -> N = N0
-    ;   graphie_invariable(H) -> nombre_par_l_apposition(Ts, H, N0), N = N0
-    ;   trait(H, 'Number', V), nombre_du_trait(V, N)
+    (   nombre_du_contexte(Ts, H, N0) -> N = N0
+    ;   nombre_hors_apposition(Ts, H, N)
     ).
+% les indices 1 et 2, que la jonction lit d'abord et que nombre_grammatical/2 oppose à la valeur qu'il expose : un
+% déterminant qui porte un nombre ; sans lui et pour une graphie la même aux deux nombres, l'apposition, et elle seule
+% (l'analyseur ne ferait que deviner : son trait Number ne décide pas)
+nombre_du_contexte(Ts, H, N) :-
+    (   nombre_du_determinant(Ts, H, N0) -> N = N0
+    ;   graphie_invariable(H), nombre_par_l_apposition(Ts, H, N)
+    ).
+% les indices 1, 3 et 4, ceux aussi du nom commun auquel la tête est apposée : jamais l'apposition (la récursion est bornée)
+nombre_hors_apposition(Ts, T, N) :-
+    (   nombre_du_determinant(Ts, T, N0) -> N = N0
+    ;   \+ graphie_invariable(T), nombre_de_la_forme(T, N)
+    ).
+% la forme écrite quand elle décide (indice 3), quel que soit le trait ; sinon le trait Number (indice 4). Le même code pour
+% la jonction et pour nombre_grammatical/2, que la branche relationnelle lit aussi pour une graphie invariable (le trait)
+nombre_de_la_forme(T, N) :-
+    (   pluriel_par_la_forme(T) -> N0 = pluriel
+    ;   trait(T, 'Number', V), nombre_du_trait(V, N0)
+    ),
+    N = N0.
+% indice 3, en anglais seulement, la langue dont le noyau a la morphologie (rien en français ne la demande) : la forme
+% écrite diffère, casse ignorée, d'un nom dont elle est le pluriel (« Daughters », « SONS », lus noms propres, sont leur
+% propre lemme pour l'analyseur). C'est le prédicat qui donne le nombre de la notation (« princess », « glass » ne sont pas
+% des pluriels). La morphologie est exigée chargée et indexée, WordNet avec elle : leur absence lève une erreur
+pluriel_par_la_forme(t(_, _, Fo, _, _, _, _, _, _, _)) :-
+    b_getval(interpretation_langue, en),
+    noms_relationnels:nombre_de_la_tete(Fo, pluriel).
 nombre_du_trait('Sing', singulier).
 nombre_du_trait('Plur', pluriel).
 
@@ -829,20 +853,26 @@ graphie_invariable(t(S, I, Fo, _, _, _, _, _, _, _)) :-
     downcase_atom(Fo, F), downcase_atom(Lemme, F),
     ressources_designation:finale_invariable(Langue, Fin), atom_concat(_, Fin, F), !.
 
-% la tête apposée à un nom propre (« Sem, fils de Noé ») : non coordonné, un singulier ; à des noms propres coordonnés
-% (« Sem et Cham, fils de Noé »), un pluriel. Un nom coordonné à autre chose qu'un nom propre ne décide pas
+% l'apposition de la tête à un nom propre (« Sem, fils de Noé ») : non coordonné, un singulier ; à des noms propres
+% coordonnés (« Sem et Cham, fils de Noé »), un pluriel. Sans nom propre, à un nom commun (« Un jeune homme, fils de
+% Noé »), dont le nombre se lit par les indices 1, 3 et 4 ; indécidable, aucune décision. Un nom propre coordonné à autre
+% chose qu'un nom propre, ou un nom commun coordonné, ne décide pas
 nombre_par_l_apposition(Ts, H, N) :-
-    once(nom_appose(Ts, H, P)),
-    coordonnes_du_nom(Ts, H, P, Cs),
-    (   Cs == [] -> N = singulier
-    ;   member(C, Cs), propre(C) -> N = pluriel
+    (   once(nom_appose(Ts, H, 'PROPN', P))
+    ->  coordonnes_du_nom(Ts, H, P, Cs),
+        (   Cs == [] -> N = singulier
+        ;   member(C, Cs), propre(C) -> N = pluriel
+        )
+    ;   once(nom_appose(Ts, H, 'NOUN', P)),
+        coordonnes_du_nom(Ts, H, P, []),
+        nombre_hors_apposition(Ts, P, N)
     ).
-% P, le nom propre que la tête complète en apposition, ou qui la complète
-nom_appose(Ts, t(S, I, _, _, _, _, G, R, _, _), P) :-
+% P, le nom de la catégorie Cat (PROPN ou NOUN) que la tête complète en apposition, ou qui la complète
+nom_appose(Ts, t(S, I, _, _, _, _, G, R, _, _), Cat, P) :-
     (   rel_de_base(R, appos), jeton(Ts, S, G, P)
     ;   enfant(Ts, S, I, appos, P)
     ),
-    propre(P).
+    P = t(_, _, _, _, Cat, _, _, _, _, _).
 % les termes coordonnés à P, du même côté de la tête que lui (« Sem, fils de Noé, et sa femme » : Sem n'est pas
 % coordonné avant son apposition)
 coordonnes_du_nom(Ts, t(_, IH, _, _, _, _, _, _, _, _), P, Cs) :-
@@ -865,8 +895,10 @@ deja_nomme(Texte, Ents, E, K) :-
 %
 % Des faits EN PLUS, seulement avec l'option designation_relationnelle(true) (le chemin du noyau), sur les entités que le lecteur
 % met en relation par un complément de nom (relation/5). E1 est la tête (celle qui porte le complément), E2 le complément :
-%     nombre_grammatical(E1, singulier|pluriel)   le trait Number de la tête (P-5) ; absent, ou contredit par le déterminant de
-%                                                 la tête (§ 7.5 de R-P) : aucun fait (nombre inconnu)
+%     nombre_grammatical(E1, singulier|pluriel)   le nombre de la tête (P-5) : celui de sa forme écrite quand elle décide (en
+%                                                 anglais), sinon le trait Number (§ 7.5 de R-P, indices 3 et 4) ; aucun des
+%                                                 deux, ou une valeur que le déterminant ou l'apposition de la tête contredit
+%                                                 (indices 1 et 2) : aucun fait (nombre inconnu)
 %     determination(E1, defini|genitif)           un déterminant défini, ou un génitif possesseur (« Noah's sons »)
 %     quantification(E1, numeral|partitif)        un numéral (nummod) sur la tête, ou la tête complément (of, de, d') d'un
 %                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
@@ -917,9 +949,9 @@ trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
     atom_concat(n_, E, A).
 
 trait_de_la_tete(Ts, T, E, nombre_grammatical(E, N)) :-
-    (   trait(T, 'Number', 'Plur') -> N = pluriel ; trait(T, 'Number', 'Sing') -> N = singulier ),
-    % § 7.5 : la même lecture que la jonction ; un trait que le déterminant contredit n'est pas exposé à la branche
-    \+ ( nombre_du_determinant(Ts, T, D), D \== N ).
+    nombre_de_la_forme(T, N),
+    % § 7.5 : la même lecture que la jonction ; une valeur que le déterminant ou l'apposition contredit n'est pas exposée
+    \+ ( nombre_du_contexte(Ts, T, D), D \== N ).
 trait_de_la_tete(Ts, T, E, determination(E, defini)) :-
     T = t(S, I, _, _, _, _, _, _, _, _),
     once(( enfant(Ts, S, I, det, D), trait(D, 'Definite', 'Def') )).
