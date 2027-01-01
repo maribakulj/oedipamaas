@@ -1,5 +1,5 @@
 /*  Tests indépendants, d'après la seule spécification « Identité des entités et trois catégories de codes (protocole 1.10) », v0.1 du
-    31/12 et ses amendements v0.2 (V1 à V9) et v0.3 (W1 à W4) du 1/1 (notée SPEC ; sections A, B et D), et docs/VERSIONS_LIBELLE.md pour la règle des
+    31/12 et ses amendements v0.2 (V1 à V9), v0.3 (W1 à W4) et v0.3.1 du 1/1 (notée SPEC ; sections A, B et D), et docs/VERSIONS_LIBELLE.md pour la règle des
     versions. Du code testé, seuls l'interface (noms, arités, formes des termes et des champs) est reprise. Le texte de la raison
     cumulée suit ajouter_les_versions de sortie_noyau.pl (PR 176), à quoi V8 renvoie.
     Les cohérences du protocole (SPEC § C) et le bout en bout par la commande (cas D.9) sont dans
@@ -26,6 +26,7 @@
 :- use_module(library(aggregate)).
 :- use_module(library(time)).
 :- use_module(library(crypto)).
+:- use_module(library(prolog_wrap)).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
 :- use_module('../../oedipamaas/socle/requetes', []).
 :- use_module('../../oedipamaas/socle/codage', []).
@@ -533,7 +534,8 @@ test(statut_deux_evenements_sur_un_seul) :-                              % le ca
 :- end_tests(w3_evenements).
 
 % =============================================================================================================================
-% W1 : sous « classes distinctes », une preuve hors du régime ne compense rien
+% W1 (v0.3.1) : sous « classes distinctes », un code n'est établi, exploitable ou certifié que s'il le serait à la fois sur toutes ses
+% preuves (règle de main) et sur ses seules preuves du régime
 % =============================================================================================================================
 
 % noms(+Entite, +Passage, +Noms, -Faits)
@@ -572,6 +574,27 @@ observe(J, o(St, Ex, Certifie, Cat)) :-
     ( J.categorie.classe == "etabli" -> Cat = etabli ; Cat = autre ).
 couples_xy(J, L) :- findall(X-Y, ( member(P, J.satisfaction.preuves), X = P.referents.x, Y = P.referents.y ), L0), msort(L0, L).
 
+% la condition de main : exploitable ⇒ toutes les preuves acceptées et aucune à clôture postulée (le seul postulat de ce K est une clôture)
+condition_de_main(J) :-
+    (   J.exploitabilite.exploitable == true
+    ->  J.qualification.postulats == [], forall(member(P, J.satisfaction.preuves), get_dict(verificateur, P, "accepte"))
+    ;   true ).
+% jamais plus favorable : ce que J1 accorde, J0 l'accorde aussi
+pas_plus_favorable(o(St1, B1-_, C1, Cat1), o(St0, B0-_, C0, Cat0)) :-
+    ( St1 == "etabli" -> St0 == "etabli" ; true ), ( B1 == true -> B0 == true ; true ),
+    ( C1 == oui -> C0 == oui ; true ), ( Cat1 == etabli -> Cat0 == etabli ; true ).
+
+% le vérificateur refuse, le temps du but, la preuve qui lie (x, y) à Couple
+:- dynamic refus_essai/1.
+avec_refus(Couple, Goal) :-
+    setup_call_cleanup(
+        ( assertz(refus_essai(Couple)),
+          wrap_predicate(verificateur:verifier(_, _, _, _, P, V), essai_refus, Interne,
+                         ( user:preuve_refusee(P) -> V = rejete([essai]) ; Interne )) ),
+        once(Goal),
+        ( unwrap_predicate(verificateur:verifier/6, essai_refus), retractall(refus_essai(_)) )).
+preuve_refusee(preuve(_, _, _, Sigma, _, _)) :- memberchk(v(x)-X, Sigma), memberchk(v(y)-Y, Sigma), refus_essai(X-Y).
+
 :- begin_tests(w1_preuves_hors_regime, [cleanup(vider_index)]).
 
 % montage : trois graphes, leurs preuves (le statut et la garde C_E existante, pas le code nouveau)
@@ -592,7 +615,7 @@ test(la_preuve_hors_regime_ne_rachete_pas_l_alias_refute) :-
     q_noms(F), code_w1(F, [david_goliath, lion_samuel_saul], classes_distinctes, non, J),
     assertion(J.satisfaction.statut == "etabli"),
     assertion(J.exploitabilite.exploitable == false), assertion(J.usage.classe \== "certifie"),
-    assertion(J.categorie.classe \== "etabli"),
+    assertion(J.categorie.classe \== "etabli"), assertion(condition_de_main(J)),
     assertion(sub_string(J.exploitabilite.raison, 0, _, _, "alias réfuté : ")),
     couples_xy(J, L), assertion(L == ["e1"-"e2", "e2"-"e2"]).             % elles restent montrées
 test(coreference_comprise_rien_ne_change) :-                             % positif : la preuve indépendante compte
@@ -602,17 +625,29 @@ test(une_preuve_independante_du_regime_rachete) :-                       % limit
     q_noms(F), code_w1(F, [david_goliath, samuel_saul, lion], classes_distinctes, non, J),
     assertion(J.satisfaction.statut == "etabli"), assertion(J.exploitabilite.exploitable == true),
     assertion(J.usage.classe == "certifie").
-% dans l'autre sens : une preuve hors régime qui emploie une clôture postulée ne doit rien retirer
+% les conditions universelles se lisent sur TOUTES les preuves : une preuve hors régime à clôture postulée ou refusée bloque
 test(montage_cloture) :-
     q_cloture(F), code_w1(F, [lion, felin, ours], classes_distinctes, non, J), couples_xy(J, L),
     assertion(L == ["e1"-"e1", "e1"-"e2", "e3"-"e3"]), assertion(J.satisfaction.statut == "etabli"), assertion(J.qualification.postulats \== []).
-test(la_preuve_hors_regime_a_cloture_postulee_ne_bloque_pas) :-
-    q_cloture(F), code_w1(F, [lion, felin, ours], classes_distinctes, non, J), code_w1(F, [lion, felin], classes_distinctes, non, J0),
-    observe(J0, O0), assertion(O0 = o("etabli", true-_, oui, _)), observe(J, O), assertion(O == O0).
+test(la_preuve_hors_regime_a_cloture_postulee_bloque_comme_sur_main) :-
+    q_cloture(F), code_w1(F, [lion, felin, ours], classes_distinctes, non, J),
+    assertion(J.exploitabilite.exploitable == false), assertion(J.exploitabilite.raison == "clôture postulée"),
+    assertion(J.usage.classe \== "certifie"), assertion(J.categorie.classe \== "etabli"), assertion(condition_de_main(J)),
+    code_w1(F, [lion, felin, ours], coreference_comprise, non, Jm), assertion(Jm.exploitabilite.exploitable == false).
+test(sans_la_preuve_a_cloture_exploitable) :-                           % positif : le blocage vient bien d'elle
+    q_cloture(F), code_w1(F, [lion, felin], classes_distinctes, non, J),
+    observe(J, O), assertion(O = o("etabli", true-_, oui, etabli)), assertion(condition_de_main(J)).
 test(la_preuve_du_regime_a_cloture_postulee_bloque) :-                   % négatif
     q_cloture(F), code_w1(F, [ours, ours], classes_distinctes, non, J), assertion(J.exploitabilite.exploitable == false).
+test(preuve_hors_regime_refusee_bloque_comme_sur_main, [forall(member(Couple, [e1-e1, e3-e3]))]) :-
+    q_cloture(F), sig(F, S), graphe_de_profils([lion, felin, ours], Es-X),
+    Cas = c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr, classes_distinctes)], k: k_identite_alias, rejeter: [Couple]},
+    avec_refus(Couple, evaluer(Cas, J)),
+    assertion(J.satisfaction.statut == "rejete_par_le_verificateur"), assertion(J.exploitabilite.exploitable == false),
+    assertion(J.usage.classe \== "certifie"), assertion(J.categorie.classe \== "etabli").
 
-% L'invariant : même statut et même exploitabilité avec et sans les preuves hors régime, dès qu'il en reste une dans le régime
+% Les invariants (v0.3.1) : jamais plus favorable que le code privé de ses preuves hors régime, ni que main (toutes les preuves comptent :
+% « coréférence comprise » ; et exploitable ⇒ toutes acceptées, aucune à clôture postulée)
 q_au_hasard(F) :-
     random_member(T, [noms, noms, noms, types]),
     (   T == noms
@@ -630,9 +665,11 @@ campagne_w1(Graine, N) :-
     set_random(seed(Graine)),
     findall(G, ( between(1, N, _), cas_w1(Graine, G) ), Gs),
     length(Gs, NG), assertion(NG =:= N),                                 % un cas en échec serait perdu par findall
-    aggregate_all(count, member(mele, Gs), NM), aggregate_all(count, member(mele_etabli, Gs), NE),
-    format(user_error, "~N% W1, graine ~w : ~d codes à preuves mêlées établis, ~d mêlés non établis, sur ~d~n", [Graine, NE, NM, N]),
-    assertion(NE > N // 20).                                             % la campagne n'est pas vide
+    aggregate_all(count, member(mele, Gs), NM), aggregate_all(count, member(mele_exploitable, Gs), NX),
+    aggregate_all(count, member(mele_bloque, Gs), NB),
+    format(user_error, "~N% W1, graine ~w : preuves mêlées : ~d établis exploitables, ~d établis bloqués, ~d non établis, sur ~d~n",
+           [Graine, NX, NB, NM, N]),
+    assertion(NX + NB > N // 20), assertion(NX > 0), assertion(NB > 0).  % la campagne n'est pas vide, dans les deux sens
 cas_w1(Graine, Genre) :-
     q_au_hasard(F), profils_au_hasard(F, Profils),
     sig(F, S), graphe_de_profils(Profils, Es-X), index_essai([e('N', F, compilee, [])]), graphe(Es, X, G, _),
@@ -640,10 +677,13 @@ cas_w1(Graine, Genre) :-
     (   memberchk(code('N', St, Ps, _), Codes), is_list(Ps),
         include(oracle_dans_le_regime(classes_distinctes, F), Ps, Dedans), Dedans \== [], length(Ps, NP), length(Dedans, ND), ND < NP
     ->  code_w1(F, Profils, classes_distinctes, non, J1), code_w1(F, Profils, classes_distinctes, oui, J0),
-        observe(J1, O1), observe(J0, O0),
-        (   St == etabli -> Genre = mele_etabli, exiger(O1 == O0, invariant_w1, Graine, F-Profils-avec(O1)-sans(O0))
-        ;   Genre = mele, O1 = o(S1, E1, _, _), O0 = o(S0, E0, _, _),
-            exiger(S1-E1 == S0-E0, invariant_w1, Graine, F-Profils-avec(O1)-sans(O0)) )
+        code_w1(F, Profils, coreference_comprise, non, Jm),
+        observe(J1, O1), observe(J0, O0), observe(Jm, Om),
+        Cas = F-Profils-avec(O1)-sans(O0)-main(Om),
+        exiger(pas_plus_favorable(O1, O0), plus_favorable_que_sans_les_preuves_hors_regime, Graine, Cas),
+        exiger(pas_plus_favorable(O1, Om), plus_favorable_que_main, Graine, Cas),
+        exiger(condition_de_main(J1), condition_de_main, Graine, Cas),
+        ( St \== etabli -> Genre = mele ; J1.exploitabilite.exploitable == true -> Genre = mele_exploitable ; Genre = mele_bloque )
     ;   Genre = sans_melange ).
 
 test(invariant_graine_fixee) :- campagne_w1(3112, 150).
@@ -809,7 +849,8 @@ evaluer(Cas0, J) :-
     ( member(J, Js), J.notation == "N" -> true ; format(user_error, "~Naucun code N : ~q~n", [Codes]), fail ).
 
 verdict_d_essai(Rejetees, Defaut, preuve(_, _, _, Sigma, _, _), V) :-
-    ( memberchk(v(x)-X, Sigma), memberchk(X, Rejetees) -> V = "rejete" ; V = Defaut ).
+    (   memberchk(v(x)-X, Sigma), ( memberchk(X, Rejetees) -> true ; memberchk(v(y)-Y, Sigma), memberchk(X-Y, Rejetees) )
+    ->  V = "rejete" ; V = Defaut ).
 
 % W1 : le code privé de ses preuves hors du régime « classes distinctes » (d'après l'oracle) ; le statut reste celui du noyau
 sans_les_preuves_hors_regime(non, _, Codes, Codes) :- !.
