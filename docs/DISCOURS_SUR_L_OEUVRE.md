@@ -124,5 +124,6 @@ règles et à les séparer : ces chiffres ne prouvent rien.
 Restent hors de portée, et le sont dit : les vérités générales (« teabowls are important tools »), les comparaisons (« recalls
 Song pieces »), les inscriptions recopiées, les sens étrangers au texte (53 et 65 des codes jugés, la première cause en français).
 
-**Mesure.** Critère F1 à F5 de `docs/PERIMETRES_INDEXATION.md`, sur des notices neuves, préinscrit avant tout tirage. L'option ne sera
-pas activée avant.
+**Mesure.** Critère F1 à F5 de `docs/PERIMETRES_INDEXATION.md`, sur des notices neuves, préinscrit avant tout tirage. **Résultat du 1/1 :
+`discours` 1.4 échoue dans les deux langues** (`docs/mesures/DISCOURS_0101.md`). Elle retire surtout des codes faux, mais perd trop de justes, le plus souvent
+quand l'œuvre montre un artiste. L'option reste désactivée ; `recit_passe` n'a pas été mesurée.
