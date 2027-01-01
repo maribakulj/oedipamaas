@@ -1,6 +1,6 @@
 {
  "nom": "lot_cloture_hyp",
- "arbre": "226d41ec6f5a7e11af5ee8e652581ec6a1a33c4b",
+ "arbre": "e2f6465b65fdae6ab451aa6bbba059c403953452",
  "rejeu": "git read-tree ARBRE, puis, dans l'ordre, git apply --cached DIFF et git write-tree (arbre_resultant de chaque étape) ; harnais posé ensuite",
  "etapes": [
   {
@@ -8,12 +8,12 @@
    "diff": "provenance_lot_cloture_hyp/lot.diff",
    "sha256": "61c4954aaf88b56b433039206a8778bcc0f53b90ea28d7907df4c06394634bdf",
    "origine": "git diff -- tests/donnees_ci de la PR 132 depuis 8ab3ed46 : wn_s.pl (470 mots de tête des chaînes), wn_hyp.pl (1 049 lignes), MANIFESTE.json, wordnet/LICENCES.md",
-   "arbre_resultant": "826ac7fe61a3d9727f3b761295d532b3516e375a"
+   "arbre_resultant": "88c032733c19e804783d5944b4239c00d1297372"
   }
  ],
  "avant": {
-  "arbre_resultant": "226d41ec6f5a7e11af5ee8e652581ec6a1a33c4b",
-  "note": "l'arbre de la douzième étape : il reproduit les références de la douzième étape octet pour octet"
+  "arbre_resultant": "e2f6465b65fdae6ab451aa6bbba059c403953452",
+  "note": "l'arbre de la treizième étape : il reproduit les références de la treizième étape octet pour octet"
  },
  "harnais": [
   {
@@ -32,5 +32,5 @@
    "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
   }
  ],
- "arbre_resultant": "826ac7fe61a3d9727f3b761295d532b3516e375a"
+ "arbre_resultant": "88c032733c19e804783d5944b4239c00d1297372"
 }
