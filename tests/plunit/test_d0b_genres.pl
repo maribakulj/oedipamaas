@@ -240,11 +240,12 @@ a1_lot_ref(Sorties) :-
     a1_docs(Docs), lot_sur_base_ref(a1_noyau_ref, Docs, Exit, Sorties, Err),
     (   Exit == 0 -> true ; format(user_error, "  la commande a rendu le code ~w : ~s~n", [Exit, Err]), throw(error(commande_en_echec(Exit), _)) ).
 
-% témoins de la liste fermée (sur des codes écrits à la main, sans commande). C_partiel : un code de définition partielle tel que la 1.9 l'écrit
+% témoins de la liste fermée (sur des codes écrits à la main, sans commande). C_partiel : un code de définition partielle tel que la 1.10 l'écrit
 code_essai(StatutCompilation, Classe, Raison,
            _{notation: "11A", complet: true, compilation: _{statut: StatutCompilation, raisons: []},
+             categorie: _{classe: "exploratoire_non_qualifie", raison: "r", strate: null}, versions_libelle: null,
              exploitabilite: _{exploitable: false, raisons: []},
-             satisfaction: _{statut: "etabli", preuves: [_{terme: "p", rang: 1, temoins: [], type_preuve: "mot_egal", sans_lien_lexical: false}]},
+             satisfaction: _{statut: "etabli", preuves: [_{terme: "p", identites: [], rang: 1, temoins: [], type_preuve: "mot_egal", sans_lien_lexical: false}]},
              usage: _{classe: Classe, appui_lexical: "mot_egal_type", raison: Raison, nature: "presentation", rang: 1, sans_lien_lexical: false}}).
 code_essai_1_4(StatutCompilation, Raison,
                _{notation: "11A", complet: true, compilation: _{statut: StatutCompilation, raisons: []},
@@ -256,7 +257,7 @@ raison_1_4("règle 2 : statut etabli, code complet, appui lexical mot_egal_type"
 raison_1_6("règle 2 : statut etabli, code complet, définition compilée, appui lexical mot_egal_type").
 ramene(C0, C) :- ramener_a_la_1_4(_{codes: [C0]}, S), S.codes = [C].
 meme_json(A, B) :- aide_r:canon_sha(A, H1), aide_r:canon_sha(B, H2), H1 == H2.
-% positif : champs 1.7 à 1.9 ignorés ; partielle rétrogradée et compilee avec « définition compilée » reviennent à la forme 1.4
+% positif : champs 1.7 à 1.10 ignorés ; partielle rétrogradée et compilee avec « définition compilée » reviennent à la forme 1.4
 test(a1_admis_positif) :-
     raison_retrogradee(R3), raison_1_4(R14), raison_1_6(R16),
     code_essai("partielle", "exploratoire", R3, P0), ramene(P0, P), code_essai_1_4("partielle", R14, AttP), assertion(meme_json(P, AttP)),
@@ -269,13 +270,18 @@ test(a1_admis_champ_hors_liste) :-
     raison_retrogradee(R3), raison_1_4(R14), code_essai("partielle", "exploratoire", R3, P0),
     ramene(P0.put(champ_invente, 1), P), code_essai_1_4("partielle", R14, Att),
     assertion(\+ meme_json(P, Att)), assertion(P.champ_invente == 1).
+% limite : les champs de la 1.10 ne sont ignorés qu'à leurs emplacements documentés
+test(a1_admis_limite_1_10) :-
+    raison_retrogradee(R3), code_essai("partielle", "exploratoire", R3, P0),
+    ramene(P0.put(identites, []), P1), assertion(P1.identites == []),
+    ramene(P0.put(usage/categorie, "x"), P2), assertion(P2.usage.categorie == "x").
 % limite : « rang » n'est ignoré qu'à ses emplacements documentés ; une autre raison sur un code partiel n'est pas restituée
 test(a1_admis_limite) :-
     raison_retrogradee(R3), code_essai("partielle", "exploratoire", R3, P0),
     ramene(P0.put(rang, 1), P1), assertion(P1.rang == 1),
     code_essai("partielle", "exploratoire", "règle 3 : statut etabli, au moins une preuve acceptée", Q0), ramene(Q0, Q),
     assertion(Q.usage.classe == "exploratoire").
-% négatif, condition par condition : un code partiel auquel manque UNE des conditions de la règle 2 n'est pas restitué (code rendu tel quel, hors champs 1.7 à 1.9)
+% négatif, condition par condition : un code partiel auquel manque UNE des conditions de la règle 2 n'est pas restitué (code rendu tel quel, hors champs 1.7 à 1.10)
 hors_condition(incomplet, P0, P0.put(complet, false)).
 hors_condition(exploitable, P0, P0.put(exploitabilite/exploitable, true)).
 hors_condition(statut_etablissable, P0, P) :-
