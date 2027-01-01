@@ -122,7 +122,8 @@ declaration_exacte(Sortie, Titre) :- declaration_titre(Sortie, Titre).
 % les clés du manifeste d'AVANT ce lot (1.3) ; un compteur de documents sans description y est une clé de plus (C3 : « un compteur nommé »)
 cles_manifeste_d_avant([codes, codes_appui_lexical_direct_sans_appui_lexical, codes_omis_par_usage, couts_ms, documents, duree_s, entree, erreurs,
                         incomplets, incomplets_diagnostiques, lignes_vides, protocole, raisonneur, sha256_sortie, versions,
-                        documents_par_ancrage]).      % documents_par_ancrage : le compteur de la 1.5 (D0-b), qui n'est pas celui des documents sans description
+                        documents_par_ancrage,        % le compteur de la 1.5 (D0-b), qui n'est pas celui des documents sans description
+                        codes_par_categorie]).        % les comptes de la 1.10 (docs/INTEGRATION_NOYAU.md, « Protocole 1.10 »), non plus
 % compteur_sans_description(+Manifeste, -N) : la valeur entière de la clé ajoutée au manifeste (le nom n'est pas fixé par l'amendement)
 compteur_sans_description(M, N) :-
     dict_pairs(M, _, Ps), pairs_keys(Ps, Ks), cles_manifeste_d_avant(Av), subtract(Ks, Av, [K]), get_dict(K, M, N), integer(N).
