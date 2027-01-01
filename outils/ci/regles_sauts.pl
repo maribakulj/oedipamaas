@@ -10,7 +10,8 @@
       donnees            une base, une donnée, un outil ou une variable que l'environnement intégral doit fournir : en mode
                          « données exigées », le saut est un échec ;
       hors(Raison)       ce que l'environnement intégral ne lève pas par construction (graine facultative, drapeau d'acceptation,
-                         chaîne sur EXTRAITS jouée par tests.yml, capacité du système, index facultatif) : le saut est annoncé, sans échec.
+                         chaîne sur EXTRAITS jouée par tests.yml, capacité du système, index facultatif, référence figée révolue) :
+                         le saut est annoncé, sans échec.
 
     Exigences (toutes requises) :
       var(V)             la variable V est posée, non vide ;
@@ -135,8 +136,10 @@ r('test_e2_passe_narratif.pl', groupe_voulu(_), donnees, [chaine_ci]).
 r('test_etiquettes.pl', chaine_ou_saut, donnees, [etiquettes_chaine]).
 r('test_etiquettes.pl', (chaine_ou_saut, base_ou_saut), donnees, [etiquettes_chaine]).
 r('test_etiquettes.pl', base_ou_saut, donnees, [etiquettes_base]).
-% la référence figée ne vaut que sur la base de son relevé (base_figee/1 de donnees_portee/sans_etiquettes.pl), non périmée
-r('test_etiquettes.pl', reference_applicable, donnees,
+% la référence figée ne vaut que sur la base de son relevé (base_figee/1 de donnees_portee/sans_etiquettes.pl) : décision du
+% 1/1 (docs/TESTS_BASE_INTEGRALE.md)
+r('test_etiquettes.pl', reference_applicable,
+  hors('référence relevée sous le protocole 1.9 et la base requetes 7212f150… (commit 856d3a11), révolus ; la garantie (sortie sans option identique à main) a été refaite hors test sur 40 notices, 4 307 codes, à la reprise de main avant la PR 195'),
   [etiquettes_chaine, autre('la base du relevé de la référence figée (versions.base égal à base_figee), index non périmé')]).
 r('test_fcr_degre.pl', base_donnee, donnees,
   [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('libelles_lus.pl'),
