@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du seul changement de FCR, puis du seul changement de FCR v0.8, puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet, puis sa clôture hyperonymique, puis le seul changement de R-P § 7.5, puis le seul changement des mots de genre et du degré (DEG)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du seul changement de FCR, puis du seul changement de FCR v0.8, puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet, puis sa clôture hyperonymique, puis le seul changement de R-P § 7.5, puis le seul changement des mots de genre et du degré (DEG), puis le seul changement de la règle DIS** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -605,6 +605,35 @@ sorties, seul `versions.base` change (17 lignes et 2 manifestes) ; les récapitu
 `d3a055d050449f7a2f7b40537cc954020ba76582`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_genre_deg.json`).
+
+**Provenance, dix-septième étape : la règle DIS** (deux noms dits identiques ne sont pas dits distincts ;
+`docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 15 ; `docs/mesures/DISTINCTION_0101.md`). La sortie change légitimement : seule l'empreinte de
+l'index dans `versions.base` change dans les sorties.
+
+Même procédure : classes écrites et gelées AVANT la production de l'arbre « après » (`provenance_lot_dis/CLASSES_LOT_DIS.md`, sha256 `13faaf01…` ;
+ce qui avait été vu avant de les écrire y est déclaré) ; l'arbre « après » de la seizième étape (`d3a055d0…`, rejoué à l'identique), **augmenté du
+seul diff du lot** (`provenance_lot_dis/lot_origine.diff` : `git diff 1bdf27a4 2c8fb6de -- oedipamaas outils`), appliqué en trois voies. La
+résolution est `provenance_lot_dis/lot.diff` ; les lignes du diff d'origine non reprises sont listées une à une
+(`provenance_lot_dis/controle_hunks.txt`) :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/requetes_iconclass.pl` | `distinctions/2` et ses auxiliaires ; les appels de la distribution d'un dépendant et la correction de `referent_du_segment/5`, code de la coordination des classes absent de cet arbre, ne sont pas repris, ni `sans_distinctions_dites/2` qu'eux seuls utilisent |
+
+Contrôles : (1) l'arbre AVANT, avec sa base de la CI, reproduit les sept références de la seizième étape **octet pour octet** ; (2) la construction
+de la base ne donne aucun avertissement sur le fichier résolu ; (3) les `libelles_lus.pl` et `definitions_index.pl` des arbres avant et après sont
+identiques ; (4) écarts dans les classes : 0 hors classe ; (5) **recoupement** : `requetes_index.pl`, `definitions_index.pl` et
+`noms_joints_index.pl` de l'arbre `62e8a8a4…` sont identiques à ceux de la base construite depuis le code de la tête ; `libelles_lus.pl` n'en diffère
+que par la déclaration de l'analyseur.
+
+Écarts : l'index passe de `45ac0701…` à `94096efe…`. **Une ligne** de `requetes_index.pl` change (`71A3`, anglais) : un `distincts` entre deux noms
+reliés par `meme` est retiré de la suffisante ; ni statut, ni raisons, ni nécessaire ne changent. Dans les sorties, seul `versions.base` change
+(17 lignes et 2 manifestes) ; les récapitulatifs sont identiques.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_dis.json` ; arbre résultant
+`62e8a8a45dd50a2b78902c3376d3bab7c21a2162`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_dis.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`

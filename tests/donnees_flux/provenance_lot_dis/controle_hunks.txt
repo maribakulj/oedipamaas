@@ -1,0 +1,26 @@
+# Écarts entre le diff du lot (lot_origine.diff : git diff 1bdf27a4 2c8fb6de -- oedipamaas outils) et sa résolution (lot.diff) sur l'arbre de la
+# seizième étape (d3a055d0). Application en trois voies (git apply --3way) : conflit sur requetes_iconclass.pl, l'arbre n'ayant pas la coordination
+# des classes. La résolution reprend le seul changement de distinctions/2 et ses auxiliaires (distinction_dite/2, classes_de_meme/2, unir_meme/3,
+# touche/3). Ne sont pas repris : les trois appels de la distribution d'un dépendant et referent_du_segment/5 (second commit du lot), code de la
+# coordination absent de cet arbre ; sans_distinctions_dites/2 et son commentaire, que seuls ces appels utilisent. Aucune ligne hors du lot.
+== oedipamaas/socle/requetes_iconclass.pl : lot 37 lignes, appliquées 17 ; lignes du lot non reprises 20 ; lignes hors du lot 0
+  non reprise : -        append(AtomesJ, Neufs, Tous), et_ou_un(Tous, Formule)
+  non reprise : +        append(AtomesJ, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule)
+  non reprise : -        (   NonLus == [] -> Formule = F0 ; atomes_de(F0, A0), append(A0, NonLus, Tous), et_ou_un(Tous, Formule) )
+  non reprise : +        (   NonLus == [] -> Formule = F0
+  non reprise : +        ;   atomes_de(F0, A0), append(A0, NonLus, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule) )
+  non reprise : -    (   Neufs == [] -> Branche = F ; append(Atomes, Neufs, Tous), et_ou_un(Tous, Branche) ).
+  non reprise : +    (   Neufs == [] -> Branche = F
+  non reprise : +    ;   append(Atomes, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Branche) ).
+  non reprise : -% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs
+  non reprise : +% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs et si c'est
+  non reprise : +% un référent : celle d'un verbe de tête (v_…, « où l'on saute… ») est un événement (requetes:sorte/3), sur lequel rien de ce
+  non reprise : +% que porte un référent ne peut se poser (formule à deux sortes). Faute de référent, le dépendant reçu est posé tel quel
+  non reprise : -    sort(Referents0, [R]).
+  non reprise : +    sort(Referents0, [R]),
+  non reprise : +    R = v(Nom), sub_atom(Nom, 0, _, _, 'e_').
+  non reprise : +% sans_distinctions_dites(+Conjonction, -Reste) : la conjonction sans les distincts(X, Y) dont X et Y sont dans la même classe de
+  non reprise : +% la fermeture réflexive, symétrique et transitive de ses meme. Seuls comptent les meme de la conjonction même (ceux d'une
+  non reprise : +% alternative ou/1 qu'elle contient ne sont exigés que dans cette alternative). Appliquée aussi là où la distribution d'un
+  non reprise : +% dépendant réunit des atomes de deux lectures : les distincts de l'une ignorent les meme de l'autre
+  non reprise : +sans_distinctions_dites(As, Reste) :- classes_de_meme(As, Classes), exclude(distinction_dite(Classes), As, Reste).

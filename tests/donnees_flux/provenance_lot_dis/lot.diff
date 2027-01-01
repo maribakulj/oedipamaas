@@ -1,0 +1,29 @@
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index 98f1af02..5826584f 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -499,9 +499,22 @@ distribuer_a_droite(L, Td, [type(X, T)]-Ra-S, [type(X, W)]-Ra-S) :-
+     lexicalise(L, W), !.
+ distribuer_a_droite(_, _, A, A).
+ 
+-% deux noms propres différents d'un même libellé : deux individus (docs/PLAN_V1.md, C2.3)
++% deux noms propres différents d'un même libellé : deux individus (docs/PLAN_V1.md, C2.3). C'est une PRÉSOMPTION par défaut ;
++% l'identité que la construction du libellé dit (meme : « God the Father », « John the Baptist ») la lève, jamais l'inverse
++% (règle DIS, docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 15)
+ distinctions(Cs, Ds) :-
+-    findall(distincts(X, Y), ( member(nom(X, [K1]), Cs), member(nom(Y, [K2]), Cs), X @< Y, K1 \== K2 ), Ds).
++    findall(distincts(X, Y), ( member(nom(X, [K1]), Cs), member(nom(Y, [K2]), Cs), X @< Y, K1 \== K2 ), Presumes),
++    classes_de_meme(Cs, Classes), exclude(distinction_dite(Classes), Presumes, Ds).
++
++distinction_dite(Classes, C) :- nonvar(C), C = distincts(X, Y), member(K, Classes), memberchk(X, K), memberchk(Y, K), !.
++classes_de_meme(As, Classes) :- foldl(unir_meme, As, [], Classes).
++unir_meme(C, Classes0, Classes) :-
++    (   C = meme(X, Y)
++    ->  partition(touche(X, Y), Classes0, Touchees, Autres),
++        append([[X, Y]|Touchees], Membres0), sort(Membres0, Membres), Classes = [Membres|Autres]
++    ;   Classes = Classes0
++    ).
++touche(X, Y, K) :- ( memberchk(X, K) -> true ; memberchk(Y, K) ).
+ 
+ % une négation ou une modalité du libellé (« angels without wings », « possibly ») : le langage des requêtes n'a pas de
+ % négation, et la condition deviendrait positive ; la construction n'est pas prise en charge (docs/NOYAU.md, § 3)

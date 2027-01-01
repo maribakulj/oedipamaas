@@ -1,0 +1,79 @@
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index 2044871a..5cdddbad 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -487,7 +487,7 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule
+     (   Branches0 = [_]                                     % un seul segment lu : tous les dépendants, d'une seule lecture
+     ->  apport(DCs, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, A, _, _),
+         exclude(deja_dit(AtomesJ), A, Neufs),
+-        append(AtomesJ, Neufs, Tous), et_ou_un(Tous, Formule)
++        append(AtomesJ, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule)
+     ;   partition(porte_par_le_terme(J, Ms, Ss), DCs, Portes, Recus),
+         apport(Portes, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Ap, _, _),
+         exclude(deja_dit(AtomesJ), Ap, NonLus),
+@@ -496,7 +496,8 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule
+         foldl(porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ), Portes, Branches1, Branches),
+         pairs_values(Branches, Alternatives),
+         ou_ou_un(Alternatives, F0),
+-        (   NonLus == [] -> Formule = F0 ; atomes_de(F0, A0), append(A0, NonLus, Tous), et_ou_un(Tous, Formule) )
++        (   NonLus == [] -> Formule = F0
++        ;   atomes_de(F0, A0), append(A0, NonLus, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule) )
+     ).
+ 
+ % un dépendant reçu d'un autre terme (D-C), posé sur chaque alternative Segment-Formule
+@@ -595,18 +596,22 @@ branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
+     ;   A = Apport
+     ),
+     atomes_de(F, Atomes), exclude(deja_dit(Atomes), A, Neufs),
+-    (   Neufs == [] -> Branche = F ; append(Atomes, Neufs, Tous), et_ou_un(Tous, Branche) ).
++    (   Neufs == [] -> Branche = F
++    ;   append(Atomes, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Branche) ).
+ 
+ segment_avec(Ss, I, Ids) :- nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S), memberchk(M, Ids), !.
+ 
+-% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs
++% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs et si c'est
++% un référent : celle d'un verbe de tête (v_…, « où l'on saute… ») est un événement (requetes:sorte/3), sur lequel rien de ce
++% que porte un référent ne peut se poser (formule à deux sortes). Faute de référent, le dépendant reçu est posé tel quel
+ referent_du_segment(Ms, Ss, I, Vs, R) :-
+     nth1(I, Ss, S),
+     findall(M, member(mot(M, _, _, _, _, _, _, _, _), S), Is),
+     findall(v(E), ( member(M, Is), memberchk(mot(M, _, _, Categorie, _, H, _, _, _), Ms), Categorie \== 'PUNCT',
+                     \+ memberchk(H, Is), member(Prefixe, [e, v]), atomic_list_concat([Prefixe, 1, M], '_', E),
+                     memberchk(v(E), Vs) ), Referents0),
+-    sort(Referents0, [R]).
++    sort(Referents0, [R]),
++    R = v(Nom), sub_atom(Nom, 0, _, _, 'e_').
+ 
+ atomes_de(et(As), As) :- !.
+ atomes_de(A, [A]).
+@@ -1003,9 +1008,27 @@ distribuer_a_droite(L, Td, ([type(X, T)]-[type(X, T)])-Ra-S, ([type(X, W)]-[type
+     lexicalise(L, W), !.
+ distribuer_a_droite(_, _, A, A).
+ 
+-% deux noms propres différents d'un même libellé : deux individus (docs/PLAN_V1.md, C2.3)
++% deux noms propres différents d'un même libellé : deux individus (docs/PLAN_V1.md, C2.3). C'est une PRÉSOMPTION par défaut ;
++% l'identité que la construction du libellé dit (meme : « God the Father », « John the Baptist ») la lève, jamais l'inverse
++% (règle DIS, docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 15)
+ distinctions(Cs, Ds) :-
+-    findall(distincts(X, Y), ( member(nom(X, [K1]), Cs), member(nom(Y, [K2]), Cs), X @< Y, K1 \== K2 ), Ds).
++    findall(distincts(X, Y), ( member(nom(X, [K1]), Cs), member(nom(Y, [K2]), Cs), X @< Y, K1 \== K2 ), Presumes),
++    classes_de_meme(Cs, Classes), exclude(distinction_dite(Classes), Presumes, Ds).
++
++% sans_distinctions_dites(+Conjonction, -Reste) : la conjonction sans les distincts(X, Y) dont X et Y sont dans la même classe de
++% la fermeture réflexive, symétrique et transitive de ses meme. Seuls comptent les meme de la conjonction même (ceux d'une
++% alternative ou/1 qu'elle contient ne sont exigés que dans cette alternative). Appliquée aussi là où la distribution d'un
++% dépendant réunit des atomes de deux lectures : les distincts de l'une ignorent les meme de l'autre
++sans_distinctions_dites(As, Reste) :- classes_de_meme(As, Classes), exclude(distinction_dite(Classes), As, Reste).
++distinction_dite(Classes, C) :- nonvar(C), C = distincts(X, Y), member(K, Classes), memberchk(X, K), memberchk(Y, K), !.
++classes_de_meme(As, Classes) :- foldl(unir_meme, As, [], Classes).
++unir_meme(C, Classes0, Classes) :-
++    (   C = meme(X, Y)
++    ->  partition(touche(X, Y), Classes0, Touchees, Autres),
++        append([[X, Y]|Touchees], Membres0), sort(Membres0, Membres), Classes = [Membres|Autres]
++    ;   Classes = Classes0
++    ).
++touche(X, Y, K) :- ( memberchk(X, K) -> true ; memberchk(Y, K) ).
+ 
+ % une négation ou une modalité du libellé (« angels without wings », « possibly ») : le langage des requêtes n'a pas de
+ % négation, et la condition deviendrait positive ; la construction n'est pas prise en charge (docs/NOYAU.md, § 3)
