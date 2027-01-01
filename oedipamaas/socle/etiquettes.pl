@@ -1,4 +1,4 @@
-/*  De quoi parle l'appui d'un code (docs/ETIQUETTE_APPUI.md 1.0) : option de sûreté `etiquettes` de OEDIPAMAAS_SURETE, désactivée
+/*  De quoi parle l'appui d'un code (docs/ETIQUETTE_APPUI.md 1.1) : option de sûreté `etiquettes` de OEDIPAMAAS_SURETE, désactivée
     par défaut. Rien n'est retiré et aucune assertion n'est écrite : les étiquettes sortent à part, aucun composant du raisonnement
     ne les lit.
 
@@ -73,11 +73,12 @@ nom_designe(Ts, La, X, Regle) :-
     ;   discours:d3_d(Ts, La, T), X = T, Regle = 'D3-d'
     ).
 
-% E-pluriel : un nom au pluriel que D3-d seul reconnaît
-valeur_de_l_objet(Designes, Fiches, T, 'D3-d', indetermine-['D3-d', 'E-pluriel']) :-
+% E-pluriel : un nom au pluriel que seules D3-b ou D3-d reconnaissent
+valeur_de_l_objet(Designes, Fiches, T, Regle, indetermine-[Regle, 'E-pluriel']) :-
+    memberchk(Regle, ['D3-b', 'D3-d']),
     interpretation:trait(T, 'Number', 'Plur'),
     \+ memberchk(T, Fiches),
-    findall(R, member(T-R, Designes), ['D3-d']), !.
+    \+ ( member(T-R, Designes), \+ memberchk(R, ['D3-b', 'D3-d']) ), !.
 valeur_de_l_objet(_, _, _, R, oeuvre-[R]).
 
 % Conflit : oeuvre et mention sur une même assertion font indetermine
@@ -97,7 +98,7 @@ valeur_du_praticien(Ts, La, Praticiens, Titres, Valeur) :-
 signe_de_figure(Ts, La, Praticiens, Titres) :-
     (   s1_autoportrait(Ts, La)
     ;   s2_portrait(Ts, La, Praticiens)
-    ;   s3_figuration(Ts, Praticiens)
+    ;   s3_figuration(Ts, La)
     ;   s4_titre(Ts, Praticiens, Titres)
     ), !.
 
@@ -158,9 +159,10 @@ rattache(Ts, t(S, I, _, _, _, _, H, _, _, _), X) :-
     \+ interpretation:enfant(Ts, S, H, obj, _),
     interpretation:enfant(Ts, S, H, nsubj, X), interpretation:propre(X).
 
-% S3 : un nom de D2 objet ou attribut d'un verbe de figuration, ou un tel verbe à objet réfléchi
-s3_figuration(Ts, Praticiens) :-
-    (   member(P, Praticiens), objet_ou_attribut(Ts, P)
+% S3 : un nom de praticien, reconnu ou non par D2, objet ou attribut d'un verbe de figuration, ou un tel verbe à objet réfléchi
+s3_figuration(Ts, La) :-
+    (   member(P, Ts), discours:nom_commun(P), objet_ou_attribut(Ts, P),
+        discours:mots_lus(P, Ms), discours:dans_la_classe(La, Ms, praticien)
     ;   member(V, Ts), verbe_a_se_montrer(V), objet_reflechi(Ts, V)
     ).
 
