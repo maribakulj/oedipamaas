@@ -34,6 +34,10 @@ env:
   # sans le fichier, ou avec une autre empreinte, la construction échoue, sans repli). OEDIPAMAAS_MORPHOSEM_XLS (le chemin du fichier) reste
   # au niveau des étapes ou des jobs qui construisent la base : le job `tests` ne doit pas la voir (des tests en dépendent).
   MORPHOSEM_URL: https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls
+  # Seconde source, essayée après Princeton : la copie de la même URL par l'Internet Archive. Le 01/01/2027, Princeton ne sert
+  # plus le fichier (certificat sans ce nom d'hôte ; en HTTP, renvoi vers www.cs.princeton.edu, qui répond 404). Le contenu
+  # reste contrôlé par SHA_MORPHOSEM, quelle que soit la source, et la source employée est écrite au journal.
+  MORPHOSEM_URL_ARCHIVE: https://web.archive.org/web/2024id_/https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls
   SHA_MORPHOSEM: 6fd954785e04295c62ab7dd81a802f4bc53ce90e39a1fa0e33e23cd3db99068b      # morphosemantic-links.xls (3 415 040 octets)
 
 jobs:
@@ -127,10 +131,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$OEDIPAMAAS_MORPHOSEM_XLS")"
+          obtenu=""
           for essai in 1 2 3; do
-            if curl -sSfL --retry 3 --retry-delay 5 -o "$OEDIPAMAAS_MORPHOSEM_XLS" "$MORPHOSEM_URL" \
-               && echo "$SHA_MORPHOSEM  $OEDIPAMAAS_MORPHOSEM_XLS" | sha256sum -c -; then break; fi
-            rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
+            for url in "$MORPHOSEM_URL" "$MORPHOSEM_URL_ARCHIVE"; do
+              if curl -sSfL --retry 2 --retry-delay 5 --max-time 180 -o "$OEDIPAMAAS_MORPHOSEM_XLS" "$url" \
+                 && echo "$SHA_MORPHOSEM  $OEDIPAMAAS_MORPHOSEM_XLS" | sha256sum -c -; then obtenu="$url"; break; fi
+              rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
+            done
+            [ -n "$obtenu" ] && { echo "morphosemantic-links.xls : source $obtenu" | tee -a "$GITHUB_STEP_SUMMARY"; break; }
             [ "$essai" = 3 ] && { echo "morphosemantic-links.xls : téléchargement ou empreinte en échec (aucun repli : la base de la CI se compile avec les liens)" >&2; exit 1; }
             sleep 15
           done
@@ -225,10 +233,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$OEDIPAMAAS_MORPHOSEM_XLS")"
+          obtenu=""
           for essai in 1 2 3; do
-            if curl -sSfL --retry 3 --retry-delay 5 -o "$OEDIPAMAAS_MORPHOSEM_XLS" "$MORPHOSEM_URL" \
-               && echo "$SHA_MORPHOSEM  $OEDIPAMAAS_MORPHOSEM_XLS" | sha256sum -c -; then break; fi
-            rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
+            for url in "$MORPHOSEM_URL" "$MORPHOSEM_URL_ARCHIVE"; do
+              if curl -sSfL --retry 2 --retry-delay 5 --max-time 180 -o "$OEDIPAMAAS_MORPHOSEM_XLS" "$url" \
+                 && echo "$SHA_MORPHOSEM  $OEDIPAMAAS_MORPHOSEM_XLS" | sha256sum -c -; then obtenu="$url"; break; fi
+              rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
+            done
+            [ -n "$obtenu" ] && { echo "morphosemantic-links.xls : source $obtenu" | tee -a "$GITHUB_STEP_SUMMARY"; break; }
             [ "$essai" = 3 ] && { echo "morphosemantic-links.xls : téléchargement ou empreinte en échec (aucun repli : la base de la CI se compile avec les liens)" >&2; exit 1; }
             sleep 15
           done
