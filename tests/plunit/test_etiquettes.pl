@@ -370,6 +370,16 @@ sans_code_propre(Id, 'Soie') :- memberchk(Id, [d4_soie_fr, d4_fond_fr]).
 sans_code_propre(s3_mention_en, M) :- memberchk(M, [artist, sculptor]).
 sans_code_propre(s3_mention_fr, M) :- memberchk(M, [artiste, sculpteur]).
 sans_code_propre(es1_tout_en, M) :- memberchk(M, [artist, sculptor]).
+% la seconde mention d'un lemme porte les codes de la première (E-reprise : er_nie_* éprouve « regles » sur un code propre)
+sans_code_propre(er_painting_en, painting-2).
+sans_code_propre(er_painting_fr, tableau-2).
+sans_code_propre(er_photo_en, photograph-2).
+sans_code_propre(er_photo_fr, photographie-2).
+sans_code_propre(Id, statue-2) :- memberchk(Id, [er_statue_en, er_statue_fr]).
+sans_code_propre(ern_apres_en, painting-1).
+sans_code_propre(es5_reprise_en, painter-2).
+sans_code_propre(es5_reprise_fr, peintre-2).
+sans_code_propre(es5_assis_fr, photographe).
 sans_code_propre(Id, sculptor) :- memberchk(Id, [es3_comme_en, es3n_comme_en]).
 sans_code_propre(Id, sculpteur) :- memberchk(Id, [es3_comme_fr, es3n_comme_fr]).
 mot_qui_appuie_seul(Id, M) :- \+ sans_code_propre(Id, M).

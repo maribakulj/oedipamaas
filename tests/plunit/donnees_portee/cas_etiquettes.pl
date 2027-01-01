@@ -321,7 +321,7 @@ mention('D2', es2n_marchand_fr, artiste).
 doc(es3_obj_en, en, description, "The face represents the artist.", []).
 doc(es3_obj_fr, fr, description, "Le visage représente l'artiste.", []).
 doc(es3_tout_en, en, description, "The statue depicts the sculptor. The painter Tovan holds a rose.", []).
-doc(es3_tout_fr, fr, description, "La statue représente le sculpteur. Son photographe tient une rose.", []).
+doc(es3_tout_fr, fr, description, "La statue représente le sculpteur. Son peintre tient une rose.", []).
 doc(es3_himself_en, en, description, "He represents himself. The artist holds a brush.", []).
 doc(es3_herself_en, en, description, "She depicts herself with a lyre. The artist holds a brush.", []).
 doc(es3_as_en, en, description, "He presents himself as a hunter. The artist holds a brush.", []).
@@ -335,12 +335,12 @@ doc(es3n_chasseur_fr, fr, description, "Il représente un chasseur. L'artiste ti
 doc(es3n_lave_en, en, description, "He washes himself near a well. The artist holds a brush.", []).
 doc(es3n_lave_fr, fr, description, "Il se lave près d'un puits. L'artiste tient un pinceau.", []).
 doc(es3n_admire_en, en, description, "A woman admires the sculptor. The painter Tovan holds a rose.", []).
-doc(es3n_admire_fr, fr, description, "Une femme admire le sculpteur. Son photographe tient une rose.", []).
+doc(es3n_admire_fr, fr, description, "Une femme admire le sculpteur. Son peintre tient une rose.", []).
 
 indetermine(['D2', 'E-sujet'], es3_obj_en, artist).
 indetermine(['D2', 'E-sujet'], es3_obj_fr, artiste).
 indetermine(['D2', 'E-sujet'], es3_tout_en, painter).
-indetermine(['D2', 'E-sujet'], es3_tout_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_tout_fr, peintre).
 indetermine(['D2', 'E-sujet'], es3_himself_en, artist).
 indetermine(['D2', 'E-sujet'], es3_herself_en, artist).
 indetermine(['D2', 'E-sujet'], es3_as_en, artist).
@@ -354,58 +354,58 @@ mention('D2', es3n_chasseur_fr, artiste).
 mention('D2', es3n_lave_en, artist).
 mention('D2', es3n_lave_fr, artiste).
 mention('D2', es3n_admire_en, painter).
-mention('D2', es3n_admire_fr, photographe).
+mention('D2', es3n_admire_fr, peintre).
 
 % sujet du passif ; voisin : le sujet du passif d'un autre verbe
 doc(es3_passif_en, en, description, "The sculptor is depicted with a dog. The painter Tovan holds a rose.", []).
-doc(es3_passif_fr, fr, description, "Le sculpteur est représenté avec un chien. Son photographe tient une rose.", []).
+doc(es3_passif_fr, fr, description, "Le sculpteur est représenté avec un chien. Son peintre tient une rose.", []).
 doc(es3n_passif_en, en, description, "The sculptor is admired by a woman. The painter Tovan holds a rose.", []).
-doc(es3n_passif_fr, fr, description, "Le sculpteur est admiré par une femme. Son photographe tient une rose.", []).
+doc(es3n_passif_fr, fr, description, "Le sculpteur est admiré par une femme. Son peintre tient une rose.", []).
 indetermine(['D2', 'E-sujet'], es3_passif_en, painter).
-indetermine(['D2', 'E-sujet'], es3_passif_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_passif_fr, peintre).
 mention('D2', es3n_passif_en, painter).
-mention('D2', es3n_passif_fr, photographe).
+mention('D2', es3n_passif_fr, peintre).
 
 % complément en « as » / « comme » d'un praticien, reconnu ou non par D2. Voisin : le même complément d'un verbe qui ne
 % figure pas. Rien n'est attendu sur le mot en « as » lui-même : D2 ne le retire pas au passif (constaté avec `discours`).
 doc(es3_art_en, en, description, "The model is depicted as the artist. The painter Tovan holds a rose.", []).
-doc(es3_art_fr, fr, description, "Le modèle est représenté comme l'artiste. Son photographe tient une rose.", []).
+doc(es3_art_fr, fr, description, "Le modèle est représenté comme l'artiste. Son peintre tient une rose.", []).
 indetermine(['D2', 'E-sujet'], es3_art_en, painter).
-indetermine(['D2', 'E-sujet'], es3_art_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_art_fr, peintre).
 doc(es3_comme_en, en, description, "Tovan is depicted as a sculptor. The painter Lee holds a rose.", []).
-doc(es3_comme_fr, fr, description, "Tovan est représenté comme un sculpteur. Son photographe tient une rose.", []).
+doc(es3_comme_fr, fr, description, "Tovan est représenté comme un sculpteur. Son peintre tient une rose.", []).
 doc(es3_comme_actif_en, en, description, "The picture shows the model as the artist. The painter Tovan holds a rose.", []).
 doc(es3n_comme_en, en, description, "Tovan works as a sculptor. The painter Lee holds a rose.", []).
-doc(es3n_comme_fr, fr, description, "Tovan travaille comme sculpteur. Son photographe tient une rose.", []).
+doc(es3n_comme_fr, fr, description, "Tovan travaille comme sculpteur. Son peintre tient une rose.", []).
 doc(es3n_comme_actif_en, en, description, "The picture shows the model as a hunter. The painter Tovan holds a rose.", []).
 indetermine(['D2', 'E-sujet'], es3_comme_en, painter).
-indetermine(['D2', 'E-sujet'], es3_comme_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_comme_fr, peintre).
 indetermine(['D2', 'E-sujet'], es3_comme_actif_en, painter).
 mention('D2', es3n_comme_en, sculptor).
 mention('D2', es3n_comme_en, painter).
 mention('D2', es3n_comme_fr, sculpteur).
-mention('D2', es3n_comme_fr, photographe).
+mention('D2', es3n_comme_fr, peintre).
 mention('D2', es3n_comme_actif_en, painter).
 
 % un praticien que D2 ne reconnaît pas (indéfini, sans nom propre) : signe quand même, et lui-même sans étiquette.
 % Voisin : un nom qui n'est pas de la classe praticien (es3n_marchand_*, es3n_indef_*)
 doc(es3_indef_obj_en, en, description, "The statue depicts a sculptor. The painter Tovan holds a rose.", []).
-doc(es3_indef_obj_fr, fr, description, "La statue représente un sculpteur. Son photographe tient une rose.", []).
+doc(es3_indef_obj_fr, fr, description, "La statue représente un sculpteur. Son peintre tient une rose.", []).
 doc(es3_indef_passif_en, en, description, "A sculptor is depicted with a dog. The painter Tovan holds a rose.", []).
-doc(es3_indef_passif_fr, fr, description, "Un sculpteur est représenté avec un chien. Son photographe tient une rose.", []).
+doc(es3_indef_passif_fr, fr, description, "Un sculpteur est représenté avec un chien. Son peintre tient une rose.", []).
 doc(es3_indef_comme_en, en, description, "The model is depicted as a sculptor. The painter Tovan holds a rose.", []).
-doc(es3_indef_comme_fr, fr, description, "Le modèle est représenté comme un sculpteur. Son photographe tient une rose.", []).
+doc(es3_indef_comme_fr, fr, description, "Le modèle est représenté comme un sculpteur. Son peintre tient une rose.", []).
 doc(es3n_indef_obj_en, en, description, "The statue depicts a hunter. The painter Tovan holds a rose.", []).
 doc(es3n_indef_passif_en, en, description, "A merchant is depicted with a dog. The painter Tovan holds a rose.", []).
 doc(es3n_indef_passif_fr, fr, description, "Un marchand est représenté avec un chien. Son photographe tient une rose.", []).
 doc(es3n_indef_comme_en, en, description, "The model is depicted as a merchant. The painter Tovan holds a rose.", []).
 doc(es3n_indef_comme_fr, fr, description, "Le modèle est représenté comme un marchand. Son photographe tient une rose.", []).
 indetermine(['D2', 'E-sujet'], es3_indef_obj_en, painter).
-indetermine(['D2', 'E-sujet'], es3_indef_obj_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_indef_obj_fr, peintre).
 indetermine(['D2', 'E-sujet'], es3_indef_passif_en, painter).
-indetermine(['D2', 'E-sujet'], es3_indef_passif_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_indef_passif_fr, peintre).
 indetermine(['D2', 'E-sujet'], es3_indef_comme_en, painter).
-indetermine(['D2', 'E-sujet'], es3_indef_comme_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_indef_comme_fr, peintre).
 sans_etiquette('D2', es3_indef_obj_en, sculptor).
 sans_etiquette('D2', es3_indef_obj_fr, sculpteur).
 mention('D2', es3n_indef_obj_en, painter).
@@ -418,11 +418,11 @@ mention('D2', es3n_indef_comme_fr, photographe).
 doc(es3_presenter_fr, fr, description, "Il se présente en chasseur. L'artiste tient un pinceau.", []).
 doc(es3n_presenter_fr, fr, description, "Il présente un chasseur. L'artiste tient un pinceau.", []).
 doc(es3n_presente_d2_en, en, description, "She presents the sculptor to a king. The painter Tovan holds a rose.", []).
-doc(es3n_presente_d2_fr, fr, description, "Elle présente le sculpteur à un roi. Son photographe tient une rose.", []).
+doc(es3n_presente_d2_fr, fr, description, "Elle présente le sculpteur à un roi. Son peintre tient une rose.", []).
 indetermine(['D2', 'E-sujet'], es3_presenter_fr, artiste).
 mention('D2', es3n_presenter_fr, artiste).
 mention('D2', es3n_presente_d2_en, painter).
-mention('D2', es3n_presente_d2_fr, photographe).
+mention('D2', es3n_presente_d2_fr, peintre).
 
 % S4 : le titre déclaré contient un nom propre du groupe d'un nom de D2 ; sans casse ni accents, trois lettres au moins
 doc(es4_en, en, description, "Paul Signac, a painter, holds a rose.", [titre("Paul Signac")]).
@@ -462,22 +462,22 @@ mention('D2', es4n_designe_en, artist).        % « the artist », désigné, n'
 indetermine(['D3-a', 'E-sens'], es4n_objet_en, cup).
 
 % S2 étendu : un nom d'œuvre autre que « portrait », par le seul complément en « of » / « de » ; « portrait », tout complément
-doc(es2_photo_en, en, description, "A photograph of the artist is on the wall. His sculptor holds a rose.", []).
-doc(es2_photo_fr, fr, description, "Une photographie de l'artiste est accrochée au mur. Son photographe tient une rose.", []).
-doc(es2_dessin_en, en, description, "A drawing of the painter is on the wall. His sculptor holds a rose.", []).
+doc(es2_photo_en, en, description, "A photograph of the artist is on the wall. His painter holds a rose.", []).
+doc(es2_photo_fr, fr, description, "Une photographie de l'artiste est accrochée au mur. Son peintre tient une rose.", []).
+doc(es2_dessin_en, en, description, "A drawing of the painter is on the wall. His printmaker holds a rose.", []).
 doc(es2_photonom_en, en, description, "A photograph of Tovan is on the wall. The painter Tovan holds a rose.", []).
-doc(es2_parportrait_en, en, description, "A portrait by the artist is on the wall. His sculptor holds a rose.", []).
-doc(es2n_by_en, en, description, "A drawing by the artist is on the wall. His sculptor holds a rose.", []).
-doc(es2n_par_fr, fr, description, "Un dessin par l'artiste est accroché au mur. Son photographe tient une rose.", []).
-doc(es2n_lettre_en, en, description, "A letter of the artist is on the table. His sculptor holds a rose.", []).
-indetermine(['D2', 'E-sujet'], es2_photo_en, sculptor).
-indetermine(['D2', 'E-sujet'], es2_photo_fr, photographe).
-indetermine(['D2', 'E-sujet'], es2_dessin_en, sculptor).
+doc(es2_parportrait_en, en, description, "A portrait by the artist is on the wall. His painter holds a rose.", []).
+doc(es2n_by_en, en, description, "A drawing by the artist is on the wall. His painter holds a rose.", []).
+doc(es2n_par_fr, fr, description, "Un dessin par l'artiste est accroché au mur. Son peintre tient une rose.", []).
+doc(es2n_lettre_en, en, description, "A letter of the artist is on the table. His painter holds a rose.", []).
+indetermine(['D2', 'E-sujet'], es2_photo_en, painter).
+indetermine(['D2', 'E-sujet'], es2_photo_fr, peintre).
+indetermine(['D2', 'E-sujet'], es2_dessin_en, printmaker).
 indetermine(['D2', 'E-sujet'], es2_photonom_en, painter).
-indetermine(['D2', 'E-sujet'], es2_parportrait_en, sculptor).
-mention('D2', es2n_by_en, sculptor).
-mention('D2', es2n_par_fr, photographe).
-mention('D2', es2n_lettre_en, sculptor).
+indetermine(['D2', 'E-sujet'], es2_parportrait_en, painter).
+mention('D2', es2n_by_en, painter).
+mention('D2', es2n_par_fr, peintre).
+mention('D2', es2n_lettre_en, painter).
 
 % réfléchis reconnus à la forme, et praticien sujet d'un verbe à objet réfléchi anglais
 doc(es3_presents_en, en, description, "He presents himself. The artist holds a brush.", []).
@@ -488,7 +488,7 @@ doc(es3_painted_en, en, description, "The sculptor has painted himself. His prin
 doc(es3_paints_en, en, description, "The artist has painted himself.", []).
 doc(es3n_painted_en, en, description, "The sculptor has painted a hunter. His printmaker holds a rose.", []).
 doc(es3n_ilpaint_en, en, description, "He has painted himself. His printmaker holds a rose.", []).
-doc(es3n_sepeint_fr, fr, description, "Le sculpteur s'est peint. Son photographe tient une rose.", []).
+doc(es3n_sepeint_fr, fr, description, "Le sculpteur s'est peint. Son peintre tient une rose.", []).
 indetermine(['D2', 'E-sujet'], es3_presents_en, artist).
 indetermine(['D2', 'E-sujet'], es3_portrays_en, artist).
 indetermine(['D2', 'E-sujet'], es3_themselves_en, artist).
@@ -497,32 +497,32 @@ indetermine(['D2', 'E-sujet'], es3_painted_en, printmaker).
 indetermine(['D2', 'E-sujet'], es3_paints_en, artist).
 mention('D2', es3n_painted_en, printmaker).
 mention('D2', es3n_ilpaint_en, printmaker).
-mention('D2', es3n_sepeint_fr, photographe).               % limite écrite : en français, « l'artiste se peint » reste mention
+mention('D2', es3n_sepeint_fr, peintre).               % limite écrite : en français, « l'artiste se peint » reste mention
 
 % participe passé, relative passive, « en », conjoint
-doc(es3_participe_en, en, description, "The sculptor represented with a lyre stands in a garden. His printmaker holds a rose.", []).
-doc(es3_participe_fr, fr, description, "Le sculpteur représenté avec une lyre est assis. Son photographe tient une rose.", []).
+doc(es3_participe_en, en, description, "The sculptor depicted with a lyre stands in a garden. His printmaker holds a rose.", []).
+doc(es3_participe_fr, fr, description, "Le sculpteur représenté avec une lyre est assis. Son peintre tient une rose.", []).
 doc(es3_relative_en, en, description, "The sculptor who is depicted with a lyre stands in a garden. His printmaker holds a rose.", []).
-doc(es3_relative_fr, fr, description, "Le sculpteur qui est représenté avec une lyre est assis. Son photographe tient une rose.", []).
-doc(es3_en_fr, fr, description, "Le modèle est représenté en sculpteur. Son photographe tient une rose.", []).
+doc(es3_relative_fr, fr, description, "Le sculpteur qui est représenté avec une lyre est assis. Son peintre tient une rose.", []).
+doc(es3_en_fr, fr, description, "Le modèle est représenté en sculpteur. Son peintre tient une rose.", []).
 doc(es3_conjoint_en, en, description, "The statue depicts a merchant and the sculptor. His printmaker holds a rose.", []).
-doc(es3_conjoint_fr, fr, description, "La statue représente un marchand et le sculpteur. Son photographe tient une rose.", []).
+doc(es3_conjoint_fr, fr, description, "La statue représente un marchand et le sculpteur. Son peintre tient une rose.", []).
 doc(es3n_participe_en, en, description, "The sculptor admired by a woman stands in a garden. His printmaker holds a rose.", []).
-doc(es3n_participe_fr, fr, description, "Le sculpteur admiré par une femme est assis. Son photographe tient une rose.", []).
+doc(es3n_participe_fr, fr, description, "Le sculpteur admiré par une femme est assis. Son peintre tient une rose.", []).
 doc(es3n_relative_en, en, description, "The sculptor who is admired by a woman stands in a garden. His printmaker holds a rose.", []).
-doc(es3n_en_fr, fr, description, "Le modèle travaille en sculpteur. Son photographe tient une rose.", []).
+doc(es3n_en_fr, fr, description, "Le modèle travaille en sculpteur. Son peintre tient une rose.", []).
 doc(es3n_conjoint_en, en, description, "The statue depicts a merchant and a hunter. His printmaker holds a rose.", []).
 indetermine(['D2', 'E-sujet'], es3_participe_en, printmaker).
-indetermine(['D2', 'E-sujet'], es3_participe_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_participe_fr, peintre).
 indetermine(['D2', 'E-sujet'], es3_relative_en, printmaker).
-indetermine(['D2', 'E-sujet'], es3_relative_fr, photographe).
-indetermine(['D2', 'E-sujet'], es3_en_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_relative_fr, peintre).
+indetermine(['D2', 'E-sujet'], es3_en_fr, peintre).
 indetermine(['D2', 'E-sujet'], es3_conjoint_en, printmaker).
-indetermine(['D2', 'E-sujet'], es3_conjoint_fr, photographe).
+indetermine(['D2', 'E-sujet'], es3_conjoint_fr, peintre).
 mention('D2', es3n_participe_en, printmaker).
-mention('D2', es3n_participe_fr, photographe).
+mention('D2', es3n_participe_fr, peintre).
 mention('D2', es3n_relative_en, printmaker).
-mention('D2', es3n_en_fr, photographe).
+mention('D2', es3n_en_fr, peintre).
 mention('D2', es3n_conjoint_en, printmaker).
 
 % S4 : un mot des classes autoportrait ou portrait dans le titre
@@ -542,40 +542,40 @@ mention('D2', es4n_compose_en, painter).
 mention('D2', es4n_photographe_fr, photographe).
 
 % S5 : un praticien à l'indéfini, ni attribut, ni apposé, ni complément en « as » / « comme »
-doc(es5_assis_en, en, description, "A painter sits at an easel. His sculptor holds a rose.", []).
+doc(es5_assis_en, en, description, "A painter sits at an easel. His printmaker holds a rose.", []).
 doc(es5_assis_fr, fr, description, "Un peintre est assis à un chevalet. Son photographe tient une rose.", []).
 doc(es5_reprise_en, en, description, "A painter sits at an easel. The painter wears a hat.", []).
 doc(es5_reprise_fr, fr, description, "Un peintre est assis à un chevalet. Le peintre porte un chapeau.", []).
 doc(es5n_chasseur_en, en, description, "A hunter sits at an easel. His sculptor holds a rose.", []).
 doc(es5n_chasseur_fr, fr, description, "Un chasseur est assis à un chevalet. Son photographe tient une rose.", []).
-doc(es5n_appose_en, en, description, "Tovan, a printmaker, holds a lion. His sculptor holds a rose.", []).
-doc(es5n_comme_en, en, description, "Tovan works as a printmaker. His sculptor holds a rose.", []).
-doc(es5n_attribut_en, en, description, "Tovan is an engraver. His sculptor holds a rose.", []).
-indetermine(['D2', 'E-sujet'], es5_assis_en, sculptor).
+doc(es5n_appose_en, en, description, "Tovan, a printmaker, holds a lion. His painter holds a rose.", []).
+doc(es5n_comme_en, en, description, "Tovan works as a printmaker. His painter holds a rose.", []).
+doc(es5n_attribut_en, en, description, "Tovan is an engraver. His painter holds a rose.", []).
+indetermine(['D2', 'E-sujet'], es5_assis_en, printmaker).
 indetermine(['D2', 'E-sujet'], es5_assis_fr, photographe).
 indetermine(['D2', 'E-sujet'], es5_reprise_en, painter-2).
 indetermine(['D2', 'E-sujet'], es5_reprise_fr, peintre-2).
 mention('D2', es5n_chasseur_en, sculptor).
 mention('D2', es5n_chasseur_fr, photographe).
-mention('D2', es5n_appose_en, sculptor).
-mention('D2', es5n_comme_en, sculptor).
-mention('D2', es5n_attribut_en, sculptor).
+mention('D2', es5n_appose_en, painter).
+mention('D2', es5n_comme_en, painter).
+mention('D2', es5n_attribut_en, painter).
 
 % S6 : un nom de D2 attribut d'un sujet nom commun, ou apposé d'un nom commun. Voisin : le sujet est un nom propre
-doc(es6_attr_en, en, description, "The man in the red hat is the artist. His sculptor holds a rose.", []).
-doc(es6_attr_fr, fr, description, "L'homme au chapeau rouge est l'artiste. Son photographe tient une rose.", []).
-doc(es6_app_en, en, description, "A woman, the artist, sits at a table. His sculptor holds a rose.", []).
-doc(es6_app_fr, fr, description, "Une femme, l'artiste, est assise. Son photographe tient une rose.", []).
-doc(es6n_attr_en, en, description, "Tovan is the artist. His sculptor holds a rose.", []).
-doc(es6n_attr_fr, fr, description, "Delorme est l'artiste. Son photographe tient une rose.", []).
-doc(es6n_app_en, en, description, "Tovan, the artist, holds a lion. His sculptor holds a rose.", []).
-indetermine(['D2', 'E-sujet'], es6_attr_en, sculptor).
-indetermine(['D2', 'E-sujet'], es6_attr_fr, photographe).
-indetermine(['D2', 'E-sujet'], es6_app_en, sculptor).
-indetermine(['D2', 'E-sujet'], es6_app_fr, photographe).
-mention('D2', es6n_attr_en, sculptor).
-mention('D2', es6n_attr_fr, photographe).
-mention('D2', es6n_app_en, sculptor).
+doc(es6_attr_en, en, description, "The man in the red hat is the artist. His painter holds a rose.", []).
+doc(es6_attr_fr, fr, description, "L'homme au chapeau rouge est l'artiste. Son peintre tient une rose.", []).
+doc(es6_app_en, en, description, "The woman, the artist, is seated. His painter holds a rose.", []).
+doc(es6_app_fr, fr, description, "Une femme, l'artiste, est assise. Son peintre tient une rose.", []).
+doc(es6n_attr_en, en, description, "Tovan is the artist. His painter holds a rose.", []).
+doc(es6n_attr_fr, fr, description, "Delorme est l'artiste. Son peintre tient une rose.", []).
+doc(es6n_app_en, en, description, "Tovan, the artist, holds a lion. His painter holds a rose.", []).
+indetermine(['D2', 'E-sujet'], es6_attr_en, painter).
+indetermine(['D2', 'E-sujet'], es6_attr_fr, peintre).
+indetermine(['D2', 'E-sujet'], es6_app_en, painter).
+indetermine(['D2', 'E-sujet'], es6_app_fr, peintre).
+mention('D2', es6n_attr_en, painter).
+mention('D2', es6n_attr_fr, peintre).
+mention('D2', es6n_app_en, painter).
 
 % E-sujet ne change que D2
 doc(es_d3_en, en, description, "This cup is decorated with a lion. The artist drew a self-portrait.", []).
@@ -660,11 +660,11 @@ doc(ese_cadre_fr, fr, description, "Ce cadre montagneux plaît aux bergers.", []
 doc(ese_work_en, en, description, "This work shows a lion.", []).
 doc(ese_work_fr, fr, description, "Cette œuvre montre un lion.", []).
 doc(ese_artwork_en, en, description, "This artwork shows a lion.", []).
-indetermine(['D3-a', 'E-sens'], ese_state_en, state).
+indetermine(['D3-d', 'E-sens'], ese_state_en, state).      % pas de sens d'artefact : D3-d (contenant de la scène)
 indetermine(['D3-a', 'E-sens'], ese_state_fr, 'état').
 indetermine(['D3-a', 'E-sens'], ese_title_en, title).
 indetermine(['D3-a', 'E-sens'], ese_title_fr, titre).
-indetermine(['D3-a', 'E-sens'], ese_cadre_fr, cadre).
+indetermine(['D3-d', 'E-sens'], ese_cadre_fr, cadre).       % sens de personne : D3-a écartée
 oeuvre('D3-a', ese_work_en, work).
 oeuvre('D3-a', ese_work_fr, 'œuvre').
 oeuvre('D3-a', ese_artwork_en, artwork).
