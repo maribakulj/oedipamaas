@@ -1,5 +1,5 @@
-/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.3, option
-    OEDIPAMAAS_SURETE=discours. Tests écrits d'après la seule spécification, par un autre agent que l'implémenteur.
+/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.4, options
+    OEDIPAMAAS_SURETE : discours (D2, D3, D4) et recit_passe (D1). Tests écrits d'après la seule spécification, par un autre agent que l'implémenteur.
     Aucune valeur attendue ne vient d'une sortie du moteur. Les phrases sont inventées ; les analyses
     (donnees_portee/arbres_discours.pl) sont celles d'UDPipe, recopiées telles quelles.
 
@@ -78,9 +78,13 @@ genre_de(cartel, cartel, requis).
 genre_de(savant, savant, requis).
 
 % lire(+Options de OEDIPAMAAS_SURETE, +Genre, +Id, -Faits)
+% (gardée en mémoire : relue par beaucoup de tests)
+:- dynamic lecture_gardee/4.
 lire_d(Os, Genre, Id, Fs) :-
-    genre_de(Genre, G, A), once(cas_disc(Id, La, T, Ps)),
-    lire_analyse(Os, La, G-A, T, Ps, Fs).
+    (   lecture_gardee(Os, Genre, Id, F) -> Fs = F
+    ;   genre_de(Genre, G, A), once(cas_disc(Id, La, T, Ps)),
+        lire_analyse(Os, La, G-A, T, Ps, Fs),
+        assertz(lecture_gardee(Os, Genre, Id, Fs)) ).
 
 sans(Id, Fs) :- lire_d([], description, Id, Fs).
 disc(Id, Fs) :- lire_d([discours, recit_passe], description, Id, Fs).
@@ -175,6 +179,13 @@ retire(d1, d1_mit_fr,        ['roi', 'mit', 'couronne']).             % « mettr
 retire(d1, d1_ecrivirent_fr, ['moines', 'écrivirent', 'lettre']).      % pluriel : pas une forme en -it
 garde(d1, d1_ecrivit_fr,     ['moine', 'écrivit', 'lettre']).
 garde(d1, d1_conduisit_fr,   ['ange', 'conduisit', 'enfant']).
+% 1.4 : un récit (D1) puis un objet désigné (D3-a) dans le même texte
+retire(d1, mix_en,           ['soldier', 'killed', 'lion']).
+retire(d1, mix_fr,           ['soldat', 'tua', 'lion']).
+retire(d3a, mix_en,          ['cup']).
+retire(d3a, mix_fr,          ['coupe']).
+garde(d3a, mix_en,           ['rose']).
+garde(d3a, mix_fr,           ['rose']).
 % 1.3 : en anglais, après un nom commun sans déterminant, la forme en -ed est un participe de titre
 garde(d1, d1_artists_en,     ['Artists', 'studio']).                   % exemple : « Artists worked » (on retire moins)
 garde(d1, d1_soldiers_en,    ['Soldiers', 'lion']).
@@ -592,23 +603,30 @@ niee_attendue(d1_neg_avoir_fr,  'tué').
 niee_attendue(d1_neg_objet_en,  'kill').
 niee_attendue(d1_neg_passif_en, 'Peter').                              % la propriété niée « crucified »
 
-verifie_retire(Id, Mot) :-
-    sans(Id, F0), disc(Id, Fs),
+les_deux([discours, recit_passe]).
+chaque_option([discours]).  chaque_option([recit_passe]).
+
+verifie_retire(Id, Mot) :- les_deux(Os), verifie_retire(Os, Id, Mot).
+verifie_garde(Id, Mot)  :- les_deux(Os), verifie_garde(Os, Id, Mot).
+verifie_ancre(Id, Mot)  :- les_deux(Os), verifie_ancre(Os, Id, Mot).
+
+verifie_retire(Os, Id, Mot) :-
+    sans(Id, F0), lire_d(Os, description, Id, Fs),
     assertions_du_mot(F0, Id, Mot, As),
     ( a_represente(F0, As) -> true ; throw(error(premisse_non_tenue(Id, Mot, aucune_assertion_represente), _)) ),
     forall(member(A, As),
            ( portee_de(F0, A, P0), ( \+ niee(F0, A), P0 == represente -> Att = non_ancre ; Att = P0 ),
              portee_de(Fs, A, P), assertion(Id-Mot-A-P == Id-Mot-A-Att) )).
 
-verifie_garde(Id, Mot) :-
-    sans(Id, F0), disc(Id, Fs),
+verifie_garde(Os, Id, Mot) :-
+    sans(Id, F0), lire_d(Os, description, Id, Fs),
     assertions_du_mot(F0, Id, Mot, As),
     ( a_represente(F0, As) -> true ; throw(error(premisse_non_tenue(Id, Mot, aucune_assertion_represente), _)) ),
     forall(member(A, As),
            ( portee_de(F0, A, P0), portee_de(Fs, A, P), assertion(Id-Mot-A-P == Id-Mot-A-P0) )).
 
-verifie_ancre(Id, Mot) :-
-    lire_d([], notice, Id, Fn), sans(Id, F0), disc(Id, Fs),
+verifie_ancre(Os, Id, Mot) :-
+    lire_d([], notice, Id, Fn), sans(Id, F0), lire_d(Os, description, Id, Fs),
     assertions_du_mot(F0, Id, Mot, As),
     include([A]>>memberchk(portee(A, represente), Fn), As, Ancrees),
     ( Ancrees == [] -> throw(error(premisse_non_tenue(Id, Mot, non_ancre_en_notice), _)) ; true ),
@@ -665,6 +683,48 @@ test(sujet_reste, [forall(( titre(Id, Mots), member(M, Mots) ))]) :- verifie_gar
 :- end_tests(discours_titres).
 
 % =====================================================================================================================
+% 1.4 : deux options indépendantes. Chaque option seule n'applique que ses règles : D1 est à recit_passe, D2 à D4 à
+% discours. Aucun retrait attendu de D2 à D4 ne porte sur une proposition au passé, aucun retrait attendu de D1 sur un
+% nom que D2 à D4 atteignent (les textes « mix » portent les deux sur des noms différents).
+% =====================================================================================================================
+
+regle_de(discours, R) :- member(R, [d2, d3a, d3b, d3c, d3d, d4]).
+regle_de(recit_passe, d1).
+cas_retire(O, Id, M) :- regle_de(O, R), un_mot(R, retire, Id, M).
+cas_retire_de_l_autre(discours, Id, M) :- cas_retire(recit_passe, Id, M).
+cas_retire_de_l_autre(recit_passe, Id, M) :- cas_retire(discours, Id, M).
+
+:- begin_tests(discours_options_seules, [condition(base_la(_))]).
+test(applique_ses_regles, [forall(chaque_option([O]))]) :- forall(cas_retire(O, Id, M), verifie_retire([O], Id, M)).
+test(n_applique_pas_les_autres, [forall(chaque_option([O]))]) :-
+    forall(cas_retire_de_l_autre(O, Id, M), verifie_garde([O], Id, M)).
+test(gardes, [forall(chaque_option(Os))]) :-
+    forall(( un_mot(_, garde, Id, M) ; titre(Id, Ms), member(M, Ms) ), verifie_garde(Os, Id, M)).
+test(ancres, [forall(chaque_option(Os))]) :- forall(un_mot(_, ancre, Id, M), verifie_ancre(Os, Id, M)).
+:- end_tests(discours_options_seules).
+
+% les faits attendus avec les deux options : ceux d'origine, où devient non_ancre ce que l'une ou l'autre retire
+reunion(F0, Fd, Fr, F) :- maplist(reunion_fait(Fd, Fr), F0, F).
+reunion_fait(Fd, Fr, portee(A, represente), portee(A, non_ancre)) :-
+    ( memberchk(portee(A, non_ancre), Fd) ; memberchk(portee(A, non_ancre), Fr) ), !.
+reunion_fait(_, _, F, F).
+
+verifie_reunion(C, F0, Fd, Fr, Fb) :-
+    retrait_seul(C-discours, F0, Fd), retrait_seul(C-recit_passe, F0, Fr),
+    reunion(F0, Fd, Fr, Att), msort(Att, SA), msort(Fb, SB), assertion(C-reunion(SB) == C-reunion(SA)).
+
+:- begin_tests(discours_reunion, [condition(base_la(_))]).
+test(union_des_effets, [forall(cas_disc(Id, _, _, _))]) :-
+    sans(Id, F0), lire_d([discours], description, Id, Fd), lire_d([recit_passe], description, Id, Fr), disc(Id, Fb),
+    verifie_reunion(Id, F0, Fd, Fr, Fb).
+% la réunion n'est pas vide : sur les textes « mix », chacune retire ce que l'autre garde
+test(chacune_apporte, [forall(member(Id, [mix_en, mix_fr]))]) :-
+    lire_d([discours], description, Id, Fd), lire_d([recit_passe], description, Id, Fr),
+    assertion(( member(portee(A, non_ancre), Fd), memberchk(portee(A, represente), Fr) )),
+    assertion(( member(portee(B, non_ancre), Fr), memberchk(portee(B, represente), Fd) )).
+:- end_tests(discours_reunion).
+
+% =====================================================================================================================
 % § 1 et § 3 : les invariants
 % =====================================================================================================================
 
@@ -714,13 +774,16 @@ test(ancre, [forall(( cas_disc(Id, _, _, _), \+ fiche_technique(Id) ))]) :-
 test(exemples_hors_de_portee, [forall(member(Id, [hors_teabowls_en, hors_song_en]))]) :-
     sans(Id, F0), disc(Id, Fs), assertion(memberchk(portee(_, represente), F0)), assertion(Id-Fs == Id-F0).
 % « Elle ne change rien quand il est déjà requis » (notice, cartel, savant)
-test(ancrage_requis_sans_effet, [forall(( member(G, [notice, cartel, savant]), cas_disc(Id, _, _, _) ))]) :-
-    lire_d([], G, Id, F0), lire_d([discours, recit_passe], G, Id, Fs), assertion(Id-G-Fs == Id-G-F0).
+test(ancrage_requis_sans_effet,
+     [forall(( ( chaque_option(Os) ; les_deux(Os) ), member(G, [notice, cartel, savant]) ))]) :-
+    forall(cas_disc(Id, _, _, _),
+           ( lire_d([], G, Id, F0), lire_d(Os, G, Id, Fs), assertion(Id-G-Os-Fs == Id-G-Os-F0) )).
 % « sur le chemin du noyau » : sans l'option ancrage(_), rien ne change
-test(hors_du_chemin_du_noyau_sans_effet, [forall(cas_disc(Id, La, T, Ps))]) :-
-    avec_surete([], interpretation:interpreter(T, La, description, 0, Ps, F0)),
-    avec_surete([discours, recit_passe], interpretation:interpreter(T, La, description, 0, Ps, Fs)),
-    assertion(Id-Fs == Id-F0).
+test(hors_du_chemin_du_noyau_sans_effet, [forall(( chaque_option(Os) ; les_deux(Os) ))]) :-
+    forall(cas_disc(Id, La, T, Ps),
+           ( avec_surete([], interpretation:interpreter(T, La, description, 0, Ps, F0)),
+             avec_surete(Os, interpretation:interpreter(T, La, description, 0, Ps, Fs)),
+             assertion(Id-Os-Fs == Id-Os-F0) )).
 % l'option jointe à une autre ne fait toujours que retirer, par rapport à la lecture avec l'autre seule
 test(retrait_seul_avec_portees, [forall(cas_disc(Id, _, _, _))]) :-
     lire_d([portees], description, Id, F0), lire_d([portees, discours], description, Id, Fs),
@@ -744,7 +807,7 @@ lire_ref(Surete, Id, Lecture, Fs) :-
 test(identique_a_la_reference, [forall(reference_sans(Id, L, Ref))]) :-
     lire_ref([], Id, L, Fs), assertion(Id-L-Fs == Id-L-Ref).
 % des valeurs voisines du nom de l'option ne l'activent pas
-test(valeurs_voisines, [forall(( member(V, [discour, discoursx, 'Discours', 'discours_'])
+test(valeurs_voisines, [forall(( member(V, [recit, recit_passes, 'recit-passe', discour, discoursx, 'Discours', 'discours_'])
                                , member(Id, [d1_tombe_fr, d2_des_en, d3a_cup_en, d4_plume_fr]) ))]) :-
     once(reference_sans(Id, description, Ref)), lire_ref([V], Id, description, Fs), assertion(Id-V-Fs == Id-V-Ref).
 test(references_completes) :-
@@ -834,13 +897,21 @@ lire_fils(Mode, Id, Surete, Sortie) :-
     format(atom(But), "~q", [enfant_ressource(Mode, Id, Surete)]), fils(But, Sortie).
 
 :- begin_tests(discours_ressources_absentes).
-test(temoin_sans_option, [forall(member(Mode-Id, [sans_wordnet-d3a_cup_en, sans_wolf-d3a_assiette_fr]))]) :-
+test(temoin_sans_option,
+     [forall(member(Mode-Id, [sans_wordnet-d3a_cup_en, sans_wolf-d3a_assiette_fr, sans_wordnet-titre_pa_dressed]))]) :-
     lire_fils(Mode, Id, [], S), assertion(Mode-S == Mode-"SANS_ERREUR\n").
+% discours (seule, et avec recit_passe) : les classes de WordNet et de WOLF
 test(absente_est_une_erreur,
-     [forall(member(Mode-Id, [sans_wordnet-d3a_cup_en, sans_wordnet-d2_des_en, sans_wordnet-d4_silk_en,
-                              sans_wordnet-d3a_assiette_fr, sans_wolf-d3a_assiette_fr, sans_wolf-d2_des_fr,
-                              sans_wolf-d4_soie_fr]))]) :-
-    lire_fils(Mode, Id, [discours, recit_passe], S),
+     [forall(( member(Os, [[discours], [discours, recit_passe]]),
+               member(Mode-Id, [sans_wordnet-d3a_cup_en, sans_wordnet-d2_des_en, sans_wordnet-d4_silk_en,
+                                sans_wordnet-d3a_assiette_fr, sans_wolf-d3a_assiette_fr, sans_wolf-d2_des_fr,
+                                sans_wolf-d4_soie_fr]) ))]) :-
+    lire_fils(Mode, Id, Os, S),
+    assertion(sub_string(S, 0, _, _, "ERREUR existence_error(")).
+% recit_passe seule : la correction du participe de titre lit la ressource pour un premier mot lu comme nom propre
+test(absente_est_une_erreur_pour_le_recit,
+     [forall(member(Id, [titre_pa_dressed, titre_pa_window]))]) :-
+    lire_fils(sans_wordnet, Id, [recit_passe], S),
     assertion(sub_string(S, 0, _, _, "ERREUR existence_error(")).
 :- end_tests(discours_ressources_absentes).
 
@@ -965,13 +1036,14 @@ forme_voir(fr, present, voit, voir). forme_voir(fr, passe, voyait, voir).
 % l'attente, d'après les règles, pour le nom dans le cadre sujet : D1 (passé), D2 (praticien désigné), D3-a
 % (démonstratif et artefact, sans sens de personne ni d'animal : cup, box, statue, sculpture), D3-b (oeuvre, sujet défini
 % ou possédé) ; dans le cadre pont, le nom est ancré : jamais retiré
-attendu_p(p(_, pont, _, _, _, _, _, _), represente) :- !.
-attendu_p(p(_, sujet, Classe, _, _, TD, Temps, _), P) :-
-    (   (   Temps == passe
-        ;   Classe == praticien, TD \== indefini
-        ;   TD == demonstratif, memberchk(Classe, [objet, oeuvre])
-        ;   Classe == oeuvre, TD \== indefini )
-    ->  P = non_ancre ; P = represente ).
+attendu_p(C, P) :- les_deux(Os), attendu_p(Os, C, P).
+attendu_p(_, p(_, pont, _, _, _, _, _, _), represente) :- !.
+attendu_p(Os, C, P) :- ( member(O, Os), retire_p(O, C) -> P = non_ancre ; P = represente ).
+retire_p(recit_passe, p(_, sujet, _, _, _, _, passe, _)).
+retire_p(discours, p(_, sujet, Classe, _, _, TD, _, _)) :-
+    (   Classe == praticien, TD \== indefini
+    ;   TD == demonstratif, memberchk(Classe, [objet, oeuvre])
+    ;   Classe == oeuvre, TD \== indefini ).
 
 verifier_p(C) :-
     C = p(La, _, _, N, _, _, _, _), phrase_p(C, Js),
@@ -981,6 +1053,9 @@ verifier_p(C) :-
     lire_j([discours, recit_passe], notice-requis, La, Js, Nd, T),
     retrait_seul(C, F0, Fs),
     assertion(C-Nd == C-N0),
+    lire_j([discours], description-par_construction, La, Js, Fd, T),
+    lire_j([recit_passe], description-par_construction, La, Js, Fr, T),
+    verifie_reunion(C, F0, Fd, Fr, Fs),
     atom_length(N, L), once(( sub_string(T, D, L, _, Forme), atom_string(N, Forme) )), Fin is D + L,
     findall(E, ( member(entite(E, _, Pa), F0), memberchk(passage(Pa, D2, Fin2), F0), D2 < Fin, D < Fin2 ), Es0),
     sort(Es0, Es),
@@ -992,6 +1067,9 @@ verifier_p(C) :-
     % une assertion niée n'est jamais touchée
     forall(member(E, Es),
            ( ( niee(F0, E) -> portee_de(F0, E, AttE) ; AttE = Att ), portee_de(Fs, E, P), assertion(C-T-P == C-T-AttE) )),
+    forall(( chaque_option(Os1), member(E1, Es), \+ niee(F0, E1) ),
+           ( attendu_p(Os1, C, A1), ( Os1 == [discours] -> F1 = Fd ; F1 = Fr ), portee_de(F1, E1, P1),
+             assertion(C-T-Os1-P1 == C-T-Os1-A1) )),
     forall(( member(portee(A, represente), N0), memberchk(portee(A, represente), F0) ),
            ( portee_de(Fs, A, PA), assertion(C-ancre(A, PA) == C-ancre(A, represente)) )).
 
@@ -1058,6 +1136,10 @@ verifier_f(C) :-
     lire_j([discours, recit_passe], notice-requis, La, Js, Nd, T),
     retrait_seul(C, F0, Fs),
     assertion(C-Nd == C-N0),
+    lire_j([discours], description-par_construction, La, Js, Fd, T),
+    lire_j([recit_passe], description-par_construction, La, Js, Fr, T),
+    msort(F0, S0), msort(Fs, S), msort(Fd, Sd), msort(Fr, Sr),
+    assertion(C-discours(Sd) == C-discours(S)), assertion(C-recit_passe(Sr) == C-recit_passe(S0)),
     ( est_fiche(Items, Comps, Det) -> Fiche = oui ; Fiche = non ),
     forall(( member(Role-Noms, [liste-Items, complement-Comps]), member(Classe-M, Noms) ),
            ( findall(E-P0, ( member(entite(E, M, _), F0), memberchk(portee(E, P0), F0) ), Es),
