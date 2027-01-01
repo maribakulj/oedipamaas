@@ -12,8 +12,8 @@ export OEDIPAMAAS_C24_CANDIDATS="$_d/tri_3112/idx/C24_reconstruite.tsv"
 export OEDIPAMAAS_INDEX_AVANT_LOT3="$_d/tri_3112/idx/base_227b0e48/requetes_index.pl"
 export OEDIPAMAAS_INDEX_APRES_LOT3="$_d/tri_3112/idx/base_d883734b/requetes_index.pl"
 export OEDIPAMAAS_MESURE_LOT3="$_d/lot3_mesure"
-# Héritage des noms (test_heritage_noms) : base d'avant E-H (UDPipe) ; index Stanza sans E-H (invariant 73A237)
-export OEDIPAMAAS_HERITAGE_BASE="$_d/base_ref_2712b"
+# Héritage des noms (test_heritage_noms) : base d'avant E-H (UDPipe), avec les listes de noms de R-P ; index Stanza sans E-H (invariant 73A237)
+export OEDIPAMAAS_HERITAGE_BASE="$_d/base_rp_avant_eh"
 export OEDIPAMAAS_HERITAGE_AVANT_STANZA="$_d/tri_3112/idx/base_sansEH/requetes_index.pl"
 # D0-b A1 et D-r R3 (test_d0b_genres, test_d_r_recit) : la base des références 1.4 (19/12)
 export OEDIPAMAAS_BASE_REF_1912="$_d/base_ref_d0b"

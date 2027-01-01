@@ -16,7 +16,7 @@ Avec une base, une donnée absente fait échouer un test qui la nomme. Seul l'h�
 | `OEDIPAMAAS_C24_CANDIDATS` | liste figée reconstruite (`422be3c8…`) | C24 |
 | `OEDIPAMAAS_INDEX_AVANT_LOT3`, `…_APRES_LOT3` | index des codes `227b0e48` (`13647723…`) et `d883734b` (`8cde07e3…`) | lot 3 |
 | `OEDIPAMAAS_MESURE_LOT3` | `lot3_mesures/prepositions_lieu/` de l'étude | lot 3 |
-| `OEDIPAMAAS_HERITAGE_BASE` | base d'avant E-H, libellés lus par UDPipe (`base_ref_2712b`) | héritage |
+| `OEDIPAMAAS_HERITAGE_BASE` | base d'avant E-H, libellés lus par UDPipe, avec les listes de noms de R-P (`base_rp_avant_eh` ; `base_ref_2712b`, sans R-P, est refusée depuis la PR #132) | héritage |
 | `OEDIPAMAAS_HERITAGE_AVANT_STANZA` | index Stanza sans E-H (`de956bc9…`) | héritage, 73A237 |
 | `OEDIPAMAAS_BASE_REF_1912` | base des références 1.4 (`donnees_1912/base` complétée) | D0-b A1, D-r R3 |
 
@@ -34,7 +34,8 @@ sha256 ; tout autre fichier plus ancien que le code reste refusé.
 
 - `/mnt/project-files/tests_base_integrale/tri_3112/` : index reconstruits et liste C24 (`donnees_tri_3112.tar.xz`,
   `SHA256SUMS` ; provenance dans `TRI.md`, décisions dans `DECISIONS_TRI.md`) ;
-- `/mnt/project-files/donnees_1912/base/` et `/mnt/project-files/base_ref_2712b/base/` ;
+- `/mnt/project-files/donnees_1912/base/` et `/mnt/project-files/campagne_b_rp/base_dr_e7e1e44d/apres/`, avec le lexique des noms joints
+  de `/mnt/project-files/tests_base_integrale/heritage_rp/` (provenance dans son `LISEZMOI.md`) ;
 - la mesure du lot 3 : branche `origin/donnees/banc-graphes`.
 
 Depuis la racine du dépôt, `BI` étant la base intégrale contrôlée :
@@ -42,12 +43,13 @@ Depuis la racine du dépôt, `BI` étant la base intégrale contrôlée :
 ```bash
 D=/home/user/donnees/tests_base_integrale ; A=/mnt/project-files/tests_base_integrale/tri_3112
 (cd $A && sha256sum -c SHA256SUMS)
-mkdir -p $D/tri_3112 $D/lot3_mesure $D/base_ref_2712b $D/base_ref_d0b
+mkdir -p $D/tri_3112 $D/lot3_mesure $D/base_rp_avant_eh $D/base_ref_d0b
 tar -xJf $A/donnees_tri_3112.tar.xz -C $D/tri_3112
 git archive origin/donnees/banc-graphes campagnes/etudes/compilation_A_1412/lot3_mesures/prepositions_lieu \
   | tar -x -C $D/lot3_mesure --strip-components=5
 (cd $D/lot3_mesure && sha256sum -c --quiet SHA256SUMS.txt)
-cp /mnt/project-files/base_ref_2712b/base/* $D/base_ref_2712b/
+cp -L /mnt/project-files/campagne_b_rp/base_dr_e7e1e44d/apres/* $D/base_rp_avant_eh/
+cp /mnt/project-files/tests_base_integrale/heritage_rp/noms_joints_index.pl $D/base_rp_avant_eh/
 cp /mnt/project-files/donnees_1912/base/* $D/base_ref_d0b/
 for f in "$BI"/*; do [ -e $D/base_ref_d0b/${f##*/} ] || cp "$f" $D/base_ref_d0b/; done   # iconclass, wordnet, etc.
 ```
@@ -80,7 +82,7 @@ Le groupe `heritage_noms_index_complet` compare l'index d'avant à un index cons
 donnée figée, il se refait à chaque contrôle. Sans `OEDIPAMAAS_INDEX_APRES`, le groupe est sauté et le dit.
 
 ```bash
-cp -r $D/base_ref_2712b /tmp/eh_apres ; rm /tmp/eh_apres/requetes_index.*
+cp -r $D/base_rp_avant_eh /tmp/eh_apres ; rm /tmp/eh_apres/requetes_index.*
 swipl outils/base/reconstruire_chaine.pl /tmp/eh_apres --depuis=requetes_index --udpipe --base-ci
 export OEDIPAMAAS_INDEX_APRES=/tmp/eh_apres/requetes_index.pl
 ```

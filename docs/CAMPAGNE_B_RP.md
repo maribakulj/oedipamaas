@@ -272,4 +272,6 @@ complète, il n'ouvre rien. Une autre voie aurait rattaché l'héritage d'un anc
 
 **Recompté le 1er janvier, base entière, libellés lus par Stanza** (branche à 6396c40f contre `base_ref_3112t`, même contenu d'index que
 main 90faab63) : 81 394 lignes des deux côtés, 393 lignes différentes, dont 386 à branche relationnelle. Les deux lignes du tableau
-sont les seules dont le statut change. Aucun statut ne remonte.
+sont les seules dont le statut change. Aucun statut ne remonte. Recompté de même à 012abad4 (avec les PR 180
+et 184) contre une base construite par main f655d5ac, avec et sans le registre des défauts : mêmes 393 lignes différentes, 386 à branche,
+et les deux mêmes changements de statut.
