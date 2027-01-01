@@ -114,17 +114,33 @@ charger_base(Base) :-
 % morphologie, ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
 % raisonnement n'est pas nécessaire (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
 % Le lexique d'abord (ses faits ne dépendent ni d'Iconclass ni de WordNet) : un lexique refusé laisse iconclass:n/1
-% indéfini, et charger_base/1, qui s'y fie pour ne pas recharger, lève la même erreur quand on le répète.
+% indéfini, et charger_base/1, qui s'y fie pour ne pas recharger, lève la même erreur quand on le répète. Si Iconclass ou
+% WordNet échoue ensuite, le lexique que cet appel a chargé est oublié (une autre base ne garde pas ses noms) ; un lexique
+% présent avant l'appel est gardé.
 charger_ressources(Base) :-
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> Avant = present ; Avant = absent ),
     charger_noms_joints(Base),
+    (   catch(charger_iconclass_et_wordnet(Base), E, ( oublier_le_lexique_de_l_appel(Avant, Base), throw(E) )) -> true
+    ;   oublier_le_lexique_de_l_appel(Avant, Base), fail
+    ).
+
+charger_iconclass_et_wordnet(Base) :-
     (   current_predicate(iconclass:n/1) -> true
     ;   forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
                ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
     ).
 
+oublier_le_lexique_de_l_appel(present, _).
+oublier_le_lexique_de_l_appel(absent, Base) :-
+    (   predicate_property(noms_joints_index:nom_joint(_), defined)
+    ->  directory_file_path(Base, 'noms_joints_index.pl', F), absolute_file_name(F, Source), oublier_lexique(Source)
+    ;   true
+    ).
+
 % le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
 % dans la base ; un lexique de la base sans les noms relationnels ou sans leurs nombres (§ 7.5), produit par un code
-% antérieur, est refusé. Un lexique refusé, ou dont le chargement échoue (erreur levée, ou seulement écrite par
+% antérieur, ou sans les noms joints (fichier tronqué), est refusé. Tout ce qui est levé est un error/2, les interruptions
+% (échéance, abandon) exceptées, qui remontent telles quelles. Un lexique refusé, ou dont le chargement échoue (erreur levée, ou seulement écrite par
 % load_files/2 : syntaxe, directive), est oublié avant que l'erreur remonte : le même appel lève la même erreur, et un
 % lexique complet peut être chargé ensuite. Absent, rien n'est mis à sa place : le lecteur lève son erreur au premier texte
 % qui le demande (interpretation:nom_joint_atteste/1) ; la commande l'exige au chargement (exiger_noms_joints/1 ;
@@ -138,19 +154,32 @@ charger_noms_joints(Base) :-
 % oublié sur erreur ou échec seulement
 charger_lexique_de_la_base(F) :-
     absolute_file_name(F, Source),
-    (   catch(once(( charger_sans_erreur(Source), controler_lexique(F) )), E, ( oublier_lexique(Source), throw(E) )) -> true
+    (   catch(once(( charger_sans_erreur(Source), controler_lexique(F) )), E, ( oublier_lexique(Source), relever(E, F) )) -> true
     ;   oublier_lexique(Source), fail
     ).
 
-% la première erreur que load_files/2 écrit sans la lever est levée à son tour
+% une erreur de chargement qui n'est pas un error/2 est enveloppée, avec le fichier et ce qui a été levé ou écrit
+relever(E, F) :-
+    (   ( E = error(_, _) ; E == '$aborted' ; interruption_de_ressource(E) )
+    ->  throw(E)
+    ;   throw(error(erreur_de_chargement(F, E),
+                    context(charger_noms_joints/1, 'lexique des noms joints illisible : swipl outils/base/reconstruire_chaine.pl BASE')))
+    ).
+
+% la première erreur que load_files/2 écrit sans la lever est levée à son tour ; un export sans clause (fichier tronqué)
+% est laissé à controler_lexique/1, qui nomme ce qui manque
 :- thread_local erreur_de_chargement/1.
 charger_sans_erreur(Source) :-
     retractall(erreur_de_chargement(_)),
     setup_call_cleanup(
-        asserta((user:thread_message_hook(M, error, _) :- assertz(oedipamaas:erreur_de_chargement(M)), fail), Ref),
+        asserta((user:thread_message_hook(M, error, _) :-
+                     \+ oedipamaas:export_sans_clause(M), assertz(oedipamaas:erreur_de_chargement(M)), fail), Ref),
         load_files(Source, [redefine_module(true)]),
         erase(Ref)),
     (   erreur_de_chargement(E) -> throw(E) ; true ).
+
+export_sans_clause(undefined_export(noms_joints_index, P)) :-
+    memberchk(P, [nom_joint/1, nom_relationnel/1, nombre_relationnel/2]).
 
 controler_lexique(F) :-
     (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
@@ -160,6 +189,10 @@ controler_lexique(F) :-
     (   predicate_property(noms_joints_index:nombre_relationnel(_, _), defined) -> true
     ;   throw(error(existence_error(nombres_des_noms_relationnels, F),
                     context(charger_noms_joints/1, 'lexique sans les nombres des noms relationnels (R-P, § 7.5), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+    ),
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
+    ;   throw(error(existence_error(noms_joints, F),
+                    context(charger_noms_joints/1, 'lexique sans noms joints (R-J), fichier tronqué : swipl outils/base/reconstruire_chaine.pl BASE')))
     ).
 
 % unload_file/1 retire les clauses, mais un prédicat déclaré dynamique (liste vide) reste défini : il est aboli
