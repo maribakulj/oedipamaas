@@ -19,8 +19,8 @@
           Statut, d'après la condition SUFFISANTE seule :
             etabli          la suffisante est établie, la compilation est « compilee », sa famille de constructions est
                             justifiée (familles_justifiees/1 : C3.3, invariant I3 ; la signature exacte de la suffisante,
-                            dans la langue de la requête : I-5, I-4), et le vérificateur accepte chaque
-                            preuve (Detail : les preuves)
+                            dans la langue de la requête : I-5, I-4), au moins une preuve est dans le régime d'identité de
+                            l'approbation (identite_famille.pl), et le vérificateur accepte chaque preuve (Detail : les preuves)
             etablissable    tout cela, sauf que la famille n'est pas encore justifiée, ou que la compilation porte une note
                             renforcee(_) (F-28, R4 : une suffisante renforcée est au plus etablissable, même d'une famille
                             justifiée, jusqu'à une qualification indépendante ; renforcement.pl) : un candidat, jamais un code
@@ -102,7 +102,7 @@
 */
 :- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1,
                     justifications_des_refutations/2, familles_de_la_politique/1, famille_justifiee/2,
-                    famille_de_requete_justifiee/3 ]).
+                    famille_de_requete_justifiee/3, famille_de_requete_justifiee/4, famille_couvre/4 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -115,6 +115,7 @@
 :- use_module(renforcement, []).
 :- use_module(requetes, []).
 :- use_module(signature_famille, [signature/3, signature_valide/1]).
+:- use_module(identite_famille, [paires_libres_de_signature/2, preuve_dans_le_regime/3]).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -448,7 +449,7 @@ statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
     exiger_des_preuves(Ps),
     exiger_preuves_sans_hypothese(Ps),
     (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
-    ;   St == compilee, famille_de_requete_justifiee(Fa, Q, L) -> Statut = etabli
+    ;   St == compilee, famille_couvre(Fa, Q, L, Ps) -> Statut = etabli
     ;   St == compilee -> Statut = etablissable
     ;   forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = candidat
     ;   Statut = rejete_par_le_verificateur
@@ -486,33 +487,82 @@ exiger_preuves_sans_hypothese(Preuves) :-
 
 % les familles de constructions dont la suffisance est justifiée (C3.3 : un échantillon jugé par famille, borne
 % supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour. La politique : chaque clause de
-% familles_justifiees/1 est une liste d'entrées famille_justifiee(Sig, LQ), Sig la forme écrite (chaîne) de la signature exacte
-% (signature_famille.pl, I-5), LQ la langue de la requête (tout atome : pas de liste close ; une approbation ne vaut que dans sa
-% langue, I-4).
+% familles_justifiees/1 est une liste d'entrées famille_justifiee(Sig, LQ) ou famille_justifiee(Sig, LQ, Regime), Sig la forme écrite
+% (chaîne) de la signature exacte (signature_famille.pl, I-5), LQ la langue de la requête (tout atome : pas de liste close ; une
+% approbation ne vaut que dans sa langue, I-4). Le régime d'identité (protocole 1.10 ; identite_famille.pl) : l'arité 2 n'est admise que
+% pour une signature sans paire libre ; l'arité 3, exigée sinon, dit classes_distinctes (l'approbation ne couvre que les preuves qui
+% placent les deux membres de chaque paire libre sur des classes différentes) ou coreference_comprise (toutes les preuves). Une
+% signature à paire libre coargumentale n'est approuvable sous aucun régime.
 :- dynamic familles_justifiees/1.
 
-% familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), ou dont
-% la chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), est une erreur, jamais ignorée
+% familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), dont la
+% chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), ou dont le régime ne convient pas à sa signature, est une
+% erreur, jamais ignorée ; de même deux régimes pour un même (Sig, LQ)
 familles_de_la_politique(Entrees) :-
     findall(Fs, familles_justifiees(Fs), Listes),
     maplist(must_be(list), Listes),
     append(Listes, Es),
     maplist(controler_entree, Es),
-    sort(Es, Entrees).
+    sort(Es, Entrees),
+    controler_un_seul_regime(Entrees).
 controler_entree(E) :-
-    (   nonvar(E), E = famille_justifiee(Sig, LQ), string(Sig), atom(LQ) -> true
-    ;   domain_error(famille_justifiee, E)
+    (   forme_d_entree(E, Sig, _, Ecrit) -> true ; domain_error(famille_justifiee, E) ),
+    ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) ),
+    (   Ecrit == sans_regime -> true
+    ;   Ecrit = regime(R), ( R == classes_distinctes ; R == coreference_comprise ) -> true
+    ;   domain_error(regime_d_identite_connu, E)
     ),
-    ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) ).
+    paires_libres_de_signature(Sig, Paires),
+    (   memberchk(paire(_, _, coargumentale), Paires)
+    ->  domain_error(famille_a_distinction_coargumentale_representee, E)
+    ;   Paires == [], Ecrit \== sans_regime
+    ->  domain_error(famille_a_regime_refuse_sans_paire_libre, E)
+    ;   Paires \== [], Ecrit == sans_regime
+    ->  domain_error(famille_a_regime_exige_par_les_paires_libres, E)
+    ;   true
+    ).
+% Ecrit : sans_regime (arité 2) ou regime(R), R le terme écrit dans l'entrée (arité 3) : un atome quelconque écrit à la place du régime
+% n'est jamais confondu avec l'absence de régime
+forme_d_entree(E, Sig, LQ, Ecrit) :-
+    nonvar(E),
+    (   E = famille_justifiee(Sig, LQ) -> Ecrit = sans_regime ; E = famille_justifiee(Sig, LQ, R), nonvar(R), Ecrit = regime(R) ),
+    string(Sig), atom(LQ).
+controler_un_seul_regime(Entrees) :-
+    (   member(famille_justifiee(Sig, LQ, R1), Entrees), member(famille_justifiee(Sig2, LQ2, R2), Entrees),
+        Sig == Sig2, LQ == LQ2, R1 @< R2
+    ->  domain_error(famille_a_un_seul_regime, famille_justifiee(Sig, LQ, R1-R2))
+    ;   true
+    ).
 
-famille_justifiee(Sig, LQ) :- familles_de_la_politique(Es), memberchk(famille_justifiee(Sig, LQ), Es).
+% le régime d'une entrée : sans_objet pour l'arité 2
+regime_approuve(Entrees, Sig, LQ, Regime) :-
+    (   memberchk(famille_justifiee(Sig, LQ), Entrees) -> Regime = sans_objet
+    ;   memberchk(famille_justifiee(Sig, LQ, Regime0), Entrees) -> Regime = Regime0
+    ).
 
-% famille_de_requete_justifiee(+Famille, +Requete, +LQ) : la signature exacte de la suffisante est-elle approuvée dans la langue de la
-% requête ? Famille (Type/NA/Formes, de l'index) donne le type du libellé. Sans suffisante, pour une requête mal formée (elle n'a
+famille_justifiee(Sig, LQ) :- familles_de_la_politique(Es), regime_approuve(Es, Sig, LQ, _).
+
+% famille_couvre(+Famille, +Requete, +LQ, +Preuves) : la règle d'approbation (A.3), écrite une fois : la signature de la suffisante est
+% approuvée dans la langue de la requête ET, sous classes_distinctes, au moins une preuve est dans le régime d'identité ; sous sans_objet et
+% coreference_comprise toute preuve y est (rien à contrôler : le statut etabli exige par ailleurs des preuves, exiger_des_preuves/1). Elle
+% sert au statut et à la raison d'exploitabilité (sortie_noyau.pl)
+famille_couvre(Famille, Requete, LQ, Preuves) :-
+    famille_de_requete_justifiee(Famille, Requete, LQ, Regime),
+    regime_couvre(Regime, Requete, Preuves).
+regime_couvre(sans_objet, _, _).
+regime_couvre(coreference_comprise, _, _).
+regime_couvre(classes_distinctes, requete(_, F), Preuves) :-
+    member(P, Preuves),
+    preuve_dans_le_regime(classes_distinctes, F, P),
+    !.
+
+% famille_de_requete_justifiee(+Famille, +Requete, +LQ[, -Regime]) : la signature exacte de la suffisante est-elle approuvée dans la langue
+% de la requête (et sous quel régime : sans_objet, classes_distinctes, coreference_comprise) ? Famille (Type/NA/Formes, de l'index) donne le type du libellé. Sans suffisante, pour une requête mal formée (elle n'a
 % pas de signature et la compilation la dit invalide) ou pour la famille « reference » (les requêtes de référence de outils/croise/ :
 % jamais justifiées), non. La signature n'est calculée et LQ n'est contrôlé que si la politique n'est pas vide (liste vide : échec sans
 % contrôle). LQ est alors un atome (une langue non liée s'unifierait à toute langue approuvée).
-famille_de_requete_justifiee(Famille, Requete, LQ) :-
+famille_de_requete_justifiee(Famille, Requete, LQ) :- famille_de_requete_justifiee(Famille, Requete, LQ, _).
+famille_de_requete_justifiee(Famille, Requete, LQ, Regime) :-
     familles_de_la_politique(Es), Es \== [],
     must_be(atom, LQ),
     Famille \== reference,
@@ -521,4 +571,4 @@ famille_de_requete_justifiee(Famille, Requete, LQ) :-
     requetes:bien_formee(Requete, []),
     ( Famille = Type/_/_ -> true ; domain_error(famille_de_requete, Famille) ),
     signature(Type, Requete, Sig),
-    memberchk(famille_justifiee(Sig, LQ), Es).
+    regime_approuve(Es, Sig, LQ, Regime).

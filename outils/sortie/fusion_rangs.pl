@@ -1,6 +1,8 @@
 :- encoding(utf8).
-/*  La fusion des deux passes, en protocole 1.8 ou 1.9 (la 1.9 est la 1.8 et des champs que la fusion recopie ; les deux passes ont
-    le même protocole, contrôlé avec leurs réglages) (docs/USAGES_SORTIE.md, § 3 bis). C'est le mode exploratoire : la passe 1 seule est
+/*  La fusion des deux passes, en protocole 1.8, 1.9 ou 1.10 (la 1.9 et la 1.10 sont la 1.8 et des champs que la fusion recopie ; en
+    1.10, la catégorie de chaque code est recalculée d'après ses champs fusionnés, categories:categorie_fusionnee/2 : un code de rang 2 est
+    au mieux « exploratoire_non_qualifie » ; les deux passes ont le même protocole, contrôlé avec leurs réglages) (docs/USAGES_SORTIE.md,
+    § 3 bis). C'est le mode exploratoire : la passe 1 seule est
     le mode opérationnel, qui ne demande ni passe 2 ni fusion (versions.second_rang « non_calcule »). Le rang d'un code est établi par construction :
     la passe 1 (la commande sur le K sans les sens de second rang) fait foi et ses codes sont de rang 1 ; la passe 2 (la commande sur
     le K marqué) n'apporte que les codes absents de la passe 1 pour le même document, de rang 2. Le rang est celui de la passe, que le
@@ -71,6 +73,7 @@
 :- use_module(library(yall)).
 :- use_module(library(readutil)).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle/protocole', P), use_module(P, [valider_sortie/2]).
+:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle/categories', P), use_module(P, [categorie_fusionnee/2]).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/lire_k', P), use_module(P, [lire_fichier_k/3]).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/commun_k', P), use_module(P, [version_de_k/6]).
 % le code du chargeur seul, pour verifier_manifeste/1 (non exportée) : aucun K n'est chargé
@@ -279,7 +282,7 @@ ligne(Passe, N, S, L) :-
     ),
     valider_sortie(L, Es),
     ( Es = [E|_] -> erreur(ligne_non_conforme(Passe, N, E)) ; true ),
-    (   get_dict(protocole, L, P), memberchk(P, ["1.8", "1.9"]), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
+    (   get_dict(protocole, L, P), memberchk(P, ["1.8", "1.9", "1.10"]), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
     ->  true
     ;   erreur(ligne_hors_protocole_1_8_du_noyau(Passe, N))
     ),
@@ -475,7 +478,16 @@ fusionner_document(Rangs, I2, L1, L2, L, Sans) :-
     ;   Sans == [] -> Second = "calcule"
     ;   Second = "interrompu"
     ),
-    L = L0.put(versions, V.put(_{rangs: Rangs.put(necessaires_interrompues_rang_2, K), second_rang: Second})).
+    L1f = L0.put(versions, V.put(_{rangs: Rangs.put(necessaires_interrompues_rang_2, K), second_rang: Second})),
+    recategoriser(L1f, L).
+
+% 1.10 : la catégorie de chaque code, d'après ses champs fusionnés (une ligne en erreur n'a pas de codes : inchangée)
+recategoriser(L0, L) :-
+    (   L0.protocole == "1.10", get_dict(codes, L0, Cs0), is_list(Cs0)
+    ->  maplist([C0, C]>>( categorie_fusionnee(C0, Cat), C = C0.put(categorie, Cat) ), Cs0, Cs),
+        L = L0.put(codes, Cs)
+    ;   L = L0
+    ).
 
 % sans jumelle, la ligne est sans identifiant (document null : une ligne d'entrée illisible, en erreur)
 motifs(L1, L2, Ms) :-

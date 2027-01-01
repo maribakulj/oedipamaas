@@ -540,8 +540,9 @@ ecrire_et_compter(Out, Ligne-Mes, C0, C) :-
 % statut, couts (par phase, la liste des valeurs mesurées : les agrégats de phase en ont besoin, médiane comprise : un petit nombre par
 % document, jamais une ligne), langues des documents, code de sortie, sans_appui (les codes écrits d'usage appui_lexical_direct sans appui
 % lexical, protocole 1.2), omis (la liste des classe-somme des omis par classe, des documents qui ont l'option usages ; omis_de_ligne/3),
-% politiques (les versions.politique distinctes des lignes, pour le contrôle du lot ; protocole:politique_portee/2).
-compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, ancrage: [], statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: [], politiques: []}) :-
+% politiques (les versions.politique distinctes des lignes, pour le contrôle du lot ; protocole:politique_portee/2), categories (les codes
+% écrits par catégorie, protocole 1.10).
+compte_initial(compte{documents: 0, erreurs: 0, incomplets: 0, incomplets_diag: 0, sans_description: 0, ancrage: [], statuts: [], couts: Cs, langues: [], code: 0, sans_appui: 0, omis: [], politiques: [], categories: []}) :-
     findall(P-[], ( phases_couts(Phs), member(P, Phs) ), Cs).
 
 compter_ligne(L, Mes, C0, C) :-
@@ -564,7 +565,9 @@ compter_ligne(L, Mes, C0, C) :-
     (   get_dict(figure, L, "sans_description") -> Nsd is C0.sans_description + 1 ; Nsd = C0.sans_description ),
     (   get_dict(lecture, L, Lec), get_dict(ancrage, Lec, An0), atom_string(An, An0) -> ajouter_statut(An, C0.ancrage, Anc) ; Anc = C0.ancrage ),
     politique_portee(L, Politique), sort([Politique|C0.politiques], Politiques),
-    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, ancrage: Anc, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis, politiques: Politiques}).
+    findall(Cat, ( get_dict(codes, L, Cs3), is_list(Cs3), member(Co3, Cs3), atom_string(Cat, Co3.categorie.classe) ), Cats),
+    foldl(ajouter_statut, Cats, C0.categories, Categories),
+    C = C0.put(_{documents: N, erreurs: Ne, incomplets: Ni, incomplets_diag: Nd, sans_description: Nsd, ancrage: Anc, statuts: Sts, couts: Couts, langues: Las, code: Code, sans_appui: Sa, omis: Omis, politiques: Politiques, categories: Categories}).
 
 ajouter_statut(S, Ps0, Ps) :-
     (   select(S-N0, Ps0, Ps1) -> N is N0 + 1, Ps = [S-N|Ps1] ; Ps = [S-1|Ps0] ).
@@ -1177,7 +1180,8 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              connaissances_commun, connaissances_en, connaissances_fr, figuration, signature_famille]), Dx = Dir
+                              connaissances_commun, connaissances_en, connaissances_fr, figuration, signature_famille,
+                              identite_famille, categories]), Dx = Dir
                  ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
@@ -1268,7 +1272,9 @@ traiter_un_noyau_(Ctx, Vs, Doc, analyse(Phrases, Part), L, Mes) :-
     % passé l'échéance, on ne COMMENCE plus de vérification (noter_verdict/3) ; la vérification d'un appel en cours n'est jamais
     % interrompue
     nb_setval(verification_limite, Echeance),
-    catch(call_with_time_limit(GardeS, calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res), garde),
+    % les versions que la ligne cite, auxquelles les strates qualifiées sont comparées (1.10, B.3)
+    CtxS = Ctx.put(versions_des_strates, versions(Vs.k, Vs.base, Vs.regles)),
+    catch(call_with_time_limit(GardeS, calcul_noyau(CtxS, Doc, Phrases, Budget, Delai, Diag, Res), garde),
           Ex, Res = exception(Ex)),
     nb_setval(delai_actif, false), nb_setval(verification_limite, aucune),
     get_time(T1), Total is T1 - T0,
@@ -1408,7 +1414,7 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         % du document d'où vient le texte analysé (texte_de_figure/2)
         source_des_temoins(Doc, L, Fs, Source),
         codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, Source,
-                        sortie(Js, Ecartes, SansSuff, Complet)),
+                        Ctx.versions_des_strates, sortie(Js, Ecartes, SansSuff, Complet)),
         preuves_avant_interruption_json(K.module, Verdicts, Avant0, Source, Avant),
         (   ( EnRetard \== [] ; Sautee == true ) -> Cause = "delai" ; Cause = "budget" ),
         ( Sautee == true -> Phase = "verification" ; Phase = "satisfaction" ),
@@ -1739,10 +1745,14 @@ manifeste_du_lot(Ctx, Vs, Entree, Sortie, Compte, Vides, ChargementMs, Duree, M)
     % protocole 1.5 : les documents du lot par valeur d'ancrage (lecture.ancrage) ; les deux valeurs sont toujours écrites (0 pour la baseline, qui n'a pas de lecture)
     findall(A-Nb, ( member(A, [requis, par_construction]), ( memberchk(A-Nb0, Compte.ancrage) -> Nb = Nb0 ; Nb = 0 ) ), ParA),
     dict_pairs(ParAncrage, ancrages, ParA),
+    % protocole 1.10 : les codes écrits du lot par catégorie, les quatre clés toujours présentes
+    classes_de_categorie(Classes),
+    findall(Cl-Nc, ( member(Cl, Classes), ( memberchk(Cl-Nc0, Compte.categories) -> Nc = Nc0 ; Nc = 0 ) ), ParC),
+    dict_pairs(ParCategorie, categories, ParC),
     M = _{protocole: P0, raisonneur: Rn, versions: Vm, entree: ES, documents: N, erreurs: Ne, incomplets: Ni,
           incomplets_diagnostiques: Nd, lignes_vides: Vides, codes: Comptes, duree_s: Duree, couts_ms: Couts, sha256_sortie: H,
           codes_appui_lexical_direct_sans_appui_lexical: SansAppui, documents_sans_description: Compte.sans_description,
-          documents_par_ancrage: ParAncrage}.put(OmisLot).
+          documents_par_ancrage: ParAncrage, codes_par_categorie: ParCategorie}.put(OmisLot).
 
 % omis_du_lot(+Lignes, -Dict) : _{codes_omis_par_usage: {classe: n}}, toujours écrit : la somme des `omis` des documents du lot, une clé par
 % classe non retenue dans au moins un document (sa valeur peut être 0), dans l'ordre de présentation ; {} si aucun document du lot n'a
