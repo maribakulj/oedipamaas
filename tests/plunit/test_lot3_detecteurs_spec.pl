@@ -160,6 +160,7 @@ index_perime(P, Code) :-
 variable_index(avant, 'OEDIPAMAAS_INDEX_AVANT_LOT3').
 variable_index(apres, 'OEDIPAMAAS_INDEX_APRES_LOT3').
 % l'index d'après archivé (code d883734b sur les libellés de donnees_1912 ; /mnt/project-files/tests_base_integrale/)
+:- dynamic index_archive/1.         % dynamique pour le seul témoin de la garde, qui y ajoute puis retire la somme d'un fichier d'essai
 index_archive('8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc').
 :- dynamic somme_memo/2.
 index_archive_fichier(P) :-
@@ -873,16 +874,32 @@ raisons_apres(Apres, Rows) :-
 
 :- begin_tests(lot3_index_complet, [condition(base_donnee(lot3_index_complet)), setup(charger_lectures)]).
 
-% la garde « index périmé » : positif, un index admis est celui de la somme archivée ; négatif et limite : un fichier d'une autre somme (vide compris),
-% daté d'avant le code, reste périmé
-test(garde_index_perime_un_autre_fichier_ancien_est_refuse, [forall(member(Contenu, ["", "requete_compilee(x).\n"]))]) :-
-    tmp_file_stream(F, S, [encoding(utf8), extension(pl)]), write(S, Contenu), close(S),
-    process_create(path(touch), ['-d', '2000-01-01', file(F)], []),
-    assertion(index_perime(F, _)),
-    delete_file(F).
-test(garde_index_perime_l_index_archive_est_admis) :-
-    index_chemin(apres, P), exiger_index(apres),
-    assertion(index_archive_fichier(P)).
+% La garde « index périmé » et son exception à la somme. PORTÉE de ces témoins : ils établissent le mécanisme (seul un contenu dont la somme est listée échappe à la
+% garde ; le même nom et la même taille ne suffisent pas) et que la liste est la seule somme archivée. Ils ne lisent ni l'archive ni l'index désigné par la variable, et
+% passent donc aussi avec un index reconstruit. Que l'index archivé réel soit admis se voit aux neuf tests qui l'exigent (exiger_index(apres)) sur un arbre extrait après lui.
+% Les dates d'essai (2000) sont posées par le test : il ne dépend d'aucune date de l'environnement.
+fichier_d_essai(Contenu, F) :-
+    tmp_file(garde, D), make_directory(D), directory_file_path(D, 'requetes_index.pl', F),
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]), write(S, Contenu), close(S)),
+    process_create(path(touch), ['-d', '2000-01-01', file(F)], []).
+% positif et négatif : la somme listée admet son fichier ; un fichier de même nom et de même taille, différent d'un octet, reste périmé
+test(garde_index_perime_admet_la_seule_somme_listee) :-
+    fichier_d_essai("requete_compilee(a).\n", A), fichier_d_essai("requete_compilee(b).\n", B),
+    assertion(index_perime(A, _)),                                  % sans être listé, A est refusé
+    crypto_file_hash(A, H, [algorithm(sha256), encoding(octet)]),
+    setup_call_cleanup(assertz(index_archive(H), Ref),
+                       ( retractall(somme_memo(A, _)),
+                         assertion(\+ index_perime(A, _)),
+                         assertion(index_perime(B, _)) ),
+                       erase(Ref)),
+    assertion(index_perime(A, _)).
+% limite : un fichier vide ancien est refusé
+test(garde_index_perime_un_fichier_vide_est_refuse) :-
+    fichier_d_essai("", F), assertion(index_perime(F, _)).
+% la liste est fermée : la seule somme de l'index d'après archivé (code d883734b)
+test(garde_index_perime_liste_fermee) :-
+    findall(H, index_archive(H), Hs),
+    assertion(Hs == ['8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc']).
 
 % § 4 : « compilee 11 048 -> 10 725 (-323 : 258 avec lieu, 71 avec instrument, 6 avec les deux) si C21 est activé ; sinon 11 048 - 258 = 10 790 »
 test(comptes_compilee_avant_apres) :-
