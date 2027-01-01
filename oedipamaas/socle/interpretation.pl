@@ -801,11 +801,12 @@ nom_au_seul_pluriel(K) :-
     once(noms_joints_index:nombre_relationnel(K, pluriel)),
     \+ ( noms_joints_index:nombre_relationnel(K, N), N \== pluriel ).
 
-% le nombre de la tête H, par le premier indice qui décide : un déterminant qui porte un nombre ; pour une graphie la même
-% aux deux nombres, l'apposition à un nom propre ; le trait Number de la tête. Sinon indécidable : échec
+% le nombre de la tête H, par le premier indice qui décide : un déterminant qui porte un nombre ; sinon, pour une graphie la
+% même aux deux nombres, l'apposition à un nom propre, et elle seule (l'analyseur ne ferait que deviner : son trait Number
+% ne décide pas) ; pour une graphie qui distingue les nombres, le trait Number. Sinon indécidable : échec
 nombre_dans_le_texte(Ts, H, N) :-
     (   nombre_du_determinant(Ts, H, N0) -> N = N0
-    ;   graphie_invariable(H), nombre_par_l_apposition(Ts, H, N0) -> N = N0
+    ;   graphie_invariable(H) -> nombre_par_l_apposition(Ts, H, N0), N = N0
     ;   trait(H, 'Number', V), nombre_du_trait(V, N)
     ).
 nombre_du_trait('Sing', singulier).
@@ -864,7 +865,8 @@ deja_nomme(Texte, Ents, E, K) :-
 %
 % Des faits EN PLUS, seulement avec l'option designation_relationnelle(true) (le chemin du noyau), sur les entités que le lecteur
 % met en relation par un complément de nom (relation/5). E1 est la tête (celle qui porte le complément), E2 le complément :
-%     nombre_grammatical(E1, singulier|pluriel)   le trait Number de la tête (P-5) ; absent : aucun fait (nombre inconnu)
+%     nombre_grammatical(E1, singulier|pluriel)   le trait Number de la tête (P-5) ; absent, ou contredit par le déterminant de
+%                                                 la tête (§ 7.5 de R-P) : aucun fait (nombre inconnu)
 %     determination(E1, defini|genitif)           un déterminant défini, ou un génitif possesseur (« Noah's sons »)
 %     quantification(E1, numeral|partitif)        un numéral (nummod) sur la tête, ou la tête complément (of, de, d') d'un
 %                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
@@ -914,8 +916,10 @@ trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
            nom_du_texte(Texte, nom(_, _, texte_de(Reste), passage_nom(Reste)), nom(_, _, Nom, _)) )),
     atom_concat(n_, E, A).
 
-trait_de_la_tete(_, T, E, nombre_grammatical(E, N)) :-
-    (   trait(T, 'Number', 'Plur') -> N = pluriel ; trait(T, 'Number', 'Sing') -> N = singulier ).
+trait_de_la_tete(Ts, T, E, nombre_grammatical(E, N)) :-
+    (   trait(T, 'Number', 'Plur') -> N = pluriel ; trait(T, 'Number', 'Sing') -> N = singulier ),
+    % § 7.5 : la même lecture que la jonction ; un trait que le déterminant contredit n'est pas exposé à la branche
+    \+ ( nombre_du_determinant(Ts, T, D), D \== N ).
 trait_de_la_tete(Ts, T, E, determination(E, defini)) :-
     T = t(S, I, _, _, _, _, _, _, _, _),
     once(( enfant(Ts, S, I, det, D), trait(D, 'Definite', 'Def') )).
