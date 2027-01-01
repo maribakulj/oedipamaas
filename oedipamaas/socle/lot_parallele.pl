@@ -32,7 +32,7 @@
 :- use_module(library(assoc)).
 :- use_module(library(error)).
 :- use_module(library(filesex)).
-:- use_module(library(json)).
+:- use_module(json_fixe).
 :- use_module(library(readutil)).
 :- use_module(library(time)).
 :- use_module(library(prolog_wrap)).
@@ -186,7 +186,7 @@ parcourir_en_parallele(N, Ctx, Vs, Prep, Items, Pour, C0, C) :-
     avec_les_signaux(Dossier, distribuer_le_lot(N, Ctx, Vs, Prep, Items, Out, Dossier, C0, C, Bilan)),
     preparer_les_pertes(Items, Sortie),
     Erreurs is C.erreurs - C0.erreurs,
-    json_write_dict(user_error, _{lot_parallele: _{fils: N, documents_lus: Bilan.lus, documents_ecrits: Bilan.ecrits,
+    json_fixe_ecrire(user_error, _{lot_parallele: _{fils: N, documents_lus: Bilan.lus, documents_ecrits: Bilan.ecrits,
                                                    documents_en_erreur: Erreurs, documents_relances: Bilan.relances,
                                                    documents_abandonnes: Bilan.abandonnes, fils_perdus: Bilan.pertes,
                                                    fils_crees: Bilan.fils_crees}},
@@ -215,7 +215,7 @@ preparer_les_pertes(Items, Sortie) :-
     atom_concat(Final, '.partiel', Provisoire),
     pertes_du_lot(Items, Pertes),
     setup_call_cleanup(open(Provisoire, write, O, [encoding(utf8)]),
-                       ( json_write_dict(O, _{pertes: Pertes}, [width(80)]), nl(O) ),
+                       ( json_fixe_ecrire(O, _{pertes: Pertes}, [width(80)]), nl(O) ),
                        close(O)),
     (   exists_file(Final) -> delete_file(Final) ; true ),
     assertz(pertes_a_publier_(Provisoire, Final)).

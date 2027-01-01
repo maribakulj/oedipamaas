@@ -92,7 +92,7 @@ classer(o(Sortie, K, DWn, Wolf, FSyn, Date, FSeuils)) :-
     make_directory_path(Sortie),
     racine_du_depot(Racine),
     directory_file_path(K, 'intermediaires', Interm),
-    maplist([N, P]>>directory_file_path(Interm, N, P), ['dbnary_ent.trie', 'dbnary_lien.trie', 'dbnary_enh.trie'], [FEnt, FLien, FEnh]),
+    maplist({Interm}/[N, P]>>directory_file_path(Interm, N, P), ['dbnary_ent.trie', 'dbnary_lien.trie', 'dbnary_enh.trie'], [FEnt, FLien, FEnh]),
     directory_file_path(K, 'manifeste.pl', FMan),
     directory_file_path(DWn, 'data.noun', FData), directory_file_path(DWn, 'index.sense', FSense),
     lire_termes_prolog(FSeuils, TSeuils), seuils_valides(TSeuils, Seuils),
@@ -124,7 +124,7 @@ classer(o(Sortie, K, DWn, Wolf, FSyn, Date, FSeuils)) :-
     classer_k0(Ctx, Appuis, WolfK, Rangs, res(AppuisCl, Couples)),
     phase(classement_fait),
     % --- les sorties --------------------------------------------------------------------------------------------------------------
-    maplist([N, P]>>directory_file_path(Sortie, N, P), ['appuis.tsv', 'couples.tsv', 'comptes.tsv', 'comptes_classes.tsv', 'MANIFESTE.json'],
+    maplist({Sortie}/[N, P]>>directory_file_path(Sortie, N, P), ['appuis.tsv', 'couples.tsv', 'comptes.tsv', 'comptes_classes.tsv', 'MANIFESTE.json'],
             [FAppuis, FCouples, FComptes, FClasses, FManif]),
     ecrire_appuis(FAppuis, AppuisCl, Ctx),
     ecrire_couples(FCouples, Couples),

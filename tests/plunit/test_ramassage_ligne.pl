@@ -31,6 +31,7 @@
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/lot_parallele', []).
+:- use_module('../../oedipamaas/socle/json_fixe').     % les octets attendus : l'écrivain de la commande
 :- use_module(library(plunit)).
 :- use_module(library(json)).
 :- use_module(library(zlib)).
@@ -286,7 +287,7 @@ relire_puis_ecrire(Vs, N, Ramasser, F, R) :-
     catch(( ecrire_nu(F, L), R = ecrite ), error(resource_error(X), _), R = epuise(X)).
 
 ecrire_nu(F, L) :-
-    setup_call_cleanup(open(F, write, O, [encoding(utf8)]), ( json_write_dict(O, L, [width(0)]), nl(O) ), close(O)).
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]), ( json_fixe_ecrire(O, L, [width(0)]), nl(O) ), close(O)).
 
 % les octets attendus : la ligne donnée, inchangée, écrite par le test dans le fil principal (pile non limitée à 128 Mio)
 meme_octets_que_la_ligne(Vs, N, F) :-

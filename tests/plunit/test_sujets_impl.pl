@@ -1314,7 +1314,7 @@ construire_d14(Options, T, M) :-
     ecrire_lignes(Cs, ["{\"racines\":[\"Q5\"],\"classes\":[{\"qid\":\"Q5\",\"libelle_en\":\"human\"},{\"qid\":\"Q1190554\"},{\"qid\":\"Q777\"}]}"]),
     atomic_list_concat([Dir, '/oeuvres.json'], Co), ecrire_lignes(Co, ["{\"classes\":[{\"qid\":\"Q3305213\"}]}"]),
     atomic_list_concat([Dir, '/t'], T), make_directory_path(T),
-    foldl([K, A0, A]>>( K = sujets -> A = [classes_sujet(Cs)|A0] ; K = oeuvres -> A = [classes_oeuvre(Co)|A0] ; A = A0 ), Options, [], Opts),
+    foldl({Cs, Co}/[K, A0, A]>>( K = sujets -> A = [classes_sujet(Cs)|A0] ; K = oeuvres -> A = [classes_oeuvre(Co)|A0] ; A = A0 ), Options, [], Opts),
     construire_table([sortie(T), iconclass(Ic), extrait_l2(Ex), commit_iconclass('0123456789abcdef0123456789abcdef01234567')|Opts]),
     manifeste(T, M).
 

@@ -4,7 +4,8 @@
     DÉCISION (orchestrateur, 31/12, tri des tests sautés, G4 ; sur le modèle de l'amendement A2-D0b). Les références donnees_d0b/ et donnees_d_r/ ne sont pas
     régénérées ; sont seuls admis :
       (i)   les champs que les protocoles 1.7 à 1.9 ajoutent aux codes et aux preuves (usage.rang, usage.sans_lien_lexical ; par preuve : rang, temoins,
-            type_preuve, sans_lien_lexical), ignorés ;
+            type_preuve, sans_lien_lexical), ignorés ; et ceux de la 1.10, tels que docs/INTEGRATION_NOYAU.md (« Protocole 1.10 ») les écrit :
+            par code, categorie et versions_libelle ; par preuve, identites ;
       (ii)  usage.classe appui_lexical_direct -> exploratoire, seulement pour un code dont la définition est `partielle` (règle 2 du protocole 1.6,
             docs/USAGES_SORTIE.md, § 3 et « Version 1.6 » ; commit 6db7289f), et la raison « définition compilée » ajoutée, seulement pour un code `compilee` ;
       (iii) versions/base comparé à la base des références, désignée par OEDIPAMAAS_BASE_REF_1912 (celle du 19/12, donnees_1912/base) : la commande tourne
@@ -53,9 +54,10 @@ appliquer(T, V0, V) :- call(T, V0, V).
 
 sans_cles(Ks, D0, D) :- foldl([K, A, B]>>( del_dict(K, A, _, B0) -> B = B0 ; B = A ), Ks, D0, D).
 
-preuve_1_4(P0, P) :- sans_cles([rang, temoins, type_preuve, sans_lien_lexical], P0, P).
+preuve_1_4(P0, P) :- sans_cles([rang, temoins, type_preuve, sans_lien_lexical, identites], P0, P).
 
-code_1_4(C0, C) :-
+code_1_4(C00, C) :-
+    sans_cles([categorie, versions_libelle], C00, C0),
     modifier(satisfaction, sous(preuves, liste(preuve_1_4)), C0, C1),
     modifier(usage, sans_cles([rang, sans_lien_lexical]), C1, C2),
     (   usage_1_4(C2, U) -> put_dict(usage, C2, U, C) ; C = C2 ).

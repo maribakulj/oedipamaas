@@ -71,6 +71,7 @@
 :- use_module(library(readutil)).
 :- use_module(library(filesex)).
 :- use_module(library(yall)).
+:- use_module(option_fermee).
 
 % les maillons de la chaîne, dans l'ordre : chacun a pour entrées celles des précédents
 chaine_de_la_base([libelles_lus, definitions_index, requetes_index]).
@@ -82,7 +83,7 @@ chaine_de_la_base([libelles_lus, definitions_index, requetes_index]).
 % empreinte, mais il n'est PAS un maillon de la chaîne : il n'est contrôlé que par la politique qui le demande (preference.pl), jamais
 % par controler_chaine/3
 fichier_empreinte_produit(Base, Produit, F) :-
-    must_be(oneof([libelles_lus, definitions_index, requetes_index, rangs_sens, noms_joints_index, typage_libelles]), Produit),
+    parmi([libelles_lus, definitions_index, requetes_index, rangs_sens, noms_joints_index, typage_libelles], Produit),
     atom_concat(Produit, '.code.empreinte', N), directory_file_path(Base, N, F).
 
 fichier_du_produit(Base, Produit, F) :- atom_concat(Produit, '.pl', N), directory_file_path(Base, N, F).
@@ -165,10 +166,11 @@ ecrire_empreinte_du_programme(Base, Produit, Extras, Params) :-
     racine_du_depot(Racine),
     fichiers_du_code(Racine, Extras, Fichiers),
     entrees_de_base(Base, Entrees0), atom_concat(Produit, '.pl', Propre),
-    exclude([N-_]>>( N == Propre ), Entrees0, Entrees),
+    exclude(entree_de_nom(Propre), Entrees0, Entrees),
     ecrire_empreinte_produit(Base, Produit, Racine, Fichiers, Entrees, Params),
     length(Fichiers, NF), length(Entrees, NE), fichier_du_produit(Base, Produit, Src), sha256_fichier(Src, Sha),
     format(user_error, "empreinte du code de ~w : ~d fichiers, ~d entrées de la base ; produit ~w~n", [Produit, NF, NE, Sha]).
+entree_de_nom(Nom, N-_) :- N == Nom.
 
 controler_produit(Base, Racine, Produit, Verdict) :-
     empty_assoc(H0),
@@ -331,7 +333,7 @@ texte_de_coordination(false, "il a été produit avec l'option --coordination-cl
 % le paramètre coordination_classes de son empreinte doit être celui du processus. Sans empreinte : accepté sans l'option (comme avant),
 % refusé avec elle (rien ne dit alors que le produit a été construit avec). Une empreinte illisible est une erreur.
 controler_coordination_du_produit(Base, Produit) :-
-    must_be(atom, Base), must_be(oneof([definitions_index, requetes_index]), Produit),
+    must_be(atom, Base), parmi([definitions_index, requetes_index], Produit),
     fichier_empreinte_produit(Base, Produit, F),
     (   exists_file(F)
     ->  lire_terme(F, T),

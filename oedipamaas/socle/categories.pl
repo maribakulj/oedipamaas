@@ -29,6 +29,7 @@
 :- use_module(library(pairs)).
 :- use_module(library(yall)).
 :- use_module(library(error)).
+:- use_module(option_fermee).
 :- use_module(protocole, [ natures_de_strate/1, classes_de_categorie/1 ]).
 :- use_module(signature_famille, [signature_valide/1]).
 
@@ -99,7 +100,7 @@ texte_non_vide(X, S) :- ( atom(X) ; string(X) ), !, atom_string(X, S), S \== "".
 % § 2) : inventaire_mot_egal | designation | lien_non_atteste_mot_partage | non_admise(Nature). ClasseLexicale : la classe de la preuve
 % (sortie_noyau:classe_d_une_preuve/2) ; AvecAppuiLexical : true si elle a au moins un appui lexical.
 natures_de_la_preuve(preuve(_, _, _, _, Js, Hs), Classe, Avec, Natures) :- !,
-    must_be(oneof([mot_egal_type, direct, inclusion]), Classe),
+    parmi([mot_egal_type, direct, inclusion], Classe),
     must_be(boolean, Avec),
     must_be(list, Js), must_be(list, Hs),
     findall(W, ( member(j(_, A, appui(_, _, _, _)), Js), mot_de_l_atome(A, W) ), MotsRequete),
@@ -158,10 +159,10 @@ categorie(Classe, Raison, Strate, _{classe: C, raison: Raison, strate: Strate}) 
 controler_les_faits(F) :-
     (   is_dict(F, faits) -> true ; domain_error(faits_de_categorie, F) ),
     must_be(atom, F.statut),
-    must_be(oneof(["certifie", "appui_lexical_direct", "exploratoire", "hors_usage"]), F.usage),
+    parmi(["certifie", "appui_lexical_direct", "exploratoire", "hors_usage"], F.usage),
     must_be(string, F.exploitabilite),
     maplist(must_be(boolean), [F.code_complet, F.document_complet, F.renforcee, F.famille_justifiee, F.k_essai, F.cloture, F.masque]),
-    must_be(oneof([1, 2]), F.rang),
+    parmi([1, 2], F.rang),
     must_be(atom, F.compilation),
     controler_etat(F.fidelite),
     must_be(list, F.preuves),
@@ -241,9 +242,9 @@ versions_courantes(V, _) :- domain_error(versions_courantes_pour_les_strates, V)
 categorie_fusionnee(Code, Categorie) :-
     must_be(dict, Code),
     Rang = Code.usage.rang, Usage = Code.usage.classe,
-    must_be(oneof([1, 2]), Rang),
+    parmi([1, 2], Rang),
     C0 = Code.categorie, Cl = C0.classe,
-    must_be(oneof(["etabli", "conditionnel_qualifie", "exploratoire_non_qualifie", "hors_categorie"]), Cl),
+    parmi(["etabli", "conditionnel_qualifie", "exploratoire_non_qualifie", "hors_categorie"], Cl),
     (   ( Cl == "hors_categorie" -> Usage \== "hors_usage" ; Usage == "hors_usage" )
     ->  domain_error(categorie_coherente_avec_l_usage, Cl-Usage)
     ;   true
