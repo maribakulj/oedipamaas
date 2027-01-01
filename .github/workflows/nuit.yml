@@ -129,6 +129,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$UDPIPE_COMMIT"
           (cd src && make -j"$(nproc)" exe)
           cp src/udpipe "$UDPIPE_BIN"
+      - name: "Empreinte du binaire UDPipe (journal, non bloquant : construction non reproductible, aucune valeur déclarée)"
+        run: sha256sum "$UDPIPE_BIN" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Sources redistribuables (cache)
         id: cache-sources
