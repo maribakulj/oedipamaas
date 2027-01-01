@@ -52,6 +52,10 @@ jobs:
         uses: ./.github/actions/environnement-ci
         with:
           swipl: reference
+      # Contrôle statique, sans rien charger : une lambda yall qui partage avec sa clause une variable non déclarée par {…}/
+      # perd sa valeur quand elle est compilée (outils/ci/controle_lambdas.pl ; liste fermée : outils/ci/lambdas_admises.pl).
+      - name: "Contrôle statique des lambdas yall (variables partagées non déclarées)"
+        run: swipl outils/ci/controle_lambdas.pl
       - name: Tests sans données (ceux qui demandent Iconclass ou WordNet sont sautés)
         # La CI n'a pas les ressources de K (AAT, DBnary, WordNet, WOLF) : la tranche verticale de bout en bout
         # (test_k_verticale) est sautée explicitement, avec un message ; sans cette variable, elle échoue.

@@ -2521,7 +2521,7 @@ test(g4_generatif) :-
 
 % --- G5 ---------------------------------------------------------------------------------------------------------------
 test(g5_versions_k_recalculees_acceptees, [forall(member(M-U, [complet-normal, attestees_seules-essai]))]) :-
-    base_r7(1, A), base_r7(2, B), maplist({M, U}/[T0, T]>>( selectchk(mode(_), T0, mode(M), T1), selectchk(usage(_), T1, usage(U), T) ), [A, B], [T1, T2]),
+    base_r7(1, A), base_r7(2, B), maplist({M, U}/[T0, T]>>( selectchk(mode(_), T0, mode(M), Tm), selectchk(usage(_), Tm, usage(U), T) ), [A, B], [T1, T2]),
     accepte_r7(T1, T2).
 
 % témoin : la chaîne recalculée des manifestes toy est celle de k_de_passe/2 quand l'empreinte et le nom sont les mêmes
