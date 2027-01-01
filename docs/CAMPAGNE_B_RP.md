@@ -218,7 +218,9 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
   2. sans un tel déterminant, et si la graphie de la tête est la même aux deux nombres : l'apposition à un nom singulier non
      coordonné, propre (« Sem, fils de Noé ») ou commun (« Un jeune homme, fils de Noé », « Le patriarche Sem, fils de Noé »), est
      un singulier ; à des noms propres coordonnés (« Sem et Cham, fils de Noé »), ou à un nom commun pluriel, un pluriel. Le
-     nombre d'un nom commun se lit par les indices 1, 3 et 4 ; s'il est indécidable, ou si ce nom commun est coordonné, l'apposition ne décide pas. Pour une graphie
+     nombre d'un nom commun se lit par les indices 1, 3 et 4 ; s'il est indécidable, ou si ce nom commun est coordonné, l'apposition ne décide pas.
+     L'apposition ne dit le nombre que si elle identifie deux personnes : un nom commun qui n'est pas un nom de personne au sens de
+     P-6 (« Fils de Noé (détail) ») ne décide pas, ni un nom séparé de la tête par un deux-points (« Dessin : fils de Noé »). Pour une graphie
      invariable sans déterminant ni apposition (« Fils de Noé. »), l'analyseur ne fait que deviner, et son trait ne décide pas ;
   3. si la graphie distingue les deux nombres (« son », « sons »), la **forme écrite** : une forme différente d'un mot dont elle est
      le pluriel, selon la morphologie du noyau et sans égard à la casse, est un pluriel (« Orion's Daughters », « THE SONS OF
@@ -229,7 +231,9 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
 - **Partitif.** Celui de P-5 (`quantification(_, partitif)`) : « l'un des fils de Noé », « one of Noah's sons », « two of the sons of Noah ». Le
   partitif l'emporte sur un pluriel. Un seul code dit ce qu'est un partitif, pour la branche et pour la jonction.
 - **Indécidable : rien ne change**, la jonction a lieu sous hypothèse. C'est une limite déclarée.
-- **Graphie invariable.** En français, une tête dont la forme est égale au lemme et finit par « s », « x » ou « z ». L'anglais n'en a pas
+- **Graphie invariable.** En français, une tête dont la forme est égale au lemme et finit par « s », « x » ou « z », et dont ce lemme est un nom
+  connu de WOLF (« fils »). Pour « Martyrs » ou « Poèmes » à majuscule, l'analyseur donne souvent la forme comme lemme : ce n'est pas un
+  nom connu, la graphie n'est donc pas invariable. L'anglais n'en a pas
   parmi les noms relationnels. Deux déterminants en désaccord ne donnent aucun indice.
 - **La même lecture pour la branche.** `nombre_grammatical` suit la forme écrite (indice 3) quand elle décide, et le trait `Number` sinon.
   Si le déterminant ou l'apposition (indices 1 et 2) contredit cette valeur (« le fils » lu `Plur`), le fait est absent et le nombre est inconnu (P-5). Sans cela, la
@@ -250,11 +254,13 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
   - À l'inverse, le tout pris pour une partie (« All of Noah's sons », « Both of Noah's sons ») est un partitif de P-5 : le groupe n'est
     plus proposé, alors que main le proposait.
   - En français, un pluriel que l'analyseur lit au singulier (« FILLES DE X », lemme « fille ») n'est pas joint.
-  - L'apposition suit l'analyseur : rattachée à un autre nom (« Statue de Sem et de Japhet, fils de Noé », rattachée à « Statue »), elle
-    donne le nombre de ce nom.
+  - L'apposition suit l'analyseur : rattachée à un nom de chose (« Statue de Cham, fils de Noé », rattachée à « Statue »), elle ne décide
+    pas, et le groupe reste proposé.
 
 *Amendé le 1er janvier, après la contre-revue (J1, J2) : l'indice 3 (la forme écrite), l'apposition à un nom commun, la borne de I-P7 et
-les quatre dernières limites.*
+les quatre dernières limites. Précisé le même jour, après les 932 sondes : sans la condition sur WOLF ni celle sur
+les noms de personne, 27 codes de groupes (« Martyrs de Gorkum (détail) », « Dessin : Martyrs du Maroc », « Poèmes d'Ossian ») n'étaient
+plus proposés.*
 
 ## 8. Changements de statut après la fusion de l'héritage des noms (orchestrateur, 28/12, I-P3)
 
