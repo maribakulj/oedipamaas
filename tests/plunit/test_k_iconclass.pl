@@ -510,6 +510,62 @@ test(le_k_est_chargeable_et_ses_inclusions_sont_des_hypotheses_avec_sous) :-
 % --- la configuration livrée ----------------------------------------------------------------------------------------------------
 config_iconclass(C) :- depot('oedipamaas/k/configs/iconclass_04.pl', C).
 config_complet(C) :- depot('oedipamaas/k/configs/complet.pl', C).
+config_de_production(passe1, C) :- config_iconclass(C).
+config_de_production(passe2, C) :- depot('oedipamaas/k/configs/iconclass_04_marque.pl', C).
+
+% L'AAT des configurations de production. L'attendu n'est plus celui de complet.pl (explicit.zip, ODC-By) : les K de production ont été construits avec
+% l'extraction SPARQL du Getty du 17/12 (explicit_getty202612.zip, CC0), et les configurations doivent déclarer la ressource réellement employée ;
+% l'ancien explicit.zip n'est plus servi ni archivé (PR 199). Sources : docs/LICENCE_AAT.md et outils/ci/empreintes_ressources.conf (SHA_AAT_EXPLICIT).
+aat_version_attendue('SPARQL data.getty.edu/vocab, extraction du 2026-12-17, modèle Linked Art converti').
+aat_licence_attendue('CC0 1.0 (Getty Vocabularies)').
+aat_source_attendue('https://data.getty.edu/vocab/sparql').
+aat_zip_attendu('/home/user/donnees/ressources/aat/explicit_getty202612.zip').
+aat_empreinte_attendue('62659e79d81635a8506cb6c8eb4b5b73e46c9d5c3bd442064f0cbbcaf3e4b940').
+
+% les défauts d'une configuration : la liste des ressources, les autres ressources et licences (celles de complet.pl, à l'identique), puis l'AAT
+defaut_config(Ts, identifiants(Rs, Rc1)) :-
+    config_complet(C0), lire_fichier_k(C0, config, T0),
+    findall(R, member(ressource(R, _, _, _, _, _), Ts), Rs0), msort(Rs0, Rs),
+    findall(R, member(ressource(R, _, _, _, _, _), T0), Rc0), msort([graines_iconclass|Rc0], Rc1),
+    Rs \== Rc1.
+defaut_config(Ts, licence_differente(L)) :-
+    config_complet(C0), lire_fichier_k(C0, config, T0),
+    member(L, T0), L = licence(Id, _, _, _, _), Id \== aat, \+ memberchk(L, Ts).
+defaut_config(Ts, ressource_differente(Id)) :-
+    config_complet(C0), lire_fichier_k(C0, config, T0),
+    member(ressource(Id, V, Li, Fam, So, _), T0), Id \== redaction, Id \== aat,
+    \+ memberchk(ressource(Id, V, Li, Fam, So, _), Ts).
+defaut_config(Ts, D) :- defauts_aat(Ts, Ds), member(D, Ds).
+
+% chaque déclaration de l'AAT est présente exactement une fois, avec la valeur attendue ; la famille reste celle de complet.pl
+defauts_aat(Ts, Ds) :- findall(aat(Cle, Vs), ( valeurs_aat(Cle, Ts, Vs, Attendu), Vs \== [Attendu] ), Ds).
+valeurs_aat(ressource, Ts, Vs, r(V, L, F, S)) :-
+    aat_version_attendue(V), aat_licence_attendue(L), aat_source_attendue(S),
+    config_complet(C0), lire_fichier_k(C0, config, T0), memberchk(ressource(aat, _, _, F, _, _), T0),
+    findall(r(V1, L1, F1, S1), member(ressource(aat, V1, L1, F1, S1, _), Ts), Vs).
+valeurs_aat(licence, Ts, Vs, l(L, non, non, permise)) :-            % sans attribution exigée, sans partage identique, redistribution permise
+    aat_licence_attendue(L), findall(l(T, A, P, R), member(licence(aat, T, A, P, R), Ts), Vs).
+valeurs_aat(empreinte, Ts, Vs, Zip-Sha) :-
+    aat_zip_attendu(Zip), aat_empreinte_attendue(Sha),
+    findall(F-H, ( member(config(empreinte_declaree, d(F, H)), Ts), sub_atom(F, _, _, _, '/ressources/aat/') ), Vs).
+valeurs_aat(aat_zip, Ts, Vs, Zip) :- aat_zip_attendu(Zip), findall(Z, member(config(aat_zip, Z), Ts), Vs).
+valeurs_aat(aat_version, Ts, Vs, V) :- aat_version_attendue(V), findall(X, member(config(aat_version, X), Ts), Vs).
+
+% mutations en mémoire d'une ligne de l'AAT (les valeurs de l'ancienne distribution sont celles de complet.pl)
+mutation_aat(ressource_version, ressource(aat, _, L, F, S, D), ressource(aat, 'explicit.zip, Last-Modified 17/10/2026', L, F, S, D)).
+mutation_aat(ressource_licence, ressource(aat, V, _, F, S, D), ressource(aat, V, 'ODC-By 1.0', F, S, D)).
+mutation_aat(ressource_source, ressource(aat, V, L, F, _, D), ressource(aat, V, L, F, 'http://aatdownloads.getty.edu/VocabData/explicit.zip', D)).
+mutation_aat(ressource_famille, ressource(aat, V, L, _, S, D), ressource(aat, V, L, redaction, S, D)).
+mutation_aat(licence_odc_by, licence(aat, _, _, _, _), licence(aat, 'ODC-By 1.0', oui, non, avec_attribution)).
+mutation_aat(licence_attribution, licence(aat, T, _, P, R), licence(aat, T, oui, P, R)).
+mutation_aat(empreinte_ancienne, config(empreinte_declaree, d(F, _)),
+             config(empreinte_declaree, d(F, '8330c9f3015d068a9d3fafc504d3711e76b952824dbedbeb8119955f46a764e5'))) :-
+    sub_atom(F, _, _, _, '/ressources/aat/').
+mutation_aat(empreinte_autre, config(empreinte_declaree, d(F, _)),
+             config(empreinte_declaree, d(F, '0000000000000000000000000000000000000000000000000000000000000000'))) :-
+    sub_atom(F, _, _, _, '/ressources/aat/').
+mutation_aat(zip_ancien, config(aat_zip, _), config(aat_zip, '/home/user/donnees/ressources/aat/explicit.zip')).
+mutation_aat(version_ancienne, config(aat_version, _), config(aat_version, 'explicit.zip, Last-Modified 17/10/2026')).
 
 :- begin_tests(k_iconclass_config_livree).
 
@@ -533,14 +589,33 @@ test(aucun_jugement_et_historique_vide_declare) :-
     \+ member(config(historique_jugements, _), Ts),
     memberchk(config(jugements, J), Ts), file_directory_name(C, Dir), chemin(Dir, J, JP), lire_fichier_k(JP, jugements, Js), Js == [].
 
-test(memes_ressources_et_memes_licences_que_le_k_complet_et_les_graines_en_plus) :-
-    config_iconclass(C), lire_fichier_k(C, config, Ts), config_complet(C0), lire_fichier_k(C0, config, T0),
-    findall(R, member(ressource(R, _, _, _, _, _), Ts), Rs0), msort(Rs0, Rs),
-    findall(R, member(ressource(R, _, _, _, _, _), T0), Rc0), msort(Rc0, Rc),
-    append(Rc, [graines_iconclass], Rc1), msort(Rc1, Rs),
-    forall(( member(L, T0), L = licence(_, _, _, _, _) ), memberchk(L, Ts)),
-    % chaque ressource du K complet y est déclarée à l'identique, sauf la rédaction (sa date) : version, licence, famille, source
-    forall(( member(ressource(Id, V, Li, Fam, So, _), T0), Id \== redaction ), memberchk(ressource(Id, V, Li, Fam, So, _), Ts)).
+% Les deux configurations de production contre complet.pl, qui reste un K historique (explicit.zip, ODC-By) : égalité stricte pour toutes les ressources
+% et licences (la rédaction sans sa date), SAUF l'AAT, dont les valeurs exactes sont exigées (defauts_aat/2).
+test(memes_ressources_et_memes_licences_que_le_k_complet_et_les_graines_en_plus, [true(Defauts == [])]) :-
+    findall(Nom-D, ( config_de_production(Nom, C), lire_fichier_k(C, config, Ts), defaut_config(Ts, D) ), Defauts).
+
+% négatif : chaque ligne AAT remise à l'ancienne distribution, ou changée, est vue, dans chacune des deux configurations
+test(un_aat_qui_n_est_pas_celui_du_k_de_production_est_vu,
+     [forall(( config_de_production(Nom, _),
+               member(Mutation, [ressource_version, ressource_licence, ressource_source, ressource_famille,
+                                 licence_odc_by, licence_attribution, empreinte_ancienne, empreinte_autre,
+                                 zip_ancien, version_ancienne]) )),
+      true(Ds \== [])]) :-
+    config_de_production(Nom, C), !, lire_fichier_k(C, config, Ts),
+    maplist({Mutation}/[T, U]>>( mutation_aat(Mutation, T, V) -> U = V ; U = T ), Ts, M), M \== Ts,
+    defauts_aat(M, Ds).
+
+% cas limites : l'ancienne déclaration écrite À CÔTÉ de la nouvelle est vue ; une liste sans AAT n'est pas conforme
+test(l_ancien_aat_declare_a_cote_du_nouveau_est_vu,
+     [forall(( config_de_production(Nom, _),
+               member(Mutation, [ressource_licence, licence_odc_by, empreinte_ancienne, zip_ancien, version_ancienne]) )),
+      true(Ds \== [])]) :-
+    config_de_production(Nom, C), !, lire_fichier_k(C, config, Ts),
+    member(T, Ts), mutation_aat(Mutation, T, Ancien), !,
+    append(Ts, [Ancien], M), defauts_aat(M, Ds).
+
+test(une_configuration_sans_aat_n_est_pas_conforme, [true(Cles == [aat_version, aat_zip, empreinte, licence, ressource])]) :-
+    defauts_aat([], Ds), findall(Cle, member(aat(Cle, _), Ds), Cles0), msort(Cles0, Cles).
 
 % le fichier de graines est une donnée hors du dépôt (/home/user/donnees) : sans lui, le test échoue, jamais en silence ; OEDIPAMAAS_K_SAUTER (machine
 % sans ces données, comme le job « Tests sans données » de la CI) le saute explicitement, avec un message, comme test_k_verticale.pl
