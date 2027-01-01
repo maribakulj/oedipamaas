@@ -18,6 +18,7 @@
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/renforcement', []).
 :- use_module(familles_d_essai, []).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -43,7 +44,8 @@ type_de_la_famille(g, scene).
 inscrire(N, Raisons, Fa) :-
     retractall(requetes_index:requete_compilee(N, fr, _, _, _, _, _, _)),
     type_de_la_famille(Fa, Ty), familles_d_essai:famille_de_l_index(Ty, type(v(x), a), Famille),
-    assertz(requetes_index:requete_compilee(N, fr, Ty, requete(N, type(v(x), a)), aucune, compilee, Raisons, Famille)).
+    assertz(requetes_index:requete_compilee(N, fr, Ty, requete(N, type(v(x), a)), aucune, compilee, Raisons, Famille)),
+    libelle_d_essai(N, fr).
 
 justifier(Fs) :-
     maplist([Fa, E]>>( type_de_la_famille(Fa, Ty), familles_d_essai:entree_de_politique(Ty, requete(n, type(v(x), a)), fr, E) ), Fs, Es),
