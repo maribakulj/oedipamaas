@@ -202,7 +202,7 @@ test(les_causes_se_cumulent, [forall(causes(_, Graphe, Regime, Autres, Statut, D
 
 :- end_tests(identite_statut).
 
-% --- W1 : sous classes_distinctes, seules les preuves du régime décident ; sur deux hommes : (e1,e1), (e2,e2) hors régime, les autres dedans
+% --- W1 : sous classes_distinctes, une preuve hors régime ne rachète rien, et son propre défaut arrête toujours le code ; sur deux hommes : (e1,e1), (e2,e2) hors régime, les autres dedans
 
 dans_le_regime(preuve(_, _, _, S, _, _)) :- memberchk(v(x)-A, S), memberchk(v(y)-B, S), A \== B.
 hors_regime(P) :- \+ dans_le_regime(P).
@@ -229,10 +229,10 @@ sous_defaut_(alias, Qui, But) :-
         But, unwrap_predicate(alias_refutes:qualification_alias_refutes/4, w1)).
 
 % attendu(Defaut, Qui, Regime, Statut, Exploitable)
-attendu(rejet, hors_regime, classes_distinctes, "etabli", true).
+attendu(rejet, hors_regime, classes_distinctes, "rejete_par_le_verificateur", false).
 attendu(rejet, hors_regime, coreference_comprise, "rejete_par_le_verificateur", false).
 attendu(rejet, dans_le_regime, classes_distinctes, "rejete_par_le_verificateur", false).
-attendu(cloture, hors_regime, classes_distinctes, "etabli", true).
+attendu(cloture, hors_regime, classes_distinctes, "etabli", false).
 attendu(cloture, hors_regime, coreference_comprise, "etabli", false).
 attendu(cloture, dans_le_regime, classes_distinctes, "etabli", false).
 attendu(alias, dans_le_regime, classes_distinctes, "etabli", false).      % CE-1 de la revue : les preuves hors régime ne compensent pas
@@ -246,14 +246,5 @@ test(defaut_d_une_preuve, [forall(attendu(Defaut, Qui, Regime, Statut, Exploitab
     get_dict(satisfaction, J, S), get_dict(preuves, S, Ps), get_dict(exploitabilite, J, X),
     length(Ps, N), assertion(N == 4),                                                  % toutes les preuves restent montrées
     assertion(S.statut == Statut), assertion(X.exploitable == Exploitable).
-
-% la vérification interrompue d'une preuve : seules celles du régime font un code incomplet (reclasser)
-verdicts_essai(P, H-V) :- variant_sha1(P, H), ( dans_le_regime(P) -> V = "non_verifie" ; V = "rejete" ).
-test(verification_interrompue_dans_le_regime, [true(S-N == "incomplet"-4)]) :-
-    deux(E), avec_homme(E, classes_distinctes, [], [code('R', _, Ps, A)], K,
-        ( maplist(verdicts_essai, Ps, Vs),
-          sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Vs), [code('R', rejete_par_le_verificateur, Ps, A)],
-                                       kctx(K, "essai", "normal"), sortie([J], _, _, _)) )),
-    S = J.satisfaction.statut, length(J.satisfaction.preuves, N).
 
 :- end_tests(identite_preuves_du_regime).

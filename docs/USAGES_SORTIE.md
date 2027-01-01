@@ -344,8 +344,8 @@ modifie aucun autre champ. Règles, dans l'ordre :
 
 Seule la classe `etabli` compte pour J1, J2 et V1. Un `conditionnel_qualifie` n'est jamais `exploitable` ni `certifie`.
 
-Sous une approbation `classes_distinctes`, le statut `etabli` et l'exploitabilité (donc `certifie`) ne lisent que les preuves du régime
-d'identité, garde des alias réfutés comprise (`docs/INTEGRATION_NOYAU.md`, « Protocole 1.10 »). Une famille dont la signature porte deux
+Sous une approbation `classes_distinctes`, un code n'est `etabli`, exploitable ou `certifie` que s'il le serait à la fois sur toutes ses
+preuves et sur ses seules preuves du régime d'identité : une preuve hors régime ne rachète rien (`docs/INTEGRATION_NOYAU.md`, « Protocole 1.10 »). Une famille dont la signature porte deux
 événements dans une même sélection n'est pas approuvable.
 
 **Fidélité des versions.** Une seule source : la règle du statut (`codage:versions_bloquantes/3`, `docs/VERSIONS_LIBELLE.md`).

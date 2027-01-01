@@ -488,7 +488,9 @@ plafond_de_renforcement(Raisons, Statut0, Statut) :-
 statut(K, G, L, Q, St, Fa, etablie, Ps, Statut, Ps) :- !,
     exiger_des_preuves(Ps),
     exiger_preuves_sans_hypothese(Ps),
-    (   St == compilee -> statut_compile(K, G, L, Q, Fa, Ps, Statut)
+    (   St == compilee, \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
+    ;   St == compilee, famille_couvre(Fa, Q, L, Ps) -> Statut = etabli
+    ;   St == compilee -> Statut = etablissable
     ;   forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = candidat
     ;   Statut = rejete_par_le_verificateur
     ).
@@ -502,25 +504,6 @@ statut(_, _, _, _, _, _, ecartee, D, suffisante_ecartee, D) :- !.
 statut(_, _, _, _, _, _, incomplet, D, incomplet, D) :- !.
 statut(_, _, _, _, _, _, inconnue, _, sans_suffisante, []).
 statut(_, _, _, _, _, _, mal_formee, Es, suffisante_mal_formee, Es).
-
-% statut_compile(+K, +G, +L, +Q, +Famille, +Preuves, -Statut) : sous « etablie » et « compilee ». Famille approuvée sous classes_distinctes
-% (1.10, W1) : seules les preuves dans le régime d'identité décident du statut ; une preuve hors régime ne compense rien et ne retire rien.
-% Chaque preuve est quand même vérifiée : la sortie montre son verdict. Sans preuve dans le régime : etablissable. Sinon (aucune
-% approbation, sans_objet, coreference_comprise) : toutes les preuves comptent, comme avant le régime.
-statut_compile(K, G, L, Q, Fa, Ps, Statut) :-
-    famille_de_requete_justifiee(Fa, Q, L, classes_distinctes), !,
-    preuves_qui_comptent(Fa, Q, L, Ps, Comptent),
-    exclude(acceptee(K, G, Q, L), Ps, Refusees),
-    (   Comptent == [] -> Statut = etablissable
-    ;   member(P, Comptent), member(R, Refusees), R == P -> Statut = rejete_par_le_verificateur
-    ;   Statut = etabli
-    ).
-statut_compile(K, G, L, Q, Fa, Ps, Statut) :-
-    (   \+ forall(member(P, Ps), verifier(K, G, Q, L, P, accepte)) -> Statut = rejete_par_le_verificateur
-    ;   famille_couvre(Fa, Q, L, Ps) -> Statut = etabli
-    ;   Statut = etablissable
-    ).
-acceptee(K, G, Q, L, P) :- verifier(K, G, Q, L, P, accepte).
 
 % exiger_des_preuves(+Preuves) (CE9, v0.3.1) : sous « etablie » et « etablie_sous_hypotheses », les preuves sont une liste non vide. Une
 % vérification vraie à vide ne certifie rien : une liste vide est une incohérence du moteur, une non-liste une erreur de type.
@@ -635,9 +618,10 @@ regime_couvre(classes_distinctes, Requete, Preuves) :-
 preuves_du_regime(requete(_, F), Preuves, Dans) :-
     include(preuve_dans_le_regime(classes_distinctes, F), Preuves, Dans).
 
-% preuves_qui_comptent(+Famille, +Requete, +LQ, +Preuves, -Comptent) (1.10, W1) : les preuves que lit toute condition menant à « etabli »,
-% « exploitable » ou « certifie » : sous une approbation classes_distinctes, celles du régime d'identité ; sinon toutes. Le statut
-% (statut_compile/7) et l'exploitabilité (sortie_noyau.pl : clôture postulée, alias réfutés, vérification interrompue) l'appellent.
+% preuves_qui_comptent(+Famille, +Requete, +LQ, +Preuves, -Comptent) (1.10, W1) : les preuves que lit une condition EXISTENTIELLE menant à
+% « exploitable » ou « certifie » (sortie_noyau.pl : au moins une preuve tient sans les alias réfutés) : sous une approbation
+% classes_distinctes, celles du régime d'identité ; sinon toutes. Une preuve hors régime ne compense ainsi aucun défaut d'une preuve du
+% régime. Les conditions universelles (preuves acceptées, vérifiées, sans clôture postulée) se lisent sur toutes les preuves.
 preuves_qui_comptent(Famille, Requete, LQ, Preuves, Comptent) :-
     (   famille_de_requete_justifiee(Famille, Requete, LQ, classes_distinctes) -> preuves_du_regime(Requete, Preuves, Comptent)
     ;   Comptent = Preuves

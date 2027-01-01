@@ -862,10 +862,10 @@ commande écrit `"protocole": "1.10"` sur toutes les lignes et dans le manifeste
   ni des `meme/2` n'identifient ni un `distincts/2` (à `meme` près) ne sépare ; libre dans la suffisante si elle l'est dans au moins une
   sélection. Coargumentale : dans une sélection où la paire X, Y est libre, un même événement a pour rôles X' identique à X et Y'
   identique à Y (à `meme` près). Les variables d'événement n'ont pas de paire. Au-delà d'une borne de sélections, `resource_error`, jamais un résultat partiel.
-- **Le statut `etabli`** : sous `classes_distinctes`, seules les preuves dans le régime décident de tout ce qui mène à `etabli`,
-  `exploitable` ou `certifie` : le verdict du vérificateur, la vérification interrompue, la clôture postulée et la garde des alias
-  réfutés. Une preuve hors régime reste montrée avec son verdict ; elle ne compense aucun défaut d'une preuve du régime et ne retire
-  rien. Le statut demande au moins une preuve dans le régime : sous
+- **Le statut `etabli`** : sous `classes_distinctes`, un code n'est établi, exploitable ou certifié que s'il le serait à la fois
+  sur toutes ses preuves et sur ses seules preuves dans le régime. Les conditions universelles (preuves acceptées, vérifiées, sans
+  clôture postulée) se lisent donc sur toutes les preuves, et l'existentielle des alias réfutés (au moins une preuve tient sans eux)
+  sur celles du régime. Une preuve hors régime reste montrée ; elle ne compense aucun défaut d'une preuve du régime. Le statut demande au moins une preuve dans le régime : sous
   `classes_distinctes`, pour chaque paire libre liée par la preuve et présente dans la sélection prouvée, les deux représentants
   diffèrent (une paire libre dans la suffisante compte même si la sélection prouvée l'identifie par `meme` : la preuve est alors hors
   régime) ; `sans_objet` et `coreference_comprise` admettent toute preuve. Ce régime et le plafond des versions du libellé
