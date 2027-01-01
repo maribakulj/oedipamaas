@@ -25,12 +25,23 @@ liste est archivée avec chaque comparaison. Elle ne couvre pas les groupes saut
 CI : on y ajoute donc `test_heritage_noms.pl`, en attendant que la liste soit régénérée à partir des lignes
 `PLUNIT-SAUT` de la CI, groupes compris.
 
+**Contrôle sur base intégrale, condition de fusion (§ 10 des arbitrages du 31/12).** Une CI verte sur extraits ne
+suffit pas. Le contrôle ci-dessous est exigé pour toute PR qui touche l'empreinte de la chaîne de la base, le moteur,
+le noyau, le vérificateur ou la compilation, même sous une option désactivée. Il ne l'est pas pour une PR de
+documentation ou de tests seuls, sauf si elle modifie un fichier sauté en CI. La base n'est reconstruite que si
+`reconstruire_chaine.pl BASE --controle` le demande, toujours sur une copie de travail. Les données d'acceptation des
+tests sautés se désignent par `outils/ci/env_base_integrale.sh` (`docs/TESTS_BASE_INTEGRALE.md`). Le résultat est écrit
+dans la PR. Plusieurs PR peuvent partager un contrôle si c'est leur fusion combinée qui est testée. Tant qu'aucun job
+GitHub n'est activé (question de coût à part), le contrôle se lance à la main dans le conteneur.
+
 **Avant chaque fusion qui touche le moteur, la compilation ou la chaîne de la base :**
 1. On joue ces 54 fichiers sur `main` et sur la branche, chacun avec sa base.
 2. Les libellés sont lus par la base Stanza en vigueur (D18 bis) et les textes par UDPipe. On ne construit plus de base
    de référence avec `--udpipe`, qui est réservé à la base de la CI.
 3. Un échec nouveau sur la branche bloque la fusion. Les échecs déjà présents sur `main` ne bloquent pas, mais le
-   compte rendu les cite.
+   compte rendu les cite. On ne compte que les lignes `**FAILED`, `ERROR:` et le code de retour de chaque fichier
+   (un avertissement `Test succeeded with choicepoint` n'est pas un échec). Avec les données d'acceptation, l'échec
+   connu de référence est `73A237` (invariant d'E-H, suivi par le fil des rôles), seul.
 4. Le compte rendu liste aussi les sauts (lignes `PLUNIT-SAUT`), et il est archivé sous `/mnt/project-files/`, avec
    ses sommes de contrôle.
 

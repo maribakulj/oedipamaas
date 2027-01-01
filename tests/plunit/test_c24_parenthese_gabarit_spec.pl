@@ -31,15 +31,20 @@
                               recit de la liste ne changent pas ; l'index complet (81 394 lignes) : aucune autre transition, Q_s, Q_n, type et famille partout inchangés.
       c24_bout_en_bout        (base, K) compiler_avec_voisins/3 sur les lignes de la liste : la correction est câblée sur le chemin de la compilation, pas seulement dans les détecteurs.
 
+    L'INDEX D'AVANT (correction de construction, décision G2-D de l'orchestrateur du 31/12 sur le tri des tests sautés ; même propriété). Tout « avant » de ce fichier (la
+    liste recalculée, les lignes passées à la chaîne, les requêtes comparées au bout en bout) est lu dans l'index d'AVANT C24 désigné par OEDIPAMAAS_C24_INDEX_AVANT, jamais
+    dans l'index courant de la base : celui-ci porte déjà la correction, un avant/après n'y a pas de sens. Sans la variable, les tests qui lisent l'avant ÉCHOUENT en la nommant.
+
     UNE SEULE DÉPENDANCE À L'IMPLÉMENTATION : chaine_detecteurs/2 ci-dessous (le chaînage des détecteurs sur une liste de compilation/8 : corriger_lot2/2, corriger_lot3/2, où C24
     se câble comme C22, comme le dit docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 11.2). Si l'implémentation câble C24 ailleurs (un prédicat à côté, un lot), ce prédicat est le seul
     à adapter ; compiler_avec_voisins/3 (c24_bout_en_bout) ne dépend d'aucun nom nouveau. Un test qui échoue contre l'implémentation est un résultat, pas un test à ajuster.
 
     SANS BASE. Sans OEDIPAMAAS_BASE (absente ou vide), les groupes qui demandent la base sont SAUTÉS, chacun avec un message sur la sortie d'erreur (comme la CI, qui n'a pas la
-    base) ; c24_synthetiques_fr et c24_generateur_fr ne demandent rien et tournent. Avec OEDIPAMAAS_BASE donnée, rien n'est sauté : une ressource, libelles_lus.pl, l'index ou la
-    liste figée qui manque fait ÉCHOUER le test.
+    base) ; c24_synthetiques_fr et c24_generateur_fr ne demandent rien et tournent. Avec OEDIPAMAAS_BASE donnée, rien n'est sauté : une ressource, libelles_lus.pl, l'index
+    d'avant ou la liste figée qui manque fait ÉCHOUER le test.
 
-    VARIABLES D'ENVIRONNEMENT : OEDIPAMAAS_BASE (sans défaut : dossier de la base, avec iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, requetes_index.pl) ;
+    VARIABLES D'ENVIRONNEMENT : OEDIPAMAAS_BASE (sans défaut : dossier de la base, avec iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl) ;
+    OEDIPAMAAS_C24_INDEX_AVANT (sans défaut : requetes_index.pl d'avant C24 ; données : docs/TESTS_BASE_INTEGRALE.md) ;
     OEDIPAMAAS_C24_CANDIDATS (la liste figée ; défaut /home/user/donnees/etudes/c24_2012/C24_candidats.tsv) ;
     OEDIPAMAAS_GRAINE (graine variable des générateurs ; défaut : tirée de l'horloge et écrite sur la sortie d'erreur ; la graine fixée est 20262012).  */
 :- encoding(utf8).
@@ -109,7 +114,7 @@ charger_fichier(Base, F) :-
 :- initialization(avertir).
 avertir :-
     env_ou('OEDIPAMAAS_C24_CANDIDATS', '/home/user/donnees/etudes/c24_2012/C24_candidats.tsv', C),
-    format(user_error, "test_c24_parenthese_gabarit_spec : c24_synthetiques_fr et c24_generateur_fr tournent sans base ; avec OEDIPAMAAS_BASE, c24_synthetiques_en, c24_liste_figee et c24_bout_en_bout exigent l'index (requetes_index.pl de la base), libelles_lus et ~w (absents : le test ECHOUE) ; sans OEDIPAMAAS_BASE ils sont sautes, avec un message~n", [C]).
+    format(user_error, "test_c24_parenthese_gabarit_spec : c24_synthetiques_fr et c24_generateur_fr tournent sans base ; avec OEDIPAMAAS_BASE, c24_synthetiques_en, c24_liste_figee et c24_bout_en_bout exigent libelles_lus, l'index d'avant (OEDIPAMAAS_C24_INDEX_AVANT) et ~w (absents : le test ECHOUE) ; sans OEDIPAMAAS_BASE ils sont sautes, avec un message~n", [C]).
 
 % ================================================================================================================================
 % Les graines
@@ -461,21 +466,27 @@ liste_charge :-
     (   memo_liste(_) -> true
     ;   liste_chemin(P),
         (   exists_file(P) -> true
-        ;   format(user_error, "test_c24_parenthese_gabarit_spec : EN ATTENTE DE LA LISTE FIGEE : ~w n'existe pas ; ce test ne peut pas se prononcer et ECHOUE~n", [P]), fail ),
+        ;   format(user_error, "test_c24_parenthese_gabarit_spec : EN ATTENTE DE LA LISTE FIGEE (OEDIPAMAAS_C24_CANDIDATS) : ~w n'existe pas ; ce test ne peut pas se prononcer et ECHOUE~n", [P]), fail ),
         read_file_to_string(P, Str, [encoding(utf8)]), split_string(Str, "\n", "", Ls),
         forall(( member(Li, Ls), Li \== "", \+ sub_string(Li, 0, 1, _, "#"), \+ sub_string(Li, 0, 8, _, "notation") ),
                (   split_string(Li, "\t", "", [N0, L0, T0, P0]),
                    atom_string(N, N0), atom_string(L, L0), atom_string(T, T0),
                    split_string(P0, "|", " ", Ps0), exclude(==(""), Ps0, Ps1), sort(Ps1, Ps),
-                   assertz(memo_liste(r(N, L, T, Ps))) ))
+                   assertz(memo_liste(r(N, L, T, Ps))) )),
+        (   memo_liste(_) -> true
+        ;   format(user_error, "test_c24_parenthese_gabarit_spec : LISTE FIGEE VIDE (OEDIPAMAAS_C24_CANDIDATS) : ~w ; ce test ECHOUE~n", [P]), fail )
     ).
 liste_figee(N, L, T, Ps) :- liste_charge, memo_liste(r(N, L, T, Ps)).
 
-% l'index de la base (requetes_index.pl), lu une fois comme compilation/8
+% l'index d'AVANT C24 (OEDIPAMAAS_C24_INDEX_AVANT, jamais celui de la base), lu une fois comme compilation/8
+index_avant_chemin(F) :-
+    (   getenv('OEDIPAMAAS_C24_INDEX_AVANT', F0), F0 \== '' -> F = F0
+    ;   format(user_error, "test_c24_parenthese_gabarit_spec : EN ATTENTE DE L'INDEX D'AVANT C24 : OEDIPAMAAS_C24_INDEX_AVANT non definie (l'index courant de la base n'est pas un avant) ; ce test ECHOUE~n", []), fail
+    ).
 index_lignes(Cs) :-
     (   memo_index(Cs0) -> Cs = Cs0
-    ;   base_dir(B), atomic_list_concat([B, '/requetes_index.pl'], F),
-        (   exists_file(F) -> true ; format(user_error, "test_c24_parenthese_gabarit_spec : EN ATTENTE DE L'INDEX : ~w n'existe pas ; ce test ECHOUE~n", [F]), fail ),
+    ;   index_avant_chemin(F),
+        (   exists_file(F) -> true ; format(user_error, "test_c24_parenthese_gabarit_spec : EN ATTENTE DE L'INDEX D'AVANT C24 (OEDIPAMAAS_C24_INDEX_AVANT) : ~w n'existe pas ; ce test ECHOUE~n", [F]), fail ),
         setup_call_cleanup(open(F, read, S, [encoding(utf8)]), lire_index(S, Cs), close(S)),
         assertz(memo_index(Cs))
     ).
@@ -501,12 +512,15 @@ paren_mots_lues(N, L, Ts) :-
 % la liste figée est celle que la base redonne : lignes gabarit, individu et recit `compilee` de l'index dont la partie 1 porte un facultatif(C) à mots. Le calcul est fait ici
 % d'après les définitions de la spécification (partie 1 lue, mots_de_parenthese/3) et comparé au fichier : un fichier périmé ou une base changée le fait échouer.
 test(la_liste_figee_est_celle_de_la_base) :-
+    liste_charge, index_lignes(_),             % sans la liste ni l'index d'avant, les deux ensembles seraient vides et égaux
     findall(N-L-T, ( index_ligne(N, L, compilation(_, _, T, _, _, compilee, _, _)), memberchk(T, [gabarit, individu, recit]), paren_mots_lues(N, L, [_|_]) ), Ob0),
     sort(Ob0, Ob),
     findall(N-L-T, liste_figee(N, L, T, _), Fi0), sort(Fi0, Fi),
+    assertion(Fi \== []),
     assertion(Ob == Fi).
-% les parenthèses du fichier sont celles de la base
+% les parenthèses du fichier sont celles de la base (une liste absente ne passe pas à vide : liste_charge échoue)
 test(les_parentheses_de_la_liste_sont_celles_de_la_base) :-
+    liste_charge,
     forall(liste_figee(N, L, _, Ps), ( paren_mots_lues(N, L, Ps1), assertion(Ps1 == Ps) )).
 % les comptes de l'étude du lot 4 (§ 4) : gabarit 14 en et 17 fr, individu 22 et 30, recit 8 et 27 (la liste figée les redonne ; ce sont les seuls nombres écrits en dur)
 test(les_comptes_de_l_etude, [forall(member(T-L-K, [gabarit-en-14, gabarit-fr-17, individu-en-22, individu-fr-30, recit-en-8, recit-fr-27]))]) :-
@@ -558,6 +572,7 @@ test(aucune_ligne_individu_ou_recit_ne_change) :-
 %   (6) le nombre de lignes gabarit compilee qui deviennent partielle PAR la garde est celui de la liste figée (ni plus, ni moins) ;
 %   (7) les lignes individu et recit qui n'étaient pas dans la liste n'ont aucune raison de la garde en plus.
 test(index_complet_effets_de_c24) :-
+    liste_charge,                  % sans la liste, (4) et (6) passeraient à vide
     index_lignes(Cs0),
     chaine_detecteurs(Cs0, Cs),
     length(Cs0, K0), length(Cs, K1), assertion(K0 == K1),
@@ -609,17 +624,31 @@ test(liste_figee_gabarit_bout_en_bout) :-
                assertion(c_statut(C, partielle)), c_pnl(C, Ts), assertion(Ts == Ps),
                index_ligne(N, L, C0), c_requetes(C0, Rq0), c_requetes(C, Rq), assertion(Rq == Rq0) )).
 % négatif : un échantillon des lignes individu et recit de la liste (graine fixée, puis graine variable) : aucune raison de la garde, restent compilee, requêtes de l'index
+% d'avant. L'échantillon est tiré hors de la liste FERMÉE des lignes changées depuis par une règle écrite (exclue_de_l_echantillon/2) ; toute autre ligne changée est un échec.
+% témoin de cette liste : elle est exactement les deux lignes citées, et chacune est une ligne individu ou recit de la liste figée (il ne vérifie pas que la ligne change encore)
+test(les_lignes_exclues_sont_des_lignes_de_la_liste) :-
+    liste_charge,
+    findall(N-L, exclue_de_l_echantillon(N, L), Ex0), sort(Ex0, Ex),
+    assertion(Ex == ['11H(WILLIBRORD)'-en, '11H(WILLIBRORD)'-fr]),
+    forall(member(N-L, Ex), assertion(( liste_figee(N, L, T, _), memberchk(T, [individu, recit]) ))).
 test(individu_recit_bout_en_bout_graine_fixee) :- graine_fixee(S), echantillon_individu_recit(S, 5).
 test(individu_recit_bout_en_bout_graine_variable) :- graine_variable(S), echantillon_individu_recit(S, 5).
 % négatif : six lignes gabarit qui n'ont aucune parenthèse (ni liste figée) : pas de raison de la garde
 test(gabarit_sans_parenthese_bout_en_bout) :-
+    liste_charge,
     findall(N-L, ( index_ligne(N, L, compilation(_, _, gabarit, _, _, compilee, _, _)), \+ liste_figee(N, L, _, _), paren_mots_lues(N, L, []) ), Ls0),
     random_permutation_fixe(Ls0, Ls1), length(Ls, 6), append(Ls, _, Ls1),
     forall(member(N-L, Ls), ( requetes_iconclass:compiler_avec_voisins(N, L, C), assertion(c_pnl(C, [])) )).
 :- end_tests(c24_bout_en_bout).
 
+% LISTE FERMÉE (décision G2 bis de l'orchestrateur du 31/12) : lignes individu/recit de la liste dont la compilation a changé après C24 par la règle D2, R-C
+% (docs/CAMPAGNE_B_LOT1.md, § 1, « R-C (complément d'un nom de relation) » ; commit 2fb3cfbe) : la clé apportée en position de complément d'un nom de relation est retirée
+% de la liste des noms, ici 'FRISIA' de 11H(WILLIBRORD) : leurs requêtes diffèrent à bon droit de celles de l'index d'avant.
+exclue_de_l_echantillon('11H(WILLIBRORD)', en).
+exclue_de_l_echantillon('11H(WILLIBRORD)', fr).
+
 echantillon_individu_recit(Graine, K) :-
-    findall(N-L, ( liste_figee(N, L, T, _), memberchk(T, [individu, recit]) ), Ls0),
+    findall(N-L, ( liste_figee(N, L, T, _), memberchk(T, [individu, recit]), \+ exclue_de_l_echantillon(N, L) ), Ls0),
     avec_graine(Graine, random_permutation(Ls0, Ls1)), length(Ls, K), append(Ls, _, Ls1),
     forall(member(N-L, Ls),
            (   requetes_iconclass:compiler_avec_voisins(N, L, C),
