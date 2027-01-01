@@ -64,9 +64,49 @@
    "amorces_anglaises": 328,
    "amorces_wolf": 433,
    "cles_de_k": 530,
+   "mots_de_tete_hors_fermeture": 1034,
    "sens_ouverts_nominaux": 367,
    "synsets": 1359,
-   "synsets_de_k": 106
+   "synsets_de_k": 106,
+   "synsets_nominaux_sans_hyperonyme_des_chaines_de_wolf": [
+    100001740,
+    106461609,
+    108686821,
+    108687709,
+    108804319,
+    108887716,
+    108906952,
+    109202142,
+    109235713,
+    109269717,
+    109337833,
+    109351086,
+    109430259,
+    109438554,
+    109513569,
+    109524440,
+    109573145,
+    110273669,
+    110900524,
+    110945048,
+    110994906,
+    110995115,
+    110996285,
+    111049938,
+    111083064,
+    111113489,
+    111115029,
+    111131808,
+    111346568,
+    111348160,
+    111403220,
+    111403456,
+    111403600,
+    111403692,
+    111403828,
+    111404140,
+    111404280
+   ]
   }
  },
  "entrees": {
@@ -248,8 +288,8 @@
    "sha256": "3b7ff220a0109ef1ca896744812e066b6a28b2e9b5aefe7dd37745437fefa54c"
   },
   "wordnet/prolog/wn_hyp.pl": {
-   "octets": 31174,
-   "sha256": "75f54bb64011f8e2d7431a501b6f0581b8bf204578699a1f8ac4fa7d58ef667b"
+   "octets": 58448,
+   "sha256": "627a7b20203cca4f9dfd673c4fa07d72e52d30d7aa0cda53fcdfaadf0276527e"
   },
   "wordnet/prolog/wn_ins.pl": {
    "octets": 1066,
@@ -272,8 +312,8 @@
    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "wordnet/prolog/wn_s.pl": {
-   "octets": 101126,
-   "sha256": "abacaac7d3de0af2ad5a1b9479eb85aa34c686e407219fe69e7b320c62fbf701"
+   "octets": 135781,
+   "sha256": "c89a5578a4c099e2275be16bd29e7fa3791e1c8c6a0a9d35c60251e47d9f3644"
   },
   "wordnet/prolog/wn_sim.pl": {
    "octets": 260,
@@ -286,8 +326,8 @@
   "dbnary/fr_dbnary_ontolex.ttl.bz2": "c2ff296ec2445a00bbbf75cc74803f6a9946c45ed00f82964d9957d77bcc9ef6"
  },
  "licences": "voir LICENCES.md de chaque dossier",
- "octets_total": 1542379,
- "script": "extraire_donnees_ci 1",
+ "octets_total": 1604308,
+ "script": "extraire_donnees_ci 3",
  "sources": {
   "WordNet-3.0/LICENSE": {
    "octets": 1625,

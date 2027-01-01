@@ -115,8 +115,8 @@ FAUTES = {
     # NOYAU 0.4 : la condition B3 (une lecture au moins) est lecture_possible/4, filtre des appuis sains (INC-2) ; les lectures
     # conjointes de 0.3 sont devenues INC-1 (un sens témoin par occurrence, mutant plus bas), INC-3 et INC-4
     "hypothèses sans lecture": (
-        "    appui_(K, M, LQ, Ai, pos, auteur, Ap), \\+ conteste(K, M, Ai, Ap), lecture_possible(K, M, Ai, Ap).",
-        "    appui_(K, M, LQ, Ai, pos, auteur, Ap), \\+ conteste(K, M, Ai, Ap)."),
+        "    appui_(K, M, LQ, Ai, pos, auteur, Ap), externe(Ai, E), \\+ conteste(K, M, E, Ap), lecture_possible(K, M, E, Ap).",
+        "    appui_(K, M, LQ, Ai, pos, auteur, Ap), externe(Ai, E), \\+ conteste(K, M, E, Ap)."),
     # en 0.4, un type que K déclare nœud est son propre nœud (K:concept/1 ; avant : un type entier)
     "type entier jamais nié": (
         "    (   K:concept(T) -> Ns = [T], NK = noeud",
@@ -190,8 +190,8 @@ FAUTES_VERIFICATEUR = {
         "    qualifie(G, E, pos, represente, auteur).\nappui_cite(c(_, G, _, _, _), S, nom(X, _)",
         "    qualifie(G, E, pos, represente, _).\nappui_cite(c(_, G, _, _, _), S, nom(X, _)"),
     "hypothèses non rapprochées": (
-        "    append(Hr1, Hr2, Hr0), sort(Hr0, Hr),\n    Hs == Hr.",
-        "    append(Hr1, Hr2, Hr0), sort(Hr0, Hr), Hr = Hr."),
+        "    append([Hr1, Hr2, Hr3, Hr4], Hr0), sort(Hr0, Hr),\n    Hs == Hr.",
+        "    append([Hr1, Hr2, Hr3, Hr4], Hr0), sort(Hr0, Hr), Hr = Hr."),
     "chemin d'un autre atome accepté": (
         "    forall(member(j(C, A, _), Js), ( position(F, C, A0), A0 == A )).",
         "    true."),
@@ -224,7 +224,7 @@ FAUTES_VERIFICATEUR = {
 # (test_inclusion.pl, attendus écrits à la main ; test_inclusion_generatif.pl, confrontation à des modèles) voient
 FAUTES_COMPARATEUR = {
     "budget épuisé pris pour indéterminé": (
-        "          ;   ressource(E) -> throw(E)                  % un budget ou une limite de temps : jamais un verdict\n",
+        "              ;   ressource(E) -> throw(E)              % un budget ou une limite de temps : jamais un verdict\n",
         ""),
     "cas non contrôlé (Q1 insatisfaisable)": (
         "    ;   St1 \\== etablie -> R = indetermine(cas_non_etabli(As))\n",

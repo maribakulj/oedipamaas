@@ -89,7 +89,9 @@ politique_des_versions(Entrees) :-
 controler_entree(E) :-
     (   nonvar(E), E = version_attestee(Sig, L, Q), string(Sig), atom(L), nonvar(Q), Q = qualification(Id, Date, Ref),
         maplist(renseigne, [L, Id, Date, Ref])
-    ->  ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) )
+    ->  % la garde de codage:controler_entree/1 (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2) : aucune famille à branche
+        ( sub_string(Sig, _, _, _, "relationnelle(") -> domain_error(famille_sans_branche, E) ; true ),
+        ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) )
     ;   nonvar(E), E = version_exclue(N, L, Source), atom(N), atom(L), maplist(renseigne, [N, L, Source])
     ->  true
     ;   domain_error(entree_de_la_politique_des_versions, E)
