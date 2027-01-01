@@ -82,7 +82,9 @@ for couple in "aat/explicit.zip:SHA_AAT_EXPLICIT:$DONNEES/ressources/aat/explici
   "dbnary/fr_dbnary_lime.ttl.bz2:SHA_DBNARY_FR_LIME:$DONNEES/ressources/dbnary/fr_dbnary_lime.ttl.bz2"; do
   nom="${couple%%:*}"; reste="${couple#*:}"; var="${reste%%:*}"; fichier="${reste#*:}"
   valeur="${!var:-}"
-  if [ -z "$valeur" ]; then MANQUES+=("$var non déclarée (outils/ci/empreintes_ressources.conf) pour $nom : échec explicite, pas de repli")
+  if [ -z "$valeur" ]; then
+    if [ -f "$fichier" ]; then trouvee=" ; empreinte du fichier présent : $(sha256sum "$fichier" | cut -d' ' -f1), à déclarer avec sa provenance"; else trouvee=""; fi
+    MANQUES+=("$var non déclarée (outils/ci/empreintes_ressources.conf) pour $nom : échec explicite, pas de repli$trouvee")
   elif [ -f "$fichier" ] && [ "$(sha256sum "$fichier" | cut -d' ' -f1)" != "$valeur" ]; then MANQUES+=("$fichier : empreinte SHA-256 différente de $var")
   fi
 done
