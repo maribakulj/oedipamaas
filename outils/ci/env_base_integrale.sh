@@ -19,7 +19,7 @@ export OEDIPAMAAS_HERITAGE_AVANT_STANZA="$_d/tri_3112/idx/base_sansEH/requetes_i
 # D0-b A1 et D-r R3 (test_d0b_genres, test_d_r_recit) : la base des références 1.4 (19/12)
 export OEDIPAMAAS_BASE_REF_1912="$_d/base_ref_d0b"
 # Désignation relationnelle (test_designation_relationnelle_spec) : la base contrôlée elle-même ; sans cette variable, ses groupes
-# dr_lecteur*, dr_compilation* et dr_commande* sont sautés
-if [ -n "${OEDIPAMAAS_BASE:-}" ]; then export OEDIPAMAAS_BASE_DR="$OEDIPAMAAS_BASE"
+# dr_lecteur*, dr_compilation* et dr_commande* sont sautés ; de même, OEDIPAMAAS_BASE_CHEMIN pour test_politique_temoin_independant
+if [ -n "${OEDIPAMAAS_BASE:-}" ]; then export OEDIPAMAAS_BASE_DR="$OEDIPAMAAS_BASE" OEDIPAMAAS_BASE_CHEMIN="$OEDIPAMAAS_BASE"
 else echo "env_base_integrale.sh : OEDIPAMAAS_BASE n'est pas posée ; OEDIPAMAAS_BASE_DR ne l'est donc pas (groupes de la désignation sautés)" >&2; fi
 unset _d
