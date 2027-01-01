@@ -20,7 +20,8 @@
                  libellé du gabarit son genre ; en français, les mots de WOLF des sens anglais du nom
       individu, recit   les noms (definitions.pl) ; les aspects (« ~ » et gabarits) en conjonction
       genre      genre(T), une alternative par mot de genre (les seuls mots de genre/1 et genre_mode/1, et les composés dont la
-                 tête est dans genre/1) ; le sujet du genre est perdu ; sans mot de genre, non_prise_en_charge (genre_sans_mot_de_genre)
+                 tête est dans genre/1 ; en anglais, coupés aussi au trait d'union) ; le sujet du genre est perdu ; sans mot de genre,
+                 non_prise_en_charge (genre_sans_mot_de_genre)
       attribut, concept, rubrique, « (...) », « (+…) »   non pris en charge à ce jalon (C8, C9)
 
     Les corrections conservatrices C1 à C9 (chantier A ; fidelite.pl et docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md) ne font
@@ -109,9 +110,10 @@
     aucune chaîne conjonctive (coordination_non_analysee). Les conjoints d'une région de fréquence ou de facultatif ne sont
     jamais exigés : leur segment est juxtaposé à la coordination, et la ligne est partielle (coordination_sous_frequence). Un
     genre dont la définition a des unités hors de la partie propre (aspects, héritage, parenthèses) est entièrement hors
-    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide. Pour un genre, le filtre des mots de genre vaut dans
-    chaque terme : un terme sans mot de genre rend sa conjonction indicible (sans juxtaposition : non_prise_en_charge,
-    genre_sans_mot_de_genre ; dans une juxtaposition, cette conjonction disparaît), jamais un terme exigé abandonné seul.
+    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide. Pour un genre, une alternative d'un terme exigé n'est
+    dicible que si tous ses mots sont de genre : un terme sans alternative dicible rend sa conjonction indicible (sans
+    juxtaposition : non_prise_en_charge, genre_sans_mot_de_genre ; dans une juxtaposition, cette conjonction disparaît), jamais un
+    terme exigé abandonné seul.
 */
 :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
                                 corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
@@ -686,7 +688,7 @@ renommer_terme(Rn, T, T1) :- compound(T), !, T =.. [F|As], maplist(renommer_term
 renommer_terme(_, T, T).
 
 % le genre : la suffisante d'union est la disjonction des mots de genre (G1) ; les termes d'une coordination sont exigés, comme
-% les groupes de la définition (chaque alternative d'un terme avec tous ses mots de genre). Un genre dont la définition a des
+% les groupes de la définition (les seules alternatives dont tous les mots sont de genre). Un genre dont la définition a des
 % unités hors des termes (aspects, parenthèses, héritage) est entièrement hors domaine (A11). Marqueur : [] (rien à changer),
 % [coordination(appliquer(Suffisante, Raisons))], ou sans_mot_de_genre (G5 : G2)
 coordination_de_genre(N, L, Ex, F, Marqueur) :-
@@ -701,7 +703,7 @@ coordination_de_genre(N, L, Ex, F, Marqueur) :-
 
 % suffisante_de_genre(+Conjonction, +Ligne, +Exigences, +SuffisanteUnion, -Suffisante, -Raisons) : Suffisante, inchangee |
 % renforcee(Formule) | sans_mot_de_genre (G5). On ne laisse jamais tomber un terme exigé en gardant les autres : un terme sans
-% mot de genre (ou sans lecture) rend sa conjonction indicible
+% alternative dicible (ou sans lecture) rend sa conjonction indicible
 suffisante_de_genre(aucune, _, _, _, inchangee, []).
 suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
     definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
@@ -710,7 +712,7 @@ suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
     ),
     length(Termes, Nt), length(Groupes, K),
     maplist(genres_du_groupe(L), Groupes, Fss),
-    (   ( K < Nt ; memberchk([], Fss) )                  % un groupe exigé sans mot de genre, ou un terme sans lecture
+    (   ( K < Nt ; memberchk([], Fss) )                  % un groupe exigé sans alternative dicible, ou un terme sans lecture
     ->  Suffisante = sans_mot_de_genre, Ra = []
     ;   Groupes \== Union
     ->  maplist(ou_ou_un, Fss, Ts),
@@ -718,8 +720,8 @@ suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
         Ra = []
     ;   Suffisante = inchangee, Ra = [coordination_incomplete]
     ).
-% A16 : la disjonction des conjonctions des coordinations juxtaposées, et des segments juxtaposés qui ont des mots de genre ;
-% G5 : une conjonction dont un terme n'a pas de mot de genre disparaît de la disjonction (la coordination est alors
+% A16 : la disjonction des conjonctions des coordinations juxtaposées, et des segments juxtaposés qui ont des mots de genre (la même
+% règle d'alternative dicible) ; G5 : une conjonction dont un terme n'a pas d'alternative dicible disparaît de la disjonction (la coordination est alors
 % incomplète) ; s'il ne reste rien, G2
 suffisante_de_genre(juxtaposition(Juxtaposees0, Hors), N-L, Ex, F, Suffisante, Ra) :-
     definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
@@ -739,7 +741,7 @@ suffisante_de_genre(juxtaposition(Juxtaposees0, Hors), N-L, Ex, F, Suffisante, R
     ).
 
 % termes_en_formules(+L, +Paires, +Termes, -Fss) : une coordination : la liste, terme par terme (liste de numéros de segments), des formules
-% de ses mots de genre ([] : le terme n'en a pas)
+% de ses alternatives dicibles ([] : le terme n'en a pas)
 termes_en_formules(L, Paires, Termes, Fss) :- maplist(formules_des_segments(L, Paires), Termes, Fss).
 formules_des_segments(L, Paires, Segments, Fs) :-
     findall(A, ( member(I, Segments), memberchk(I-A, Paires) ), Alts),
@@ -747,31 +749,36 @@ formules_des_segments(L, Paires, Segments, Fs) :-
 
 % disjonction_de_juxtaposition(+Coordinations, +Hors, -Alternatives, -Perdue) : pur. Coordinations : pour chaque coordination, les
 % formules de ses termes ; Hors : les formules des segments hors des coordinations. Alternatives : la conjonction des coordinations
-% dont tous les termes ont un mot de genre, puis Hors ; Perdue : true si une conjonction a disparu
+% dont tous les termes ont une alternative dicible, puis Hors ; Perdue : true si une conjonction a disparu
 disjonction_de_juxtaposition(Coordinations, Hors, Alternatives, Perdue) :-
     partition([Fss]>>memberchk([], Fss), Coordinations, Perdues, Gardees),
     maplist([Fss, C]>>( maplist(ou_ou_un, Fss, Ts), et_ou_un(Ts, C) ), Gardees, Conjonctions),
     append(Conjonctions, Hors, Alternatives),
     ( Perdues == [] -> Perdue = false ; Perdue = true ).
 
-% les alternatives d'un groupe : chacune, la conjonction de ses mots de genre (celles qui n'en ont pas ne se disent pas)
+% les alternatives d'un groupe : chacune, la conjonction de ses mots de genre. Une alternative n'est dicible que si TOUS ses mots sont de
+% genre (G5 : sinon la conjonction des seuls mots de genre n'impliquerait plus l'ancienne) ; les noms propres ne sont pas des mots
 genres_du_groupe(L, un_de(As), Fs) :-
-    findall(F, ( member(A, As), findall(G, ( member(U, A), atome_de_genre(L, U, G) ), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),
+    findall(F, ( member(A, As), \+ mot_hors_genre(L, A), findall(G, ( member(U, A), atome_de_genre(L, U, G) ), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),
     sort(Fs0, Fs).
+mot_hors_genre(L, A) :- member(U, A), U = mot(_), \+ atome_de_genre(L, U, _), !.
 
 % atome_de_genre(+Langue, +Unite, -Atome) : G1. L'atome genre(W) que l'unité d'une définition donne à la suffisante : genre(W) ;
-% mot(W), W dans genre/1 ou genre_mode/1 ; mot(W), W de plusieurs mots (séparés par des blancs) dont la tête est dans genre/1 (un composé
-% endocentrique est une sorte de sa tête : dernier mot en anglais, premier en français). Toute autre unité (mot, nom) n'en donne pas
+% mot(W), W dans genre/1 ou genre_mode/1 ; mot(W), W composé de plusieurs mots dont la tête est dans genre/1 (un composé endocentrique est
+% une sorte de sa tête : dernier mot en anglais, coupé aux blancs et au trait d'union, « self-portrait » ; premier en français, coupé aux
+% blancs seuls, la tête d'un mot à trait d'union n'y étant pas d'un côté fixe ; une tête de deux mots n'est pas reconnue : abstention).
+% Toute autre unité (mot, nom) n'en donne pas
 atome_de_genre(_, genre(W), genre(W)).
 atome_de_genre(L, mot(W), genre(W)) :- mot_de_genre(L, W).
 
 mot_de_genre(_, W) :- unite_de_genre(mot(W)), !.
 mot_de_genre(L, W) :-
-    atomic_list_concat(Mots, ' ', W), Mots = [_, _|_],
-    tete_du_compose(L, Mots, T), libelles_iconclass:genre(T), !.
+    tete_du_compose(L, W, T), libelles_iconclass:genre(T), !.
 
-tete_du_compose(en, Mots, T) :- !, last(Mots, T).
-tete_du_compose(fr, [T|_], T) :- !.
+% tete_du_compose(+Langue, +Mot, -Tete) : la tête d'un composé d'au moins deux mots (échoue pour un mot simple)
+tete_du_compose(en, W, T) :- !,
+    split_string(W, " -", "", Ps0), exclude(==(""), Ps0, Ps), Ps = [_, _|_], last(Ps, P), atom_string(T, P).
+tete_du_compose(fr, W, T) :- !, atomic_list_concat([T, _|_], ' ', W).
 tete_du_compose(L, _, _) :- domain_error(langue, L).
 
 % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
