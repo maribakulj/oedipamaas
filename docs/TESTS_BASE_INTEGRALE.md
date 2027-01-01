@@ -27,6 +27,21 @@ Avec une base, une donnée absente fait échouer un test qui la nomme. Seul l'h�
 
 INV-NEC (`test_inv_nec_base.pl`) ne demande que la base.
 
+**Base de référence en vigueur :** `/mnt/project-files/base_ref_0101/base` (commit `1e6b8181`, recette dans `RECETTE.md`) ; la
+copier avant usage, un chargement sur place y réécrit des fichiers. `LANG=C.UTF-8` est requis : sans lui, les accents sont mal lus
+(registre des défauts refusé, `registre_corrompu`).
+
+**DEG et genre** (un index « avant » et un index « après », construits de la même façon sur la même base) :
+
+| Variable | Donnée | Test |
+|---|---|---|
+| `OEDIPAMAAS_INDEX_AVANT_DEG`, `…_INDEX_APRES_DEG` | `requetes_index.pl` sans et avec DEG ; une seule des deux : échec | `test_fcr_degre` (`deg_index`) |
+| `OEDIPAMAAS_GENRE_INDEX_AVANT`, `…_GENRE_INDEX_APRES` | `requetes_index.pl` avant et après SPEC_GENRE | `test_genre_oeuvre` (`genre_index`) |
+| `OEDIPAMAAS_GENRE_OPTION` | `1` si ces deux index sont construits avec `--coordination-classes` (facultatif) | idem |
+
+Candidats, à confirmer (listés, non essayés) : `revues_0101/pr185_degre/pr185_degre.tar.xz` (`index/{main,deg,genre,ci}`) et
+`genre_oeuvre_3112/implementation/genre_implementation_0101.tar.xz` (`index_apres/`).
+
 **Lot 3 : acceptation figée d'un lot clos.** Neuf tests de `lot3_index_complet` lisent l'index d'après archivé
 (`comptes_*` (3), `differentiel_ensemble_notation_langue_role`, `differentiel_index_apres_contre_la_liste`,
 `invariants_sur_toutes_les_lignes`, `les_deux_lignes_du_paragraphe_3_…`, `aucune_compilee_avec_raison_du_lot`,
@@ -52,19 +67,36 @@ Avec `OEDIPAMAAS_EXIGER_DONNEES=1` (et `OEDIPAMAAS_BASE`, obligatoire ; `0` ou v
 `tests/plunit_sauts.pl` fait de chaque saut à lever, ou sans règle, un échec écrit aussitôt
 (`ERROR: PLUNIT-ECHEC-SAUT <fichier> <groupe> : condition … ; donnée manquante : …`), et `swipl` sort en échec. Restent
 hors contrôle, annoncés par `PLUNIT-SAUT-HORS-CONTROLE` : les graines variables facultatives, l'acceptation D0 à sortie
-figée (`OEDIPAMAAS_D0_ACCEPTATION=1`), les chaînes sur extraits (`*_chaine_ci`, jouées par `tests.yml`), l'index complet de
+figée (`OEDIPAMAAS_D0_ACCEPTATION=1`), la référence figée de `test_etiquettes` (`reference_applicable` : relevée sous le protocole
+1.9 et la base requetes `7212f150…` du commit `856d3a11`, révolus ; la garantie « sortie sans option identique à main » a été
+refaite hors test sur 40 notices, 4 307 codes, à la reprise de main avant la PR 195), les chaînes sur extraits (`*_chaine_ci`, jouées par `tests.yml`), l'index complet de
 l'héritage (facultatif, ci-dessous), les tests liés à la graine par défaut, le groupe synthétique réservé aux exécutions
 sans base et ceux qui demandent une capacité du système (`regr_s9`, lancement de `swipl`).
 
-**Données sans archive sous `/mnt/project-files/`** : leurs sauts restent des échecs nommés dans ce mode. Index :
-`OEDIPAMAAS_INDEX_AVANT`, `…_INDEX_APRES`, `…_INDEX_C14`, `…_INDEX_SANS_C14`, `…_INDEX_AVANT_LOT1`, `…_INDEX_APRES_LOT1`,
-`…_INDEX_AVANT_LOT2`, `…_INDEX_APRES_LOT2`, `…_INDEX_AVANT_F5A`, `…_INDEX_AVANT_FCR`/`_APRES_FCR`,
-`…_DEFINITIONS_AVANT_FCR`/`_APRES_FCR`, `…_LISTE_LOT3`, `…_CODE_ORIGINE`. Différentiels : `…_APPELS_VERIF`, `…_K_COMPILE`, `…_P2_BASE`, `…_P2_K`,
-`…_P2_ENTREE`. La base « avant » de R-P (`OEDIPAMAAS_BASE_AVANT`, `test_rp_v3_spec`). Les K de `test_rangs_spec` (`essai/k1`, `k2` de `modes_2612` : liens vers des dossiers non archivés) et les
-K verticaux de `test_k_verticale` et `test_commande_04`. `verdicts.tsv` du lot 2. Sur la branche `donnees/banc-graphes`
-seulement : `retenus_conditions.tsv` (`OEDIPAMAAS_RETENUS_LOT2`), les listes `LOT1_candidats_*.tsv`
-(`OEDIPAMAAS_LOT1_BORNES`, `triage_1512/`) et `etudes_2012/chantier_r/n_prototype/`. Enfin
-`libelles_lus.qlf`, qu'une base de référence ne porte pas (`test_analyse_corrigee_base`).
+**Données du banc et du vérificateur, archivées (originales)** sous `/mnt/project-files/tests_base_integrale/donnees_banc_0101/`
+(mode d'emploi dans `LISEZMOI.md`) : `OEDIPAMAAS_P2_BASE`, `…_P2_K`, `…_K_COMPILE`, `…_P2_ENTREE`, `…_APPELS_VERIF`
+(`verificateur_p2_101.tar.xz` ; sur le code actuel, prendre la base en vigueur pour `P2_BASE`) et `OEDIPAMAAS_DONNEES_RANGS`
+(`rangs_essai_131_141.tar.xz`, dossier `essai/` : les K de `test_rangs_spec` ; `modes_2612/cout_modes.tar.xz` n'en contient que des
+liens). Seul `OEDIPAMAAS_CODE_ORIGINE` se reconstruit : `git archive 6aabd9f4` (non essayé).
+
+**Autres données.**
+- FCR : paire v0.8.1. « Après » : `index_apres/stanza/` de l'archive
+  `/mnt/project-files/fidelite_complements_3012/implementation_v81/fcr_implementation_v81.tar.xz`
+  (`OEDIPAMAAS_INDEX_APRES_FCR`, `…_DEFINITIONS_APRES_FCR`) ; « avant » : `/mnt/project-files/base_ref_3112t/base`
+  (`…_INDEX_AVANT_FCR`, `…_DEFINITIONS_AVANT_FCR`).
+- `OEDIPAMAAS_BASE_AVANT` sert à deux tests, avec deux sens. `test_coord_classes_spec` : la base courante (son défaut).
+  `test_rp_v3_spec` : la base d'avant R-P, dont le dossier d'origine (`lot_rp/bases/avant`) est introuvable ; substitut possible,
+  à confirmer : `base_ref_2412b` ou `base_ref_2512`. Ne pas la poser pour les deux à la fois.
+- Sur la branche `donnees/banc-graphes` (présence vérifiée) : `OEDIPAMAAS_LISTE_LOT3`
+  (`lot3_mesures/prepositions_lieu/lignes_compilee_lieu_instrument.tsv`), `OEDIPAMAAS_RETENUS_LOT2` (`retenus_conditions.tsv`),
+  `OEDIPAMAAS_LOT1_BORNES` (`triage_1512/`, dont `LOT1_candidats_L11.tsv`) ; et `etudes_2012/chantier_r/n_prototype/`.
+
+**Données perdues** (chantier A, PR 38 à 58) : `OEDIPAMAAS_INDEX_AVANT`, `…_INDEX_APRES` (celui du chantier A ; l'héritage reconstruit le sien, ci-dessous), `…_INDEX_AVANT_LOT1`,
+`…_INDEX_APRES_LOT1`, `…_INDEX_AVANT_LOT2`, `…_INDEX_APRES_LOT2`, `…_INDEX_AVANT_F5A`, `…_INDEX_SANS_C14`, `verdicts.tsv` du lot 2.
+Les K verticaux NOYAU 0.4 (`test_k_verticale`, `test_commande_04`) sont perdus aussi : l'AAT `explicit.zip` d'origine (sha
+`8330c9f3…`) n'est plus servi, pas de reconstruction à l'identique. `OEDIPAMAAS_INDEX_C14` reste sans archive. Les tests
+correspondants restent sautés et visibles (des échecs nommés en mode « données exigées ») : ils ne sont jamais comptés réussis.
+Enfin `libelles_lus.qlf`, qu'une base de référence ne porte pas (`test_analyse_corrigee_base`), n'est pas archivé.
 
 Deux données ont un chemin fixe, sans variable ; elles se restaurent à la main :
 
@@ -111,7 +143,7 @@ base intégrale est d'un code antérieur. Pour le contrôle avant fusion, ajoute
 jouer les fichiers de `outils/ci/tests_sautes.tsv` au lieu des sept ci-dessous.
 
 ```bash
-export OEDIPAMAAS_BASE=$BI ; . outils/ci/env_base_integrale.sh
+export LANG=C.UTF-8 OEDIPAMAAS_BASE=$BI ; . outils/ci/env_base_integrale.sh
 cd tests/plunit
 for f in designation_relationnelle_spec c24_parenthese_gabarit_spec lot3_detecteurs_spec heritage_noms d0b_genres d_r_recit inv_nec_base; do
   swipl -g "use_module('../plunit_sauts.pl')" -g installer_plunit_sauts -g run_tests -t halt test_$f.pl || echo "ECHEC $f"
