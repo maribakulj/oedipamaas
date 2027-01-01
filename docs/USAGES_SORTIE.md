@@ -344,8 +344,11 @@ modifie aucun autre champ. Règles, dans l'ordre :
 
 Seule la classe `etabli` compte pour J1, J2 et V1. Un `conditionnel_qualifie` n'est jamais `exploitable` ni `certifie`.
 
-**Fidélité des versions.** `categories:fidelite_des_versions(+Notation, +Langue, -Etat)` (`etablie`, `non_etablie(Raison)`,
-`non_evaluee`) vaut `non_evaluee` par défaut : aucun fait à ce jour, donc aucun code `etabli` ni `conditionnel_qualifie`.
+**Fidélité des versions.** Une seule source : la règle du statut (`codage:versions_bloquantes/3`, `docs/VERSIONS_LIBELLE.md`).
+Elle n'est lue que pour un code dont la famille est justifiée (sinon la famille manque d'abord). Si une version bloque, la raison est
+« fidélité des versions linguistiques non établie (VER-26) : version_non_etablie(de), … ». Un code `certifie` dont les versions
+bloquent serait une incohérence : une erreur, jamais une catégorie. Aucune famille n'est justifiée à ce jour : aucun code `etabli` ni
+`conditionnel_qualifie`.
 
 **Natures d'hypothèse d'une preuve** : `inventaire_mot_egal`, `designation`, `lien_non_atteste_mot_partage` (strate distincte, jamais
 dite attestée) ; tout le reste est non admis et exclut la preuve de la règle 2.
@@ -357,8 +360,8 @@ sur d'autres versions que les courantes ne s'applique pas. Une entrée non confo
 ## 4. Le protocole 1.2
 
 **Version 1.10 (l'identité des entités et les trois catégories, 31/12).** La commande écrit `"protocole": "1.10"` : la 1.9 et
-`versions.politique.familles[].regime_identite`, `versions.politique.strates`, `preuves[].identites`, `codes[].categorie` (§ 3 ter) et
-`codes_par_categorie` au manifeste (détail : `docs/INTEGRATION_NOYAU.md`, « Protocole 1.10 »). La règle des usages ne change pas.
+`versions.politique.familles[].regime_identite`, `versions.politique.strates`, `versions.politique.versions_attestees`,
+`preuves[].identites`, `codes[].categorie` (§ 3 ter), `codes[].versions_libelle` et `codes_par_categorie` au manifeste (détail : `docs/INTEGRATION_NOYAU.md`, « Protocole 1.10 »). La règle des usages ne change pas.
 La fusion accepte des passes 1.8 à 1.10 (le même protocole pour les deux). L'entrée accepte `protocole` de « 1.0 » à « 1.10 ».
 
 **Version 1.9 (la politique d'approbation et le témoin, 26/12).** La commande écrit `"protocole": "1.9"` : la 1.8 et `versions.politique`,

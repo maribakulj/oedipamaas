@@ -858,23 +858,33 @@ commande écrit `"protocole": "1.10"` sur toutes les lignes et dans le manifeste
   `codage:familles_de_la_politique/1`, jamais ignorées.
 - **Les paires libres** (`oedipamaas/socle/identite_famille.pl`) : deux variables de référent d'une même sélection de la suffisante que
   ni des `meme/2` n'identifient ni un `distincts/2` (à `meme` près) ne sépare ; libre dans la suffisante si elle l'est dans au moins une
-  sélection. Coargumentale : un même événement a les deux variables pour rôles dans une sélection où la paire est libre. Les variables
-  d'événement n'ont pas de paire. Au-delà d'une borne de sélections, `resource_error`, jamais un résultat partiel.
+  sélection. Coargumentale : dans une sélection où la paire X, Y est libre, un même événement a pour rôles X' identique à X et Y'
+  identique à Y (à `meme` près). Les variables d'événement n'ont pas de paire. Au-delà d'une borne de sélections, `resource_error`, jamais un résultat partiel.
 - **Le statut `etabli`** demande en plus qu'au moins une preuve du code soit dans le régime de l'approbation : sous
   `classes_distinctes`, pour chaque paire libre liée par la preuve et présente dans la sélection prouvée, les deux représentants
-  diffèrent ; `sans_objet` et `coreference_comprise` admettent toute preuve. Sinon le statut est `etablissable`, la raison
+  diffèrent (une paire libre dans la suffisante compte même si la sélection prouvée l'identifie par `meme` : la preuve est alors hors
+  régime) ; `sans_objet` et `coreference_comprise` admettent toute preuve. Ce régime et le plafond des versions du libellé
+  (`docs/VERSIONS_LIBELLE.md`) sont deux conditions indépendantes de `etabli` : leurs causes se cumulent dans la raison. Sinon le statut est `etablissable`, la raison
   d'exploitabilité « etablissable : l'approbation de la famille ne couvre pas la coréférence de deux entités de la requête » (suivie
   de « ; suffisante renforcée (R) » avec la note). Les preuves ne sont ni retirées ni changées.
 - `versions.politique.strates` : la liste (vide à ce jour) des strates qualifiées, `{id, langue, signature, natures, niveau, mesure,
   versions: {k, base, regles}}`, triée par `id` ; l'empreinte de la politique les couvre (sans strate, l'empreinte et l'identifiant
   restent ceux de la 1.9 ; avec, l'identifiant commence par `politique-`).
+- `versions.politique.versions_attestees` : les entrées de la politique des versions (`docs/VERSIONS_LIBELLE.md`), attestations
+  `{signature, langue, qualification: {id, date, reference}}` et exclusions `{notation, langue, source}`, toutes en chaînes, dans
+  l'ordre standard des termes. L'empreinte de la politique les couvre (liste vide : l'identifiant et l'empreinte ne changent pas ; sinon
+  l'identifiant commence par `politique-`).
+- par code, `versions_libelle` : `null` si la famille du code n'est pas justifiée ; sinon, par langue de l'édition, dans l'ordre des
+  langues, `{langue, etat, raison}`, `etat` parmi `absente`, `contredite`, `non_formalisee`, `formalisee` ; `raison` (la source de la
+  contradiction, ou la raison de non-formalisation) est nulle pour les deux autres états.
 - par preuve, `identites` : la liste (souvent vide) des paires libres liées par cette preuve, `{variables: ["x","y"], nature:
   "simple"|"coargumentale", classes: "meme"|"differentes"}`, triée. C'est un constat sur la preuve : `differentes` dit deux classes
   du graphe, **pas** que deux individus sont établis distincts (monde ouvert).
 - par code, `categorie: {classe, raison, strate}` (`docs/USAGES_SORTIE.md`, § 3 ter) ; au manifeste, `codes_par_categorie`, un compte
   par classe (les quatre clés toujours présentes).
 
-Le validateur contrôle en 1.10 les listes fermées, l'identité de la politique (familles et strates), et : `categorie.classe == "etabli"`
+Le validateur contrôle en 1.10 les listes fermées, l'identité de la politique (familles, strates et versions attestées),
+`versions_libelle` nul si et seulement si `qualification.famille_justifiee` est faux (une langue une fois, dans l'ordre), et : `categorie.classe == "etabli"`
 ⇒ `usage.classe == "certifie"` ; `"conditionnel_qualifie"` ⇒ statut `conditionnel` et `strate` non nulle présente dans
 `versions.politique.strates` ; `strate` nulle pour les autres classes ; `"hors_categorie"` ⇔ `usage.classe == "hors_usage"`. La 1.0 à la
 1.9 restent valides, chacune avec sa forme (les champs de la 1.10 y sont refusés). La fusion des deux passes accepte des passes 1.10

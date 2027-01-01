@@ -12,9 +12,10 @@
                                    condition manquante de la règle 2 (ou de la règle 1 pour un statut etabli) ;
       4. hors_categorie            usage hors_usage : aucune proposition n'est faite.
 
-    fidelite_des_versions(+Notation, +Langue, -Etat) : LE point d'entrée de la fidélité des versions (VER-26) : etablie |
-    non_etablie(Raison) | non_evaluee, d'après les faits fidelite_declaree(Notation, Langue, Etat) (aucun à ce jour : non_evaluee).
-    Un état d'une autre forme, ou deux faits, est une erreur.
+    fidelite_des_versions(+Notation, +Langue, -Etat) : la fidélité des versions linguistiques (VER-26) d'un code dont la famille est
+    justifiée : etablie | non_etablie(Bloquantes), lue dans codage:versions_bloquantes/3 (la règle même du statut ; une seule source,
+    docs/VERSIONS_LIBELLE.md). Sans famille justifiée, elle n'est pas calculée : l'état des faits est non_evaluee, et la raison est la
+    famille. Un code certifie dont la fidélité n'est pas établie est une incohérence : une erreur, jamais une catégorie.
 
     Les strates qualifiées : chaque clause de strates_qualifiees/1 est une liste d'entrées (comme codage:familles_justifiees/1)
     strate(Id, LQ, Sig, Natures, Niveau, Mesure, versions(K, Base, Regles)) ; aucune à ce jour. Une entrée d'une autre forme ou un Id
@@ -32,26 +33,29 @@
 :- use_module(signature_famille, [signature_valide/1]).
 
 :- dynamic strates_qualifiees/1.
-:- dynamic fidelite_declaree/3.
-:- multifile fidelite_declaree/3.
 
 % --- La fidélité des versions linguistiques (VER-26) --------------------------------------------------------------------------
 
+% codage:versions_bloquantes/3 lève une erreur si la famille du code n'est pas justifiée, ou si l'état du registre des défauts est inconnu.
+% codage n'est pas importé ici : la fusion des passes emploie ce module sans charger le moteur ; sans lui, une erreur d'existence.
 fidelite_des_versions(Notation, Langue, Etat) :-
     must_be(ground, Notation-Langue),
-    findall(E, fidelite_declaree(Notation, Langue, E), Es),
-    (   Es == [] -> Etat0 = non_evaluee
-    ;   Es = [Etat0] -> controler_etat(Etat0)
-    ;   domain_error(etat_unique_de_fidelite, Es)
-    ),
-    Etat = Etat0.
+    codage:versions_bloquantes(Notation, Langue, Bloquantes),
+    ( Bloquantes == [] -> Etat = etablie ; Etat = non_etablie(Bloquantes) ).
 
 controler_etat(E) :-
-    (   nonvar(E), ( E == etablie -> true ; E == non_evaluee -> true ; E = non_etablie(R), ground(R) ) -> true
+    (   nonvar(E), ( E == etablie -> true ; E == non_evaluee -> true ; E = non_etablie(Bs), bloquantes(Bs) ) -> true
     ;   domain_error(etat_de_fidelite, E)
     ).
+bloquantes(Bs) :- is_list(Bs), Bs \== [], ground(Bs), forall(member(B, Bs), ( B = L-_, atom(L) )).
 
-raison_fidelite("fidélité des versions linguistiques non évaluée (VER-26)").
+% la raison d'un code dont la famille est justifiée et dont la fidélité n'est pas établie ; non_evaluee n'y arrive pas (elle est calculée)
+raison_fidelite(non_etablie(Bs), R) :- !,
+    pairs_keys(Bs, Ls),
+    maplist([L, N]>>format(string(N), "version_non_etablie(~w)", [L]), Ls, Ns),
+    atomic_list_concat(Ns, ', ', A),
+    format(string(R), "fidélité des versions linguistiques non établie (VER-26) : ~w", [A]).
+raison_fidelite(Etat, _) :- domain_error(fidelite_evaluee_d_une_famille_justifiee, Etat).
 
 % --- Les strates qualifiées ----------------------------------------------------------------------------------------------------
 
@@ -133,8 +137,9 @@ nature_(Nat, _, _, _, _, _, non_admise(Nat)).
 %   versions (versions(K, Base, Regles) ou aucune). Categorie : _{classe, raison, strate} (strate : l'Id ou null).
 categorie_du_code(F, Categorie) :-
     controler_les_faits(F),
-    (   F.usage == "certifie", F.fidelite == etablie
-    ->  categorie(etabli, "règle 1 : code certifié et fidélité des versions linguistiques établie", null, Categorie)
+    (   F.usage == "certifie"
+    ->  ( F.fidelite == etablie -> true ; domain_error(fidelite_d_un_code_certifie, F.fidelite) ),
+        categorie(etabli, "règle 1 : code certifié et fidélité des versions linguistiques établie", null, Categorie)
     ;   F.usage == "hors_usage"
     ->  categorie(hors_categorie, "règle 4 : usage hors_usage, aucune proposition n'est faite", null, Categorie)
     ;   condition_manquante(F, Resultat),
@@ -170,13 +175,10 @@ controler_les_faits(F) :-
     ( F.versions == aucune -> true ; F.versions = versions(_, _, _) -> true ; domain_error(versions_des_strates, F.versions) ).
 
 % condition_manquante(+Faits, -Resultat) : manque(Raison), la première condition manquante (de la règle 1 pour un statut etabli, de la
-% règle 2 sinon) ; aucune(Strate) si toutes les conditions de la règle 2 sont remplies
+% règle 2 sinon) ; aucune(Strate) si toutes les conditions de la règle 2 sont remplies. Un code certifie n'arrive pas ici.
 condition_manquante(F, manque(R)) :-
     F.statut == etabli, !,
-    (   F.usage \== "certifie"
-    ->  format(string(R), "règle 1 : code établi non certifié (~s)", [F.exploitabilite])
-    ;   raison_fidelite(R)
-    ).
+    format(string(R), "règle 1 : code établi non certifié (~s)", [F.exploitabilite]).
 condition_manquante(F, manque(R)) :-
     manque_hors_strate(F, R), !.
 condition_manquante(F, Resultat) :- manque_de_strate(F, Resultat).
@@ -199,7 +201,7 @@ manque_hors_strate(F, R) :-
 manque_hors_strate(F, "règle 2 : K d'essai (usage tests)") :- F.k_essai == true, !.
 manque_hors_strate(F, "règle 2 : clôture postulée") :- F.cloture == true, !.
 manque_hors_strate(F, "règle 2 : K en mode attestees_seules (information incertaine masquée)") :- F.masque == true, !.
-manque_hors_strate(F, R) :- F.fidelite \== etablie, !, raison_fidelite(R).
+manque_hors_strate(F, R) :- F.fidelite \== etablie, !, raison_fidelite(F.fidelite, R).
 
 raison_hors_regime("règle 2 : l'approbation de la famille ne couvre pas la coréférence de deux entités de la requête").
 

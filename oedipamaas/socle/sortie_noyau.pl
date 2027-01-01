@@ -131,6 +131,7 @@
 :- use_module(identite_famille, [paires_libres/2, identites_de_preuve/3, preuve_dans_le_regime/3]).
 :- use_module(categories, [categorie_du_code/2, fidelite_des_versions/3, natures_de_la_preuve/4, strates_de_la_politique/1]).
 :- use_module(signature_famille, [signature/3]).
+:- use_module(versions_libelle, [politique_des_versions/1]).
 :- use_module(satisfaction, []).
 
 % la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
@@ -141,16 +142,22 @@ qualification_du_noyau(Q) :-
     ),
     format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot ; complet est décisionnel (suffisantes et vérification), complet_diagnostic dit la complétude des conditions nécessaires (protocole 1.3)", [F]).
 
-% politique_du_noyau(-Politique) (I-3 ; protocoles 1.9 et 1.10, versions.politique) : {identifiant, empreinte, familles, strates}. Les
+% politique_du_noyau(-Politique) (I-3 ; protocoles 1.9 et 1.10, versions.politique) : {identifiant, empreinte, familles, strates, versions_attestees}. Les
 % familles sont les entrées de codage.pl, triées, chacune avec son régime d'identité (1.10) ; les strates sont celles de categories.pl
-% (1.10). L'identifiant et les empreintes sont ceux de protocole:identite_de_politique/5 (write_canonical), que le validateur
+% (1.10). L'identifiant et les empreintes sont ceux de protocole:identite_de_politique/6 (write_canonical), que le validateur
 % recalcule. La langue et le régime en font partie : deux approbations de langues ou de régimes différents ont deux empreintes.
-politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs, strates: Ss}) :-
+politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs, strates: Ss, versions_attestees: Vs}) :-
     codage:familles_de_la_politique(Es),
     strates_de_la_politique(Strates),
-    identite_de_politique(Es, Strates, Id, H, Hs),
+    politique_des_versions(Entrees),
+    maplist(entree_de_version, Entrees, Normalisees0), sort(Normalisees0, Versions),
+    identite_de_politique(Es, Strates, Versions, Id, H, Hs),
     maplist(famille_de_la_politique, Es, Hs, Fs),
-    maplist(strate_de_la_politique_json, Strates, Ss).
+    maplist(strate_de_la_politique_json, Strates, Ss),
+    maplist(entree_de_version_json, Versions, Vs).
+entree_de_version_json(version_attestee(Sig, L, qualification(Id, D, R)),
+                       _{signature: Sig, langue: L, qualification: _{id: Id, date: D, reference: R}}).
+entree_de_version_json(version_exclue(N, L, S), _{notation: N, langue: L, source: S}).
 famille_de_la_politique(famille_justifiee(Sig, LQ), H, J) :- famille_json(Sig, LQ, H, "sans_objet", J).
 famille_de_la_politique(famille_justifiee(Sig, LQ, Regime), H, J) :- atom_string(Regime, R), famille_json(Sig, LQ, H, R, J).
 famille_json(Sig, LQ, H, Regime, _{signature: Sig, langue: L, empreinte: H, regime_identite: Regime}) :-
@@ -310,7 +317,7 @@ avec_categorie(categories(Strates, Versions), Langue, DocComplet, K, Kversion, U
     ),
     maplist(preuve_de_categorie(Regime, Qs), Ps, PJs, Preuves),
     (   Strates \== [], Ps \== [] -> signature(Type, Qs, Signature) ; Signature = aucune ),
-    fidelite_des_versions(N, Langue, Fidelite),
+    versions_du_code(FJ, N, Langue, Fidelite, VersionsDuLibelle),
     cloture_postulee_du_code(K, Ps, Cloture),
     k_masque_l_incertain(K, Kversion, Masque),
     get_dict(compilation, J0, Comp), get_dict(statut, Comp, CompS), atom_string(CompSt, CompS), get_dict(raisons, Comp, CompRs),
@@ -324,7 +331,23 @@ avec_categorie(categories(Strates, Versions), Langue, DocComplet, K, Kversion, U
                             famille_justifiee: FJ, k_essai: KEssai, cloture: Cloture, masque: Masque, fidelite: Fidelite,
                             preuves: Preuves, langue: Langue, signature: Signature, strates: Strates, versions: Versions},
                       Categorie),
-    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(categorie, Categorie).
+    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(categorie, Categorie).put(versions_libelle, VersionsDuLibelle).
+
+% versions_du_code(+FamilleJustifiee, +Notation, +Langue, -Fidelite, -Json) (1.10, VER-26) : sans famille justifiée, la fidélité n'est pas
+% calculée (non_evaluee) et le champ est null ; sinon la fidélité est celle du statut, et le champ dit l'état de chaque version
+versions_du_code(false, _, _, non_evaluee, null).
+versions_du_code(true, N, Langue, Fidelite, Js) :-
+    fidelite_des_versions(N, Langue, Fidelite),
+    codage:etats_des_versions_du_code(N, Etats),
+    maplist(etat_de_version_json, Etats, Js0),
+    map_list_to_pairs(get_dict(langue), Js0, Paires0), keysort(Paires0, Triees), pairs_values(Triees, Js).
+etat_de_version_json(version(L, Etat, _), _{langue: LS, etat: ES, raison: R}) :-
+    atom_string(L, LS),
+    etat_et_raison(Etat, ES, R).
+etat_et_raison(absente, "absente", null).
+etat_et_raison(formalisee, "formalisee", null).
+etat_et_raison(contredite(S), "contredite", R) :- terme_texte(S, R).
+etat_et_raison(non_formalisee(S), "non_formalisee", R) :- terme_texte(S, R).
 
 % ce que la décision lit d'une preuve : acceptée par le vérificateur, ses natures d'hypothèse (B.2), et si elle est dans le régime
 % d'identité de l'approbation (false sans approbation)

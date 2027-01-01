@@ -6,8 +6,8 @@
     des atomes d'une même sélection S, sont « identiques » si les meme/2 de S les relient (fermeture réflexive, symétrique, transitive),
     « distinctes » si S a distincts(X', Y') ou distincts(Y', X') avec X' identique à X et Y' identique à Y, « libres » sinon. Une paire est
     libre dans la requête si elle l'est dans au moins une sélection. Les variables d'événement (premier argument de evenement/2 et role/3)
-    n'ont pas de paire. Une paire libre est « coargumentale » si, dans une sélection où elle est libre, un même événement a X et Y pour
-    rôles (role(E,_,X), role(E,_,Y)), sinon « simple ».
+    n'ont pas de paire. Une paire libre est « coargumentale » si, dans une sélection où elle est libre, un même événement a pour rôles
+    X' identique à X et Y' identique à Y (role(E,_,X'), role(E,_,Y') ; les événements n'ont pas de coréférence), sinon « simple ».
 
     paires_libres(+Formule, -Paires)            la liste triée des paire(X, Y, Nature), X @< Y, X et Y des variables v(_) de la formule ;
                                                 Formule doit être bien formée (requetes:bien_formee/2), sinon une erreur
@@ -117,7 +117,10 @@ paire_libre_du_profil(Evs, p(Vars, Meme, Dist, Roles), X, Y, Nature) :-
     member(X, Refs), member(Y, Refs), X @< Y,
     classe(Meme, X, Cx), classe(Meme, Y, Cy), Cx \== Cy,
     \+ ( member(A-B, Dist), classe(Meme, A, Ca), classe(Meme, B, Cb), ( Ca-Cb == Cx-Cy ; Ca-Cb == Cy-Cx ) ),
-    ( member(E-X1, Roles), X1 == X, member(E2-Y1, Roles), E2 == E, Y1 == Y -> Nature = coargumentale ; Nature = simple ).
+    (   member(E-X1, Roles), classe(Meme, X1, C1), C1 == Cx, member(E2-Y1, Roles), E2 == E, classe(Meme, Y1, C2), C2 == Cy
+    ->  Nature = coargumentale
+    ;   Nature = simple
+    ).
 
 % classe(+Meme, +V, -Representant) : le plus petit élément de la composante de V
 classe(Meme, V, C) :- composante(Meme, [V], [V], Vs), min_member(C, Vs).

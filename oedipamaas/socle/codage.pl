@@ -106,7 +106,8 @@
 */
 :- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1,
                     justifications_des_refutations/2, familles_de_la_politique/1, famille_justifiee/2,
-                    famille_de_requete_justifiee/3, famille_de_requete_justifiee/4, famille_couvre/4, versions_bloquantes/3 ]).
+                    famille_de_requete_justifiee/3, famille_de_requete_justifiee/4, famille_couvre/4, versions_bloquantes/3,
+                    etats_des_versions_du_code/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -120,7 +121,7 @@
 :- use_module(requetes, []).
 :- use_module(signature_famille, [signature/3, signature_valide/1]).
 :- use_module(identite_famille, [paires_libres_de_signature/2, preuve_dans_le_regime/3]).
-:- use_module(versions_libelle, [decision_des_versions/5, plafond_des_versions/3]).
+:- use_module(versions_libelle, [etats_des_versions/2, decision_des_versions/5, plafond_des_versions/3]).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -463,6 +464,12 @@ versions_bloquantes(N, LQ, Bloquantes) :-
     (   Decision = versions_non_etablies(Bloquantes) -> true
     ;   Decision = versions_etablies(_), Bloquantes = []
     ).
+
+% etats_des_versions_du_code(+Notation, -Etats) : l'état de chaque version du libellé (versions_libelle:etats_des_versions/2), tel que la
+% sortie le dit d'un code ; comme pour le statut, l'état du registre des défauts doit être connu (sinon « aucun défaut lu » le tiendrait lieu)
+etats_des_versions_du_code(N, Etats) :-
+    exiger_etat_du_registre,
+    etats_des_versions(N, Etats).
 
 % plafond_de_renforcement(+Raisons, +Statut0, -Statut) : une compilation « compilee » dont les raisons portent une note renforcee(_) donne au
 % plus etablissable, même si sa famille est justifiée. Seul etabli est plafonné (statut/10 ne le rend que pour St == compilee) ;

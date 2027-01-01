@@ -68,8 +68,8 @@ ainsi, non comme une préséance.
 
 ## 4. Avant toute activation
 
-1. L'identité et l'empreinte de la politique des versions dans la sortie (I-3), avec l'état des versions par code :
-   attend la prochaine version du protocole.
+1. L'identité et l'empreinte de la politique des versions dans la sortie (I-3), avec l'état des versions par code : fait en
+   protocole 1.10 (`versions.politique.versions_attestees`, `codes[].versions_libelle` ; `docs/INTEGRATION_NOYAU.md`).
 2. Une **population figée** par attestation : une notation ajoutée après la mesure ne doit pas en bénéficier.
 3. Une édition complète, contrôlée au manifeste : une langue manquante ferait croire une version seule.
 4. Les notations trouvées fautives entrent comme exclusions, avec leur source.
