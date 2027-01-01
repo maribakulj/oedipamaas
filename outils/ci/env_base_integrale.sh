@@ -23,17 +23,16 @@ export OEDIPAMAAS_K_PRODUCTION="$_d/k_production_p1/passe1"
 export OEDIPAMAAS_K="$_d/k_production_p1/passe1"
 # Registre des défauts de la ressource, version 1.1.0 (registre_ressources_110)
 export OEDIPAMAAS_REGISTRE="$_d/registre_ressources/registre.jsonl"
-# Témoin indépendant de la politique (test_politique_temoin_independant) : la base du chemin complet (base_ref_2612d, copie)
-export OEDIPAMAAS_BASE_CHEMIN="$_d/base_ref_2612d"
 # WordNet 3.0 Prolog et WOLF intégraux (désignation relationnelle) ; une valeur déjà posée est gardée
 : "${OEDIPAMAAS_WOLF:=$_d/wolf/wn-data-fra.tab}"
 : "${OEDIPAMAAS_WN_PROLOG:=$_d/wnprolog/prolog}"
 export OEDIPAMAAS_WOLF OEDIPAMAAS_WN_PROLOG
 # La base contrôlée elle-même, sous ses deux autres noms : OEDIPAMAAS_CI_BASE (groupes de commande de test_d0_titre,
 # test_d0b_dr_impl, test_e2_passe_narratif, comme la seconde passe de nuit.yml) et OEDIPAMAAS_BASE_DR (désignation
-# relationnelle : sans elle, ses groupes dr_lecteur*, dr_compilation* et dr_commande* sont sautés)
+# relationnelle : sans elle, ses groupes dr_lecteur*, dr_compilation* et dr_commande* sont sautés) ; de même
+# OEDIPAMAAS_BASE_CHEMIN (test_politique_temoin_independant), comme sur main
 if [ -n "${OEDIPAMAAS_BASE:-}" ]; then
-  export OEDIPAMAAS_CI_BASE="$OEDIPAMAAS_BASE" OEDIPAMAAS_BASE_DR="$OEDIPAMAAS_BASE"
+  export OEDIPAMAAS_CI_BASE="$OEDIPAMAAS_BASE" OEDIPAMAAS_BASE_DR="$OEDIPAMAAS_BASE" OEDIPAMAAS_BASE_CHEMIN="$OEDIPAMAAS_BASE"
 else
   echo "env_base_integrale.sh : OEDIPAMAAS_BASE n'est pas posée ; OEDIPAMAAS_CI_BASE et OEDIPAMAAS_BASE_DR ne le sont donc pas" >&2
 fi

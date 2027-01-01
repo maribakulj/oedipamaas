@@ -341,6 +341,26 @@ exacte(N, L, Formes) :-
 
 sous_arbre(N, M) :- iconclass:enfant(N, C, _), atom_concat(N, _, C), C \== N, ( M = C ; sous_arbre(C, M) ).
 
+% Divergence d'analyseur déclarée (D18 bis ; test_rp_impl.pl, attendu_stanza/3) : sur une base AVANT lue par Stanza, la liste
+% de main de 11H(MARTYRS OF MAROC) est MARTYRS DU MAROC, MARTYRS OF MAROC : elle ne porte pas la clé de X. L'analyseur est
+% celui que la base AVANT inscrit (libelles_lus.pl, analyseur_des_libelles/1), reconnu comme dans test_rp_impl.pl : absent,
+% répété ou inconnu : erreur, aucun repli. Le fichier est lu sans être chargé comme module.
+:- dynamic fait_analyseur_avant/1, analyseur_avant_lu/1.
+analyseur_avant(Nom) :-
+    (   analyseur_avant_lu(Nom0) -> true
+    ;   dossier(avant, B), directory_file_path(B, 'libelles_lus.pl', P),
+        retractall(fait_analyseur_avant(_)), lire_termes(P, noter_analyseur_avant),
+        (   findall(A, fait_analyseur_avant(A), [A1]) -> true ; existence_error(analyseur_des_libelles, P) ),
+        (   nom_d_analyseur(A1, Nom0) -> true ; domain_error(analyseur_des_libelles, A1) ),
+        assertz(analyseur_avant_lu(Nom0))
+    ),
+    Nom = Nom0.
+noter_analyseur_avant(T) :- ( T = analyseur_des_libelles(A) -> assertz(fait_analyseur_avant(A)) ; true ).
+nom_d_analyseur(A, udpipe1) :- A == udpipe1.
+nom_d_analyseur(A, stanza) :- nonvar(A), A = stanza(V, Ms), atom(V), is_list(Ms), Ms \== [].
+
+cle_de_x_absente_avant('MARTYRS OF MAROC') :- analyseur_avant(Analyseur), Analyseur == stanza.
+
 % ================================================================================================================================
 :- begin_tests(rp_v3_preconditions, [condition(deux_bases), setup(charger)]).
 test(mot_cle_present, [forall(prerequis(N, L, M))]) :- assertion(iconclass:mot_cle(N, L, M)).
@@ -349,7 +369,8 @@ test(tete_sans_mot_cle_propre, [forall(sans_mot_cle_propre(N, L, M))]) :- assert
 test(avant_porte_x, [forall(attendu(N, _, _))]) :-
     nom_de_code(N, Kn), nom_rp(Kn, Xs, _),
     (   memberchk(Kn, ['MARTYRS OF GORKUM', 'MARTYRS OF SEBASTE, FORTY', 'LADY OF VERGI']) -> true      % aucune cle de X avant
-    ;   liste_de_noms(avant, N, en, Ks), intersection(Ks, Xs, I), assertion(I \== []) ).
+    ;   liste_de_noms(avant, N, en, Ks), intersection(Ks, Xs, I),
+        (   cle_de_x_absente_avant(Kn) -> assertion(I == []) ; assertion(I \== []) ) ).
 test(avant_sans_forme_nouvelle) :-
     forall(member(K, ['SONS OF NOAH', 'FILS DE NOE', 'WIFE OF DION', 'FEMME DE DION', 'MARTYRS DU MAROC', 'NOAH\'S SONS']),
            assertion(\+ cle_lexique(avant, K))).
