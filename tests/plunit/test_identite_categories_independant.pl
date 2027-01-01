@@ -1,5 +1,5 @@
 /*  Tests indépendants, d'après la seule spécification « Identité des entités et trois catégories de codes (protocole 1.10) », v0.1 du
-    31/12 et ses amendements v0.2 (V1 à V9) du 1/1 (notée SPEC ; sections A, B et D), et docs/VERSIONS_LIBELLE.md pour la règle des
+    31/12 et ses amendements v0.2 (V1 à V9) et v0.3 (W1 à W4) du 1/1 (notée SPEC ; sections A, B et D), et docs/VERSIONS_LIBELLE.md pour la règle des
     versions. Du code testé, seuls l'interface (noms, arités, formes des termes et des champs) est reprise. Le texte de la raison
     cumulée suit ajouter_les_versions de sortie_noyau.pl (PR 176), à quoi V8 renvoie.
     Les cohérences du protocole (SPEC § C) et le bout en bout par la commande (cas D.9) sont dans
@@ -33,7 +33,10 @@
 :- use_module('../../oedipamaas/socle/signature_famille', []).
 :- use_module('../../oedipamaas/socle/identite_famille', []).
 :- use_module('../../oedipamaas/socle/categories', []).
+:- use_module('../../oedipamaas/socle/alias_refutes', []).
+:- use_module('../../oedipamaas/socle/verificateur', []).
 :- use_module(k_identite_essai, []).
+:- use_module(k_identite_alias, []).
 
 :- dynamic requetes_index:requete_compilee/8.
 :- dynamic iconclass:libelle/3.
@@ -416,6 +419,9 @@ regime(coreference_comprise).
 acceptee(Entrees) :- avec_politique([Entrees], codage:familles_de_la_politique(Es)), sort(Entrees, T), assertion(Es == T).
 refusee(Entrees) :- avec_politique([Entrees], leve_domain_error(codage:familles_de_la_politique(_))).
 
+entree_de(aucun, S, famille_justifiee(S, fr)) :- !.
+entree_de(R, S, famille_justifiee(S, fr, R)).
+
 :- begin_tests(a2_politique).
 
 test(sans_paire_arite_2, [forall(member(P, [s_sans, s_meme, s_coarg_distincts]))]) :-          % D.4, D.7
@@ -454,17 +460,20 @@ test(forme_inconnue_refusee, [forall(member(E, [famille_justifiee(_), famille_ju
 campagne_admission(Graine, N) :-
     set_random(seed(Graine)),
     findall(G, ( between(1, N, _), formule_bien_formee(F), admission(F, Graine, G) ), Gs),
-    forall(member(G, [vide, simple, coarg]), assertion(memberchk(G, Gs))).
+    length(Gs, NG), assertion(NG =:= N),                                 % un cas en échec serait perdu par findall
+    forall(member(G, [vide, simple, coarg, evenements]), assertion(memberchk(G, Gs))).
 admission(F, Graine, Genre) :-
     oracle_paires(F, PL), sig(F, S),
-    ( PL == [] -> Genre = vide ; memberchk(paire(_, _, coargumentale), PL) -> Genre = coarg ; Genre = simple ),
+    (   deux_evenements(F) -> Genre = evenements                                    % W3
+    ;   PL == [] -> Genre = vide ; memberchk(paire(_, _, coargumentale), PL) -> Genre = coarg ; Genre = simple ),
     forall(member(Forme, [aucun, classes_distinctes, coreference_comprise]),
            ( entree_de(Forme, S, E), attendu_admis(Genre, Forme, Att),
              avec_politique([[E]], catch(( codage:familles_de_la_politique(_) -> Obs = admise ; Obs = echec ),
                                          error(domain_error(_, _), _), Obs = refusee)),
              exiger(Obs == Att, admission(Forme, Genre), Graine, F-S-Obs) )).
-entree_de(aucun, S, famille_justifiee(S, fr)) :- !.
-entree_de(R, S, famille_justifiee(S, fr, R)).
+% W3 : une sélection porte deux variables d'événement (meme ne s'applique pas aux événements : requête mal formée)
+deux_evenements(F) :-
+    selection(F, S), findall(E, ( member(A, S), ( A = evenement(E, _) ; A = role(E, _, _) ) ), Es0), sort(Es0, [_, _|_]), !.
 attendu_admis(vide, aucun, admise) :- !.
 attendu_admis(simple, classes_distinctes, admise) :- !.
 attendu_admis(simple, coreference_comprise, admise) :- !.
@@ -474,6 +483,173 @@ test(generateur_admission_graine_fixee) :- campagne_admission(3112, 250).
 test(generateur_admission_graine_variable) :- graine_variable(G), campagne_admission(G, 250).
 
 :- end_tests(a2_politique).
+
+% =============================================================================================================================
+% W3 : deux événements dans une sélection : approuvable sous aucun régime
+% =============================================================================================================================
+
+% meme événement x agent des deux ; y en plus : arités 2 et 3
+q_ev(deux_evenements_une_variable,
+     et([evenement(v(e), tenir), role(v(e), agent, v(x)), evenement(v(f), tenir), role(v(f), agent, v(x))])).
+q_ev(deux_evenements_deux_variables,
+     et([type(v(y), lion), evenement(v(e), tenir), role(v(e), agent, v(x)), evenement(v(f), tenir), role(v(f), agent, v(y))])).
+q_ev(deux_evenements_par_les_seuls_roles, et([role(v(e), agent, v(x)), role(v(f), patient, v(x))])).
+q_ev(deux_evenements_sans_role, et([type(v(x), lion), evenement(v(e), tenir), evenement(v(f), tenir)])).
+q_ev(meme_sur_les_referents_ne_joint_pas_les_evenements,
+     et([evenement(v(e), tenir), role(v(e), agent, v(x)), evenement(v(f), tenir), role(v(f), agent, v(y)), meme(v(x), v(y))])).
+q_ev(deux_evenements_dans_une_branche,
+     et([type(v(x), lion), ou([genre(portrait), et([role(v(e), agent, v(x)), role(v(f), agent, v(x))])])])).
+
+q_un_ev(un_evenement, et([evenement(v(e), tenir), role(v(e), agent, v(x))])).
+q_un_ev(un_evenement_deux_roles_distincts,
+        et([evenement(v(e), tenir), role(v(e), agent, v(x)), role(v(e), patient, v(y)), distincts(v(x), v(y))])).
+q_un_ev(un_evenement_par_branche,
+        ou([et([evenement(v(e), tenir), role(v(e), agent, v(x))]), et([evenement(v(f), tenir), role(v(f), patient, v(x))])])).
+
+:- begin_tests(w3_evenements, [cleanup(vider_index)]).
+
+test(deux_evenements_jamais_approuvables,
+     [forall(( q_ev(Nom, F), member(Rg, [aucun, classes_distinctes, coreference_comprise]) ))]) :-
+    assertion(requetes:bien_formee(requete(t, F), [])), sig(F, S), entree_de(Rg, S, E),
+    catch(( avec_politique([[E]], codage:familles_de_la_politique(_)) -> R = admise ; R = echec ),
+          error(domain_error(_, _), _), R = refusee),
+    assertion(Nom-Rg-R == Nom-Rg-refusee).
+test(un_evenement_reste_approuvable, [forall(q_un_ev(_, F))]) :-
+    assertion(requetes:bien_formee(requete(t, F), [])), sig(F, S), acceptee([famille_justifiee(S, fr)]).
+test(un_evenement_avec_paire_libre_approuvable) :-                      % positif, arité 3
+    F = et([type(v(y), lion), evenement(v(e), tenir), role(v(e), agent, v(x))]), sig(F, S),
+    forall(regime(R), acceptee([famille_justifiee(S, fr, R)])).
+% meme/2 ne s'applique pas aux événements (contrainte_sur_evenement) : l'exception « identifiées par meme » de W3 est sans objet
+test(meme_sur_les_evenements_est_mal_forme) :-
+    F = et([evenement(v(e), tenir), evenement(v(f), tenir), meme(v(e), v(f))]),
+    requetes:bien_formee(requete(t, F), Es), assertion(Es \== []).
+test(statut_deux_evenements_sur_un_seul) :-                              % le cas de la revue : ni arité 2 ni arité 3
+    q_ev(deux_evenements_une_variable, F), sig(F, S),
+    G = [e(e1, homme, p_1)]-[evenement(v1, tenir, p_1), polarite(v1, pos), modalite(v1, affirme), portee(v1, represente),
+                             enonciateur(v1, auteur), role(v1, agent, e1)],
+    statut(F, G, [], St, _), assertion(St == etablissable),
+    leve_domain_error(statut(F, G, [famille_justifiee(S, fr)], _, _)).
+
+:- end_tests(w3_evenements).
+
+% =============================================================================================================================
+% W1 : sous « classes distinctes », une preuve hors du régime ne compense rien
+% =============================================================================================================================
+
+% noms(+Entite, +Passage, +Noms, -Faits)
+noms(E, P, Noms, Faits) :-
+    findall(Fs, ( nth1(I, Noms, Nom), atomic_list_concat([n, E, I], '_', A), nomme(E, Nom, P, A, Fs) ), L), append(L, Faits).
+% une entité d'essai : profil(Nom, Mot, Noms)
+profil(david_goliath, homme, ['David', 'Goliath']).          % deux noms liés par le seul alias réfuté
+profil(samuel_saul, homme, ['Samuel', 'Saul']).              % liés par un alias certain
+profil(lion_samuel_saul, lion, ['Samuel', 'Saul']).          % un lion qui porte ces noms : peut remplir x et y
+profil(samuel, homme, ['Samuel']).
+profil(lion, lion, []).
+profil(felin, felin, []).
+profil(ours, ours, []).                                      % inventaire clos par postulat
+profil(aigle, aigle, []).
+
+graphe_de_profils(Profils, Es-Extra) :-
+    findall(I-Pr, nth1(I, Profils, Pr), L),
+    maplist([I-Pr, e(E, W, P), Fs]>>( atom_concat(e, I, E), atom_concat(p_, I, P), profil(Pr, W, Noms), noms(E, P, Noms, Fs) ), L, Es, Fss),
+    append(Fss, F0),
+    findall(distinct(A, B), ( member(e(A, _, _), Es), member(e(B, _, _), Es), A @< B ), Ds),
+    append(F0, Ds, Extra).
+
+% le cas de la revue (C1), y remplacé par « un lion » pour que la preuve à deux entités existe seule
+q_noms(et([nom(v(x), ['DAVID', 'SAMUEL']), nom(v(x), ['GOLIATH', 'SAUL']), type(v(y), lion)])).
+q_cloture(ou([et([type(v(x), lion), type(v(y), felin)]), et([type(v(x), ours), type(v(y), ours)])])).
+
+% le code N de F sur ces entités, famille approuvée sous Regime, par le K à alias ; Retirer : oui | non
+code_w1(F, Profils, Regime, Retirer, J) :-
+    sig(F, S), graphe_de_profils(Profils, Es-X),
+    evaluer(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr, Regime)], k: k_identite_alias, retirer_hors_regime: Retirer}, J).
+
+% ce que W1 compare : statut, exploitabilité, certification (et la catégorie 1 qui la suit)
+observe(J, o(St, Ex, Certifie, Cat)) :-
+    St = J.satisfaction.statut, get_dict(exploitabilite, J, E), get_dict(exploitable, E, B), get_dict(raison, E, Ra), Ex = B-Ra,
+    ( J.usage.classe == "certifie" -> Certifie = oui ; Certifie = non ),
+    ( J.categorie.classe == "etabli" -> Cat = etabli ; Cat = autre ).
+couples_xy(J, L) :- findall(X-Y, ( member(P, J.satisfaction.preuves), X = P.referents.x, Y = P.referents.y ), L0), msort(L0, L).
+
+:- begin_tests(w1_preuves_hors_regime, [cleanup(vider_index)]).
+
+% montage : trois graphes, leurs preuves (le statut et la garde C_E existante, pas le code nouveau)
+test(montage) :-
+    q_noms(F),
+    code_w1(F, [david_goliath, lion], classes_distinctes, non, J1), couples_xy(J1, L1), assertion(L1 == ["e1"-"e2"]),
+    code_w1(F, [lion_samuel_saul], classes_distinctes, non, J2), couples_xy(J2, L2), assertion(L2 == ["e1"-"e1"]),
+    code_w1(F, [david_goliath, lion_samuel_saul], classes_distinctes, non, J3), couples_xy(J3, L3),
+    assertion(L3 == ["e1"-"e2", "e2"-"e2"]).
+test(la_preuve_du_regime_seule_depend_de_l_alias_refute) :-
+    q_noms(F), code_w1(F, [david_goliath, lion], classes_distinctes, non, J),
+    assertion(J.satisfaction.statut == "etabli"), assertion(J.exploitabilite.exploitable == false),
+    assertion(sub_string(J.exploitabilite.raison, 0, _, _, "alias réfuté : ")), assertion(J.usage.classe \== "certifie").
+test(la_preuve_hors_regime_seule_ne_donne_rien) :-
+    q_noms(F), code_w1(F, [lion_samuel_saul], classes_distinctes, non, J), assertion(J.satisfaction.statut == "etablissable").
+% le contre-exemple de la revue (C1)
+test(la_preuve_hors_regime_ne_rachete_pas_l_alias_refute) :-
+    q_noms(F), code_w1(F, [david_goliath, lion_samuel_saul], classes_distinctes, non, J),
+    assertion(J.satisfaction.statut == "etabli"),
+    assertion(J.exploitabilite.exploitable == false), assertion(J.usage.classe \== "certifie"),
+    assertion(J.categorie.classe \== "etabli"),
+    assertion(sub_string(J.exploitabilite.raison, 0, _, _, "alias réfuté : ")),
+    couples_xy(J, L), assertion(L == ["e1"-"e2", "e2"-"e2"]).             % elles restent montrées
+test(coreference_comprise_rien_ne_change) :-                             % positif : la preuve indépendante compte
+    q_noms(F), code_w1(F, [david_goliath, lion_samuel_saul], coreference_comprise, non, J),
+    assertion(J.exploitabilite.exploitable == true), assertion(J.usage.classe == "certifie").
+test(une_preuve_independante_du_regime_rachete) :-                       % limite : la garde ne doit pas tout bloquer
+    q_noms(F), code_w1(F, [david_goliath, samuel_saul, lion], classes_distinctes, non, J),
+    assertion(J.satisfaction.statut == "etabli"), assertion(J.exploitabilite.exploitable == true),
+    assertion(J.usage.classe == "certifie").
+% dans l'autre sens : une preuve hors régime qui emploie une clôture postulée ne doit rien retirer
+test(montage_cloture) :-
+    q_cloture(F), code_w1(F, [lion, felin, ours], classes_distinctes, non, J), couples_xy(J, L),
+    assertion(L == ["e1"-"e1", "e1"-"e2", "e3"-"e3"]), assertion(J.satisfaction.statut == "etabli"), assertion(J.qualification.postulats \== []).
+test(la_preuve_hors_regime_a_cloture_postulee_ne_bloque_pas) :-
+    q_cloture(F), code_w1(F, [lion, felin, ours], classes_distinctes, non, J), code_w1(F, [lion, felin], classes_distinctes, non, J0),
+    observe(J0, O0), assertion(O0 = o("etabli", true-_, oui, _)), observe(J, O), assertion(O == O0).
+test(la_preuve_du_regime_a_cloture_postulee_bloque) :-                   % négatif
+    q_cloture(F), code_w1(F, [ours, ours], classes_distinctes, non, J), assertion(J.exploitabilite.exploitable == false).
+
+% L'invariant : même statut et même exploitabilité avec et sans les preuves hors régime, dès qu'il en reste une dans le régime
+q_au_hasard(F) :-
+    random_member(T, [noms, noms, noms, types]),
+    (   T == noms
+    ->  random_member(X1, [['DAVID', 'SAMUEL'], ['SAMUEL'], ['DAVID']]), random_member(X2, [['GOLIATH', 'SAUL'], ['SAUL'], ['GOLIATH']]),
+        random_member(AY, [type(v(y), lion), type(v(y), felin), nom(v(y), ['SAMUEL'])]),
+        F = et([nom(v(x), X1), nom(v(x), X2), AY])
+    ;   random_member(A-B, [lion-felin, felin-felin, lion-lion]), random_member(C-D, [ours-ours, felin-felin, aigle-aigle]),
+        F = ou([et([type(v(x), A), type(v(y), B)]), et([type(v(x), C), type(v(y), D)])]) ).
+profils_au_hasard(et(_), Ps) :- !,
+    profils_parmi([david_goliath, david_goliath, lion_samuel_saul, lion_samuel_saul, samuel_saul, lion], Ps).
+profils_au_hasard(_, Ps) :- profils_parmi([lion, felin, felin, ours, ours, aigle], Ps).
+profils_parmi(Pool, Ps) :- random_between(1, 3, N), length(Ps, N), maplist({Pool}/[P]>>random_member(P, Pool), Ps).
+
+campagne_w1(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(G, ( between(1, N, _), cas_w1(Graine, G) ), Gs),
+    length(Gs, NG), assertion(NG =:= N),                                 % un cas en échec serait perdu par findall
+    aggregate_all(count, member(mele, Gs), NM), aggregate_all(count, member(mele_etabli, Gs), NE),
+    format(user_error, "~N% W1, graine ~w : ~d codes à preuves mêlées établis, ~d mêlés non établis, sur ~d~n", [Graine, NE, NM, N]),
+    assertion(NE > N // 20).                                             % la campagne n'est pas vide
+cas_w1(Graine, Genre) :-
+    q_au_hasard(F), profils_au_hasard(F, Profils),
+    sig(F, S), graphe_de_profils(Profils, Es-X), index_essai([e('N', F, compilee, [])]), graphe(Es, X, G, _),
+    avec_monde([], [], [], F, avec_politique([[famille_justifiee(S, fr, classes_distinctes)]], coder(k_identite_alias, G, Codes))),
+    (   memberchk(code('N', St, Ps, _), Codes), is_list(Ps),
+        include(oracle_dans_le_regime(classes_distinctes, F), Ps, Dedans), Dedans \== [], length(Ps, NP), length(Dedans, ND), ND < NP
+    ->  code_w1(F, Profils, classes_distinctes, non, J1), code_w1(F, Profils, classes_distinctes, oui, J0),
+        observe(J1, O1), observe(J0, O0),
+        (   St == etabli -> Genre = mele_etabli, exiger(O1 == O0, invariant_w1, Graine, F-Profils-avec(O1)-sans(O0))
+        ;   Genre = mele, O1 = o(S1, E1, _, _), O0 = o(S0, E0, _, _),
+            exiger(S1-E1 == S0-E0, invariant_w1, Graine, F-Profils-avec(O1)-sans(O0)) )
+    ;   Genre = sans_melange ).
+
+test(invariant_graine_fixee) :- campagne_w1(3112, 150).
+test(invariant_graine_variable) :- graine_variable(G), campagne_w1(G, 150).
+
+:- end_tests(w1_preuves_hors_regime).
 
 % =============================================================================================================================
 % Les graphes, l'index d'essai, le codage
@@ -506,7 +682,8 @@ index_essai(Entrees) :-
     codage:reindexer.
 vider_index :- retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)), codage:reindexer.
 
-coder(G, Codes) :- codage:coder(fr, G, indexe, [k(k_identite_essai), normaliser(non)], Codes).
+coder(G, Codes) :- coder(k_identite_essai, G, Codes).
+coder(K, G, Codes) :- codage:coder(fr, G, indexe, [k(K), normaliser(non)], Codes).
 
 % le statut du code 'N' (suffisante F, compilée) sous la politique Entrees
 statut(F, Es-Extra, Entrees, St, Preuves) :-
@@ -604,7 +781,8 @@ traduire(Es, Extra, F, CompSt, Rs, Entrees, J) :-
 
 % evaluer(+Cas, -J) : le code 'N' traduit (un dict de la sortie). Clés facultatives et leurs défauts : voir defaut/1.
 defaut(c{comp: compilee, raisons: [], extra: [], politique: [], strates: [], autres_langues: [], entrees_versions: [],
-         lignes: [], usage: "normal", kversion: defaut, verdicts: "accepte", annexe: defaut, document: complet, statut_force: aucun}).
+         lignes: [], usage: "normal", kversion: defaut, verdicts: "accepte", annexe: defaut, document: complet, statut_force: aucun,
+         k: k_identite_essai, retirer_hors_regime: non, rejeter: []}).
 evaluer(Cas0, J) :-
     defaut(D), C = D.put(Cas0),
     F = C.q,
@@ -612,19 +790,38 @@ evaluer(Cas0, J) :-
     ;   index_essai([e('N', F, C.comp, C.raisons), e('M', type(v(x), felin), compilee, [])]) ),
     graphe(C.es, C.extra, G, Texte),
     AL = C.autres_langues, EV = C.entrees_versions, LC = C.lignes,
-    avec_monde(AL, EV, LC, F, avec_politique([C.politique], coder(G, Codes0))),
+    K0 = C.k,
+    avec_monde(AL, EV, LC, F, avec_politique([C.politique], coder(K0, G, Codes0))),
     modifier_les_codes(C, Codes0, Codes),
-    findall(H-V, ( member(code(_, _, Det, _), Codes), preuves_du_code(Det, Ps), member(P, Ps), variant_sha1(P, H), V = C.verdicts ), Verdicts),
-    sortie_noyau:kctx_de(k_identite_essai, C.usage, KCtx0),
+    Rj = C.rejeter, Vd = C.verdicts,
+    findall(P, ( member(code(_, _, Det, _), Codes), preuves_du_code(Det, Ps), member(P, Ps) ), Preuves),
+    findall(H-V, ( member(P, Preuves), variant_sha1(P, H), verdict_d_essai(Rj, Vd, P, V) ), Verdicts),
+    % les verdicts sous K⁻ (garde C_E, existante) ; [] si K n'a pas d'alias réfuté
+    (   alias_refutes:k_sans_alias_refutes(K0, Km)
+    ->  findall(H-Vm, ( member(P, Preuves), variant_sha1(P, H), verificateur:verifier(Km, G, requete('N', F), fr, P, Vm) ), Moins)
+    ;   Moins = [] ),
+    sortie_noyau:kctx_de(K0, C.usage, KCtx0),
     ( C.kversion == defaut -> KCtx = KCtx0 ; KCtx0 = kctx(K, _, U), KCtx = kctx(K, C.kversion, U) ),
     versions_essai(versions(_, Base, Regles)), KCtx = kctx(_, Kv, _),
     avec_monde(AL, EV, LC, F, avec_politique([C.politique], avec_strates(C.strates,
-        sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Verdicts), Codes, KCtx, source(G, "texte", Texte),
+        sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Verdicts, Moins), Codes, KCtx, source(G, "texte", Texte),
                                      versions(Kv, Base, Regles), sortie(Js, _, _, _))))),
     ( member(J, Js), J.notation == "N" -> true ; format(user_error, "~Naucun code N : ~q~n", [Codes]), fail ).
 
+verdict_d_essai(Rejetees, Defaut, preuve(_, _, _, Sigma, _, _), V) :-
+    ( memberchk(v(x)-X, Sigma), memberchk(X, Rejetees) -> V = "rejete" ; V = Defaut ).
+
+% W1 : le code privé de ses preuves hors du régime « classes distinctes » (d'après l'oracle) ; le statut reste celui du noyau
+sans_les_preuves_hors_regime(non, _, Codes, Codes) :- !.
+sans_les_preuves_hors_regime(oui, F, Codes0, Codes) :- maplist(filtrer_le_code(F), Codes0, Codes).
+filtrer_le_code(F, code('N', St, Ps, A), code('N', St, Ps1, A)) :- is_list(Ps), !,
+    include(oracle_dans_le_regime(classes_distinctes, F), Ps, Ps1).
+filtrer_le_code(_, Code, Code).
+
 modifier_les_codes(C, Codes0, Codes) :-
-    maplist(modifier_le_code(C), Codes0, Codes1),
+    Retirer = C.retirer_hors_regime, Q = C.q,
+    sans_les_preuves_hors_regime(Retirer, Q, Codes0, Codes00),
+    maplist(modifier_le_code(C), Codes00, Codes1),
     % document incomplet : un autre code incomplet, ajouté si le codage ne l'a pas rendu (aucun candidat sur ce graphe)
     (   C.document == incomplet, \+ memberchk(code('M', _, _, _), Codes1)
     ->  append(Codes1, [code('M', incomplet, [], annexe(incomplet, interrompue(incomplet)))], Codes)
@@ -726,6 +923,7 @@ test(synthetique_une_variable_non_liee) :-
 campagne_contre_exemples(Graine, N) :-
     set_random(seed(Graine)),
     findall(R, ( between(1, N, _), cas_contre_exemple(Graine, R) ), Rs),
+    length(Rs, NR), assertion(NR =:= N),                                 % un cas en échec serait perdu par findall
     findall(S, member(S-_, Rs), Sts),
     aggregate_all(count, member(etabli, Sts), NE), aggregate_all(count, member(etablissable, Sts), NB),
     format(user_error, "~N% contre-exemples, graine ~w : ~d etabli, ~d etablissable, sur ~d~n", [Graine, NE, NB, N]),
@@ -1138,6 +1336,29 @@ test(l_ensemble_exact_parmi_les_sept, [forall(( fix(Nom, F, Es, X, Ns), Ns \== n
     categorie(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: Ss}, J, Cl),
     id_de(Ns, Id), atom_string(Id, SId),
     assertion(Nom-Cl-J.categorie.strate == Nom-"conditionnel_qualifie"-SId).
+
+% W2 : la preuve qui porte la strate est elle-même de rang 1, acceptée et dans le régime
+cas_ou(Mot, Entites, Rejetees, c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: [St], rejeter: Rejetees}) :-
+    F = ou([type(v(x), Mot), type(v(x), rapace)]), sig(F, S),
+    strate_essai(s1, fr, S, [inventaire_mot_egal, lien_non_atteste_mot_partage], St),
+    findall(e(E, W, P), ( nth1(I, Entites, E-W), atom_concat(p_, I, P) ), Es),
+    findall(distinct(A, B), ( member(A-_, Entites), member(B-_, Entites), A @< B ), X).
+
+test(montage_w2) :-                                       % vautour : rang 2 ; aigle : rang 1 ; milan : rang 1, nature non admise
+    forall(member(Mot-W-Rang, [vautour-vautour-2, vautour-milan-1, aigle-aigle-1, aigle-milan-1]),
+           ( cas_ou(Mot, [e1-W], [], C), evaluer(C, J), assertion(Mot-W-J.usage.rang == Mot-W-Rang) )).
+test(preuve_de_rang_2_ne_porte_pas_la_strate, [forall(member(Es, [[e1-vautour, e2-milan], [e1-milan, e2-vautour]]))]) :-
+    cas_ou(vautour, Es, [], C), categorie(C, J, Cl), controler_forme_categorie(J),
+    assertion(J.usage.rang == 1), assertion(length(J.satisfaction.preuves, 2)),
+    assertion(Cl == "exploratoire_non_qualifie").
+test(chaque_preuve_seule_ne_qualifie_pas, [forall(member(E, [e1-vautour, e1-milan]))]) :-
+    cas_ou(vautour, [E], [], C), categorie(C, _, Cl), assertion(Cl == "exploratoire_non_qualifie").
+test(preuve_de_rang_1_porte_la_strate) :-                               % positif
+    cas_ou(aigle, [e1-aigle, e2-milan], [], C), categorie(C, J, Cl), controler_forme_categorie(J),
+    assertion(Cl == "conditionnel_qualifie").
+test(preuve_rejetee_ne_porte_pas_la_strate) :-                          % acceptée : la preuve de l'aigle, pas une autre
+    cas_ou(aigle, [e1-aigle, e2-milan], [e1], C), categorie(C, J, Cl), controler_forme_categorie(J),
+    assertion(Cl == "exploratoire_non_qualifie").
 
 % la MÊME preuve doit porter les natures de la strate, être acceptée et être dans le régime
 cas_mix(Regime, Verdicts, C) :-
