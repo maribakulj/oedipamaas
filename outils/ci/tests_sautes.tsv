@@ -141,6 +141,23 @@ test_discours.pl	discours_titres	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressou
 test_dr_oracle_tete_wordnet.pl	dr_tete_personne_integrale	disponibles	OEDIPAMAAS_WN_PROLOG (défaut /home/user/donnees/prolog) avec wn_s.pl + OEDIPAMAAS_WOLF (défaut /home/user/donnees/ressources/omw/omw-1.4/fra/wn-data-fra.tab)
 test_e2_passe_narratif.pl	e2_commande	groupe_voulu(e2_commande)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_e2_passe_narratif.pl	e2_validateur_b2	groupe_voulu(e2_validateur_b2)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_ancrage_requis	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_classes	base_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl)
+test_etiquettes.pl	etiquettes_codes	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_d2	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_d3_d4	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_e_pluriel_conflit	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_e_sujet	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_generateur	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_invariants	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_lecteur_avec_option	base_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl)
+test_etiquettes.pl	etiquettes_memes_noms_que_discours	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_premisses	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_premisses_coref	chaine_ou_saut, base_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_etiquettes.pl	etiquettes_sortie_figee	reference_applicable	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES + la base du relevé de la référence figée (versions.base égal à base_figee), index non périmé
+test_etiquettes.pl	etiquettes_validateur	chaine_ou_saut	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_fcr_degre.pl	deg_index	index_donnes	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, defauts_ressource.pl|requetes_index.code.empreinte) + OEDIPAMAAS_INDEX_AVANT_DEG + OEDIPAMAAS_INDEX_APRES_DEG
+test_fcr_degre.pl	deg_reel	base_donnee	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, defauts_ressource.pl|requetes_index.code.empreinte)
 test_fcr_spec.pl	fcr_adverbes	base_donnee	OEDIPAMAAS_BASE
 test_fcr_spec.pl	fcr_cas_reel	base_donnee	OEDIPAMAAS_BASE
 test_fcr_spec.pl	fcr_commandes	base_donnee	OEDIPAMAAS_BASE
@@ -164,8 +181,13 @@ test_fcr_spec.pl	fcr_v05	base_donnee	OEDIPAMAAS_BASE
 test_garde_document.pl	garde_document:lots_tires_graine_variable	getenv('OEDIPAMAAS_GRAINE_GARDE', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_GARDE
 test_garde_document.pl	garde_document_amendement_2:termes_tires_graine_variable	getenv('OEDIPAMAAS_GRAINE_GARDE', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_GARDE
 test_garde_parallele_chaine_ci.pl	garde_parallele_chaine_ci	chaine_ou_saut	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE + OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_genre_oeuvre.pl	genre_base_exemples	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf|ressources.pl, libelles_lus.qlf|libelles_lus.pl, defauts_ressource.pl|requetes_index.code.empreinte)
+test_genre_oeuvre.pl	genre_base_toutes	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf|ressources.pl, libelles_lus.qlf|libelles_lus.pl, defauts_ressource.pl|requetes_index.code.empreinte)
+test_genre_oeuvre.pl	genre_g5_base	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf|ressources.pl, libelles_lus.qlf|libelles_lus.pl, defauts_ressource.pl|requetes_index.code.empreinte)
+test_genre_oeuvre.pl	genre_index	index_disponibles	OEDIPAMAAS_GENRE_INDEX_AVANT + OEDIPAMAAS_GENRE_INDEX_APRES
 test_heritage_noms.pl	heritage_noms_index_complet	apres_disponible	hors contrôle (index complet de l'héritage, facultatif (docs/TESTS_BASE_INTEGRALE.md)) : OEDIPAMAAS_INDEX_APRES
 test_heritage_noms.pl	heritage_noms_reel	base_disponible	OEDIPAMAAS_HERITAGE_BASE (défaut OEDIPAMAAS_BASE) avec requetes_index.pl
+test_identite_categories_protocole_independant.pl	identite_categories_commande	donnees_presentes	OEDIPAMAAS_BASE_CHEMIN (défaut /home/user/donnees/chemin_2612/base) avec requetes_index.pl + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES + la révision de référence de la 1.9 (OEDIPAMAAS_REF_19) dans l'historique git
 test_index_fraicheur.pl	commande_reelle	base_reelle(_), udpipe_configure	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_index_fraicheur.pl	compilation_reelle	base_reelle(_)	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
 test_inv_nec_base.pl	c1_ce22	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
