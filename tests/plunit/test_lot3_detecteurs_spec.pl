@@ -887,8 +887,8 @@ test(garde_index_perime_admet_la_seule_somme_listee) :-
     fichier_d_essai("requete_compilee(a).\n", A), fichier_d_essai("requete_compilee(b).\n", B),
     assertion(index_perime(A, _)),                                  % sans être listé, A est refusé
     crypto_file_hash(A, H, [algorithm(sha256), encoding(octet)]),
-    setup_call_cleanup(assertz(index_archive(H), Ref),
-                       ( retractall(somme_memo(A, _)),
+    setup_call_cleanup(assertz(user:index_archive(H), Ref),          % user: sinon un prédicat local au groupe masquerait la liste
+                       ( retractall(user:somme_memo(A, _)),
                          assertion(\+ index_perime(A, _)),
                          assertion(index_perime(B, _)) ),
                        erase(Ref)),
@@ -898,7 +898,7 @@ test(garde_index_perime_un_fichier_vide_est_refuse) :-
     fichier_d_essai("", F), assertion(index_perime(F, _)).
 % la liste est fermée : la seule somme de l'index d'après archivé (code d883734b)
 test(garde_index_perime_liste_fermee) :-
-    findall(H, index_archive(H), Hs),
+    findall(H, user:index_archive(H), Hs),
     assertion(Hs == ['8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc']).
 
 % § 4 : « compilee 11 048 -> 10 725 (-323 : 258 avec lieu, 71 avec instrument, 6 avec les deux) si C21 est activé ; sinon 11 048 - 258 = 10 790 »
