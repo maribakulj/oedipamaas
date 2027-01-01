@@ -1266,7 +1266,7 @@ corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
 %   aucune                l'examen n'est pas impossible.
 corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen, Origine) :-
     memberchk(St0, [compilee, partielle]), !,
-    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
+    (   catch(requetes_iconclass:compiler_sans_identites(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
               ( relancer_si_ressource(E), renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) ))   % hors registre et ressource = arrêt
     ->  (   nonvar(Erreur)
         ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception), Origine = levee_par_compiler,

@@ -57,7 +57,7 @@
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
 :- use_module(socle(designation_relationnelle), [corriger_designation_relationnelle/2]).
-:- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
+:- use_module(socle(requetes_iconclass), [corriger_coordination/3, corriger_identites/2]).
 :- use_module(socle(coordination_classes), []).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -110,7 +110,9 @@ main :-
     fidelite:corriger_complements(Cs4, Cs5),
     % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5) : la dernière étape d'ensemble, APRÈS
     % toutes les corrections (coordination et FCR ne voient pas la branche) ; la liste contrôlée ci-dessous est celle qui est écrite
-    corriger_designation_relationnelle(Cs5, Cs),
+    corriger_designation_relationnelle(Cs5, Cs6),
+    % DIS v0.2 : en dernier, après toutes les corrections d'ensemble : identite_non_etablie, et la ligne n'est pas compilee
+    corriger_identites(Cs6, Cs),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
@@ -227,7 +229,7 @@ releve_des_defauts(Base, Cs1, Cs, Opt) :-
 % R3 bis (docs/RENFORCEMENT_SUFFISANTE.md) : une note renforcee(R) hors registre (renforcement(regle_hors_registre(R))) arrête le lot : elle est
 % relancée, elle ne devient pas une ligne « invalide ». Les autres exceptions gardent leur traitement.
 compiler_un(N-L, C) :-
-    (   catch(requetes_iconclass:compiler(N, L, C0), E,
+    (   catch(requetes_iconclass:compiler_sans_identites(N, L, C0), E,
               ( renforcement:relancer_si_hors_registre(E),          % R3 bis : arrête le lot (sinon : réussit, et l'exception devient une ligne invalide)
                 C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
     ->  C = C0
