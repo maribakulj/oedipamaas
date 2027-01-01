@@ -6,6 +6,8 @@
 %   - elle n'est jamais ignorée : la politique entière est refusée, et rien ne se certifie par elle ;
 %   - une politique sans entrée à branche se comporte exactement comme avant.
 % Sans base. Graine des générateurs : 2712, et une graine variable, reproductible par OEDIPAMAAS_GRAINE_GARDE.
+% La même garde vaut pour les attestations de version (§ 16.2, dernière phrase ; PR 176 ; mineur M1 de la revue) :
+% versions_libelle:controler_entree/1, groupes garde_versions_*.
 % Le § 17.3 a tranché le choix (a) ; la garde reste (§ 17.4) et se lèvera quand les signatures porteront la distinction des entités :
 % ce fichier se revoit alors.
 :- encoding(utf8).
@@ -17,6 +19,7 @@
 :- use_module('../../oedipamaas/socle/signature_famille').
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
+:- use_module('../../oedipamaas/socle/versions_libelle', []).
 
 % --- Aides ------------------------------------------------------------------------------------------------------------------------
 
@@ -353,3 +356,93 @@ test(graine_fixee) :- campagne(2712, 100).
 test(graine_variable) :- graine_variable(G), campagne(G, 100).
 
 :- end_tests(garde_generateurs).
+
+% --- Les attestations de version (§ 16.2, dernière phrase) ------------------------------------------------------------------------
+
+attestation(S, L, version_attestee(S, L, qualification(essai, '2027-01-01', reference))).
+
+avec_attestations(Listes, Goal) :-
+    setup_call_cleanup(maplist([L, R]>>assertz(versions_libelle:versions_attestees(L), R), Listes, Refs),
+                       once(Goal),
+                       maplist(erase, Refs)).
+
+voie_versions(controle(E), versions_libelle:controler_entree(E)).
+voie_versions(politique(E), avec_attestations([[E]], versions_libelle:politique_des_versions(_))).
+
+refusee_par_la_garde(E) :-
+    forall(voie_versions(Nom, Goal),
+           ( arg(1, Nom, E), issue(Goal, I),
+             assertion(( refus_de_branche(E, I) -> true ; format(user_error, "~Nvoie ~w : ~q~n", [Nom, I]), fail )) )).
+
+:- begin_tests(garde_versions_refus).
+
+test(attestation_a_signature_a_branche_refusee, [forall(member(L, [en, fr, essai]))]) :-
+    sig_branche(S), attestation(S, L, E), refusee_par_la_garde(E).
+
+% limite : la règle est textuelle, et la garde passe avant le contrôle de la signature
+test(la_garde_passe_avant_signature_valide,
+     [ forall(member(S, [ "relationnelle(", "signature(classe,relationnelle(", "x relationnelle( y" ])) ]) :-
+    assertion(\+ signature_valide(S)), attestation(S, en, E), refusee_par_la_garde(E).
+
+% toute la politique est refusée, entrées valides et exclusions comprises, dans une ou plusieurs clauses
+test(politique_entiere_refusee, [forall(member(Place, [tete, queue, autre_clause]))]) :-
+    findall(V, ( sig_valide(_, _, S0), attestation(S0, en, V) ), Vs),
+    sig_branche(S), attestation(S, en, B),
+    X = version_exclue('25F', en, source),
+    (   Place == tete -> Listes = [[B, X|Vs]] ; Place == queue -> append([X|Vs], [B], L0), Listes = [L0]
+    ;   Listes = [[X|Vs], [B]] ),
+    avec_attestations(Listes, issue(versions_libelle:politique_des_versions(_), I)),
+    assertion(refus_de_branche(B, I)).
+
+:- end_tests(garde_versions_refus).
+
+:- begin_tests(garde_versions_sans_branche).
+
+test(signature_sans_branche_acceptee, [forall(( sig_valide(_, _, S), member(L, [en, fr]) ))]) :-
+    attestation(S, L, E),
+    assertion(versions_libelle:controler_entree(E)),
+    avec_attestations([[E]], issue(versions_libelle:politique_des_versions(Es), I)),
+    assertion(I == vrai), assertion(Es == [E]).
+
+% le mot « relationnelle » sans la parenthèse n'est pas une branche
+test(le_mot_sans_parenthese_est_accepte) :-
+    signature(classe, requete(n, relation(v(x), relationnelle, v(y))), S),
+    attestation(S, en, E), assertion(versions_libelle:controler_entree(E)).
+
+% « presque » la sous-chaîne dans une chaîne qui n'est pas une signature : l'erreur reste celle de la signature
+test(presque_la_sous_chaine,
+     [ forall(member(S, [ "relationnelle", "relationnelle (", "Relationnelle(", "relationelle(" ])) ]) :-
+    attestation(S, en, E), issue(versions_libelle:controler_entree(E), I),
+    assertion(( I = erreur(domain_error(signature_de_famille, E2)), E2 =@= E )).
+
+% limite : la garde vient après le contrôle de forme ; une entrée mal formée qui porte la sous-chaîne garde son erreur
+test(entree_mal_formee, [forall(member(Q, [qualification(essai, '', reference), qualification(essai), aucune]))]) :-
+    sig_branche(S), E = version_attestee(S, en, Q),
+    issue(versions_libelle:controler_entree(E), I),
+    assertion(( I = erreur(domain_error(D, E2)), E2 =@= E, D \== famille_sans_branche )).
+
+% limite : une exclusion de version n'est pas une attestation, elle n'a pas de signature
+test(exclusion_inchangee) :-
+    assertion(versions_libelle:controler_entree(version_exclue('25F', en, "relationnelle("))).
+
+:- end_tests(garde_versions_sans_branche).
+
+% --- Générateur : les attestations ------------------------------------------------------------------------------------------------
+
+un_cas_de_version :-
+    requete_a_branche(QB), signature(individu, QB, SB), langue(LB), attestation(SB, LB, B),
+    requete_sans_branche(QV), signature(scene, QV, SV), langue(LV), attestation(SV, LV, V),
+    assertion(sub_string(SB, _, _, _, "relationnelle(")), assertion(signature_valide(SB)),
+    issue(versions_libelle:controler_entree(B), IB), assertion(refus_de_branche(B, IB)),
+    issue(versions_libelle:controler_entree(V), IV), assertion(IV == vrai),
+    chaine_piegee(P), attestation(P, LB, EP),
+    issue(versions_libelle:controler_entree(EP), IP), assertion(refus_de_branche(EP, IP)).
+
+campagne_versions(Graine, N) :- set_random(seed(Graine)), forall(between(1, N, _), un_cas_de_version).
+
+:- begin_tests(garde_versions_generateurs).
+
+test(graine_fixee) :- campagne_versions(2713, 60).
+test(graine_variable) :- graine_variable(G), campagne_versions(G, 60).
+
+:- end_tests(garde_versions_generateurs).
