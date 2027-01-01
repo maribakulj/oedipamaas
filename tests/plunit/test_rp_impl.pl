@@ -689,6 +689,33 @@ attendu('11H(MARTYRS OF MAROC)', ['MAROC\'S MARTYRS', 'MARTYRS', 'MARTYRS OF MAR
         ['MARTYRS', 'MARTYRS DU MAROC', 'MARTYRS OF MAROC']).
 attendu('11H(PETER OF ALCANTARA)', K, K) :- K = ['PETER OF ALCANTARA', 'PIERRE D\'ALCANTARA'].
 
+% attendu/3 est l'attendu d'une base lue par UDPipe 1. attendu_stanza/3 remplace les lignes qui dépendent de l'analyseur,
+% pour une base lue par Stanza (D18 bis). Dérivation de 11H(MARTYRS OF MAROC) : la liste de main sur base_ref_3112t
+% (requetes_index.pl, en et fr) est MARTYRS DU MAROC, MARTYRS OF MAROC. R-P (§ 1) : Kn « R OF X », X = MAROC ; les deux
+% clés contiennent R, aucune n'est X, rien n'est retiré. § 7 : la forme fr « R DU X » (mot clé) est déjà dans la liste ;
+% l'alternant anglais MAROC'S MARTYRS entre dans la seule liste anglaise.
+attendu_stanza('11H(MARTYRS OF MAROC)', ['MAROC\'S MARTYRS', 'MARTYRS DU MAROC', 'MARTYRS OF MAROC'],
+               ['MARTYRS DU MAROC', 'MARTYRS OF MAROC']).
+attendu_selon(udpipe1, N, En, Fr) :- attendu(N, En, Fr).
+attendu_selon(stanza, N, En, Fr) :-
+    attendu(N, En0, Fr0),
+    (   attendu_stanza(N, En1, Fr1) -> En = En1, Fr = Fr1 ; En = En0, Fr = Fr0 ).
+% l'analyseur inscrit dans la base chargée (libelles_lus:analyseur_des_libelles/1) ; absent, répété ou inconnu : erreur,
+% aucun repli
+analyseur_de_la_base(Nom) :-
+    (   current_predicate(libelles_lus:analyseur_des_libelles/1),
+        findall(A, libelles_lus:analyseur_des_libelles(A), [A])
+    ->  true
+    ;   existence_error(analyseur_des_libelles, libelles_lus)
+    ),
+    (   nom_d_analyseur(A, Nom) -> true ; domain_error(analyseur_des_libelles, A) ).
+nom_d_analyseur(A, udpipe1) :- A == udpipe1.
+nom_d_analyseur(A, stanza) :- nonvar(A), A = stanza(V, Ms), atom(V), is_list(Ms), Ms \== [].
+attendue(N, L, A) :-
+    analyseur_de_la_base(Analyseur),
+    once(attendu_selon(Analyseur, N, En, Fr)),
+    (   L == en -> A = En ; A = Fr ).
+
 % § 7 : le lexique de la base (construit sans les libellés analysés) contient exactement les formes que les définitions
 % mettent dans les listes
 notation_a_formes(N, Kn) :-
@@ -742,7 +769,8 @@ variantes_retirees(Vs) :-
 % une variante de plus ou de moins après une reconstruction : à relire, le test échoue
 test(variantes_retirees_par_convention, [true(Vs == ['82A(FILIPPO\'S SON)'-fr-'FILIPPE'-'PHILIPPE'])]) :-
     variantes_retirees(Vs).
-test(liste, [forall(( attendu(N, En, Fr), member(L-A, [en-En, fr-Fr]) )), true(Ks == A)]) :-
+test(liste, [forall(( attendu(N, _, _), member(L, [en, fr]) )), true(Ks == A)]) :-
+    attendue(N, L, A),
     findall(K, ( definitions:definition(N, L, def(_, Ex, _, _, _)), member(un_de([[nom(K0)]]), Ex), msort(K0, K) ), [Ks|_]).
 % I-P1, cles_propres suit (comme pour D2) : le possesseur n'est pas une clé propre
 test(cles_propres, [true(Ks == ['FILIPPO\'S SON', 'FILS DE FILIPPE'])]) :- once(fidelite:cles_propres('82A(FILIPPO\'S SON)', fr, Ks)).   % v2 : sans FILS DE FILIPPE
