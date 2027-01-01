@@ -149,7 +149,7 @@ mention_calcul_incomplet("calcul incomplet : d'autres solutions, peut-être sans
 % enonce_meme_sens(+Mot, +Langue, +Notation, -Enonce) (1.11, docs/HYPOTHESE_MEME_SENS.md, M5) : la phrase d'un élément de
 % meme_sens_suppose ; la sortie l'écrit, le validateur la recalcule
 enonce_meme_sens(Mot, Langue, Notation, Enonce) :-
-    format(string(Enonce), "supposé, non prouvé : « ~w » (~w) a le même sens dans le texte et dans le libellé de ~w ; distinct de l'hypothèse d'inventaire",
+    format(string(Enonce), "supposé, non prouvé : « ~w » (~w) a le même sens dans le texte et dans la définition tirée du libellé de ~w ; distinct de l'hypothèse d'inventaire",
            [Mot, Langue, Notation]).
 
 % les réglages par défaut (4e précision) : aucune valeur par défaut n'est « sans borne » ; la garde dure vaut le double du

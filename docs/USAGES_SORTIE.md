@@ -365,8 +365,8 @@ sur d'autres versions que les courantes ne s'applique pas. Une entrée non confo
 
 **Version 1.11 (l'hypothèse de même sens, 1/1/2027 ; `docs/HYPOTHESE_MEME_SENS.md`).** Chaque preuve porte `meme_sens_suppose` : qui
 publie ou présente un code le lit avec `hypotheses`. Une sortie `attestees_seules` ne sert jamais seule (§ 4 de la spécification) : un
-code n'est proposé que si le calcul `complet` (même texte, base et code du moteur), complet pour lui, le rend aussi, autre que
-`non_certifie`. La fusion accepte des passes 1.8 à 1.11 ; l'entrée, `protocole` de « 1.0 » à « 1.11 ».
+code n'est proposé que si le calcul `complet` (même texte, base, K, options et code du moteur), complet pour lui, le rend aussi avec
+`usage.classe` autre que `hors_usage` ; le statut et les hypothèses présentés sont ceux de `complet`. La fusion accepte des passes 1.8 à 1.11 ; l'entrée, `protocole` de « 1.0 » à « 1.11 ».
 
 **Version 1.10 (l'identité des entités et les trois catégories, 31/12).** La commande écrivait `"protocole": "1.10"` : la 1.9 et
 `versions.politique.familles[].regime_identite`, `versions.politique.strates`, `versions.politique.versions_attestees`,

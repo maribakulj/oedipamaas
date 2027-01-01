@@ -56,7 +56,7 @@ sous_racine(Rel, F) :- racine(R), directory_file_path(R, Rel, F).
 
 % M5 : la phrase du § 2, avec le mot, la langue et la notation
 enonce(Mot, Langue, Notation, S) :-
-    format(string(S), "supposé, non prouvé : « ~s » (~s) a le même sens dans le texte et dans le libellé de ~s ; distinct de l'hypothèse d'inventaire",
+    format(string(S), "supposé, non prouvé : « ~s » (~s) a le même sens dans le texte et dans la définition tirée du libellé de ~s ; distinct de l'hypothèse d'inventaire",
            [Mot, Langue, Notation]).
 
 % M2 : le mot de l'atome de la requête, lu dans l'atome (texte) d'un témoin
@@ -431,7 +431,9 @@ lion_puis_aucun_lion(K, Js) :-
 
 test(k_complet_refuse_le_code_sans_element) :-
     lion_puis_aucun_lion(k_identite_essai, Js),
-    forall(code_n(Js, '34B11', J), assertion(J.satisfaction.preuves == [])).
+    forall(code_n(Js, '34B11', J), assertion(J.satisfaction.preuves == [])),
+    % § 4, A2 (1.2) : rendu « contradictoire », donc hors usage : un code que `complet` contredit n'est pas proposable
+    code_n(Js, '34B11', J1), assertion(J1.satisfaction.statut == "contradictoire"), assertion(J1.usage.classe == "hors_usage").
 
 test(k_partiel_rend_le_code_conditionnel_avec_l_element) :-
     lion_puis_aucun_lion(k_partiel, Js),
