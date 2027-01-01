@@ -106,13 +106,17 @@ doute('E-complement', Ts, La, Designes, Fiches, T, _) :-
 % E-reprise : un nom défini ou démonstratif dont le lemme est déjà apparu avec un déterminant indéfini
 doute('E-reprise', Ts, _, _, _, T, _) :-
     defini_ou_demonstratif(Ts, T),
-    once(discours:deja_indefini(Ts, T)).
+    once(( discours:deja_indefini(Ts, T) ; deja_compte(Ts, T) )).
+
+% le même lemme déjà apparu avec un numéral (« two paintings »)
+deja_compte(Ts, t(S, I, _, L, _, _, _, _, _, _)) :-
+    member(t(SP, IP, _, L, 'NOUN', _, _, _, _, _), Ts), SP-IP @< S-I,
+    member(t(SP, _, _, _, 'NUM', _, IP, R, _, _), Ts), interpretation:rel_de_base(R, nummod).
 
 % un nom d'œuvre : il nomme une œuvre (D3-b), ou a un lien lexical certain avec la création, la représentation ou l'art (X2), ou
 % est le nom même de l'œuvre. La catégorie n'est pas regardée : l'analyseur se trompe sur la racine d'une fiche (« Buste » adverbe)
 nom_d_oeuvre(La, t(_, _, Fo, L, _, _, _, _, _, _)) :-
-    downcase_atom(L, Lm), downcase_atom(Fo, F),
-    sort([Lm, F], Mots),
+    lemme_forme_et_singulier(L, Fo, Mots),
     once(( discours:nomme_une_oeuvre(La, Mots)
          ; interpretation:ancre_de_l_oeuvre(La, A), interpretation:lien_lexical_certain(La, L, A)
          ; member(M, Mots), nom_de_l_oeuvre(La, M) )).
@@ -199,8 +203,9 @@ entite_de_l_assertion(Ents, Fs, A, E) :-
     ;   memberchk(propriete(A, E, _, _), Fs)
     ).
 
-% un nom propre ne compte pas comme autre entité (la fermeture passe quand même par lui)
-nommee_par_un_nom_propre(Ents, E) :- member(ent(E, _, _, T, _), Ents), interpretation:propre(T), !.
+% un nom propre sans titre ne compte pas comme autre entité (la fermeture passe quand même par lui) ; un titre (« Saint Luc »)
+% peut appuyer un code à lui seul
+nommee_par_un_nom_propre(Ents, E) :- memberchk(ent(E, nom_propre, _, _, _), Ents).
 
 autre_du_referent(Fs, E, E2) :-
     referent(Fs, [E], [E], Es), member(E2, Es), E2 \== E.
@@ -437,10 +442,16 @@ nom_de_la_classe(Ts, La, T, Classe) :-
     mots_du_nom(Ts, T, Ms),
     discours:dans_la_classe(La, Ms, Classe), !.
 
+% le lemme et la forme en minuscules, et leur singulier : l'analyseur laisse parfois le pluriel au lemme d'un mot en tête de phrase
+% (« Photographs of the artist. »)
+lemme_forme_et_singulier(L, Fo, Mots) :-
+    downcase_atom(L, Lm), downcase_atom(Fo, F),
+    findall(M, ( member(B, [Lm, F]), ( M = B ; sans_pluriel(B, M) ) ), Ms),
+    sort(Ms, Mots).
+
 mots_du_nom(Ts, T, Mots) :-
     T = t(_, _, Fo, L, _, _, _, _, _, _),
-    downcase_atom(L, Lm), downcase_atom(Fo, F),
-    sort([Lm, F], Simples),
+    lemme_forme_et_singulier(L, Fo, Simples),
     findall(M, ( member(B, Simples), variante(Ts, T, B, M) ), Variantes),
     append(Simples, Variantes, Tous),
     sort(Tous, Mots).
