@@ -10,7 +10,7 @@
     que pluriel.
 
     COUCHES
-      rp_nombre_lecteur, _limites, _retrait, _branche, _generateur : le lecteur sur des analyses CoNLL-U écrites ici (forme
+      rp_nombre_lecteur, _limites, _retrait, _branche, _graphie, _generateur : le lecteur sur des analyses CoNLL-U écrites ici (forme
         des analyses UDPipe : déterminants, apposition, mots composés « des », « du »), lues par conllu.pl ; SANS base. Le
         lexique est posé par le test ; WordNet et WOLF, que seuls les traits de la branche consultent, sont remplacés par des
         faits inertes s'ils ne sont pas chargés.
@@ -139,6 +139,11 @@ determinant(un_seul, [m(det, 'Un', un, 'DET', 'Definite=Ind|Number=Sing|PronType
                       m(adj, seul, seul, 'ADJ', 'Number=Sing', tete, amod)]).
 determinant(deux, [m(det, 'Deux', deux, 'NUM', '_', tete, nummod)]).
 determinant(aucun, []).
+% deux déterminants en désaccord (§ 7.5 : « aucun indice »)
+determinant(le_les, [m(det, 'Le', le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', tete, det),
+                     m(det2, les, le, 'DET', 'Definite=Def|Number=Plur|PronType=Art', tete, det)]).
+determinant(les_le, [m(det, 'Les', le, 'DET', 'Definite=Def|Number=Plur|PronType=Art', tete, det),
+                     m(det2, le, le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', tete, det)]).
 
 partitif_fr(un_des, H, R, [m(det1, 'L\'', le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', part, det),
                            m(part, un, un, 'PRON', 'Number=Sing', H, R)]).
@@ -230,6 +235,10 @@ det_en(a, [m(det, 'A', a, 'DET', 'Definite=Ind|PronType=Art', tete, det)]).
 det_en(this, [m(det, 'This', this, 'DET', 'Number=Sing|PronType=Dem', tete, det)]).
 det_en(these, [m(det, 'These', this, 'DET', 'Number=Plur|PronType=Dem', tete, det)]).
 det_en(two, [m(det, 'Two', two, 'NUM', 'NumType=Card', tete, nummod)]).
+det_en(this_these, [m(det, 'This', this, 'DET', 'Number=Sing|PronType=Dem', tete, det),
+                    m(det2, 'these', this, 'DET', 'Number=Plur|PronType=Dem', tete, det)]).
+det_en(these_this, [m(det, 'These', this, 'DET', 'Number=Plur|PronType=Dem', tete, det),
+                    m(det2, 'this', this, 'DET', 'Number=Sing|PronType=Dem', tete, det)]).
 
 % le texte : les mots de surface séparés par des espaces, sauf avant « , », « . », « 's » et après « L' » ; la majuscule
 % initiale est à la première lettre de la phrase, les autres mots gardent leur écriture (les noms propres en ont une)
@@ -298,7 +307,7 @@ sg_ou_partitif(fr_sem_apposition, fr(sem, aucun, aucun, sing, noe)).            
 sg_ou_partitif(fr_sem_apposition_number_pluriel, fr(sem, aucun, aucun, plur, noe)).   % l'apposition précède Number (« fils »)
 sg_ou_partitif(fr_sem_apposition_sans_number, fr(sem, aucun, aucun, sans, noe)).
 sg_ou_partitif(fr_sem_le_fils, fr(sem, aucun, le, sing, noe)).
-sg_ou_partitif(fr_number_seul, fr(aucun, aucun, aucun, sing, noe)).             % ni déterminant ni apposition : Number
+sg_ou_partitif(fr_sem_determinants_en_desaccord, fr(sem, aucun, le_les, sing, noe)).   % aucun indice : l'apposition
 sg_ou_partitif(fr_un_des, fr(aucun, un_des, aucun, plur, noe)).                 % le partitif l'emporte sur un pluriel
 sg_ou_partitif(fr_deux_des, fr(aucun, deux_des, aucun, plur, noe)).
 sg_ou_partitif(fr_sem_un_des, fr(sem, un_des, aucun, plur, noe)).
@@ -317,6 +326,9 @@ sg_ou_partitif(en_two_of_the_sons, en(aucun, two_of, of, the, sons, plur, noah))
 sg_ou_partitif(en_two_of_noahs_sons, en(aucun, two_of, genitif, aucun, sons, plur, noah)).
 sg_ou_partitif(en_shem_one_of_noahs_sons, en(shem, one_of, genitif, aucun, sons, plur, noah)).
 
+sg_ou_partitif(en_determinants_en_desaccord_son, en(aucun, aucun, of, this_these, son, sing, noah)).  % Number décide
+sg_ou_partitif(en_determinants_en_desaccord_son_2, en(aucun, aucun, of, these_this, son, sing, noah)).
+
 % --- le pluriel et l'indécidable : la jonction a lieu (même avec la clé au pluriel seul)
 pluriel_ou_indecidable(fr_les, fr(aucun, aucun, les, plur, noe)).
 pluriel_ou_indecidable(fr_les_number_contraire, fr(aucun, aucun, les, sing, noe)).    % le déterminant l'emporte
@@ -328,6 +340,12 @@ pluriel_ou_indecidable(fr_sem_et_cham_sans_number, fr(sem_et_cham, aucun, aucun,
 pluriel_ou_indecidable(fr_sem_et_cham_les, fr(sem_et_cham, aucun, les, plur, noe)).
 pluriel_ou_indecidable(fr_number_pluriel_nu, fr(aucun, aucun, aucun, plur, noe)).
 pluriel_ou_indecidable(fr_indecidable, fr(aucun, aucun, aucun, sans, noe)).           % rien ne décide
+% graphie invariable, ni déterminant ni apposition : le trait Number ne décide pas (« Fils de Noé. »)
+pluriel_ou_indecidable(fr_fils_nu_number_singulier, fr(aucun, aucun, aucun, sing, noe)).
+pluriel_ou_indecidable(fr_deux_fils_number_singulier, fr(aucun, aucun, deux, sing, noe)).
+pluriel_ou_indecidable(fr_determinants_en_desaccord, fr(aucun, aucun, le_les, sing, noe)).
+pluriel_ou_indecidable(fr_determinants_en_desaccord_2, fr(aucun, aucun, les_le, sing, noe)).
+pluriel_ou_indecidable(en_determinants_en_desaccord_sons, en(aucun, aucun, of, this_these, sons, plur, noah)).
 pluriel_ou_indecidable(fr_deux_fils, fr(aucun, aucun, deux, plur, noe)).              % numéral sans déterminant
 pluriel_ou_indecidable(fr_deux_fils_sans_number, fr(aucun, aucun, deux, sans, noe)).
 pluriel_ou_indecidable(fr_coordination_des_possesseurs, fr(aucun, aucun, les, plur, noe_lot)).   % limite déclarée
@@ -469,20 +487,62 @@ branche_admise(Fs, E) :-
     memberchk(nombre_grammatical(E, pluriel), Fs), memberchk(determination(E, _), Fs),
     \+ memberchk(quantification(E, partitif), Fs).
 
-% les cas où la branche et la jonction lisent le même nombre (sans Number contraire au déterminant : P-5 lit le trait Number ;
-% le § 7.5 le déterminant ; cet écart est signalé dans le rapport, non tranché ici)
-sans_contradiction(Id) :-
-    \+ memberchk(Id, [fr_un_number_contraire, fr_le_number_contraire, en_this_son_contraire, fr_sem_apposition_number_pluriel]).
+% trait_expose(+Cas, -T) : le nombre_grammatical attendu sur la tête. Absent sans trait Number, et quand le déterminant qui porte
+% un nombre le contredit (§ 7.5, « La même lecture pour la branche ») ; sinon le trait est exposé (P-5). Avec des déterminants en
+% désaccord, la spécification ne dit pas ce qui est exposé : non jugé (non_juge).
+trait_expose(C, T) :-
+    (   determinants_en_desaccord(C) -> T = non_juge
+    ;   trait_du_cas(C, Trait), nombre_du_trait(Trait, N), N \== indecidable,
+        \+ ( determinant_de_la_tete(C, D), nombre_du_determinant(D, N2), N2 \== N ) -> T = N
+    ;   T = absent ).
+trait_du_cas(fr(_, _, _, T, _), T).
+trait_du_cas(en(_, _, _, _, _, T, _), T).
+determinant_de_la_tete(fr(_, P, D0, _, _), D) :- ( P == aucun -> D = D0 ; D = les ).     % « des » = de les
+determinant_de_la_tete(en(_, _, _, D, _, _, _), D).
+determinants_en_desaccord(C) :- determinant_de_la_tete(C, D), memberchk(D, [le_les, les_le, this_these, these_this]).
+sans_number(fr(A, P, D, _, X), fr(A, P, D, sans, X)).
+sans_number(en(A, P, C, D, F, _, X), en(A, P, C, D, F, sans, X)).
+
+% les contradictions entre le déterminant et le trait, dans les deux sens
+contredit(le_fils_lu_pluriel, fr(aucun, aucun, le, plur, noe)).
+contredit(un_fils_lu_pluriel, fr(aucun, aucun, un, plur, noe)).
+contredit(du_fils_lu_pluriel, fr(aucun, aucun, du, plur, noe)).
+contredit(les_fils_lu_singulier, fr(aucun, aucun, les, sing, noe)).
+contredit(ces_fils_lu_singulier, fr(aucun, aucun, ces, sing, noe)).
+contredit(this_son_lu_pluriel, en(aucun, aucun, of, this, son, plur, noah)).
+contredit(these_sons_lu_singulier, en(aucun, aucun, of, these, sons, sing, noah)).
+% sans contradiction : le fait reste exposé
+non_contredit(le_fils, fr(aucun, aucun, le, sing, noe), singulier).
+non_contredit(les_fils, fr(aucun, aucun, les, plur, noe), pluriel).
+non_contredit(fils_nu_singulier, fr(aucun, aucun, aucun, sing, noe), singulier).
+non_contredit(fils_nu_pluriel, fr(aucun, aucun, aucun, plur, noe), pluriel).
+non_contredit(this_son, en(aucun, aucun, of, this, son, sing, noah), singulier).
+non_contredit(these_sons, en(aucun, aucun, of, these, sons, plur, noah), pluriel).
+non_contredit(the_son, en(aucun, aucun, of, the, son, sing, noah), singulier).
+non_contredit(the_sons, en(aucun, aucun, of, the, sons, plur, noah), pluriel).
+
+nombres_exposes(Fs, E, Ns) :- findall(N, member(nombre_grammatical(E, N), Fs), Ns).
 
 est_partitif(fr(_, P, _, _, _)) :- P \== aucun.
 est_partitif(en(_, P, _, _, _, _, _)) :- P \== aucun.
 
 :- begin_tests(rp_nombre_branche, [setup(poser_ressources_inertes), cleanup((retirer_lexique, retirer_ressources_inertes))]).
-test(ni_jonction_ni_branche, [forall(( sg_ou_partitif(Id, C), sans_contradiction(Id) ))]) :-
-    lu_branche(C, Fs, T), cle_du_cas(C, K),
+test(ni_jonction_ni_branche, [forall(sg_ou_partitif(Id, C))]) :-
+    assertion(Id \== x), lu_branche(C, Fs, T), cle_du_cas(C, K),
     noms_de_la_cle(Fs, K, Ids), ( Ids == [] -> true ; format(user_error, "« ~w » : jonction~n", [T]), fail ),
     (   tete_de_relation(Fs, E), branche_admise(Fs, E) -> format(user_error, "« ~w » : la branche admet la tête~n", [T]), fail
     ;   true ).
+% un trait Number contredit par le déterminant n'est pas exposé, et rien d'autre ne change : les faits sont ceux du même texte
+% sans trait Number (le lexique, avec ou sans la clé, n'y est pour rien)
+test(trait_contredit_non_expose, [forall(( contredit(Id, C), member(Lex, [[pluriel], sans_cle]) ))]) :-
+    sans_number(C, C0),
+    lexique(Lex), options_branche(O), lire(C, O, F1, T), lire(C0, O, F0, _),
+    assertion(tete_de_relation(F1, _)), tete_de_relation(F1, E), nombres_exposes(F1, E, Ns),
+    ( Ns == [] -> true ; format(user_error, "~w « ~w » : nombre_grammatical ~q exposé~n", [Id, T, Ns]), fail ),
+    ( F1 == F0 -> true ; format(user_error, "~w « ~w » : diffère du texte sans Number~n~q~n~q~n", [Id, T, F0, F1]), fail ).
+test(trait_non_contredit_expose, [forall(non_contredit(Id, C, N))]) :-
+    lu_branche(C, Fs, T), assertion(tete_de_relation(Fs, _)), tete_de_relation(Fs, E), nombres_exposes(Fs, E, Ns),
+    ( Ns == [N] -> true ; format(user_error, "~w « ~w » : nombre_grammatical ~q, attendu ~w~n", [Id, T, Ns, N]), fail ).
 % le partitif est le même pour la branche (quantification/2) et pour la jonction : tout texte que la jonction écarte pour
 % partitif le porte
 test(partitif_commun_a_la_branche_et_a_la_jonction, [forall(( sg_ou_partitif(Id, C), est_partitif(C) ))]) :-
@@ -500,9 +560,70 @@ test(pluriel_defini_admis_par_les_deux,
 :- end_tests(rp_nombre_branche).
 
 % ================================================================================================================================
+% § 7.5, « Graphie invariable » : « En français, une tête dont la forme est égale au lemme et finit par s, x ou z. L'anglais n'en a
+% pas parmi les noms relationnels. » Produit complet tête x déterminants x Number, sans apposition, lexique au pluriel seul.
+% ================================================================================================================================
+%   tete(Langue, Forme, Lemme, Cle, DetSingulier, DetPluriel)
+tete(fr, 'Fils', fils, 'FILS DE NOE', 'Le', 'Les').
+tete(fr, 'Époux', 'époux', 'EPOUX DE NOE', 'Cet', 'Ces').          % invariable en x
+tete(fr, 'Fille', fille, 'FILLE DE NOE', 'La', 'Les').              % forme égale au lemme, mais ne finit pas par s, x, z
+tete(fr, 'Filles', fille, 'FILLES DE NOE', 'La', 'Les').            % finit par s, mais diffère du lemme
+tete(en, 'Son', son, 'SON OF NOAH', 'This', 'These').
+tete(en, 'Sons', son, 'SONS OF NOAH', 'This', 'These').
+
+invariable(fr, Forme, Lemme) :- downcase_atom(Forme, Lemme), sub_atom(Lemme, _, 1, 0, C), memberchk(C, [s, x, z]).
+
+liste_det(aucun, []).          liste_det(sg, [sing]).          liste_det(pl, [plur]).
+liste_det(sg_pl, [sing, plur]). liste_det(pl_sg, [plur, sing]).
+
+graphie_attendue(L, Fo, Le, Dets, Number, N) :-
+    (   Dets = [D] -> nombre_du_trait(D, N)
+    ;   invariable(L, Fo, Le) -> N = indecidable
+    ;   nombre_du_trait(Number, N) ).
+
+items_tete(L, Fo, Le, DetS, DetP, Dets, Number, Texte, Items) :-
+    traits_nombre(Number, Tr),
+    det_mots(Dets, L, DetS, DetP, 1, DetMs),
+    ( L == fr -> Pr = m(m, de, de, 'ADP', '_', x, case), X = 'Noé' ; Pr = m(m, of, of, 'ADP', '_', x, case), X = 'Noah' ),
+    % « Voici » / « Here » : la tête n'ouvre pas la phrase (une majuscule initiale la ferait lire comme un nom propre)
+    ( L == fr -> V = 'Voici' ; V = 'Here' ),
+    append([m(v, V, V, 'VERB', '_', 0, root)|DetMs],
+           [m(tete, Fo, Le, 'NOUN', Tr, v, obj), Pr, m(x, X, X, 'PROPN', '_', tete, nmod),
+            m(point, '.', '.', 'PUNCT', '_', v, punct)], Items0),
+    finir(Items0, Texte, Items).
+det_mots([], _, _, _, _, []).
+det_mots([N|Ns], L, DS, DP, K, [m(Id, F, Lemme, 'DET', Tr, tete, det)|Ms]) :-
+    atom_concat(det, K, Id), ( N == sing -> F = DS ; F = DP ),
+    ( L == fr -> Lemme = le ; Lemme = this ), traits_nombre(N, Tr),
+    K1 is K + 1, det_mots(Ns, L, DS, DP, K1, Ms).
+
+lire_tete(L, Items, Texte, Nombres, Cle, Options, Fs) :-
+    poser_lexique([Cle-Nombres]),
+    conllu_de(Texte, Items, Conllu), conllu_phrases(Conllu, Phrases), atom_string(Texte, T),
+    once(interpretation:interpreter(T, L, description, 0, Phrases, Fs, Options)).
+
+cas_graphie(L, Fo, Le, Cle, DetS, DetP, IdDet, Dets, Number) :-
+    tete(L, Fo, Le, Cle, DetS, DetP), liste_det(IdDet, Dets), member(Number, [sing, plur, sans]).
+
+:- begin_tests(rp_nombre_graphie, [cleanup(retirer_lexique)]).
+test(graphie_et_nombre, [forall(cas_graphie(L, Fo, Le, Cle, DetS, DetP, IdDet, Dets, Number))]) :-
+    assertion(IdDet \== x),
+    items_tete(L, Fo, Le, DetS, DetP, Dets, Number, Texte, Items), options_jonction(O),
+    % non-vacuité : la forme est citée quand la règle ne joue pas, et c'est la jonction qui la cite
+    lire_tete(L, Items, Texte, [pluriel, singulier], Cle, O, F0), noms_de_la_cle(F0, Cle, I0), assertion(I0 = [_]),
+    lire_tete(L, Items, Texte, [pluriel], 'CLE ABSENTE', O, F2), noms_de_la_cle(F2, Cle, I2), assertion(I2 == []),
+    lire_tete(L, Items, Texte, [pluriel], Cle, O, F1), noms_de_la_cle(F1, Cle, I1),
+    graphie_attendue(L, Fo, Le, Dets, Number, N),
+    ( N == singulier -> Attendu = 0 ; Attendu = 1 ), length(I1, Lu),
+    ( Lu == Attendu -> true
+    ; format(user_error, "« ~w » Number ~w : ~w nom(s) ~w, attendu ~w~n", [Texte, Number, Lu, Cle, Attendu]), fail ).
+:- end_tests(rp_nombre_graphie).
+
+% ================================================================================================================================
 % Générateur (la règle est générale) : cas composés au hasard ; l'oracle ci-dessous ne lit que la spécification
 % ================================================================================================================================
-% le déterminant qui porte un nombre (§ 7.5, 1) ; « the » n'en porte pas ; « a » n'est employé qu'avec Number=Sing
+% le déterminant qui porte un nombre (§ 7.5, 1) ; « the » n'en porte pas ; « a » n'est employé qu'avec Number=Sing ; deux
+% déterminants en désaccord (le_les, this_these…) n'en donnent aucun
 nombre_du_determinant(le, singulier).  nombre_du_determinant(un, singulier).  nombre_du_determinant(ce, singulier).
 nombre_du_determinant(un_seul, singulier). nombre_du_determinant(du, singulier). nombre_du_determinant(this, singulier).
 nombre_du_determinant(les, pluriel).   nombre_du_determinant(ces, pluriel).   nombre_du_determinant(des, pluriel).
@@ -510,13 +631,14 @@ nombre_du_determinant(portrait_des, pluriel). nombre_du_determinant(these, pluri
 
 nombre_du_trait(sing, singulier). nombre_du_trait(plur, pluriel). nombre_du_trait(sans, indecidable).
 
-% nombre_dans_le_texte(+Cas, -N) : premier indice qui décide (déterminant ; apposition, pour la graphie invariable « fils » ;
-% Number ; sinon indécidable)
-nombre_dans_le_texte(fr(Appos, _, Det, Number, _), N) :-
+% nombre_dans_le_texte(+Cas, -N) : premier indice qui décide. En français, toutes les têtes sont « fils » (graphie invariable) :
+% déterminant ; apposition ; Number ne décide pas ; sinon indécidable. En anglais la graphie distingue les nombres : déterminant ;
+% Number ; sinon indécidable.
+nombre_dans_le_texte(fr(Appos, _, Det, _, _), N) :-
     (   nombre_du_determinant(Det, N0) -> N = N0
     ;   Appos == sem -> N = singulier
     ;   Appos == sem_et_cham -> N = pluriel
-    ;   nombre_du_trait(Number, N) ).
+    ;   N = indecidable ).
 nombre_dans_le_texte(en(_, _, _, Det, _, Number, _), N) :-
     ( nombre_du_determinant(Det, N0) -> N = N0 ; nombre_du_trait(Number, N) ).
 
@@ -534,10 +656,9 @@ tirer_fr(fr(Appos, Part, Det, Number, Poss)) :-
     (   Part \== aucun -> Det = aucun                               % « des » = de les : le partitif porte son déterminant
     ;   Appos == sem_et_cham -> un_des([aucun, les, ces], Det)
     ;   Appos == sem -> un_des([aucun, le, un], Det)
-    ;   un_des([aucun, aucun, le, un, ce, un_seul, du, les, ces, des, portrait_des, deux], Det)
+    ;   un_des([aucun, aucun, le, un, ce, un_seul, du, les, ces, des, portrait_des, deux, le_les, les_le], Det)
     ),
-    % « deux » ne décide pas ; le cas « numéral sans déterminant, Number=Sing » n'est pas fixé : non tiré
-    ( Det == deux -> un_des([plur, sans], Number) ; un_des([sing, plur, sans], Number) ).
+    un_des([sing, plur, sans], Number).
 tirer_en(en(Appos, Part, Constr, Det, Forme, Number, Poss)) :-
     un_des([aucun, aucun, shem, shem_et_ham], Appos),
     un_des([aucun, aucun, aucun, one_of, two_of], Part),
@@ -548,8 +669,8 @@ tirer_en(en(Appos, Part, Constr, Det, Forme, Number, Poss)) :-
         ( Constr == genitif -> Det = aucun, Poss = noah ; un_des([noah, noah_lot, filippo], Poss), det_possible(Forme, Det) ),
         number_possible(Forme, Det, Number)
     ).
-det_possible(son, D) :- un_des([aucun, the, a, this], D).
-det_possible(sons, D) :- un_des([aucun, the, these, two], D).
+det_possible(son, D) :- un_des([aucun, the, a, this, this_these], D).
+det_possible(sons, D) :- un_des([aucun, the, these, two, these_this], D).
 % Number cohérent ou absent ; contraire seulement sous « this » et « these », qui décident
 number_possible(son, this, N) :- !, un_des([sing, plur, sans], N).
 number_possible(sons, these, N) :- !, un_des([sing, plur, sans], N).
@@ -579,15 +700,42 @@ campagne(Graine, N) :-
     length(Echecs, NE),
     format(user_error, "generateur rp_nombre : graine ~w, ~w cas, ~w echecs~n", [Graine, N, NE]),
     assertion(NE == 0).
-nombre_de_cas(N) :- ( getenv('OEDIPAMAAS_CAS_NOMBRE', A), atom_number(A, N) -> true ; N = 400 ).
+% la même campagne pour la branche : le trait exposé, et I-P7 sur tout texte que la jonction doit écarter. Les déterminants en
+% désaccord sont écartés (ce qui est exposé alors n'est pas fixé).
+un_cas_branche(I, Graine) :-
+    tirer_cas(C),
+    (   determinants_en_desaccord(C) -> true
+    ;   lu_branche(C, Fs, T),
+        (   tete_de_relation(Fs, E) -> true ; format(user_error, "graine ~w cas ~w : « ~w » sans relation~n", [Graine, I, T]), fail ),
+        trait_expose(C, Attendu), ( Attendu == absent -> Ns = [] ; Ns = [Attendu] ),
+        nombres_exposes(Fs, E, Lus),
+        (   Lus == Ns -> true
+        ;   format(user_error, "graine ~w cas ~w : « ~w » ~q : nombre_grammatical ~q, attendu ~q~n", [Graine, I, T, C, Lus, Ns]), fail ),
+        (   joint_attendu([pluriel], C) -> true
+        ;   \+ branche_admise(Fs, E) -> true
+        ;   format(user_error, "graine ~w cas ~w : « ~w » ~q : la branche admet la tête (I-P7)~n", [Graine, I, T, C]), fail )
+    ).
 
-:- begin_tests(rp_nombre_generateur, [cleanup(retirer_lexique)]).
-test(graine_fixee) :- nombre_de_cas(N), campagne(1101, N).
-test(graine_variable) :-
-    ( getenv('OEDIPAMAAS_GRAINE_NOMBRE', A), A \== ''
+campagne_branche(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(I, ( between(1, N, I), \+ un_cas_branche(I, Graine) ), Echecs),
+    length(Echecs, NE),
+    format(user_error, "generateur rp_nombre (branche) : graine ~w, ~w cas, ~w echecs~n", [Graine, N, NE]),
+    assertion(NE == 0).
+
+graine_variable(G) :-
+    (   getenv('OEDIPAMAAS_GRAINE_NOMBRE', A), A \== ''
     ->  ( atom_number(A, G), integer(G) -> true ; domain_error('OEDIPAMAAS_GRAINE_NOMBRE : un entier', A) )
     ;   get_time(T), G is truncate(T * 1000) mod 1000000 ),
-    format(user_error, "OEDIPAMAAS_GRAINE_NOMBRE=~w~n", [G]), nombre_de_cas(N), campagne(G, N).
+    format(user_error, "OEDIPAMAAS_GRAINE_NOMBRE=~w~n", [G]).
+
+nombre_de_cas(N) :- ( getenv('OEDIPAMAAS_CAS_NOMBRE', A), atom_number(A, N) -> true ; N = 400 ).
+
+:- begin_tests(rp_nombre_generateur, [setup(poser_ressources_inertes), cleanup((retirer_lexique, retirer_ressources_inertes))]).
+test(graine_fixee) :- nombre_de_cas(N), campagne(1101, N).
+test(graine_variable) :- graine_variable(G), nombre_de_cas(N), campagne(G, N).
+test(branche_graine_fixee) :- nombre_de_cas(N), campagne_branche(1101, N).
+test(branche_graine_variable) :- graine_variable(G), nombre_de_cas(N), campagne_branche(G, N).
 % le générateur couvre les deux attendus (sinon il serait vrai à vide)
 test(le_tirage_couvre_les_deux_attendus) :-
     set_random(seed(1101)),
@@ -758,6 +906,7 @@ texte_i1(j2, fr, "Sem et Cham, fils de Noé, portent du bois.", present(N, ['FIL
 texte_i1(j3, fr, "Deux fils de Noé portent du bois.", present(N, ['FILS DE NOE'])) :- noah(N).
 texte_i1(j4, en, "The sons of Noah carry wood.", present(N, ['SONS OF NOAH'])) :- noah(N).
 texte_i1(j5, fr, "Le fils de Filippe porte du bois.", present(N, ['FILS DE FILIPPE'])) :- filippo(N).     % notation au singulier
+texte_i1(j6, fr, "Fils de Noé.", present(N, ['FILS DE NOE'])) :- noah(N).                % graphie invariable sans indice : joint
 
 :- dynamic sortie_commande/2.
 lancer_commande :-
