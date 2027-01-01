@@ -19,6 +19,11 @@ Avec une base, une donnée absente fait échouer un test qui la nomme. Seul l'h�
 | `OEDIPAMAAS_HERITAGE_BASE` | base d'avant E-H, libellés lus par UDPipe, avec les listes de noms de R-P (`base_rp_avant_eh` ; `base_ref_2712b`, sans R-P, est refusée depuis la PR #132) | héritage |
 | `OEDIPAMAAS_HERITAGE_AVANT_STANZA` | index Stanza sans E-H (`de956bc9…`) | héritage, 73A237 |
 | `OEDIPAMAAS_BASE_REF_1912` | base des références 1.4 (`donnees_1912/base` complétée) | D0-b A1, D-r R3 |
+| `OEDIPAMAAS_K_PRODUCTION`, `OEDIPAMAAS_K` | K de production, passe 1 (`k_production_2612`) | portée par les codes, mesure des étapes, lot parallèle |
+| `OEDIPAMAAS_REGISTRE` | registre des défauts 1.1.0 (`registre_ressources_110`) | C14 |
+| `OEDIPAMAAS_BASE_CHEMIN` | la base contrôlée (`OEDIPAMAAS_BASE`), comme sur main | témoin indépendant de la politique |
+| `OEDIPAMAAS_WOLF`, `OEDIPAMAAS_WN_PROLOG` | WOLF (`donnees_1912`) et WordNet Prolog (`conservation_integration_2412`) | désignation relationnelle |
+| `OEDIPAMAAS_CI_BASE`, `OEDIPAMAAS_BASE_DR` | la base contrôlée (`OEDIPAMAAS_BASE`, posée avant) | D0, D0-b, E-2 ; désignation relationnelle |
 
 INV-NEC (`test_inv_nec_base.pl`) ne demande que la base.
 
@@ -29,6 +34,45 @@ INV-NEC (`test_inv_nec_base.pl`) ne demande que la base.
 détecter une régression de celui-ci : c'est voulu. Le code courant est jugé par les groupes synthétiques, les lignes
 réelles et `differentiel_moteur_sur_les_lignes_d_avant`. La garde « index d'après périmé » admet cet index à sa seule somme
 sha256 ; tout autre fichier plus ancien que le code reste refusé.
+
+## Liste des sauts de la CI et mode « données exigées »
+
+`outils/ci/tests_sautes.tsv` (fichier, groupe ou test, condition, ce qui la lève) se régénère du journal du job `tests` de
+`main`, et de lui seul ; le même journal donne le même fichier :
+
+```bash
+gh api repos/<dépôt>/actions/jobs/<ID>/logs > job_tests.log
+swipl outils/ci/liste_tests_sautes.pl job_tests.log
+```
+
+Ce qui lève chaque saut est écrit dans `outils/ci/regles_sauts.pl` : un saut nouveau sans règle fait échouer la
+génération.
+
+Avec `OEDIPAMAAS_EXIGER_DONNEES=1` (et `OEDIPAMAAS_BASE`, obligatoire ; `0` ou variable absente : rien ne change),
+`tests/plunit_sauts.pl` fait de chaque saut à lever, ou sans règle, un échec écrit aussitôt
+(`ERROR: PLUNIT-ECHEC-SAUT <fichier> <groupe> : condition … ; donnée manquante : …`), et `swipl` sort en échec. Restent
+hors contrôle, annoncés par `PLUNIT-SAUT-HORS-CONTROLE` : les graines variables facultatives, l'acceptation D0 à sortie
+figée (`OEDIPAMAAS_D0_ACCEPTATION=1`), les chaînes sur extraits (`*_chaine_ci`, jouées par `tests.yml`), l'index complet de
+l'héritage (facultatif, ci-dessous), les tests liés à la graine par défaut, le groupe synthétique réservé aux exécutions
+sans base et ceux qui demandent une capacité du système (`regr_s9`, lancement de `swipl`).
+
+**Données sans archive sous `/mnt/project-files/`** : leurs sauts restent des échecs nommés dans ce mode. Index :
+`OEDIPAMAAS_INDEX_AVANT`, `…_INDEX_APRES`, `…_INDEX_C14`, `…_INDEX_SANS_C14`, `…_INDEX_AVANT_LOT1`, `…_INDEX_APRES_LOT1`,
+`…_INDEX_AVANT_LOT2`, `…_INDEX_APRES_LOT2`, `…_INDEX_AVANT_F5A`, `…_INDEX_AVANT_FCR`/`_APRES_FCR`,
+`…_DEFINITIONS_AVANT_FCR`/`_APRES_FCR`, `…_LISTE_LOT3`, `…_CODE_ORIGINE`. Différentiels : `…_APPELS_VERIF`, `…_K_COMPILE`, `…_P2_BASE`, `…_P2_K`,
+`…_P2_ENTREE`. La base « avant » de R-P (`OEDIPAMAAS_BASE_AVANT`, `test_rp_v3_spec`). Les K de `test_rangs_spec` (`essai/k1`, `k2` de `modes_2612` : liens vers des dossiers non archivés) et les
+K verticaux de `test_k_verticale` et `test_commande_04`. `verdicts.tsv` du lot 2. Sur la branche `donnees/banc-graphes`
+seulement : `retenus_conditions.tsv` (`OEDIPAMAAS_RETENUS_LOT2`), les listes `LOT1_candidats_*.tsv`
+(`OEDIPAMAAS_LOT1_BORNES`, `triage_1512/`) et `etudes_2012/chantier_r/n_prototype/`. Enfin
+`libelles_lus.qlf`, qu'une base de référence ne porte pas (`test_analyse_corrigee_base`).
+
+Deux données ont un chemin fixe, sans variable ; elles se restaurent à la main :
+
+```bash
+mkdir -p /home/user/donnees/k/iconclass_04/graines /home/user/donnees/ressources
+cp /mnt/project-files/pivot_022_2612/graines/graines.pl /home/user/donnees/k/iconclass_04/graines/
+cp -r /mnt/project-files/canal_sujets_lots_2212/wikidata_iconclass_2012 /home/user/donnees/ressources/
+```
 
 ## Archives et restauration
 
@@ -52,12 +96,19 @@ cp -L /mnt/project-files/campagne_b_rp/base_dr_e7e1e44d/apres/* $D/base_rp_avant
 cp /mnt/project-files/tests_base_integrale/heritage_rp/noms_joints_index.pl $D/base_rp_avant_eh/
 cp /mnt/project-files/donnees_1912/base/* $D/base_ref_d0b/
 for f in "$BI"/*; do [ -e $D/base_ref_d0b/${f##*/} ] || cp "$f" $D/base_ref_d0b/; done   # iconclass, wordnet, etc.
+mkdir -p $D/k_production_p1
+cat /mnt/project-files/k_production_2612/passe1.tar.xz.part* | tar -xJf - -C $D/k_production_p1
+tar -xJf /mnt/project-files/registre_ressources_110/registre_ressources_1_1_0.tar.xz -C $D
+mkdir -p $D/wolf $D/wnprolog
+cp /mnt/project-files/donnees_1912/ressources/omw/omw-1.4/fra/wn-data-fra.tab $D/wolf/
+tar -xJf /mnt/project-files/conservation_integration_2412/sources_publiques.tar.xz -C $D/wnprolog prolog
 ```
 
 ## Lancement
 
-`OEDIPAMAAS_UDPIPE`, `OEDIPAMAAS_MODELES` et `OEDIPAMAAS_WOLF` posées comme d'ordinaire ; `OEDIPAMAAS_INDEX_PERIME=accepter` seulement si la
-base intégrale est d'un code antérieur.
+`OEDIPAMAAS_UDPIPE` et `OEDIPAMAAS_MODELES` posées comme d'ordinaire ; `OEDIPAMAAS_INDEX_PERIME=accepter` seulement si la
+base intégrale est d'un code antérieur. Pour le contrôle avant fusion, ajouter `export OEDIPAMAAS_EXIGER_DONNEES=1` et
+jouer les fichiers de `outils/ci/tests_sautes.tsv` au lieu des sept ci-dessous.
 
 ```bash
 export OEDIPAMAAS_BASE=$BI ; . outils/ci/env_base_integrale.sh

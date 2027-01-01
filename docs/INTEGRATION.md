@@ -20,10 +20,11 @@ en plus de la revue de code, une revue ciblée par l'auditeur sémantique.
 
 ## 2. Les fichiers plunit sautés en CI (règle du 27/12, précisée le 28/12)
 
-En CI, une partie des fichiers plunit qui demandent une base intégrale sont sautés : ils sont 54 au 28/12 (55 avec `test_heritage_noms.pl`). Leur
-liste est archivée avec chaque comparaison. Elle ne couvre pas les groupes sautés à l'intérieur d'un fichier joué en
-CI : on y ajoute donc `test_heritage_noms.pl`, en attendant que la liste soit régénérée à partir des lignes
-`PLUNIT-SAUT` de la CI, groupes compris.
+En CI, une partie des fichiers plunit, ou de leurs groupes et tests, est sautée. La liste est
+`outils/ci/tests_sautes.tsv` : elle est régénérée du journal du job `tests` de `main` à partir de toutes les lignes
+`PLUNIT-SAUT` (311 sauts dans 76 fichiers au 1/1/2027, commit `32736e12` ; commande : `docs/TESTS_BASE_INTEGRALE.md`). Elle
+n'est pas tenue à la main. Un contrôle omis dans le corps d'un test réussi, ou un groupe déclaré seulement avec une base
+(`:- if`), n'y figure pas.
 
 **Contrôle sur base intégrale, condition de fusion (§ 10 des arbitrages du 31/12).** Une CI verte sur extraits ne
 suffit pas. Le contrôle ci-dessous est exigé pour toute PR qui touche l'empreinte de la chaîne de la base, le moteur,
@@ -35,7 +36,10 @@ dans la PR. Plusieurs PR peuvent partager un contrôle si c'est leur fusion comb
 GitHub n'est activé (question de coût à part), le contrôle se lance à la main dans le conteneur.
 
 **Avant chaque fusion qui touche le moteur, la compilation ou la chaîne de la base :**
-1. On joue ces 54 fichiers sur `main` et sur la branche, chacun avec sa base.
+1. On joue les fichiers de `tests_sautes.tsv` sur `main` et sur la branche, chacun avec sa base, avec
+   `OEDIPAMAAS_EXIGER_DONNEES=1` : un saut que l'environnement doit lever est alors un échec nommé
+   (`ERROR: PLUNIT-ECHEC-SAUT`, donnée manquante comprise). Le mode n'agit que si `installer_plunit_sauts` est appelé
+   (commande : `docs/TESTS_BASE_INTEGRALE.md`, « Lancement »).
 2. Les libellés sont lus par la base Stanza en vigueur (D18 bis) et les textes par UDPipe. On ne construit plus de base
    de référence avec `--udpipe`, qui est réservé à la base de la CI.
 3. Un échec nouveau sur la branche bloque la fusion. Les échecs déjà présents sur `main` ne bloquent pas, mais le
