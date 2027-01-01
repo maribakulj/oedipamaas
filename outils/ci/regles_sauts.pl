@@ -10,7 +10,8 @@
       donnees            une base, une donnée, un outil ou une variable que l'environnement intégral doit fournir : en mode
                          « données exigées », le saut est un échec ;
       hors(Raison)       ce que l'environnement intégral ne lève pas par construction (graine facultative, drapeau d'acceptation,
-                         chaîne sur EXTRAITS jouée par tests.yml, capacité du système, index facultatif) : le saut est annoncé, sans échec.
+                         chaîne sur EXTRAITS jouée par tests.yml, capacité du système, index facultatif, référence figée révolue) :
+                         le saut est annoncé, sans échec.
 
     Exigences (toutes requises) :
       var(V)             la variable V est posée, non vide ;
@@ -41,6 +42,9 @@ tsv_lot2([defaut('OEDIPAMAAS_RETENUS_LOT2',
 chaine_ci([fichier('OEDIPAMAAS_CI_BASE'), fichier('OEDIPAMAAS_UDPIPE'), fichier('OEDIPAMAAS_MODELES')]).
 commande_base([base('requetes_index.pl'), fichier('OEDIPAMAAS_UDPIPE'), fichier('OEDIPAMAAS_MODELES')]).
 lecteur_base([var('OEDIPAMAAS_BASE'), fichier('OEDIPAMAAS_UDPIPE'), fichier('OEDIPAMAAS_MODELES')]).
+% test_etiquettes : les quatre fichiers que son base_la/1 exige
+etiquettes_base([base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('requetes_index.pl')]).
+etiquettes_chaine([etiquettes_base, fichier('OEDIPAMAAS_UDPIPE'), fichier('OEDIPAMAAS_MODELES')]).
 
 base_integrale_rp([base('noms_joints_index.pl'), base('definitions_index.pl'), base('requetes_index.pl'), base('wordnet.qlf')]).
 base_dr(defaut('OEDIPAMAAS_BASE_DR', '/home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5', 'requetes_index.pl')).
@@ -59,7 +63,7 @@ regle_saut(F, C, Classe, Es) :-
     maplist(developper, Es0, Ls),
     append(Ls, Es).
 
-developper(J, Es) :- jeu(J, Es), !.
+developper(J, Es) :- jeu(J, Es0), !, maplist(developper, Es0, Ls), append(Ls, Es).
 developper(E, [E]).
 
 jeu(udpipe, Es) :- udpipe(Es).
@@ -74,6 +78,8 @@ jeu(tsv_lot2, Es) :- tsv_lot2(Es).
 jeu(chaine_ci, Es) :- chaine_ci(Es).
 jeu(commande_base, Es) :- commande_base(Es).
 jeu(lecteur_base, Es) :- lecteur_base(Es).
+jeu(etiquettes_base, Es) :- etiquettes_base(Es).
+jeu(etiquettes_chaine, Es) :- etiquettes_chaine(Es).
 
 r('test_analyse_corrigee_base.pl', configure, donnees, [base('wordnet.qlf'), base('libelles_lus.qlf')]).
 r('test_analyse_corrigee_spec.pl', base_disponible, donnees, [base('wordnet.qlf'), base('iconclass.qlf'), base('libelles_lus.qlf', 'libelles_lus.pl')]).
@@ -127,6 +133,22 @@ r('test_discours.pl', chaine_ou_saut, donnees, [base('wordnet.qlf'), base('resso
 r('test_dr_oracle_tete_wordnet.pl', disponibles, donnees,
   [wordnet_prolog, defaut('OEDIPAMAAS_WOLF', '/home/user/donnees/ressources/omw/omw-1.4/fra/wn-data-fra.tab', '')]).
 r('test_e2_passe_narratif.pl', groupe_voulu(_), donnees, [chaine_ci]).
+r('test_etiquettes.pl', chaine_ou_saut, donnees, [etiquettes_chaine]).
+r('test_etiquettes.pl', (chaine_ou_saut, base_ou_saut), donnees, [etiquettes_chaine]).
+r('test_etiquettes.pl', base_ou_saut, donnees, [etiquettes_base]).
+% la référence figée ne vaut que sur la base de son relevé (base_figee/1 de donnees_portee/sans_etiquettes.pl) : décision du
+% 1/1 (docs/TESTS_BASE_INTEGRALE.md)
+r('test_etiquettes.pl', reference_applicable,
+  hors('référence relevée sous le protocole 1.9 et la base requetes 7212f150… (commit 856d3a11), révolus ; la garantie (sortie sans option identique à main) a été refaite hors test sur 40 notices, 4 307 codes, à la reprise de main avant la PR 195'),
+  [etiquettes_chaine, autre('la base du relevé de la référence figée (versions.base égal à base_figee), index non périmé')]).
+r('test_fcr_degre.pl', base_donnee, donnees,
+  [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('libelles_lus.pl'),
+   base('defauts_ressource.pl', 'requetes_index.code.empreinte')]).
+% la condition admet une seule des deux variables ; le test échoue alors : les deux sont exigées
+r('test_fcr_degre.pl', index_donnes, donnees,
+  [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('libelles_lus.pl'),
+   base('defauts_ressource.pl', 'requetes_index.code.empreinte'),
+   fichier('OEDIPAMAAS_INDEX_AVANT_DEG'), fichier('OEDIPAMAAS_INDEX_APRES_DEG')]).
 r('test_fcr_spec.pl', base_donnee, donnees, [var('OEDIPAMAAS_BASE')]).
 r('test_fcr_spec.pl', definitions_donnees, donnees,
   [var('OEDIPAMAAS_BASE'), un_de([var('OEDIPAMAAS_DEFINITIONS_AVANT_FCR'), var('OEDIPAMAAS_DEFINITIONS_APRES_FCR')])]).
@@ -134,10 +156,18 @@ r('test_fcr_spec.pl', index_donnes, donnees,
   [var('OEDIPAMAAS_BASE'), un_de([var('OEDIPAMAAS_INDEX_AVANT_FCR'), var('OEDIPAMAAS_INDEX_APRES_FCR')])]).
 r('test_garde_document.pl', getenv('OEDIPAMAAS_GRAINE_GARDE', _), graine, [var('OEDIPAMAAS_GRAINE_GARDE')]).
 r('test_garde_parallele_chaine_ci.pl', chaine_ou_saut, extraits, [var('OEDIPAMAAS_CI_CHAINE'), chaine_ci]).
+r('test_genre_oeuvre.pl', base_disponible, donnees,
+  [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf', 'ressources.pl'), base('libelles_lus.qlf', 'libelles_lus.pl'),
+   base('defauts_ressource.pl', 'requetes_index.code.empreinte')]).
+r('test_genre_oeuvre.pl', index_disponibles, donnees,
+  [fichier('OEDIPAMAAS_GENRE_INDEX_AVANT'), fichier('OEDIPAMAAS_GENRE_INDEX_APRES')]).
 r('test_heritage_noms.pl', apres_disponible, hors('index complet de l\'héritage, facultatif (docs/TESTS_BASE_INTEGRALE.md)'),
   [fichier('OEDIPAMAAS_INDEX_APRES')]).
 r('test_heritage_noms.pl', base_disponible, donnees,
   [defaut('OEDIPAMAAS_HERITAGE_BASE', base, 'requetes_index.pl')]).
+r('test_identite_categories_protocole_independant.pl', donnees_presentes, donnees,
+  [defaut('OEDIPAMAAS_BASE_CHEMIN', '/home/user/donnees/chemin_2612/base', 'requetes_index.pl'), udpipe,
+   autre('la révision de référence de la 1.9 (OEDIPAMAAS_REF_19) dans l\'historique git')]).
 r('test_index_fraicheur.pl', base_reelle(_), donnees,
   [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('libelles_lus.pl'), base('definitions_index.pl')]).
 r('test_index_fraicheur.pl', (base_reelle(_), udpipe_configure), donnees, [base_pl, udpipe]).

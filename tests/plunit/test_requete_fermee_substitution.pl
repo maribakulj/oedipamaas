@@ -112,9 +112,12 @@ rfss_paires(Paires, F) :-
 rfss_q(T, S) :- format(string(S), "~q", [T]).
 
 % --- l'outil ------------------------------------------------------------------------------------------------------------------------
-rfss_lancer_dans(Racine, Argv, Env0, Code, Err) :-
+rfss_lancer_dans(Racine, Argv, Env0, Code, Err) :- rfss_lancer_dans(Racine, [], Argv, Env0, Code, Err).
+% Avant : des options de swipl placées avant le script (un crochet de test posé par -g, sans toucher à l'outil)
+rfss_lancer_dans(Racine, Avant, Argv, Env0, Code, Err) :-
     ( memberchk('OEDIPAMAAS_INDEX_PERIME'=_, Env0) -> Env1 = Env0 ; Env1 = ['OEDIPAMAAS_INDEX_PERIME'=accepter|Env0] ),
-    process_create(path(swipl), ['--stack-limit=3g', 'outils/mesure/requete_fermee.pl'|Argv],
+    append(['--stack-limit=3g'|Avant], ['outils/mesure/requete_fermee.pl'|Argv], Args),
+    process_create(path(swipl), Args,
                    [cwd(Racine), environment(['LC_ALL'='C.UTF-8'|Env1]), stdout(pipe(O)), stderr(pipe(E)), process(Pid)]),
     read_string(O, _, _), read_string(E, _, Err), close(O), close(E),
     process_wait(Pid, exit(Code)).
@@ -122,8 +125,11 @@ rfss_lancer(Argv, Env, Code, Err) :- rfss_racine(R), rfss_lancer_dans(R, Argv, E
 
 % une exécution qui doit réussir : Sortie neuve
 rfss_outil_base(Quoi, Paires, Docs, Extra, Env, Sortie) :-
+    rfss_outil_base(Quoi, [], Paires, Docs, Extra, Env, Sortie).
+rfss_outil_base(Quoi, Avant, Paires, Docs, Extra, Env, Sortie) :-
     rfss_paires(Paires, P), rfss_jsonl(Docs, E), rfss_base(Quoi, B), rfss_k(K), tmp_file(rfss_sortie, Sortie),
-    rfss_lancer([P, E, Sortie, '--base', B, '--k', K, '--k-essai'|Extra], Env, Code, Err),
+    rfss_racine(R),
+    rfss_lancer_dans(R, Avant, [P, E, Sortie, '--base', B, '--k', K, '--k-essai'|Extra], Env, Code, Err),
     (   Code == 0 -> true
     ;   format(user_error, "outil en échec (code ~w) :~n~s~n", [Code, Err]), throw(rfss_outil_en_echec(Code)) ).
 rfss_outil(Paires, Docs, Extra, Sortie) :- rfss_outil_base(subst, Paires, Docs, Extra, [], Sortie).
@@ -1173,16 +1179,36 @@ rfss_reecrire(Brute, S) :-
     with_output_to(string(S), json_write_dict(current_output, D, [width(0), null(null)])).
 
 rfss_comparer_versions(Quoi, Paires, Docs, Extra) :-
-    rfss_outil_base(Quoi, Paires, Docs, Extra, [], S11),
+    rfss_comparer_versions(Quoi, [], Paires, Docs, Extra, _).
+% Lignes : les lignes de la version courante (les mêmes, hors les trois champs ajoutés, que celles de la 1.0)
+rfss_comparer_versions(Quoi, Avant, Paires, Docs, Extra, Lignes) :-
+    rfss_outil_base(Quoi, Avant, Paires, Docs, Extra, [], S11),
     rfss_miroir(T), rfss_paires(Paires, P), rfss_jsonl(Docs, E), rfss_base(Quoi, B), rfss_k(K), tmp_file(rfss_v10, S10),
-    rfss_lancer_dans(T, [P, E, S10, '--base', B, '--k', K, '--k-essai'|Extra], [], Code, Err),
+    rfss_lancer_dans(T, Avant, [P, E, S10, '--base', B, '--k', K, '--k-essai'|Extra], [], Code, Err),
     (   Code == 0 -> true ; format(user_error, "~s~n", [Err]), fail ),
     rfss_lignes_brutes(S10, L10), rfss_lignes_brutes(S11, L11),
     % la réécriture est fidèle : appliquée à la 1.0, elle rend les mêmes octets
     maplist(rfss_reecrire, L10, L10r), L10r == L10,
     maplist(rfss_reecrire, L11, L11r),
     (   L11r == L10 -> true ; format(user_error, "1.0 : ~w~n1.1 : ~w~n", [L10, L11r]), fail ),
-    length(L10, N), length(Paires, N).
+    length(L10, N), length(Paires, N),
+    maplist(rfss_parse, L11, Lignes).
+
+% --- l'interruption, sans course ------------------------------------------------------------------------------------------------
+% Un délai de 1 µs était à la portée de l'horloge : la lecture d'un texte pouvait finir avant l'alarme, et les deux processus
+% rendaient alors des `etape` différentes (« lecture » dans l'un, « noyau » dans l'autre) : test instable.
+% Lecture : 1e-300 s disparaît dans l'addition à l'heure du début (échéance = début) : l'échéance est passée avant toute lecture.
+% Noyau : un crochet posé par -g ralentit satisfaction:satisfaire/5 quand elle reçoit temps(_) (jamais à l'échauffement, qui n'en
+% passe pas) ; la lecture a 5 s, l'alarme réelle tombe pendant la satisfaction. La paire suivante du même texte trouve l'échéance
+% passée. Le sommeil est borné : sans interruption, le statut serait rendu et le test échouerait.
+rfss_crochet_noyau_lent(['-g', G]) :-
+    G = 'use_module(library(prolog_wrap)), wrap_predicate(satisfaction:satisfaire(_,_,_,O,_), rfss_lent, W, ((memberchk(temps(_), O) -> sleep(60) ; true), W))'.
+
+rfss_etapes(Lignes, Es) :-
+    findall(I-N-St-Et,
+            ( member(L, Lignes), atom_string(I, L.id_texte), atom_string(N, L.notation), atom_string(St, L.statut),
+              ( get_dict(etape, L, Et0) -> atom_string(Et, Et0) ; Et = aucune ) ),
+            Es).
 
 test(la_reference_est_la_version_1_0) :-
     rfss_reference_1_0(F), crypto_file_hash(F, H, [algorithm(sha256), encoding(octet)]),
@@ -1202,9 +1228,19 @@ test(jeu_de_l_implementeur) :-
     rfss_comparer_versions(impl, ['b'-'T1', 'a'-'T1', 'a'-'T2', 'a'-'T3', 'a'-'T4', 'r'-'T5', 'a'-'T6', 't'-'T1'],
         [ _{id: "a", description: "Une licorne est couchée.", langue: "fr"}, _{id: "b", description: "Un dragon est couché.", langue: "fr"},
           _{id: "t", titre: "Licorne", langue: "fr"}, _{id: "r", description: "Une femme tient une licorne.", langue: "fr"} ], []), !.
-% limite : interruption
+% limite : interruption (échéance passée avant la lecture)
 test(delai_quasi_nul) :-
-    rfss_docs([a, b], D), rfss_comparer_versions(subst, ['a'-'99A(LICORNE)', 'b'-'99A(LION)', 'a'-'99A(SANS)'], D, ['--delai', '0.000001']), !.
+    rfss_docs([a, b], D),
+    rfss_comparer_versions(subst, [], ['a'-'99A(LICORNE)', 'b'-'99A(LION)', 'a'-'99A(SANS)'], D, ['--delai', '1.0e-300'], Ls),
+    rfss_etapes(Ls, Es),
+    Es == [ a-'99A(LICORNE)'-interrompu-lecture, b-'99A(LION)'-interrompu-lecture, a-'99A(SANS)'-sans_requete-aucune ], !.
+% limite : interruption dans le noyau, lecture faite (alarme pendant la satisfaction, puis échéance déjà passée pour la paire suivante)
+test(delai_atteint_dans_le_noyau) :-
+    rfss_docs([a, b], D), rfss_crochet_noyau_lent(C),
+    rfss_comparer_versions(subst, C, ['a'-'99A(LICORNE)', 'a'-'99A(LION)', 'b'-'99A(LION)', 'a'-'99A(SANS)'], D, ['--delai', '5'], Ls),
+    rfss_etapes(Ls, Es),
+    Es == [ a-'99A(LICORNE)'-interrompu-noyau, a-'99A(LION)'-interrompu-noyau, b-'99A(LION)'-interrompu-noyau,
+            a-'99A(SANS)'-sans_requete-aucune ], !.
 % propriété (graine) : des lots aléatoires sur la base de substitution
 test(lots_aleatoires) :-
     rfss_semer,
