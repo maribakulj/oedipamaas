@@ -57,7 +57,8 @@ qu'est la règle. Les leurres sont publiés à titre descriptif : ce que la règ
 verdict qu'aurait donné chaque lecteur seul. **Contre-annotation** : 40 mots par étiquette et par langue, tirés au hasard avant le jugement, accords compris, sont relus à l'aveugle par l'auditeur, un modèle
 différent ; son accord avec la réponse finale est publié, avec le verdict obtenu si l'on corrige les comptes par son taux de désaccord. Les juges sont des modèles : ce ne sont pas des jugements humains, et les deux lecteurs peuvent partager leurs erreurs.
 
-**Code.** Le commit de fusion de l'option, inscrit avant le tirage. Textes lus par UDPipe, titre déclaré quand la notice en a un. Graine 20270111. Aucun changement de la règle, du critère, des tailles ou de la consigne après la première
+**Code.** Le moteur du commit 8eb12d46 de la PR 192 (réunie avec `main` 32736e12). L'étiquette d'un mot ne dépend que du lecteur : on n'attend donc pas la fusion pour tirer. Si la fusion change le lecteur, on relit les mêmes
+textes avec le code fusionné et on publie tout mot dont l'étiquette change ; le verdict porte sur le code mesuré. Textes lus par UDPipe, titre déclaré quand la notice en a un. Graine 20270111. Aucun changement de la règle, du critère, des tailles ou de la consigne après la première
 lecture.
 
 **Ce qui est su d'avance.** Sur les notices de réglage, les codes étiquetés sont jugés justes, donc montrés, dans 3 cas sur 204 (`mention`, anglais), 6 sur 113 (`oeuvre`, anglais), 0 sur 6 et 2 sur 114 (français). Ces notices ont servi à écrire la
