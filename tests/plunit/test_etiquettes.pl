@@ -29,6 +29,7 @@
 :- use_module(aide_portee).
 :- use_module('../../oedipamaas/socle/interpretation').
 :- use_module('../../oedipamaas/socle/udpipe', []).
+:- use_module('../../oedipamaas/socle/json_fixe', []).
 :- use_module('../../oedipamaas/socle/protocole', [valider_sortie/2]).
 :- use_module('../../oedipamaas/k/figuration_lexique', []).
 :- use_module(library(plunit)).
@@ -711,7 +712,22 @@ neutraliser(L0, L) :-
 empreinte_de_ligne(L, H) :- neutraliser(L, N), crypto_data_hash(N, H, [algorithm(sha256), encoding(utf8)]).
 
 identifiant_et_empreinte(L, Id-H) :-
-    atom_json_dict(L, J, []), atom_string(Id, J.document), empreinte_de_ligne(L, H).
+    atom_json_dict(L, J, []), atom_string(Id, J.document), ramener_a_la_1_10(L, L110), empreinte_de_ligne(L110, H).
+
+% la référence est sous le protocole 1.10 : la ligne 1.11 est ramenée à la 1.10, sans toucher à la référence. On ôte
+% meme_sens_suppose, exigé présent dans chaque preuve (codes et diagnostic), on remet le numéro de version, rien d'autre
+% (docs/HYPOTHESE_MEME_SENS.md). Témoin : la même lecture puis écriture, sans rien ôter, rend la ligne à l'octet.
+ramener_a_la_1_10(L, L110) :-
+    atom_json_dict(L, D, [default_tag(json)]), ligne_json(D, Temoin), assertion(Temoin == L),
+    assertion(D.protocole == "1.11"),
+    maplist(code_sans_meme_sens, D.codes, Cs),
+    (   is_dict(D.diagnostic), get_dict(preuves_avant_interruption, D.diagnostic, Es0)
+    ->  maplist(preuves_sans_meme_sens, Es0, Es), Dg = D.diagnostic.put(preuves_avant_interruption, Es)
+    ;   Dg = D.diagnostic ),
+    ligne_json(D.put(_{protocole: "1.10", codes: Cs, diagnostic: Dg}), L110).
+code_sans_meme_sens(C0, C) :- preuves_sans_meme_sens(C0.satisfaction, S), C = C0.put(satisfaction, S).
+preuves_sans_meme_sens(D0, D) :- maplist([P0, P]>>del_dict(meme_sens_suppose, P0, _, P), D0.preuves, Ps), D = D0.put(preuves, Ps).
+ligne_json(D, L) :- with_output_to(string(L), json_fixe:json_fixe_ecrire(current_output, D, [width(0)])).
 
 lignes_du_fichier(F, Ls) :-
     read_file_to_string(F, S, [encoding(utf8)]), split_string(S, "\n", "", Ls0), exclude(==(""), Ls0, Ls).
