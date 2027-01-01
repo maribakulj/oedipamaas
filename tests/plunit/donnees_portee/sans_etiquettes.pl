@@ -1,5 +1,9 @@
 /*  Références « sans l'option » de tests/plunit/test_etiquettes.pl (docs/ETIQUETTE_APPUI.md, § 4), relevées sur le commit 856d3a11,
     avant la mise en œuvre de l'option, OEDIPAMAAS_SURETE non définie. Elles ne se régénèrent pas depuis un code qui connaît l'option.
+    La sortie figée (base_figee/1, empreinte_figee/2) a été relevée à nouveau le 1/1/2027, sous le protocole 1.10, l'ancienne (1.9) étant
+    révolue : base de référence base_ref_0101, code du commit 0caec6c4, qui est main (51c7aac2) et la PR 195, sans l'option. Ce code
+    n'a pas produit la base : il a tourné avec OEDIPAMAAS_INDEX_PERIME=accepter, et la mention versions.reglages.index_perime, qu'il
+    ajoute, est ôtée avant l'empreinte. Une évolution voulue de la sortie la périme : elle se relève alors sur un code sans l'option.
       arbre_fige(Id, Langue, Texte, Phrases)   analyses UDPipe 1 (french-gsd, english-ewt UD 2.5, 191206), recopiées telles quelles
       ref_lecteur(Id, Genre, Faits)            interpretation:interpreter/8 sur ces arbres, sans base
       doc_fige(Id, Langue, Texte)              les documents de la commande (genre description)
@@ -62,18 +66,18 @@ doc_fige(es2_poss_en, en, "Tovan's portrait is on the wall. The painter Tovan ho
 doc_fige(es3_se_fr, fr, "Il se représente. L'artiste tient un pinceau.").
 doc_fige(s3_mixte_en, en, "The artist holds a lion. This sculpture stands in a garden.").
 doc_fige(d2n_nie_fr, fr, "Delorme n'est pas un peintre.").
-base_figee("iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:7212f150b48a87736eab9062179cf1d7a3251fb0fd384d21ce02465e5eab2fb3").
-empreinte_figee(d2_des_en, '78a13d2727034be48eedf296fb8bb1ff9aa14728c5cdb788874578baaa1fec00').
-empreinte_figee(d2_comp_fr, '6865c9b10050e03df784dd7ab302e509df4a7090a39b7a67e76d56f15c83f213').
-empreinte_figee(d3a_en, '6e274e76e4c84771c2e09cc35d047faad6048ad158ec9c6d4f6fa85c131de59c').
-empreinte_figee(d3a_fr, ad3c9ab5fe786ae4aad304d7e6ef097373e68f54c50f3bb1e03c7a3bd46cc78c).
-empreinte_figee(d3c_en, d14f95d57a036371b87c9c6010cc3b16f93a540217495bca581dc91704d4117a).
-empreinte_figee(ep_sous_en, b417e070eef58e74e37d91143c44d724e32c62a244497fe2091374551ac96b60).
-empreinte_figee(d4_plume_fr, '5e25aa1ca8cc059e9972b8e69c30919f679487a6841df661d509660c6928335a').
-empreinte_figee(d4_fond_en, e837a37ad716713287c9e2ddbe13ab82a925d062812dbf8ab2c0970d1c8a21bd).
-empreinte_figee(conflit_en, '56919ab4eccfbfe2e4a6c23b034f2a77285bc15e687c14da4251b30f41bcd491').
-empreinte_figee(es1_loin_fr, '73f405c598797659b8a7aa8823e0915e8163c6988c9bfafd42ba114fb8e5750b').
-empreinte_figee(es2_poss_en, e330153f36320aa7794c1e98a048d2d8c2ff995a40f1a11fe66feac1e0bdd706).
-empreinte_figee(es3_se_fr, ebf8a1e651504523a40e5c25c83d3a44ae8a9d24ecd64e664fe8e0c98f2c204e).
-empreinte_figee(s3_mixte_en, cee6dd8478924d1d4cfc6ed0fd4a4876ffede0fa0a76c56f4a9bda2df280a849).
-empreinte_figee(d2n_nie_fr, f227715c2860b8f44db1a6ce8916b61f70d3b1d88e47881d88d4592c83e7ac6e).
+base_figee("iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:407197d5593a54d66a247ca0b5219d0759631bbafd48520fddb48c24b7a7f56f").
+empreinte_figee(d2_des_en, c022afd664e3d7359ee882d6c59c679e81e96def59118633bb711f8a849169bd).
+empreinte_figee(d2_comp_fr, '2544d09e7d35245c89e8cad7814b2751018aff8738419f057ef25d8812a6b565').
+empreinte_figee(d3a_en, '0eb19a248fa3bd24fc99d3a9fc5bcd8c0fb0b98ab89cb1fd6b13858a4886b1e0').
+empreinte_figee(d3a_fr, '647165ffaa306b8d7dbef32508dd20116867eb215ef5e1bdacbb4b3fb6319203').
+empreinte_figee(d3c_en, '1057a9de0deb0dc7977b868e2a09ea5e33f8d2fafa760b800530655aaff22143').
+empreinte_figee(ep_sous_en, a30009f0eef80ef5b22f7538ccba445df50ffd3a508b85fbcbc3777d39a2c746).
+empreinte_figee(d4_plume_fr, '7bccb7291da45e31b58b6f9a709484c699c77be38bdf7ecdfa90aa9e0512a445').
+empreinte_figee(d4_fond_en, e15a0646492451873c5c9e6e87599ccf3e2668e50158ebcbbb400b72519faca4).
+empreinte_figee(conflit_en, '501a06fbe42b24c46475b81e1fba6caa5bf5d1bb8dc794348a99a1276e431018').
+empreinte_figee(es1_loin_fr, '8c1e6d38c2411d1109e52244b7d02b8883abceab5163ce58123a7869b78de6bf').
+empreinte_figee(es2_poss_en, '2c285266eff0f7c43d877a448c3b6bdc36a073af240d4c2b0406ead94896caa3').
+empreinte_figee(es3_se_fr, fcadb6549df69c54c603a664eb41fd8bab89ac441ad17714457a2d6f8b47cd9d).
+empreinte_figee(s3_mixte_en, e6b7e52be46b3cdd859d7b4229b27b4fd48bf4e33840f1f908c6c0e1b6028972).
+empreinte_figee(d2n_nie_fr, bfe2ff1dc953f2acf4bf35ee75a13281b2d8b4511363e5886223526491bc23a8).

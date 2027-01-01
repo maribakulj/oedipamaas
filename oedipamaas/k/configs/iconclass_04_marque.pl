@@ -41,7 +41,7 @@ regle_passage('regle:hyperonymie_vers_inclusion_0_1', '0.1',
 ressource(wordnet30, '3.0', 'WordNet 3.0 license (Princeton University)', wordnet, 'https://wordnet.princeton.edu/ ; dict/data.noun, data.verb, data.adj de WordNet-3.0', '2026-11-23').
 ressource(wolf, 'OMW 1.4 (fra)', 'CeCILL-C', wolf, 'Open Multilingual Wordnet 1.4, fra/wn-data-fra.tab (WOLF)', '2026-11-24').
 ressource(dbnary_fr, 'extraction du dump Wiktionnaire fr 20261101 (fichiers du 11/11/2026)', 'CC BY-SA 4.0', dbnary, 'https://kaiko.getalp.org/static/ontolex/latest/', '2026-11-28').
-ressource(aat, 'explicit.zip, Last-Modified 17/10/2026', 'ODC-By 1.0', thesaurus, 'http://aatdownloads.getty.edu/VocabData/explicit.zip', '2026-11-28').
+ressource(aat, 'SPARQL data.getty.edu/vocab, extraction du 2026-12-17, modèle Linked Art converti', 'CC0 1.0 (Getty Vocabularies)', thesaurus, 'https://data.getty.edu/vocab/sparql', '2026-12-17').
 ressource(redaction, '0.1', 'propre au projet', redaction, 'oedipamaas/k/configs (écrit à la main)', '2026-12-06').
 % les graines : les lemmes des libellés et des définitions d'Iconclass (donnees/base), produits par outils/k/graines_iconclass.pl ; famille `redaction` : un fichier
 % du projet, sans entrée ni concept (INV-E1 ne s'y applique pas)
@@ -51,7 +51,7 @@ ressource(graines_iconclass, '0.4', 'CC0 1.0 (Iconclass, commit 0595358b0e6e1635
 licence(wordnet30, 'WordNet 3.0 license (Princeton University)', oui, non, avec_attribution).
 licence(wolf, 'CeCILL-C', oui, oui, partage_identique).
 licence(dbnary_fr, 'CC BY-SA 4.0', oui, oui, partage_identique).
-licence(aat, 'ODC-By 1.0', oui, non, avec_attribution).
+licence(aat, 'CC0 1.0 (Getty Vocabularies)', non, non, permise).
 licence(redaction, 'propre au projet', non, non, permise).
 licence(graines_iconclass, 'CC0 1.0 (Iconclass)', non, non, permise).
 
@@ -70,7 +70,7 @@ config(empreinte_declaree, d('/home/user/donnees/ressources/omw/omw-1.4/fra/wn-d
 config(empreinte_declaree, d('/home/user/donnees/ressources/dbnary/fr_dbnary_ontolex.ttl.bz2', '405ede1470335cc53c623604e98a015c80b6e06b6a5fb5c7429d1368cbe31278')).
 config(empreinte_declaree, d('/home/user/donnees/ressources/dbnary/fr_dbnary_enhancement.ttl.bz2', 'd0918cfb7e55e44e57cdf292708dad74a5c65c98011cbe1e603bd86b91892df2')).
 config(empreinte_declaree, d('/home/user/donnees/ressources/dbnary/fr_dbnary_lime.ttl.bz2', 'd8a7a058ca65c42f9d864e3274243f64a3e5ed5259c7a7163558993b0bb9af8b')).
-config(empreinte_declaree, d('/home/user/donnees/ressources/aat/explicit.zip', '8330c9f3015d068a9d3fafc504d3711e76b952824dbedbeb8119955f46a764e5')).
+config(empreinte_declaree, d('/home/user/donnees/ressources/aat/explicit_getty202612.zip', '62659e79d81635a8506cb6c8eb4b5b73e46c9d5c3bd442064f0cbbcaf3e4b940')).
 % le fichier de graines (outils/k/graines_iconclass.pl ; son empreinte est dans graines.pl.sha256). Régénéré le 07/12 sur la base reconstruite après F1/S2
 % (libelles_lus.pl da4e5bd9…, definitions_index.pl 6f8bef72… ; 61 598 graines) ; l'empreinte antérieure 76ae00c7… (61 625 graines) venait de la base
 % d'avant la reconstruction, et le K mesuré en c5 (3dbbbbf) en dérive.
@@ -109,8 +109,8 @@ config(regle_pivot_dbnary, pivot_sens_a_sens_0_2_2).
 config(pivot_rang_2, visible_marque).
 
 % --- l'AAT : la sélection (les concepts des graines et leurs ancêtres), dans son espace propre (aat:), broader = hiérarchie documentaire ----
-config(aat_zip, '/home/user/donnees/ressources/aat/explicit.zip').
-config(aat_version, 'explicit.zip, Last-Modified 17/10/2026').
+config(aat_zip, '/home/user/donnees/ressources/aat/explicit_getty202612.zip').
+config(aat_version, 'SPARQL data.getty.edu/vocab, extraction du 2026-12-17, modèle Linked Art converti').
 config(aat_extraction, selection).
 config(aat_membre_hierarchie, 'AATOut_HierarchicalRels.nt').
 config(aat_membre_sujets, 'AATOut_1Subjects.nt').
