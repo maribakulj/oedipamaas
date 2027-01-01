@@ -248,7 +248,7 @@ txt(V, S) :- text_to_string(V, S).
 
 fichiers_du_role(M, Role, Fs) :-
     get_dict(fichiers, M, L), atom_string(Role, RS),
-    include([F]>>( get_dict(role, F, V), txt(V, RS) ), L, Fs).
+    include({RS}/[F]>>( get_dict(role, F, V), txt(V, RS) ), L, Fs).
 
 entree_chemin(M, Chemin, F) :-
     get_dict(fichiers, M, L), atom_string(Chemin, CS),
@@ -1135,7 +1135,7 @@ archive_du_gros(A, Archive, Membre) :-
     get_dict(forme, F, Fo), archive_de_forme(A, Fo, Archive), atom_string(Membre, Membre0).
 retirer_role(R, M0, M) :-
     get_dict(fichiers, M0, L0), atom_string(R, RS),
-    exclude([F]>>( get_dict(role, F, V), txt(V, RS) ), L0, L),
+    exclude({RS}/[F]>>( get_dict(role, F, V), txt(V, RS) ), L0, L),
     put_dict(fichiers, M0, L, M).
 ajouter_sans_objet(R, Raison, M0, M) :-
     get_dict(sans_objet, M0, L0), atom_string(R, RS),
