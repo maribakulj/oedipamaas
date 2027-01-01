@@ -113,6 +113,7 @@
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(ordsets)).
+:- use_module(library(error)).
 :- use_module(satisfaction).
 :- use_module(verificateur).
 :- use_module('../k/adaptateur_historique', []).
@@ -159,6 +160,7 @@ reindexer :- retractall(indexe), indexer.
 
 cas_dnf(et(Fs), As) :- !, cas_liste(Fs, As).
 cas_dnf(ou(Fs), As) :- !, member(F, Fs), cas_dnf(F, As).
+cas_dnf(relationnelle(_, _, _, Fs), As) :- !, cas_liste(Fs, As).     % la branche relationnelle : une conjonction
 cas_dnf(A, [A]).
 cas_liste([], []).
 cas_liste([F|Fs], As) :- cas_dnf(F, A1), cas_liste(Fs, A2), append(A1, A2, As).
@@ -183,13 +185,16 @@ cle_mot(relation, relation(_, T, _), T).
 cles_du_graphe(K, L, G, Cs) :-
     satisfaction:ouvrir_session(K),
     findall(LT, ( LT = L ; member(doc(LT, _), G) ), LTs0), sort(LTs0, LTs),
-    findall(nom(C), ( member(nom(_, _, Nom, _), G), K:cle_de_nom(Nom, C0), cles_de_nom_du_graphe(K, L, LTs, C0, Ca), member(C, Ca) ), Cn),
+    findall(nom(C), ( nom_du_graphe(G, Nom), K:cle_de_nom(Nom, C0), cles_de_nom_du_graphe(K, L, LTs, C0, Ca), member(C, Ca) ), Cn),
     findall(Cat-W, mot_du_graphe(G, Cat, W), CW0), sort(CW0, CW),
     findall(X, ( member(Cat-W, CW), satisfaction:noeuds_de_type(K, L, Cat, W, S0s), member(S0, S0s), atteint(K, S0, X) ), Xs0),
     sort(Xs0, Xs),
     index_inverse(K, L),                          % une fois par document : la signature de K se calcule à chaque appel
     findall(mot(T), ( member(X, Xs), inv_noeud(K, L, X, T) ), Cm),
     append([[toujours], Cn, Cm], Cs0), sort(Cs0, Cs).
+% les noms du graphe, et le nom sans titre que la branche relationnelle lit (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, D-R7)
+nom_du_graphe(G, Nom) :- member(nom(_, _, Nom, _), G).
+nom_du_graphe(G, Nom) :- member(nom_sans_titre(_, Nom), G).
 mot_du_graphe(G, n, W) :- member(entite(_, W, _), G), atom(W), W \== nom_propre.
 mot_du_graphe(G, a, W) :- member(propriete(_, _, W, _), G), atom(W).
 mot_du_graphe(G, v, W) :- member(evenement(_, W, _), G), atom(W).
@@ -557,7 +562,10 @@ etat_du_registre_connu :-
 
 % familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), dont la
 % chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), ou dont le régime ne convient pas à sa signature, est une
-% erreur, jamais ignorée ; de même deux régimes pour un même (Sig, LQ)
+% erreur, jamais ignorée ; de même deux régimes pour un même (Sig, LQ). Aucune famille à
+% branche n'est approuvable (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2), sous aucun régime d'identité : les paires libres se
+% lisent sur une signature sans branche (la limite du § 16.1, elle, est tranchée par le § 17.3). Une chaîne qui contient
+% « relationnelle( » lève domain_error(famille_sans_branche, Entree), avant tout examen de la signature et du régime
 familles_de_la_politique(Entrees) :-
     findall(Fs, familles_justifiees(Fs), Listes),
     maplist(must_be(list), Listes),
@@ -567,6 +575,7 @@ familles_de_la_politique(Entrees) :-
     controler_un_seul_regime(Entrees).
 controler_entree(E) :-
     (   forme_d_entree(E, Sig, _, Ecrit) -> true ; domain_error(famille_justifiee, E) ),
+    ( sub_string(Sig, _, _, _, "relationnelle(") -> domain_error(famille_sans_branche, E) ; true ),
     ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) ),
     (   Ecrit == sans_regime -> true
     ;   Ecrit = regime(R), ( R == classes_distinctes ; R == coreference_comprise ) -> true

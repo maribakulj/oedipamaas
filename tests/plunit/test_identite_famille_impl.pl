@@ -255,3 +255,26 @@ test(etabli_sans_preuve_du_regime, [throws(error(erreur_interne(etabli_sans_preu
                                        kctx(K, "essai", "normal"), _) )).
 
 :- end_tests(identite_preuves_du_regime).
+
+% --- la branche relationnelle (PR 132) : une conjonction d'atomes ordinaires, sous un « ou » -------------------------------------
+
+requete_a_branche(ou([nom(v(p), Ks),
+                      relationnelle(v(p), r(singulier, fils, [fils], Ks), v(dr_x1),
+                                    [type(v(p), fils), relation(v(p), de, v(dr_x1)), nom(v(dr_x1), [noé])])])) :- Ks = ['cham'].
+
+:- begin_tests(identite_branche_relationnelle).
+
+test(paires_comme_la_conjonction, [true(P1-P2 == [paire(v(dr_x1), v(p), simple)]-[paire(v(dr_x1), v(p), simple)])]) :-
+    requete_a_branche(F), F = ou([N, relationnelle(_, _, _, As)]),
+    identite_famille:paires_de_formule(F, P1), identite_famille:paires_de_formule(ou([N, et(As)]), P2).
+
+test(requete_bien_formee_acceptee, [true(Ps == [paire(v(dr_x1), v(p), simple)])]) :-
+    requete_a_branche(F), identite_famille:paires_libres(F, Ps).
+
+test(evenement_dans_la_branche, [true(Evs == [v(e)])]) :-
+    identite_famille:evenements(relationnelle(v(p), r, v(x), [evenement(v(e), naître)]), Evs).
+
+test(strate_a_branche_refusee, [error(domain_error(strate_sans_branche, _))]) :-
+    categories:strate_normalisee(strate(s, fr, "signature(individu,relationnelle(v1,r,v2,[]))", [designation], 'A', "m", versions("k", "b", "r")), _).
+
+:- end_tests(identite_branche_relationnelle).

@@ -802,7 +802,10 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
   empreintes. La langue d'une entrée est un atome quelconque (le moteur n'a pas de liste close) ; une autre forme de terme est une
   erreur. `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Le validateur
   recalcule l'identifiant et les empreintes à partir de la liste et refuse une politique dont ils ne dérivent pas, ou dont la liste n'est
-  pas triée. Aucune famille n'est approuvée à ce jour.
+  pas triée. Aucune famille n'est approuvée à ce jour. Aucune famille à branche n'est approuvable : une entrée dont la signature contient
+  `relationnelle(` lève `domain_error(famille_sans_branche, Entree)` et refuse la politique entière, quel que soit le régime d'identité
+  (1.10) ; une strate à signature de branche lève de même `domain_error(strate_sans_branche, Entree)`
+  (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, § 16.2).
 - **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante,
   en gardant la **partition d'égalité de leurs emplacements** (26-27/12, C6) : les mots de `type`, `propriete`, `evenement` et `genre`
   deviennent `w1`, `w2`…, deux emplacements de même mot ayant le même indice ; `type(x,homme) ∧ type(y,homme)` et

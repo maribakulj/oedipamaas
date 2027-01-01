@@ -994,7 +994,7 @@ test(absence_declaree_le_statut_est_examine) :-
 % ================================================================================================================================
 % § 3, A7 : le registre des défauts de la base (en dernier : charger_noyau pose les mesures du processus)
 % ================================================================================================================================
-% Les contrôles de la base qui demandent une base compilée (chaîne de l'index, ressources) sont neutralisés ; le registre est un
+% Les contrôles de la base qui demandent une base compilée (chaîne de l'index, ressources, morphologie de WordNet) sont neutralisés ; le registre est un
 % vrai fichier, lu par le chargeur de fidelite.pl.
 
 registre_d_essai(":- module(defauts_ressource, [version_registre/2, defaut_ressource/4, defaut_ecarte/4, bilan_registre/1]).
@@ -1018,10 +1018,12 @@ avec_base(Quoi, D, But) :-
     setup_call_cleanup(
         ( tmp_file(vl_base, D), make_directory(D), base_d_essai(Quoi, D),
           wrap_predicate(oedipamaas:controler_index_requetes(_), vl_base, _, true),
-          wrap_predicate(oedipamaas:charger_ressources(_), vl_base, _, true) ),
+          wrap_predicate(oedipamaas:charger_ressources(_), vl_base, _, true),
+          wrap_predicate(oedipamaas:charger_morphologie_du_noyau, vl_base, _, true) ),
         But,
         ( unwrap_predicate(oedipamaas:controler_index_requetes/1, vl_base),
           unwrap_predicate(oedipamaas:charger_ressources/1, vl_base),
+          unwrap_predicate(oedipamaas:charger_morphologie_du_noyau/0, vl_base),
           directory_file_path(D, 'defauts_ressource.pl', F),
           ( module_property(defauts_ressource, file(F)) -> unload_file(F) ; true ),
           delete_directory_and_contents(D) )).

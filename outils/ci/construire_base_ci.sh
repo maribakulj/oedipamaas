@@ -27,7 +27,9 @@
 #     outils/requetes/defauts_ressource.pl (aucun repli). Si un extrait redevient non vide (extraits d'Iconclass étendus), la CI
 #     passera au registre extrait (même procédure que les autres extraits : outils/ci/extraire_donnees_ci.py). Le chemin avec
 #     registre (defauts_ressource.pl, C14) est couvert par des tests sur un registre synthétique ;
-#   - tout vient d'extraits : peu de notations, un WordNet restreint.
+#   - tout vient d'extraits : peu de notations, un WordNet restreint. Les extraits sont CLOS pour WOLF (§ 12.1, contrôlé
+#     ci-dessous) ; les synsets ajoutés pour cela n'ont que leur mot de tête et leur chaîne d'hyperonymes (ni les autres
+#     relations, ni les autres mots, ni toujours un lexfile).
 # Demande : swipl, python3 avec janus-swi et xlrd, UDPipe (OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES) pour la lecture des libellés, et le
 # fichier des liens morphosémantiques (OEDIPAMAAS_MORPHOSEM_XLS, SHA_MORPHOSEM).
 set -euo pipefail
@@ -65,6 +67,14 @@ python3 -m oedipamaas.socle.compiler_iconclass "$D/iconclass" "$BASE"
 python3 -m oedipamaas.socle.compiler_wordnet "$D/wordnet/prolog" "$D/wordnet/dict" "$BASE"
 python3 -m oedipamaas.socle.compiler_ressources "$TMP/ressources" "$BASE"      # SANS --sans-morphosemantique : le fichier est exigé, sans repli
 (cd "$BASE" && swipl -g "qcompile('iconclass.pl'), qcompile('wordnet.pl'), qcompile('ressources.pl')" -t halt)
+# les extraits doivent être CLOS (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 12.1) : tout synset de WOLF compilé et toute sa
+# chaîne d'hyperonymes ont leur mot de tête dans le WordNet compilé ; sinon le moteur lèverait
+# existence_error(mot_de_tete_wordnet, _) à l'exécution, ou ne reconnaîtrait plus une personne, sans erreur. Une chaîne nominale
+# ne s'arrête que sur une instance ou sur un bout déclaré au manifeste des extraits. Échec, sans repli.
+# Comme pour la chaîne plus bas, le code de retour ne suffit pas (un script illisible ouvre l'interpréteur, qui sort avec 0 sur une
+# entrée fermée) : la phrase de succès est exigée.
+CLOTURE="$(swipl outils/ci/controler_cloture.pl "$BASE" "$D/MANIFESTE.json" </dev/null 2>&1)" || { echo "base de la CI : extraits non clos pour WOLF et WordNet (§ 12.1) : $CLOTURE" >&2; exit 1; }
+case "$CLOTURE" in *"extraits clos (§ 12.1)"*) echo "$CLOTURE";; *) echo "base de la CI : le contrôle de clôture n'a pas dit « extraits clos » : $CLOTURE" >&2; exit 1;; esac
 python3 -m oedipamaas.socle.construire_base "$BASE"
 # la chaîne des trois maillons (libelles_lus, definitions_index, requetes_index), refaite en entier par le script de la base, avec UDPipe 1
 # pour les libellés ; chaque maillon écrit son PRODUIT.code.empreinte (docs/INSTALLATION.md, « La chaîne de la base »), que la commande contrôle

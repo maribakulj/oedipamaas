@@ -227,7 +227,7 @@ test(refus_chaque_role_exige_absent, [setup(creer_bac(Bac)), cleanup(nettoyer_ba
     roles_exiges(Roles),
     forall(member(R, Roles),
            (   description_base(Ts0),
-               exclude([T]>>( T = fichier(_, R, _) ; T = ressource(_, _, _, _, _), R == ressources
+               exclude({R}/[T]>>( T = fichier(_, R, _) ; T = ressource(_, _, _, _, _), R == ressources
                             ; T = moteur(_, _, _), R == moteur ; T = sans_objet(R, _) ), Ts0, Ts),
                refus(Bac, Ts, D), assertion(D == role_exige_absent(R)) )).
 

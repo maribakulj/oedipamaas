@@ -13,6 +13,8 @@
                         contredit/2     % +Faits, ?A
                       ]).
 :- encoding(utf8).
+:- use_module(library(lists)).
+:- use_module(library(aggregate)).
 
 % --- Domaines -------------------------------------------------------------------------------------------------------
 
@@ -110,6 +112,15 @@ erreur(Fs, evenement_inconnu(F)) :-
     member(F, Fs), F = role(V, _, _), \+ memberchk(evenement(V, _, _), Fs).
 erreur(Fs, role(R)) :- member(role(_, R, _), Fs), \+ role_permis(R).
 erreur(Fs, nombre(E, N)) :- member(nombre(E, N), Fs), \+ ( integer(N), N >= 1 ).
+erreur(Fs, nombre_grammatical(E, N)) :- member(nombre_grammatical(E, N), Fs), \+ memberchk(N, [singulier, pluriel]).
+erreur(Fs, determination(E, D)) :- member(determination(E, D), Fs), \+ memberchk(D, [defini, genitif]).
+erreur(Fs, quantification(E, Q)) :- member(quantification(E, Q), Fs), \+ memberchk(Q, [numeral, partitif]).
+erreur(Fs, nom_sans_titre(A, N)) :-
+    member(nom_sans_titre(A, N), Fs), \+ ( atom(N), memberchk(nom(A, _, _, _), Fs) ).
+erreur(Fs, nom_sans_titre(A, plusieurs(N))) :-                     % au plus un par assertion de nom
+    setof(A0, X^member(nom_sans_titre(A0, X), Fs), As), member(A, As),
+    aggregate_all(count, ( member(F, Fs), F = nom_sans_titre(A0, _), A0 == A ), N), N > 1.
+erreur(Fs, nom_incomplet(A)) :- member(nom_incomplet(A), Fs), \+ memberchk(nom(A, _, _, _), Fs).
 erreur(Fs, qualificatif(Q, A, nombre(N))) :-
     assertion(Fs, A), qualificatif(Q, _),
     aggregate_all(count, ( member(F, Fs), F =.. [Q, A0, _], A0 == A ), N), N =\= 1.
@@ -140,6 +151,15 @@ terme_connu(coref(_, _)).
 terme_connu(distinct(_, _)).
 terme_connu(incompris(_, _)).
 terme_connu(saillance(_, principal)).
+% la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 7, P-5 à P-7, D-R6, D-R7) : des faits EN PLUS
+terme_connu(nombre_grammatical(_, _)).
+terme_connu(determination(_, _)).
+terme_connu(quantification(_, _)).
+terme_connu(modifieur_non_subsectif(_)).
+terme_connu(coordonne(_)).
+terme_connu(tete_personne(_)).
+terme_connu(nom_sans_titre(_, _)).
+terme_connu(nom_incomplet(_)).
 
 passage_de(entite(_, _, P), P).
 passage_de(nom(_, _, _, P), P).
@@ -159,6 +179,12 @@ entite_citee(coref(E, _), E).
 entite_citee(coref(_, E), E).
 entite_citee(distinct(E, _), E).
 entite_citee(distinct(_, E), E).
+entite_citee(nombre_grammatical(E, _), E).
+entite_citee(determination(E, _), E).
+entite_citee(quantification(E, _), E).
+entite_citee(modifieur_non_subsectif(E), E).
+entite_citee(coordonne(E), E).
+entite_citee(tete_personne(E), E).
 
 mot_de(entite(_, W, _), W). mot_de(nom(_, _, W, _), W). mot_de(propriete(_, _, W, _), W).
 mot_de(evenement(_, W, _), W). mot_de(relation(_, _, W, _, _), W).
