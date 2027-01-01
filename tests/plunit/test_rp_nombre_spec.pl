@@ -1151,8 +1151,14 @@ nombre_du_nom_commun(Det, Nom, Number, N) :-
 % le nombre de la tête « fils » : son déterminant d'abord, puis l'apposition
 nombre_de_fils(DetNom, Nom, Number, DetFils, Sep, N) :-
     (   DetFils \== aucun -> nombre_du_nom_commun(DetFils, fils, sans, N)
-    ;   ( non_personne(Nom) ; Sep == ':' ) -> N = indecidable       % l'apposition ne décide pas
+    ;   ( non_personne(Nom) ; Sep == ':' ; pluriel_en_tete(DetNom, Nom) ) -> N = indecidable    % l'apposition ne décide pas
     ;   nombre_du_nom_commun(DetNom, Nom, Number, N) ).
+% Limite déclarée du § 7.5, qui remplace pour « Hommes, fils de Noé » l'attente tirée du nombre du nom commun (non joint lu
+% au singulier ; nombre_grammatical absent quand ce nombre contredisait le trait) : « En tête de phrase, un nom commun
+% pluriel (« Hommes, fils de Noé ») garde sa forme comme lemme à la lecture : P-6 n'y reconnaît pas une personne, et
+% l'apposition ne décide pas. Le groupe reste proposé, comme pour un pluriel ; seul `nombre_grammatical` peut rester celui
+% du trait. » Sans déterminant, le nom ouvre la phrase.
+pluriel_en_tete(aucun, hommes).
 
 cas_appose(DetNom, Nom, Number, DetFils, Sep) :-
     member(Nom-Dets, [ homme-[aucun, un, le, cet], hommes-[aucun, les, des], 'héros'-[aucun, un, le, les],
@@ -1439,6 +1445,22 @@ limite_francaise(filles_nom_propre, tcas(fr, capitales, aucun, de, propn, filles
 :- begin_tests(rp_nombre_limites_declarees, [setup(poser_ressources), cleanup(retirer_ressources)]).
 test(pluriel_francais_lu_singulier_non_joint, [forall(limite_francaise(Id, C))]) :-
     assertion(Id \== x), verifier_titre(C, non_joint), assertion(verifier_branche(C)).
+% « En tête de phrase, un nom commun pluriel (« Hommes, fils de Noé ») […] Le groupe reste proposé […] ; seul
+% `nombre_grammatical` peut rester celui du trait. » Quel que soit le Number de « Hommes » et de « fils »
+test(nom_commun_pluriel_en_tete_de_phrase,
+     [forall(( member(Number, [sing, plur, sans]), member(NF, [sing, plur, sans]) ))]) :-
+    appose(aucun, hommes, Number, aucun, NF, ',', Texte, Items), assertion(Texte == 'Hommes, fils de Noé.'),
+    verifier_jonction(fr, Texte, Items, 'FILS DE NOE', joint),
+    assertion(verifier_grammatical(Texte, Items, indecidable, NF)).
+% jumeau : hors de la tête de phrase, le même nom est reconnu et l'apposition décide (en français, par son trait Number)
+test(nom_commun_pluriel_hors_tete_de_phrase, [forall(member(Number-N-A, [sing-singulier-non_joint, plur-pluriel-joint]))]) :-
+    traits_nombre(Number, Tr),
+    Items = [ m(vb, 'Voici', voici, 'VERB', '_', 0, root), m(c, hommes, homme, 'NOUN', Tr, vb, obj),
+              m(v, ',', ',', 'PUNCT', '_', h, punct), m(h, fils, fils, 'NOUN', 'Number=Sing', c, appos),
+              m(de, de, de, 'ADP', '_', x, case), m(x, 'Noé', 'Noé', 'PROPN', '_', h, nmod),
+              m(p, '.', '.', 'PUNCT', '_', vb, punct) ],
+    T = 'Voici hommes, fils de Noé.',
+    verifier_jonction(fr, T, Items, 'FILS DE NOE', A), assertion(verifier_grammatical(T, Items, N, sing)).
 % jumeau : le même texte lu au pluriel est joint
 test(pluriel_francais_lu_pluriel_joint, [forall(limite_francaise(Id, tcas(L, Ca, D, Co, E, F, _)))]) :-
     assertion(Id \== x), verifier_titre(tcas(L, Ca, D, Co, E, F, plur), joint).
