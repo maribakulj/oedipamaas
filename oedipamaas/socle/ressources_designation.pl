@@ -18,6 +18,8 @@
     article_de_la_notation(A)  les articles (en, fr) qu'on met à part dans un libellé de notation, en majuscules.
     lien_de_la_notation(M)     les mots qui lient R à X dans un libellé de la forme « R OF X », en majuscules.
     marque_partitive(L, M)     les marques du complément d'une quantité (« two of », « deux des … de »), en minuscules.
+    finale_invariable(L, F)    les finales d'un singulier dont le pluriel s'écrit de même (« fils », « époux », « nez » ;
+                               R-P, § 7.5). L'anglais n'en a pas : ses noms invariables ne se reconnaissent pas à la forme.
     racine_titre(S)            les synsets WordNet 3.0 (identifiant avec le préfixe de catégorie 1) sous lesquels un sens
                                est un titre de personne (P-4) : souverain, aristocrate, dignitaire, chef religieux (« religious
                                leader » et « spiritual leader »), prophète (deux sens). La classe `saint` n'est pas ici :
@@ -28,7 +30,7 @@
 */
 :- module(ressources_designation, [ marque_relation/2, suffixe_agentif/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2,
                                     mot_non_subsectif/3, article_de_la_notation/1, lien_de_la_notation/1, marque_partitive/2,
-                                    racine_titre/1, racine_personne/1 ]).
+                                    finale_invariable/2, racine_titre/1, racine_personne/1 ]).
 :- encoding(utf8).
 :- use_module(library(error)).
 
@@ -77,6 +79,10 @@ marque_partitive(en, of).
 marque_partitive(fr, de).
 marque_partitive(fr, 'd\'').
 marque_partitive(fr, 'd’').
+
+finale_invariable(fr, s).
+finale_invariable(fr, x).
+finale_invariable(fr, z).
 
 racine_titre(110628644).        % sovereign, monarch
 racine_titre(109807754).        % aristocrat

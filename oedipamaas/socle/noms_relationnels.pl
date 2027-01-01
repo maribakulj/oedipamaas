@@ -23,6 +23,7 @@
                                formes_propres/5,         % +N, +Kn, :Individu, -En, -Fr
                                formes_du_nom/4,          % +Kn, :Individu, -En, -Fr
                                tete_de_forme/3,          % +Cle, -Tete, -Sens (genitif | lien)
+                               nombre_de_la_tete/2,      % +TeteDeKn, -singulier|pluriel (P-5 ; lexique et branche)
                                lemmes_de_r/2,            % +Tete, -Rs
                                contient_r/2,             % +Rs, +Cle
                              relation_de_forme/4,      % +Cle, :Individu, -X, -Tete
@@ -122,6 +123,13 @@ nom_commun(Mot, Individu) :-
     (   L = W ; lemmes_nom(W, Ls), member(L, Ls) ),
     wordnet:s(_, _, L, n, _, _),
     upcase_atom(L, U), \+ call(Individu, U), !.
+
+% le nombre de la notation (P-5 ; docs/CAMPAGNE_B_RP.md, § 7.5) : celui de la tête de R dans Kn, par le lemme et la forme de
+% WordNet (SONS a un lemme nom distinct de sa forme : pluriel ; SON : singulier). Partagé par la branche
+% (designation_relationnelle.pl) et par le lexique (noms_joints.pl)
+nombre_de_la_tete(Tete, Nb) :-
+    must_be(atom, Tete), downcase_atom(Tete, W),
+    (   lemmes_nom(W, Ls), member(L, Ls), L \== W, wordnet:s(_, _, L, n, _, _) -> Nb = pluriel ; Nb = singulier ).
 
 % --- La traduction de R : même synset nominal de WordNet (anglais) ou de WOLF (français) ----------------------------
 

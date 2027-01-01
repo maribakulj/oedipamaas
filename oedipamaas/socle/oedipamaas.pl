@@ -120,10 +120,10 @@ charger_ressources(Base) :-
     charger_noms_joints(Base).
 
 % le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
-% dans la base ; un lexique de la base sans les noms relationnels (produit par un code antérieur) est refusé. Absent, rien n'est
-% mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
-% commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
-% présent (un test qui le fournit) est gardé.
+% dans la base ; un lexique de la base sans les noms relationnels ou sans leurs nombres (§ 7.5), produit par un code
+% antérieur, est refusé. Absent, rien n'est mis à sa place : le lecteur lève son erreur au premier texte qui le demande
+% (interpretation:nom_joint_atteste/1) ; la commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md,
+% § 7). Un module noms_joints_index déjà présent (un test qui le fournit) est gardé.
 charger_noms_joints(Base) :-
     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
@@ -132,6 +132,10 @@ charger_noms_joints(Base) :-
             (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
             ;   throw(error(existence_error(noms_relationnels, F),
                             context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+            ),
+            (   predicate_property(noms_joints_index:nombre_relationnel(_, _), defined) -> true
+            ;   throw(error(existence_error(nombres_des_noms_relationnels, F),
+                            context(charger_noms_joints/1, 'lexique sans les nombres des noms relationnels (R-P, § 7.5), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
             )
         ;   true
         )
