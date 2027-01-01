@@ -14,12 +14,13 @@
     outils/definitions/compiler_definitions.pl : aucun nom de prédicat interne de FDEF n'est supposé.
 
     CE QUE LE FICHIER NE DÉCIDE PAS (spécification muette ou ambiguë ; aucun attendu) :
-      - la facette de unite_niee_exigee (FDEF-2 ne la dit pas ; les deux sont acceptées) ;
-      - la valeur de facette d'une parenthèse non examinée (perte ou impossible ; les deux sont acceptées) et le contenu exact de ses Mots ;
+      - la facette de unite_niee_exigee (arbitrage : structure ou lexique, au choix de l'implémentation ; les deux sont acceptées) ;
+      - la valeur (perte ou impossible, les deux sont acceptées) d'une parenthèse non examinée, dont la facette est lexicale (FDEF-5), et le
+        contenu exact de ses Mots ;
       - le niveau (proche ou separe) d'un lien entre deux alternatives d'un même groupe ;
       - l'autre bout d'un lien de groupe (aspect, personne héritée, parenthèse) : seule l'unité du groupe est exigée ;
-      - la dispense de « attributes of » en tête d'un libellé d'attribut (aucune règle écrite de bilan_mots ne le dispense) : la facette
-        lexicale des attributs n'est pas jugée ;
+      - « attributes of » en tête d'un libellé d'attribut (arbitrage : aucune règle ne le dispense, il reste nommé ; abstention, limite
+        écrite) : la facette lexicale des attributs n'est pas jugée ici ;
       - r « identifiable » quand plusieurs compléments portent sur la tête : ni exigé ni refusé par le générateur ;
       - la place relative des raisons lexicales et de structure dans statut/4 ; le protocole de Couverture de bilan_par_couverture/5.
 
@@ -612,9 +613,12 @@ attendu(parenthese_non_exigee, en, [statut(compilee), lex(complet), str(complet)
 attendu(exclusion, en, [statut(partielle), raison(lex, exclusion_non_representee)]).
 attendu(residuel, en, [statut(partielle), raison(lex, residuel_non_represente)]).
 attendu(sans_marque, en, [statut(compilee), lex(complet), str(complet)]).
-attendu(contexte, en, [statut(partielle), raison(lex, contexte_coupe), lex_perdus([tools])]).
+% corrigé : FDEF-4, C5 : contexte_coupe/3 est un détecteur, pas une raison ; « ses mots passent alors au reste », et la raison du reste
+% est mot_non_porte (FDEF-1, point 4). La première version attendait à tort une raison contexte_coupe.
+attendu(contexte, en, [statut(partielle), lex_exact([tools])]).
 attendu(contexte_absent, en, [statut(compilee), lex(complet), pas_raison(contexte_coupe)]).
-attendu(contexte_sans_mot_plein, en, [pas_raison(contexte_coupe)]).
+% limite : sans mot plein avant « : », C5 ne s'applique pas ; l'article et la ponctuation restent dispensés (FDEF-1, point 1)
+attendu(contexte_sans_mot_plein, en, [lex_non([hammer, the, ':']), pas_raison(contexte_coupe)]).
 attendu(individu, en, [statut(compilee), lex(hors_champ(biographie)), str(hors_champ(biographie))]).
 attendu(recit, en, [statut(compilee), lex(hors_champ(biographie)), str(hors_champ(biographie))]).
 attendu(individu_avec_aspect, en, [statut(partielle), lex_non([bishop, john]), lien_de_l_unite(separe, death)]).
@@ -632,7 +636,7 @@ verifier_cas(Id, L) :-
     montage(Id, N, _, _), !,
     resultat(R), index_ecrit(R, Termes),
     ligne(Termes, N, L, Ligne),
-    attendu(Id, L, Items),
+    once(attendu(Id, L, Items)),
     exclude(tenu(Ligne), Items, Faux),
     (   Faux == [] -> true
     ;   ( definition_ecrite(Termes, N, L, D) -> true ; D = aucune ),
@@ -655,7 +659,8 @@ test(facettes_ecrites_et_statut_coherent) :-
 test(deja_partielle_recoit_les_raisons_a_la_fin) :-
     resultat(R), index_ecrit(R, Termes),
     ligne(Termes, 'F9FD_dejap', en, ligne(partielle, Rs, Lx, Sx)),
-    assertion(append([x_avant, y_avant], Suite, Rs)),
+    % hors d'assertion/1, qui défait les liaisons : Suite sert ensuite
+    append([x_avant, y_avant], Suite, Rs),
     raisons(Lx, Sx, Facettes),
     assertion(Suite \== []), assertion(meme_ensemble(Suite, Facettes)).
 test(deja_partielle_fidele_garde_ses_seules_raisons) :-
@@ -1189,8 +1194,8 @@ statuts_(S, Ns) :-
 
 verifier_10(N, L) :-
     resultat_base(R), index_ecrit(R, Termes),
-    ligne(Termes, N, L, Ligne), fd_index(avant10, N, L, Avant),
-    cas_10(N, L, Items),
+    ligne(Termes, N, L, Ligne), once(fd_index(avant10, N, L, Avant)),
+    once(cas_10(N, L, Items)),
     exclude(tenu_base(Ligne, Avant), Items, Faux),
     (   Faux == [] -> true
     ;   ( definition_ecrite(Termes, N, L, D) -> true ; D = aucune ),
