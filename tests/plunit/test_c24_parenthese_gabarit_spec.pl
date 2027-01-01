@@ -510,9 +510,11 @@ paren_mots_lues(N, L, Ts) :-
 % la liste figée est celle que la base redonne : lignes gabarit, individu et recit `compilee` de l'index dont la partie 1 porte un facultatif(C) à mots. Le calcul est fait ici
 % d'après les définitions de la spécification (partie 1 lue, mots_de_parenthese/3) et comparé au fichier : un fichier périmé ou une base changée le fait échouer.
 test(la_liste_figee_est_celle_de_la_base) :-
+    liste_charge, index_lignes(_),             % sans la liste ni l'index d'avant, les deux ensembles seraient vides et égaux
     findall(N-L-T, ( index_ligne(N, L, compilation(_, _, T, _, _, compilee, _, _)), memberchk(T, [gabarit, individu, recit]), paren_mots_lues(N, L, [_|_]) ), Ob0),
     sort(Ob0, Ob),
     findall(N-L-T, liste_figee(N, L, T, _), Fi0), sort(Fi0, Fi),
+    assertion(Fi \== []),
     assertion(Ob == Fi).
 % les parenthèses du fichier sont celles de la base (une liste absente ne passe pas à vide : liste_charge échoue)
 test(les_parentheses_de_la_liste_sont_celles_de_la_base) :-
@@ -621,7 +623,7 @@ test(liste_figee_gabarit_bout_en_bout) :-
                index_ligne(N, L, C0), c_requetes(C0, Rq0), c_requetes(C, Rq), assertion(Rq == Rq0) )).
 % négatif : un échantillon des lignes individu et recit de la liste (graine fixée, puis graine variable) : aucune raison de la garde, restent compilee, requêtes de l'index
 % d'avant. L'échantillon est tiré hors de la liste FERMÉE des lignes changées depuis par une règle écrite (exclue_de_l_echantillon/2) ; toute autre ligne changée est un échec.
-% témoin de cette liste : chacune de ses lignes est bien une ligne individu ou recit de la liste figée (une exclusion sans objet échoue)
+% témoin de cette liste : elle est exactement les deux lignes citées, et chacune est une ligne individu ou recit de la liste figée (il ne vérifie pas que la ligne change encore)
 test(les_lignes_exclues_sont_des_lignes_de_la_liste) :-
     liste_charge,
     findall(N-L, exclue_de_l_echantillon(N, L), Ex0), sort(Ex0, Ex),
