@@ -12,7 +12,14 @@
     2. après un refus, un appel sur une base au lexique complet la charge et réussit, et ses noms seuls sont en usage ;
     3. inchangé : un module noms_joints_index fourni en mémoire est gardé, complet ou non ; lexique absent :
        charger_noms_joints réussit, exiger_noms_joints lève existence_error(file, F) ; un lexique complet déjà chargé n'est
-       pas rechargé.
+       pas rechargé ;
+    4. lexique tronqué, qui exporte les trois prédicats sans les faits de l'un d'eux : error(existence_error(K, F), _), K =
+       noms_joints si nom_joint/1 manque, sinon noms_relationnels ou nombres_des_noms_relationnels selon le premier manquant ;
+       répété, même erreur. Un prédicat déclaré dynamique et vide compte comme défini (inchangé) ;
+    5. tout ce que charger_noms_joints/1 lève est un terme error/2 ;
+    6. charger_ressources/1 sur une base au lexique complet mais sans iconclass.qlf lève, et le lexique de cette base n'est
+       plus en usage ; une seconde base au lexique complet charge ses noms à elle seule ; un lexique présent avant l'appel
+       est gardé.
 
     Générateur : suites d'appels tirées au sort, comparées à un modèle écrit d'après les trois points ci-dessus. Graine
     fixée, variable par OEDIPAMAAS_GRAINE_REFUS ; nombre de suites par OEDIPAMAAS_CAS_REFUS.
@@ -53,8 +60,9 @@ nom_joint('GAMMA').\nnombre_relationnel('GAMMA', singulier).\n").
 lexique(sans_nombres, refus(nombres_des_noms_relationnels),
         ":- module(noms_joints_index, [nom_joint/1, nom_relationnel/1]).
 nom_joint('DELTA').\nnom_relationnel('DELTA').\n").
-% erreurs pendant le chargement, après des faits déjà lus : une directive qui lève, un encodage inconnu
-lexique(jet_en_chargement, erreur(levee(erreur_de_chargement)),
+% erreurs pendant le chargement, après des faits déjà lus : une directive qui lève, un encodage inconnu. Point 5 : le terme
+% jeté n'est pas un error/2, ce que l'appel lève doit l'être (son contenu n'est pas spécifié)
+lexique(jet_en_chargement, erreur(erreur(_)),
         ":- module(noms_joints_index, [nom_joint/1, nom_relationnel/1, nombre_relationnel/2]).
 nom_joint('EPSILON').\nnom_relationnel('EPSILON').\nnombre_relationnel('EPSILON', pluriel).
 :- throw(erreur_de_chargement).\n").
@@ -74,6 +82,46 @@ lexique(directive_instanciation, erreur(erreur(instantiation_error)), T) :- avec
 lexique(directive_predicat_absent, erreur(erreur(existence_error(procedure, _:predicat_absent_zzz/0))), T) :-
     avec_faits(":- predicat_absent_zzz.\n", T).
 lexique(absent, absent, "").
+% point 5 : d'autres termes jetés qui ne sont pas des error/2
+lexique(jet_compose, erreur(erreur(_)), T) :- avec_faits(":- throw(echec(lecture)).\n", T).
+lexique(jet_nombre, erreur(erreur(_)), T) :- avec_faits(":- throw(42).\n", T).
+% point 4 : les trois sont exportés, des faits manquent (fichier coupé)
+lexique(tronque_sans_relationnels, refus(noms_relationnels), T) :-
+    exporte_les_trois("nom_joint('LAMBDA').\nnombre_relationnel('LAMBDA', pluriel).\n", T).
+lexique(tronque_sans_nombres, refus(nombres_des_noms_relationnels), T) :-
+    exporte_les_trois("nom_joint('MU').\nnom_relationnel('MU').\n", T).
+lexique(tronque_sans_joints, refus(noms_joints), T) :-
+    exporte_les_trois("nom_relationnel('NU').\nnombre_relationnel('NU', pluriel).\n", T).
+lexique(tronque_joints_seuls, refus(noms_relationnels), T) :- exporte_les_trois("nom_joint('XI').\n", T).
+lexique(tronque_en_tete_seul, refus(noms_joints), T) :- exporte_les_trois("", T).
+lexique(non_exporte_joints, refus(noms_joints),
+        ":- module(noms_joints_index, [nom_relationnel/1, nombre_relationnel/2]).
+nom_relationnel('PI').\nnombre_relationnel('PI', pluriel).\n").
+% point 4 : déclaré dynamique et vide compte comme défini
+lexique(dynamique_vide_joints, dynamique, T) :-
+    exporte_les_trois(":- dynamic nom_joint/1.\nnom_relationnel('RHO').\nnombre_relationnel('RHO', pluriel).\n", T).
+lexique(dynamique_vide_relationnels, dynamique, T) :-
+    exporte_les_trois(":- dynamic nom_relationnel/1.\nnom_joint('SIGMA').\nnombre_relationnel('SIGMA', pluriel).\n", T).
+lexique(dynamique_vide_nombres, dynamique, T) :-
+    exporte_les_trois(":- dynamic nombre_relationnel/2.\nnom_joint('TAU').\nnom_relationnel('TAU').\n", T).
+lexique(dynamique_vide_tous, dynamique, T) :-
+    exporte_les_trois(":- dynamic nom_joint/1, nom_relationnel/1, nombre_relationnel/2.\n", T).
+
+contenu_dynamique(dynamique_vide_joints, etat([], ['RHO'], ['RHO'-pluriel])).
+contenu_dynamique(dynamique_vide_relationnels, etat(['SIGMA'], [], ['SIGMA'-pluriel])).
+contenu_dynamique(dynamique_vide_nombres, etat(['TAU'], ['TAU'], [])).
+contenu_dynamique(dynamique_vide_tous, etat([], [], [])).
+
+tronque(G) :-
+    member(G, [tronque_sans_relationnels, tronque_sans_nombres, tronque_sans_joints, tronque_joints_seuls,
+               tronque_en_tete_seul, non_exporte_joints]).
+
+exporte_les_trois(Faits, T) :-
+    string_concat(":- module(noms_joints_index, [nom_joint/1, nom_relationnel/1, nombre_relationnel/2]).\n", Faits, T).
+
+% point 6 : bases au lexique complet sans iconclass.qlf : base_sans_iconclass(Nom, LexiqueComplet, RessourcesPresentes)
+base_sans_iconclass(sans_ic_a, complet_a, []).
+base_sans_iconclass(sans_ic_b, complet_b, ['wordnet.qlf']).
 
 avec_faits(Suite, T) :-
     string_concat(":- module(noms_joints_index, [nom_joint/1, nom_relationnel/1, nombre_relationnel/2]).
@@ -111,7 +159,13 @@ preparer :-
                    [cwd(D), environment(Env)]),
     forall(lexique(Nom, _, Texte), creer_base(Nom, Texte)),
     forall(refusee(G), ( base_seule(G, B), make_directory(B) )),
+    forall(base_sans_iconclass(Nom, Complet, Qs), creer_sans_iconclass(Nom, Complet, Qs)),
     directory_file_path(D, 'enfant.pl', P), programme_enfant(Code), ecrire_fichier(P, Code).
+
+creer_sans_iconclass(Nom, Complet, Qs) :-
+    travail(D), base(Nom, B), make_directory(B),
+    forall(member(Q, Qs), ( directory_file_path(D, Q, De), directory_file_path(B, Q, Vers), copy_file(De, Vers) )),
+    lexique(Complet, _, Texte), fichier_lexique(Nom, F), ecrire_fichier(F, Texte).
 
 % base_seule(+Genre, -Base) : une base qui n'a que le lexique refusé
 base_seule(G, B) :- atom_concat(seule_, G, Nom), base(Nom, B).
@@ -241,7 +295,7 @@ test(un_autre_refus_donne_sa_propre_erreur,
 
 attendu_seul(G, Att) :-
     attendu(G, base, Att0),
-    (   Att0 = erreur(existence_error(S, F0)), S \== procedure, fichier_lexique(G, F0)
+    (   Att0 = erreur(Formel), nonvar(Formel), Formel = existence_error(S, F0), S \== procedure, fichier_lexique(G, F0)
     ->  fichier_seul(G, F), Att = erreur(existence_error(S, F))
     ;   Att = Att0 ).
 
@@ -377,7 +431,8 @@ nombre_de_suites(N) :- ( getenv('OEDIPAMAAS_CAS_REFUS', A) -> atom_number(A, N) 
 
 % les bases refusées pèsent double
 bases_tirables(Bs) :-
-    findall(G, refusee(G), Gs), append([[complet_a, complet_b, complet_directives, absent], Gs, Gs], Bs).
+    findall(G, refusee(G), Gs), findall(T, tronque(T), Ts),
+    append([[complet_a, complet_b, complet_directives, absent], Gs, Gs, Ts], Bs).
 
 tirer_appel(P-Nom) :-
     random_member(P, [noms, exiger, ressources]), bases_tirables(Bs), random_member(Nom, Bs).
@@ -410,3 +465,124 @@ test(suites_d_appels) :-
     assertion(NE == 0).
 
 :- end_tests(noms_joints_refus_generateur).
+
+% ---------------------------------------------------------------------------------------------------------------------
+% 4. Lexique tronqué ; dynamique et vide compte comme défini
+
+:- begin_tests(noms_joints_refus_tronque, [setup(preparer), cleanup(nettoyer)]).
+
+entree_ou_base(P) :- member(P, [noms, exiger, ressources, base]).
+
+test(refus_repete_puis_complet, [forall((tronque(G), entree_ou_base(P))), nondet]) :-
+    appel_sur(P, G, A), appel_sur(noms, complet_b, A2), jouer([A, A, A2], [r(I1, E1), r(I2, E2), R]),
+    attendu(G, noms, Att), vide(V), contenu_en_usage(complet_b, C),
+    assertion(subsumes_term(Att, I1)),
+    assertion(I2 == I1),
+    assertion([E1, E2] == [V, V]),
+    assertion(R == r(ok, C)).
+
+% négatif : un prédicat dynamique et vide ne fait pas refuser le lexique
+test(dynamique_vide_accepte, [forall((contenu_dynamique(G, C), entree(P))), nondet]) :-
+    appel_sur(P, G, A), jouer([A, A], Rs),
+    assertion(Rs == [r(ok, C), r(ok, C)]).
+
+% cas limite : ce lexique, complet, n'est pas rechargé
+test(dynamique_vide_non_recharge, [forall(contenu_dynamique(G, C)), nondet]) :-
+    appel_sur(noms, G, A), appel_sur(noms, complet_b, A2), jouer([A, A2], Rs),
+    assertion(Rs == [r(ok, C), r(ok, C)]).
+
+:- end_tests(noms_joints_refus_tronque).
+
+% ---------------------------------------------------------------------------------------------------------------------
+% 5. Tout ce que charger_noms_joints/1 lève est un error/2
+
+:- begin_tests(noms_joints_refus_forme_des_erreurs, [setup(preparer), cleanup(nettoyer)]).
+
+leve_au_chargement(G) :- refusee(G).
+leve_au_chargement(G) :- tronque(G).
+leve_au_chargement(G) :- member(G, [jet_compose, jet_nombre]).
+
+test(ce_qui_est_leve_est_error_2, [forall(leve_au_chargement(G)), nondet]) :-
+    appel_sur(noms, G, A), jouer([A, A], [r(I1, E1), r(I2, E2)]),
+    vide(V),
+    assertion(I1 = erreur(_)),
+    assertion(I2 =@= I1),
+    assertion([E1, E2] == [V, V]).
+
+:- end_tests(noms_joints_refus_forme_des_erreurs).
+
+% ---------------------------------------------------------------------------------------------------------------------
+% 6. charger_ressources/1 sans iconclass.qlf
+
+:- begin_tests(noms_joints_refus_sans_iconclass, [setup(preparer), cleanup(nettoyer)]).
+
+leve(I) :- I \== ok, I \== echec.
+
+test(leve_et_rien_en_usage, [forall(base_sans_iconclass(N, _, _)), nondet]) :-
+    appel_sur(ressources, N, A), jouer([A, A], [r(I1, E1), r(I2, E2)]),
+    vide(V),
+    assertion(leve(I1)),
+    assertion(leve(I2)),
+    assertion([E1, E2] == [V, V]).
+
+test(seconde_base_charge_ses_noms_seuls,
+     [forall((member(N-C2, [sans_ic_a-complet_b, sans_ic_b-complet_a]), entree(P))), nondet]) :-
+    appel_sur(ressources, N, A), appel_sur(P, C2, A2), jouer([A, A2], [r(I, _), R]),
+    contenu_en_usage(C2, C),
+    assertion(leve(I)),
+    assertion(R == r(ok, C)).
+
+% négatif : un lexique présent avant l'appel (chargé, ou fourni en mémoire) est gardé
+test(lexique_deja_charge_garde,
+     [forall((entree(P), member(Avant-N, [complet_a-sans_ic_b, complet_a-sans_ic_a, complet_b-sans_ic_a]))), nondet]) :-
+    appel_sur(P, Avant, A1), appel_sur(ressources, N, A2),
+    % Iconclass chargé par le premier appel rendrait le cas sans objet : noms_joints et exiger seulement
+    (   P == ressources -> appel_sur(noms, Avant, A0) ; A0 = A1 ),
+    jouer([A0, A2], [R1, r(_, E2)]),
+    contenu_en_usage(Avant, C),
+    assertion(R1 == r(ok, C)),
+    assertion(E2 == C).
+
+test(lexique_en_memoire_garde, [forall(base_sans_iconclass(N, _, _)), nondet]) :-
+    appel_sur(ressources, N, A), Faits = [nom_joint('MEM')], C = etat(['MEM'], [], []),
+    jouer([poser(Faits), A, A], [r(I1, E1), r(I2, E2)]),
+    assertion(leve(I1)),
+    assertion(leve(I2)),
+    assertion([E1, E2] == [C, C]).
+
+% suites tirées au sort sur des lexiques complets, avec et sans iconclass.qlf. Modèle : le premier lexique chargé reste ;
+% charger_ressources/1 sur une base sans iconclass.qlf lève et ne change rien. Après un charger_ressources/1 réussi
+% (Iconclass chargé), la spécification ne dit rien de ces bases : ce cas n'est pas tiré.
+bases_completes([complet_a, complet_b, sans_ic_a, sans_ic_b]).
+tirer_suite_ic(L, Charge, [P-N|Q]) :-
+    L > 0, !,
+    bases_completes(Bs), random_member(N, Bs), random_member(P0, [noms, exiger, ressources]),
+    (   P0 == ressources, Charge == oui, base_sans_iconclass(N, _, _) -> P = noms ; P = P0 ),
+    ( P == ressources, \+ base_sans_iconclass(N, _, _) -> Charge1 = oui ; Charge1 = Charge ),
+    L1 is L - 1, tirer_suite_ic(L1, Charge1, Q).
+tirer_suite_ic(_, _, []).
+
+noms_de(N, E) :- base_sans_iconclass(N, Complet, _), !, contenu_en_usage(Complet, E).
+noms_de(N, E) :- contenu_en_usage(N, E).
+
+% conforme(+Appels, +EnUsage, +Resultats)
+conforme([], _, []).
+conforme([ressources-N|Q], U, [r(I, E)|R]) :- base_sans_iconclass(N, _, _), !,
+    leve(I), ( U == rien -> vide(E) ; E == U ), conforme(Q, U, R).
+conforme([_-N|Q], U, [r(ok, E)|R]) :-
+    ( U == rien -> noms_de(N, U1) ; U1 = U ), E == U1, conforme(Q, U1, R).
+
+test(suites_avec_et_sans_iconclass) :-
+    (   getenv('OEDIPAMAAS_GRAINE_REFUS', A0) -> atom_number(A0, G) ; G = 5150 ),
+    set_random(seed(G)),
+    length(Suites, 25),
+    maplist([S]>>( random_between(2, 5, L), tirer_suite_ic(L, non, S) ), Suites),
+    findall(S-Obt,
+            ( member(S, Suites), findall(Ap, (member(P-N, S), appel_sur(P, N, Ap)), Actions),
+              jouer(Actions, Obt), \+ conforme(S, rien, Obt) ),
+            Ecarts),
+    (   Ecarts = [E|_] -> length(Ecarts, K), format(user_error, "graine ~w : ~w ecart(s), par exemple ~q~n", [G, K, E])
+    ;   true ),
+    assertion(Ecarts == []).
+
+:- end_tests(noms_joints_refus_sans_iconclass).
