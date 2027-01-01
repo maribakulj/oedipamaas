@@ -199,7 +199,7 @@ codes_vers_json_(Langue, Reglage, Codes, KCtx0, Lu, Cat, sortie(Js, Ecartes, San
     ( forall(member(C, Codes), C = code(_, _, _, annexe(_, _))) -> true ; domain_error(codes_du_noyau, Codes) ),
     Reg = r(_, _, _, Verdicts, _),
     % un code dont la vérification n'a pas été commencée (échéance passée) est un code incomplet, non un code rejeté
-    maplist(reclasser(Verdicts), Codes, Codes1),
+    maplist(reclasser(Langue, Verdicts), Codes, Codes1),
     findall(N, member(code(N, sans_suffisante, _, _), Codes1), SansSuff0), sort(SansSuff0, SansSuffN),
     maplist([N, S]>>format(string(S), "~w", [N]), SansSuffN, SansSuff),
     % la complétude du document est DÉCISIONNELLE (F-27) : l'annexe Complet de chaque code ne dit que sa suffisante et sa vérification
@@ -241,11 +241,27 @@ reglage_complet(R, _) :- domain_error(reglage, R).
 % nécessaire reste celle que le calcul a donnée (F-27 : elle est un calcul séparé, qui ne dépend pas de la vérification ; avant la 1.3
 % elle était dite null).
 
-reclasser(Verdicts, code(N, rejete_par_le_verificateur, Det, annexe(_, Ne)), code(N, incomplet, Det, annexe(incomplet, Ne))) :-
+% 1.10 (W1) : sous une approbation classes_distinctes d'une suffisante « compilee », seuls les verdicts du régime d'identité comptent
+reclasser(Langue, Verdicts, code(N, rejete_par_le_verificateur, Det, annexe(_, Ne)), code(N, incomplet, Det, annexe(incomplet, Ne))) :-
     is_list(Det), Det \== [], forall(member(P, Det), P = preuve(_, _, _, _, _, _)),
-    findall(V, ( member(P, Det), verdict_de(Verdicts, P, V) ), Vs),
+    compilation(N, Langue, CompSt, _, _, _),                                % compilation/6 : le statut se lit, puis se compare
+    (   CompSt == compilee
+    ->  famille_justifiee(N-Langue, FJ),
+        preuves_qui_comptent_du_code(FJ, N, Langue, Det, Comptent)
+    ;   Comptent = Det
+    ),
+    findall(V, ( member(P, Comptent), verdict_de(Verdicts, P, V) ), Vs),
     \+ memberchk("rejete", Vs), memberchk("non_verifie", Vs), !.
-reclasser(_, C, C).
+reclasser(_, _, C, C).
+
+% preuves_qui_comptent_du_code(+FamilleJustifiee, +Notation, +Langue, +Preuves, -Comptent) : codage:preuves_qui_comptent/5, la règle
+% même du statut, d'après la requête de l'index ; sans famille justifiée, toutes les preuves
+preuves_qui_comptent_du_code(FJ, N, Langue, Ps, Comptent) :-
+    (   FJ == true, Ps \== []
+    ->  requete_du_code(N, Langue, _, Qs, Famille),
+        codage:preuves_qui_comptent(Famille, Qs, Langue, Ps, Comptent)
+    ;   Comptent = Ps
+    ).
 
 % le verdict noté d'une preuve : échoue si aucun n'a été noté (la preuve n'a pas été examinée par la suite d'un rejet)
 verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
@@ -349,9 +365,10 @@ etat_et_raison(formalisee, "formalisee", null).
 etat_et_raison(contredite(S), "contredite", R) :- terme_texte(S, R).
 etat_et_raison(non_formalisee(S), "non_formalisee", R) :- terme_texte(S, R).
 
-% ce que la décision lit d'une preuve : acceptée par le vérificateur, ses natures d'hypothèse (B.2), et si elle est dans le régime
-% d'identité de l'approbation (false sans approbation)
-preuve_de_categorie(Regime, Qs, P, PJ, preuve(Acceptee, Natures, Dans)) :-
+% ce que la décision lit d'une preuve : acceptée par le vérificateur, ses natures d'hypothèse (B.2), si elle est dans le régime
+% d'identité de l'approbation (false sans approbation), et son rang
+preuve_de_categorie(Regime, Qs, P, PJ, preuve(Acceptee, Natures, Dans, Rang)) :-
+    get_dict(rang, PJ, Rang),
     ( get_dict(verificateur, PJ, "accepte") -> Acceptee = true ; Acceptee = false ),
     get_dict(appui_lexical, PJ, ClasseS), atom_string(Classe, ClasseS),
     classes_des_appuis_lexicaux(P, Cs), ( Cs == [] -> Avec = false ; Avec = true ),
@@ -500,14 +517,15 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComp
     ( Co == complet -> CodeComplet = true ; Co == incomplet -> CodeComplet = false ; domain_error(complet_du_code, Co) ),
     necessaire(Ne, Nec, NecEtat),                         % la nécessaire, d'après son propre calcul
     ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
-    cloture_postulee_du_code(K, Ps, Cloture),                                      % Q-A4 (a)
+    preuves_qui_comptent_du_code(FJ, N, Langue, Ps, Comptent),                       % 1.10 (W1) : celles du régime d'identité
+    cloture_postulee_du_code(K, Comptent, Cloture),                                % Q-A4 (a)
     k_masque_l_incertain(K, Kversion, Masque),                                       % Q-A2 (a), R2-3
     % les versions du libellé (versions_libelle.pl) : dites d'un code établissable dont la famille est justifiée. Leur raison s'ajoute aux
     % autres causes, sans en remplacer (A5) : quand elles seules retirent « etabli », les causes d'un code établi sont calculées aussi
     (   St == etablissable, FJ == true -> codage:versions_bloquantes(N, Langue, Bloquantes) ; Bloquantes = [] ),
     couverture_du_regime(St, FJ, N, Langue, Ps, Couvert),                                % 1.10 (A.3) : la cause d'un etablissable
     statut_avant_les_versions(St, Bloquantes, CompRaw, Couvert, St0),
-    qualification_alias_refutes_du_code(K, St0, Hs, Ps, VerdictsMoins, QCE),             % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
+    qualification_alias_refutes_du_code(K, St0, Hs, Comptent, VerdictsMoins, QCE),       % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
     exploitabilite(St0, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, QCE, Couvert, Expl0),
     ajouter_les_versions(Bloquantes, St0, Expl0, Expl),
     % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget

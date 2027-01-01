@@ -853,20 +853,27 @@ commande écrit `"protocole": "1.10"` sur toutes les lignes et dans le manifeste
   signature n'a aucune paire libre), `"classes_distinctes"` ou `"coreference_comprise"` (entrée `famille_justifiee(Signature, Langue,
   Regime)`, exigée si elle en a au moins une). L'empreinte d'une famille et celle de la politique couvrent le régime : changer le régime
   change l'identifiant. Une signature à paire libre **coargumentale** n'est approuvable sous aucun régime : la distinction doit d'abord
-  être écrite dans la requête (`distincts`). Une entrée non conforme (paires libres sans régime, régime sans paire libre, distinction
+  être écrite dans la requête (`distincts`). De même une signature dont une sélection porte **deux variables d'événement** non
+  identifiées : deux événements de la requête peuvent tomber sur un seul du graphe, et rien ne le dit encore (choix prudent et
+  réversible ; `famille_a_deux_evenements_refusee`). Une entrée non conforme (paires libres sans régime, régime sans paire libre, distinction
   coargumentale non représentée, régime inconnu) et deux régimes pour un même (Signature, Langue) sont des `domain_error` levées par
   `codage:familles_de_la_politique/1`, jamais ignorées.
 - **Les paires libres** (`oedipamaas/socle/identite_famille.pl`) : deux variables de référent d'une même sélection de la suffisante que
   ni des `meme/2` n'identifient ni un `distincts/2` (à `meme` près) ne sépare ; libre dans la suffisante si elle l'est dans au moins une
   sélection. Coargumentale : dans une sélection où la paire X, Y est libre, un même événement a pour rôles X' identique à X et Y'
   identique à Y (à `meme` près). Les variables d'événement n'ont pas de paire. Au-delà d'une borne de sélections, `resource_error`, jamais un résultat partiel.
-- **Le statut `etabli`** demande en plus qu'au moins une preuve du code soit dans le régime de l'approbation : sous
+- **Le statut `etabli`** : sous `classes_distinctes`, seules les preuves dans le régime décident de tout ce qui mène à `etabli`,
+  `exploitable` ou `certifie` : le verdict du vérificateur, la vérification interrompue, la clôture postulée et la garde des alias
+  réfutés. Une preuve hors régime reste montrée avec son verdict ; elle ne compense aucun défaut d'une preuve du régime et ne retire
+  rien. Le statut demande au moins une preuve dans le régime : sous
   `classes_distinctes`, pour chaque paire libre liée par la preuve et présente dans la sélection prouvée, les deux représentants
   diffèrent (une paire libre dans la suffisante compte même si la sélection prouvée l'identifie par `meme` : la preuve est alors hors
   régime) ; `sans_objet` et `coreference_comprise` admettent toute preuve. Ce régime et le plafond des versions du libellé
   (`docs/VERSIONS_LIBELLE.md`) sont deux conditions indépendantes de `etabli` : leurs causes se cumulent dans la raison. Sinon le statut est `etablissable`, la raison
   d'exploitabilité « etablissable : l'approbation de la famille ne couvre pas la coréférence de deux entités de la requête » (suivie
-  de « ; suffisante renforcée (R) » avec la note). Les preuves ne sont ni retirées ni changées.
+  de « ; suffisante renforcée (R) » avec la note). Les preuves ne sont ni retirées ni changées. Sans paire libre ou sous
+  `coreference_comprise`, toutes les preuves comptent, comme avant. Les champs descriptifs (`hypotheses`, `qualification`,
+  `usage.appui_lexical`, `usage.rang`) restent calculés sur toutes les preuves.
 - `versions.politique.strates` : la liste (vide à ce jour) des strates qualifiées, `{id, langue, signature, natures, niveau, mesure,
   versions: {k, base, regles}}`, triée par `id` ; l'empreinte de la politique les couvre (sans strate, l'empreinte et l'identifiant
   restent ceux de la 1.9 ; avec, l'identifiant commence par `politique-`).

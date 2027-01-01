@@ -110,6 +110,18 @@ test(arite_3_sans_paire_libre, [true(R == famille_a_regime_refuse_sans_paire_lib
 test(coargumentale_sous_aucun_regime, [forall(member(E, [a2, classes_distinctes, coreference_comprise])),
                                        true(R == famille_a_distinction_coargumentale_representee)]) :-
     sig_coarg(S), ( E == a2 -> Entree = famille_justifiee(S, fr) ; Entree = famille_justifiee(S, fr, E) ), refus(Entree, R).
+% W3 : deux événements dans une sélection : aucun régime ; un seul événement, ou un par branche d'un « ou » : approuvable
+deux_evenements(a, et([evenement(v(e), tenir), role(v(e), agent, v(x)), evenement(v(f), tenir), role(v(f), agent, v(x))])).
+deux_evenements(b, et([type(v(x), homme), ou([evenement(v(e), tenir), type(v(x), lion)]), role(v(f), agent, v(x))])).
+test(deux_evenements_sous_aucun_regime,
+     [forall(( deux_evenements(_, F), member(E, [a2, classes_distinctes, coreference_comprise]) )),
+      true(R == famille_a_deux_evenements_refusee)]) :-
+    sig(F, S), ( E == a2 -> Entree = famille_justifiee(S, fr) ; Entree = famille_justifiee(S, fr, E) ), refus(Entree, R).
+test(un_evenement_par_selection, [forall(member(F, [
+        et([evenement(v(e), tenir), role(v(e), agent, v(x))]),
+        ou([et([evenement(v(e), tenir), role(v(e), agent, v(x))]), et([evenement(v(f), porter), role(v(f), agent, v(x))])])]))]) :-
+    sig(F, S), assertion(\+ deux_evenements_dans_une_selection(S)),
+    avec_politique([famille_justifiee(S, fr)], codage:familles_de_la_politique(Es)), assertion(Es == [famille_justifiee(S, fr)]).
 test(regime_inconnu, [forall(member(Regime, [absent, sans_objet, autre, 1])), true(R == regime_d_identite_connu)]) :-
     sig_deux(S), refus(famille_justifiee(S, fr, Regime), R).
 test(deux_regimes_pour_la_meme_famille, [true(C == famille_a_un_seul_regime)]) :-
@@ -189,3 +201,59 @@ test(les_causes_se_cumulent, [forall(causes(_, Graphe, Regime, Autres, Statut, D
     forall(member(T, Tues), assertion(\+ sub_string(R, _, _, _, T))).
 
 :- end_tests(identite_statut).
+
+% --- W1 : sous classes_distinctes, seules les preuves du régime décident ; sur deux hommes : (e1,e1), (e2,e2) hors régime, les autres dedans
+
+dans_le_regime(preuve(_, _, _, S, _, _)) :- memberchk(v(x)-A, S), memberchk(v(y)-B, S), A \== B.
+hors_regime(P) :- \+ dans_le_regime(P).
+
+% le défaut est posé sur les preuves que Qui désigne : le vérificateur les rejette, leur clôture est postulée, elles dépendent d'un alias.
+% Le K d'essai a sa propre clôture postulée : hors du défaut « cloture », elle est neutralisée
+aucune(_) :- fail.
+:- meta_predicate sous_defaut(+, 1, 0), sous_cloture(1, 0), sous_defaut_(+, 1, 0).
+sous_defaut(cloture, Qui, But) :- !, sous_cloture(Qui, But).
+sous_defaut(Defaut, Qui, But) :- sous_cloture(aucune, sous_defaut_(Defaut, Qui, But)).
+sous_cloture(Qui, But) :-
+    setup_call_cleanup(
+        wrap_predicate(sortie_noyau:preuve_a_cloture_postulee(_, P), w1, _, call(Qui, P)),
+        But, unwrap_predicate(sortie_noyau:preuve_a_cloture_postulee/2, w1)).
+sous_defaut_(rejet, Qui, But) :-
+    setup_call_cleanup(
+        wrap_predicate(verificateur:verifier(_, _, _, _, P, V), w1, W, ( call(Qui, P) -> V = rejete(essai), fail ; W )),
+        But, unwrap_predicate(verificateur:verifier/6, w1)).
+% C_E : « indépendante observée » dès qu'une preuve sans le défaut est lue ; sinon « dépend »
+sous_defaut_(alias, Qui, But) :-
+    setup_call_cleanup(
+        wrap_predicate(alias_refutes:qualification_alias_refutes(_, Ps, _, Q), w1, _,
+                       ( member(P, Ps), \+ call(Qui, P) -> Q = independante_observee ; Q = depend(1, "alias(a,b)") )),
+        But, unwrap_predicate(alias_refutes:qualification_alias_refutes/4, w1)).
+
+% attendu(Defaut, Qui, Regime, Statut, Exploitable)
+attendu(rejet, hors_regime, classes_distinctes, "etabli", true).
+attendu(rejet, hors_regime, coreference_comprise, "rejete_par_le_verificateur", false).
+attendu(rejet, dans_le_regime, classes_distinctes, "rejete_par_le_verificateur", false).
+attendu(cloture, hors_regime, classes_distinctes, "etabli", true).
+attendu(cloture, hors_regime, coreference_comprise, "etabli", false).
+attendu(cloture, dans_le_regime, classes_distinctes, "etabli", false).
+attendu(alias, dans_le_regime, classes_distinctes, "etabli", false).      % CE-1 de la revue : les preuves hors régime ne compensent pas
+attendu(alias, dans_le_regime, coreference_comprise, "etabli", true).
+attendu(alias, hors_regime, classes_distinctes, "etabli", true).
+
+:- begin_tests(identite_preuves_du_regime).
+
+test(defaut_d_une_preuve, [forall(attendu(Defaut, Qui, Regime, Statut, Exploitable))]) :-
+    deux(E), sous_defaut(Defaut, Qui, traduit(E, Regime, [], J)),
+    get_dict(satisfaction, J, S), get_dict(preuves, S, Ps), get_dict(exploitabilite, J, X),
+    length(Ps, N), assertion(N == 4),                                                  % toutes les preuves restent montrées
+    assertion(S.statut == Statut), assertion(X.exploitable == Exploitable).
+
+% la vérification interrompue d'une preuve : seules celles du régime font un code incomplet (reclasser)
+verdicts_essai(P, H-V) :- variant_sha1(P, H), ( dans_le_regime(P) -> V = "non_verifie" ; V = "rejete" ).
+test(verification_interrompue_dans_le_regime, [true(S-N == "incomplet"-4)]) :-
+    deux(E), avec_homme(E, classes_distinctes, [], [code('R', _, Ps, A)], K,
+        ( maplist(verdicts_essai, Ps, Vs),
+          sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Vs), [code('R', rejete_par_le_verificateur, Ps, A)],
+                                       kctx(K, "essai", "normal"), sortie([J], _, _, _)) )),
+    S = J.satisfaction.statut, length(J.satisfaction.preuves, N).
+
+:- end_tests(identite_preuves_du_regime).

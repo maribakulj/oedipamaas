@@ -26,7 +26,7 @@ faits(Modifs, F) :-
     avec_strates([E], strates_de_la_politique(Strates)),
     F0 = faits{statut: conditionnel, usage: "exploratoire", exploitabilite: "hypothèse non attestée", code_complet: true,
                document_complet: true, rang: 1, compilation: compilee, renforcee: false, famille_justifiee: true, k_essai: false,
-               cloture: false, masque: false, fidelite: etablie, preuves: [preuve(true, [designation], true)], langue: fr, signature: S,
+               cloture: false, masque: false, fidelite: etablie, preuves: [preuve(true, [designation], true, 1)], langue: fr, signature: S,
                strates: Strates, versions: versions(k1, b1, r1)},
     foldl([K-V, D0, D]>>put_dict(K, D0, V, D), Modifs, F0, F).
 
@@ -70,10 +70,13 @@ condition(k_essai-true, "K d'essai").
 condition(cloture-true, "clôture").
 condition(masque-true, "attestees_seules").
 condition(fidelite-non_etablie([de-non_formalisee(x)]), "version_non_etablie(de)").
-condition(preuves-[preuve(true, [designation], false)], "coréférence").
-condition(preuves-[preuve(true, [non_admise(x)], true)], "aucune strate").
-condition(preuves-[preuve(true, [designation, inventaire_mot_egal], true)], "aucune strate").
-condition(preuves-[preuve(false, [designation], true)], "aucune strate").
+condition(preuves-[preuve(true, [designation], false, 1)], "coréférence").
+condition(preuves-[preuve(true, [non_admise(x)], true, 1)], "aucune strate").
+condition(preuves-[preuve(true, [designation, inventaire_mot_egal], true, 1)], "aucune strate").
+condition(preuves-[preuve(false, [designation], true, 1)], "aucune strate").
+% W2 : une preuve de second rang ne porte pas la strate, même à côté d'une preuve de rang 1 dans le régime
+condition(preuves-[preuve(true, [designation], true, 2), preuve(true, [non_admise(x)], true, 1)], "aucune strate").
+condition(preuves-[preuve(true, [designation], false, 1), preuve(true, [designation], true, 2)], "coréférence").
 condition(versions-versions(k2, b1, r1), "autres versions").
 condition(versions-versions(k1, b2, r1), "autres versions").
 condition(versions-versions(k1, b1, r2), "autres versions").
@@ -86,7 +89,8 @@ test(condition_manquante, [forall(condition(K-V, Mot))]) :-
     assertion(sub_string(R.raison, _, _, _, Mot)).
 
 test(une_preuve_qualifiee_parmi_d_autres, [true(C == "conditionnel_qualifie")]) :-
-    cat([preuves-[preuve(true, [designation], false), preuve(true, [non_admise(x)], true), preuve(true, [designation], true)]], R), C = R.classe.
+    cat([preuves-[preuve(true, [designation], false, 1), preuve(true, [non_admise(x)], true, 1),
+                  preuve(true, [designation], true, 1)]], R), C = R.classe.
 test(rien_de_qualifie_sans_strate_ni_famille, [forall(member(S-U, [conditionnel-"exploratoire", etabli-"appui_lexical_direct"])),
                                                  true(C == "exploratoire_non_qualifie")]) :-
     cat([statut-S, usage-U, famille_justifiee-false, fidelite-non_evaluee, strates-[]], R), C = R.classe.

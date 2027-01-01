@@ -13,6 +13,8 @@
                                                 Formule doit être bien formée (requetes:bien_formee/2), sinon une erreur
     paires_libres_de_signature(+Sig, -Paires)   la même chose sur la forme écrite d'une signature : X et Y sont les variables v1, v2…
                                                 (atomes) ; une chaîne qui n'est pas une signature canonique : domain_error
+    deux_evenements_dans_une_selection(+Sig)    une sélection de la signature porte deux variables d'événement non identifiées par meme/2
+                                                (W3 : la famille n'est approuvable sous aucun régime)
     preuve_dans_le_regime(+Regime, +Formule, +Preuve)
                                                 Regime : sans_objet | coreference_comprise (toute preuve y est) | classes_distinctes (pour
                                                 chaque paire libre dont les deux variables sont liées par la substitution de la preuve et
@@ -25,7 +27,8 @@
     Les sélections ne sont pas énumérées : la formule est réduite en « profils » (variables, meme, distincts, rôles), dédoublonnés à
     chaque « et » et « ou ». Au-delà de selections_max/1 profils, une erreur resource_error, jamais un résultat partiel.
 */
-:- module(identite_famille, [ paires_libres/2, paires_libres_de_signature/2, preuve_dans_le_regime/3, identites_de_preuve/3 ]).
+:- module(identite_famille, [ paires_libres/2, paires_libres_de_signature/2, deux_evenements_dans_une_selection/1,
+                              preuve_dans_le_regime/3, identites_de_preuve/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -54,6 +57,23 @@ paires_libres_de_signature(Sig, Paires) :-
 paires_d_une_signature(Sig, Paires) :-
     term_string(signature(_, Formule), Sig),
     paires_de_formule(Formule, Paires).
+
+deux_evenements_dans_une_selection(Sig) :-
+    must_be(string, Sig),
+    ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, Sig) ),
+    evenements_multiples(Sig, Reponse),
+    Reponse == oui.
+:- table evenements_multiples/2.
+evenements_multiples(Sig, Reponse) :-
+    term_string(signature(_, F), Sig),
+    evenements(F, Evs0), sort(Evs0, Evs),
+    profils(F, Profils),
+    (   member(p(Vars, Meme, _, _), Profils),
+        ord_intersection(Vars, Evs, Presents),
+        maplist(classe(Meme), Presents, Classes), sort(Classes, [_, _|_])
+    ->  Reponse = oui
+    ;   Reponse = non
+    ).
 
 % --- Les profils des sélections -------------------------------------------------------------------------------------------
 

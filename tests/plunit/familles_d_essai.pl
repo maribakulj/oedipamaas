@@ -7,7 +7,8 @@
                                                       une requête qu'aucun régime n'approuve (paire libre coargumentale) est une erreur
       entree_de_signature(+Sig, +LQ, -E)              famille_justifiee(Sig, LQ) sans paire libre ; sinon, protocole 1.10,
                                                       famille_justifiee(Sig, LQ, coreference_comprise) : toute preuve y est, comme avant
-                                                      le régime d'identité ; échec si une paire libre est coargumentale
+                                                      le régime d'identité ; échec si une paire libre est coargumentale, ou si une
+                                                      sélection porte deux événements
       entrees_de_l_index(-Entrees)                    celles de toutes les suffisantes APPROUVABLES installées dans requetes_index
       approuver_les_requetes                          la politique approuve les requêtes installées AU MOMENT OÙ ELLE EST LUE (la
                                                       clause recalcule : le test peut installer l'index après l'approbation) ; elle se
@@ -24,7 +25,7 @@
 :- use_module(library(apply)).
 :- use_module('../../oedipamaas/socle/requetes', []).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
-:- use_module('../../oedipamaas/socle/identite_famille', [paires_libres_de_signature/2]).
+:- use_module('../../oedipamaas/socle/identite_famille', [paires_libres_de_signature/2, deux_evenements_dans_une_selection/1]).
 
 famille_de_l_index(Type, aucune, Type-aucune) :- !.
 famille_de_l_index(Type, requete(_, F), Famille) :- !, famille_de_l_index(Type, F, Famille).
@@ -38,6 +39,7 @@ entree_de_politique(Type, Requete, LQ, E) :-
 entree_de_signature(Sig, LQ, E) :-
     paires_libres_de_signature(Sig, Paires),
     \+ memberchk(paire(_, _, coargumentale), Paires),
+    \+ deux_evenements_dans_une_selection(Sig),
     (   Paires == [] -> E = famille_justifiee(Sig, LQ) ; E = famille_justifiee(Sig, LQ, coreference_comprise) ).
 
 % les requêtes mal formées n'ont pas de signature (la compilation les dit invalides) : la règle courante ne les approuve jamais ; celles à

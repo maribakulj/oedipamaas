@@ -336,13 +336,17 @@ modifie aucun autre champ. Règles, dans l'ordre :
 1. `etabli` : usage `certifie` **et** fidélité des versions linguistiques établie (VER-26). `strate: null`.
 2. `conditionnel_qualifie` : statut `conditionnel` ; code et document complets ; rang 1 ; compilation `compilee` sans note renforcée ;
    famille justifiée (régime d'identité compris) ; K hors usage « tests », sans clôture postulée ni masquage ; fidélité établie ; au
-   moins une preuve acceptée dont l'ensemble des natures d'hypothèse est **exactement** celui d'une strate qualifiée et qui est dans le
-   régime d'identité. `strate` : son identifiant (le plus petit s'il y en a plusieurs).
+   moins une preuve acceptée, **de rang 1 elle-même**, dont l'ensemble des natures d'hypothèse est **exactement** celui d'une strate
+   qualifiée et qui est dans le régime d'identité. `strate` : son identifiant (le plus petit s'il y en a plusieurs).
 3. `exploratoire_non_qualifie` : tout autre code qui propose quelque chose ; `raison` dit la première condition manquante de la règle 2
    (ou de la règle 1 pour un statut `etabli`).
 4. `hors_categorie` : usage `hors_usage`, aucune proposition.
 
 Seule la classe `etabli` compte pour J1, J2 et V1. Un `conditionnel_qualifie` n'est jamais `exploitable` ni `certifie`.
+
+Sous une approbation `classes_distinctes`, le statut `etabli` et l'exploitabilité (donc `certifie`) ne lisent que les preuves du régime
+d'identité, garde des alias réfutés comprise (`docs/INTEGRATION_NOYAU.md`, « Protocole 1.10 »). Une famille dont la signature porte deux
+événements dans une même sélection n'est pas approuvable.
 
 **Fidélité des versions.** Une seule source : la règle du statut (`codage:versions_bloquantes/3`, `docs/VERSIONS_LIBELLE.md`).
 Elle n'est lue que pour un code dont la famille est justifiée (sinon la famille manque d'abord). Si une version bloque, la raison est

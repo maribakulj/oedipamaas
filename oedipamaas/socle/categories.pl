@@ -6,7 +6,7 @@
       1. etabli                    usage certifie et fidélité des versions linguistiques établie ;
       2. conditionnel_qualifie     statut conditionnel, code et document complets, rang 1, compilation « compilee » sans note renforcée,
                                    famille justifiée (régime d'identité compris), K hors usage « tests », sans clôture postulée ni
-                                   masquage, fidélité établie, et au moins une preuve acceptée dont l'ensemble des natures d'hypothèse
+                                   masquage, fidélité établie, et au moins une preuve acceptée de rang 1 dont l'ensemble des natures d'hypothèse
                                    est exactement celui d'une strate qualifiée et qui est dans le régime d'identité ;
       3. exploratoire_non_qualifie tout autre code qui propose quelque chose (usage autre que hors_usage) ; la raison dit la première
                                    condition manquante de la règle 2 (ou de la règle 1 pour un statut etabli) ;
@@ -133,7 +133,7 @@ nature_(Nat, _, _, _, _, _, non_admise(Nat)).
 % categorie_du_code(+Faits, -Categorie) : Faits : un dict de tag faits dont toutes les clés sont obligatoires :
 %   statut (atome), usage (la classe, chaîne), exploitabilite (la raison, chaîne), code_complet, document_complet (booléens), rang (1 | 2),
 %   compilation (statut, atome), renforcee, famille_justifiee, k_essai, cloture, masque (booléens), fidelite (l'état),
-%   preuves ([preuve(Acceptee, Natures, DansLeRegime)]), langue (atome), signature (chaîne ou aucune), strates (normalisées),
+%   preuves ([preuve(Acceptee, Natures, DansLeRegime, Rang)]), langue (atome), signature (chaîne ou aucune), strates (normalisées),
 %   versions (versions(K, Base, Regles) ou aucune). Categorie : _{classe, raison, strate} (strate : l'Id ou null).
 categorie_du_code(F, Categorie) :-
     controler_les_faits(F),
@@ -165,7 +165,8 @@ controler_les_faits(F) :-
     must_be(atom, F.compilation),
     controler_etat(F.fidelite),
     must_be(list, F.preuves),
-    (   forall(member(P, F.preuves), ( P = preuve(A, N, D), memberchk(A, [true, false]), is_list(N), memberchk(D, [true, false]) ))
+    (   forall(member(P, F.preuves), ( P = preuve(A, N, D, R), memberchk(A, [true, false]), is_list(N), memberchk(D, [true, false]),
+                                       memberchk(R, [1, 2]) ))
     ->  true
     ;   domain_error(preuves_de_categorie, F.preuves)
     ),
@@ -195,8 +196,8 @@ manque_hors_strate(F, R) :-
 manque_hors_strate(F, "règle 2 : suffisante renforcée") :- F.renforcee == true, !.
 manque_hors_strate(F, "règle 2 : famille de constructions non justifiée") :- F.famille_justifiee == false, !.
 manque_hors_strate(F, R) :-
-    \+ memberchk(preuve(true, _, true), F.preuves),
-    memberchk(preuve(true, _, _), F.preuves), !,
+    \+ memberchk(preuve(true, _, true, _), F.preuves),
+    memberchk(preuve(true, _, _, _), F.preuves), !,
     raison_hors_regime(R).
 manque_hors_strate(F, "règle 2 : K d'essai (usage tests)") :- F.k_essai == true, !.
 manque_hors_strate(F, "règle 2 : clôture postulée") :- F.cloture == true, !.
@@ -205,12 +206,12 @@ manque_hors_strate(F, R) :- F.fidelite \== etablie, !, raison_fidelite(F.fidelit
 
 raison_hors_regime("règle 2 : l'approbation de la famille ne couvre pas la coréférence de deux entités de la requête").
 
-% la dernière condition : une preuve acceptée dont les natures sont exactement celles d'une strate qualifiée (de la langue et de la
+% la dernière condition : une preuve acceptée de rang 1 dont les natures sont exactement celles d'une strate qualifiée (de la langue et de la
 % signature du code), mesurée sur les versions courantes, et dans le régime d'identité
 manque_de_strate(F, Resultat) :-
     findall(Id-V-D, candidate(F, Id, V, D), Cands),
     (   Cands == []
-    ->  Resultat = manque("règle 2 : aucune strate qualifiée pour les natures d'hypothèse des preuves acceptées")
+    ->  Resultat = manque("règle 2 : aucune strate qualifiée pour les natures d'hypothèse des preuves acceptées de rang 1")
     ;   versions_courantes(F.versions, Courantes),
         include({Courantes}/[_-V-_]>>(V == Courantes), Cands, Actuelles),
         (   Actuelles == []
@@ -224,7 +225,7 @@ manque_de_strate(F, Resultat) :-
 
 candidate(F, Id, Versions, DansLeRegime) :-
     atom_string(F.langue, L),
-    member(preuve(true, Natures, DansLeRegime), F.preuves),
+    member(preuve(true, Natures, DansLeRegime, 1), F.preuves),                 % W2 : de rang 1 elle-même
     member(strate(Id, L, Sig, Natures, _, _, Versions), F.strates),
     Sig == F.signature.
 
