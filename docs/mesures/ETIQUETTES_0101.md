@@ -54,6 +54,8 @@ Les notices de réglage annonçaient 3 et 6 codes montrés sur 204 et 113 en ang
 - Notices consommées : 2 572, inscrites au registre, et deux intervalles de 15 000 rangs parcourus par filtre. Tout est désormais du développement.
 
 Données, jugements, clé et scripts : `/mnt/project-files/mes_etiquettes_0101/`.
+- Relecture après la reprise de `main` du 1/1 (protocole 1.10, mots de genre, degré) : les 834 textes des 958 mots jugés, relus par le
+  lecteur fusionné, donnent les mêmes étiquettes, les mêmes règles et les mêmes passages. Le résultat vaut donc pour le code fusionné.
 
 ## Suites écartées avant tout code
 
