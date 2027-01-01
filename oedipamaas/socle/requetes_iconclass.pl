@@ -601,14 +601,17 @@ branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
 
 segment_avec(Ss, I, Ids) :- nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S), memberchk(M, Ids), !.
 
-% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs
+% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs et si c'est
+% un référent : celle d'un verbe de tête (v_…, « où l'on saute… ») est un événement (requetes:sorte/3), sur lequel rien de ce
+% que porte un référent ne peut se poser (formule à deux sortes). Faute de référent, le dépendant reçu est posé tel quel
 referent_du_segment(Ms, Ss, I, Vs, R) :-
     nth1(I, Ss, S),
     findall(M, member(mot(M, _, _, _, _, _, _, _, _), S), Is),
     findall(v(E), ( member(M, Is), memberchk(mot(M, _, _, Categorie, _, H, _, _, _), Ms), Categorie \== 'PUNCT',
                     \+ memberchk(H, Is), member(Prefixe, [e, v]), atomic_list_concat([Prefixe, 1, M], '_', E),
                     memberchk(v(E), Vs) ), Referents0),
-    sort(Referents0, [R]).
+    sort(Referents0, [R]),
+    R = v(Nom), sub_atom(Nom, 0, _, _, 'e_').
 
 atomes_de(et(As), As) :- !.
 atomes_de(A, [A]).
