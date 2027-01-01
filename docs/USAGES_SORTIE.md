@@ -328,7 +328,38 @@ le rapport le liste (`documents_sans_rang_2`, avec la passe et le motif). Une n�
 - Une sortie réelle pèse quelques mégaoctets par document : la fusion lit les deux passes deux fois (les contrôles, puis
   un document à la fois) et ne garde pas les sorties en mémoire. Les entrées sont donc des fichiers (pas un tube).
 
+## 3 ter. Les trois catégories de codes (protocole 1.10, 31/12)
+
+Chaque code porte `categorie: {classe, raison, strate}`. C'est un calcul de présentation (`oedipamaas/socle/categories.pl`) : il ne
+modifie aucun autre champ. Règles, dans l'ordre :
+
+1. `etabli` : usage `certifie` **et** fidélité des versions linguistiques établie (VER-26). `strate: null`.
+2. `conditionnel_qualifie` : statut `conditionnel` ; code et document complets ; rang 1 ; compilation `compilee` sans note renforcée ;
+   famille justifiée (régime d'identité compris) ; K hors usage « tests », sans clôture postulée ni masquage ; fidélité établie ; au
+   moins une preuve acceptée dont l'ensemble des natures d'hypothèse est **exactement** celui d'une strate qualifiée et qui est dans le
+   régime d'identité. `strate` : son identifiant (le plus petit s'il y en a plusieurs).
+3. `exploratoire_non_qualifie` : tout autre code qui propose quelque chose ; `raison` dit la première condition manquante de la règle 2
+   (ou de la règle 1 pour un statut `etabli`).
+4. `hors_categorie` : usage `hors_usage`, aucune proposition.
+
+Seule la classe `etabli` compte pour J1, J2 et V1. Un `conditionnel_qualifie` n'est jamais `exploitable` ni `certifie`.
+
+**Fidélité des versions.** `categories:fidelite_des_versions(+Notation, +Langue, -Etat)` (`etablie`, `non_etablie(Raison)`,
+`non_evaluee`) vaut `non_evaluee` par défaut : aucun fait à ce jour, donc aucun code `etabli` ni `conditionnel_qualifie`.
+
+**Natures d'hypothèse d'une preuve** : `inventaire_mot_egal`, `designation`, `lien_non_atteste_mot_partage` (strate distincte, jamais
+dite attestée) ; tout le reste est non admis et exclut la preuve de la règle 2.
+
+**Strates qualifiées** (`categories:strates_qualifiees/1`, vide en production) : `strate(Id, Langue, Signature, Natures, Niveau,
+Mesure, versions(K, Base, Regles))`, Niveau `'A'` ou `'B'`, Natures un ensemble trié non vide de natures admises. Une strate mesurée
+sur d'autres versions que les courantes ne s'applique pas. Une entrée non conforme ou un `Id` en double est une erreur.
+
 ## 4. Le protocole 1.2
+
+**Version 1.10 (l'identité des entités et les trois catégories, 31/12).** La commande écrit `"protocole": "1.10"` : la 1.9 et
+`versions.politique.familles[].regime_identite`, `versions.politique.strates`, `preuves[].identites`, `codes[].categorie` (§ 3 ter) et
+`codes_par_categorie` au manifeste (détail : `docs/INTEGRATION_NOYAU.md`, « Protocole 1.10 »). La règle des usages ne change pas.
+La fusion accepte des passes 1.8 à 1.10 (le même protocole pour les deux). L'entrée accepte `protocole` de « 1.0 » à « 1.10 ».
 
 **Version 1.9 (la politique d'approbation et le témoin, 26/12).** La commande écrit `"protocole": "1.9"` : la 1.8 et `versions.politique`,
 les champs `temoins`, `type_preuve` et `sans_lien_lexical` de chaque preuve et `usage.sans_lien_lexical` (détail :
