@@ -1,4 +1,4 @@
-/*  L'étiquette d'appui : docs/ETIQUETTE_APPUI.md 1.2, option `etiquettes` de OEDIPAMAAS_SURETE. Tests écrits d'après la
+/*  L'étiquette d'appui : docs/ETIQUETTE_APPUI.md 1.3, option `etiquettes` de OEDIPAMAAS_SURETE. Tests écrits d'après la
     seule spécification, par un autre agent que l'implémenteur. Aucune valeur attendue ne vient d'une sortie du moteur.
     Phrases construites (donnees_portee/cas_etiquettes.pl).
 
@@ -28,6 +28,7 @@
     RÉFÉRENCES « sans l'option » : donnees_portee/sans_etiquettes.pl, relevées sur le commit 856d3a11 (avant l'option).  */
 :- use_module(aide_portee).
 :- use_module('../../oedipamaas/socle/interpretation').
+:- use_module('../../oedipamaas/socle/udpipe', []).
 :- use_module('../../oedipamaas/socle/protocole', [valider_sortie/2]).
 :- use_module('../../oedipamaas/k/figuration_lexique', []).
 :- use_module(library(plunit)).
@@ -46,7 +47,7 @@
 % --- les données ------------------------------------------------------------------------------------------------------
 
 :- dynamic dossier_etiq/1, doc/5, mention/3, oeuvre/3, indetermine/3, sans_etiquette/3, sans_temoin_etiquete/3,
-           praticien/4, signe/3, voisin/2, objet/4,
+           praticien/4, signe/3, voisin/2, objet/4, jamais_oeuvre/3, coref_entre_reconnus/3,
            arbre_fige/4, ref_lecteur/3, doc_fige/3, base_figee/1, empreinte_figee/2.
 
 charger_termes(F) :-
@@ -100,21 +101,23 @@ tirer_doc(La, Texte, Extras, Attentes, Signes, Titre) :-
     findall(o(T, M, E), objet(La, T, M, E), Os0), random_permutation(Os0, Os1),
     random_member(No, [0, 1]), length(Objs, No), append(Objs, _, Os1),
     findall(N, ( member(p(_, _, N), Prats), N \== aucun ), Noms),
-    random_member(ChoixTitre, [aucun, aucun, aucun, nom, autre]),
-    titre_tire(ChoixTitre, Noms, Titre),
+    random_member(ChoixTitre, [aucun, aucun, aucun, nom, autre, autoportrait]),
+    titre_tire(ChoixTitre, La, Noms, Titre),
     append([Prats, Sgs, Vois, Objs], Frs0), random_permutation(Frs0, Frs),
     composer(Frs, 0, Textes, Places),
     atomics_to_string(Textes, " ", Texte),
     findall(S, member(s(_, S), Sgs), S0),
-    ( member(Titre, Noms) -> append(S0, [s4], S1) ; S1 = S0 ),
+    ( ( member(Titre, Noms) ; ChoixTitre == autoportrait ) -> append(S0, [s4], S1) ; S1 = S0 ),
     sort(S1, Signes),
     ( Titre == aucun -> Extras = [] ; Extras = [titre(Titre)] ),
     ( Signes == [] -> EtP = mention ; EtP = indetermine ),
-    findall(Att, ( member(O-Fr, Places), attente(Fr, O, EtP, Att) ), Attentes).
+    findall(Att, ( member(O-Fr, Places), attente_du_fragment(Fr, O, EtP, Att) ), Attentes).
+attente_du_fragment(Fr, O, EtP, Att) :- attente(Fr, O, EtP, Att).
 
-titre_tire(aucun, _, aucun).
-titre_tire(autre, _, "Camille Roux").
-titre_tire(nom, Noms, T) :- ( Noms == [] -> T = aucun ; random_member(T, Noms) ).
+titre_tire(aucun, _, _, aucun).
+titre_tire(autre, _, _, "Camille Roux").
+titre_tire(nom, _, Noms, T) :- ( Noms == [] -> T = aucun ; random_member(T, Noms) ).
+titre_tire(autoportrait, La, _, T) :- ( La == fr -> T = "Autoportrait" ; T = "Self-Portrait" ).
 
 texte_de_fragment(p(T, _, _), T).
 texte_de_fragment(s(T, _), T).
@@ -295,7 +298,8 @@ etiquette_texte(oeuvre, "oeuvre").
 etiquette_texte(mention, "mention").
 etiquette_texte(indetermine, "indetermine").
 
-vocabulaire_des_regles(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sens", "E-sujet"]).
+vocabulaire_des_regles(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-complement", "E-coref", "E-pluriel", "E-reprise", "E-sens",
+                        "E-sujet"]).
 
 verifie_etiquete(Id, M, Etiquette) :-
     lot_du_doc(Id, Lot), lecture(Lot, [etiquettes], Id, R), portee_du_mot(Id, M, D, F),
@@ -339,12 +343,16 @@ regles_attendues(oeuvre('D3-a'), ["D3-a"], ["D3-a", "D3-b"]).
 regles_attendues(oeuvre('D3-b'), ["D3-b"], ["D3-b"]).
 regles_attendues(oeuvre('D3-c'), ["D3-c"], ["D3-c", "D3-d"]).
 regles_attendues(oeuvre('D3-d'), ["D3-d"], ["D3-d"]).
-regles_attendues(indetermine(Rs), Ss, Ss) :- maplist([A, S]>>atom_string(A, S), Rs, Ss).
+% admis(R) : la règle peut figurer, elle n'est pas exigée
+regles_attendues(indetermine(Rs), Obligatoires, Admises) :-
+    findall(S, ( member(A, Rs), atom(A), atom_string(A, S) ), Obligatoires),
+    findall(S, ( member(admis(A), Rs), atom_string(A, S) ), Plus),
+    append(Obligatoires, Plus, Admises).
 
 verifie_appui(Contexte, PA, Etiquette, Obligatoires, Admises) :-
     (   PA = pa(P)
     ->  etiquette_texte(Etiquette, E), assertion(Contexte-P.etiquette == Contexte-E),
-        assertion(Contexte-P.version == Contexte-"1.0"),
+        assertion(Contexte-P.version == Contexte-"1.3"),
         Rs = P.regles,
         forall(member(O, Obligatoires), assertion(( Contexte \== O, memberchk(O, Rs) ))),
         forall(member(X, Rs), assertion(( Contexte \== X, memberchk(X, Admises) )))
@@ -364,6 +372,16 @@ sans_code_propre(Id, 'Soie') :- memberchk(Id, [d4_soie_fr, d4_fond_fr]).
 sans_code_propre(s3_mention_en, M) :- memberchk(M, [artist, sculptor]).
 sans_code_propre(s3_mention_fr, M) :- memberchk(M, [artiste, sculpteur]).
 sans_code_propre(es1_tout_en, M) :- memberchk(M, [artist, sculptor]).
+% la seconde mention d'un lemme porte les codes de la première (E-reprise : er_nie_* éprouve « regles » sur un code propre)
+sans_code_propre(er_painting_en, painting-2).
+sans_code_propre(er_painting_fr, tableau-2).
+sans_code_propre(er_photo_en, photograph-2).
+sans_code_propre(er_photo_fr, photographie-2).
+sans_code_propre(Id, statue-2) :- memberchk(Id, [er_statue_en, er_statue_fr]).
+sans_code_propre(ern_apres_en, painting-1).
+sans_code_propre(es5_reprise_en, painter-2).
+sans_code_propre(es5_reprise_fr, peintre-2).
+sans_code_propre(es5_assis_fr, photographe).
 sans_code_propre(Id, sculptor) :- memberchk(Id, [es3_comme_en, es3n_comme_en]).
 sans_code_propre(Id, sculpteur) :- memberchk(Id, [es3_comme_fr, es3n_comme_fr]).
 mot_qui_appuie_seul(Id, M) :- \+ sans_code_propre(Id, M).
@@ -403,6 +421,50 @@ test(le_generateur_porte_sur_des_mots_reconnus) :-
                       assertion(Id-T-M-apres(Td) == Id-T-M-apres([])) )) )).
 :- end_tests(etiquettes_premisses).
 
+% E-coref : les attentes reposent sur des faits du lecteur (coref/2), non sur l'étiquetage. Le nom a, dans la même classe de
+% coréférence, une entité qui n'est pas un nom propre et que « discours » ne retire pas (donc sans étiquette) si et seulement
+% si l'attente cite E-coref. La classe se suit à travers les noms propres. Les cas où les deux noms sont reconnus
+% (coref_entre_reconnus/3) ont leur propre prémisse.
+% Pour les documents composés : aucune « mention » attendue sur un nom qui a un tel partenaire.
+entite_du_mot(Fs, D, F, E) :- member(entite(E, _, P), Fs), memberchk(passage(P, D, F), Fs).
+lecture_en_processus(Surete, La, Ps, Texte, Fs) :-
+    avec_surete(Surete, interpretation:interpreter(Texte, La, description, 0, Ps, Fs, [ancrage(par_construction), recit_rapporte(true)])).
+partenaire_sans_etiquette(La, Texte, D, F) :-
+    udpipe:analyser(Texte, La, Ps),
+    lecture_en_processus([], La, Ps, Texte, F0), lecture_en_processus([discours], La, Ps, Texte, F1),
+    findall(E, ( member(entite(E, _, _), F0), member(portee(E, represente), F0), \+ member(portee(E, represente), F1) ), Retirees),
+    member(entite(E0, _, P0), F0), memberchk(passage(P0, D, F), F0), memberchk(E0, Retirees),
+    classe_de_coref(F0, [E0], Classe), member(E1, Classe), E1 \== E0, \+ memberchk(E1, Retirees),
+    \+ memberchk(entite(E1, nom_propre, _), F0), !.
+classe_de_coref(Fs, Vus, Classe) :-
+    findall(E2, ( member(E1, Vus), ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ memberchk(E2, Vus) ), N0),
+    sort(N0, N),
+    ( N == [] -> Classe = Vus ; append(Vus, N, V1), classe_de_coref(Fs, V1, Classe) ).
+attente_de_coref(Id, M, Avec) :-
+    (   indetermine(Rs, Id, M), ( memberchk('E-coref', Rs) -> Avec = oui ; Rs = [R|_], R \== 'D2', Avec = non )
+    ;   mention(_, Id, M), Avec = non
+    ;   oeuvre(_, Id, M), Avec = non ).
+
+:- begin_tests(etiquettes_premisses_coref, [condition(( chaine_ou_saut, base_ou_saut ))]).
+test(coref, [forall(( attente_de_coref(Id, M, Avec), doc(Id, La, G, T, _), memberchk(G, [description, inconnu]),
+                      \+ sans_entite(Id, M), \+ coref_entre_reconnus(Id, _, _) ))]) :-
+    portee_du_mot(Id, M, D, F),
+    ( partenaire_sans_etiquette(La, T, D, F) -> Vu = oui ; Vu = non ),
+    assertion(Id-M-Vu == Id-M-Avec).
+% propriété, non entité
+sans_entite(d2_prop_fr, 'célèbre').
+test(composes, [forall(genere(_, Id, La, T, _, Atts, _, _))]) :-
+    forall(( member(att(D, F, M, mention), Atts), partenaire_sans_etiquette(La, T, D, F) ),
+           assertion(Id-M == Id-aucun_partenaire)).
+test(entre_reconnus, [forall(coref_entre_reconnus(Id, M1, M2))]) :-
+    doc(Id, La, _, T, _), portee_du_mot(Id, M1, D1, F1), portee_du_mot(Id, M2, D2, F2),
+    udpipe:analyser(T, La, Ps),
+    lecture_en_processus([], La, Ps, T, Fs0), lecture_en_processus([discours], La, Ps, T, Fs1),
+    assertion(( entite_du_mot(Fs0, D1, F1, E1), entite_du_mot(Fs0, D2, F2, E2),
+                classe_de_coref(Fs0, [E1], Classe), memberchk(E2, Classe),
+                \+ memberchk(portee(E1, represente), Fs1), \+ memberchk(portee(E2, represente), Fs1) )).
+:- end_tests(etiquettes_premisses_coref).
+
 % =====================================================================================================================
 % § 2 : l'étiquette d'une assertion (témoins)
 % =====================================================================================================================
@@ -420,22 +482,32 @@ test(portee_oeuvre_sans_etiquette, [forall(sans_temoin_etiquete('D4', Id, M))]) 
 :- end_tests(etiquettes_d3_d4).
 
 :- begin_tests(etiquettes_e_pluriel_conflit, [condition(chaine_ou_saut)]).
-test(indetermine, [forall(( indetermine(Rs, Id, M), Rs \== ['D2', 'E-sujet'] ))]) :- verifie_etiquete(Id, M, indetermine).
+test(indetermine, [forall(( indetermine(Rs, Id, M), \+ memberchk('E-sujet', Rs) ))]) :- verifie_etiquete(Id, M, indetermine).
 test(sans_etiquette, [forall(sans_etiquette('E-pluriel', Id, M))]) :- verifie_sans_etiquette(Id, M).
+% § 2 : un nom que la spécification dit douteux, mais que les règles de base peuvent ne pas reconnaître : aucun témoin du mot
+% ne dit autre chose que « indetermine » (ou rien)
+test(jamais_oeuvre, [forall(jamais_oeuvre(_, Id, M))]) :-
+    lot_du_doc(Id, Lot), lecture(Lot, [etiquettes], Id, R), portee_du_mot(Id, M, D, F),
+    findall(E, ( temoin(R, T), sur(D, F, T), T = t(_, _, _, _, _, _, E), E \== sans, E \== "indetermine" ), Es),
+    assertion(Id-M-Es == Id-M-[]).
 :- end_tests(etiquettes_e_pluriel_conflit).
 
 :- begin_tests(etiquettes_e_sujet, [condition(chaine_ou_saut)]).
 signe_du_cas(S, Id) :- atom_concat(S, Reste, Id), sub_atom(Reste, 0, 1, _, C), memberchk(C, ['_', n]).
-test(s1, [forall(( indetermine(['D2', 'E-sujet'], Id, M), signe_du_cas(es1, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
+test(s1, [forall(( indetermine(Rs, Id, M), memberchk('E-sujet', Rs), signe_du_cas(es1, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
 test(s1_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es1, Id) ))]) :- verifie_etiquete(Id, M, mention).
-test(s2, [forall(( indetermine(['D2', 'E-sujet'], Id, M), signe_du_cas(es2, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
+test(s2, [forall(( indetermine(Rs, Id, M), memberchk('E-sujet', Rs), signe_du_cas(es2, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
 test(s2_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es2, Id) ))]) :- verifie_etiquete(Id, M, mention).
-test(s3, [forall(( indetermine(['D2', 'E-sujet'], Id, M), signe_du_cas(es3, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
+test(s3, [forall(( indetermine(Rs, Id, M), memberchk('E-sujet', Rs), signe_du_cas(es3, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
 test(s3_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es3, Id) ))]) :- verifie_etiquete(Id, M, mention).
-test(s4, [forall(( indetermine(['D2', 'E-sujet'], Id, M), signe_du_cas(es4, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
+test(s4, [forall(( indetermine(Rs, Id, M), memberchk('E-sujet', Rs), signe_du_cas(es4, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
 test(s4_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es4, Id) ))]) :- verifie_etiquete(Id, M, mention).
+test(s5, [forall(( indetermine(Rs, Id, M), memberchk('E-sujet', Rs), signe_du_cas(es5, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
+test(s5_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es5, Id) ))]) :- verifie_etiquete(Id, M, mention).
+test(s6, [forall(( indetermine(Rs, Id, M), memberchk('E-sujet', Rs), signe_du_cas(es6, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
+test(s6_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es6, Id) ))]) :- verifie_etiquete(Id, M, mention).
 test(d3_non_touche, [forall(( member(Id, [es_d3_en, es4n_objet_en, es_d3_oeuvre_en, es4n_objet_oeuvre_en]),
-                             attente_du_mot(N, Id, M, E), N \== indetermine(['D2', 'E-sujet']) ))]) :-
+                             attente_du_mot(N, Id, M, E), \+ ( N = indetermine(Rs), memberchk('E-sujet', Rs) ) ))]) :-
     verifie_etiquete(Id, M, E).
 % « le titre n'est ni analysé ni tenu pour une preuve » : à texte égal, avec et sans titre, mêmes codes et mêmes témoins
 test(titre_seul_change_l_etiquette) :-
@@ -459,7 +531,7 @@ test(aucun_champ, [forall(( doc(Id, _, G, _, Ex), ( memberchk(G, [notice, cartel
 
 % cas_deux_mots(Nature, Id, Mot1, Mot2, Attendu)
 cas_deux_mots(toutes_oeuvre, d4_silk_en, 'Silk', wool, oeuvre-["D4"]-["D4", "D3-a", "D3-b", "D3-c", "D3-d"]).
-cas_deux_mots(toutes_oeuvre, d3c_en, set, paintings, oeuvre-["D3-a", "D3-c"]-["D3-a", "D3-b", "D3-c"]).
+cas_deux_mots(melees, d3c_en, set, paintings, indetermine-["D3-a", "D3-c", "E-complement"]-["D3-a", "D3-b", "D3-c", "E-complement"]).
 cas_deux_mots(toutes_mention, s3_mention_en, artist, sculptor, mention-["D2"]-["D2"]).
 cas_deux_mots(toutes_mention, s3_mention_fr, artiste, sculpteur, mention-["D2"]-["D2"]).
 cas_deux_mots(melees, s3_mixte_en, artist, sculpture,
@@ -469,6 +541,9 @@ cas_deux_mots(melees, s3_mixte_fr, artiste, sculpture,
 cas_deux_mots(une_sans_etiquette, d2_des_en, artist, lion, aucune).
 cas_deux_mots(une_sans_etiquette, d2_des_fr, artiste, lion, aucune).
 cas_deux_mots(une_sans_etiquette, d3a_en, cup, lion, aucune).
+% « une preuve sans étiquette : le code n'en a pas » : la première statue, à l'indéfini, n'en a pas
+cas_deux_mots(une_sans_etiquette, er_statue_en, statue-1, statue-2, aucune).
+cas_deux_mots(une_sans_etiquette, er_statue_fr, statue-1, statue-2, aucune).
 
 :- begin_tests(etiquettes_codes, [condition(chaine_ou_saut)]).
 test(code_d_un_seul_mot, [forall(( attente_du_mot(N, Id, M, E), mot_qui_appuie_seul(Id, M) ))]) :-
@@ -509,7 +584,7 @@ test(forme_du_champ, [forall(member(L, [statique, genere]))]) :-
     forall(code_etiquete(L, Id, N, pa(P), _),
            ( dict_pairs(P, _, Paires), pairs_keys(Paires, Cles),
              assertion(Id-N-Cles == Id-N-[etiquette, regles, version]),
-             assertion(Id-N-P.version == Id-N-"1.0"),
+             assertion(Id-N-P.version == Id-N-"1.3"),
              assertion(( Id-N \== aucun, memberchk(P.etiquette, ["oeuvre", "mention", "indetermine"]) )),
              Rs = P.regles, sort(Rs, Tri),
              assertion(Id-N-Rs == Id-N-Tri),
@@ -520,12 +595,17 @@ test(regles_coherentes_avec_l_etiquette, [forall(member(L, [statique, genere]))]
            assertion(( Id-N-P \== aucun, coherentes(P.etiquette, P.regles) ))).
 coherentes("mention", ["D2"]).
 coherentes("oeuvre", Rs) :- forall(member(R, Rs), memberchk(R, ["D3-a", "D3-b", "D3-c", "D3-d", "D4"])).
+% chaque doute avec la règle qu'il corrige ; sans doute, le conflit de D2 avec D3 ou D4
 coherentes("indetermine", Rs) :-
-    (   memberchk("E-sujet", Rs), memberchk("D2", Rs)
-    ;   memberchk("E-pluriel", Rs), ( memberchk("D3-b", Rs) -> true ; memberchk("D3-d", Rs) )
-    ;   memberchk("E-sens", Rs), ( memberchk("D3-a", Rs) -> true ; memberchk("D3-d", Rs) )
-    ;   memberchk("D2", Rs), member(R, Rs), memberchk(R, ["D3-a", "D3-b", "D3-c", "D3-d", "D4"])
-    ), !.
+    forall(( member(R, Rs), sub_string(R, 0, _, _, "E-") ), ( corrige(R, Ds), member(D, Ds), memberchk(D, Rs) -> true )),
+    (   member(R, Rs), sub_string(R, 0, _, _, "E-") -> true
+    ;   memberchk("D2", Rs), member(D, Rs), memberchk(D, ["D3-a", "D3-b", "D3-c", "D3-d", "D4"]) ), !.
+corrige("E-sujet", ["D2"]).
+corrige("E-pluriel", ["D3-b", "D3-d"]).
+corrige("E-sens", ["D3-a", "D3-d"]).
+corrige("E-complement", ["D3-c", "D4"]).
+corrige("E-reprise", ["D3-a", "D3-b", "D3-c", "D3-d", "D4"]).
+corrige("E-coref", ["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4"]).
 
 test(temoins_etiquetes, [forall(member(L, [statique, genere]))]) :-
     obtenir(L, [etiquettes]),
@@ -577,9 +657,9 @@ test(documents_composes, [forall(graine(Nom, G))]) :-
 test(signes_et_voisins, [forall(graine(Nom, _))]) :-
     findall(La-E, ( genere(Nom, _, La, _, _, Atts, _, _), member(att(_, _, _, E), Atts) ), L0), sort(L0, L),
     forall(( member(La, [fr, en]), member(E, [mention, indetermine]) ), assertion(memberchk(La-E, L))).
-test(les_quatre_signes) :-
+test(les_six_signes) :-
     findall(S, ( genere(_, _, _, _, _, _, Ss, _), member(S, Ss) ), L0), sort(L0, L),
-    assertion(L == [s1, s2, s3, s4]).
+    assertion(L == [s1, s2, s3, s4, s5, s6]).
 :- end_tests(etiquettes_tirages).
 
 % =====================================================================================================================
@@ -709,12 +789,16 @@ tout_appuye_par_une_entite(C) :-
     forall(member(P, C.satisfaction.preuves),
            ( member(T, P.temoins), T.assertion \== null, sub_string(T.assertion, 0, _, _, "entite(") )).
 
-% injecte(+E, +Regles, -Document) : la sortie SANS l'option, où le premier code appuyé par des entités est étiqueté
+% injecte(+E, +Regles, -Document) : la sortie SANS l'option, où le premier code appuyé par des entités est étiqueté et
+% où le réglage `surete` dit l'option (§ 3 : sans elle, les champs sont refusés)
 injecte(E, Regles, J) :-
     ligne_json(statique, [], d2_des_en, J0), Cs0 = J0.codes,
     once(( nth0(I, Cs0, C0, Reste), tout_appuye_par_une_entite(C0) )),
-    temoins_etiquetes(E, C0, C1), C = C1.put(perimetre_appui, _{etiquette: E, regles: Regles, version: "1.0"}),
-    nth0(I, Cs, C, Reste), J = J0.put(codes, Cs).
+    temoins_etiquetes(E, C0, C1), C = C1.put(perimetre_appui, _{etiquette: E, regles: Regles, version: "1.3"}),
+    nth0(I, Cs, C, Reste), J1 = J0.put(codes, Cs), reglee(["etiquettes"], J1, J).
+reglee(Surete, J0, J) :-
+    get_dict(versions, J0, V0), get_dict(reglages, V0, R0), put_dict(surete, R0, Surete, R), put_dict(reglages, V0, R, V),
+    put_dict(versions, J0, V, J).
 
 % muter(+Nom, +Document, -Document mauvais) : le premier code étiqueté est abîmé
 muter(M, J0, J) :-
@@ -742,6 +826,7 @@ mutation(regles(["D1"])).
 mutation(regles(["D2", "E-autre"])).
 mutation(regles("D2")).
 mutation(version("2.0")).
+mutation(version("1.0")).
 mutation(champ_en_trop).
 mutation(sans(etiquette)).
 mutation(sans(regles)).
@@ -758,11 +843,32 @@ test(sortie_avec_l_option_conforme,
     assertion(( Id \== aucun, memberchk(perimetre, Ks), memberchk(perimetre_appui, Ks) )),
     valider_sortie(J, Es), assertion(Id-Es == Id-[]).
 test(accepte, [forall(member(E-Rs, ["mention"-["D2"], "oeuvre"-["D3-a"],
-                                   "indetermine"-["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sens", "E-sujet"]]))]) :-
+                                   "indetermine"-["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-complement", "E-coref",
+                                                  "E-pluriel", "E-reprise", "E-sens", "E-sujet"]]))]) :-
     injecte(E, Rs, J), valider_sortie(J, Es), assertion(E-Es == E-[]).
 test(refuse, [forall(mutation(M))]) :-
     injecte("mention", ["D2"], J0), valider_sortie(J0, Es0), assertion(Es0 == []),
     once(muter(M, J0, J)), valider_sortie(J, Es), assertion(M-Es \== M-[]).
+% § 3 : « les refuse quand versions.reglages.surete ne contient pas etiquettes » ; voisin : l'option parmi d'autres
+test(refuse_sans_l_option, [forall(member(S, [[], ["discours"]]))]) :-
+    injecte("mention", ["D2"], J0), reglee(S, J0, J), valider_sortie(J, Es), assertion(S-Es \== S-[]).
+test(accepte_l_option_parmi_d_autres) :-
+    injecte("mention", ["D2"], J0), reglee(["discours", "etiquettes"], J0, J), valider_sortie(J, Es), assertion(Es == []).
+% le champ d'un témoin seul est refusé de même sans l'option ; avec elle, un code sans champ est admis
+test(temoin_seul, [forall(member(S-Admis, [[]-non, ["etiquettes"]-oui]))]) :-
+    ligne_json(statique, [], d2_des_en, J0), once(( nth0(I, J0.codes, C0, Reste), tout_appuye_par_une_entite(C0) )),
+    temoins_etiquetes("mention", C0, C), nth0(I, Cs, C, Reste), put_dict(codes, J0, Cs, J1), reglee(S, J1, J),
+    valider_sortie(J, Es), ( Admis == oui -> assertion(Es == []) ; assertion(Es \== []) ).
+% « refuse une étiquette de code oeuvre ou mention dont un témoin étiqueté dit autre chose » ; voisin : « indetermine »
+test(contredit, [forall(member(C-T, ["oeuvre"-"mention", "oeuvre"-"indetermine", "mention"-"oeuvre", "mention"-"indetermine"]))]) :-
+    injecte("mention", ["D2"], J0), abimer_le_code_et_ses_temoins(C, T, J0, J), valider_sortie(J, Es), assertion(C-T-Es \== C-T-[]).
+test(indetermine_admet, [forall(member(T, ["oeuvre", "mention", "indetermine"]))]) :-
+    injecte("mention", ["D2"], J0), abimer_le_code_et_ses_temoins("indetermine", T, J0, J), valider_sortie(J, Es),
+    assertion(T-Es == T-[]).
+% le premier code étiqueté dit C, ses témoins disent T
+abimer_le_code_et_ses_temoins(C, T, J0, J) :-
+    once(( nth0(I, J0.codes, C0, Reste), get_dict(perimetre_appui, C0, _) )),
+    changer_l_appui(C0, etiquette, C, C1), temoins_etiquetes(T, C1, C2), nth0(I, Cs, C2, Reste), put_dict(codes, J0, Cs, J).
 :- end_tests(etiquettes_validateur).
 
 % =====================================================================================================================
