@@ -35,6 +35,7 @@
 :- use_module('../../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../../oedipamaas/socle/codage', []).
 :- use_module('../familles_d_essai', []).
+:- use_module('../libelles_d_essai', [libelle_d_essai/2]).
 :- use_module('../../../oedipamaas/socle/preference', []).
 :- use_module(ksa_k).
 
@@ -181,6 +182,7 @@ installer_index(Cas, LQ, F, sauve(Index, Familles)) :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
     familles_d_essai:famille_de_l_index(classe, F, Famille),
     assertz(requetes_index:requete_compilee(Cas, LQ, classe, requete(Cas, F), aucune, compilee, [], Famille)),
+    libelle_d_essai(Cas, LQ),
     retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
     codage:reindexer.
 retablir_index(sauve(Index, Familles)) :-

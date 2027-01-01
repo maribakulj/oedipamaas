@@ -77,7 +77,8 @@ morphologie_en_place :-
     (   v08_base(B)
     ->  ( v08_base_chargee -> true
         ; oedipamaas:charger_base(B), directory_file_path(B, 'ressources.qlf', R), load_files(R, []), assertz(v08_base_chargee) )
-    ;   wrap_predicate(sujets:morphologie_exigee, v08m, _, true),
+    ;   dynamic([wordnet:s/6, wordnet:exc/3]),              % sans base : un WordNet vide (singulier_de/3, analyse_corrigee:verbe/1)
+        wrap_predicate(sujets:morphologie_exigee, v08m, _, true),
         assertz(morphologie:lemmes(_, _, []), R1),
         assertz((morphologie:tous_lemmes(W, Ws) :- Ws = [W]), R2),
         assertz(v08_doublure(R1)), assertz(v08_doublure(R2))
