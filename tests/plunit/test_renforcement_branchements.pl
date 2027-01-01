@@ -54,6 +54,7 @@
 :- use_module(connaissances_essai, []).
 :- use_module(adaptation_04, [k04/3]).
 :- use_module(familles_d_essai, []).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -220,7 +221,11 @@ plafonne(St, Fa, Rs, S, Detail) :-
     entrees_lionne(K, G, Su, Ss, Els), assertion(Ss == etablie),     % le cas : la suffisante est établie (sinon le test ne dirait rien)
     type_de_la_famille(Fa, Ty), familles_d_essai:famille_de_l_index(Ty, Su, Famille),
     familles_d_essai:entree_de_politique(classe, Su, essai, Entree),
-    avec_familles([Entree], codage:statut_plafonne(K, G, essai, Su, St, Famille, Ss, Els, Rs, S, Detail)).
+    libelle_d_essai('RA', essai),
+    setup_call_cleanup(
+        assertz(requetes_index:requete_compilee('RA', essai, Ty, Su, aucune, compilee, [], Famille), Ligne),
+        avec_familles([Entree], codage:statut_plafonne(K, G, essai, Su, St, Famille, Ss, Els, Rs, S, Detail)),
+        erase(Ligne)).
 
 :- begin_tests(r4bis_statut).
 

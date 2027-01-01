@@ -17,7 +17,7 @@ texte savant ; français et anglais) **toutes** les notations d'Iconclass que le
 preuve et les référents qui la portent, et non seulement le sujet principal. L'unité d'évaluation est le couple
 **(notation, référent du texte)** : un objet peut relever de plusieurs notations, plusieurs objets d'une même notation,
 et certains d'aucune notation assez précise ; une description de vingt objets doit voir chacun de ses référents
-indexé autant qu'Iconclass le permet. Hors ligne, sans LLM (D20 : petits modèles locaux permis), précision d'abord,
+indexé autant qu'Iconclass le permet. Hors ligne, sans LLM (D20, restreinte par SYM-31 : analyseurs syntaxiques locaux permis), précision d'abord,
 sans que l'abstention soit un moyen d'y parvenir (son taux est mesuré).
 
 **Ce que ce plan n'est pas.** Ni une réécriture du dépôt, ni une liste d'heuristiques : chaque mécanisme a une

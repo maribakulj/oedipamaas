@@ -17,6 +17,7 @@
            facultatif ABSENT (silence). R-NI, R-SRC, R-VOC ; de plus, sur (ii), le statut de la notation n'est jamais `suffisante_ecartee` ni
            `rejete_par_le_verificateur`, et elle n'a aucune entrée dans `ecartes` (rien n'est nié dans (ii)).
     Ce niveau est SAUTÉ, avec un message sur la sortie d'erreur, quand OEDIPAMAAS_BASE n'est pas une base compilée (comme test_compilation_fidelite.pl).
+    Pour 96A3431 en, la règle F-5 (a) vide Qn : l'attendu est Qn = aucune avec ses deux notes (c3_qn_vide/3).
     Les compilations sont faites en direct par le code du dépôt (requetes_iconclass:compiler/3) : l'index stocké dans la base n'est pas lu.  */
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module(inv_nec_relations).
@@ -192,6 +193,21 @@ c3('96A3431', en, [e(e1, nom_propre), n(n1, e1, 'Mithra'), e(e2, bull), e(e3, da
    [e(e4, cave), neg(e4)],                                                                      % « pas de grotte »
    'Mithra(s), usually standing in a cave, stabs a bull with a dagger').
 
+% LIGNES DE C-3 DONT LA RÈGLE ÉCRITE VIDE Qn (décision G5 de l'orchestrateur, 31/12). F-5 (a), docs/NECESSAIRE_SEPAREE.md § 2.2 (une racine vidée donne
+% Qn = aucune, note necessaire_vide) et § 2.3, R-d (« usually » sans portée certaine : la proposition entière est retirée, note
+% portee_modale_incertaine(usually)) ; commit 9c5aa552. La ligne est gardée et ses graphes sont joués ; l'attendu est Qn = aucune AVEC les deux notes.
+% Les notes s'ajoutent à la liste des raisons sous la forme limite_necessaire(R) (§ 1).
+c3_qn_vide('96A3431', en, [portee_modale_incertaine(usually), necessaire_vide]).
+
+% la précondition sur Qn : pour une ligne de c3_qn_vide/3, Qn = aucune et chaque note est portée ; pour les autres, Qn existe
+exiger_qn(N, L, compilation(_, _, _, _, Ne, _, Raisons, _)) :-
+    (   c3_qn_vide(N, L, Notes)
+    ->  assertion(Ne == aucune),
+        forall(member(R, Notes), assertion(memberchk(limite_necessaire(R), Raisons)))
+    ;   Ne \== aucune -> true
+    ;   throw(error(inv_nec_ligne_sans_qn(N, L), _))
+    ).
+
 % le statut d'une notation, et ses entrées dans ecartes, sur (ii) : jamais suffisante_ecartee ni rejete_par_le_verificateur, aucune entrée
 violations_silence(Comp, L, Items, Vs) :-
     Comp = compilation(N, _, _, _, _, _, _, _), ligne_depuis(Comp, Ln), Ls = [Ln], k_de_test(K), graphe_valide(L, Items, G),
@@ -204,13 +220,13 @@ violations_silence(Comp, L, Items, Vs) :-
 :- begin_tests(c3_graphes_a_la_main, [condition(base_disponible), setup(( charger_la_base, sauver_index )), cleanup(retablir_index)]).
 
 test(c3_le_facultatif_est_nie, [forall(c3(N, L, Base, Nie, _))]) :-
-    compilation_de(N, L, Comp), Comp = compilation(_, _, _, _, Ne, _, _, _),
-    (   Ne \== aucune -> true ; throw(error(inv_nec_ligne_sans_qn(N, L), _)) ),
+    compilation_de(N, L, Comp),
+    exiger_qn(N, L, Comp),
     append(Base, Nie, Items),
     sur_un_graphe(c3(N, L, nie), Comp, L, Items, _, Vs), sans_violation(c3(N, L, nie), Vs).
 test(c3_le_facultatif_est_absent_le_silence_ne_refute_pas, [forall(c3(N, L, Base, _, _))]) :-
-    compilation_de(N, L, Comp), Comp = compilation(_, _, _, _, Ne, _, _, _),
-    (   Ne \== aucune -> true ; throw(error(inv_nec_ligne_sans_qn(N, L), _)) ),
+    compilation_de(N, L, Comp),
+    exiger_qn(N, L, Comp),
     sur_un_graphe(c3(N, L, absent), Comp, L, Base, _, Vs0),
     violations_silence(Comp, L, Base, Vs1), append(Vs0, Vs1, Vs), sans_violation(c3(N, L, absent), Vs).
 

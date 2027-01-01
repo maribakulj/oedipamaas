@@ -53,12 +53,23 @@
     11H(MARTYRS OF MAROC) héritent toujours d'une liste impure (« MARTYRS ») : la table des jugements porte les listes
     nouvelles, sans quoi le détecteur, qui juge des listes exactes, les perdrait.
 
-    BASE. OEDIPAMAAS_BASE (copie de base_ref_2612b/base, ou d'une base plus récente construite avant E-H) ; l'index d'avant
+    BASE. E-H s'accepte sur ses données d'origine (décision G3 de l'orchestrateur, 31/12, tri des tests sautés) : une base
+    d'AVANT E-H lue par UDPipe (base_ref_2712b), désignée par OEDIPAMAAS_HERITAGE_BASE ; à défaut, OEDIPAMAAS_BASE (si elle est
+    d'avant E-H ; sinon l'index d'avant est refusé). Les tables ci-dessous sont écrites sur la lecture UDPipe et ne sont pas
+    réécrites pour Stanza. L'index d'avant
     est BASE/requetes_index.pl, ou le fichier de OEDIPAMAAS_HERITAGE_AVANT quand la base a été reconstruite avec le nouveau
     code. L'index d'avant est celui du MÊME code sans E-H : avec R-P, la base est reconstruite par le code de la branche et
     l'index d'avant est compilé sur elle par ce code privé d'E-H (git diff 89ae20db^1 89ae20db -- oedipamaas | git apply -R) ;
     l'index d'avant d'un autre état de la ressource est refusé (charger_avant). Sans base : groupes SAUTÉS, avec un
-    avertissement. OEDIPAMAAS_INDEX_APRES (requetes_index.pl reconstruit avec le nouveau code) active le contrôle sur
+    avertissement. Avec une base donnée, une donnée absente ou refusée fait échouer le test nommé
+    heritage_noms_donnees:donnees_d_acceptation_presentes_et_chargees (les groupes sur la base réelle ne sont alors pas joués).
+    INVARIANT SOUS STANZA (groupe heritage_noms_invariant_stanza) : « aucune ligne ne gagne compilee » est en défaut sous la lecture
+    Stanza pour 73A237 en ; échec ATTENDU et NOMMÉ (décision G3 ; la spécification ne s'amende que sur un principe général vérifié).
+    Même contrôle que memes_lignes_et_invariants (violation/4), sur cette seule ligne : avant = l'index Stanza sans E-H
+    (OEDIPAMAAS_HERITAGE_AVANT_STANZA), après = requetes_index.pl de la base intégrale OEDIPAMAAS_BASE. L'échec attendu est fixé à
+    sa violation, gagne_compilee(partielle) : le test nommé ne juge qu'elle ; toute autre violation de la ligne fait échouer
+    autres_invariants_73A237_en, qui n'est pas attendu.
+    OEDIPAMAAS_INDEX_APRES (requetes_index.pl reconstruit avec le nouveau code) active le contrôle sur
     l'index complet ; sans elle il est sauté, avec un avertissement.
     GÉNÉRATIF. Graine 20261226, ou OEDIPAMAAS_GRAINE_HERITAGE ; taille 150, ou OEDIPAMAAS_TAILLE_HERITAGE (par strate) ;
     un échec écrit la graine, la ligne et les violations.  */
@@ -82,19 +93,35 @@
 % La base
 % ===================================================================================================================
 
-fichier_base(F, C) :- getenv('OEDIPAMAAS_BASE', B), B \== '', atomic_list_concat([B, '/', F], C).
+base_heritage(B) :-
+    (   getenv('OEDIPAMAAS_HERITAGE_BASE', B0), B0 \== '' -> B = B0 ; getenv('OEDIPAMAAS_BASE', B), B \== '' ).
+base_demandee :- base_heritage(_).
+fichier_base(F, C) :- base_heritage(B), atomic_list_concat([B, '/', F], C).
 
 chemin_avant(P) :- ( getenv('OEDIPAMAAS_HERITAGE_AVANT', P0), P0 \== '' -> P = P0 ; fichier_base('requetes_index.pl', P) ).
 
-base_disponible :-
-    forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf', 'libelles_lus.pl', 'definitions_index.pl']),
-           ( fichier_base(F, C), exists_file(C) )),
+fichier_requis(F) :- member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf', 'libelles_lus.pl', 'definitions_index.pl']).
+fichiers_presents :-
+    base_demandee,
+    forall(fichier_requis(F), ( fichier_base(F, C), exists_file(C) )),
     chemin_avant(P), exists_file(P).
+donnee_manquante(C) :- fichier_requis(F), fichier_base(F, C), \+ exists_file(C).
+donnee_manquante(P) :- chemin_avant(P), \+ exists_file(P).
+
+% les données présentes, et le chargement (index d'avant accepté) réussi ; une erreur de chargement est retenue (une fois) pour
+% que le test nommé la dise : levée dans le setup d'un groupe, plunit la masquerait
+:- dynamic chargement/1.
+etat_du_chargement(E) :-
+    (   chargement(E0) -> E = E0
+    ;   (   catch(charger, Ex, true) -> ( var(Ex) -> E = ok ; E = erreur(Ex) ) ; E = echec ),
+        assertz(chargement(E))
+    ).
+base_disponible :- fichiers_presents, etat_du_chargement(ok).
 
 index_apres(P) :- getenv('OEDIPAMAAS_INDEX_APRES', P), P \== ''.
 apres_disponible :- base_disponible, index_apres(P), exists_file(P).
 
-:- (   base_disponible -> true
+:- (   fichiers_presents -> true
    ;   format(user_error, "test_heritage_noms : ATTENTION : OEDIPAMAAS_BASE absente ou incomplète (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl, et l'index d'avant requetes_index.pl ou OEDIPAMAAS_HERITAGE_AVANT) : les groupes heritage_noms_reel sont SAUTÉS~n", [])
    ).
 :- (   index_apres(P0) -> ( exists_file(P0) -> true ; throw(error(existence_error(file, P0), 'OEDIPAMAAS_INDEX_APRES')) )
@@ -128,7 +155,7 @@ charger_avant :-
     forall(member((N-L)-R, Ls), ( avant(N, L, _) -> true ; assertz(avant(N, L, R)) )),
     (   avant('71H1451', en, l(_, requete(_, F), _, _, _)), paire_de(F, _-Ks), msort(Ks, ['DAVID', 'GOLIATH']) -> true
     ;   throw(error(domain_error(index_d_avant_l_heritage_corrige, P),
-                    'l\'index d\'avant doit porter nom(_, [\'DAVID\',\'GOLIATH\']) sur 71H1451 en ; donner OEDIPAMAAS_HERITAGE_AVANT'))
+                    'l\'index d\'avant doit porter nom(_, [\'DAVID\',\'GOLIATH\']) sur 71H1451 en ; donner OEDIPAMAAS_HERITAGE_BASE (base d\'avant E-H) ou OEDIPAMAAS_HERITAGE_AVANT'))
     ),
     verifier_etat_de_l_avant(P).
 
@@ -818,6 +845,54 @@ remplace_liste(V, Ks, F0, F) :- muter_(V, Ks, F0, F).
 seul_satisfait(F, V, Autre, R) :-
     remplace_liste(V, [Autre], F, Sit),
     once(adaptation_04:inclusion(connaissances_essai, aucune, requete(n, Sit), requete(a, F), R)).
+
+% Les données d'acceptation : avec une base donnée, leur absence ou leur refus est un échec nommé (sans base : rien n'est défini,
+% la sortie de la CI est inchangée)
+:- if(base_demandee).
+:- begin_tests(heritage_noms_donnees).
+test(donnees_d_acceptation_presentes_et_chargees) :-
+    findall(M, donnee_manquante(M), Ms),
+    (   Ms == [] -> true
+    ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION MANQUANTE (OEDIPAMAAS_HERITAGE_BASE, a defaut OEDIPAMAAS_BASE ; OEDIPAMAAS_HERITAGE_AVANT) : ~q~n", [Ms]), fail ),
+    etat_du_chargement(E),
+    (   E == ok -> true
+    ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION REFUSEE : il faut la base d'avant E-H (OEDIPAMAAS_HERITAGE_BASE, base_ref_2712b) ; chargement : ~q~n", [E]), fail ).
+:- end_tests(heritage_noms_donnees).
+:- endif.
+
+:- if(base_demandee).
+:- begin_tests(heritage_noms_invariant_stanza).
+% ÉCHEC ATTENDU (gagne_compilee(partielle)) et lui seul
+test(aucune_ligne_ne_gagne_compilee_73A237_en) :-
+    violations_73A237(Vs),
+    findall(gagne_compilee(S), member(gagne_compilee(S), Vs), Gs),
+    (   Gs == [] -> true ; format(user_error, "73A237 en (invariant de SPEC_HERITAGE_NOMS, lecture Stanza) : ~q~n", [Gs]) ),
+    assertion(Gs == []).
+% les autres invariants de la même ligne : doivent tenir
+test(autres_invariants_73A237_en) :-
+    violations_73A237(Vs),
+    findall(V, ( member(V, Vs), V \= gagne_compilee(_) ), Autres),
+    assertion(Autres == []).
+:- end_tests(heritage_noms_invariant_stanza).
+:- endif.
+
+violations_73A237(Vs) :-
+    index_stanza(avant, P0), index_stanza(apres, P1),
+    lire_lignes(P0, L0), lire_lignes(P1, L1),
+    findall(R, member(('73A237'-en)-R, L0), [R0]), findall(R, member(('73A237'-en)-R, L1), [R1]),
+    % précondition : avant E-H, la ligne n'est pas compilee
+    assertion(R0 = l(_, _, _, partielle, _)),
+    findall(X, violation(oui, R0, R1, X), Vs).
+
+index_stanza(Cote, P) :-
+    (   chemin_stanza(Cote, P), exists_file(P) -> true
+    ;   variable_stanza(Cote, V),
+        format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION MANQUANTE : ~w (index Stanza, ~w l'heritage) ; ce test ECHOUE~n", [V, Cote]), fail
+    ).
+chemin_stanza(avant, P) :- getenv('OEDIPAMAAS_HERITAGE_AVANT_STANZA', P), P \== ''.
+chemin_stanza(apres, P) :- getenv('OEDIPAMAAS_BASE', B), B \== '', atomic_list_concat([B, '/requetes_index.pl'], P).
+variable_stanza(avant, 'OEDIPAMAAS_HERITAGE_AVANT_STANZA').
+variable_stanza(apres, 'OEDIPAMAAS_BASE/requetes_index.pl').
 
 :- begin_tests(heritage_noms_reel, [condition(base_disponible), setup(charger)]).
 
