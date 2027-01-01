@@ -149,6 +149,8 @@ n'est pas une preuve de figuration.
 - A1. Un document de genre `description`, ou `inconnu` hors mode strict, a la même ligne qu'en 1.4 à l'octet près,
   hors `protocole`, `versions.regles`, `couts_ms`, le champ `lecture` et l'empreinte de la liste M dans `versions`
   (lot D-r, point 4).
+  **Amendé le 31/12 (A1-D0b, `DECISIONS.md`)** : sont aussi admis les changements d'une liste fermée tirée des protocoles 1.6 à
+  1.9 (`tests/plunit/aide_ref_1912.pl`), sur la base d'époque ; tout autre écart fait échouer le test.
 - A2. Le chemin historique est inchangé à l'octet près (hors `protocole`, et hors `versions.regles` et
   `historique.versions.regles`, l'empreinte du code, qui change avec toute modification des sources : précision du 19/12).
   **Amendé le 30/12 (A2-D0b, `DECISIONS.md`)** : sont aussi admis les seuls champs d'une liste fermée tirée du protocole en
@@ -212,7 +214,8 @@ en figure : sondes S09, S12 et S13 de l'audit (R1A, E2). L'option `OEDIPAMAAS_SU
   phrases non marquées sont comptées et publiées comme hors garantie, sans seuil.
 - R2. Les sondes S09, S12 et S13 de l'audit (fichier de sondes, hors banc) : aucun code ≥ `conditionnel` tiré de la
   portée.
-- R3. Une description sans marqueur de M a la même sortie qu'avant le lot, hors `versions`.
+- R3. Une description sans marqueur de M a la même sortie qu'avant le lot, hors `versions`. **Amendé le 31/12** comme A1 de D0-b
+  (R3-Dr, `DECISIONS.md`).
 - R4. Mesure sur le banc R (développement) : X1 et X2 du lot rapportés à part (gains et pertes, avec leur cause).
 
 ### 4.3 Ce qui reste écrit d'avance pour plus tard
