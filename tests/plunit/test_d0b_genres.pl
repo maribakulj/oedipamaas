@@ -26,6 +26,9 @@
           a4_strict_change_la_lecture (négatif) ; a4_codes_selon_le_mode.
       A5  a5_ligne_1_5_valide, a5_refuse_sans_lecture, a5_refuse_lecture_hors_schema, a5_accepte_1_4_sans_lecture, a5_sans_texte_de_figure_sans_lecture,
           a5_manifeste_compte_les_ancrages, p_entree_1_5, p_options_strict, p_version.
+      A1, amendement (iv) de la comparaison à la 1.4 (aide_ref_1912.pl : l'empreinte du graphe, privé des seuls faits que la désignation relationnelle
+          écrit en plus, docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 7, § 8 Q-4, §§ 10 à 12) : groupe d0b_ref_1912_iv (sans base ; iv_generateur a
+          une graine fixée et une graine libre, OEDIPAMAAS_GRAINE_REF_1912) et, sur les lignes réelles, a1_iv_* (groupe d0b_a1_a2).
 
     LECTURE DE LA SPÉCIFICATION (ambiguïtés relevées, voir le rapport de l'agent) :
       (1) Le point 6 de l'A1 (« à l'octet près hors protocole, versions.regles, couts_ms et lecture ») et le point 4 de D-r (une empreinte de la liste M « écrite
@@ -51,6 +54,8 @@
 :- use_module(aide_ref_1912).
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
 :- use_module('../../oedipamaas/socle/protocole', []).
+:- use_module('../../oedipamaas/socle/satisfaction', []).
+:- use_module(library(random)).
 :- use_module(library(plunit)).
 :- use_module(library(json)).
 :- use_module(library(lists)).
@@ -218,6 +223,88 @@ test(p_entree_1_4_toujours_acceptee) :-
 :- end_tests(d0b_protocole).
 
 % ==================================================================================================================
+% A1, amendement (iv) : la comparaison à la 1.4 ramène l'empreinte du graphe. Graphes écrits à la main ou tirés : ni base ni UDPipe
+
+% la liste de la spécification (§ 7 P-5, § 8 Q-4, §§ 10 à 12), un terme de chaque
+faits_listes([nombre_grammatical(e1, pluriel), determination(e1, defini), quantification(e1, numeral), modifieur_non_subsectif(e1),
+              coordonne(e2), nom_sans_titre(n_e2, 'Dion'), nom_incomplet(n_e2), tete_personne(e1)]).
+% des faits d'avant le lot, dont nombre/2, voisin de nombre_grammatical/2
+faits_historiques([texte("Un texte."), doc(fr, description), entite(e1, fils, p1), entite(e2, noe, p2), nom(n_e2, e2, "Noé", p2),
+                   relation(r1, e1, de, e2, p1), nombre(e1, 3), coref(e1, e3), distinct(e1, e2), portee(e1, represente)]).
+
+empreinte_du_graphe(G, H) :- satisfaction:empreinte(G, H).
+
+% terme_de_preuve(+H, -T) : un terme de preuve tel que la sortie l'écrit, réduit à ses versions
+terme_de_preuve(H, T) :-
+    format(string(T), "~q", [preuve('11A', [noyau('noyau 0.4'), connaissances(k), graphe(H), langues(fr, en)], 1, [], [], [])]).
+
+% une ligne avec le terme aux deux emplacements documentés, et la même chaîne hors d'eux
+ligne_essai(H, _{document: "x", codes: [_{notation: T, satisfaction: _{statut: "etabli", preuves: [_{terme: T}, _{terme: T}]}}],
+                 diagnostic: _{trace: T, preuves_avant_interruption: [_{notation: "11A", preuves: [_{terme: T}]}]}}) :-
+    terme_de_preuve(H, T).
+
+% ligne_attendue(+H, +H0) : H0 aux seuls emplacements documentés, H partout ailleurs
+ligne_attendue(H, H0, _{document: "x", codes: [_{notation: T, satisfaction: _{statut: "etabli", preuves: [_{terme: T0}, _{terme: T0}]}}],
+                        diagnostic: _{trace: T, preuves_avant_interruption: [_{notation: "11A", preuves: [_{terme: T0}]}]}}) :-
+    terme_de_preuve(H, T), terme_de_preuve(H0, T0).
+
+empreinte_inventee('0123456789abcdef0123456789abcdef01234567').
+empreinte_inventee(abcdefabcdefabcdefabcdefabcdefabcdefabcd).
+
+graine_ref_1912(fixee, 1912).
+graine_ref_1912(libre, G) :-
+    (   getenv('OEDIPAMAAS_GRAINE_REF_1912', A), atom_number(A, G) -> true ; random_between(1, 1000000, G) ),
+    format(user_error, "  iv_generateur : OEDIPAMAAS_GRAINE_REF_1912=~w~n", [G]).
+
+sous_liste(L, S) :- include([_]>>maybe, L, S).
+
+:- begin_tests(d0b_ref_1912_iv).
+
+% positif : les huit faits de la liste, et eux seuls, sont retirés
+test(iv_liste_fermee_positif) :-
+    faits_listes(L), faits_historiques(Hist), append(L, Hist, G0), random_permutation(G0, G),
+    graphe_sans_designation(G, R), msort(R, R1), msort(Hist, Hist1), assertion(R1 == Hist1).
+
+% négatif : un fait hors liste, même voisin par le nom ou l'arité, reste
+test(iv_liste_fermee_negatif) :-
+    Voisins = [nombre(e1, 2), nombre_grammatical(e1, pluriel, x), determination(e1), tete_personne(e1, e2), coordonne(e1, e2), champ_invente(x)],
+    graphe_sans_designation(Voisins, R), assertion(R == Voisins).
+
+% positif : H devient H0 aux emplacements graphe(H) des termes de preuves (codes et preuves avant interruption), et nulle part ailleurs
+test(iv_emplacements) :-
+    faits_historiques(Hist), faits_listes(L), append(Hist, L, G),
+    empreinte_du_graphe(G, H), empreinte_du_graphe(Hist, H0), assertion(H \== H0),
+    ligne_essai(H, S0), ramener_empreinte(G, S0, S), ligne_attendue(H, H0, Att), assertion(S =@= Att).
+
+% négatif : un H qui n'est pas l'empreinte du graphe complet n'est pas remplacé
+test(iv_h_invente, [forall(empreinte_inventee(F))]) :-
+    faits_historiques(Hist), faits_listes(L), append(Hist, L, G),
+    ligne_essai(F, S0), ramener_empreinte(G, S0, S), assertion(S =@= S0).
+
+% limite : un graphe sans aucun fait de la liste : aucun remplacement, quel que soit H
+test(iv_sans_fait_aucun_remplacement) :-
+    faits_historiques(Hist), empreinte_du_graphe(Hist, H), once(empreinte_inventee(F)),
+    forall(member(E, [H, F]), ( ligne_essai(E, S0), ramener_empreinte(Hist, S0, S), assertion(S =@= S0) )).
+
+% propriété : pour tout graphe historique G et tout ensemble non vide A de faits listés, H(G+A) est ramenée à H(G) ; avec un fait historique
+% retiré, ou un fait hors liste ajouté, le résultat n'est pas H(G)
+test(iv_generateur, [forall(member(Sorte, [fixee, libre]))]) :-
+    graine_ref_1912(Sorte, Graine), set_random(seed(Graine)),
+    faits_historiques(Hist), faits_listes(L),
+    forall(between(1, 100, I),
+           (   sous_liste(Hist, G1), random_member(X, Hist), union([X], G1, G), random_member(Y, L), sous_liste(L, A0), union([Y], A0, A),
+               append(G, A, Complet0), random_permutation(Complet0, Complet),
+               empreinte_du_graphe(G, H14), empreinte_du_graphe(Complet, H),
+               ligne_essai(H, S0), ramener_empreinte(Complet, S0, S), ligne_attendue(H, H14, Att),
+               assertion(S =@= Att),
+               subtract(Complet, [X], Retire), Ajoute = [ajout(I)|Complet],
+               forall(member(Change, [Retire, Ajoute]),
+                      ( empreinte_du_graphe(Change, Hc), ligne_essai(Hc, C0), ramener_empreinte(Change, C0, C), assertion(\+ C =@= Att) ))
+           )).
+
+:- end_tests(d0b_ref_1912_iv).
+
+% ==================================================================================================================
 % A1, A2 : identité avec la 1.4 / le chemin historique
 
 :- begin_tests(d0b_a1_a2, [condition(commande_ou_saut)]).
@@ -301,6 +388,68 @@ test(a1_temoin_sur_la_sortie) :-
     get_dict(document, S, Id),
     assertion(\+ comparer_ref_1912(S, Attendu, champ_different(Id, codes))),
     assertion(comparer_ref_1912(S.put(codes, [C.put(champ_invente, "x")|Cs]), Attendu, champ_different(Id, codes))).
+
+% témoins de (iv) sur les lignes réelles. Une ligne réelle, sa référence, le graphe relu de son document et le graphe privé des faits listés
+ligne_reelle(Id, S, Attendu, G, G0) :-
+    a1_lot_ref(Sorties), donnees('a1_noyau.attendu_e0935dc.pl', A), aide_r:lire_attendu_fichier(A, Attendu),
+    par_id(Sorties, Id, S), atom_string(Id, IdS), graphe_du_document_ref(IdS, G), graphe_sans_designation(G, G0).
+
+% la ligne telle que l'écrirait un moteur dont le graphe a l'empreinte H1 au lieu de H (substitution écrite ici, indépendante de l'aide)
+avec_empreinte(H, H1, S0, S) :-
+    format(string(A), "graphe(~q)", [H]), format(string(B), "graphe(~q)", [H1]),
+    maplist(code_avec(A, B), S0.codes, Cs), S1 = S0.put(codes, Cs),
+    (   get_dict(diagnostic, S1, D), is_dict(D), get_dict(preuves_avant_interruption, D, Es0), is_list(Es0)
+    ->  maplist(entree_avec(A, B), Es0, Es), S = S1.put(diagnostic, D.put(preuves_avant_interruption, Es))
+    ;   S = S1 ).
+code_avec(A, B, C0, C) :-
+    (   get_dict(satisfaction, C0, Sat), get_dict(preuves, Sat, Ps0) -> maplist(preuve_avec(A, B), Ps0, Ps), C = C0.put(satisfaction/preuves, Ps) ; C = C0 ).
+entree_avec(A, B, E0, E) :- maplist(preuve_avec(A, B), E0.preuves, Ps), E = E0.put(preuves, Ps).
+preuve_avec(A, B, P0, P) :- atomic_list_concat(Parts, A, P0.terme), atomic_list_concat(Parts, B, T0), atom_string(T0, T), P = P0.put(terme, T).
+
+% le graphe du moteur changé en G1 (et la ligne avec son empreinte) : `codes` doit rester en écart avec la 1.4
+reste_un_ecart(Id, S, Attendu, G, G1) :-
+    empreinte_du_graphe(G, H), empreinte_du_graphe(G1, H1), assertion(H \== H1),
+    avec_empreinte(H, H1, S, S1), assertion(S1 \== S),
+    atom_string(Id, IdS), assertion(comparer_ref_1912_avec(G1, S1, Attendu, champ_different(IdS, codes))).
+
+doc_avec_faits_listes(a1_desc_fr).
+doc_avec_faits_listes(a1_budget_court).
+
+% positif (et non-vacuité des négatifs) : des faits listés sont dans le graphe, et la ligne est conforme à la 1.4
+test(a1_iv_positif, [forall(doc_avec_faits_listes(Id))]) :-
+    ligne_reelle(Id, S, Attendu, G, G0), assertion(G0 \== G),
+    assertion(\+ comparer_ref_1912(S, Attendu, _)).
+
+test(a1_iv_fait_hors_liste, [forall(doc_avec_faits_listes(Id))]) :-
+    ligne_reelle(Id, S, Attendu, G, _),
+    reste_un_ecart(Id, S, Attendu, G, [champ_invente(e_1_1)|G]).
+
+test(a1_iv_fait_historique_retire, [forall(doc_avec_faits_listes(Id))]) :-
+    ligne_reelle(Id, S, Attendu, G, _),
+    F = entite(_, _, _), once(select(F, G, G1)),
+    reste_un_ecart(Id, S, Attendu, G, G1).
+
+test(a1_iv_fait_historique_modifie, [forall(doc_avec_faits_listes(Id))]) :-
+    ligne_reelle(Id, S, Attendu, G, _),
+    once(select(entite(E, T, P), G, Reste)), atom_concat(T, '_modifie', T1),
+    reste_un_ecart(Id, S, Attendu, G, [entite(E, T1, P)|Reste]).
+
+% H inventé, avec le graphe réel du document (comparer_ref_1912 le relit lui-même)
+test(a1_iv_h_invente, [forall(( doc_avec_faits_listes(Id), empreinte_inventee(F) ))]) :-
+    ligne_reelle(Id, S, Attendu, G, _), empreinte_du_graphe(G, H),
+    avec_empreinte(H, F, S, S1), atom_string(Id, IdS),
+    assertion(comparer_ref_1912(S1, Attendu, champ_different(IdS, codes))).
+
+% de même dans diagnostic.preuves_avant_interruption seul (codes laissés tels quels)
+test(a1_iv_h_invente_diagnostic) :-
+    ligne_reelle(a1_budget_court, S, Attendu, G, _), empreinte_du_graphe(G, H), empreinte_inventee(F), !,
+    avec_empreinte(H, F, S, S1), S2 = S.put(diagnostic, S1.diagnostic), assertion(S2 \== S),
+    assertion(comparer_ref_1912(S2, Attendu, champ_different("a1_budget_court", diagnostic))).
+
+% limite : un document réel sans aucun fait de la liste n'a aucun remplacement
+test(a1_iv_sans_fait_listes) :-
+    ligne_reelle(a1_titre_et_description, S, _, G, G0), assertion(G0 == G),
+    ramener_empreinte(G, S, S1), assertion(S1 == S).
 
 % A1/point 5 : le champ `lecture` : genre effectif, ancrage, strict
 test(a1_lecture_ecrite) :-
