@@ -22,14 +22,14 @@
 :- module(designation_relationnelle, [ corriger_designation_relationnelle/2,  % +Compilations, -Compilations
                                        ajouter_branches/4,            % +N, +Langue, +Formule, -Formule
                                        deverbal/2,                    % +Langue, +Lemme
-                                       nombre_de_la_tete/2            % +TeteDeKn, -singulier|pluriel
+                                       nombre_de_la_tete/2            % +TeteDeKn, -singulier|pluriel (P-5 ; noms_relationnels.pl)
                                      ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(error)).
 :- use_module(noms_relationnels, [nom_de_la_notation/2, relationnel/4, relation_de_forme/4, lemmes_de_r/2, contient_r/2,
-                                  mot_de_synset_de_r/3, lemmes_nom/2]).
+                                  mot_de_synset_de_r/3, lemmes_nom/2, nombre_de_la_tete/2]).
 :- use_module(ressources_designation).
 :- use_module(requetes, [bien_formee/2]).
 :- use_module(definitions, []).
@@ -107,11 +107,6 @@ r_est_un_mot(Kn, Tete) :-
     (   append(_, [G|R0], Ws), noms_relationnels:genitif(G, _), exclude(article_de_la_notation, R0, R), R == [Tete]
     ;   append(Avant0, [Lien|_], Ws), lien_de_la_notation(Lien), exclude(article_de_la_notation, Avant0, Avant), Avant == [Tete]
     ), !.
-
-% le nombre de la notation (P-5) : celui de la tête de R dans Kn, par le lemme et la forme de WordNet
-nombre_de_la_tete(Tete, Nb) :-
-    must_be(atom, Tete), downcase_atom(Tete, W),
-    (   lemmes_nom(W, Ls), member(L, Ls), L \== W, wordnet:s(_, _, L, n, _, _) -> Nb = pluriel ; Nb = singulier ).
 
 % les têtes de R dans la langue de la requête : en anglais les lemmes de la tête de Kn ; en français les mots WOLF des mêmes
 % synsets qui sont la tête d'une forme relationnelle française de Ks (au singulier ou au pluriel)

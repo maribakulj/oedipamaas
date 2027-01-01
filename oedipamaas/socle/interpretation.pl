@@ -172,6 +172,7 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     b_setval(interpretation_langue, Langue),
     b_setval(interpretation_options, Options),
     b_setval(interpretation_texte, Texte),
+    b_setval(interpretation_phrases, Phrases),   % § 7.5 : le lemme de l'analyseur, que jetons/2 réécrit pour certains mots
     jetons(Phrases, Ts),
     jonctions_du_lexique(Ts, Jonctions),     % R-J (noms joints par une particule), calculées une fois, avant les entités
     b_setval(interpretation_jonctions, Jonctions),
@@ -592,6 +593,7 @@ referent(Ts, Ents, T, E) :-
 % sans nom_relationnel/1, n'a pas de nom relationnel. Une suite qui est une clé mais sans position de jeton est une
 % erreur, comme pour R-J (graphie_de_surface/2). Une tête que la lecture ne range pas parmi les référents ne reçoit rien.
 % Un nom joint ne coupe pas un nom propre plus long du texte (§ 7.2, I-P6 : possesseur_complet/3).
+% Le nom d'un groupe ne va ni à un membre ni à une partie (§ 7.5, I-P7 : une_partie_du_groupe/3).
 noms_relationnels_du_texte(Ts, Ents, Fs) :-
     (   option_de_lecture(noms_relationnels(true)),
         predicate_property(noms_joints_index:nom_relationnel(_), defined)
@@ -621,6 +623,7 @@ nom_relationnel_du_texte(Ts, Ents, Bords, nom(A, E, relationnel(Ns), passage_nom
     jeton_de_tete(Ns, Tete, Sens, H),
     once(entite_du_jeton(Ts, Ents, H, E)),
     \+ deja_nomme(Texte, Ents, E, K),
+    \+ une_partie_du_groupe(Ts, K, H),
     atom_concat(n_, E, A).
 
 % les suites Ns de la même phrase qui commencent à T1, de Max jetons au plus
@@ -779,6 +782,78 @@ meme_nom(t(S, I1, _, _, _, _, H1, R1, _, _), t(S, I2, _, _, _, _, H2, R2, _, _))
     ;   H1 == H2, B1 == flat, B2 == flat
     ).
 
+% --- Le nombre de la tête et le partitif (§ 7.5) ----------------------------------------------------------------------
+%
+% Un nom pluriel dénote un groupe : la forme qui ne vient que de notations au pluriel n'est pas jointe quand la tête du
+% texte est prise dans un partitif (celui de P-5, tete_partitive/2 : il l'emporte sur un pluriel) ou est au singulier.
+une_partie_du_groupe(Ts, K, H) :-
+    nom_au_seul_pluriel(K),
+    (   tete_partitive(Ts, H) -> true
+    ;   nombre_dans_le_texte(Ts, H, singulier)
+    ).
+
+% La clé a le seul fait pluriel (le lexique : un fait par nombre attesté ; un nom au singulier ou indécidable parmi ses
+% sources la soustrait à la règle). La commande refuse un lexique de base sans nombre_relationnel/2
+% (oedipamaas:charger_noms_joints/1) ; un lexique posé en mémoire par un test, sans ce prédicat, n'atteste aucun nombre :
+% aucune de ses clés n'est au pluriel.
+nom_au_seul_pluriel(K) :-
+    predicate_property(noms_joints_index:nombre_relationnel(_, _), defined),
+    once(noms_joints_index:nombre_relationnel(K, pluriel)),
+    \+ ( noms_joints_index:nombre_relationnel(K, N), N \== pluriel ).
+
+% le nombre de la tête H, par le premier indice qui décide : un déterminant qui porte un nombre ; pour une graphie la même
+% aux deux nombres, l'apposition à un nom propre ; le trait Number de la tête. Sinon indécidable : échec
+nombre_dans_le_texte(Ts, H, N) :-
+    (   nombre_du_determinant(Ts, H, N0) -> N = N0
+    ;   graphie_invariable(H), nombre_par_l_apposition(Ts, H, N0) -> N = N0
+    ;   trait(H, 'Number', V), nombre_du_trait(V, N)
+    ).
+nombre_du_trait('Sing', singulier).
+nombre_du_trait('Plur', pluriel).
+
+% les déterminants de la tête qui portent un nombre, et le même (des déterminants en désaccord ne décident pas)
+nombre_du_determinant(Ts, t(S, I, _, _, _, _, _, _, _, _), N) :-
+    findall(N0, ( enfant(Ts, S, I, det, D), trait(D, 'Number', V), nombre_du_trait(V, N0) ), Ns0),
+    sort(Ns0, [N]).
+
+% « fils » : la forme écrite est le lemme que l'analyseur donne (le singulier) et finit comme un invariable de la langue.
+% Le lemme de l'analyseur, et non celui du jeton : jetons/2 remplace celui d'un nom propre, ou d'un nom commun à majuscule
+% en tête de phrase, par la forme écrite (« Filles » y deviendrait un invariable). La forme du jeton peut avoir perdu un
+% point final (sans_point/3) : c'est elle qui est comparée
+graphie_invariable(t(S, I, Fo, _, _, _, _, _, _, _)) :-
+    b_getval(interpretation_langue, Langue),
+    b_getval(interpretation_phrases, Phrases),
+    nth1(S, Phrases, phrase(Ms)),
+    memberchk(mot(I, _, Lemme, _, _, _, _, _, _), Ms),
+    downcase_atom(Fo, F), downcase_atom(Lemme, F),
+    ressources_designation:finale_invariable(Langue, Fin), atom_concat(_, Fin, F), !.
+
+% la tête apposée à un nom propre (« Sem, fils de Noé ») : non coordonné, un singulier ; à des noms propres coordonnés
+% (« Sem et Cham, fils de Noé »), un pluriel. Un nom coordonné à autre chose qu'un nom propre ne décide pas
+nombre_par_l_apposition(Ts, H, N) :-
+    once(nom_appose(Ts, H, P)),
+    coordonnes_du_nom(Ts, H, P, Cs),
+    (   Cs == [] -> N = singulier
+    ;   member(C, Cs), propre(C) -> N = pluriel
+    ).
+% P, le nom propre que la tête complète en apposition, ou qui la complète
+nom_appose(Ts, t(S, I, _, _, _, _, G, R, _, _), P) :-
+    (   rel_de_base(R, appos), jeton(Ts, S, G, P)
+    ;   enfant(Ts, S, I, appos, P)
+    ),
+    propre(P).
+% les termes coordonnés à P, du même côté de la tête que lui (« Sem, fils de Noé, et sa femme » : Sem n'est pas
+% coordonné avant son apposition)
+coordonnes_du_nom(Ts, t(_, IH, _, _, _, _, _, _, _, _), P, Cs) :-
+    P = t(S, IP, _, _, _, _, G, R, _, _),
+    (   rel_de_base(R, conj), jeton(Ts, S, G, Premier) -> true ; Premier = P ),
+    Premier = t(S, IPremier, _, _, _, _, _, _, _, _),
+    findall(C,
+            ( ( C = Premier ; enfant(Ts, S, IPremier, conj, C) ),
+              C = t(_, IC, _, _, _, _, _, _, _, _), IC =\= IP,
+              ( IC < IH, IP < IH -> true ; IC > IH, IP > IH ) ),
+            Cs).
+
 % le référent porte déjà ce nom (R-J, ou une grappe de la grammaire)
 deja_nomme(Texte, Ents, E, K) :-
     member(ent(E, _, Ns, _, _), Ents), Ns \== [],
@@ -852,11 +927,16 @@ trait_de_la_tete(Ts, T, E, quantification(E, numeral)) :-
     T = t(S, I, _, _, _, _, _, _, _, _),
     once(enfant(Ts, S, I, nummod, _)).
 trait_de_la_tete(Ts, T, E, quantification(E, partitif)) :-
-    T = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, nmod),
-    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), ressources_designation:marque_partitive(_, LC) )),
-    once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
+    tete_partitive(Ts, T).
 trait_de_la_tete(Ts, T, E, modifieur_non_subsectif(E)) :-
     once(modifie_non_subsectif(Ts, T)).
+
+% LE partitif (P-5 ; § 7.5 de R-P : le même pour la branche et pour la jonction) : la tête est complément (of, de, d')
+% d'un numéral, pronom, déterminant, adjectif ou adverbe (« two of », « l'un des »)
+tete_partitive(Ts, t(S, I, _, _, _, _, H, R, _, _)) :-
+    rel_de_base(R, nmod),
+    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), ressources_designation:marque_partitive(_, LC) )),
+    once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
 
 modifie_non_subsectif(Ts, t(S, I, Fo, L, _, _, _, _, _, _)) :-
     b_getval(interpretation_langue, Langue),
