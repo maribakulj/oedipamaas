@@ -83,8 +83,16 @@ différents, à l'aveugle ; un seul refus exclut la version, sans adjudication.
 - **Exclues en français** : 25F714 (« mites » pour *mites*, les acariens) et 26D42 (« glaçon » pour *icicle*, trop large).
 - **Gardée** : 25F34, « hiboux » pour *owls*, plus étroit : ce qui montre un hibou montre bien le sujet ; le français trouvera moins
   de cas.
-- **Limites** : jugements par modèle ; une erreur commune à toutes les versions reste invisible ; 40 contrôles vus sur 40
-  n'excluent pas une faute manquée. La définition compilée, le sens du mot et la lecture des notices ne sont pas examinés ici.
+- **Ce que les contrôles ne montrent pas.** Les 12 contrôles anglais sont des erreurs grossières fabriquées (texte du parent ou d'une
+  sœur), et aucun des 16 défauts français réels n'est dans ces cinq branches. Les deux fautes trouvées sont plus fines (faux ami, mot
+  trop large). 40 sur 40 ne mesure donc pas la capacité à voir une faute fine, et même pour les erreurs grossières laisse
+  possible, à 95 %, jusqu'à 22 % de manqués en anglais et 10 % en français.
+- **Ce n'est pas un jeu neuf** : 50 des 69 notations figuraient déjà dans les feuilles des mesures 1 et 2 (26D42 y était déjà
+  fautive), et 9 des 16 défauts avaient déjà servi. Les annotateurs, eux, étaient neufs.
+- **Liste choisie après coup** : les éléments naturels ont été retenus après lecture de la justesse des codes par branche.
+- **Autres limites** : jugements par modèle, le modèle de chaque annotateur étant connu par la configuration de l'agent et non par
+  une transcription ; une erreur commune à toutes les versions reste invisible. La définition compilée, le sens du mot et la
+  lecture des notices ne sont pas examinés ici.
 
 ## 5. Avant toute activation
 
@@ -95,7 +103,8 @@ différents, à l'aveugle ; un seul refus exclut la version, sans adjudication.
 3. Une édition complète, contrôlée au manifeste : une langue manquante ferait croire une version seule.
 4. Les notations trouvées fautives entrent comme exclusions, avec leur source.
 5. Le registre des défauts chargé est celui de la base servie.
-6. La décision de la propriétaire sur le fondement « par modèle » (§ 2).
+6. La décision de la propriétaire sur le fondement « par modèle » (§ 2), de préférence après un contrôle par fautes fines (faux amis, mots
+   voisins) dans ces branches et dans les deux langues.
 
 Pour le français, un nouveau tirage demande un changement de méthode décidé d'avance, par exemple une population
 resserrée par un critère mécanique qui ne prenne aucune langue pour référence.
