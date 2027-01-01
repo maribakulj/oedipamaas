@@ -580,6 +580,8 @@ test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
              random_member(Rs0, [[], [a], [a, b(c)], [recuperee(l11_verbe_seul)], [a, recuperee(r), b]]),
              ( random_between(1, 8, 1) -> verifier_d5_echec(St0, Rs0) ; exception_au_hasard(2, E), verifier_d5(St0, Rs0, E) ) )).
 
+% ADAPTÉ à FDEF (FDEF-6, FDEF-7) : les définitions factices ne sont pas examinables ; chaque ligne compilee ou partielle reçoit à la fin la
+% raison de l'examen impossible de FDEF (retirée avant la comparaison) et aucune ne reste compilee (garde.4, partielle.6).
 % compiler_definitions.pl ne s'arrête pas : toutes les lignes sont écrites ; celles dont la requête ne peut pas être rendue portent la raison,
 % aucune ne gagne compilee, et la sortie d'erreur les nomme
 test(la_compilation_des_definitions_continue) :-
@@ -588,10 +590,10 @@ test(la_compilation_des_definitions_continue) :-
     compiler_definitions(avec, L, [], r(Code, Err, _, Statuts0)), exiger_code(Code, Err),
     f_union(F), Reste = complement_non_represente([vu(F)]),
     Erreur = detecteur_en_erreur(fcr, type_error(integer, a)), Echec = detecteur_en_echec(fcr),
-    maplist(normaliser, Statuts0, Statuts1), msort(Statuts1, Obtenus),
+    maplist(normaliser, Statuts0, Statuts1), maplist(sans_suffixe_fdef, Statuts1, Statuts2), msort(Statuts2, Obtenus),
     msort([ 'd.c.erreur.1'-en-partielle-[Erreur], 'd.c.reste.2'-en-partielle-[Reste],
-            'd.p.erreur.3'-en-partielle-[adjectif_perdu(vieux), Erreur], 'd.c.garde.4'-en-compilee-[],
-            'd.p.reste.5'-en-partielle-[adjectif_perdu(vieux), Reste], 'd.c.partielle.6'-en-compilee-[],
+            'd.p.erreur.3'-en-partielle-[adjectif_perdu(vieux), Erreur], 'd.c.garde.4'-en-partielle-[],
+            'd.p.reste.5'-en-partielle-[adjectif_perdu(vieux), Reste], 'd.c.partielle.6'-en-partielle-[],
             'd.n.erreur.7'-en-non_prise_en_charge-[pas_de_lecture], 'd.c.erreur.8'-en-partielle-[Erreur],
             'd.c.echec.9'-en-partielle-[Echec], 'd.p.echec.10'-en-partielle-[adjectif_perdu(vieux), Echec],
             'd.n.echec.11'-en-non_prise_en_charge-[pas_de_lecture] ], Attendus),
@@ -604,6 +606,15 @@ test(la_regle_hors_registre_arrete_la_compilation_des_definitions) :-
     assertion(Code \== 0), assertion(sub_string(Err, _, _, _, "regle_hors_registre")), assertion(Index == absent).
 
 :- end_tests(d5_exception).
+
+% le suffixe des raisons de l'examen impossible de FDEF (les lignes non_prise_en_charge n'en reçoivent pas) ; une ligne compilee ou
+% partielle sans ce suffixe est marquée
+raison_fdef(detecteur_en_erreur(fdef, _)).
+raison_fdef(detecteur_en_echec(fdef)).
+sans_suffixe_fdef(N-L-St-Rs, N-L-St-Rs) :- St == non_prise_en_charge, !.
+sans_suffixe_fdef(N-L-St-Rs0, N-L-St-Rs) :- append(Rs, Suite, Rs0), Suite \== [], maplist(raison_fdef, Suite),
+    \+ ( last(Rs, X), raison_fdef(X) ), !.
+sans_suffixe_fdef(N-L-St-Rs, N-L-sans_raison_fdef(St)-Rs).
 
 % le contexte d'une erreur écrite dans l'index n'est pas fixé : on ne garde que le terme formel
 normaliser(N-L-St-Rs0, N-L-St-Rs) :- maplist(normaliser_raison, Rs0, Rs).
@@ -744,6 +755,16 @@ lignes_de_termes(Termes, Lignes, Paires) :-
     findall(N-en, member(N-_-_-_, Qs), Lignes), findall(N-E, member(N-_-_-E, Qs), Paires).
 
 % definitions_index.pl : chaque ligne attendue est là, à l'octet, et une seconde construction écrit les mêmes octets
+% ADAPTÉ à FDEF (FDEF-6, FDEF-7, I8) : les raisons attendues avant FDEF sont écrites à l'octet en tête de la liste, la ligne est partielle, et
+% la raison de l'examen impossible de FDEF (définition factice) les suit : c'est ce début de ligne qui est exigé.
+debut_attendu(Ligne, Debut) :- sub_string(Ligne, B, _, 0, "])."), !, sub_string(Ligne, 0, B, _, Debut0),
+    ( sub_string(Debut0, _, _, 0, "[") -> string_concat(Debut0, "detecteur_en_", Debut) ; string_concat(Debut0, ",detecteur_en_", Debut) ).
+lignes_sans_debut(Texte, Attendues, Absentes) :-
+    split_string(Texte, "\n", "", Ecrites),
+    findall(attendue(N, D),
+            ( member(N-Ligne, Attendues), debut_attendu(Ligne, D),
+              \+ ( member(E, Ecrites), sub_string(E, 0, _, _, D), sub_string(E, _, _, _, "(fdef") ) ),
+            Absentes).
 verifier_octets_des_definitions(Termes) :-
     lignes_de_termes(Termes, Lignes, Paires),
     findall(N-Ligne,
@@ -751,7 +772,7 @@ verifier_octets_des_definitions(Termes) :-
               apres_examen_impossible(St0, Rs0, detecteur_en_erreur(fcr, E), St, Rs), ligne_de_statut(N, en, St, Rs, Ligne) ),
             Attendues),
     compiler_definitions(avec, Lignes, Paires, r(Code, Err, Texte, _)), exiger_code(Code, Err), assertion(Texte \== absent),
-    lignes_absentes(Texte, Attendues, Absentes), assertion(Absentes == []),
+    lignes_sans_debut(Texte, Attendues, Absentes), assertion(Absentes == []),
     compiler_definitions(avec, Lignes, Paires, r(_, _, Texte2, _)), assertion(Texte2 == Texte).
 
 % requetes_index.pl : compiler/3 lève le terme (ligne invalide, exception(E)) ; le détecteur de FCR en erreur (ligne v) ; une ligne close

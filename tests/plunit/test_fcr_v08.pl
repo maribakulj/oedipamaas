@@ -979,12 +979,23 @@ ligne_attendue_v08(N, N-St-Rs) :-
     ;   M == levee -> apres_examen_impossible(St0, Rs0, detecteur_en_erreur(fcr, type_error(integer, a)), St, Rs)
     ;   St = St0, Rs = Rs0 ).
 
+% ADAPTÉ à FDEF (SPEC_FIDELITE_DEFINITIONS.md, FDEF-6 et FDEF-7). Les définitions de la base factice (def_essai(N), lecture sans phrase) ne
+% peuvent pas être examinées : aucune ligne compilee ou partielle ne reste compilee ; chacune garde les raisons attendues avant FDEF, dans
+% l'ordre (I8), et reçoit à la fin la raison de l'examen impossible de FDEF.
+raison_fdef(detecteur_en_erreur(fdef, _)).
+raison_fdef(detecteur_en_echec(fdef)).
+% sans_suffixe_fdef(+Obtenue, -SansSuffixe) : retire le suffixe non vide des raisons de FDEF ; une ligne qui ne l'a pas est marquée
+sans_suffixe_fdef(N-St-Rs0, N-St-Rs) :- append(Rs, Suite, Rs0), Suite \== [], maplist(raison_fdef, Suite),
+    \+ ( last(Rs, X), raison_fdef(X) ), !.
+sans_suffixe_fdef(N-St-Rs, N-sans_raison_fdef(St)-Rs).
+attendue_avec_fdef(N-_-Rs, N-partielle-Rs).
+
 verifier_index(Option, Ns) :-
     compiler_definitions_v08(Option, Ns, r(Code, Err, Texte, Statuts0)),
     ( Code == 0 -> true ; format(user_error, "~n  compiler_definitions.pl (~w) ~q : code ~w~n~s~n", [Option, Ns, Code, Err]) ),
     assertion(Code == 0), assertion(Texte \== absent),
-    maplist(normaliser, Statuts0, Statuts1), msort(Statuts1, Obtenus),
-    maplist(ligne_attendue_v08, Ns, A0), msort(A0, Attendus),
+    maplist(normaliser, Statuts0, Statuts1), maplist(sans_suffixe_fdef, Statuts1, Statuts2), msort(Statuts2, Obtenus),
+    maplist(ligne_attendue_v08, Ns, A0), maplist(attendue_avec_fdef, A0, A1), msort(A1, Attendus),
     assertion(Obtenus == Attendus),
     % un examen impossible est « compté et imprimé à part » (v0.7)
     findall(N, ( member(N, Ns), profil_v08(N, _, M), memberchk(M, [absexc, absech]), \+ sub_string(Err, _, _, _, N) ), NonImprimees),
@@ -1009,11 +1020,14 @@ test(sans_option_exception_et_echec_absorbes_arrete) :- verifier_arret(['d.c.abs
 test(sans_option_ressource_absorbee_arrete) :-
     compiler_definitions_v08(sans, ['d.c.autre.1', 'd.c.absres.2'], r(Code, _, Texte, _)),
     assertion(Code \== 0), assertion(Texte == absent).
+% adapté (FDEF-7, par verifier_index) : la définition factice n'est pas examinable, la ligne « autre » ne reste pas compilee
 test(sans_option_echec_absorbe_index_ecrit) :-
     verifier_index(sans, ['d.c.absech.1', 'd.p.absech.2', 'd.c.autre.3']).
+% adapté (FDEF-7, par verifier_index) : aucune ligne factice ne reste compilee ; la raison de FDEF suit celles de FCR (I8)
 test(avec_option_index_ecrit) :-
     verifier_index(avec, ['d.c.absexc.1', 'd.c.absech.2', 'd.c.levee.3', 'd.c.autre.4', 'd.p.partreq.5']).
 % témoins : sans examen impossible d'aucune sorte, rien ne change
+% adapté (FDEF-7) : « rien ne change » vaut pour FCR ; FDEF, qui ne peut pas examiner une définition factice, retire compilee
 test(temoin_sans_examen_impossible) :- verifier_index(sans, ['d.c.autre.1', 'd.p.autre.2', 'd.c.partreq.3', 'd.p.partreq.4']).
 % témoin (v0.7.1, inchangé) : une exception de compiler/3 non absorbée arrête la commande sans l'option, même à côté d'absorbées
 test(temoin_exception_non_absorbee_arrete_encore, [forall(member(Ns, [['d.c.levee.1'], ['d.c.absexc.1', 'd.c.absech.2', 'd.c.levee.3']]))]) :-
@@ -1026,6 +1040,7 @@ test(memes_octets_avec_une_variable_dans_l_exception) :-
     compiler_definitions_v08(avec, Ns, r(C2, _, T2, _)),
     assertion(C1-C2 == 0-0), assertion(T1 \== absent), assertion(T1 == T2),
     assertion(( T1 \== absent, sub_string(T1, _, _, _, "detecteur_en_erreur(fcr,") )).
+% adapté (FDEF-7, par verifier_index)
 test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
     format(user_error, "graine (v08 commande) : ~w~n", [G]), set_random(seed(G)),
     forall(between(1, 3, _),
