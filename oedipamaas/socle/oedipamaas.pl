@@ -113,12 +113,14 @@ charger_base(Base) :-
 % lexique des noms joints. Ni la
 % morphologie, ni l'index de T1/T2, ni la couche de sens n'y sont : ils ne sont pas chargés, et le module
 % raisonnement n'est pas nécessaire (docs/INTEGRATION_NOYAU.md, § 2, étape 1).
+% Le lexique d'abord (ses faits ne dépendent ni d'Iconclass ni de WordNet) : un lexique refusé laisse iconclass:n/1
+% indéfini, et charger_base/1, qui s'y fie pour ne pas recharger, lève la même erreur quand on le répète.
 charger_ressources(Base) :-
+    charger_noms_joints(Base),
     (   current_predicate(iconclass:n/1) -> true
     ;   forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
                ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) ))
-    ),
-    charger_noms_joints(Base).
+    ).
 
 % le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
 % dans la base ; un lexique de la base sans les noms relationnels ou sans leurs nombres (§ 7.5), produit par un code
@@ -133,12 +135,12 @@ charger_noms_joints(Base) :-
         (   exists_file(F) -> charger_lexique_de_la_base(F) ; true )
     ).
 
+% oublié sur erreur ou échec seulement
 charger_lexique_de_la_base(F) :-
     absolute_file_name(F, Source),
-    setup_call_catcher_cleanup(true,
-                               ( charger_sans_erreur(Source), controler_lexique(F) ),
-                               Issue,
-                               ( Issue == exit -> true ; oublier_lexique(Source) )).
+    (   catch(once(( charger_sans_erreur(Source), controler_lexique(F) )), E, ( oublier_lexique(Source), throw(E) )) -> true
+    ;   oublier_lexique(Source), fail
+    ).
 
 % la première erreur que load_files/2 écrit sans la lever est levée à son tour
 :- thread_local erreur_de_chargement/1.
