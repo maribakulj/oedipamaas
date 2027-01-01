@@ -40,6 +40,7 @@
                      verifier_ligne/4, reinitialiser_annexes/0, annexes_vues/1, resume_vide/1, ajouter_resume/3, ecrire_resume/2 ]).
 :- encoding(utf8).
 :- use_module('../../oedipamaas/socle/codage', [coder/5]).
+:- use_module(libelles_d_essai, [libeller_les_requetes/0]).
 :- use_module('../../oedipamaas/socle/satisfaction', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/protocole', []).
@@ -142,6 +143,7 @@ installer_index(Ls) :-
     controler_lignes(Ls),
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
     forall(member(rc(N, L, Ty, Qs, Qn, St, Rs, Fa), Ls), assertz(requetes_index:requete_compilee(N, L, Ty, Qs, Qn, St, Rs, Fa))),
+    libeller_les_requetes,
     codage:reindexer.
 
 % l'index du processus est remplacé le temps d'un test et rétabli ensuite

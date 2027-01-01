@@ -40,6 +40,7 @@
 :- use_module('../../oedipamaas/socle/protocole').
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module(familles_d_essai, []).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 :- use_module('../../oedipamaas/socle/sortie_noyau').
 :- use_module(library(plunit)).
 :- use_module(library(crypto)).
@@ -67,7 +68,8 @@ notation_u(I, N) :- format(atom(N), 'u_~w', [I]).
 inscrire(N) :-
     (   requetes_index:requete_compilee(N, fr, _, _, _, _, _, _) -> true
     ;   assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, type(v(x), a)), aucune, compilee, [], f))
-    ).
+    ),
+    libelle_d_essai(N, fr).
 
 % traduire(+Codes, +Verdicts, +KC, -Js[, -Res]) : sortie_noyau:codes_vers_json/5 sur des codes du noyau fabriqués
 traduire(Codes, Vds, KC, Js) :- traduire(Codes, Vds, KC, Js, _).
@@ -668,6 +670,7 @@ un_code_note(FJ, J, JR) :-
     retractall(requetes_index:requete_compilee(N, fr, _, _, _, _, _, _)),
     Q = requete(N, type(v(x), a)),
     assertz(requetes_index:requete_compilee(N, fr, classe, Q, aucune, compilee, [renforcee(r2), renforcee(r1)], Fam)),
+    libelle_d_essai(N, fr),
     retractall(codage:familles_justifiees(_)),
     ( FJ == true -> familles_d_essai:entree_de_politique(classe, Q, fr, Entree), assertz(codage:familles_justifiees([Entree])) ; true ),
     Code = code(N, etablissable, [], annexe(complet, etablie)), kc(normal, KC),

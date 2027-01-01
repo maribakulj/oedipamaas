@@ -35,6 +35,7 @@
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/renforcement', []).
 :- use_module(familles_d_essai, []).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 :- use_module(library(plunit)).
 :- use_module(library(crypto)).
 :- use_module(library(lists)).
@@ -110,6 +111,7 @@ avec_etat(Lignes, Familles, But) :-
     setup_call_cleanup(
         ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
           forall(member(L, Lignes), assertz(requetes_index:L)),
+          forall(member(requete_compilee(N, Lg, _, _, _, _, _, _), Lignes), libelle_d_essai(N, Lg)),
           retractall(codage:familles_justifiees(_)), assertz(codage:familles_justifiees(Familles)) ),
         call(But),
         ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),

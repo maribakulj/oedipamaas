@@ -124,6 +124,7 @@
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(yall)).
+:- use_module(library(pairs)).
 :- use_module(protocole).
 :- use_module(renforcement, []).
 :- use_module(alias_refutes, []).
@@ -394,15 +395,20 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComp
     ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
     cloture_postulee_du_code(K, Ps, Cloture),                                      % Q-A4 (a)
     k_masque_l_incertain(K, Kversion, Masque),                                       % Q-A2 (a), R2-3
-    qualification_alias_refutes_du_code(K, St, Hs, Ps, VerdictsMoins, QCE),             % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
-    exploitabilite(St, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, QCE, Expl),
+    % les versions du libellé (versions_libelle.pl) : dites d'un code établissable dont la famille est justifiée. Leur raison s'ajoute aux
+    % autres causes, sans en remplacer (A5) : quand elles seules retirent « etabli », les causes d'un code établi sont calculées aussi
+    (   St == etablissable, FJ == true -> codage:versions_bloquantes(N, Langue, Bloquantes) ; Bloquantes = [] ),
+    statut_avant_les_versions(St, Bloquantes, CompRaw, St0),
+    qualification_alias_refutes_du_code(K, St0, Hs, Ps, VerdictsMoins, QCE),             % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
+    exploitabilite(St0, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, QCE, Expl0),
+    ajouter_les_versions(Bloquantes, St0, Expl0, Expl),
     % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
     (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
     ->  ( Ps \== [] -> Interrompu = _{delai_ms: Delai, phase: "verification"} ; Interrompu = _{delai_ms: Delai} )
     ;   Interrompu = _{budget: Budget}
     ),
     fondements_des_refutations(K, N, St, Det, Det1),                                 % Q-A3 (a) : les postulats des réfutations documentaires
-    raisons(St, Det1, Co, CompSt, CompRs, Interrompu, HJs, Raisons),
+    raisons(St, Det1, Co, CompSt, CompRs, Interrompu, HJs, Bloquantes, Raisons),
     atom_string(St, StS), atom_string(CompSt, CompStS),
     qualification_du_code(K, Ps, Hs, Kversion, FJ, Q),
     J = _{notation: Notation,
@@ -1132,13 +1138,44 @@ regles_texte(Regles, Texte) :-
 % ne fournit pas (E7), non disponibles. Un statut « établissable » n'a de raison listée que celles qui s'y appliquent
 % (la famille non justifiée est dans le statut lui-même).
 
-raisons(etabli, _, Co, _, _, Interrompu, _, Rs) :- !,
+raisons(etabli, _, Co, _, _, Interrompu, _, _, Rs) :- !,
     (   Co == incomplet -> Rs = [_{code: "budget_interrompu", disponible: true, detail: Interrompu}] ; Rs = [] ).
-raisons(St, Det, Co, CompSt, CompRs, Interrompu, Hs, Rs) :-
+raisons(St, Det, Co, CompSt, CompRs, Interrompu, Hs, Bloquantes, Rs) :-
     findall(R, raison_fournie(St, Det, Co, CompSt, CompRs, Interrompu, Hs, R), Fournies),
+    raison_des_versions(Bloquantes, Versions),
     findall(_{code: Nom, disponible: false, detail: "non fournie par le noyau"},
             ( raisons_t1t2(Ts), member(T, Ts), atom_string(T, Nom) ), Indispo),
-    append(Fournies, Indispo, Rs).
+    append([Fournies, Versions, Indispo], Rs).
+
+% les versions qui bloquent (versions_libelle.pl) : une seule raison, qui porte « version_non_etablie(L) » par version bloquante (une raison ne
+% figure qu'une fois dans la liste : protocole.pl) ; aucune version bloquante : aucune raison
+raison_des_versions([], []) :- !.
+raison_des_versions(Bloquantes, [_{code: "version_non_etablie", disponible: true, detail: _{versions: Vs}}]) :-
+    maplist(version_bloquante, Bloquantes, Vs).
+
+version_bloquante(L-Etat, _{raison: Raison, langue: LS, etat: ES}) :-
+    nom_de_la_version(L, Raison), atom_string(L, LS), terme_texte(Etat, ES).
+nom_de_la_version(L, S) :- format(string(S), "version_non_etablie(~w)", [L]).
+
+% statut_avant_les_versions(+Statut, +Bloquantes, +CompRs, -Statut0) : etabli quand les versions seules plafonnent le code (aucune note
+% renforcee(_), F-28) ; sinon le statut lui-même
+statut_avant_les_versions(etablissable, [_|_], CompRs, etabli) :- renforcement:part_compilee(CompRs, equivalente), !.
+statut_avant_les_versions(St, _, _, St).
+
+% ajouter_les_versions(+Bloquantes, +Statut0, +Expl0, -Expl) : la raison d'exploitabilité ; sans version bloquante, inchangée. Les versions
+% s'ajoutent : au texte du plafond F-28, ou devant la cause qu'aurait eue le code établi (clôture postulée, K masqué, alias réfuté...)
+ajouter_les_versions([], _, Expl, Expl) :- !.
+ajouter_les_versions(Bloquantes, St0, Expl0, _{exploitable: false, raison: Raison}) :-
+    pairs_keys(Bloquantes, Ls),
+    maplist(nom_de_la_version, Ls, Noms),
+    atomic_list_concat(Noms, ', ', A),
+    (   St0 == etabli
+    ->  format(string(Versions), "etablissable : ~w", [A]),
+        (   Expl0.exploitable == true -> Raison = Versions
+        ;   format(string(Raison), "~s ; ~s", [Versions, Expl0.raison])
+        )
+    ;   format(string(Raison), "~s ; ~w", [Expl0.raison, A])
+    ).
 
 raison_fournie(St, _, _, _, _, _, _, R) :-
     St == sans_suffisante, R = _{code: "sans_suffisante", disponible: true, detail: _{statut: "sans_suffisante"}}.

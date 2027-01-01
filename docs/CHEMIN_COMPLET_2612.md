@@ -129,8 +129,8 @@ et son statut. Elles se lisent séparément et ne se fondent jamais en un seul v
   - une famille de constructions justifiée pour ce **schéma exact**, dans cette langue (§ 3.4) ;
   - **toutes les versions linguistiques présentes du libellé établissent le code** (VER-26, option A conservatoire, en vigueur ;
     `docs/ARCHITECTURE_MULTILINGUE.md`, § 2) : une version qui ne l'établit pas, y compris une version non formalisée, donne
-    `non_justifiee` avec la raison `version_non_etablie(Langue)`. L'option C de VER-26 (fidélité déclarée par version) la
-    remplacera quand elle sera spécifiée ;
+    `non_justifiee` avec la raison `version_non_etablie(Langue)`. L'option C de VER-26 (fidélité par version) est spécifiée
+    et programmée depuis le 31/12, sans attestation active : `docs/VERSIONS_LIBELLE.md` ;
   - des liens lexicaux attestés, ou permis par une clôture qualifiée dans un périmètre explicite (arbitrage du 26/12, § 3) ;
   - une couverture garantie des lectures en jeu.
 - **Statuts :** `justifiee`, `non_justifiee` (avec la liste des raisons : famille, compilation partielle, renforcée, liens non
