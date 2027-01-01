@@ -249,7 +249,7 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
     pas un partitif de P-5 : le groupe reste proposé.
   - À l'inverse, le tout pris pour une partie (« All of Noah's sons », « Both of Noah's sons ») est un partitif de P-5 : le groupe n'est
     plus proposé, alors que main le proposait.
-  - En français, un pluriel que l'analyseur lit au singulier (« FILLES DE X ») n'est pas joint.
+  - En français, un pluriel que l'analyseur lit au singulier (« FILLES DE X », lemme « fille ») n'est pas joint.
   - L'apposition suit l'analyseur : rattachée à un autre nom (« Statue de Sem et de Japhet, fils de Noé », rattachée à « Statue »), elle
     donne le nombre de ce nom.
 
