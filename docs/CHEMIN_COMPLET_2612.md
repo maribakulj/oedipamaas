@@ -198,7 +198,7 @@ erreurs surtout réparables. Ce sont les seuls qui rendent le chemin praticable.
   - le contexte des ancêtres est hérité (F-25).
 - **Obstacles à lever ensemble :**
   - la famille F1, sous la nouvelle signature ;
-  - l'inventaire, c'est-à-dire le sens du mot égal (S1) ;
+  - l'inventaire (*corrigé le 1/1 : distinct de l'égalité de sens, « le sens du mot égal » (S1) ; `docs/HYPOTHESE_MEME_SENS.md`, § 1*) ;
   - en français, le sens non attesté du mot partagé ;
   - et des corrections de lecture : D1, D2, T1, T2.
 - **Volume (C0, bornes supérieures avant VER-26) :** en anglais, 146 codes sur 100 textes T-c5 et 774 sur 195 notices. En français, 508 sur 300 et 101 sur
