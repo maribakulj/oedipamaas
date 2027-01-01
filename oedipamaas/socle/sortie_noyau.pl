@@ -115,7 +115,7 @@
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
-:- module(sortie_noyau, [ codes_vers_json/5, codes_vers_json/6, preuves_avant_interruption_json/3, preuves_avant_interruption_json/4,
+:- module(sortie_noyau, [ codes_vers_json/5, codes_vers_json/6, codes_vers_json/7, preuves_avant_interruption_json/3, preuves_avant_interruption_json/4,
                           preuves_avant_interruption_json/5, qualification_du_noyau/1, politique_du_noyau/1, kctx_de/3,
                           classe_d_une_preuve/2, classe_d_un_code/2, usage_d_un_code/5, usage_d_un_code/6, usage_d_un_code/7,
                           usage_d_un_code/8, rang_d_une_preuve/3, rang_d_un_code/2, k_rangs/2, second_rang/2,
@@ -128,6 +128,10 @@
 :- use_module(protocole).
 :- use_module(renforcement, []).
 :- use_module(alias_refutes, []).
+:- use_module(identite_famille, [paires_libres/2, identites_de_preuve/3, preuve_dans_le_regime/3]).
+:- use_module(categories, [categorie_du_code/2, fidelite_des_versions/3, natures_de_la_preuve/4, strates_de_la_politique/1]).
+:- use_module(signature_famille, [signature/3]).
+:- use_module(versions_libelle, [politique_des_versions/1]).
 :- use_module(satisfaction, []).
 
 % la qualification du document (E9) : dite à chaque sortie, avec le nombre de familles justifiées que lit codage.pl
@@ -138,15 +142,30 @@ qualification_du_noyau(Q) :-
     ),
     format(string(Q), "noyau 0.4, non qualifié pour la production ; ~s ; ecartes : seulement les réfutations des conditions suffisantes (codage.pl ne rend pas les autres : limite du noyau) ; un document interrompu (complet: false) dépend du temps, donc de la machine et du lot ; complet est décisionnel (suffisantes et vérification), complet_diagnostic dit la complétude des conditions nécessaires (protocole 1.3)", [F]).
 
-% politique_du_noyau(-Politique) (I-3 ; protocole 1.9, versions.politique) : {identifiant, empreinte, familles}. Les familles sont les
-% entrées de codage.pl, triées ; l'identifiant et les empreintes sont ceux de protocole:identite_de_politique/4 (write_canonical), que
-% le validateur recalcule. La langue en fait partie : deux approbations de langues différentes ont deux empreintes.
-politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs}) :-
+% politique_du_noyau(-Politique) (I-3 ; protocoles 1.9 et 1.10, versions.politique) : {identifiant, empreinte, familles, strates, versions_attestees}. Les
+% familles sont les entrées de codage.pl, triées, chacune avec son régime d'identité (1.10) ; les strates sont celles de categories.pl
+% (1.10). L'identifiant et les empreintes sont ceux de protocole:identite_de_politique/6 (write_canonical), que le validateur
+% recalcule. La langue et le régime en font partie : deux approbations de langues ou de régimes différents ont deux empreintes.
+politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs, strates: Ss, versions_attestees: Vs}) :-
     codage:familles_de_la_politique(Es),
-    identite_de_politique(Es, Id, H, Hs),
-    maplist(famille_de_la_politique, Es, Hs, Fs).
-famille_de_la_politique(famille_justifiee(Sig, LQ), H, _{signature: Sig, langue: L, empreinte: H}) :-
+    strates_de_la_politique(Strates),
+    politique_des_versions(Entrees),
+    maplist(entree_de_version, Entrees, Normalisees0), sort(Normalisees0, Versions),
+    identite_de_politique(Es, Strates, Versions, Id, H, Hs),
+    maplist(famille_de_la_politique, Es, Hs, Fs),
+    maplist(strate_de_la_politique_json, Strates, Ss),
+    maplist(entree_de_version_json, Versions, Vs).
+entree_de_version_json(version_attestee(Sig, L, notations(Ns), qualification(Id, D, R)),
+                       _{signature: Sig, langue: L, notations: Ns, qualification: _{id: Id, date: D, reference: R}}).
+entree_de_version_json(version_exclue(N, L, S), _{notation: N, langue: L, source: S}).
+famille_de_la_politique(famille_justifiee(Sig, LQ), H, J) :- famille_json(Sig, LQ, H, "sans_objet", J).
+famille_de_la_politique(famille_justifiee(Sig, LQ, Regime), H, J) :- atom_string(Regime, R), famille_json(Sig, LQ, H, R, J).
+famille_json(Sig, LQ, H, Regime, _{signature: Sig, langue: L, empreinte: H, regime_identite: Regime}) :-
     atom_string(LQ, L).
+strate_de_la_politique_json(strate(Id, LQ, Sig, Natures, Niveau, Mesure, versions(K, B, R)),
+                            _{id: Id, langue: LQ, signature: Sig, natures: Ns, niveau: Niveau, mesure: Mesure,
+                              versions: _{k: K, base: B, regles: R}}) :-
+    maplist(atom_string, Natures, Ns).
 
 % kctx_de(+Module, +Usage, -KCtx) : le contexte de K de la traduction : le module, sa version (K:version/1), son usage
 kctx_de(K, Usage, kctx(K, Version, Usage)) :-
@@ -158,15 +177,21 @@ kctx(kctx(K, V, U), K, V, U) :- !.
 kctx(V, none, S, "normal") :- ( string(V) ; atom(V) ), !, format(string(S), "~w", [V]).
 kctx(KCtx, _, _, _) :- domain_error(contexte_de_k, KCtx).
 
-% codes_vers_json/5 : la forme d'avant la 1.9, sans témoins (elle ne connaît ni le graphe ni le texte) ; la commande emploie
-% codes_vers_json/6 (protocole 1.9), avec source(Graphe, Champ, TexteDuChamp) (avec_temoins/4)
-codes_vers_json(Langue, Reglage, Codes, KCtx, Res) :- codes_vers_json_(Langue, Reglage, Codes, KCtx, sans_temoins, Res).
+% codes_vers_json/5 : la forme d'avant la 1.9, sans témoins (elle ne connaît ni le graphe ni le texte), sans identités ni catégorie ;
+% codes_vers_json/6 : la forme du protocole courant, avec source(Graphe, Champ, TexteDuChamp) (avec_temoins/4) ; codes_vers_json/7 : la
+% même avec les versions(K, Base, Regles) que la sortie cite, auxquelles les strates qualifiées sont comparées (la commande l'emploie).
+% Sans versions (/6), une strate qui pourrait s'appliquer à un code est une erreur, jamais un « non »
+codes_vers_json(Langue, Reglage, Codes, KCtx, Res) :- codes_vers_json_(Langue, Reglage, Codes, KCtx, sans_temoins, sans_categorie, Res).
 
 codes_vers_json(Langue, Reglage, Codes, KCtx, Source, Res) :-
-    lire_la_source(Source, Lu),
-    codes_vers_json_(Langue, Reglage, Codes, KCtx, Lu, Res).
+    codes_vers_json(Langue, Reglage, Codes, KCtx, Source, aucune, Res).
 
-codes_vers_json_(Langue, Reglage, Codes, KCtx0, Lu, sortie(Js, Ecartes, SansSuff, Complet)) :-
+codes_vers_json(Langue, Reglage, Codes, KCtx, Source, Versions, Res) :-
+    lire_la_source(Source, Lu),
+    strates_de_la_politique(Strates),
+    codes_vers_json_(Langue, Reglage, Codes, KCtx, Lu, categories(Strates, Versions), Res).
+
+codes_vers_json_(Langue, Reglage, Codes, KCtx0, Lu, Cat, sortie(Js, Ecartes, SansSuff, Complet)) :-
     reglage_complet(Reglage, Reg),
     kctx(KCtx0, K, Version, Usage),
     controler_les_rangs(K, Version),
@@ -180,7 +205,7 @@ codes_vers_json_(Langue, Reglage, Codes, KCtx0, Lu, sortie(Js, Ecartes, SansSuff
     % la complétude du document est DÉCISIONNELLE (F-27) : l'annexe Complet de chaque code ne dit que sa suffisante et sa vérification
     (   forall(member(code(_, _, _, annexe(Co, _)), Codes1), Co == complet) -> Complet = true ; Complet = false ),
     include(garder, Codes1, Gardes),
-    maplist(un_code(Langue, Reg, Complet, K, Version, Usage, Lu), Gardes, Js0),
+    maplist(un_code(Langue, Reg, Complet, K, Version, Usage, Lu, Cat), Gardes, Js0),
     rang_1_puis_rang_2(Js0, Js),
     findall(E, ( member(code(N, suffisante_ecartee, Det, _), Codes1), fondements_des_refutations(K, N, suffisante_ecartee, Det, Det1),
                  member(R, Det1), un_ecarte(N, R, E) ), Ecartes).
@@ -222,19 +247,29 @@ reclasser(Verdicts, code(N, rejete_par_le_verificateur, Det, annexe(_, Ne)), cod
     \+ memberchk("rejete", Vs), memberchk("non_verifie", Vs), !.
 reclasser(_, C, C).
 
+% preuves_qui_comptent_du_code(+FamilleJustifiee, +Notation, +Langue, +Preuves, -Comptent) : codage:preuves_qui_comptent/5, la règle
+% même, d'après la requête de l'index ; sans famille justifiée, toutes les preuves
+preuves_qui_comptent_du_code(FJ, N, Langue, Ps, Comptent) :-
+    (   FJ == true, Ps \== []
+    ->  requete_du_code(N, Langue, _, Qs, Famille),
+        codage:preuves_qui_comptent(Famille, Qs, Langue, Ps, Comptent)
+    ;   Comptent = Ps
+    ).
+
 % le verdict noté d'une preuve : échoue si aucun n'a été noté (la preuve n'a pas été examinée par la suite d'un rejet)
 verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
 
 % --- Un code -----------------------------------------------------------------------------------------------------------
 
-% un_code/9 : le code du protocole : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code, avec son rang : 1.7) et
+% un_code/10 : le code du protocole : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code, avec son rang : 1.7) et
 % appui_lexical et rang (1.7) de chaque preuve ; avec la source des témoins (1.9), temoins, type_preuve et sans_lien_lexical de chaque
 % preuve et usage.sans_lien_lexical : rien d'autre ne change (USAGES_SORTIE § 1)
-% un_code/8 : la même sans source de témoins (comme codes_vers_json/5) : la forme d'avant la 1.9, sans temoins ni sans_lien_lexical
+% un_code/8 : la même sans source de témoins ni catégorie (comme codes_vers_json/5) : la forme d'avant la 1.9 ; un_code/10 : avec la
+% catégorie (1.10) et les identités de chaque preuve
 un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
-    un_code(Langue, Reg, DocComplet, K, Kversion, Usage, sans_temoins, Code, J).
+    un_code(Langue, Reg, DocComplet, K, Kversion, Usage, sans_temoins, sans_categorie, Code, J).
 
-un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Code, J) :-
+un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Cat, Code, J) :-
     un_code_1_1(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J0),
     Code = code(_, St, Det, _),
     preuves_du_detail(St, Det, Ps),
@@ -249,7 +284,89 @@ un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Code, J) :-
     get_dict(compilation, J0, Compilation), get_dict(statut, Compilation, CompStS), atom_string(CompSt, CompStS),
     usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, Rang, UsageDuCode),
     usage_temoigne(Lu, PJs, ClasseCode, UsageDuCode, UsageJ),
-    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageJ).
+    J1 = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageJ),
+    avec_categorie(Cat, Langue, DocComplet, K, Kversion, Usage, Code, Ps, J1, J).
+
+% --- Les identités et la catégorie (protocole 1.10) --------------------------------------------------------------------------
+
+% requete_du_code(+Notation, +Langue, -Type, -Suffisante, -Famille) : la requête de la notation, d'après l'index
+requete_du_code(N, L, Type, Qs, Famille) :-
+    (   requetes_index:requete_compilee(N, L, Type, Qs, _, _, _, Famille) -> true
+    ;   existence_error(requete_compilee, N-L)
+    ).
+
+% identites_des_preuves(+Suffisante, +Preuves, -Identites) : par preuve, la liste JSON de ses paires libres liées (A.4), triée
+identites_des_preuves(_, [], []) :- !.
+identites_des_preuves(requete(_, F), Ps, Identites) :- !,
+    paires_libres(F, Paires),
+    maplist(identites_json(Paires), Ps, Identites).
+identites_des_preuves(Q, _, _) :- domain_error(suffisante_d_un_code_prouve, Q).
+
+identites_json(Paires, P, Js) :-
+    identites_de_preuve(Paires, P, Is),
+    maplist(identite_json, Is, Js0),
+    map_list_to_pairs(get_dict(variables), Js0, Paires0), keysort(Paires0, Triees), pairs_values(Triees, Js).
+identite_json(identite(X, Y, Nature, Classes), _{variables: [Xs, Ys], nature: N, classes: C}) :-
+    nom_de_variable(X, Xs), nom_de_variable(Y, Ys),
+    atom_string(Nature, N), atom_string(Classes, C).
+nom_de_variable(V, S) :- cle_variable(V, K), format(string(S), "~w", [K]).
+
+avec_identites(Is, PJ0, PJ) :- PJ = PJ0.put(identites, Is).
+
+avec_categorie(sans_categorie, _, _, _, _, _, _, _, J, J) :- !.
+avec_categorie(categories(Strates, Versions), Langue, DocComplet, K, Kversion, Usage, code(N, St, _, _), Ps, J0, J) :-
+    requete_du_code(N, Langue, Type, Qs, Famille),
+    identites_des_preuves(Qs, Ps, Identites),
+    get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
+    maplist(avec_identites, Identites, PJs0, PJs),
+    get_dict(qualification, J0, Q), get_dict(famille_justifiee, Q, FJ),
+    (   FJ == true, Ps \== []
+    ->  ( codage:famille_de_requete_justifiee(Famille, Qs, Langue, Regime) -> true ; domain_error(regime_d_une_famille_justifiee, N-Langue) )
+    ;   Regime = aucun
+    ),
+    maplist(preuve_de_categorie(Regime, Qs), Ps, PJs, Preuves),
+    (   Strates \== [], Ps \== [] -> signature(Type, Qs, Signature) ; Signature = aucune ),
+    versions_du_code(FJ, N, Langue, Fidelite, VersionsDuLibelle),
+    cloture_postulee_du_code(K, Ps, Cloture),
+    k_masque_l_incertain(K, Kversion, Masque),
+    get_dict(compilation, J0, Comp), get_dict(statut, Comp, CompS), atom_string(CompSt, CompS), get_dict(raisons, Comp, CompRs),
+    renforcement:part_compilee(CompRs, Part), ( Part = renforcee(_) -> Renforcee = true ; Renforcee = false ),
+    ( Usage == "tests" -> KEssai = true ; KEssai = false ),
+    get_dict(usage, J0, U), get_dict(classe, U, ClasseUsage), get_dict(rang, U, Rang),
+    get_dict(exploitabilite, J0, Expl), get_dict(raison, Expl, RaisonExpl),
+    get_dict(complet, J0, CodeComplet),
+    categorie_du_code(faits{statut: St, usage: ClasseUsage, exploitabilite: RaisonExpl, code_complet: CodeComplet,
+                            document_complet: DocComplet, rang: Rang, compilation: CompSt, renforcee: Renforcee,
+                            famille_justifiee: FJ, k_essai: KEssai, cloture: Cloture, masque: Masque, fidelite: Fidelite,
+                            preuves: Preuves, langue: Langue, signature: Signature, strates: Strates, versions: Versions},
+                      Categorie),
+    J = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(categorie, Categorie).put(versions_libelle, VersionsDuLibelle).
+
+% versions_du_code(+FamilleJustifiee, +Notation, +Langue, -Fidelite, -Json) (1.10, VER-26) : sans famille justifiée, la fidélité n'est pas
+% calculée (non_evaluee) et le champ est null ; sinon la fidélité est celle du statut, et le champ dit l'état de chaque version
+versions_du_code(false, _, _, non_evaluee, null).
+versions_du_code(true, N, Langue, Fidelite, Js) :-
+    fidelite_des_versions(N, Langue, Fidelite),
+    codage:etats_des_versions_du_code(N, Etats),
+    maplist(etat_de_version_json, Etats, Js0),
+    map_list_to_pairs(get_dict(langue), Js0, Paires0), keysort(Paires0, Triees), pairs_values(Triees, Js).
+etat_de_version_json(version(L, Etat, _), _{langue: LS, etat: ES, raison: R}) :-
+    atom_string(L, LS),
+    etat_et_raison(Etat, ES, R).
+etat_et_raison(absente, "absente", null).
+etat_et_raison(formalisee, "formalisee", null).
+etat_et_raison(contredite(S), "contredite", R) :- terme_texte(S, R).
+etat_et_raison(non_formalisee(S), "non_formalisee", R) :- terme_texte(S, R).
+
+% ce que la décision lit d'une preuve : acceptée par le vérificateur, ses natures d'hypothèse (B.2), si elle est dans le régime
+% d'identité de l'approbation (false sans approbation), et son rang
+preuve_de_categorie(Regime, Qs, P, PJ, preuve(Acceptee, Natures, Dans, Rang)) :-
+    get_dict(rang, PJ, Rang),
+    ( get_dict(verificateur, PJ, "accepte") -> Acceptee = true ; Acceptee = false ),
+    get_dict(appui_lexical, PJ, ClasseS), atom_string(Classe, ClasseS),
+    classes_des_appuis_lexicaux(P, Cs), ( Cs == [] -> Avec = false ; Avec = true ),
+    natures_de_la_preuve(P, Classe, Avec, Natures),
+    (   Regime \== aucun, Qs = requete(_, F), preuve_dans_le_regime(Regime, F, P) -> Dans = true ; Dans = false ).
 
 preuves_temoignees(sans_temoins, _, PJs, PJs) :- !.
 preuves_temoignees(Lu, Ps, PJs0, PJs) :- maplist(avec_temoins(Lu), Ps, PJs0, PJs).
@@ -393,14 +510,20 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComp
     ( Co == complet -> CodeComplet = true ; Co == incomplet -> CodeComplet = false ; domain_error(complet_du_code, Co) ),
     necessaire(Ne, Nec, NecEtat),                         % la nécessaire, d'après son propre calcul
     ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
+    preuves_qui_comptent_du_code(FJ, N, Langue, Ps, Comptent),                       % 1.10 (W1) : celles du régime d'identité
+    % établi sans aucune preuve du régime : un statut et une politique qui ne vont pas ensemble, jamais un code exploitable
+    (   St == etabli, Ps \== [], Comptent == [] -> throw(error(erreur_interne(etabli_sans_preuve_du_regime(N, Langue)),
+                                                              context(sortie_noyau:codes_vers_json/7, _)))
+    ;   true ),
     cloture_postulee_du_code(K, Ps, Cloture),                                      % Q-A4 (a)
     k_masque_l_incertain(K, Kversion, Masque),                                       % Q-A2 (a), R2-3
     % les versions du libellé (versions_libelle.pl) : dites d'un code établissable dont la famille est justifiée. Leur raison s'ajoute aux
     % autres causes, sans en remplacer (A5) : quand elles seules retirent « etabli », les causes d'un code établi sont calculées aussi
     (   St == etablissable, FJ == true -> codage:versions_bloquantes(N, Langue, Bloquantes) ; Bloquantes = [] ),
-    statut_avant_les_versions(St, Bloquantes, CompRaw, St0),
-    qualification_alias_refutes_du_code(K, St0, Hs, Ps, VerdictsMoins, QCE),             % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
-    exploitabilite(St0, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, QCE, Expl0),
+    couverture_du_regime(St, FJ, N, Langue, Ps, Couvert),                                % 1.10 (A.3) : la cause d'un etablissable
+    statut_avant_les_versions(St, Bloquantes, CompRaw, Couvert, St0),
+    qualification_alias_refutes_du_code(K, St0, Hs, Comptent, VerdictsMoins, QCE),       % C_E (SPEC_CE, § 3) : lot 1, établi sans hypothèse
+    exploitabilite(St0, HJs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRaw, Cloture, Masque, QCE, Couvert, Expl0),
     ajouter_les_versions(Bloquantes, St0, Expl0, Expl),
     % l'interruption du code : le délai du document (le noyau l'a relevée, ou la vérification n'a pas été commencée) ou le budget
     (   ( memberchk(N, EnRetard) ; St == incomplet, Ps \== [] )
@@ -420,6 +543,13 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComp
           complet: CodeComplet,
           complet_diagnostic: CodeCompletDiag,
           raisons_non_etablissement: Raisons}.
+
+% couverture_du_regime(+St, +FJ, +Notation, +Langue, +Preuves, -Couvert) : pour un code etablissable d'une famille justifiée, au moins
+% une preuve est-elle dans le régime d'identité de l'approbation ? (codage:famille_couvre/4, la règle même du statut) ; true ailleurs
+couverture_du_regime(etablissable, true, N, Langue, Ps, Couvert) :- !,
+    requete_du_code(N, Langue, _, Qs, Famille),
+    ( codage:famille_couvre(Famille, Qs, Langue, Ps) -> Couvert = true ; Couvert = false ).
+couverture_du_regime(_, _, _, _, _, true).
 
 % qualification_alias_refutes_du_code(+K, +St, +Hs, +Ps, +VerdictsMoins, -Q) : la garde C_E ne vaut que pour un code `etabli` sans hypothèse (lot 1) ;
 % sans module de K (version seule), aucun alias réfuté. Sur un K sans alias réfuté : aucun, sans coût.
@@ -1061,7 +1191,13 @@ exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Clotu
 % depend(N, R) | autre_motif(Raison) | incomplet(K, N, R) ; hors `aucun` et `independante_observee`, le code n'est pas exploitable, de raison
 % « alias réfuté : ... » (SPEC_CE, § 3 ; docs/USAGES_SORTIE.md). Ordre des raisons : K d'essai, hypothèse non attestée, ALIAS RÉFUTÉ (C_E),
 % clôture postulée, masquage, compilation partielle, code incomplet, document incomplet.
-exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, QCE, _{exploitable: Exp, raison: Raison}) :-
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, QCE, Expl) :-
+    exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, QCE, true, Expl).
+
+% exploitabilite/13 (1.10) : Couvert, au moins une preuve est-elle dans le régime d'identité de l'approbation (false : la cause d'un code
+% etablissable d'une famille justifiée)
+exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Cloture, Masque, QCE, Couvert,
+               _{exploitable: Exp, raison: Raison}) :-
     must_be(callable, QCE),
     (   memberchk(QCE, [aucun, independante_observee]) -> true
     ;   QCE = depend(_, _) -> true
@@ -1071,7 +1207,7 @@ exploitabilite(St, Hs, CompSt, CodeComplet, DocComplet, Usage, FJ, CompRs, Clotu
     ),
     must_be(boolean, Cloture), must_be(boolean, Masque),
     (   memberchk(St, [conditionnel, conditionnel_par_derivation]) -> Exp = false, Raison = "conditionnel"
-    ;   St == etablissable -> Exp = false, raison_du_plafond(FJ, CompRs, Raison)
+    ;   St == etablissable -> Exp = false, raison_du_plafond(FJ, CompRs, Couvert, Raison)
     ;   St \== etabli -> Exp = false, atom_string(St, Raison)
     ;   Usage == "tests" -> Exp = false, Raison = "K d'essai (usage tests) : jugements d'essai, non validés"
     ;   Hs \== [] -> Exp = false, Raison = "hypothèse non attestée"
@@ -1107,26 +1243,34 @@ k_masque_l_incertain(K, Version, Bool) :-
     ;   Bool = false
     ).
 
-% raison_du_plafond(+FJ, +CompRs, -Raison) : L1. Les deux causes d'un statut etablissable, lues dans les données du statut (la famille ; la note
-% renforcee(_) des raisons de compilation, renforcement:part_compilee/2). Les quatre cas, et les seuls textes admis :
-%   famille non justifiée, sans note : « etablissable : la famille de constructions n'est pas justifiée »
-%   famille non justifiée, note R    : « etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (R) »
-%   famille justifiée, note R        : « etablissable : suffisante renforcée (R), plafond F-28 »
-%   famille justifiée, sans note     : ne se produit pas (le statut serait etabli) : erreur levée, aucun texte
+% raison_du_plafond(+FJ, +CompRs, +Couvert, -Raison) : L1 et A.3. Les causes d'un statut etablissable, lues dans les données du statut (la
+% famille ; le régime d'identité ; la note renforcee(_) des raisons de compilation, renforcement:part_compilee/2). Les seuls textes
+% admis :
+%   famille non justifiée, sans note  : « etablissable : la famille de constructions n'est pas justifiée »
+%   famille non justifiée, note R     : « etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (R) »
+%   famille justifiée, note R         : « etablissable : suffisante renforcée (R), plafond F-28 »
+%   famille justifiée, non couverte   : « etablissable : l'approbation de la famille ne couvre pas la coréférence de deux entités de la
+%                                       requête » (suivi de « ; suffisante renforcée (R) » avec une note)
+%   famille justifiée, couverte, sans note : ne se produit pas (le statut serait etabli) : erreur levée, aucun texte
 % R : les règles des notes, triées, séparées par « , ».
-raison_du_plafond(FJ, CompRs, Raison) :-
-    must_be(boolean, FJ),
+raison_du_plafond(FJ, CompRs, Couvert, Raison) :-
+    must_be(boolean, FJ), must_be(boolean, Couvert),
     renforcement:part_compilee(CompRs, Part),
     (   FJ == false, Part == equivalente
     ->  Raison = "etablissable : la famille de constructions n'est pas justifiée"
     ;   FJ == false, Part = renforcee(Regles)
     ->  regles_texte(Regles, R),
         format(string(Raison), "etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (~s)", [R])
+    ;   FJ == true, Couvert == false
+    ->  Regime = "etablissable : l'approbation de la famille ne couvre pas la coréférence de deux entités de la requête",
+        (   Part = renforcee(Regles) -> regles_texte(Regles, R), format(string(Raison), "~s ; suffisante renforcée (~s)", [Regime, R])
+        ;   Raison = Regime
+        )
     ;   FJ == true, Part = renforcee(Regles)
     ->  regles_texte(Regles, R),
         format(string(Raison), "etablissable : suffisante renforcée (~s), plafond F-28", [R])
     ;   throw(error(domain_error(cause_du_plafond_etablissable, famille_justifiee_sans_note_renforcee),
-                    context(sortie_noyau:exploitabilite/9, 'un code etablissable dont la famille est justifiée doit porter une note renforcee(_) : sinon son statut serait etabli')))
+                    context(sortie_noyau:exploitabilite/9, 'un code etablissable dont la famille est justifiée et couvre une preuve doit porter une note renforcee(_) : sinon son statut serait etabli')))
     ).
 
 regles_texte(Regles, Texte) :-
@@ -1157,13 +1301,13 @@ version_bloquante(L-Etat, _{raison: Raison, langue: LS, etat: ES}) :-
     nom_de_la_version(L, Raison), atom_string(L, LS), terme_texte(Etat, ES).
 nom_de_la_version(L, S) :- format(string(S), "version_non_etablie(~w)", [L]).
 
-% statut_avant_les_versions(+Statut, +Bloquantes, +CompRs, -Statut0) : etabli quand les versions seules plafonnent le code (aucune note
-% renforcee(_), F-28) ; sinon le statut lui-même
-statut_avant_les_versions(etablissable, [_|_], CompRs, etabli) :- renforcement:part_compilee(CompRs, equivalente), !.
-statut_avant_les_versions(St, _, _, St).
+% statut_avant_les_versions(+Statut, +Bloquantes, +CompRs, +Couvert, -Statut0) : etabli quand les versions seules plafonnent le code (aucune
+% note renforcee(_), F-28 ; une preuve dans le régime d'identité) ; sinon le statut lui-même
+statut_avant_les_versions(etablissable, [_|_], CompRs, true, etabli) :- renforcement:part_compilee(CompRs, equivalente), !.
+statut_avant_les_versions(St, _, _, _, St).
 
 % ajouter_les_versions(+Bloquantes, +Statut0, +Expl0, -Expl) : la raison d'exploitabilité ; sans version bloquante, inchangée. Les versions
-% s'ajoutent : au texte du plafond F-28, ou devant la cause qu'aurait eue le code établi (clôture postulée, K masqué, alias réfuté...)
+% s'ajoutent : au texte du plafond (F-28, régime d'identité), ou devant la cause qu'aurait eue le code établi (clôture postulée, K masqué, alias réfuté...)
 ajouter_les_versions([], _, Expl, Expl) :- !.
 ajouter_les_versions(Bloquantes, St0, Expl0, _{exploitable: false, raison: Raison}) :-
     pairs_keys(Bloquantes, Ls),
@@ -1287,7 +1431,14 @@ preuves_avant_interruption_json(K, Verdicts, Entrees, Json) :-
 preuves_avant_interruption_json(K, Verdicts, Entrees, Source, Json) :-
     lire_la_source(Source, Lu),
     preuves_avant_interruption_json(K, Verdicts, Entrees, Json0),
-    maplist(entree_avec_temoins(Lu), Entrees, Json0, Json).
+    maplist(entree_avec_temoins(Lu), Entrees, Json0, Json1),
+    maplist(entree_avec_identites, Entrees, Json1, Json).
+% 1.10 : les identités de chaque preuve, d'après la requête de la notation dans la langue de la requête de la preuve
+entree_avec_identites(pi(N, Ps), E0, E) :-
+    (   Ps = [preuve(_, [_, _, _, langues(_, LQ)], _, _, _, _)|_] -> true ; domain_error(versions_de_la_preuve, Ps) ),
+    requete_du_code(N, LQ, _, Qs, _),
+    identites_des_preuves(Qs, Ps, Identites),
+    get_dict(preuves, E0, PJs0), maplist(avec_identites, Identites, PJs0, PJs), E = E0.put(preuves, PJs).
 entree_avec_temoins(Lu, pi(_, Ps), E0, E) :-
     get_dict(preuves, E0, PJs0), maplist(avec_temoins(Lu), Ps, PJs0, PJs), E = E0.put(preuves, PJs).
 entree_avec_rangs(K, pi(_, Ps), E0, E) :-

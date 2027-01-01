@@ -150,7 +150,7 @@ n'est pas une preuve de figuration.
   hors `protocole`, `versions.regles`, `couts_ms`, le champ `lecture` et l'empreinte de la liste M dans `versions`
   (lot D-r, point 4).
   **Amendé le 31/12 (A1-D0b, `DECISIONS.md`)** : sont aussi admis les changements d'une liste fermée tirée des protocoles 1.6 à
-  1.9 (`tests/plunit/aide_ref_1912.pl`), sur la base d'époque ; tout autre écart fait échouer le test.
+  1.10 (`tests/plunit/aide_ref_1912.pl`), sur la base d'époque ; tout autre écart fait échouer le test.
   **Amendé le 1er janvier (A1-D0b (iv))** : l'empreinte `graphe(H)` est comparée après retrait des seuls faits de la désignation
   relationnelle (liste fermée tirée de la spécification).
 - A2. Le chemin historique est inchangé à l'octet près (hors `protocole`, et hors `versions.regles` et

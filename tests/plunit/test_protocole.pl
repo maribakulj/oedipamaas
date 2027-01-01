@@ -894,7 +894,7 @@ test(preuves_avant_interruption_vides_dans_un_document_complet) :-
 % --- les refus ---
 
 test(version_inconnue) :-
-    doc_conforme_1_1(D0), maj([protocole], "2.0", D0, D), refuse(D, Es), assertion(nomme(Es, [protocole])).    % la 1.9 est la version écrite ; la 2.0 est la première inconnue
+    doc_conforme_1_1(D0), maj([protocole], "2.0", D0, D), refuse(D, Es), assertion(nomme(Es, [protocole])).    % la 1.10 est la version écrite ; la 2.0 est la première inconnue
 
 test(raisonneur_noyau_0_3_avec_protocole_1_1) :-
     doc_conforme_1_1(D0), maj([raisonneur], "noyau-0.3", D0, D), refuse(D, Es), assertion(nomme(Es, [raisonneur])).
@@ -1431,8 +1431,8 @@ test(une_ligne_en_erreur_n_a_pas_de_codes, [forall(ligne_fautive(I, _, _))]) :-
     sortie_json(I, D), ( get_dict(codes, D, C) -> assertion(( C == null ; C == [] )) ; true ).
 
 test(ligne_valide_n_est_pas_arretee_par_les_fautives, [forall(ligne_valide(I, Id))]) :-
-    % la commande écrit la version 1.9 du protocole, quelle que soit la version déclarée par la ligne d'entrée (1.0 à 1.9)
-    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.9"), assertion(is_list(D.codes)),
+    % la commande écrit la version 1.10 du protocole, quelle que soit la version déclarée par la ligne d'entrée (1.0 à 1.10)
+    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.10"), assertion(is_list(D.codes)),
     ( Id == 0 -> assertion(( D.document == 0 ; D.document == "0" )) ; assertion(D.document == Id) ).
 
 test(les_documents_valides_du_lot_sont_conformes, [forall(ligne_valide(I, _))]) :-

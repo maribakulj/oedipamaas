@@ -165,7 +165,7 @@ def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine)
     p, lignes, _ = chaine["lot"][0]
     assert p.returncode == 0, p.stdout + p.stderr
     assert [l["document"] for l in lignes] == [d["id"] for d in chaine["entree"]]
-    assert all(l["protocole"] == "1.9" for l in lignes)      # NOYAU_0_4.md, § 7 ; la commande écrit la 1.9 (INTEGRATION_NOYAU.md)
+    assert all(l["protocole"] == "1.10" for l in lignes)     # NOYAU_0_4.md, § 7 ; la commande écrit la 1.10 (INTEGRATION_NOYAU.md)
     assert all(l["erreur"] is None for l in lignes), [(l["document"], l["erreur"]) for l in lignes if l["erreur"]]
     # le récapitulatif sur la sortie standard : dix documents, aucune erreur
     recap = json.loads(p.stdout.strip().splitlines()[-1])
@@ -173,7 +173,7 @@ def test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document(chaine)
     # § 3 : SORTIE.manifeste.json (comptes, versions, coûts par phase)
     manifeste = json.loads(chaine["lot"][0][2].with_suffix(".manifeste.json").read_text(encoding="utf-8"))
     assert manifeste["documents"] == 10 and manifeste["erreurs"] == 0 and manifeste["incomplets"] == 0
-    assert manifeste["protocole"] == "1.9"
+    assert manifeste["protocole"] == "1.10"
 
 
 def test_toute_sortie_est_conforme_au_validateur_du_protocole(chaine):
@@ -208,7 +208,7 @@ def test_le_mode_texte_donne_une_ligne_sur_la_sortie_standard(chaine):
     p = lancer(["--base", str(chaine["base"]), "--texte", "A hermit prays beside a sleeping lion.", "--langue", "en"])
     assert p.returncode == 0, p.stdout + p.stderr
     ligne = json.loads(p.stdout.strip().splitlines()[-1])
-    assert ligne["protocole"] == "1.9" and ligne["erreur"] is None
+    assert ligne["protocole"] == "1.10" and ligne["erreur"] is None
     assert valider_lignes(chaine["dossier"], "texte", [ligne]) == [[]]
 
 
