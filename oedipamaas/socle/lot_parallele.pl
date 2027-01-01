@@ -343,6 +343,7 @@ regle_de_fusion(politiques, union).
 regle_de_fusion(statuts, sommes_par_cle).
 regle_de_fusion(ancrage, sommes_par_cle).
 regle_de_fusion(omis, sommes_par_cle).
+regle_de_fusion(categories, sommes_par_cle).
 regle_de_fusion(couts, listes_par_phase).
 
 fusionner_valeur(somme, A, B, C) :- C is A + B.

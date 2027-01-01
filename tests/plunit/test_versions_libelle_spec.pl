@@ -21,8 +21,8 @@
       vl_etat_du_registre A7     sans registre chargé ni absence déclarée, aucun statut etabli n'est examiné : erreur
       vl_registre     A7         oedipamaas:charger_noyau charge le registre de la base
 
-    REVU d'après le § 3 (amendements v0.2, A1 à A8) : la politique porte version_attestee(Signature, L, Qualification) et
-    version_exclue(N, L, Source) (A1) ; base sans langue : erreur (A2) ; notation sans libellé : non établie (A3) ; L_Q
+    REVU d'après le § 3 (amendements v0.2, A1 à A8) : la politique porte
+    version_attestee(Signature, L, notations(Ns), Qualification) (population figée) et version_exclue(N, L, Source) (A1) ; base sans langue : erreur (A2) ; notation sans libellé : non établie (A3) ; L_Q
     dans la liste quand elle fait défaut (A4) ; les raisons s'ajoutent (A5) ; l'erreur « établissable sans cause » reste
     (A6) ; registre chargé quand la politique des familles n'est pas vide (A7) ; vocabulaire du protocole (A8).
     CHOIX DE LECTURE : meme_texte liste les AUTRES langues ; le terme exact d'une Source n'est pas fixé : on demande qu'il
@@ -101,7 +101,9 @@ sig_type(S) :- requete_z1(Q), signature(classe, Q, S).
 sig_autre(S) :- requete_autre('Z1', Q), signature(classe, Q, S).
 
 % attestation(+Signature, +Langue, +Id, -Entree) ; une exclusion est une entrée à part : version_exclue(N, L, Source)
-attestation(S, L, Id, version_attestee(S, L, qualification(Id, '2026-12-31', 'docs/essai.md'))).
+% la population est la notation du monde d'essai, Z1 ; attestation/5 la donne (la notation E1 du § 1.4)
+attestation(S, L, Id, E) :- attestation(['Z1'], S, L, Id, E).
+attestation(Ns, S, L, Id, version_attestee(S, L, notations(Ns), qualification(Id, '2026-12-31', 'docs/essai.md'))).
 att(L, E) :- sig_type(S), atom_concat('Q-', L, Id), attestation(S, L, Id, E).
 
 % simple(+Versions, +Defauts, +Entrees) : la notation Z1 ; Versions v(L, Texte, Statut), Statut : compilee | partielle |
@@ -453,15 +455,16 @@ test(une_politique_d_une_liste_vide_vaut_politique_vide) :-
 
 mauvaise(ancienne_forme_a_exclusions, versions_attestees([version_attestee(S, aa, [], Q)])) :- sig_type(S), qualif(Q).
 mauvaise(attestation_sans_qualification, versions_attestees([version_attestee(S, aa)])) :- sig_type(S).
+mauvaise(ancienne_forme_sans_population, versions_attestees([version_attestee(S, aa, Q)])) :- sig_type(S), qualif(Q).
 mauvaise(entree_atome,           versions_attestees([n_importe_quoi])).
 mauvaise(entree_variable,        versions_attestees([_])).
-mauvaise(signature_atome,        versions_attestees([version_attestee(classe, aa, Q)])) :- qualif(Q).
-mauvaise(signature_non_canonique, versions_attestees([version_attestee("signature(classe,type(x,y))", aa, Q)])) :- qualif(Q).
-mauvaise(langue_libre,           versions_attestees([version_attestee(S, _, Q)])) :- sig_type(S), qualif(Q).
-mauvaise(langue_chaine,          versions_attestees([version_attestee(S, "aa", Q)])) :- sig_type(S), qualif(Q).
-mauvaise(qualification_arite,    versions_attestees([version_attestee(S, aa, qualification(a, b))])) :- sig_type(S).
-mauvaise(qualification_atome,    versions_attestees([version_attestee(S, aa, mesure)])) :- sig_type(S).
-mauvaise(qualification_id_libre, versions_attestees([version_attestee(S, aa, qualification(_, d, r))])) :- sig_type(S).
+mauvaise(signature_atome,        versions_attestees([version_attestee(classe, aa, notations(['Z1']), Q)])) :- qualif(Q).
+mauvaise(signature_non_canonique, versions_attestees([version_attestee("signature(classe,type(x,y))", aa, notations(['Z1']), Q)])) :- qualif(Q).
+mauvaise(langue_libre,           versions_attestees([version_attestee(S, _, notations(['Z1']), Q)])) :- sig_type(S), qualif(Q).
+mauvaise(langue_chaine,          versions_attestees([version_attestee(S, "aa", notations(['Z1']), Q)])) :- sig_type(S), qualif(Q).
+mauvaise(qualification_arite,    versions_attestees([version_attestee(S, aa, notations(['Z1']), qualification(a, b))])) :- sig_type(S).
+mauvaise(qualification_atome,    versions_attestees([version_attestee(S, aa, notations(['Z1']), mesure)])) :- sig_type(S).
+mauvaise(qualification_id_libre, versions_attestees([version_attestee(S, aa, notations(['Z1']), qualification(_, d, r))])) :- sig_type(S).
 mauvaise(exclusion_sans_source,  versions_attestees([version_exclue('Z1', aa)])).
 mauvaise(exclusion_notation_libre,  versions_attestees([version_exclue(_, aa, src)])).
 mauvaise(exclusion_notation_nombre, versions_attestees([version_exclue(12, aa, src)])).
@@ -567,7 +570,7 @@ formalisee_certaine(g(Vs, Defs, Es, LQ)) :-
     \+ memberchk(LQ-_, Defs),
     \+ memberchk(version_exclue('Z1', LQ, _), Es).
 autre_presente(g(Vs, _, _, LQ)) :- member(v(L, T, _), Vs), L \== LQ, T \== absent, T \== ' ', !.
-couverte(g(_, _, Es, LQ)) :- sig_type(S), member(version_attestee(S, LQ, _), Es), !.
+couverte(g(_, _, Es, LQ)) :- sig_type(S), member(version_attestee(S, LQ, _, _), Es), !.
 
 % ================================================================================================================================
 % § 1.1 à 1.3 : propriété générale (oracle écrit ici d'après la spécification)
@@ -672,7 +675,7 @@ operation(ajout_exclusion, g(Vs, Defs, Es, LQ), g(Vs, Defs, [version_exclue(Not,
 operation(ajout_defaut, g(Vs, Defs, Es, LQ), g(Vs, [L-'RES-M'|Defs], Es, LQ)) :-
     findall(L0, member(v(L0, _, _), Vs), Ls), random_member(L, Ls).
 operation(retrait_attestation, g(Vs, Defs, Es0, LQ), g(Vs, Defs, Es, LQ)) :-
-    findall(I, nth1(I, Es0, version_attestee(_, _, _)), Is), Is \== [], random_member(I, Is),
+    findall(I, nth1(I, Es0, version_attestee(_, _, _, _)), Is), Is \== [], random_member(I, Is),
     nth1(I, Es0, _, Es).
 
 monotone(Op, M0, M1) :-
@@ -779,7 +782,7 @@ monde_codage(Autres, St, Defs, Entrees) :-
 
 approuver :- q_e1(Q), signature(classe, Q, S), assertz(codage:familles_justifiees([famille_justifiee(S, essai)])).
 
-att_e1(E) :- q_e1(Q), signature(classe, Q, S), attestation(S, essai, 'Q-e1', E).
+att_e1(E) :- q_e1(Q), signature(classe, Q, S), attestation(['E1'], S, essai, 'Q-e1', E).
 
 coder_e1(Code) :-
     graphe_cas([entite(e1, lion, p_1)], G), k04(connaissances_essai, [fr, essai], K),

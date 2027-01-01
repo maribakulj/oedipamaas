@@ -122,7 +122,8 @@ declaration_exacte(Sortie, Titre) :- declaration_titre(Sortie, Titre).
 % les clés du manifeste d'AVANT ce lot (1.3) ; un compteur de documents sans description y est une clé de plus (C3 : « un compteur nommé »)
 cles_manifeste_d_avant([codes, codes_appui_lexical_direct_sans_appui_lexical, codes_omis_par_usage, couts_ms, documents, duree_s, entree, erreurs,
                         incomplets, incomplets_diagnostiques, lignes_vides, protocole, raisonneur, sha256_sortie, versions,
-                        documents_par_ancrage]).      % documents_par_ancrage : le compteur de la 1.5 (D0-b), qui n'est pas celui des documents sans description
+                        documents_par_ancrage,        % le compteur de la 1.5 (D0-b), qui n'est pas celui des documents sans description
+                        codes_par_categorie]).        % les comptes de la 1.10 (docs/INTEGRATION_NOYAU.md, « Protocole 1.10 »), non plus
 % compteur_sans_description(+Manifeste, -N) : la valeur entière de la clé ajoutée au manifeste (le nom n'est pas fixé par l'amendement)
 compteur_sans_description(M, N) :-
     dict_pairs(M, _, Ps), pairs_keys(Ps, Ks), cles_manifeste_d_avant(Av), subtract(Ks, Av, [K]), get_dict(K, M, N), integer(N).
@@ -1023,7 +1024,7 @@ test(des_ecritures_equivalentes_sans_titre_ont_la_meme_sortie_sans_champ_additif
               member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv), champ_de_la_variante(V, Champ),
               (   get_dict(erreur, Sv, E), E \== null -> Pb = erreur(Iv)
               ;   champs_additifs(Sv, Cs), Cs \== [] -> Pb = champ_additif(Iv, Cs)
-              ;   get_dict(protocole, Sv, P), P \== "1.9" -> Pb = protocole(Iv, P)
+              ;   get_dict(protocole, Sv, P), P \== "1.10" -> Pb = protocole(Iv, P)
               ;   sortie_sans_id(Sv, Ev), \+ sans_champ_du_temoin(Champ, Ev, _) -> Pb = champ_du_temoin(Iv, Champ)
               ;   sortie_sans_id(Sv, Ev), sans_champ_du_temoin(Champ, Ev, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
             Problemes),
@@ -1045,13 +1046,23 @@ test(le_differentiel_n_est_pas_vide) :-
 % la 1.3 se déduit de la 1.4 en retirant ses champs additifs ; la 1.2 en retirant en plus les champs de la 1.3 (docs/INTEGRATION_NOYAU.md, « Protocole 1.3 ») ;
 % la 1.1 en retirant en plus ceux de la 1.2 (usage par code, appui_lexical par preuve)
 en_version(L14, "1.3", L) :-                % `lecture` est un champ de la 1.5 ; versions.k_rangs, usage.rang et le rang des preuves, de la 1.7 ; versions.second_rang, de la 1.8
-    sans_champs_1_9(L14, L19),              % versions.politique, temoins, type_preuve, sans_lien_lexical (preuve et usage), de la 1.9
+    sans_champs_1_10(L14, L110),            % codes[].categorie et preuves[].identites, de la 1.10
+    sans_champs_1_9(L110, L19),             % versions.politique, temoins, type_preuve, sans_lien_lexical (preuve et usage), de la 1.9
     sans_additifs(L19, L00), del(lecture, L00, L01), sans_champs_1_7(L01, L0), L = L0.put(protocole, "1.3").
 en_version(L14, "1.2", L) :-
     en_version(L14, "1.3", L0), del(complet_diagnostic, L0, L1), del(interruption_diagnostique, L1, L2),
     sur_codes(retirer_1_3, L2, L3), L = L3.put(protocole, "1.2").
 en_version(L14, "1.1", L) :-
     en_version(L14, "1.2", L0), sur_codes(retirer_1_2, L0, L1), L = L1.put(protocole, "1.1").
+
+% sans_champs_1_10(+L0, -L) : la ligne sans ce que la 1.10 ajoute aux codes (versions.politique est retiré avec la 1.9) ; chaque champ
+% est exigé présent avant d'être retiré
+sans_champs_1_10(L0, L) :- sur_codes(sans_categorie_1_10, L0, L).
+sans_categorie_1_10(C0, C) :-
+    get_dict(categorie, C0, _), del(categorie, C0, Ca), get_dict(versions_libelle, Ca, _), del(versions_libelle, Ca, C1),
+    get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_identites_1_10, Ps0, Ps),
+    C = C1.put(satisfaction, S0.put(preuves, Ps)).
+preuve_sans_identites_1_10(P0, P) :- get_dict(identites, P0, _), del(identites, P0, P).
 
 % sans_champs_1_9(+L0, -L) : la ligne sans ce que la 1.9 ajoute ; chaque champ est exigé présent avant d'être retiré
 sans_champs_1_9(L0, L) :-
@@ -1114,10 +1125,10 @@ mentionne(Es, Champ) :- member(erreur(Champ, _), Es), !.
 
 :- begin_tests(protocole_1_4, [condition(chaine_ou_saut(protocole_1_4))]).
 
-% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.9 (version écrite depuis la politique et les témoins)
-test(toute_ligne_porte_le_protocole_1_9) :-
+% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.10 (version écrite depuis l'identité des entités et les catégories)
+test(toute_ligne_porte_le_protocole_1_10) :-
     lot_declaration(S1), lot_equivalence(S2), docs_differentiel(_), append(S1, S2, Toutes),
-    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.9", get_dict(document, S, Id) ), Pbs),
+    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.10", get_dict(document, S, Id) ), Pbs),
     rapporter(Pbs), assertion(Pbs == []),
     assertion(Toutes \== []).
 

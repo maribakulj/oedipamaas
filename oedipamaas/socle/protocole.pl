@@ -1,8 +1,13 @@
-/*  Le protocole JSON/JSONL, versions 1.0 à 1.9 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0 à 1.10 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Dix versions. La 1.9 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.9 (la politique
+    Onze versions. La 1.10 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.10 (l'identité des
+    entités et les trois catégories de codes ; docs/INTEGRATION_NOYAU.md, « Protocole 1.10 ») est la 1.9 plus
+    `versions.politique.familles[].regime_identite`, `versions.politique.strates`, `versions.politique.versions_attestees`, par preuve
+    `identites`, par code `categorie` et `versions_libelle` et, au manifeste, `codes_par_categorie` ; elle contrôle : etabli => certifie ;
+    conditionnel_qualifie => statut conditionnel et strate de `versions.politique.strates` ; hors_categorie <=> hors_usage ;
+    versions_libelle nul <=> famille non justifiée. La 1.9 (la politique
     d'approbation et les témoins ; docs/INTEGRATION_NOYAU.md, « Protocole 1.9 ») est la 1.8 plus `versions.politique` (obligatoire :
     {identifiant, empreinte, familles : [{signature, langue, empreinte}]} ; null pour la baseline), par preuve `temoins`,
     `type_preuve` et `sans_lien_lexical`, et par code `usage.sans_lien_lexical`. La 1.8 (les deux modes,
@@ -50,6 +55,10 @@
     Additifs facultatifs de même nature (docs/FIGURATION_ET_MENTION.md ; `--figuration`, désactivée par défaut) : `versions.reglages.figuration`
     (les règles, parmi f1 à f5, présentes seulement quand la commande a reçu l'option) et `lecture.figuration` (avec le diagnostic seulement : la
     liste des requalifications {assertion, regle, avant, apres} ; exige `versions.reglages.figuration`).
+    Additifs facultatifs de la 1.9 (docs/ETIQUETTE_APPUI.md ; `OEDIPAMAAS_SURETE=etiquettes`, désactivée par défaut) : par code, `perimetre_appui`
+    {etiquette, regles, version} ; par témoin, `perimetre`. Absents de tout ce qui n'a pas d'étiquette.
+    Additif facultatif de même nature (mots français sans sens ; OEDIPAMAAS_VARIANTES_FR=1, désactivée par défaut) :
+    `versions.reglages.variantes_fr` (vrai), présent seulement quand l'option est active.
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
     par document, `declarations` {titre, titre_texte?} (la déclaration de titre, rendue telle quelle ; `titre_texte` : le texte de genre titre
@@ -63,7 +72,7 @@
         Les six codes d'entrée (liste fermée) : ligne_illisible, protocole_inconnu, id_manquant, id_invalide, texte_absent,
         champ_invalide. Une langue, un genre ou une option invalide est champ_invalide, de champ « langue », « genre » ou
         « options.CLE » ; un id vide est id_invalide. Les champs inconnus de l'entrée sont ignorés (semver : un champ ajouté
-        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.8 » (une entrée 1.0 à 1.7 reste valide). L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
+        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.10 ». L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
         est champ_invalide (options.usages).
 
     valider_sortie(+Dict, -Erreurs)
@@ -85,6 +94,12 @@
                        valider_sortie/2,
                        valider_manifeste/2,
                        identite_de_politique/4,
+                       identite_de_politique/5,
+                       identite_de_politique/6,
+                       entree_de_version/2,
+                       classes_de_categorie/1,
+                       natures_de_strate/1,
+                       regimes_d_identite/1,
                        politique_portee/2,
                        valider_politique_du_lot/3,
                        statuts_noyau/1,
@@ -114,8 +129,8 @@
 :- use_module(library(crypto)).
 
 % la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
-version_protocole("1.9").
-versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+version_protocole("1.10").
+versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 
 % les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
 % à la pire
@@ -147,6 +162,7 @@ raisonneurs_de("1.6", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.7", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.8", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.9", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.10", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -182,7 +198,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\" ou \"1.9\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\", \"1.9\" ou \"1.10\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -387,27 +403,29 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\" ou \"1.9\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\", \"1.9\" ou \"1.10\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
 % les ajouts de la 1.1 valent aussi pour la 1.2 et la 1.3 (version mineure) ; ceux de la 1.2 (les usages) valent aussi pour la 1.3
-depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
-depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
+depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 % ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) valent aussi pour la 1.4
-depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 % ceux de la 1.4 (le titre comme déclaration : F-37) valent aussi pour la 1.5 et la 1.6
-depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 % ceux de la 1.5 (le genre et le mode strict de la lecture, la liste M du récit rapporté : D0-b, D-r) valent aussi pour la 1.6, la 1.7 et la 1.8
-depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6", "1.7", "1.8", "1.9"]).
+depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 % celui de la 1.6 (étape 0 de la V1 : la règle de cohérence sur appui_lexical_direct) vaut aussi pour la 1.7 et la 1.8
-depuis_1_6(D) :- version_du(D, V), memberchk(V, ["1.6", "1.7", "1.8", "1.9"]).
+depuis_1_6(D) :- version_du(D, V), memberchk(V, ["1.6", "1.7", "1.8", "1.9", "1.10"]).
 % ceux de la 1.7 (les propositions en deux rangs) valent aussi pour la 1.8
-depuis_1_7(D) :- version_du(D, V), memberchk(V, ["1.7", "1.8", "1.9"]).
+depuis_1_7(D) :- version_du(D, V), memberchk(V, ["1.7", "1.8", "1.9", "1.10"]).
 % celui de la 1.8 (les deux modes : versions.second_rang) vaut aussi pour la 1.9
-depuis_1_8(D) :- version_du(D, V), memberchk(V, ["1.8", "1.9"]).
-% ceux de la 1.9 (versions.politique, les témoins)
-depuis_1_9(D) :- version_du(D, "1.9").
+depuis_1_8(D) :- version_du(D, V), memberchk(V, ["1.8", "1.9", "1.10"]).
+% ceux de la 1.9 (versions.politique, les témoins) valent aussi pour la 1.10
+depuis_1_9(D) :- version_du(D, V), memberchk(V, ["1.9", "1.10"]).
+% ceux de la 1.10 (le régime d'identité, les strates, preuves[].identites, codes[].categorie, le compte par catégorie)
+depuis_1_10(D) :- version_du(D, "1.10").
 % un document ou un manifeste du noyau (noyau-0.4) en 1.5 et suivantes
 noyau_1_5(D) :- depuis_1_5(D), is_dict(D), get_dict(raisonneur, D, "noyau-0.4").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
@@ -533,6 +551,7 @@ identite_de_politique(Entrees, Identifiant, Empreinte, Empreintes) :-
     maplist(empreinte_de_famille, Entrees, Empreintes),
     identifiant_de_politique(Entrees, Empreinte, Identifiant).
 empreinte_de_famille(famille_justifiee(Sig, LQ), H) :- empreinte_ecrite((Sig, LQ), H).
+empreinte_de_famille(famille_justifiee(Sig, LQ, Regime), H) :- empreinte_ecrite((Sig, LQ, Regime), H).
 empreinte_ecrite(Terme, Empreinte) :-
     with_output_to(string(S), write_canonical(Terme)),
     crypto_data_hash(S, H, [algorithm(sha256), encoding(utf8)]),
@@ -542,23 +561,90 @@ identifiant_de_politique([_|_], H, Id) :-
     sub_string(H, 7, 12, _, Court),
     string_concat("familles-", Court, Id).
 
+% identite_de_politique(+Entrees, +Strates, -Identifiant, -Empreinte, -EmpreintesDesFamilles) (1.10) : l'empreinte couvre aussi le régime
+% d'identité (une entrée famille_justifiee/3 l'écrit) et les strates qualifiées (Strates : strate(Id, LQ, Sig, Natures, Niveau, Mesure,
+% versions(K, Base, Regles)), triées par Id, chaînes et natures en atomes : categories:strates_de_la_politique/1). Sans strate, l'empreinte
+% et l'identifiant sont ceux de identite_de_politique/4 ; avec, l'empreinte est celle de politique(Entrees, Strates), et l'identifiant
+% « politique- » et ses douze premiers chiffres.
+identite_de_politique(Entrees, [], Identifiant, Empreinte, Empreintes) :- !,
+    identite_de_politique(Entrees, Identifiant, Empreinte, Empreintes).
+identite_de_politique(Entrees, Strates, Identifiant, Empreinte, Empreintes) :-
+    must_be(list, Entrees), must_be(list, Strates),
+    must_be(ground, Entrees-Strates),
+    empreinte_ecrite(politique(Entrees, Strates), Empreinte),
+    maplist(empreinte_de_famille, Entrees, Empreintes),
+    sub_string(Empreinte, 7, 12, _, Court),
+    string_concat("politique-", Court, Identifiant).
+
+% identite_de_politique(+Entrees, +Strates, +Versions, -Identifiant, -Empreinte, -EmpreintesDesFamilles) (1.10) : l'empreinte couvre aussi
+% les attestations et exclusions de la politique des versions (I-3 ; Versions : la forme d'entree_de_version/2, triée). Liste vide :
+% l'identifiant et l'empreinte de identite_de_politique/5 ; sinon l'empreinte est celle de politique(Entrees, Strates, Versions), et
+% l'identifiant « politique- » et ses douze premiers chiffres.
+identite_de_politique(Entrees, Strates, [], Identifiant, Empreinte, Empreintes) :- !,
+    identite_de_politique(Entrees, Strates, Identifiant, Empreinte, Empreintes).
+identite_de_politique(Entrees, Strates, Versions, Identifiant, Empreinte, Empreintes) :-
+    must_be(list, Entrees), must_be(list, Strates), must_be(list, Versions),
+    must_be(ground, Entrees-Strates-Versions),
+    empreinte_ecrite(politique(Entrees, Strates, Versions), Empreinte),
+    maplist(empreinte_de_famille, Entrees, Empreintes),
+    sub_string(Empreinte, 7, 12, _, Court),
+    string_concat("politique-", Court, Identifiant).
+
+% entree_de_version(+Entree, -Normalisee) : une entrée de versions_libelle:politique_des_versions/1 sous la forme que la sortie écrit et que
+% le validateur relit : les mêmes foncteurs, tous les arguments en chaînes (un terme composé : sa forme écrite). La population d'une
+% attestation reste une liste notations(Ns), retriée dans l'ordre standard des chaînes (msort : un doublon n'est pas effacé, le
+% validateur le refuse). La commande trie les entrées normalisées.
+entree_de_version(version_attestee(Sig, L, notations(Ns), qualification(Id, Date, Ref)),
+                  version_attestee(SigS, LS, notations(NsS), qualification(IdS, DateS, RefS))) :- !,
+    maplist(texte_d_entree, [Sig, L, Id, Date, Ref], [SigS, LS, IdS, DateS, RefS]),
+    must_be(list, Ns), maplist(texte_d_entree, Ns, Ns0), msort(Ns0, NsS).
+entree_de_version(version_exclue(N, L, Source), version_exclue(NS, LS, SourceS)) :- !,
+    maplist(texte_d_entree, [N, L, Source], [NS, LS, SourceS]).
+entree_de_version(E, _) :- domain_error(entree_de_la_politique_des_versions, E).
+
+texte_d_entree(T, S) :-
+    must_be(ground, T),
+    ( string(T) -> S = T ; atom(T) -> atom_string(T, S) ; format(string(S), "~q", [T]) ).
+
+% les listes fermées de la 1.10
+regimes_d_identite(["sans_objet", "classes_distinctes", "coreference_comprise"]).
+classes_de_categorie([etabli, conditionnel_qualifie, exploratoire_non_qualifie, hors_categorie]).
+natures_de_strate([inventaire_mot_egal, designation, lien_non_atteste_mot_partage]).
+etats_de_version(["absente", "contredite", "non_formalisee", "formalisee"]).
+
 % 1.9 (I-3) : versions.politique : la politique d'approbation des familles : {identifiant, empreinte, familles} ; null avec la baseline
 % (elle n'a pas de familles). Obligatoire pour le noyau, ligne en erreur comprise. L'identifiant et les empreintes sont recalculés à
-% partir de la liste : une politique dont ils ne dérivent pas est refusée.
+% partir de la liste : une politique dont ils ne dérivent pas est refusée. 1.10 : chaque famille porte regime_identite, et la politique
+% porte `strates` et `versions_attestees` ; l'empreinte les couvre tous.
 c_politique(D, Ch, X, E) :-
     (   get_dict(raisonneur, D, "historique-t1t2") -> X \== null, err(Ch, "la baseline n'a pas de politique : null attendu", E)
-    ;   objet(Ch, X, [identifiant, empreinte, familles], [], E)
+    ;   champs_de_la_politique(D, Champs), objet(Ch, X, Champs, [], E)
     ;   enfant(Ch, X, identifiant, t_chaine, E)
     ;   enfant(Ch, X, empreinte, t_sha256, E)
-    ;   enfant(Ch, X, familles, t_liste(c_famille), E)
-    ;   identite_de_la_politique_lue(Ch, X, E)
+    ;   enfant(Ch, X, familles, t_liste(c_famille(D)), E)
+    ;   depuis_1_10(D), enfant(Ch, X, strates, t_liste(c_strate), E)
+    ;   depuis_1_10(D), enfant(Ch, X, versions_attestees, t_liste(c_entree_de_version), E)
+    ;   identite_de_la_politique_lue(D, Ch, X, E)
     ).
-% une famille mal formée (déjà dite ci-dessus) interdit le recalcul : l'erreur de forme suffit à refuser le document
-identite_de_la_politique_lue(Ch, X, E) :-
-    noeud(X, familles, Fs), is_list(Fs), maplist(entree_de_famille_lue, Fs, Es),
-    identite_de_politique(Es, Id, H, Hs),
+champs_de_la_politique(D, Champs) :-
+    ( depuis_1_10(D) -> Champs = [identifiant, empreinte, familles, strates, versions_attestees]
+    ; Champs = [identifiant, empreinte, familles] ).
+% une famille ou une strate mal formée (déjà dite ci-dessus) interdit le recalcul : l'erreur de forme suffit à refuser le document
+identite_de_la_politique_lue(D, Ch, X, E) :-
+    noeud(X, familles, Fs), is_list(Fs), maplist(entree_de_famille_lue(D), Fs, Es),
+    (   depuis_1_10(D)
+    ->  noeud(X, strates, Ss0), is_list(Ss0), maplist(strate_lue, Ss0, Ss),
+        noeud(X, versions_attestees, Vs0), is_list(Vs0), maplist(entree_de_version_lue, Vs0, Vs)
+    ;   Ss = [], Vs = []
+    ),
+    identite_de_politique(Es, Ss, Vs, Id, H, Hs),
     (   sort(Es, Triees), Triees \== Es,
-        sous(Ch, familles, C), err(C, "familles triées (signature, puis langue) et sans doublon attendues : la liste que l'empreinte décrit", E)
+        sous(Ch, familles, C), err(C, "familles dans l'ordre standard des termes et sans doublon attendues : la liste que l'empreinte décrit", E)
+    ;   findall(I, member(strate(I, _, _, _, _, _, _), Ss), Ids), sort(Ids, IdsTries), IdsTries \== Ids,
+        sous(Ch, strates, C), err(C, "strates triées par identifiant et sans doublon attendues", E)
+    ;   sort(Vs, VsTriees), VsTriees \== Vs,
+        sous(Ch, versions_attestees, C),
+        err(C, "entrées dans l'ordre standard des termes et sans doublon attendues : la liste que l'empreinte décrit", E)
     ;   noeud(X, identifiant, Id0), Id0 \== Id,
         sous(Ch, identifiant, C), format(string(M), "identifiant ~s attendu d'après la liste des familles", [Id]), err(C, M, E)
     ;   noeud(X, empreinte, H0), H0 \== H,
@@ -567,13 +653,74 @@ identite_de_la_politique_lue(Ch, X, E) :-
         sous(Ch, familles, C0), sous(C0, N, C1), sous(C1, empreinte, C),
         format(string(M), "empreinte ~s attendue d'après la signature et la langue", [HF]), err(C, M, E)
     ).
-entree_de_famille_lue(F, famille_justifiee(Sig, LQ)) :-
-    noeud(F, signature, Sig), string(Sig), noeud(F, langue, L), string(L), atom_string(LQ, L).
-c_famille(Ch, X, E) :-
-    (   objet(Ch, X, [signature, langue, empreinte], [], E)
+entree_de_famille_lue(D, F, Entree) :-
+    noeud(F, signature, Sig), string(Sig), noeud(F, langue, L), string(L), atom_string(LQ, L),
+    (   depuis_1_10(D)
+    ->  noeud(F, regime_identite, R), string(R), regimes_d_identite(Rs), memberchk(R, Rs), atom_string(Regime, R),
+        ( Regime == sans_objet -> Entree = famille_justifiee(Sig, LQ) ; Entree = famille_justifiee(Sig, LQ, Regime) )
+    ;   Entree = famille_justifiee(Sig, LQ)
+    ).
+% 1.10 : une entrée de versions.politique.versions_attestees : une attestation {signature, langue, notations, qualification} ou une
+% exclusion {notation, langue, source}
+entree_de_version_lue(X, Entree) :-
+    (   noeud(X, signature, Sig)
+    ->  noeud(X, langue, L), noeud(X, notations, Ns), noeud(X, qualification, Q),
+        noeud(Q, id, Id), noeud(Q, date, Date), noeud(Q, reference, Ref),
+        maplist(string, [Sig, L, Id, Date, Ref]), is_list(Ns), maplist(string, Ns),
+        Entree = version_attestee(Sig, L, notations(Ns), qualification(Id, Date, Ref))
+    ;   noeud(X, notation, N), noeud(X, langue, L), noeud(X, source, S), maplist(string, [N, L, S]),
+        Entree = version_exclue(N, L, S)
+    ).
+c_entree_de_version(Ch, X, E) :-
+    (   is_dict(X), get_dict(signature, X, _)
+    ->  (   objet(Ch, X, [signature, langue, notations, qualification], [], E)
+        ;   member(K, [signature, langue]), enfant(Ch, X, K, t_chaine, E)
+        ;   enfant(Ch, X, notations, c_population_de_version, E)
+        ;   enfant(Ch, X, qualification, c_qualification_de_version, E)
+        )
+    ;   (   objet(Ch, X, [notation, langue, source], [], E)
+        ;   member(K, [notation, langue, source]), enfant(Ch, X, K, t_chaine, E)
+        )
+    ).
+% la population d'une attestation : liste non vide de chaînes non vides, strictement croissante
+c_population_de_version(Ch, X, E) :-
+    (   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   t_liste(t_chaine, Ch, X, E)
+    ;   is_list(X), sort(X, Tries), Tries \== X, err(Ch, "notations triées et sans doublon attendues", E)
+    ).
+c_qualification_de_version(Ch, X, E) :-
+    (   objet(Ch, X, [id, date, reference], [], E)
+    ;   member(K, [id, date, reference]), enfant(Ch, X, K, t_chaine, E)
+    ).
+c_famille(D, Ch, X, E) :-
+    ( depuis_1_10(D) -> Champs = [signature, langue, empreinte, regime_identite] ; Champs = [signature, langue, empreinte] ),
+    (   objet(Ch, X, Champs, [], E)
     ;   enfant(Ch, X, signature, t_chaine, E)
     ;   enfant(Ch, X, langue, t_chaine, E)
     ;   enfant(Ch, X, empreinte, t_sha256, E)
+    ;   depuis_1_10(D), regimes_d_identite(Rs), enfant(Ch, X, regime_identite, t_vocabulaire_chaines(Rs), E)
+    ).
+strate_lue(S, strate(Id, Lq, Sig, Natures, Niveau, Mesure, versions(K, B, R))) :-
+    maplist(noeud(S), [id, langue, signature, natures, niveau, mesure, versions], [Id, Lq, Sig, Ns, Niveau, Mesure, V]),
+    maplist(string, [Id, Lq, Sig, Niveau, Mesure]),
+    is_list(Ns), maplist(string, Ns), maplist(atom_string, Natures, Ns),
+    maplist(noeud(V), [k, base, regles], [K, B, R]), maplist(string, [K, B, R]).
+c_strate(Ch, X, E) :-
+    (   objet(Ch, X, [id, langue, signature, natures, niveau, mesure, versions], [], E)
+    ;   member(K, [id, langue, signature, mesure]), enfant(Ch, X, K, t_chaine, E)
+    ;   enfant(Ch, X, niveau, t_vocabulaire_chaines(["A", "B"]), E)
+    ;   enfant(Ch, X, natures, c_natures_de_strate, E)
+    ;   enfant(Ch, X, versions, c_versions_de_strate, E)
+    ).
+c_natures_de_strate(Ch, X, E) :-
+    natures_de_strate(Ns), maplist(atom_string, Ns, Vs),
+    (   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   t_liste(t_vocabulaire_chaines(Vs), Ch, X, E)
+    ;   is_list(X), sort(X, Tries), Tries \== X, err(Ch, "natures triées et sans doublon attendues", E)
+    ).
+c_versions_de_strate(Ch, X, E) :-
+    (   objet(Ch, X, [k, base, regles], [], E)
+    ;   member(K, [k, base, regles]), enfant(Ch, X, K, t_chaine, E)
     ).
 t_sha256(Ch, X, E) :-
     \+ ( string(X), string_concat("sha256:", H, X), string_length(H, 64), string_codes(H, Cs),
@@ -659,7 +806,7 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration, variantes_fr], E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
@@ -681,6 +828,8 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, index_perime, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, experience, t_vocabulaire_chaines(["passe_narratif"]), E).
 % figuration : présent seulement si la commande a reçu --figuration ; les règles demandées, sans doublon
 c_reglages(Ch, R, E) :- enfant(Ch, R, figuration, c_regles_figuration, E).
+% variantes_fr : présent seulement si OEDIPAMAAS_VARIANTES_FR=1 (le repli des variantes d'orthographe françaises, désactivé par défaut)
+c_reglages(Ch, R, E) :- enfant(Ch, R, variantes_fr, t_bool, E).
 c_regles_figuration(Ch, X, E) :-
     (   X == [] -> err(Ch, "liste non vide attendue", E)
     ;   t_liste_chaines_distinctes(Ch, X, E)
@@ -790,9 +939,13 @@ c_codes(D, Ch, X, E) :-
     ).
 
 un_code(D, Ch, C, E) :-
-    (   depuis_1_3(D)
+    ( depuis_1_9(D) -> Perimetre = [perimetre_appui] ; Perimetre = [] ),
+    (   depuis_1_10(D)
     ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
-                      raisons_non_etablissement, usage, complet_diagnostic], [], E)
+                      raisons_non_etablissement, usage, complet_diagnostic, categorie, versions_libelle], Perimetre, E)
+    ;   depuis_1_3(D)
+    ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
+                      raisons_non_etablissement, usage, complet_diagnostic], Perimetre, E)
     ;   depuis_1_2(D)
     ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
                       raisons_non_etablissement, usage], [], E)
@@ -800,6 +953,8 @@ un_code(D, Ch, C, E) :-
                       raisons_non_etablissement], [], E)
     ).
 un_code(D, Ch, C, E) :- depuis_1_2(D), enfant(Ch, C, usage, c_usage(D), E).
+un_code(D, Ch, C, E) :- depuis_1_10(D), enfant(Ch, C, categorie, c_categorie, E).
+un_code(D, Ch, C, E) :- depuis_1_10(D), enfant(Ch, C, versions_libelle, nul_ou(t_liste(c_etat_de_version)), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, notation, t_chaine, E).
 un_code(D, Ch, C, E) :- enfant(Ch, C, satisfaction, c_satisfaction(D), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, compilation, c_compilation, E).
@@ -809,6 +964,8 @@ un_code(D, Ch, C, E) :- enfant(Ch, C, hypotheses, t_liste(c_hypothese(D)), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, complet, t_bool, E).
 un_code(D, Ch, C, E) :- depuis_1_3(D), enfant(Ch, C, complet_diagnostic, t_bool, E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, raisons_non_etablissement, t_liste(c_raison), E).
+un_code(D, Ch, C, E) :- depuis_1_9(D), enfant(Ch, C, perimetre_appui, c_perimetre_appui, E).
+un_code(D, Ch, C, E) :- depuis_1_9(D), coherence_perimetre_du_code(D, Ch, C, E).
 un_code(D, Ch, C, E) :- coherence_code(D, Ch, C, E).
 
 c_satisfaction(D, Ch, S, E) :-
@@ -828,7 +985,10 @@ c_necessaire_etat(Ch, X, E) :- etats_de_la_necessaire(Vs), t_vocabulaire_chaines
 c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
 c_preuve(D, Ch, P, E) :-
-    (   depuis_1_9(D)
+    (   depuis_1_10(D)
+    ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang,
+                      temoins, type_preuve, sans_lien_lexical, identites], [], E)
+    ;   depuis_1_9(D)
     ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang,
                       temoins, type_preuve, sans_lien_lexical], [], E)
     ;   depuis_1_7(D)
@@ -843,6 +1003,8 @@ c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, temoins, t_liste(c_temoin)
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, type_preuve, nul_ou(c_type_de_preuve), E).
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, sans_lien_lexical, t_bool, E).
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), coherence_temoins(Ch, P, E).
+c_preuve(D, Ch, P, E) :- depuis_1_9(D), perimetre_sans_option(D, Ch, P, E).
+c_preuve(D, Ch, P, E) :- depuis_1_10(D), enfant(Ch, P, identites, t_liste(c_identite), E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
@@ -875,7 +1037,8 @@ types_d_appui(["mot_egal", "chemin_de_sens", "couverture", "designation", "alias
 types_d_appui_d_un_temoin(["contrainte"|Ts]) :- types_d_appui(Ts).
 c_type_de_preuve(Ch, X, E) :- types_d_appui(Ts), t_vocabulaire_chaines(["mixte"|Ts], Ch, X, E).
 c_temoin(Ch, X, E) :-
-    (   objet(Ch, X, [atome, referent, assertion, champ, debut, fin, mot, portee, type_appui, raison, raison_type], [], E)
+    (   objet(Ch, X, [atome, referent, assertion, champ, debut, fin, mot, portee, type_appui, raison, raison_type], [perimetre], E)
+    ;   enfant(Ch, X, perimetre, c_valeur_de_perimetre, E)
     ;   enfant(Ch, X, atome, t_chaine, E)
     ;   member(K, [referent, assertion, mot, raison, raison_type]), enfant(Ch, X, K, nul_ou(t_chaine), E)
     ;   enfant(Ch, X, champ, nul_ou(t_vocabulaire_chaines(["description", "texte"])), E)
@@ -897,6 +1060,39 @@ coherence_temoin(Ch, X, E) :-
     ;   T == "contrainte", C \== null -> Motif = "une contrainte n'a pas de passage : décalages null"
     ),
     err(Ch, Motif, E).
+% additifs facultatifs de la 1.9 (docs/ETIQUETTE_APPUI.md ; OEDIPAMAAS_SURETE=etiquettes) : de quoi parle l'appui
+c_valeur_de_perimetre(Ch, X, E) :- t_vocabulaire_chaines(["oeuvre", "mention", "indetermine"], Ch, X, E).
+regles_de_perimetre(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-complement", "E-coref", "E-pluriel", "E-reprise", "E-sens",
+                     "E-sujet"]).
+c_perimetre_appui(Ch, X, E) :-
+    (   objet(Ch, X, [etiquette, regles, version], [], E)
+    ;   enfant(Ch, X, etiquette, c_valeur_de_perimetre, E)
+    ;   enfant(Ch, X, regles, c_regles_de_perimetre, E)
+    ;   enfant(Ch, X, version, t_vocabulaire_chaines(["1.3"]), E)
+    ).
+% les deux champs n'existent que sous l'option : versions.reglages.surete la dit
+reglage_etiquettes(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, surete, S), is_list(S), memberchk("etiquettes", S).
+perimetre_sans_option(D, Ch, P, E) :-
+    \+ reglage_etiquettes(D),
+    noeud(P, temoins, Ts), is_list(Ts), nth1(I, Ts, T), noeud(T, perimetre, _),
+    sous(Ch, temoins, C0), sous(C0, I, C1), sous(C1, perimetre, C),
+    err(C, "temoins.perimetre sans etiquettes dans versions.reglages.surete", E).
+% l'étiquette d'un code : sous l'option ; oeuvre ou mention, aucun témoin étiqueté d'une preuve acceptée ne dit autre chose
+coherence_perimetre_du_code(D, Ch, C, E) :-
+    noeud(C, perimetre_appui, P),
+    (   \+ reglage_etiquettes(D) -> Msg = "perimetre_appui sans etiquettes dans versions.reglages.surete"
+    ;   noeud(P, etiquette, V), memberchk(V, ["oeuvre", "mention"]),
+        preuves_du(C, Ps), member(Pr, Ps), noeud(Pr, verificateur, "accepte"),
+        noeud(Pr, temoins, Ts), is_list(Ts), member(T, Ts), noeud(T, perimetre, Vt), Vt \== V
+    ->  Msg = "l'étiquette d'un code oeuvre ou mention est celle de tous ses témoins étiquetés"
+    ),
+    sous(Ch, perimetre_appui, Cp), err(Cp, Msg, E).
+c_regles_de_perimetre(Ch, X, E) :-
+    (   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   \+ is_list(X) -> err(Ch, "liste attendue", E)
+    ;   regles_de_perimetre(Vs), t_liste(t_vocabulaire_chaines(Vs), Ch, X, E)
+    ;   sort(X, Triee), Triee \== X, err(Ch, "liste triée sans doublon attendue", E)
+    ).
 c_portee_du_temoin(Ch, X, E) :-
     (   objet(Ch, X, [negation, modalite, citation, mention], [], E)
     ;   enfant(Ch, X, negation, nul_ou(t_bool), E)
@@ -1138,7 +1334,67 @@ coherence_code(D, Ch, C, E) :-
     ;   depuis_1_2(D), coherence_usage(D, Ch, C, S, E)
     ;   depuis_1_3(D), coherence_necessaire(Ch, C, E)
     ;   depuis_1_7(D), coherence_rang(D, Ch, C, E)
+    ;   depuis_1_10(D), coherence_categorie(D, Ch, C, S, E)
+    ;   depuis_1_10(D), coherence_versions_libelle(Ch, C, E)
     ).
+
+% 1.10 : la catégorie d'un code : {classe, raison, strate} ; une identité d'une preuve : {variables, nature, classes}
+c_categorie(Ch, X, E) :-
+    classes_de_categorie(Cs),
+    (   objet(Ch, X, [classe, raison, strate], [], E)
+    ;   enfant(Ch, X, classe, t_vocabulaire(Cs), E)
+    ;   enfant(Ch, X, raison, t_chaine, E)
+    ;   enfant(Ch, X, strate, nul_ou(t_chaine), E)
+    ).
+c_etat_de_version(Ch, X, E) :-
+    etats_de_version(Vs),
+    (   objet(Ch, X, [langue, etat, raison], [], E)
+    ;   enfant(Ch, X, langue, t_chaine, E)
+    ;   enfant(Ch, X, etat, t_vocabulaire_chaines(Vs), E)
+    ;   enfant(Ch, X, raison, nul_ou(t_chaine), E)
+    ).
+c_identite(Ch, X, E) :-
+    (   objet(Ch, X, [variables, nature, classes], [], E)
+    ;   enfant(Ch, X, variables, c_variables_d_identite, E)
+    ;   enfant(Ch, X, nature, t_vocabulaire_chaines(["simple", "coargumentale"]), E)
+    ;   enfant(Ch, X, classes, t_vocabulaire_chaines(["meme", "differentes"]), E)
+    ).
+c_variables_d_identite(Ch, X, E) :-
+    \+ ( X = [A, B], string(A), string(B), A \== "", B \== "", A \== B ),
+    err(Ch, "deux noms de variables différents attendus", E).
+
+% 1.10 (B) : etabli => certifie ; conditionnel_qualifie => statut conditionnel et strate de versions.politique.strates ; hors_categorie <=>
+% hors_usage ; une strate non nulle n'est portée que par un conditionnel_qualifie
+coherence_categorie(D, Ch, C, S, E) :-
+    noeud(C, categorie, K), is_dict(K), noeud(K, classe, Cl), string(Cl), noeud(C, usage, U), is_dict(U), noeud(U, classe, Cu),
+    noeud(K, strate, St),
+    (   Cl == "etabli", Cu \== "certifie"
+    ->  Motif = "un code de catégorie etabli est certifie", Champ = 'categorie/classe'
+    ;   Cl == "conditionnel_qualifie", S \== conditionnel
+    ->  Motif = "un code conditionnel_qualifie a le statut conditionnel", Champ = 'categorie/classe'
+    ;   Cl == "conditionnel_qualifie", \+ strate_de_la_politique(D, St)
+    ->  Motif = "un code conditionnel_qualifie nomme une strate de versions.politique.strates", Champ = 'categorie/strate'
+    ;   Cl \== "conditionnel_qualifie", St \== null
+    ->  Motif = "seul un code conditionnel_qualifie nomme une strate", Champ = 'categorie/strate'
+    ;   ( Cl == "hors_categorie" -> Cu \== "hors_usage" ; Cu == "hors_usage" )
+    ->  Motif = "un code est hors_categorie si et seulement si son usage est hors_usage", Champ = 'categorie/classe'
+    ),
+    sous(Ch, Champ, P), err(P, Motif, E).
+% 1.10 (VER-26) : versions_libelle est nul si et seulement si la famille du code n'est pas justifiée ; sinon une version par langue, dans
+% l'ordre des langues
+coherence_versions_libelle(Ch, C, E) :-
+    noeud(C, qualification, Q), noeud(Q, famille_justifiee, FJ), noeud(C, versions_libelle, Vs),
+    (   FJ == false, Vs \== null
+    ->  Motif = "null attendu : la famille du code n'est pas justifiée"
+    ;   FJ == true, Vs == null
+    ->  Motif = "l'état des versions est attendu : la famille du code est justifiée"
+    ;   is_list(Vs), findall(L, ( member(V, Vs), noeud(V, langue, L) ), Ls), sort(Ls, Triees), Triees \== Ls
+    ->  Motif = "une version par langue, triées par langue"
+    ),
+    sous(Ch, versions_libelle, P), err(P, Motif, E).
+strate_de_la_politique(D, St) :-
+    string(St), noeud(D, versions, V), noeud(V, politique, P), noeud(P, strates, Ss), is_list(Ss),
+    member(S, Ss), noeud(S, id, St), !.
 
 % 1.7 (les propositions en deux rangs) : un code de rang 2 est exploratoire ou hors_usage (ni certifie, ni appui_lexical_direct) ; sans
 % preuve acceptée, il est hors_usage ; avec des preuves acceptées, elles sont toutes de rang 2 ; un code de rang 1 a au moins une preuve
@@ -1483,8 +1739,11 @@ manifeste(D, E) :-
     % 1.4 (F-37, A1, C3) : le nombre de documents sans description, comptés à part et exclus des agrégats de coûts
     (   depuis_1_4(D) -> append(Obl2, [documents_sans_description], Obl3) ; Obl3 = Obl2 ),
     % 1.5 (D0-b) : les documents du lot par valeur d'ancrage de la lecture
-    (   depuis_1_5(D) -> append(Obl3, [documents_par_ancrage], Obl) ; Obl = Obl3 ),
+    (   depuis_1_5(D) -> append(Obl3, [documents_par_ancrage], Obl4) ; Obl4 = Obl3 ),
+    % 1.10 : les codes écrits du lot par catégorie (les quatre clés toujours présentes)
+    (   depuis_1_10(D) -> append(Obl4, [codes_par_categorie], Obl) ; Obl = Obl4 ),
     objet('', D, Obl, Fac, E).
+manifeste(D, E) :- depuis_1_10(D), enfant('', D, codes_par_categorie, c_codes_par_categorie, E).
 manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_appui_lexical_direct_sans_appui_lexical, entier_positif_ou_nul, E).
 manifeste(D, E) :- depuis_1_2(D), enfant('', D, codes_omis_par_usage, c_omis_du_lot, E).
 manifeste(D, E) :- depuis_1_3(D), enfant('', D, incomplets_diagnostiques, entier_positif_ou_nul, E).
@@ -1521,6 +1780,11 @@ c_documents_par_ancrage(D, Ch, X, E) :-
         err(C, "la baseline n'a pas de lecture : 0 attendu", E)
     ).
 entier_positif_ou_nul(Ch, X, E) :- \+ ( integer(X), X >= 0 ), err(Ch, "entier >= 0 attendu", E).
+c_codes_par_categorie(Ch, X, E) :-
+    classes_de_categorie(Cs),
+    (   objet(Ch, X, Cs, [], E)
+    ;   member(C, Cs), enfant(Ch, X, C, entier_positif_ou_nul, E)
+    ).
 c_comptes(Ch, X, E) :-
     (   \+ is_dict(X) -> err(Ch, "objet attendu", E)
     ;   get_dict(K, X, V), sous(Ch, K, C),

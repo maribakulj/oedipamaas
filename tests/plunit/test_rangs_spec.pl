@@ -695,9 +695,9 @@ code_sans_preuve(N, Rang, C) :-
 
 :- begin_tests(rangs_validateur).
 
-test(la_commande_ecrit_la_1_9) :- version_protocole(V), assertion(V == "1.9").
+test(la_commande_ecrit_la_1_10) :- version_protocole(V), assertion(V == "1.10").
 test(versions_acceptees) :-
-    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 
 % témoin : la forme 1.6 des mêmes codes (sans rang) est toujours acceptée
 test(temoin_1_6_sans_rang,

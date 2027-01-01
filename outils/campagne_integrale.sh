@@ -61,7 +61,7 @@ exige_fichier() { [ -e "$1" ] || MANQUES+=("$1"); }
 for f in "$ICONCLASS_DATA/notations.txt" "$WORDNET_PROLOG/wn_s.pl" "$WORDNET_DICT/data.noun" \
          "$OEDIPAMAAS_BASE/iconclass.qlf" "$OEDIPAMAAS_BASE/wordnet.qlf" "$OEDIPAMAAS_BASE/ressources.qlf" \
          "$OEDIPAMAAS_BASE/requetes_index.pl" \
-         "$DONNEES/ressources/aat/explicit.zip" "$DONNEES/ressources/dbnary/fr_dbnary_ontolex.ttl.bz2" \
+         "$DONNEES/ressources/aat/explicit_getty202612.zip" "$DONNEES/ressources/dbnary/fr_dbnary_ontolex.ttl.bz2" \
          "$DONNEES/ressources/dbnary/fr_dbnary_enhancement.ttl.bz2" "$DONNEES/ressources/dbnary/fr_dbnary_lime.ttl.bz2" \
          "$DONNEES/ressources/omw/omw-1.4/fra/wn-data-fra.tab" "$DONNEES/WordNet-3.0/LICENSE" \
          "$OEDIPAMAAS_MODELES/french-gsd-ud-2.5-191206.udpipe" "$OEDIPAMAAS_MODELES/english-ewt-ud-2.5-191206.udpipe"; do
@@ -76,7 +76,7 @@ elif [ "$(sha256sum "$OEDIPAMAAS_MORPHOSEM_XLS" | cut -d' ' -f1)" != "$SHA_MORPH
 fi
 # AAT et DBnary : l'empreinte doit être déclarée (outils/ci/empreintes_ressources.conf) ET le fichier doit la porter ; sinon échec explicite
 . "$RACINE/outils/ci/empreintes_ressources.conf"
-for couple in "aat/explicit.zip:SHA_AAT_EXPLICIT:$DONNEES/ressources/aat/explicit.zip" \
+for couple in "aat/explicit_getty202612.zip:SHA_AAT_EXPLICIT:$DONNEES/ressources/aat/explicit_getty202612.zip" \
   "dbnary/fr_dbnary_ontolex.ttl.bz2:SHA_DBNARY_FR_ONTOLEX:$DONNEES/ressources/dbnary/fr_dbnary_ontolex.ttl.bz2" \
   "dbnary/fr_dbnary_enhancement.ttl.bz2:SHA_DBNARY_FR_ENHANCEMENT:$DONNEES/ressources/dbnary/fr_dbnary_enhancement.ttl.bz2" \
   "dbnary/fr_dbnary_lime.ttl.bz2:SHA_DBNARY_FR_LIME:$DONNEES/ressources/dbnary/fr_dbnary_lime.ttl.bz2"; do

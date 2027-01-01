@@ -46,6 +46,7 @@
 :- use_module(connaissances_fr, []).       % K (WOLF)
 :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
 :- use_module(discours, [retirer_le_discours/5]).   % l'option de sûreté discours (docs/DISCOURS_SUR_L_OEUVRE.md)
+:- use_module(etiquettes, [etiqueter_les_appuis/6]).   % l'option de sûreté etiquettes (docs/ETIQUETTE_APPUI.md)
 :- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel ; § 7.3 : les mots d'un nom propre
 :- use_module(noms_joints, []).             % § 7.3 : le nom d'un individu d'Iconclass n'est pas un nom commun
 :- use_module(ressources_designation, []).  % les classes fermées de la désignation relationnelle
@@ -65,6 +66,7 @@
 % identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.15 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
 % discours et recit_passe (docs/DISCOURS_SUR_L_OEUVRE.md ; discours.pl) : le chemin du noyau seulement, et l'ancrage acquis par construction ; elle ne fait que retirer.
+% etiquettes (docs/ETIQUETTE_APPUI.md ; etiquettes.pl) : de même ; elle ne change aucune assertion.
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
 % --- Lexique grammatical (FR, EN) -----------------------------------------------------------------------------------
@@ -161,6 +163,9 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %       le statut des entités est calculé et `portee` et `modalite` sont réécrites (une règle retire un appui, elle n'en crée pas). Sans cette option, rien ne
 %       change. figuration_trace(T), avec elle seulement : T, variable, reçoit la trace du diagnostic (des figuration(Assertion, Regle, Avant, Apres), hors des
 %       assertions).
+%   etiquettes(E), titre_declare(Titres) : lues seulement sous l'option de sûreté etiquettes (docs/ETIQUETTE_APPUI.md ; etiquettes.pl). E, variable,
+%       reçoit la liste des etiquette(Assertion, Valeur, Regles), hors des assertions ([] quand l'option n'agit pas) ; Titres : les titres déclarés
+%       (liste de chaînes), jamais analysés, dont S4 compare les mots ([] sans l'option titre_declare/1).
 interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, _).
 
 % MarqueursSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (marqueur rattaché à un nom, parataxe, incise non
@@ -169,6 +174,7 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     must_be(list, Options),
     experience_valide(Options),
     figuration_valide(Options),
+    (   memberchk(etiquettes(Etiquettes), Options) -> must_be(var, Etiquettes) ; true ),
     b_setval(interpretation_langue, Langue),
     b_setval(interpretation_options, Options),
     b_setval(interpretation_texte, Texte),
@@ -191,25 +197,40 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     recit_rapporte(Rs, Ts, Ents, Fs11, Fs12),
     figurer_si_demande(Options, Langue, Ts, Ents, Fs12, Fs13),            % figuré ou mentionné : après les portées et l'ancrage
     retirer_l_oeuvre_sujet(Fs13, Fs14),                                   % III (option oeuvre_sujet) : après l'ancrage
+    etiqueter_si_demande(Options, Restreint, Ts, Ents, Fs14),             % l'option etiquettes : avant le retrait de discours
     retirer_ce_qui_est_dit_de_l_oeuvre(Restreint, Ts, Ents, Fs14, Fs1),   % l'option discours : en dernier, elle ne fait que retirer
     passages(Texte, Ts, Fs1, Ps),
     append([[texte(Texte), doc(Langue, Genre)], Ps, Fs1], Faits0),
     sort(Faits0, Faits1),
     ordonner(Faits1, Faits).
 
-% L'ancrage du texte, et, sous l'option discours quand il est acquis par construction, l'ancrage restreint (docs/DISCOURS_SUR_L_OEUVRE.md, § 2) devant
-% lequel D1 à D3 cèdent : appliqué aux mêmes assertions et aux mêmes portées de récit, il n'est calculé qu'une fois par texte, l'expérience du
-% passé narratif, si elle est aussi demandée, le partageant. Restreint : restreint(Fr), ou inactif quand l'option n'agit pas.
+% L'ancrage du texte, et, sous l'option discours, recit_passe ou etiquettes quand il est acquis par construction, l'ancrage restreint
+% (docs/DISCOURS_SUR_L_OEUVRE.md, § 2) devant lequel D1 à D3 cèdent : appliqué aux mêmes assertions et aux mêmes portées de récit, il n'est
+% calculé qu'une fois par texte, l'expérience du passé narratif, si elle est aussi demandée, le partageant. Restreint : restreint(Fr), ou
+% inactif quand aucune de ces options n'agit.
 ancrer_le_texte(Genre, _, Ts, Ents, Rs, Fs0, Fs, restreint(Fr)) :-
-    once(( option_de_portee(discours) ; option_de_portee(recit_passe) )), \+ ancrage_requis(Genre), !,
+    once(( option_de_portee(discours) ; option_de_portee(recit_passe) ; option_de_portee(etiquettes) )), \+ ancrage_requis(Genre), !,
     ancrer_restreint(Ts, Ents, Rs, Fs0, Fr),
     (   option_de_lecture(experience(passe_narratif)) -> maplist(pn_portee(Ts, Ents, Fs0, Fr), Fs0, Fs) ; Fs = Fs0 ).
 ancrer_le_texte(Genre, FinTitre, Ts, Ents, Rs, Fs0, Fs, inactif) :-
     ancrer(Genre, FinTitre, Ts, Ents, Rs, Fs0, Fs).
 
-retirer_ce_qui_est_dit_de_l_oeuvre(inactif, _, _, Fs, Fs).
+% l'ancrage restreint calculé pour la seule option etiquettes ne retire rien
 retirer_ce_qui_est_dit_de_l_oeuvre(restreint(Fr), Ts, Ents, Fs0, Fs) :-
+    once(( option_de_portee(discours) ; option_de_portee(recit_passe) )), !,
     retirer_le_discours(Ts, Ents, Fr, Fs0, Fs).
+retirer_ce_qui_est_dit_de_l_oeuvre(_, _, _, Fs, Fs).
+
+% les étiquettes d'appui, hors des assertions ; sans effet sans l'option de sûreté ou quand l'ancrage est déjà requis
+etiqueter_si_demande(Options, Restreint, Ts, Ents, Fs) :-
+    (   memberchk(etiquettes(Etiquettes), Options)
+    ->  (   Restreint = restreint(Fr), option_de_portee(etiquettes)
+        ->  ( memberchk(titre_declare(Titres), Options) -> true ; Titres = [] ),
+            etiqueter_les_appuis(Ts, Ents, Fr, Fs, Titres, Etiquettes)
+        ;   Etiquettes = []
+        )
+    ;   true
+    ).
 
 % l'option figuration(_) et sa trace, contrôlées avant tout calcul
 figuration_valide(Options) :-

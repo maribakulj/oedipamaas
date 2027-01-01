@@ -18,6 +18,7 @@
 :- use_module('../../oedipamaas/socle/protocole', []).
 :- use_module('../../oedipamaas/socle/marqueurs_recit', []).
 :- use_module('../../oedipamaas/socle/oedipamaas', []).
+:- use_module(familles_d_essai, []).
 
 q(F, requete(n, F)).
 sig(F, S) :- q(F, Q), signature(scene, Q, S).
@@ -139,7 +140,8 @@ test(membres_hors_de_l_ordre_canonique_refuses) :-
 % v0.3, C6 : la signature garde la partition d'égalité des emplacements de mots (CE1) et les mots de relation (CE2)
 justifiee(Approuvee, Posee) :-
     signature(classe, requete(a, Approuvee), S),
-    avec_politique([famille_justifiee(S, fr)],
+    familles_d_essai:entree_de_signature(S, fr, Entree),          % 1.10 : arité 3 (coreference_comprise) s'il y a des paires libres
+    avec_politique([Entree],
                    codage:famille_de_requete_justifiee(classe/1/[[type]], requete(p, Posee), fr)).
 
 test(ce1_partition_des_mots) :-
