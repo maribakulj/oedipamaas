@@ -1,6 +1,6 @@
 /*  La correction de l'analyse d'un libellé ou d'une définition avant sa lecture (requetes_iconclass.pl) : deux défauts
     connus de l'analyseur syntaxique (Stanza, par la frontière CoNLL-U), corrigés ici, en Prolog, sur l'analyse déjà lue
-    (mot/9, conllu.pl) : l'analyseur ne change pas. Seul l'anglais est corrigé (voir en fin d'en-tête pour le français).
+    (mot/9, conllu.pl) : l'analyseur ne change pas. L'anglais est corrigé par F1 et S2, le français par S3 seul.
 
     corriger_analyse(+Langue, +Phrases0, -Phrases)
 
@@ -59,9 +59,19 @@
     lemme d'origine dans le trait « LemmeOrigine » ; requetes_iconclass.pl en fait une NOTE de compilation
     (lemme_corrige/3) : la correction est déterministe, elle ne rend pas la compilation partielle.
 
-    Le français : l'analyseur étiquette bien les participes présents en -ant (VERB : 3 625 mots des libellés ; les
-    1 789 NOM en -ant sont de vrais noms : enfant, chant, occupant) ; aucun défaut analogue n'est constaté et rien n'y est
-    changé. Les lemmes verbaux de WordNet ne jugent que l'anglais.
+    S3 -- le lemme d'un nom français au singulier coupé d'une lettre (« stratus » -> « stratu », « remords » -> « remord »).
+    Le singulier d'un nom français ne se forme pas en retirant une lettre : un singulier en -s est son propre lemme. La règle
+    s'applique aux mots NOUN (jamais PROPN) d'un libellé français, seulement si TOUTES ces conditions tiennent : le trait
+    Number=Sing ; la forme en minuscules F finit par s, x ou z ; le lemme L (en minuscules) est F privé de sa dernière
+    lettre ; F est un nom de WOLF (ressources:wolf/2, décalage de catégorie des noms : 1xxxxxxxx) ; L ne l'est pas. Le
+    lemme devient F, le lemme d'origine L va dans le trait « LemmeOrigine » (la note lemme_corrige/3 de S2 ; le statut ne
+    change pas). Les pluriels (« armoiries », « vêpres ») ne sont pas traités : « troupes » est dans WOLF sans « troupe »,
+    la règle y perdrait des rapprochements. Sans WOLF chargé : aucune correction, aucune erreur (comme les règles
+    anglaises sans WordNet).
+
+    Le français, participes : l'analyseur étiquette bien les participes présents en -ant (VERB : 3 625 mots des libellés ;
+    les 1 789 NOM en -ant sont de vrais noms : enfant, chant, occupant) ; aucun défaut analogue n'est constaté et rien n'y
+    est changé. Les lemmes verbaux de WordNet ne jugent que l'anglais.
 
     reecritures(+Phrases, ?Debuts, -Raisons) : les traces d'une analyse corrigée (gerondif_reecrit(Forme, Lemme),
     lemme_corrige(Forme, Avant, Apres), gerondif_non_reecrit(patient_possible | perte(Liste))) ; Debuts : all, ou la liste des débuts de mots (positions en caractères) à retenir.
@@ -83,7 +93,10 @@ note(limite_necessaire(_)).
 note(recuperee(_)).
 
 corriger_analyse(en, Ph0, Ph) :- !, maplist(phrase_corrigee, Ph0, Ph).
+corriger_analyse(fr, Ph0, Ph) :- !, maplist(phrase_francaise, Ph0, Ph).
 corriger_analyse(_, Ph, Ph).
+
+phrase_francaise(phrase(Ms0), phrase(Ms)) :- maplist(lemme_du_nom_fr, Ms0, Ms).
 
 phrase_corrigee(phrase(Ms0), phrase(Ms)) :-
     gerondifs(Ms0, Ms1),
@@ -262,6 +275,19 @@ lemmes_verbaux(Forme, Vs) :-
     ).
 regle_v(s, '').   regle_v(ies, y).  regle_v(es, e).   regle_v(es, '').
 regle_v(ed, e).   regle_v(ed, '').  regle_v(ing, e).  regle_v(ing, '').
+
+% --- S3 : le lemme d'un nom français au singulier --------------------------------------------------------------------
+
+lemme_du_nom_fr(mot(I, F, L, 'NOUN', Tr, H, R, D, Fi), mot(I, F, Fm, 'NOUN', ['LemmeOrigine'=Lm|Tr], H, R, D, Fi)) :-
+    memberchk('Number'='Sing', Tr),
+    downcase_atom(F, Fm), downcase_atom(L, Lm),
+    atom_concat(Lm, Derniere, Fm), memberchk(Derniere, [s, x, z]),
+    nom_wolf(Fm), \+ nom_wolf(Lm), !.
+lemme_du_nom_fr(M, M).
+
+% un nom de WOLF (le synset d'un nom commence par 1) ; échoue si WOLF n'est pas chargé
+nom_wolf(W) :-
+    current_predicate(ressources:wolf/2), ressources:wolf(S, W), S // 100000000 =:= 1, !.
 
 % --- C1 : l'abstention d'une définition dont la réécriture perd une condition -----------------------------------------------
 
