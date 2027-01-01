@@ -41,11 +41,18 @@
     La normalisation n'est pas une équivalence (elle n'est pas monotone : le participant unique) : un graphe canonique
     qu'elle change rend le résultat indéterminé. Un budget épuisé, une requête mal formée, un fragment non pris en
     charge (deux prédicats pour un événement) : indéterminé, jamais une inclusion ni une non-inclusion.
+
+    La désignation relationnelle (relationnelle/4 ; docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, D-R2) : une preuve qui passe
+    par la branche porte toujours son hypothèse, aucun graphe n'établit donc une requête par elle. Une sélection de Q1 qui
+    contient une branche n'est pas un cas : elle n'oblige rien. Le verdict porte sur l'établissement seul ; il ne compare pas
+    les branches (deux requêtes qui ne diffèrent que par elles sont équivalentes). Une requête Q1 sans aucun cas (la branche
+    seule) est indéterminée, jamais incluse par le vide.
 */
 :- module(inclusion, [ inclusion/6, comparer/6, cas_de/2, canonique/3, k_etendu/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
+:- use_module(library(aggregate)).
 :- use_module(requetes).
 :- use_module(satisfaction).
 :- use_module(protocole, [langues/1]).
@@ -74,11 +81,13 @@ inclusion(K, N, Q1, Q2, Opts, R) :-
     satisfaction:ouvrir_session(K),
     k_etendu(K, Ke),
     findall(As, cas_de(F1, As), Cas),
-    catch(premier_contre_exemple(Ke, K, L, N, Cas, Q1, Q2, R), E,
-          (   E = fragment(X) -> R = indetermine(X)
-          ;   ressource(E) -> throw(E)                  % un budget ou une limite de temps : jamais un verdict
-          ;   R = indetermine(erreur(E))
-          )).
+    (   Cas == [] -> R = indetermine(aucun_cas_certifiable)
+    ;   catch(premier_contre_exemple(Ke, K, L, N, Cas, Q1, Q2, R), E,
+              (   E = fragment(X) -> R = indetermine(X)
+              ;   ressource(E) -> throw(E)              % un budget ou une limite de temps : jamais un verdict
+              ;   R = indetermine(erreur(E))
+              ))
+    ).
 
 ressource(time_limit_exceeded).
 ressource(time_limit_exceeded(_)).
@@ -169,6 +178,7 @@ contre_exemple_par_negation(Ke, K, L, G, Q1, Q2, Ps, As, non(negation(As, T2))) 
 cas_de(et(Fs), As) :- !, cas_liste(Fs, As).
 cas_de(ou(Fs), As) :- !, member(F, Fs), cas_de(F, As).
 cas_de(nom(X, Ks), [nom(X, [K])]) :- !, member(K, Ks).
+cas_de(relationnelle(_, _, _, _), _) :- !, fail.           % jamais établie (en-tête)
 cas_de(A, [A]).
 cas_liste([], []).
 cas_liste([F|Fs], As) :- cas_de(F, A1), cas_liste(Fs, A2), append(A1, A2, As).

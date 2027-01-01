@@ -63,6 +63,7 @@
 :- encoding(utf8).
 :- use_module(library(main)).
 :- use_module(library(json)).
+:- use_module(json_fixe).     % toute écriture JSON comparée : la mise en forme ne dépend pas de la version de SWI-Prolog
 :- use_module(library(optparse)).
 :- use_module(library(crypto)).
 :- use_module(library(memfile)).
@@ -119,14 +120,26 @@ charger_ressources(Base) :-
     ),
     charger_noms_joints(Base).
 
-% le lexique des noms joints par une particule (R-J, interpretation.pl) : chargé s'il est dans la base. Absent, rien n'est
-% mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
-% commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
-% présent (un test qui le fournit) est gardé.
+% le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
+% dans la base ; un lexique de la base sans les noms relationnels ou sans leurs nombres (§ 7.5), produit par un code
+% antérieur, est refusé. Absent, rien n'est mis à sa place : le lecteur lève son erreur au premier texte qui le demande
+% (interpretation:nom_joint_atteste/1) ; la commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md,
+% § 7). Un module noms_joints_index déjà présent (un test qui le fournit) est gardé.
 charger_noms_joints(Base) :-
     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
-        (   exists_file(F) -> load_files(F, [redefine_module(true)]) ; true )
+        (   exists_file(F)
+        ->  load_files(F, [redefine_module(true)]),
+            (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
+            ;   throw(error(existence_error(noms_relationnels, F),
+                            context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+            ),
+            (   predicate_property(noms_joints_index:nombre_relationnel(_, _), defined) -> true
+            ;   throw(error(existence_error(nombres_des_noms_relationnels, F),
+                            context(charger_noms_joints/1, 'lexique sans les nombres des noms relationnels (R-P, § 7.5), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+            )
+        ;   true
+        )
     ).
 
 % la commande : le lexique est demandé au chargement, avant tout document
@@ -526,12 +539,12 @@ lancer(lot(E, S), _, Ctx, Code) :-
     manifeste_du_lot(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),
     file_name_extension(Racine, _, S), atom_concat(Racine, '.manifeste.json', FM),
     verifier_manifeste(M, Compte.politiques),
-    setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_write_dict(Mo, M, [width(80)]), close(Mo)),
+    setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_fixe_ecrire(Mo, M, [width(80)]), close(Mo)),
     N = Compte.documents, Ne = Compte.erreurs,
     % A1, C3 : la durée par document ne compte pas les documents sans description (rien n'y a été analysé)
     NAnalyses is N - Compte.sans_description,
     (   NAnalyses =:= 0 -> Ms = 0 ; Ms is round(1000 * Duree / NAnalyses) ),
-    json_write_dict(current_output, _{documents: N, erreurs: Ne, incomplets: M.incomplets, ms_par_document: Ms,
+    json_fixe_ecrire(current_output, _{documents: N, erreurs: Ne, incomplets: M.incomplets, ms_par_document: Ms,
                                        chargement_ms: M.couts_ms.chargement}, [width(0)]), nl,
     Code = Compte.code.
 
@@ -728,14 +741,16 @@ charger_chemin(Ctx, Langues) :-
 
 mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
 
-% la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), le lexique du français, l'index des
-% requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par phase). Ni la
-% morphologie, ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas chargé.
+% la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), la morphologie (le lecteur juge les noms
+% communs : la fin du nom d'un possesseur, docs/CAMPAGNE_B_RP.md, § 7.3 ; charger_ressources ne la charge pas), le lexique du
+% français, l'index des requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par
+% phase). Ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas préparé.
 charger_noyau(Base) :- charger_noyau(Base, [], aucun).
 charger_noyau(Base, Langues) :- charger_noyau(Base, Langues, aucun).
 charger_noyau(Base, Langues, KInfo) :-
     controler_index_requetes(Base),
     charger_ressources(Base),
+    charger_morphologie_du_noyau,
     (   current_predicate(requetes_index:requete_compilee/8) -> true
     ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)]),
         charger_requetes(Base, _)
@@ -746,6 +761,13 @@ charger_noyau(Base, Langues, KInfo) :-
     codage:indexer,
     installer_mesures,
     echauffer_noyau(Langues, KInfo).
+
+% la morphologie du chemin du noyau et de l'accès public au lecteur, indexée une fois (un index vide ne compte pas :
+% sujets:morphologie_exigee/0)
+charger_morphologie_du_noyau :-
+    (   predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0 -> true
+    ;   charger_morphologie
+    ).
 
 % Le registre des défauts de la base (versions_libelle.pl, amendement A7) : chargé dès que la politique des familles n'est pas vide (un code
 % peut alors devenir établi : un défaut établi contredit la version), par le chargeur de fidelite.pl et sa règle pour une base sans registre.
@@ -1193,8 +1215,9 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              connaissances_commun, connaissances_en, connaissances_fr, figuration, discours, etiquettes, signature_famille,
-                              versions_libelle, renforcement, alias_refutes]), Dx = Dir
+                              ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration, discours, etiquettes,
+                              signature_famille, versions_libelle, renforcement, alias_refutes,
+                              noms_relationnels, noms_joints, sujets]), Dx = Dir   % les trois derniers : lus par le lecteur (R-P)
                  ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, etiquette_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
@@ -1489,8 +1512,9 @@ options_de_lecture(Ctx, Doc, G, Os) :-
     get_dict(genre, Doc, G0), genre_de_lecture(Ctx, G0, G),
     mode_strict(Ctx, Doc, Strict),
     interpretation:ancrage_du_genre(G, Strict, A),
-    (   getenv('OEDIPAMAAS_ANCRAGE', v2) -> Os0 = [ancrage(A), recit_rapporte(true), variante_ancrage(v2)]
-    ;   Os0 = [ancrage(A), recit_rapporte(true)]
+    (   getenv('OEDIPAMAAS_ANCRAGE', v2)
+    ->  Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true), variante_ancrage(v2)]
+    ;   Os0 = [ancrage(A), recit_rapporte(true), noms_relationnels(true), designation_relationnelle(true)]
     ),
     (   experience_demandee(Ctx, Xp) -> append(Os0, [experience(Xp)], Os1) ; Os1 = Os0 ),
     (   figuration_demandee(Ctx, Fg) -> append(Os1, [figuration(Fg)], Os) ; Os = Os1 ).
@@ -1540,16 +1564,23 @@ trace_en_json(figuration(A, R, Av, Ap), _{assertion: AS, regle: RS, avant: AvS, 
 
 marqueurs_sans_portee_du_document(Ctx, Doc, A, N) :-
     (   nb_current(marqueurs_sans_portee, document(Id, N0)), Id == Doc.id -> N = N0
-    ;   A = analyse(Phrases, _), lire_la_figure(Ctx, Doc, Phrases, _, N) -> true
+    ;   A = analyse(Phrases, _), compter_les_marqueurs(Ctx, Doc, Phrases, N) -> true
     ;   throw(error(lecture_sans_compte_de_marqueurs(Doc.id), _))
     ).
+% le compte seul, sous les options de lire_la_figure/5 moins les traits de la désignation relationnelle : ce sont des faits en plus, sans
+% effet sur les marqueurs, et ils demandent WordNet et WOLF
+compter_les_marqueurs(Ctx, Doc, Phrases, N) :-
+    texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
+    options_de_lecture(Ctx, Doc, G, Os0),
+    exclude(==(designation_relationnelle(true)), Os0, Os),
+    interpretation:interpreter(Texte, L, G, 0, Phrases, _, Os, N).
 
 %   assertions_de_figure(+Base, +Document, -Assertions) : les assertions (liste de termes validée par assertions:valider/2) que le chemin du noyau
 %     passe au codage pour ce document : l'analyse du texte de figure (UDPipe, OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES), puis le lecteur, avec
 %     l'ancrage du genre et du mode, et les portées du récit rapporté. Document : un dict comme une ligne du lot (id, texte ou description, langue,
 %     genre, options dont `strict`) ; il passe par lire_entree/3 (genre par défaut : inconnu ; non strict sans options.strict : --strict n'existe pas
-%     ici). Base : le dossier de la base ; le lecteur n'en lit rien, sauf avec OEDIPAMAAS_SURETE (options de sûreté, qui interrogent K) : les
-%     ressources sont alors chargées. ÉCHOUE pour un document sans texte de figure (titre seul, ou texte de genre titre : F-37, aucun code) ;
+%     ici). Base : le dossier de la base, d'où sont chargées les ressources du lecteur (charger_ressources_du_lecteur/1, qui charge aussi la
+%     morphologie). ÉCHOUE pour un document sans texte de figure (titre seul, ou texte de genre titre : F-37, aucun code) ;
 %     LÈVE error(entree_invalide(Code, Champ, Message), _) pour une entrée que la commande refuserait, et error(assertions_invalides(Erreurs), _) si le
 %     lecteur rend des assertions invalides (la commande en fait l'erreur `assertions_invalides`).
 assertions_de_figure(Base, Doc0, Fs) :-
@@ -1561,21 +1592,26 @@ assertions_de_figure(Base, Doc0, Fs) :-
     ),
     texte_de_figure(Doc, _),
     atom_string(BaseA, Base),
-    (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
-    % oeuvre_sujet et discours interrogent WOLF pour le français (docs/PORTEE_NEGATION_MODALITE.md, III ; docs/DISCOURS_SUR_L_OEUVRE.md) :
-    % charger_ressources ne le charge pas. Un wolf/2 déclaré sans aucune clause n'est pas un WOLF chargé
-    (   ( interpretation:option_surete(oeuvre_sujet) ; interpretation:option_surete(discours) ; interpretation:option_surete(recit_passe)
-        ; interpretation:option_surete(etiquettes) ),
-        \+ ( predicate_property(ressources:wolf(_, _), number_of_clauses(N)), N > 0 )
-    ->  directory_file_path(BaseA, 'ressources.qlf', Wolf), load_files(Wolf, [redefine_module(true)])
-    ;   true
-    ),
+    % le lexique (R-J), WordNet et WOLF : les titres de personne (D-R7) et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md, III),
+    % discours et recit_passe (docs/DISCOURS_SUR_L_OEUVRE.md) ; la morphologie : la fin d'un nom et le nombre d'une tête
+    % (docs/CAMPAGNE_B_RP.md, §§ 7.3 et 7.5)
+    charger_ressources_du_lecteur(BaseA),
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
     udpipe:analyser_lot([Texte], Langue, [Phrases]),
     (   lire_la_figure(Ctx, Doc, Phrases, Fs) -> true ; throw(error(lecteur_en_echec, _)) ),
     assertions:valider(Fs, Err),
     (   Err == [] -> true ; throw(error(assertions_invalides(Err), _)) ).
+
+% ce que le lecteur consulte sous les options de la commande : le lexique des noms joints, WordNet et WOLF pour les titres de
+% personne de la désignation relationnelle, et la morphologie (indexée après WordNet) pour les noms communs et le nombre
+% (docs/CAMPAGNE_B_RP.md, §§ 7.3 et 7.5). Une ressource absente de la base est une erreur (aucun repli).
+charger_ressources_du_lecteur(Base) :-
+    charger_ressources(Base),
+    charger_morphologie_du_noyau,
+    (   predicate_property(ressources:wolf(_, _), number_of_clauses(N)), N > 0 -> true     % un wolf/2 déclaré sans clause n'est pas un WOLF chargé
+    ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)])
+    ).
 
 % les valeurs textuelles d'une entrée données en atomes (langue, genre, id, textes) sont des chaînes, comme dans le JSON d'un lot ; les autres valeurs ne changent pas
 valeur_d_entree(K-V0, K-V) :-
@@ -1753,7 +1789,7 @@ atom_json_dict_ecrit(D, D1) :-
           setup_call_cleanup(open_memory_file(MF, read, I, [encoding(utf8)]), json_read_dict(I, D1, []), close(I)) ),
         free_memory_file(MF)).
 
-ecrire_ligne(Out, L) :- json_write_dict(Out, L, [width(0)]), nl(Out).
+ecrire_ligne(Out, L) :- json_fixe_ecrire(Out, L, [width(0)]), nl(Out).
 
 % --- Le manifeste du lot -----------------------------------------------------------------------------------------------
 

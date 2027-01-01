@@ -47,7 +47,7 @@ langue_de(_, toutes).
 faits_de_k(Nom, Fs) :- cas_0_4:k04(Nom, Fs), !.
 faits_de_k(Nom, Fs) :-
     cas_0_4:k04_variante(Nom, Base, Retirer, Ajouter),
-    faits_de_k(Base, Fs0), exclude([X]>>memberchk(X, Retirer), Fs0, Fs1), append(Fs1, Ajouter, Fs).
+    faits_de_k(Base, Fs0), exclude({Retirer}/[X]>>memberchk(X, Retirer), Fs0, Fs1), append(Fs1, Ajouter, Fs).
 
 cas2(Id, K, G, Q, LT, LQ, Attendu) :-
     cas_0_4:cas04(Id, 2, _, Kn, Mode, LT, LQ, Fs, Q, Attendu, _),

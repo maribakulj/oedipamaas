@@ -97,7 +97,7 @@ importer_aat(Cfg, Interm, Termes) :-
     % --- 3. les sujets : type et identifiant ------------------------------------------------------------------------
     (   Ext == tout -> true ; lire_flux(zip(Zip, MS), [], sujets(MS)) ),
     % --- 4. les libellés : tri et fusion -------------------------------------------------------------------------------
-    maplist([N, P]>>directory_file_path(Interm, N, P), ['aat_lien.brut', 'aat_lit.brut', 'aat_lien.trie', 'aat_lit.trie'],
+    maplist({Interm}/[N, P]>>directory_file_path(Interm, N, P), ['aat_lien.brut', 'aat_lit.brut', 'aat_lien.trie', 'aat_lit.trie'],
             [ILien, ILit, TLien, TLit]),
     open(ILien, write, SLien, [encoding(utf8)]), open(ILit, write, SLit, [encoding(utf8)]),
     nb_setval(aat_lien, SLien), nb_setval(aat_lit, SLit),

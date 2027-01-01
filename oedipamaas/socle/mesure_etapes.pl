@@ -47,7 +47,7 @@
                          ]).
 :- encoding(utf8).
 :- use_module(library(prolog_wrap)).
-:- use_module(library(json)).
+:- use_module(json_fixe).
 :- use_module(library(readutil)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -362,7 +362,7 @@ arr(X, Y) :- Y is round(X * 1000000) / 1000000.
 
 % --- Les sorties et les lectures du système -------------------------------------------------------------------------------------
 
-emettre(Flux, Dict) :- json_write_dict(Flux, Dict, [width(0)]), nl(Flux), flush_output(Flux).
+emettre(Flux, Dict) :- json_fixe_ecrire(Flux, Dict, [width(0)]), nl(Flux), flush_output(Flux).
 emettre_si_flux(Dict) :- nb_getval(me_flux, F), ( F == aucun -> true ; emettre(F, Dict) ).
 
 % memoire(-RssKo, -PicKo) : /proc/self/status (VmRSS, VmHWM) ; une plate-forme sans /proc est une erreur : aucune mesure inventée

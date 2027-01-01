@@ -31,6 +31,7 @@
 :- use_module('../../oedipamaas/socle/codage', []).
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module('../../oedipamaas/socle/lot_parallele', []).
+:- use_module('../../oedipamaas/socle/json_fixe').     % les octets attendus : l'écrivain de la commande
 :- use_module(library(plunit)).
 :- use_module(library(json)).
 :- use_module(library(zlib)).
@@ -286,7 +287,7 @@ relire_puis_ecrire(Vs, N, Ramasser, F, R) :-
     catch(( ecrire_nu(F, L), R = ecrite ), error(resource_error(X), _), R = epuise(X)).
 
 ecrire_nu(F, L) :-
-    setup_call_cleanup(open(F, write, O, [encoding(utf8)]), ( json_write_dict(O, L, [width(0)]), nl(O) ), close(O)).
+    setup_call_cleanup(open(F, write, O, [encoding(utf8)]), ( json_fixe_ecrire(O, L, [width(0)]), nl(O) ), close(O)).
 
 % les octets attendus : la ligne donnée, inchangée, écrite par le test dans le fil principal (pile non limitée à 128 Mio)
 meme_octets_que_la_ligne(Vs, N, F) :-
@@ -446,8 +447,8 @@ test(c7_limites_de_la_periode, forall(member(O, [16777215, 16777216, 16777217]))
 
 % C7, négatif : un octet de plus après la période change le condensat (jamais celui d'un préfixe)
 test(c7_un_octet_de_plus_change_le_condensat) :-
-    sur_un_fichier(16777216, [F1, _]>>dans_un_fil(hacher_sous_charge(F1, 50, 0), R1)),
-    sur_un_fichier(16777217, [F2, _]>>dans_un_fil(hacher_sous_charge(F2, 50, 0), R2)),
+    sur_un_fichier(16777216, {R1}/[F1, _]>>dans_un_fil(hacher_sous_charge(F1, 50, 0), R1)),
+    sur_un_fichier(16777217, {R2}/[F2, _]>>dans_un_fil(hacher_sous_charge(F2, 50, 0), R2)),
     assertion(R1 = condensat(_)), assertion(R2 = condensat(_)), assertion(R1 \== R2).
 
 % C2, C7, propriété : tailles, déchets et vivant tirés (graine)

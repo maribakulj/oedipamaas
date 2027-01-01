@@ -130,7 +130,7 @@ cx_manifeste(Sortie, M) :-
 
 cx_du_triplet(Lignes, L, C, W, Rs) :-
     atom_string(L, LS), atom_string(C, CS), atom_string(W, WS),
-    include([[L1, C1, W1|_]]>>( L1 == LS, C1 == CS, W1 == WS ), Lignes, Rs).
+    include({LS, CS, WS}/[[L1, C1, W1|_]]>>( L1 == LS, C1 == CS, W1 == WS ), Lignes, Rs).
 cx_col(N, Ligne, V) :- nth1(N, Ligne, V).       % 4 noeud, 5 nature, 6 identifiant, 7 fondement, 8 ressources, 9 appuis
 
 % sens/4 en-processus sur le K chargé, sous la forme de la colonne noeud (write_canonical)

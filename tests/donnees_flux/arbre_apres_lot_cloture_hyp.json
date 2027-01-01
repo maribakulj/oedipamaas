@@ -1,0 +1,36 @@
+{
+ "nom": "lot_cloture_hyp",
+ "arbre": "e2f6465b65fdae6ab451aa6bbba059c403953452",
+ "rejeu": "git read-tree ARBRE, puis, dans l'ordre, git apply --cached DIFF et git write-tree (arbre_resultant de chaque étape) ; harnais posé ensuite",
+ "etapes": [
+  {
+   "nom": "cloture_hyperonymique",
+   "diff": "provenance_lot_cloture_hyp/lot.diff",
+   "sha256": "61c4954aaf88b56b433039206a8778bcc0f53b90ea28d7907df4c06394634bdf",
+   "origine": "git diff -- tests/donnees_ci de la PR 132 depuis 8ab3ed46 : wn_s.pl (470 mots de tête des chaînes), wn_hyp.pl (1 049 lignes), MANIFESTE.json, wordnet/LICENCES.md",
+   "arbre_resultant": "88c032733c19e804783d5944b4239c00d1297372"
+  }
+ ],
+ "avant": {
+  "arbre_resultant": "e2f6465b65fdae6ab451aa6bbba059c403953452",
+  "note": "l'arbre de la treizième étape : il reproduit les références de la treizième étape octet pour octet"
+ },
+ "harnais": [
+  {
+   "fichier": "tests/test_chaine_ci_flux.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "5db43a235309dd9f3ed2c5ba00774a5dc341ddfdeee9ac25959d4e4c62d59b84"
+  },
+  {
+   "fichier": "tests/donnees_flux/produire_attendu.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "ea8bb89141c33119af8246f87b3f48bd1beda2b2d29bc6969a60ac9659247e66"
+  },
+  {
+   "fichier": "tests/donnees_flux/entree_avec_fautes.jsonl",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
+  }
+ ],
+ "arbre_resultant": "88c032733c19e804783d5944b4239c00d1297372"
+}
