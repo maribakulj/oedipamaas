@@ -43,10 +43,10 @@ Instrumentation facultative du moteur, demandée par le § 4.8 du protocole du b
 | analyseur (à part) | `udpipe:analyser_lot/4` | l'analyseur externe, une fois par langue pour tout le lot ; le CPU de ses processus enfants (`/proc/self/stat`, cutime + cstime, au 1/100 s) |
 | lecteur | `oedipamaas:lire_la_figure/5` | l'interprétation de l'analyse en assertions (`interpretation:interpreter/8` : représentation, ancrage, récit rapporté) |
 | noyau | `codage:coder/5`, `oedipamaas:preuves_avant_interruption/5` | l'indexation, la recherche des preuves, les statuts, la vérification des preuves |
-| ↳ indexation (sous-étape) | `normalisation:enrichir/3`, `codage:candidates/5` | la normalisation du graphe et le choix des requêtes à essayer |
+| ↳ indexation (sous-étape) | `normalisation:enrichir/3`, `codage:candidates/5` | la normalisation du graphe et le choix des requêtes à essayer ; un appel d'`enrichir/3` fait hors de `coder/5` (recalcul du graphe par `oedipamaas:source_des_temoins`) est compté au noyau, sans appel de plus |
 | ↳ raisonnement (sous-étape) | `satisfaction:satisfaire_lot/5` | la recherche des preuves (suffisantes, puis nécessaires) |
 | ↳ verification (sous-étape) | `verificateur:verifier/6` | le vérificateur, une fois par preuve |
-| sélection | `sortie_noyau:codes_vers_json/5`, `oedipamaas:usages_du_document/4`, `oedipamaas:valider_ligne/4`, `oedipamaas:ecrire_ligne/2` | la traduction des codes en sortie, les usages retenus (vues), le contrôle de la ligne par le protocole, l'écriture |
+| sélection | `sortie_noyau:codes_vers_json/7` (l'arité que la commande appelle), `oedipamaas:usages_du_document/4`, `oedipamaas:valider_ligne/4`, `oedipamaas:ecrire_ligne/2` | la traduction des codes en sortie, les usages retenus (vues), le contrôle de la ligne par le protocole, l'écriture |
 | ↳ ecriture (sous-étape) | `oedipamaas:ecrire_ligne/2` | la sérialisation et l'écriture de la ligne |
 | chargement | `oedipamaas:charger_chemin/2`, `oedipamaas:choisir_k/2` | la base, l'index des requêtes, K, l'échauffement du noyau (qui appelle l'analyseur : enregistrement `analyseur` de phase `chargement`) |
 | document (total) | `oedipamaas:une_ligne/5` (+ l'écriture) | le total d'un document ; `hors_etapes` = total moins lecteur, noyau, sélection |
