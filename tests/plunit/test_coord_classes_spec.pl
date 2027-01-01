@@ -495,10 +495,15 @@ exige('25G4', en, [type(v(z), plant), type(v(z), herb)]).
 exige('25G4', fr, [type(v(z), plante), type(v(z), herbe)]).
 exige('11T', en, [type(v(z), hell), type(v(z), purgatory)]).
 exige('11T', fr, [type(v(z), enfer), nom(v(z), ['PURGATOIRE'])]).
-% SPEC_GENRE G1 : « hand », « cross », « chalice », « dove » ne sont pas des mots de genre ; chaque terme de la liste reprend
-% « representation » (la tête avant les deux-points), seul mot de genre que la suffisante peut exiger.
-exige('11B22', en, [genre(representation)]).
-exige('11B23', en, [genre(representation)]).
+% SPEC_GENRE v0.2, G5 : « hand », « cross », « chalice », « dove » ne sont pas des mots de genre ; une alternative d'un terme exigé n'est
+% dicible que si tous ses mots sont de genre : aucun terme n'est dicible, la ligne n'a pas de requête (G2). g2 : rien à exiger
+exige('11B22', en, g2).
+exige('11B23', en, g2).
+
+genre_sans_requete_v02(N) :- memberchk(N, ['11B22', '11B23']).
+juger_g2_v02(N, L) :-
+    suffisante(N, L, S, Ne, St, Rs),
+    assertion(S-Ne-St-Rs == aucune-aucune-non_prise_en_charge-[genre_sans_mot_de_genre]).
 
 % paire(Notation, Langue, X, Y) : deux mots simples, sans lien ni propriété ; lignes compilee avant le changement
 paire('43C743', en, child, art).
@@ -514,12 +519,18 @@ paire('25G4', fr, plante, herbe).
 
 :- begin_tests(coord_requete, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(la_suffisante_exige_chaque_terme, [forall(exige(N, L, Atomes))]) :-
+% SPEC_GENRE v0.2 G5 (11B22, 11B23) : aucun terme n'est dicible, G2
+test(la_suffisante_exige_chaque_terme, [forall(exige(N, L, g2))]) :-
+    juger_g2_v02(N, L).
+test(la_suffisante_exige_chaque_terme, [forall(( exige(N, L, Atomes), Atomes \== g2 ))]) :-
     suffisante(N, L, S, _, _, _),
     assertion(S = requete(_, _)),
     forall(member(A, Atomes), ( implique(L, S, A) -> true ; format(user_error, "~w ~w : ~q n'implique pas ~q~n", [N, L, S, A]), fail )).
 % R5 : une ligne compilee le reste et porte la note ; une ligne partielle le reste
-test(statut_et_note, [forall(exige(N, L, _))]) :-
+% SPEC_GENRE v0.2 G2 (11B22, 11B23) : non_prise_en_charge, la raison du genre seule, sans note
+test(statut_et_note, [forall(exige(N, L, g2))]) :-
+    juger_g2_v02(N, L).
+test(statut_et_note, [forall(( exige(N, L, A), A \== g2 ))]) :-
     avant(N, L, _, _, St0, _), suffisante(N, L, _, _, St, Rs),
     format(user_error, "coord_requete : ~w ~w : statut ~w -> ~w, raisons ~q~n", [N, L, St0, St, Rs]),
     (   St0 == compilee -> assertion(St == compilee), assertion(porte_la_note(Rs))
@@ -546,7 +557,10 @@ test(la_necessaire_est_satisfaite_par_un_seul_terme, [forall(paire(N, L, X, Y))]
     assertion(etablie(L, Ne, [X])), assertion(etablie(L, Ne, [Y])).
 test(la_necessaire_n_est_pas_satisfaite_sans_terme, [forall(paire(N, L, _, _))]) :-
     suffisante(N, L, _, Ne, _, _), assertion(\+ etablie(L, Ne, [pierre_de_touche])).
-test(la_necessaire_equivaut_a_l_ancienne, [forall(exige(N, L, _))]) :-
+% SPEC_GENRE v0.2 G2 et G3 (11B22, 11B23) : la nécessaire est aucune par G2
+test(la_necessaire_equivaut_a_l_ancienne, [forall(exige(N, L, g2))]) :-
+    juger_g2_v02(N, L).
+test(la_necessaire_equivaut_a_l_ancienne, [forall(( exige(N, L, A), A \== g2 ))]) :-
     avant(N, L, _, Ne0, _, _), suffisante(N, L, _, Ne, _, _),
     (   Ne0 = requete(_, _) -> assertion(Ne = requete(_, _)), assertion(equivalentes(L, Ne, Ne0))
     ;   assertion(Ne == aucune) ).
@@ -560,7 +574,7 @@ test(une_disjonction_reste_etablie_par_un_seul_terme) :-
 :- end_tests(coord_requete).
 
 % ================================================================================================================================
-% SPEC_GENRE (v0.1) G1 à G3 : dans la suffisante d'un genre, seuls les mots de genre restent (genre/1 ou genre_mode/1, ou composé dont
+% SPEC_GENRE (v0.1 et v0.2) G1 à G3 : dans la suffisante d'un genre, seuls les mots de genre restent (genre/1 ou genre_mode/1, ou composé dont
 % la tête, dernier mot en anglais et premier en français, est dans genre/1) ; la nécessaire est inchangée, ou aucune par G2. Les tests qui
 % comparaient la ligne d'un genre à « l'avant » comparent à l'avant ainsi restreint. Listes recopiées de la spécification (genre/1, genre_mode/1).
 % ================================================================================================================================
@@ -569,8 +583,12 @@ genre_1_spec([landscape, seascape, portrait, view, veduta, cityscape, townscape,
               paysage, marine, vue, 'représentation', 'nature morte', portraiture]).
 mot_de_genre_spec(_, W) :- genre_1_spec(G), memberchk(W, G), !.
 mot_de_genre_spec(_, W) :- memberchk(W, [portray, depict, represent, portraiturer, 'représenter', figurer]), !.
-mot_de_genre_spec(L, W) :-
-    atomic_list_concat(Ms, ' ', W), Ms = [_, _|_], ( L == en -> last(Ms, T) ; Ms = [T|_] ), genre_1_spec(G), memberchk(T, G).
+% v0.2 : en anglais le composé se coupe aussi au trait d'union ; en français un mot à trait d'union n'est pas coupé
+mot_de_genre_spec(fr, W) :- atomic_list_concat([T, _|_], ' ', W), genre_1_spec(G), memberchk(T, G).
+mot_de_genre_spec(en, W) :-
+    atomic_list_concat(Ms, ' ', W), last(Ms, D), atomic_list_concat(Ps, '-', D), last(Ps, F),
+    genre_1_spec(G),
+    (   Ms = [_, _|_], memberchk(D, G) -> true ; ( Ms = [_, _|_] -> true ; Ps = [_, _|_] ), memberchk(F, G) ).
 
 % sous_g1(+L, +Suffisante0, -Suffisante) : une disjonction de genres est restreinte (aucune si rien ne reste) ; le reste est inchangé
 sous_g1(L, requete(N, F0), S) :-
@@ -583,7 +601,7 @@ sous_g1(_, S, S).
 attendue_sous_g1(L, q(S0, Ne0, St0, Rs0), q(S, Ne, St, Rs)) :-
     sous_g1(L, S0, S1),
     (   S1 == aucune, S0 \== aucune
-    ->  S == aucune, Ne == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs)
+    ->  S == aucune, Ne == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre]
     ;   S-Ne =@= S1-Ne0, St == St0, ( Rs0 == libre -> true ; Rs =@= Rs0 ) ).
 
 % lecture_inchangee/1, la suffisante d'un genre restreinte (G1)
@@ -601,15 +619,24 @@ genre_coord('11B23', en, genre(chalice)).
 
 :- begin_tests(coord_genre, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(la_necessaire_et_la_suffisante_sont_distinctes, [forall(genre_coord(N, L, _))]) :-
+% SPEC_GENRE v0.2 G2 et G5 : 11B22 et 11B23 en, les deux lignes de genre_coord, n'ont aucun terme dicible ; chaque test juge G2 pour elles
+test(la_necessaire_et_la_suffisante_sont_distinctes, [forall(( genre_coord(N, L, _), genre_sans_requete_v02(N) ))]) :-
+    juger_g2_v02(N, L).                                          % v0.2 : ni suffisante ni nécessaire à distinguer
+test(la_necessaire_et_la_suffisante_sont_distinctes, [forall(( genre_coord(N, L, _), \+ genre_sans_requete_v02(N) ))]) :-
     suffisante(N, L, S, Ne, _, _),
     assertion(S \=@= Ne),
     incluse_essai(L, Ne, S, R), assertion(R = non(_)).           % la nécessaire n'exige pas la coordination
-test(la_necessaire_garde_l_union, [forall(genre_coord(N, L, _))]) :-
+test(la_necessaire_garde_l_union, [forall(( genre_coord(N, L, _), genre_sans_requete_v02(N) ))]) :-
+    juger_g2_v02(N, L).                                          % v0.2 : la nécessaire est aucune par G2, l'union n'est plus gardée
+test(la_necessaire_garde_l_union, [forall(( genre_coord(N, L, _), \+ genre_sans_requete_v02(N) ))]) :-
     avant(N, L, _, Ne0, _, _), suffisante(N, L, _, Ne, _, _), assertion(equivalentes(L, Ne, Ne0)).
-test(la_suffisante_implique_la_necessaire, [forall(genre_coord(N, L, _))]) :-
+test(la_suffisante_implique_la_necessaire, [forall(( genre_coord(N, L, _), genre_sans_requete_v02(N) ))]) :-
+    juger_g2_v02(N, L).                                          % v0.2 : pas de suffisante, donc aucune implication à tenir
+test(la_suffisante_implique_la_necessaire, [forall(( genre_coord(N, L, _), \+ genre_sans_requete_v02(N) ))]) :-
     suffisante(N, L, S, Ne, _, _), incluse_essai(L, S, Ne, R), assertion(R == oui).
-test(un_terme_seul_ne_donne_pas_la_suffisante, [forall(genre_coord(N, L, A))]) :-
+test(un_terme_seul_ne_donne_pas_la_suffisante, [forall(( genre_coord(N, L, _), genre_sans_requete_v02(N) ))]) :-
+    juger_g2_v02(N, L).                                          % v0.2 : pas de suffisante qu'un terme pourrait donner
+test(un_terme_seul_ne_donne_pas_la_suffisante, [forall(( genre_coord(N, L, A), \+ genre_sans_requete_v02(N) ))]) :-
     suffisante(N, L, S, _, _, _), incluse_essai(L, requete(ref, A), S, R), assertion(R = non(_)).
 % SPEC_GENRE G1 et G3 : « cyclorama » n'est pas un mot de genre ; la coordination ne change rien d'autre
 test(un_genre_juxtapose_ne_change_pas) :-                        % limite : « panorama, cyclorama »
@@ -1631,16 +1658,12 @@ test(la_definition_reelle_a_une_alternative_par_groupe, [forall(unites_reelles(N
     findall(U, ( member(un_de(As), Reste), member(A, As), member(U, A) ), Extras),          % les parenthèses, inchangées
     controle_definition_juxtaposee(E, Groupes, Mots, Extras),
     assertion(def(T1, C1, K1, M1) =@= def(T, C, K, M)).
-% SPEC_GENRE G1 et G5 : 11B22 et 11B23 sont des genres dont les termes ne sont pas des mots de genre. En anglais chaque terme reprend
-% « representation » : la suffisante n'exige que lui ; en français « croix », « calice » sont des termes sans mot de genre : G2.
+% SPEC_GENRE v0.2, G5 : 11B22 et 11B23 sont des genres dont les termes ont chacun un mot hors genre (« hand », « croix »…) : aucune
+% alternative n'est dicible, la ligne est G2 en anglais comme en français.
 test(les_listes_reelles_a_un_coordinateur_exigent_les_trois_termes, [forall(un_seul_reel(N, L, Termes))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, Ne, St, Rs),
-    (   memberchk(N, ['11B22', '11B23'])
-    ->  (   L == en
-        ->  assertion(St == partielle), assertion(S = requete(N, _)),
-            assertion(implique_formule(L, N, genre(representation), S)),
-            assertion(incluse_essai(L, S, requete(N, genre(representation)), oui))
-        ;   assertion(S-Ne-St == aucune-aucune-non_prise_en_charge), assertion(memberchk(genre_sans_mot_de_genre, Rs)) )
+    (   genre_sans_requete_v02(N)
+    ->  assertion(S-Ne-St-Rs == aucune-aucune-non_prise_en_charge-[genre_sans_mot_de_genre])
     ;   controle_trois_exiges(N, L, Termes, S0, S, St) ).
 
 % --- montages ---------------------------------------------------------------------------------------------------------------------

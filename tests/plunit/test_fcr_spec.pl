@@ -121,6 +121,9 @@ charger :-
     ;   base_dir(B),
         oedipamaas:charger_base(B),
         directory_file_path(B, 'ressources.qlf', R), load_files(R, []),
+        % le corpus de la base : le lemme français se lit sur les formes attestées des libellés chargés ; sans lui, un montage ne
+        % compile pas comme la base (73D25 fr)
+        directory_file_path(B, 'libelles_lus.pl', Corpus), load_files(Corpus, []),
         fidelite:charger_registre_de_la_base(B),
         assertz(base_chargee)
     ).
@@ -1555,7 +1558,7 @@ test(exemple_coupe_reel, [forall(member(N-L-Ms, ['11Q16'-en-['Sunday', observanc
     compiler_reel(N, udpipe, L, C), fcr_arbre_reel(N, udpipe, L, Txt, Ph), !,
     (   N-L == '11E4'-fr
     ->  statut(C, St), raisons(C, Rs), assertion(\+ suffisante(C, _)),
-        assertion(St == non_prise_en_charge), assertion(memberchk(genre_sans_mot_de_genre, Rs))
+        assertion(St == non_prise_en_charge), assertion(Rs == [genre_sans_mot_de_genre])
     ;   verifier_suite_nommee(N-Txt, Ph, C, Ms) ).
 % « world tour, e.g.: world cruise » coupé après « : » : la suite est portée par la suffisante, elle n'a pas à être nommée
 test(exemple_coupe_reel_porte) :-

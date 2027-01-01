@@ -1,15 +1,21 @@
 /*  TESTS DE SPÉCIFICATION : seuls les mots de genre sont des prédicats sur l'œuvre (G1 à G5, critères C-1 à C-4).
 
-    SPÉCIFICATION. SPEC_GENRE.md, v0.1 du 31/12 (/home/user/donnees/etudes/genre_oeuvre_3112/), SHA-256 de la version lue :
-    701bf5db78f0fa979c65b3f4be183182bfc9f39625a433bd86099acf93f32f5e. Règle écrite antérieure : docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, C3.
+    SPÉCIFICATION. SPEC_GENRE.md, v0.1 du 31/12 et v0.2 du 01/01 (/home/user/donnees/etudes/genre_oeuvre_3112/), SHA-256 de la version lue :
+    8ec6b0bfe214f0067b1d2deeaf7d50c22025b5e4ee529e3295163fb6660cb775. La v0.2 prévaut. Règle écrite antérieure :
+    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, C3.
 
       G1  une unité donne genre(W) si et seulement si elle est (a) genre(W), ou mot(W) avec W dans genre/1 ou genre_mode/1 ; (b) mot(W) de
           plusieurs mots dont la TÊTE est dans genre/1 (dernier mot en anglais, premier en français). La suffisante est la disjonction triée.
-      G2  aucun mot de genre : suffisante et nécessaire aucune, non_prise_en_charge, raison genre_sans_mot_de_genre ; ni invalide ni échec.
+          v0.2 : en anglais le composé se coupe aussi au trait d'union (« self-portrait » : tête « portrait ») ; un mot français à trait
+          d'union n'est pas coupé ; une tête de deux mots (« nature morte fleurie ») n'est pas reconnue.
+      G2  aucun mot de genre : suffisante et nécessaire aucune, non_prise_en_charge, raisons exactement [genre_sans_mot_de_genre].
       G3  la nécessaire est inchangée (l'ancienne disjonction de toutes les unités genre(W) et mot(W)), ou aucune par G2.
       G4  la raison sujet_du_genre_non_representable garde son critère (unite_de_genre/1, sans (b)) : aucune ligne ne gagne compilee.
-      G5  avec --coordination-classes, même filtre ; un terme exigé sans mot de genre rend la conjonction indicible (G2 sans
-          juxtaposition ; dans une juxtaposition la conjonction disparaît, et G2 s'il ne reste rien).
+      G5  avec --coordination-classes, même filtre ; v0.2 : une alternative d'un terme exigé n'est dicible que si TOUS ses mots sont de
+          genre, un terme sans alternative dicible est indicible, avec ou sans segment juxtaposé ; conjonction indicible : G2 sans
+          juxtaposition, sinon elle disparaît de la disjonction, et G2 s'il ne reste rien.
+      25H v0.2 : « landscapes » a la requête de sa sœur 25K, dont le sujet est perdu : C8 (collision_de_soeurs) la rend partielle.
+          L'attendu de la v0.1 (compilee) était faux. compiler/3 n'applique pas C8 : il la rend encore compilee.
 
     ATTENDUS. Établis d'après la spécification. L'oracle de G1 (oracle_g1/4) est écrit ici ; les listes de genre/1 et genre_mode/1 y sont
     recopiées (un témoin vérifie qu'elles sont restées les mêmes, la spécification disant libelles_iconclass.pl inchangé). Sur la base réelle,
@@ -17,14 +23,11 @@
     la spécification). Les exemples de la spécification sont marqués « spec » ; les autres lignes réelles sont « dérivées » du libellé par G1.
     Le code compilé n'est lu que pour ses noms, signatures et formats.
 
-    CE QUE LE FICHIER NE DÉCIDE PAS (spécification muette ou à préciser) ; l'oracle répond `indetermine` et les deux lectures passent :
-      - un mot à trait d'union dont le membre de tête est un genre (« self-portrait ») : un mot, ou plusieurs ?
-      - une tête de deux mots (« nature morte fleurie ») : en français la tête est le premier mot, qui n'est pas dans genre/1.
-    Aucun attendu non plus pour :
-      - une conjonction avec des segments juxtaposés (conjonction(Termes, Hors) avec Hors non vide) dont un terme n'a pas de mot de genre
-        (« sans juxtaposition » vise-t-il les juxtapositions A16 seules, ou aussi Hors ?) ;
-      - les raisons d'une ligne G2 autres que genre_sans_mot_de_genre (les autres raisons sont-elles gardées ?) ;
-      - les raisons de voisinage, FCR et statuts de définitions (C-4 : comptés par l'auteur de la mesure).
+    CE QUE LE FICHIER NE DÉCIDE PAS (les deux lectures passent ; aucune de ces formes n'est sur une ligne réelle jugée) :
+      - « large still-life » : la tête « still-life » est dans genre/1, mais la coupe au trait d'union donne « life » ;
+      - une conjonction dont un terme est indicible et dont le segment juxtaposé est dicible : G2, ou ce segment seul ;
+      - une alternative faite de mots de genre et d'un nom propre : dicible ou non.
+    Aucun attendu non plus pour les raisons de voisinage, FCR et statuts de définitions (C-4 : comptés par l'auteur de la mesure).
 
     MONTAGES. Sans OEDIPAMAAS_BASE, les groupes sur analyses écrites à la main tournent avec des doublures déclarées (morphologie, WordNet,
     Iconclass vides) ; avec la base, les mêmes groupes tournent sur la vraie morphologie, et les groupes sur base réelle s'ajoutent (sinon
@@ -80,16 +83,18 @@ oracle_g1(_, nom(_), aucun, V) :- V = non.
 
 verdict_mot(L, W, V) :-
     (   ( dans_genre(W) ; dans_mode(W) ) -> V = oui
-    ;   mots_de(W, Ms), Ms = [_, _|_]
-    ->  tete_de(L, Ms, T),
-        (   dans_genre(T) -> V = oui
-        ;   tete_double_genre(L, Ms) -> V = indetermine
-        ;   tete_a_trait_d_union(L, T) -> V = indetermine
-        ;   V = non )
-    ;   tete_a_trait_d_union(L, W) -> V = indetermine
+    ;   mots_de(W, Ms), verdict_compose(L, Ms, V) ).
+
+% en français : le premier mot (séparé par des espaces ; un trait d'union ne coupe pas, une tête de deux mots n'est pas reconnue)
+verdict_compose(fr, [T, _|_], V) :- !, ( dans_genre(T) -> V = oui ; V = non ).
+verdict_compose(fr, [_], non).
+% en anglais : le dernier mot, coupé aussi au trait d'union
+verdict_compose(en, Ms, V) :-
+    last(Ms, D), atomic_list_concat(Ps, '-', D), last(Ps, T),
+    (   Ms = [_, _|_], Ps = [_, _|_], dans_genre(D) -> V = indetermine
+    ;   Ms = [_, _|_], dans_genre(D) -> V = oui
+    ;   ( Ms = [_, _|_] -> true ; Ps = [_, _|_] ), dans_genre(T) -> V = oui
     ;   V = non ).
-tete_double_genre(fr, [A, B, _|_]) :- atomic_list_concat([A, B], ' ', AB), dans_genre(AB).
-tete_a_trait_d_union(L, W) :- atomic_list_concat(Ps, '-', W), Ps = [_, _|_], tete_de(L, Ps, T), dans_genre(T).
 
 % attendus(+Langue, +Unites, -Requis, -Permis) : les atomes que la suffisante doit et peut porter
 attendus(L, Us, Requis, Permis) :-
@@ -227,9 +232,9 @@ raisons_d_erreur(Rs, Es) :-
 
 % G2 : ni requête, ni invalide, ni échec
 juger_g2(Cas, c(T, S, Ne, St, Rs)) :-
-    (   T == genre, S == aucune, Ne == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs), raisons_d_erreur(Rs, [])
+    (   T == genre, S == aucune, Ne == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre]
     ->  true
-    ;   format(user_error, "~n  ~w : G2 attendu (aucune, aucune, non_prise_en_charge, genre_sans_mot_de_genre), obtenu ~q~n", [Cas, c(T, S, Ne, St, Rs)]),
+    ;   format(user_error, "~n  ~w : G2 attendu (aucune, aucune, non_prise_en_charge, [genre_sans_mot_de_genre]), obtenu ~q~n", [Cas, c(T, S, Ne, St, Rs)]),
         fail ).
 
 juger_suffisante(Cas, N, Atomes, c(T, S, Ne, St, Rs)) :-
@@ -259,7 +264,9 @@ test(exemples_de_l_oracle, [forall(member(L-U-V, [
         en-mot('symbolic representation')-oui, en-mot('promised land')-non, fr-mot('croissant de lune')-non,
         fr-mot('vue panoramique')-oui, fr-mot('paysage en régions tropicales')-oui, en-mot('vue panoramique')-non,
         fr-mot('symbolic representation')-non, en-mot('portrait painter')-non, fr-mot('peinture de paysage')-non,
-        en-mot('still-life')-oui, en-mot('self-portrait')-indetermine, fr-mot('nature morte fleurie')-indetermine,
+        en-mot('still-life')-oui, en-mot('self-portrait')-oui, fr-mot('self-portrait')-non, fr-mot('nature morte fleurie')-non,
+        en-mot('portrait-bust')-non, en-mot('group self-portrait')-oui, en-mot('self-portrait painter')-non,
+        fr-mot('portrait-charge grotesque')-non, fr-mot('paysage sous-marin')-oui, en-mot('large still-life')-indetermine,
         en-mot(painting)-non, en-nom(['PORTRAIT'])-non, en-mot('self represent')-non]))]) :-
     once(oracle_g1(L, U, _, Obtenu)), assertion(Obtenu == V),
     forall(( member(Autre, [oui, non, indetermine]), Autre \== V ), assertion(\+ oracle_g1(L, U, _, Autre))).
@@ -289,7 +296,16 @@ g1(a_un_seul_atome_sans_ou, en, [mot(panorama), mot(zog)], [genre(panorama)]).
 g1(b_en_symbolic_representation, en, [mot('symbolic representation'), mot(symbolic), mot(allegory)], [genre('symbolic representation')]).
 g1(b_en_panoramic_view, en, [mot('panoramic view'), mot(zog)], [genre('panoramic view')]).
 g1(b_en_trois_mots, en, [mot('bird eye view'), mot(zog)], [genre('bird eye view')]).
-g1(b_en_tete_still_life, en, [mot('large still-life'), mot(zog)], [genre('large still-life')]).
+% v0.2 : le trait d'union coupe en anglais, pas en français
+g1(b_en_self_portrait, en, [mot('self-portrait'), mot(artist)], [genre('self-portrait')]).
+g1(b_en_groupe_self_portrait, en, [mot('group self-portrait'), mot(zog)], [genre('group self-portrait')]).
+g1(b_fr_paysage_sous_marin, fr, [mot('paysage sous-marin'), mot(zog)], [genre('paysage sous-marin')]).
+g1(b_en_trait_d_union_non_tete, en, [mot('portrait-bust')], g2).
+g1(b_en_trait_d_union_tete_hors_genre, en, [mot('view-point'), mot('self-portrait painter')], g2).
+g1(b_en_trait_d_union_genre_mode, en, [mot('self-represent')], g2).
+g1(b_fr_trait_d_union_non_coupe, fr, [mot('self-portrait'), mot('auto-portrait'), mot('vue-panoramique'), mot('paysage-portrait')], g2).
+g1(b_fr_trait_d_union_en_tete, fr, [mot('portrait-charge grotesque')], g2).
+g1(b_fr_tete_de_deux_mots, fr, [mot('nature morte fleurie')], g2).
 g1(b_fr_vue_panoramique, fr, [mot('vue panoramique'), mot('édifice')], [genre('vue panoramique')]).
 g1(b_fr_representation_symbolique, fr, [mot('représentation symbolique'), mot(zog)], [genre('représentation symbolique')]).
 g1(b_fr_long_compose, fr, [mot('paysage en régions tropicales'), mot(subtropical)], [genre('paysage en régions tropicales')]).
@@ -403,11 +419,12 @@ graines(Gs) :- graine_variable(G), Gs = [20261231, G].
 vivier(en, [genre(portrait), genre(view), genre(represent), mot(landscape), mot(seascape), mot(depict), mot(portray),
             mot(dove), mot(painting), mot(allegory), mot(musician), mot(emblem),
             mot('symbolic representation'), mot('panoramic view'), mot('promised land'), mot('portrait painter'), mot('view point'),
-            mot('self represent'), mot('vue panoramique'), nom(['PICTURA']), nom(['PORTRAIT'])]).
+            mot('self represent'), mot('vue panoramique'), mot('self-portrait'), mot('portrait-bust'), nom(['PICTURA']), nom(['PORTRAIT'])]).
 vivier(fr, [genre(portrait), genre(paysage), genre(figurer), mot(vue), mot('représentation'), mot(marine),
             mot(colombe), mot(peinture), mot(forme), mot(humain), mot(brique),
             mot('vue panoramique'), mot('représentation symbolique'), mot('croissant de lune'), mot('peinture de paysage'),
-            mot('figurer en buste'), mot('symbolic representation'), mot('nature morte'), nom(['NERON']), nom(['VUE'])]).
+            mot('figurer en buste'), mot('symbolic representation'), mot('nature morte'), mot('self-portrait'), mot('nature morte fleurie'),
+            mot('paysage sous-marin'), nom(['NERON']), nom(['VUE'])]).
 
 tirer_groupes(L, Gs) :-
     vivier(L, V), random_between(1, 3, NG), length(Gs, NG), maplist(tirer_groupe(V), Gs).
@@ -458,7 +475,8 @@ avec_option(But) :-
           abolish_all_tables )).
 
 % g5(Cas, Langue, Coordinations, Attendu) : Coordinations = une liste de coordinations (une : conjonction ; deux : juxtaposition A16),
-% chacune de deux ou trois termes. Attendu : f(Formule) (propositionnellement) | g2
+% chacune de deux ou trois termes (un terme : un mot, ou M-T, un modificateur et sa tête), ou hors(Termes, H) : une coordination et un
+% segment juxtaposé. Attendu : f(Formule) (propositionnellement) | g2 | un_de(Attendus) (la spécification ne tranche pas)
 g5(conj_tous_genres, en, [[landscape, portrait]], f(et([genre(landscape), genre(portrait)]))).
 g5(conj_tous_genres_fr, fr, [[paysage, portrait]], f(et([genre(paysage), genre(portrait)]))).
 g5(conj_trois_genres, en, [[landscape, seascape, portrait]], f(et([genre(landscape), genre(portrait), genre(seascape)]))).
@@ -470,14 +488,37 @@ g5(juxtaposition_tout_dit, en, [[landscape, portrait], [seascape, panorama]],
 g5(juxtaposition_une_disparait, en, [[landscape, portrait], [seascape, horse]], f(et([genre(landscape), genre(portrait)]))).
 g5(juxtaposition_la_premiere_disparait, en, [[landscape, horse], [seascape, panorama]], f(et([genre(panorama), genre(seascape)]))).
 g5(juxtaposition_rien_ne_reste, en, [[landscape, horse], [portrait, eagle]], g2).
+% v0.2 : un seul mot hors genre rend l'alternative indicible (la lettre de la v0.1 donnait et(landscape, portrait))
+g5(conj_alternative_mixte, en, [[landscape, violin-portrait]], g2).
+g5(juxtaposition_alternative_mixte, en, [[landscape, violin-portrait], [seascape, panorama]], f(et([genre(panorama), genre(seascape)]))).
+% v0.2 : la règle vaut avec un segment juxtaposé
+g5(hors_tout_dit, en, hors([landscape, portrait], seascape), f(ou([et([genre(landscape), genre(portrait)]), genre(seascape)]))).
+g5(hors_segment_indicible, en, hors([landscape, portrait], violin-panorama), f(et([genre(landscape), genre(portrait)]))).
+g5(hors_rien_de_dicible, en, hors([landscape, horse], eagle), g2).
+g5(hors_terme_mixte_et_segment_mixte, en, hors([landscape, violin-portrait], eagle-panorama), g2).
+g5(hors_terme_indicible_segment_dicible, en, hors([landscape, horse], seascape), un_de([g2, f(genre(seascape))])).
 
-% « X and Y » et « X, Y and Z » : la tête et ses conj ; « A and B, C and D » : deux coordinations sous la même tête
+% « X and Y » et « X, Y and Z » : la tête et ses conj ; « A and B, C and D » : deux coordinations sous la même tête ; « X and Y, H »
+jetons_g5(L, hors([X, Y], H), Js) :- !,
+    terme(X, 1, 0, root, Jx, Fx), Dy is Fx + 2, terme(Y, Dy, 1, conj, Jy, Fy),                       % « and » entre X et Y
+    Dh is Fy + 2, terme(H, Dh, 0, root, Jh, _), et_de(L, Et),                                        % H sous la racine de phrase : ni « conj » ni sous un terme (11B32)
+    tete_de_terme(Y, Dy, Ty), tete_de_terme(H, Dh, Th),
+    append([Jx, [w(Et, 'CCONJ', Ty, cc)], Jy, [w(',', 'PUNCT', Th, punct)], Jh], Js).
 jetons_g5(L, [Termes], Js) :- !, liste_g5(L, Termes, Js).
 jetons_g5(L, [[A, B], [C, D]], [w(A, 'NOUN', 0, root), w(Et, 'CCONJ', 3, cc), w(B, 'NOUN', 1, conj), w(',', 'PUNCT', 5, punct),
-                                w(C, 'NOUN', 1, conj), w(Et, 'CCONJ', 7, cc), w(D, 'NOUN', 5, conj)]) :- et_de(L, Et).
+                                w(C, 'NOUN', 1, conj), w(Et, 'CCONJ', 7, cc), w(D, 'NOUN', 5, conj)]) :- atom(B), !, et_de(L, Et).
+% le second terme a un modificateur : les rangs suivants sont décalés d'un
+jetons_g5(L, [[A, M-B], [C, D]], [w(A, 'NOUN', 0, root), w(Et, 'CCONJ', 4, cc), w(M, 'NOUN', 4, compound), w(B, 'NOUN', 1, conj),
+                                  w(',', 'PUNCT', 6, punct), w(C, 'NOUN', 1, conj), w(Et, 'CCONJ', 8, cc), w(D, 'NOUN', 6, conj)]) :- et_de(L, Et).
+liste_g5(L, [X, M-Y], [w(X, 'NOUN', 0, root), w(Et, 'CCONJ', 4, cc), w(M, 'NOUN', 4, compound), w(Y, 'NOUN', 1, conj)]) :- !, et_de(L, Et).
 liste_g5(L, [X, Y], [w(X, 'NOUN', 0, root), w(Et, 'CCONJ', 3, cc), w(Y, 'NOUN', 1, conj)]) :- et_de(L, Et).
 liste_g5(L, [X, Y, Z], [w(X, 'NOUN', 0, root), w(',', 'PUNCT', 3, punct), w(Y, 'NOUN', 1, conj), w(Et, 'CCONJ', 5, cc),
                         w(Z, 'NOUN', 1, conj)]) :- et_de(L, Et).
+% terme(+Terme, +Rang, +Gouverneur, +Relation, -Mots, -DernierRang)
+terme(M-T, I, H, R, [w(M, 'NOUN', I1, compound), w(T, 'NOUN', H, R)], I1) :- !, I1 is I + 1.
+terme(T, I, H, R, [w(T, 'NOUN', H, R)], I).
+tete_de_terme(_-_, I, I1) :- !, I1 is I + 1.
+tete_de_terme(_, I, I).
 et_de(en, and).
 et_de(fr, et).
 
@@ -494,25 +535,30 @@ classe_de(conjonction(T, H), conjonction(K, H)) :- length(T, K).
 classe_de(juxtaposition(G, H), juxtaposition(K, H)) :- length(G, K).
 classe_de(aucune, aucune).
 
-% le montage est témoin : la coordination est lue comme écrite (conjonction à k termes, ou juxtaposition de deux coordinations)
+% le montage est témoin : la coordination est lue comme écrite (conjonction à k termes, avec ou sans segment juxtaposé, ou deux
+% coordinations juxtaposées)
+temoin_montage(hors(Ts, _), conjonction(K, [_])) :- !, length(Ts, K).
 temoin_montage([Ts], conjonction(K, [])) :- !, length(Ts, K).
 temoin_montage(Cs, juxtaposition(K, [])) :- length(Cs, K).
+
+% attendu_tenu(+Notation, +Attendu, +Compilation, +Unites)
+attendu_tenu(N, Att, C, Us) :-
+    (   Att == g2 -> C = c(genre, aucune, aucune, non_prise_en_charge, [genre_sans_mot_de_genre])
+    ;   Att = f(F), C = c(genre, requete(N, Fs), Ne, St, Rs), equivalentes(Fs, F),
+        St \== non_prise_en_charge, St \== invalide, raisons_d_erreur(Rs, []),
+        ancienne(Us, Anc), ou_ou_un_t(Anc, Fanc), Ne == requete(N, Fanc),                              % G3
+        implique(Fs, Fanc) ).                                                                          % C-1 avec l'option
 
 :- begin_tests(genre_g5, [setup(montage_en_place), cleanup(montage_retire)]).
 
 test(avec_l_option, [forall(g5(Cas, L, Cs, Att))]) :-
     temoin_montage(Cs, Temoin),
     avec_option(compiler_g5(L, Cs, C, Us, Classe)),
-    assertion(Classe == Temoin),
+    assertion(Classe = Temoin),
     notation_synth(N),
-    (   Att == g2
-    ->  juger_g2(Cas, C)
-    ;   Att = f(F), C = c(_, S, Ne, St, Rs),
-        (   S = requete(N, Fs), equivalentes(Fs, F), St \== non_prise_en_charge, St \== invalide, raisons_d_erreur(Rs, []) -> true
-        ;   format(user_error, "~n  ~w : attendu ~q, obtenu ~q~n", [Cas, F, c(S, St, Rs)]), fail ),
-        atomes_de_formule(Fs, As), attendus(L, Us, _, Permis), assertion(subset(As, Permis)),
-        ancienne(Us, Anc), ou_ou_un_t(Anc, Fanc), assertion(Ne == requete(N, Fanc)),                % G3
-        assertion(implique(Fs, Fanc)) ).                                                           % C-1 avec l'option
+    ( Att = un_de(Atts) -> true ; Atts = [Att] ),
+    (   member(A, Atts), attendu_tenu(N, A, C, Us) -> true
+    ;   format(user_error, "~n  ~w : attendu ~q, obtenu ~q~n", [Cas, Att, C]), fail ).
 
 % sans l'option, rien n'est exigé : l'union restreinte, jamais G2 pour un terme sans mot de genre
 test(sans_l_option_le_terme_sans_genre_ne_donne_pas_g2, [nondet, forall(g5(Cas, L, Cs, _))]) :-
@@ -554,7 +600,10 @@ unites_reelles(N, L, Us) :-
 compiler_reel(N, L, C) :-
     abolish_all_tables, compiler_ligne(N, L, C).
 
-:- begin_tests(genre_base_exemples, [condition(base_disponible), setup(charger_base_une_fois)]).
+charger_base_et_registre :-
+    charger_base_une_fois, g3112_base(B), fidelite:charger_registre_de_la_base(B).
+
+:- begin_tests(genre_base_exemples, [condition(base_disponible), setup(charger_base_et_registre)]).
 
 test(exemple, [forall(ex(N, L, Att, St, Origine))]) :-
     compiler_reel(N, L, C),
@@ -564,6 +613,14 @@ test(exemple, [forall(ex(N, L, Att, St, Origine))]) :-
 % G3 sur les exemples : la nécessaire est la disjonction de toutes les unités (aucun marqueur facultatif dans ces libellés)
 test(necessaire_des_exemples, [nondet, forall(member(N-L, ['48C510'-en, '48C510'-fr, '71O921'-en, '23L42'-en, '73E14'-en, '11E1'-en, '71E461'-en]))]) :-
     compiler_reel(N, L, C), unites_reelles(N, L, Us), ancienne(Us, A), juger_necessaire(N-L, N, A, C).
+% SPEC_GENRE v0.2 : « landscapes » (25H) a désormais la même requête que sa sœur 25K, dont le sujet est perdu ; C8 (collision_de_soeurs)
+% la rend partielle. L'attendu de la v0.1 (compilee) était faux ; le retrait est accepté parce qu'il ne fait que retirer.
+% compiler_avec_voisins/3 applique C8 ; compiler/3 (les exemples ci-dessus) ne l'applique pas.
+test(les_voisins_rendent_25h_partielle, [forall(member(L-W, [en-landscape, fr-paysage]))]) :-
+    abolish_all_tables,
+    once(requetes_iconclass:compiler_avec_voisins('25H', L, compilation(_, _, genre, S, Ne, St, Rs, _))),
+    assertion(S == requete('25H', genre(W))), assertion(Ne == requete('25H', genre(W))),
+    assertion(St == partielle), assertion(memberchk(collision_de_soeurs('25K'), Rs)).
 % le C3 reste sur 73E14 (G4) et absent de 25H
 test(c3_inchangee) :-
     compiler_reel('73E14', en, c(_, _, _, _, Rs)), assertion(memberchk(sujet_du_genre_non_representable, Rs)),
@@ -596,10 +653,10 @@ violation_sans_option(N-L-c(T, S, Ne, St, Rs), V) :-
 
 violation_genre(S, Ne, St, Rs, Requis, Permis, _, V) :-
     Permis == [], !,
-    \+ ( S == aucune, Ne == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs) ),
-    V = g2_attendu(Requis, S, St).
+    \+ ( S == aucune, Ne == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre] ),
+    V = g2_attendu(Requis, S, St, Rs).
 violation_genre(S, _, St, Rs, Requis, _, _, _) :-
-    Requis == [], S == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs), !, fail.
+    Requis == [], S == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre], !, fail.
 violation_genre(requete(_, F), Ne, _, _, Requis, Permis, Anc, V) :- !,
     (   \+ disjonction_d_atomes(F, _) -> V = pas_une_disjonction(F)
     ;   atomes_de_formule(F, As), subtract(Requis, As, Manque), subtract(As, Permis, Trop), ( Manque \== [] ; Trop \== [] )
@@ -618,7 +675,8 @@ test(toute_suffisante_satisfait_g1_et_g2) :-
     length(Vs, K), ( Vs == [] -> true ; format(user_error, "genre_oeuvre : ~d violations ; premières :~n", [K]),
                      forall(limit(10, member(X, Vs)), format(user_error, "  ~q~n", [X])) ),
     assertion(K == 0).
-% C-3 et G4 : seule 25H est compilee parmi les genres (les 2 de la spécification) ; aucune ligne n'en gagne
+% C-3 et G4 : au niveau de compiler/3 (sans C8), seule 25H est compilee parmi les genres ; aucune ligne n'en gagne. Avec les voisins,
+% 25H devient partielle (v0.2, test les_voisins_rendent_25h_partielle)
 test(seule_25h_est_compilee) :-
     compiler_tout_genre(Cs),
     findall(N-L, member(N-L-c(genre, _, _, compilee, _), Cs), Comp0), sort(Comp0, Comp),
@@ -628,35 +686,54 @@ test(seule_25h_est_compilee) :-
 
 % --- G5 sur la base réelle -----------------------------------------------------------------------------------------------------
 
-% g5_reel(Notation, Langue, Attendu) : la coordination exige chaque terme ; en français « croix », « paroles » n'ont pas de mot de genre
-g5_reel('11B22', fr, g2).                                                    % main, croix et colombe
-g5_reel('11B23', fr, g2).
-g5_reel('73C74', fr, g2).                                                    % … et de ses paroles
-g5_reel('73C75', fr, g2).
-g5_reel('11B22', en, f(genre(representation))).                              % chaque terme reprend « representation »
-g5_reel('11B23', en, f(genre(representation))).
-g5_reel('73C74', en, f(genre(representation))).
-g5_reel('73C75', en, f(genre(representation))).
+% g5_reel(Notation, Langue, Attendu) : v0.2, chaque terme a un mot hors genre (« hand », « croix », « doctrine »…) : aucune alternative
+% n'est dicible, G2 ; de même 11B32 (conjonction avec un segment juxtaposé, lui aussi indicible)
+g5_reel(N, L, g2) :- member(N, ['11B22', '11B23', '73C74', '73C75', '11B32']), member(L, [en, fr]).
+g5_reel('25K1', en, g2).                                                      % « landscapes in tropical and sub-tropical regions »
+g5_reel('73C8414', fr, g2).
 
-% la formule attendue d'une conjonction sans juxtaposition : un groupe par terme (definitions:groupes_de_la_partie_propre/5)
+% dicible(+L, +Alternative, -Atomes, -Verdict) : oui si tous les mots de l'alternative sont de genre (au moins un)
+dicible(L, Alt, As, V) :-
+    findall(A-W, ( member(U, Alt), U \= nom(_), oracle_g1(L, U, A, W) ), AWs), pairs_keys_values(AWs, As0, Ws), sort(As0, As),
+    (   memberchk(non, Ws) -> V = non
+    ;   memberchk(indetermine, Ws) -> V = indetermine
+    ;   Ws == [] -> V = non
+    ;   memberchk(nom(_), Alt) -> V = indetermine
+    ;   V = oui ).
+
+% la formule d'un groupe d'alternatives : les dicibles ; échoue s'il n'y en a aucune
+formule_dicible(L, Alts, F) :-
+    findall(E, ( member(A, Alts), dicible(L, A, As, oui), ( As = [E] -> true ; E = et(As) ) ), Es),
+    Es \== [], ou_ou_un_t(Es, F).
+
+% la formule attendue d'une conjonction : un groupe par terme (definitions:groupes_de_la_partie_propre/5)
 attendu_conjonction(L, Groupes, Att) :-
-    (   member(un_de(As), Groupes), forall(member(A, As), ( attendus(L, A, R, _), R == [] )) -> Att = g2
-    ;   findall(O, ( member(un_de(As2), Groupes),
-                     findall(E, ( member(A2, As2), attendus(L, A2, R2, _), R2 \== [], ( R2 = [E] -> true ; E = et(R2) ) ), Es),
-                     ( Es = [O] -> true ; O = ou(Es) ) ), Os),
-        Att = f(et(Os)) ).
+    (   maplist({L}/[un_de(As), F]>>formule_dicible(L, As, F), Groupes, Fs) -> Att = f(et(Fs)) ; Att = g2 ).
+
+% juxtaposition (A16) : les conjonctions dont chaque terme est dicible, et les segments juxtaposés dicibles
+attendu_juxtaposition(L, Coordinations, Juxtaposees, Att) :-
+    findall(et(Fs), ( member(Termes, Coordinations), maplist(formule_dicible(L), Termes, Fs) ), Cs),
+    ( formule_dicible(L, Juxtaposees, J) -> Js = [J] ; Js = [] ),
+    append(Cs, Js, Toutes),
+    ( Toutes == [] -> Att = g2 ; Att = f(ou(Toutes)) ).
+
+une_alternative_indeterminee(L, Groupes) :- member(un_de(As), Groupes), member(A, As), dicible(L, A, _, indetermine), !.
 
 indetermine_quelque_part(L, Us) :- member(U, Us), oracle_g1(L, U, _, indetermine), !.
 
-% attendu_g5(+N, +L, -Att) : conj(Attendu) pour une conjonction sans juxtaposition qui change l'union ; hors(Motif) sinon
+% attendu_g5(+N, +L, -Att) : conj(Attendu) pour une coordination qui change l'union ; hors(Motif) sinon
 attendu_g5(N, L, Att) :-
     (   definitions:genre_hors_domaine(N, L) -> Att = hors(hors_domaine)
     ;   unites_reelles(N, L, Us), indetermine_quelque_part(L, Us) -> Att = hors(indetermine)
     ;   definitions:groupes_de_la_partie_propre(N, L, genre, Union, Coord), Union == Coord -> Att = hors(union)
-    ;   definitions:groupes_de_la_partie_propre(N, L, genre, _, Coord2),
+    ;   definitions:groupes_de_la_partie_propre(N, L, genre, _, Coord2), une_alternative_indeterminee(L, Coord2) -> Att = hors(indetermine)
+    ;   definitions:groupes_de_la_partie_propre(N, L, genre, _, Coord3),
         libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)]), b_setval(definitions_langue, L),
         definitions:analyser_coordination(L, Ms, Ms, Conj, _),
-        (   Conj = conjonction(_, []) -> attendu_conjonction(L, Coord2, A), Att = conj(A) ; Att = hors(Conj) ) ).
+        (   Conj = conjonction(_, _) -> attendu_conjonction(L, Coord3, A), Att = conj(A)
+        ;   Conj = juxtaposition(_, _)
+        ->  definitions:termes_de_la_partie_propre(N, L, genre, Cs, Js), attendu_juxtaposition(L, Cs, Js, A), Att = conj(A)
+        ;   Att = hors(Conj) ) ).
 
 violation_avec_option(N-L-c(T, S, Ne, St, Rs), Att, V) :-
     (   St == invalide -> V = invalide(Rs)
@@ -668,8 +745,8 @@ violation_avec_option(N-L-c(T, S, Ne, St, Rs), Att, V) :-
 violation_option(S, _, _, _, _, Permis, _, atomes_en_trop(Trop)) :-
     S = requete(_, F), atomes_de_formule(F, As), subtract(As, Permis, Trop), Trop \== [], !.
 violation_option(requete(_, F), _, _, _, _, _, Anc, n_implique_pas_l_ancienne(F)) :- Anc \== [], ou_ou_un_t(Anc, Fa), \+ implique(F, Fa), !.
-violation_option(S, Ne, St, Rs, conj(g2), _, _, g2_attendu(S, St)) :- !,
-    \+ ( S == aucune, Ne == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs) ).
+violation_option(S, Ne, St, Rs, conj(g2), _, _, g2_attendu(S, St, Rs)) :- !,
+    \+ ( S == aucune, Ne == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre] ).
 violation_option(S, _, St, _, conj(f(Att)), _, _, conjonction_attendue(Att, S, St)) :-
     \+ ( S = requete(_, F), equivalentes(F, Att) ).
 
@@ -692,8 +769,8 @@ test(toutes_les_lignes_avec_l_option) :-
                         Cs)),
     findall(N-L-V, ( member(N-L-C-Att, Cs), ( C == echec -> V = compiler_echoue ; violation_avec_option(N-L-C, Att, V) ) ), Vs),
     findall(x, member(_-_-_-conj(_), Cs), Cj), length(Cj, NC),
-    findall(N-L, member(N-L-_-hors(conjonction(_, [_|_])), Cs), Jx), length(Jx, NJ),
-    format(user_error, "genre_oeuvre G5 : ~d conjonctions jugées ; ~d conjonctions à segment juxtaposé non jugées ~q~n", [NC, NJ, Jx]),
+    findall(N-L, member(N-L-_-hors(indetermine), Cs), Ind), length(Ind, NI),
+    format(user_error, "genre_oeuvre G5 : ~d coordinations jugées ; ~d lignes non jugées (indéterminées) ~q~n", [NC, NI, Ind]),
     length(Vs, K), ( Vs == [] -> true ; forall(limit(10, member(X, Vs)), format(user_error, "  ~q~n", [X])) ),
     assertion(NC >= 4), assertion(K == 0).
 
@@ -750,14 +827,14 @@ c2(_-L, _, l(_, requete(_, F), _, _, _), atome_hors_g1(W)) :-
     atomes_de_formule(F, As), member(genre(W), As), oracle_g1(L, mot(W), _, non).
 % C-3
 c3(_, l(_, _, N0, _, _), l(_, S, N, St, Rs), necessaire_changee(N0, N, St, Rs)) :-
-    N \=@= N0, \+ ( N == aucune, S == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs) ).
+    N \=@= N0, \+ ( N == aucune, S == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre] ).
 c3_compilee(_, l(_, _, _, St0, _), l(_, _, _, compilee, _), compilee_gagnee(St0)) :- St0 \== compilee.
 % G1 et G2 sans l'option : les atomes nouveaux sont exactement ceux des anciens que G1 retient
 g1_exact(_-L, l(genre, requete(_, F0), _, _, _), l(_, S, _, St, Rs), V) :-
     \+ avec_option_index, atomes_de_formule(F0, As0), findall(mot(W), member(genre(W), As0), Us),
     \+ indetermine_quelque_part(L, Us), attendus(L, Us, Requis, _),
     (   Requis == []
-    ->  \+ ( S == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs) ), V = g2_attendu(As0, S, St)
+    ->  \+ ( S == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre] ), V = g2_attendu(As0, S, St, Rs)
     ;   \+ ( S = requete(_, F), atomes_de_formule(F, Requis) ), V = suffisante_attendue(Requis, S)
     ).
 % G4 : la raison C3 n'est ni ajoutée ni retirée aux lignes de genre qui gardent une suffisante
@@ -766,6 +843,10 @@ c3_raison(_, l(genre, _, _, _, Rs0), l(_, S, _, _, Rs), c3_changee(Avant, Apres)
     ( memberchk(sujet_du_genre_non_representable, Rs0) -> Avant = oui ; Avant = non ),
     ( memberchk(sujet_du_genre_non_representable, Rs) -> Apres = oui ; Apres = non ),
     Avant \== Apres.
+% G2 : la raison ne va qu'avec (genre, aucune, aucune, non_prise_en_charge), et elle est seule
+g2_exact(_, _, l(T, S, N, St, Rs), g2_inexact(T, S, N, St, Rs)) :-
+    memberchk(genre_sans_mot_de_genre, Rs),
+    \+ ( T == genre, S == aucune, N == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre] ).
 % G2 n'est ni invalide ni un échec
 g2_pas_invalide(_, l(genre, _, _, St0, _), l(_, _, _, invalide, Rs), invalide_nouveau(St0, Rs)) :- St0 \== invalide.
 
@@ -775,7 +856,7 @@ test(montage_non_vide) :-
     index_apparies(Ts), length(Ts, K),
     aggregate_all(count, member(_-l(genre, requete(_, _), _, _, _)-_, Ts), KG),
     aggregate_all(count, ( member(_-A-B, Ts), A = l(_, S0, _, _, _), B = l(_, S, _, _, _), S \=@= S0 ), KC),
-    aggregate_all(count, member(_-_-l(genre, aucune, aucune, non_prise_en_charge, [genre_sans_mot_de_genre|_]), Ts), KG2),
+    aggregate_all(count, member(_-_-l(genre, aucune, aucune, non_prise_en_charge, [genre_sans_mot_de_genre]), Ts), KG2),
     format(user_error, "genre_index : ~d lignes, ~d genres à suffisante avant, ~d suffisantes changées, ~d en G2~n", [K, KG, KC, KG2]),
     assertion(KG >= 100).
 test(c1_seules_les_lignes_genre_changent_et_ne_font_que_retirer) :- aucune_violation(c1).
@@ -787,10 +868,16 @@ test(c2_aucun_atome_genre_hors_g1) :-
     aucune_violation(c2).
 test(c3_necessaire_identique_ou_g2) :- aucune_violation(c3).
 test(c3_aucune_ligne_ne_gagne_compilee) :- aucune_violation(c3_compilee).
-test(c3_25h_inchangee) :-
+% SPEC_GENRE v0.2 : 25H a la requête de sa sœur 25K, dont le sujet est perdu : C8 (collision_de_soeurs) la rend partielle. L'attendu de
+% la v0.1 (compilee, inchangée) était faux. La suffisante et la nécessaire, elles, ne changent pas.
+test(c3_25h_requete_inchangee_partielle_par_collision) :-
     index_apparies(Ts),
     forall(member(L, [en, fr]),
-           ( memberchk(('25H'-L)-A-B, Ts), assertion(B =@= A), assertion(B = l(genre, requete(_, _), _, compilee, _)) )).
+           ( memberchk(('25H'-L)-A-B, Ts),
+             A = l(genre, requete(N, G), Ne, compilee, _), B = l(Ty, S, Ne2, St, Rs),
+             assertion(Ty-S-Ne2 =@= genre-requete(N, G)-Ne),
+             assertion(St == partielle), assertion(memberchk(collision_de_soeurs('25K'), Rs)) )).
+test(g2_raisons_exactes) :- aucune_violation(g2_exact).
 test(g1_exact_sans_l_option) :- aucune_violation(g1_exact).
 test(g4_raison_c3_inchangee) :- aucune_violation(c3_raison).
 test(g2_pas_d_invalide_nouveau) :- aucune_violation(g2_pas_invalide).
