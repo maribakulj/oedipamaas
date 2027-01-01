@@ -760,7 +760,8 @@ charger_noyau(Base, Langues, KInfo) :-
     installer_mesures,
     echauffer_noyau(Langues, KInfo).
 
-% la morphologie du chemin du noyau, indexée une fois (un index vide ne compte pas : sujets:morphologie_exigee/0)
+% la morphologie du chemin du noyau et de l'accès public au lecteur, indexée une fois (un index vide ne compte pas :
+% sujets:morphologie_exigee/0)
 charger_morphologie_du_noyau :-
     (   predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0 -> true
     ;   charger_morphologie
@@ -1553,8 +1554,8 @@ compter_les_marqueurs(Ctx, Doc, Phrases, N) :-
 %     passe au codage pour ce document : l'analyse du texte de figure (UDPipe, OEDIPAMAAS_UDPIPE et OEDIPAMAAS_MODELES), puis le lecteur, avec
 %     l'ancrage du genre et du mode, et les portées du récit rapporté. Document : un dict comme une ligne du lot (id, texte ou description, langue,
 %     genre, options dont `strict`) ; il passe par lire_entree/3 (genre par défaut : inconnu ; non strict sans options.strict : --strict n'existe pas
-%     ici). Base : le dossier de la base ; le lecteur n'en lit rien, sauf avec OEDIPAMAAS_SURETE (options de sûreté, qui interrogent K) : les
-%     ressources sont alors chargées. ÉCHOUE pour un document sans texte de figure (titre seul, ou texte de genre titre : F-37, aucun code) ;
+%     ici). Base : le dossier de la base, d'où sont chargées les ressources du lecteur (charger_ressources_du_lecteur/1, qui charge aussi la
+%     morphologie). ÉCHOUE pour un document sans texte de figure (titre seul, ou texte de genre titre : F-37, aucun code) ;
 %     LÈVE error(entree_invalide(Code, Champ, Message), _) pour une entrée que la commande refuserait, et error(assertions_invalides(Erreurs), _) si le
 %     lecteur rend des assertions invalides (la commande en fait l'erreur `assertions_invalides`).
 assertions_de_figure(Base, Doc0, Fs) :-
@@ -1567,7 +1568,8 @@ assertions_de_figure(Base, Doc0, Fs) :-
     texte_de_figure(Doc, _),
     atom_string(BaseA, Base),
     % le lexique (R-J), WordNet et WOLF : les titres de personne (D-R7) et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md, III),
-    % discours et recit_passe (docs/DISCOURS_SUR_L_OEUVRE.md)
+    % discours et recit_passe (docs/DISCOURS_SUR_L_OEUVRE.md) ; la morphologie : la fin d'un nom et le nombre d'une tête
+    % (docs/CAMPAGNE_B_RP.md, §§ 7.3 et 7.5)
     charger_ressources_du_lecteur(BaseA),
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
@@ -1576,10 +1578,12 @@ assertions_de_figure(Base, Doc0, Fs) :-
     assertions:valider(Fs, Err),
     (   Err == [] -> true ; throw(error(assertions_invalides(Err), _)) ).
 
-% ce que le lecteur consulte sous les options de la commande : le lexique des noms joints, et WordNet et WOLF pour les titres de
-% personne de la désignation relationnelle. Une ressource absente de la base est une erreur (aucun repli).
+% ce que le lecteur consulte sous les options de la commande : le lexique des noms joints, WordNet et WOLF pour les titres de
+% personne de la désignation relationnelle, et la morphologie (indexée après WordNet) pour les noms communs et le nombre
+% (docs/CAMPAGNE_B_RP.md, §§ 7.3 et 7.5). Une ressource absente de la base est une erreur (aucun repli).
 charger_ressources_du_lecteur(Base) :-
     charger_ressources(Base),
+    charger_morphologie_du_noyau,
     (   predicate_property(ressources:wolf(_, _), number_of_clauses(N)), N > 0 -> true     % un wolf/2 déclaré sans clause n'est pas un WOLF chargé
     ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)])
     ).
