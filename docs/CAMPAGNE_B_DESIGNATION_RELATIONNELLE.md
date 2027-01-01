@@ -450,7 +450,9 @@ est l'erreur `domain_error(famille_sans_branche, E)`, où `E` est l'entrée enti
 forme et avant celui de `signature_valide/1`. Comme toute erreur de la politique, il n'est jamais ignoré : la politique
 entière est refusée, et rien ne se certifie par elle. Une politique sans aucune entrée à branche se comporte exactement
 comme avant. Cette garde se lève par décision, en même temps que le choix entre (a) et (b) (remplacé par le § 17.4 : la garde reste). Depuis le
-1er janvier, `versions_libelle:controler_entree/1` applique la même garde aux attestations de version (PR 176).
+1er janvier, `versions_libelle:controler_entree/1` applique la même garde aux attestations de version (PR 176), et la
+garde vaut pour les entrées à régime d'identité du protocole 1.10 (`famille_justifiee(Sig, LQ, Regime)`) et pour les strates
+(`domain_error(strate_sans_branche, E)`, PR 187).
 
 ## 17. Décisions de la propriétaire du 31/12 et leurs suites
 

@@ -563,8 +563,8 @@ etat_du_registre_connu :-
 % familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), dont la
 % chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), ou dont le régime ne convient pas à sa signature, est une
 % erreur, jamais ignorée ; de même deux régimes pour un même (Sig, LQ). Aucune famille à
-% branche n'est approuvable (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2), sous aucun régime d'identité : les paires libres se
-% lisent sur une signature sans branche (la limite du § 16.1, elle, est tranchée par le § 17.3). Une chaîne qui contient
+% branche n'est approuvable (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2 ; § 17.4 : la garde reste), sous aucun régime
+% d'identité, bien que ses paires libres se calculent (identite_famille.pl : une conjonction). Une chaîne qui contient
 % « relationnelle( » lève domain_error(famille_sans_branche, Entree), avant tout examen de la signature et du régime
 familles_de_la_politique(Entrees) :-
     findall(Fs, familles_justifiees(Fs), Listes),

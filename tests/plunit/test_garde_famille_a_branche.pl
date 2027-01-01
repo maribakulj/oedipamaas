@@ -68,7 +68,9 @@ entrees_valides(Es) :- findall(E, ( sig_valide(_, F, S), member(L, [en, fr]), en
 entree_de(F, S, L, E) :-
     (   deux_variables(F) -> E = famille_justifiee(S, L, coreference_comprise) ; E = famille_justifiee(S, L) ).
 deux_variables(ou(Fs)) :- !, member(F, Fs), deux_variables(F), !.
-deux_variables(et(Fs)) :- !, \+ memberchk(ou(_), Fs), variables_de(Fs, [_, _|_]).
+deux_variables(et(Fs)) :- !,
+    ( memberchk(ou(_), Fs) -> domain_error(et_sans_ou, et(Fs)) ; true ),       % forme que cette aide ne sait pas lire : jamais en silence
+    variables_de(Fs, [_, _|_]).
 deux_variables(A) :- variables_de(A, [_, _|_]).
 variables_de(T, Vs) :- findall(X, ( sub_term(V, T), nonvar(V), V = v(X) ), Xs), sort(Xs, Vs).
 
