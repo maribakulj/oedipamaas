@@ -522,3 +522,6 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 31/12–01/01 | Mots de genre (SPEC_GENRE v0.1, v0.2) : implémentation et mesure | prolog-engineer | Sonnet (signature des commits) | frontmatter | C-3 non tenu pour 25H, G5 contre C-1 : tranchés par la v0.2 | `docs/mesures/GENRE_OEUVRE_3112.md` |
 | 31/12–01/01 | Mots de genre : tests indépendants d'après la spécification | test-engineer | Sonnet (signature des commits) | frontmatter | quatre ambiguïtés, tranchées par la v0.2 | `tests/plunit/test_genre_oeuvre.pl` |
 | 01/01 | Mots de genre : relecture ciblée du code | session principale | Opus | — | aucun bloquant ; lecture du diff | ce journal |
+| 01/01 | Degré (FCR v0.9) : implémentation, contrôle sur base intégrale de la PR 185, reprise de main | prolog-engineer | Sonnet (signature des commits) | frontmatter | aucune | `docs/mesures/FCR_DEGRE_0101.md` |
+| 01/01 | Degré (FCR v0.9) : tests indépendants d'après la spécification | test-engineer | Sonnet (signature des commits) | frontmatter | lectures prises signalées | `tests/plunit/test_fcr_degre.pl` |
+| 01/01 | Degré (FCR v0.9) : relecture ciblée du code | session principale | Opus | — | aucun bloquant ; lecture du diff | ce journal |
