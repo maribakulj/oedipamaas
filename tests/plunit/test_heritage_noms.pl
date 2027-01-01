@@ -54,7 +54,7 @@
     nouvelles, sans quoi le détecteur, qui juge des listes exactes, les perdrait.
 
     BASE. E-H s'accepte sur ses données d'origine (décision G3 de l'orchestrateur, 31/12, tri des tests sautés) : une base
-    d'AVANT E-H lue par UDPipe (base_ref_2712b), désignée par OEDIPAMAAS_HERITAGE_BASE ; à défaut, OEDIPAMAAS_BASE (si elle est
+    d'AVANT E-H lue par UDPipe, avec R-P (docs/TESTS_BASE_INTEGRALE.md), désignée par OEDIPAMAAS_HERITAGE_BASE ; à défaut, OEDIPAMAAS_BASE (si elle est
     d'avant E-H ; sinon l'index d'avant est refusé). Les tables ci-dessous sont écrites sur la lecture UDPipe et ne sont pas
     réécrites pour Stanza. L'index d'avant
     est BASE/requetes_index.pl, ou le fichier de OEDIPAMAAS_HERITAGE_AVANT quand la base a été reconstruite avec le nouveau
@@ -856,7 +856,7 @@ test(donnees_d_acceptation_presentes_et_chargees) :-
     ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION MANQUANTE (OEDIPAMAAS_HERITAGE_BASE, a defaut OEDIPAMAAS_BASE ; OEDIPAMAAS_HERITAGE_AVANT) : ~q~n", [Ms]), fail ),
     etat_du_chargement(E),
     (   E == ok -> true
-    ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION REFUSEE : il faut la base d'avant E-H (OEDIPAMAAS_HERITAGE_BASE, base_ref_2712b) ; chargement : ~q~n", [E]), fail ).
+    ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION REFUSEE : il faut la base d'avant E-H (OEDIPAMAAS_HERITAGE_BASE, docs/TESTS_BASE_INTEGRALE.md) ; chargement : ~q~n", [E]), fail ).
 :- end_tests(heritage_noms_donnees).
 :- endif.
 

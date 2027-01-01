@@ -131,12 +131,15 @@ mutant("MN14", "MN", {SAT: [(
     "contrôle INV-X1 retiré (controler_inv_x1/1 ne lève plus)", ["ca_07"])
 
 mutant("MN15", "MN", {SAT: [(
-    "    maplist(candidats_d_atome(K, M, S), As, Css),\n    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \\+ inc6_violee(K, M, Choix, Hc, Ds) )).",
+    "    maplist(candidats_d_atome(K, M, S), As, Css),\n    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \\+ inc6_violee(K, M, Choix, Hc, Ds),\n"
+    "           premisses_relationnelles_tenues(K, M, Hc, As, Choix) )).",
     "    maplist(candidats_d_atome(K, M, S), As, Css),\n"
     "    (   once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix0), \\+ inc6_violee(K, M, Choix0, Hc, Ds),\n"
+    "               premisses_relationnelles_tenues(K, M, Hc, As, Choix0),\n"
     "               Hc == [], \\+ ( member(r(_, _, Ha0), Choix0), Ha0 \\== [] ) ))\n"
     "    ->  Choix = Choix0\n"
-    "    ;   once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \\+ inc6_violee(K, M, Choix, Hc, Ds) ))\n"
+    "    ;   once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \\+ inc6_violee(K, M, Choix, Hc, Ds),\n"
+    "               premisses_relationnelles_tenues(K, M, Hc, As, Choix) ))\n"
     "    ).")]},
     "parcours remplacé par le critère A (deux phases : la première combinaison sans hypothèse s'il en existe, sinon la première)", ["cf26_01", "cf26_03"])
 

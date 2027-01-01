@@ -43,7 +43,7 @@ contexte([
 
 lot(Textes) :-
     cible(C), contexte(Cx),
-    maplist([X, T]>>( X == cible -> T = C ; T = X ), Cx, T0),
+    maplist({C}/[X, T]>>( X == cible -> T = C ; T = X ), Cx, T0),
     append(T0, [C], Textes).
 
 formes(Phrases, Fs) :- findall(F, ( member(phrase(Ms), Phrases), member(mot(_, F, _, _, _, _, _, _, _), Ms) ), Fs).

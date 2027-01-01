@@ -202,7 +202,7 @@ test(a_l_execution_le_canal_ne_charge_que_le_canal) :-
     assertion(St == exit(0)), assertion(E == ""),
     split_string(T, "\n", "", Ls), maplist([L, A]>>atom_string(A, L), Ls, Charges),
     assertion(( member(C, Charges), dans(Canal, C) )),
-    include([C]>>( dans(O, C), \+ dans(Canal, C) ), Charges, Intrus), assertion(Intrus == []).
+    include({O, Canal}/[C]>>( dans(O, C), \+ dans(Canal, C) ), Charges, Intrus), assertion(Intrus == []).
 
 % négatif : un import, un import vide, un fichier sans module, un include (dans les deux sens et depuis k/configs), un consult dans un corps
 % de clause (par le texte) sont tous vus
@@ -383,7 +383,7 @@ test(les_correspondances_ne_portent_ni_ne_suivent_aucun_statut) :-
       ( findall(Doc, ( between(1, 10, I), format(string(Doc), "d~d", [I]) ), Docs),
         maplist([Doc, f(Doc, Ns)]>>( random_between(1, 3, K), length(Ns, K),
                                      maplist([N]>>random_member(N, ["71U1", "71U", "71U11", "25F23(LION)"]), Ns) ), Docs, Fs),
-        Variante = [K, Figs, Suj]>>(
+        Variante = {Fs}/[K, Figs, Suj]>>(
             maplist([f(Doc, Ns), L]>>( maplist(code_de_figure, Ns, Cs), L = _{protocole: "1.0", document: Doc, codes: Cs, erreur: null} ),
                     Fs, Figs),
             maplist({K}/[f(Doc, _), L]>>( nth0(K, ["designe_sous_hypothese(usage_conventionnel)", "declare(reference('genesis 22'))",

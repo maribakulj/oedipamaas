@@ -751,15 +751,20 @@ noyau(K, Fs, L, Su, Reste, Res) :-
 
 % le noyau rend partiel(Satisfaits, Manquants) pour inconnue et incomplet : les manquants d'abord, puis les satisfaits (l'ordre de
 % complement.pl) ; sinon les atomes de la formule, sans dire lesquels sont satisfaits
-atomes_du_resultat(K, L, Fs, _, St, [partiel(Sat, Manq)], As) :- memberchk(St, [inconnue, incomplet]), !,
-    findall(A, ( member(_-At, Manq), atome_json(K, L, Fs, At, false, A) ), As0),
-    findall(A, ( member(_-At, Sat), atome_json(K, L, Fs, At, true, A) ), As1),
+atomes_du_resultat(K, L, Fs, requete(_, F), St, [partiel(Sat, Manq)], As) :- memberchk(St, [inconnue, incomplet]), !,
+    findall(A, ( member(C-At, Manq), atome_json(K, L, Fs, At, false, A0), marque_branche(F, C, A0, A) ), As0),
+    findall(A, ( member(C-At, Sat), atome_json(K, L, Fs, At, true, A0), marque_branche(F, C, A0, A) ), As1),
     append(As0, As1, As).
 atomes_du_resultat(_, _, _, _, St, Els, _) :- memberchk(St, [inconnue, incomplet]), !,
     throw(error(erreur_interne(partiel_attendu(St, Els)), _)).
 atomes_du_resultat(K, L, Fs, requete(_, F), _, _, As) :-
     requetes:atomes(F, Cs),
-    findall(A, ( member(_-At, Cs), requetes:atome(At), atome_json(K, L, Fs, At, null, A) ), As).
+    findall(A, ( member(C-At, Cs), requetes:atome(At), atome_json(K, L, Fs, At, null, A0), marque_branche(F, C, A0, A) ), As).
+
+% un atome d'une branche relationnelle (relationnelle(P, R, X, Atomes), requetes.pl) est marqué : « relationnelle » : true. Ses
+% appuis positifs sont restreints (satisfaction.pl) : « atteignant » et « candidats » ne disent pas ces restrictions.
+marque_branche(F, C, J0, J) :-
+    (   append(Pre, _, C), requetes:sous_formule(F, Pre, G), G = relationnelle(_, _, _, _) -> J = J0.put(relationnelle, true) ; J = J0 ).
 
 q(T, S) :- format(string(S), "~q", [T]).
 

@@ -42,6 +42,8 @@
     l'option de la coordination des classes, après celle-ci (ordre : coordination, puis FCR, puis R3 ; compiler_tout.pl, compiler_avec_voisins/3) : un mot
     du libellé que ni sa fonction dans l'arbre ne dispense ni la suffisante ne représente rend la ligne partielle (une ligne déjà partielle reçoit aussi la
     raison) ; compiler/3, seul, ne l'applique pas.
+    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5 ; designation_relationnelle.pl) vient après FCR, avant R3, aux deux
+    mêmes endroits : la dernière étape d'ensemble, qu'aucune correction ne voit ; compiler/3, seul, ne l'applique pas.
     F-28 R3 : après ces étapes d'ensemble (la dernière comprise), les raisons finales de chaque ligne repassent par renforcement:controler_compilations/1
     (une note renforcee(R) hors registre est une erreur, jamais un repli), dans compiler_avec_voisins/3 comme dans compiler_tout.pl, avant toute écriture.
 
@@ -117,6 +119,7 @@
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
 :- use_module(library(yall)).
+:- use_module(library(error)).
 :- use_module(requetes).
 :- reexport(signature_famille, [signature/3]).       % la signature exacte d'une famille (I-5), à côté de famille/3
 :- use_module(analyse_corrigee, []).
@@ -128,6 +131,7 @@
 :- use_module(arbre).
 :- use_module(fidelite, []).
 :- use_module(necessaire_separee, []).
+:- use_module(designation_relationnelle, [corriger_designation_relationnelle/2]).
 :- use_module(empreinte_code, []).
 :- use_module(coordination_classes, []).
 
@@ -747,7 +751,10 @@ compiler_avec_voisins(N, L, C) :-
     fidelite:corriger_lot3(Cs2, Cs3),
     corriger_coordination(Cs3, Coordinations, Cs4),        % la coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md)
     % FCR, APRÈS la coordination (la suffisante est finale) : une compilee dont un mot n'est pas représenté devient partielle ; une partielle reçoit la raison
-    fidelite:corriger_complements(Cs4, Cs),
+    fidelite:corriger_complements(Cs4, Cs5),
+    % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5) : la dernière étape d'ensemble, APRÈS
+    % toutes les corrections (coordination et FCR ne voient pas la branche), comme compiler_tout.pl
+    corriger_designation_relationnelle(Cs5, Cs),
     renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, coordination, FCR) : renforcee(R) hors registre = erreur, avant de rendre C
     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
