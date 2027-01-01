@@ -511,6 +511,10 @@ un_code_1_1(Langue, r(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), DocComp
     necessaire(Ne, Nec, NecEtat),                         % la nécessaire, d'après son propre calcul
     ( Ne = interrompue(_) -> CodeCompletDiag = false ; CodeCompletDiag = true ),
     preuves_qui_comptent_du_code(FJ, N, Langue, Ps, Comptent),                       % 1.10 (W1) : celles du régime d'identité
+    % établi sans aucune preuve du régime : un statut et une politique qui ne vont pas ensemble, jamais un code exploitable
+    (   St == etabli, Ps \== [], Comptent == [] -> throw(error(erreur_interne(etabli_sans_preuve_du_regime(N, Langue)),
+                                                              context(sortie_noyau:codes_vers_json/7, _)))
+    ;   true ),
     cloture_postulee_du_code(K, Ps, Cloture),                                      % Q-A4 (a)
     k_masque_l_incertain(K, Kversion, Masque),                                       % Q-A2 (a), R2-3
     % les versions du libellé (versions_libelle.pl) : dites d'un code établissable dont la famille est justifiée. Leur raison s'ajoute aux

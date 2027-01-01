@@ -247,4 +247,11 @@ test(defaut_d_une_preuve, [forall(attendu(Defaut, Qui, Regime, Statut, Exploitab
     length(Ps, N), assertion(N == 4),                                                  % toutes les preuves restent montrées
     assertion(S.statut == Statut), assertion(X.exploitable == Exploitable).
 
+% un statut etabli reçu sans preuve du régime (politique changée entre codage et traduction) : une erreur, quel que soit K
+test(etabli_sans_preuve_du_regime, [throws(error(erreur_interne(etabli_sans_preuve_du_regime('R', fr)), _))]) :-
+    deux(E), avec_homme(E, classes_distinctes, [], [code('R', _, Ps, A)], K,
+        ( include(hors_regime, Ps, Hors), assertion(Hors \== []),
+          sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], []), [code('R', etabli, Hors, A)],
+                                       kctx(K, "essai", "normal"), _) )).
+
 :- end_tests(identite_preuves_du_regime).
