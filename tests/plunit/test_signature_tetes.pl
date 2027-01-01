@@ -266,7 +266,7 @@ marquer(S, X-Ps, X-c(Q)) :- ( X == S -> Q = moi ; Q = Ps ).
 
 % un ordre des symboles d'une sorte qui respecte l'ordre des invariants
 groupes(Invariants, Sorte, Gs) :-
-    include([_-S]>>functor(S, Sorte, 1), Invariants, L), keysort(L, Cles), group_pairs_by_key(Cles, Groupes), pairs_values(Groupes, Gs).
+    include({Sorte}/[_-S]>>functor(S, Sorte, 1), Invariants, L), keysort(L, Cles), group_pairs_by_key(Cles, Groupes), pairs_values(Groupes, Gs).
 ordre(Gs, Ordre) :- maplist([G, P]>>permutation(G, P), Gs, Perms), append(Perms, Ordre).
 numeroter(Sorte, Ordre, M) :- findall(S-N, ( nth1(I, Ordre, S), compound_name_arguments(N, Sorte, [I]) ), M).
 

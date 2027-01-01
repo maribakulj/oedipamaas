@@ -1345,7 +1345,7 @@ mots_de(fr, Ms) :- findall(W, ( ref_wolf(W, _), mot_simple(W), \+ ref_majuscule(
 
 % moitié de personnes, moitié d'autres : les deux réponses sont jouées
 tirer(L, N, Tires) :-
-    mots_de(L, Ms), partition([W]>>personne_spec(L, W, personne), Ms, Ps, Ns),
+    mots_de(L, Ms), partition({L}/[W]>>personne_spec(L, W, personne), Ms, Ps, Ns),
     K is N // 2, random_permutation(Ps, Ps1), random_permutation(Ns, Ns1),
     premiers(K, Ps1, A), premiers(K, Ns1, B), append(A, B, Tires).
 premiers(K, L0, L) :- length(L, K), append(L, _, L0), !.

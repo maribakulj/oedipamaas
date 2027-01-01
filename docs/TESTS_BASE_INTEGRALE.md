@@ -56,13 +56,13 @@ for f in "$BI"/*; do [ -e $D/base_ref_d0b/${f##*/} ] || cp "$f" $D/base_ref_d0b/
 
 ## Lancement
 
-`OEDIPAMAAS_UDPIPE` et `OEDIPAMAAS_MODELES` posées comme d'ordinaire ; `OEDIPAMAAS_INDEX_PERIME=accepter` seulement si la
+`OEDIPAMAAS_UDPIPE`, `OEDIPAMAAS_MODELES` et `OEDIPAMAAS_WOLF` posées comme d'ordinaire ; `OEDIPAMAAS_INDEX_PERIME=accepter` seulement si la
 base intégrale est d'un code antérieur.
 
 ```bash
-. outils/ci/env_base_integrale.sh ; export OEDIPAMAAS_BASE=$BI
+export OEDIPAMAAS_BASE=$BI ; . outils/ci/env_base_integrale.sh
 cd tests/plunit
-for f in c24_parenthese_gabarit_spec lot3_detecteurs_spec heritage_noms d0b_genres d_r_recit inv_nec_base; do
+for f in designation_relationnelle_spec c24_parenthese_gabarit_spec lot3_detecteurs_spec heritage_noms d0b_genres d_r_recit inv_nec_base; do
   swipl -g "use_module('../plunit_sauts.pl')" -g installer_plunit_sauts -g run_tests -t halt test_$f.pl || echo "ECHEC $f"
 done
 ```
