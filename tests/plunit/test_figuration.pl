@@ -1761,7 +1761,7 @@ test(c_s1_monotonie_dans_les_regles) :-
     forall(cas(Id, _, _, _),
            forall(( sous_ensemble(T, R), member(X, T), \+ memberchk(X, R) ),
                   ( lire(R, Id, F1), lire([X|R], Id, F2), admissibles(F1, A1), admissibles(F2, A2),
-                    plafond([V]>>lire(V, Id), R, [X], A1, Plafond),
+                    plafond({Id}/[V]>>lire(V, Id), R, [X], A1, Plafond),
                     ( ord_subset(A2, Plafond) -> true ; throw(error(appui_rendu(Id, R, plus(X)), _)) ) ))).
 % § 4 : la trace de diagnostic est « hors des assertions » : la liste reste valide, sans fait figuration
 test(s4_trace_hors_des_assertions) :-
@@ -2203,7 +2203,7 @@ test(gen_c_d_s1_s4) :-
                      union(R1, R2, U),
                      lire_analyse(R1, en, T, [Ws], FA), lire_analyse(U, en, T, [Ws], FU),
                      admissibles(FA, AA), admissibles(FU, AU),
-                     plafond([V, Fs]>>lire_analyse(V, en, T, [Ws], Fs), R1, R2, AA, Plafond),
+                     plafond({T, Ws}/[V, Fs]>>lire_analyse(V, en, T, [Ws], Fs), R1, R2, AA, Plafond),
                      ( ord_subset(AU, Plafond) -> true ; throw(error(appui_rendu(graine(G), T, R1, U), _)) ) ))).
 % le générateur n'est pas à vide : sur les phrases libres, chacune des cinq règles change au moins une lecture
 test(gen_le_generateur_exerce_les_regles) :-

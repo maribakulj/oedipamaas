@@ -803,7 +803,8 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
   erreur. `identifiant` : `"aucune"` pour la liste vide, sinon `"familles-"` et les douze premiers chiffres de l'empreinte. Le validateur
   recalcule l'identifiant et les empreintes à partir de la liste et refuse une politique dont ils ne dérivent pas, ou dont la liste n'est
   pas triée. Aucune famille n'est approuvée à ce jour. Aucune famille à branche n'est approuvable : une entrée dont la signature contient
-  `relationnelle(` lève `domain_error(famille_sans_branche, Entree)` et refuse la politique entière
+  `relationnelle(` lève `domain_error(famille_sans_branche, Entree)` et refuse la politique entière, quel que soit le régime d'identité
+  (1.10) ; une strate à signature de branche lève de même `domain_error(strate_sans_branche, Entree)`
   (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, § 16.2).
 - **La signature d'une famille** (`requetes_iconclass:signature/3`, `signature_famille.pl`) abstrait les seuls mots de la suffisante,
   en gardant la **partition d'égalité de leurs emplacements** (26-27/12, C6) : les mots de `type`, `propriete`, `evenement` et `genre`
@@ -846,7 +847,9 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
 La 1.0 à la 1.8 restent valides, chacune avec sa forme. Aucun statut, classe, preuve, hypothèse ni exploitabilité ne change, et aucun code
 n'est retiré.
 
-**Additifs facultatifs de la 1.9 : de quoi parle l'appui** (`docs/ETIQUETTE_APPUI.md` 1.3 ; option `etiquettes` de `OEDIPAMAAS_SURETE`,
+(La commande écrit la 1.10, ci-dessous.)
+
+**Additifs facultatifs, à partir de la 1.9 : de quoi parle l'appui** (`docs/ETIQUETTE_APPUI.md` 1.3 ; option `etiquettes` de `OEDIPAMAAS_SURETE`,
 désactivée par défaut ; le noyau seulement, quand l'ancrage est acquis par construction) :
 
 - par code, `perimetre_appui` : `{etiquette, regles, version}` ; `etiquette` : `oeuvre`, `mention` ou `indetermine` ; `regles` : la liste triée,
@@ -861,6 +864,60 @@ Le validateur refuse les deux champs quand `versions.reglages.surete` ne contien
 Sans l'un de ces champs, le moteur n'a rien reconnu : l'appui n'est pas pour autant du contenu. Rien d'autre ne change que
 `versions.reglages.surete` : ni les assertions, ni les codes, ni leur ordre, leurs rangs, leurs statuts ou leurs preuves. Réserve : le
 calcul des étiquettes compte dans le délai du document.
+
+**Protocole 1.10 : l'identité des entités et les trois catégories de codes (31/12 ; arbitrages de la propriétaire, Q-P1 à Q-P3).** La
+commande écrit `"protocole": "1.10"` sur toutes les lignes et dans le manifeste. À la forme de la 1.9 s'ajoutent, obligatoires :
+
+- `versions.politique.familles[].regime_identite` : `"sans_objet"` (entrée `famille_justifiee(Signature, Langue)`, admise seulement si la
+  signature n'a aucune paire libre), `"classes_distinctes"` ou `"coreference_comprise"` (entrée `famille_justifiee(Signature, Langue,
+  Regime)`, exigée si elle en a au moins une). L'empreinte d'une famille et celle de la politique couvrent le régime : changer le régime
+  change l'identifiant. Une signature à paire libre **coargumentale** n'est approuvable sous aucun régime : la distinction doit d'abord
+  être écrite dans la requête (`distincts`). De même une signature dont une sélection porte **deux variables d'événement** non
+  identifiées : deux événements de la requête peuvent tomber sur un seul du graphe, et rien ne le dit encore (choix prudent et
+  réversible ; `famille_a_deux_evenements_refusee`). Une entrée non conforme (paires libres sans régime, régime sans paire libre, distinction
+  coargumentale non représentée, régime inconnu) et deux régimes pour un même (Signature, Langue) sont des `domain_error` levées par
+  `codage:familles_de_la_politique/1`, jamais ignorées.
+- **Les paires libres** (`oedipamaas/socle/identite_famille.pl`) : deux variables de référent d'une même sélection de la suffisante que
+  ni des `meme/2` n'identifient ni un `distincts/2` (à `meme` près) ne sépare ; libre dans la suffisante si elle l'est dans au moins une
+  sélection. Coargumentale : dans une sélection où la paire X, Y est libre, un même événement a pour rôles X' identique à X et Y'
+  identique à Y (à `meme` près). Les variables d'événement n'ont pas de paire. Au-delà d'une borne de sélections, `resource_error`, jamais un résultat partiel.
+- **Le statut `etabli`** : sous `classes_distinctes`, un code n'est établi, exploitable ou certifié que s'il le serait à la fois
+  sur toutes ses preuves et sur ses seules preuves dans le régime. Les conditions universelles (preuves acceptées, vérifiées, sans
+  clôture postulée) se lisent donc sur toutes les preuves, et l'existentielle des alias réfutés (au moins une preuve tient sans eux)
+  sur celles du régime. Une preuve hors régime reste montrée ; elle ne compense aucun défaut d'une preuve du régime. Le statut demande au moins une preuve dans le régime : sous
+  `classes_distinctes`, pour chaque paire libre liée par la preuve et présente dans la sélection prouvée, les deux représentants
+  diffèrent (une paire libre dans la suffisante compte même si la sélection prouvée l'identifie par `meme` : la preuve est alors hors
+  régime) ; `sans_objet` et `coreference_comprise` admettent toute preuve. Ce régime et le plafond des versions du libellé
+  (`docs/VERSIONS_LIBELLE.md`) sont deux conditions indépendantes de `etabli` : leurs causes se cumulent dans la raison. Sinon le statut est `etablissable`, la raison
+  d'exploitabilité « etablissable : l'approbation de la famille ne couvre pas la coréférence de deux entités de la requête » (suivie
+  de « ; suffisante renforcée (R) » avec la note). Les preuves ne sont ni retirées ni changées. Sans paire libre ou sous
+  `coreference_comprise`, toutes les preuves comptent, comme avant. Les champs descriptifs (`hypotheses`, `qualification`,
+  `usage.appui_lexical`, `usage.rang`) restent calculés sur toutes les preuves.
+- `versions.politique.strates` : la liste (vide à ce jour) des strates qualifiées, `{id, langue, signature, natures, niveau, mesure,
+  versions: {k, base, regles}}`, triée par `id` ; l'empreinte de la politique les couvre (sans strate, l'empreinte et l'identifiant
+  restent ceux de la 1.9 ; avec, l'identifiant commence par `politique-`).
+- `versions.politique.versions_attestees` : les entrées de la politique des versions (`docs/VERSIONS_LIBELLE.md`), attestations
+  `{signature, langue, notations, qualification: {id, date, reference}}` et exclusions `{notation, langue, source}`, toutes en chaînes,
+  dans l'ordre standard des termes. `notations` est la population figée de l'attestation : liste non vide de chaînes non vides,
+  strictement croissante, obligatoire ; une notation hors de la liste n'est pas couverte. L'empreinte de la politique couvre ces
+  entrées, listes comprises (aucune entrée : l'identifiant et l'empreinte ne changent pas ; sinon l'identifiant commence par
+  `politique-`).
+- par code, `versions_libelle` : `null` si la famille du code n'est pas justifiée ; sinon, par langue de l'édition, dans l'ordre des
+  langues, `{langue, etat, raison}`, `etat` parmi `absente`, `contredite`, `non_formalisee`, `formalisee` ; `raison` (la source de la
+  contradiction, ou la raison de non-formalisation) est nulle pour les deux autres états.
+- par preuve, `identites` : la liste (souvent vide) des paires libres liées par cette preuve, `{variables: ["x","y"], nature:
+  "simple"|"coargumentale", classes: "meme"|"differentes"}`, triée. C'est un constat sur la preuve : `differentes` dit deux classes
+  du graphe, **pas** que deux individus sont établis distincts (monde ouvert).
+- par code, `categorie: {classe, raison, strate}` (`docs/USAGES_SORTIE.md`, § 3 ter) ; au manifeste, `codes_par_categorie`, un compte
+  par classe (les quatre clés toujours présentes).
+
+Le validateur contrôle en 1.10 les listes fermées, l'identité de la politique (familles, strates et versions attestées),
+`versions_libelle` nul si et seulement si `qualification.famille_justifiee` est faux (une langue une fois, dans l'ordre), et : `categorie.classe == "etabli"`
+⇒ `usage.classe == "certifie"` ; `"conditionnel_qualifie"` ⇒ statut `conditionnel` et `strate` non nulle présente dans
+`versions.politique.strates` ; `strate` nulle pour les autres classes ; `"hors_categorie"` ⇔ `usage.classe == "hors_usage"`. La 1.0 à la
+1.9 restent valides, chacune avec sa forme (les champs de la 1.10 y sont refusés). La fusion des deux passes accepte des passes 1.10
+et recalcule la catégorie d'après les champs fusionnés (un code de rang 2 est au mieux `exploratoire_non_qualifie`). Sans politique
+(listes vides, l'état de production), aucun statut, preuve, exploitabilité ni usage ne change : seuls ces champs s'ajoutent.
 
 ## 4. Les dépendances par catégorie
 

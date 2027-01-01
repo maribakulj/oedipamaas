@@ -23,14 +23,21 @@
         même pour decision_des_versions/5.
 
     La politique des versions : chaque clause de versions_attestees/1 est une liste d'entrées
-        version_attestee(Signature, Langue, qualification(Id, Date, Reference))
+        version_attestee(Signature, Langue, notations(Notations), qualification(Id, Date, Reference))
         version_exclue(Notation, Langue, Source)
     Signature : chaîne canonique (signature_famille.pl) ; Langue, Notation : atomes ; Source, Id, Date, Reference : termes clos non vides.
+    Notations : la population figée de l'attestation, liste propre et non vide d'atomes renseignés (ni vides ni faits de blancs),
+    strictement croissante dans l'ordre standard. C'est un plafond : une notation hors de la liste n'est pas couverte (comme si
+    l'attestation n'existait pas), une notation de la liste dont la signature diffère, absente de l'édition ou non compilée, ne l'est
+    pas non plus, sans erreur ; une exclusion ou un défaut du registre prime. Toute autre forme, celle sans population comprise, est
+    une erreur.
     Vide par défaut. politique_des_versions(-Entrees) : triées ; une entrée mal formée est une erreur, jamais ignorée.
 
     decision_des_versions(+N, +LQ, +Type, +Requete, -Decision) (§ 1.3)
         versions_etablies(attestee(Id))   la version LQ est formalisee et la signature exacte de (Type, Requete) a une attestation dans LQ
-                                          (plusieurs : la première dans l'ordre des entrées) ; les autres versions ne bloquent plus ;
+                                          dont la population contient N (plusieurs : celle dont le terme qualification est le premier dans
+                                          l'ordre standard, quels que soient l'ordre d'écriture et les populations) ; les autres versions
+                                          ne bloquent plus ;
         versions_etablies(seule)          LQ formalisee, sans attestation, et aucune autre version présente ;
         versions_non_etablies([L-Etat])   sinon : les versions bloquantes, triées par langue : la version LQ si elle n'est pas formalisee
                                           (contredite, non formalisée ou absente : jamais établie, même attestée ou seule), et chaque autre
@@ -87,8 +94,8 @@ politique_des_versions(Entrees) :-
     sort(Toutes, Entrees).
 
 controler_entree(E) :-
-    (   nonvar(E), E = version_attestee(Sig, L, Q), string(Sig), atom(L), nonvar(Q), Q = qualification(Id, Date, Ref),
-        maplist(renseigne, [L, Id, Date, Ref])
+    (   nonvar(E), E = version_attestee(Sig, L, P, Q), string(Sig), atom(L), nonvar(P), P = notations(Ns), population(Ns),
+        nonvar(Q), Q = qualification(Id, Date, Ref), maplist(renseigne, [L, Id, Date, Ref])
     ->  % la garde de codage:controler_entree/1 (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2) : aucune famille à branche
         ( sub_string(Sig, _, _, _, "relationnelle(") -> domain_error(famille_sans_branche, E) ; true ),
         ( signature_valide(Sig) -> true ; domain_error(signature_de_famille, E) )
@@ -96,6 +103,12 @@ controler_entree(E) :-
     ->  true
     ;   domain_error(entree_de_la_politique_des_versions, E)
     ).
+
+% la population d'une attestation : liste propre, non vide, d'atomes renseignés, strictement croissante (donc sans doublon)
+population(Ns) :-
+    is_list(Ns), Ns = [_|_], maplist(notation_renseignee, Ns), sort(Ns, Tries), Tries == Ns.
+
+notation_renseignee(N) :- atom(N), renseigne(N).
 
 % un terme clos et non vide : ni [], ni un texte vide ou fait de blancs
 renseigne(T) :- ground(T), T \== [], \+ ( ( atom(T) ; string(T) ), blanc(T) ).
@@ -163,19 +176,23 @@ decision_des_versions(N, LQ, Type, Requete, Decision) :-
     (   EtatLQ \== formalisee
     ->  msort([LQ-EtatLQ|Autres], Bloquantes),
         Decision = versions_non_etablies(Bloquantes)
-    ;   attestation(LQ, Type, Requete, Id)
+    ;   attestation(N, LQ, Type, Requete, Id)
     ->  Decision = versions_etablies(attestee(Id))
     ;   Autres == []
     ->  Decision = versions_etablies(seule)
     ;   Decision = versions_non_etablies(Autres)
     ).
 
-% la signature n'est calculée que s'il existe une attestation dans la langue de la requête
-attestation(LQ, Type, Requete, Id) :-
+% la signature n'est calculée que si une attestation dans la langue de la requête contient la notation
+attestation(N, LQ, Type, Requete, Id) :-
     politique_des_versions(Politique),
-    memberchk(version_attestee(_, LQ, _), Politique),
+    include(attestation_de(N, LQ), Politique, Attestations),
+    Attestations \== [],
     signature(Type, Requete, Sig),
-    memberchk(version_attestee(Sig, LQ, qualification(Id, _, _)), Politique).
+    findall(Q, member(version_attestee(Sig, LQ, _, Q), Attestations), Qualifications),
+    msort(Qualifications, [qualification(Id, _, _)|_]).          % le départage : la qualification seule, jamais la population
+
+attestation_de(N, LQ, version_attestee(_, L, notations(Ns), _)) :- L == LQ, memberchk(N, Ns).
 
 plafond_des_versions(Decision, Statut0, Statut) :-
     must_be(nonvar, Decision),

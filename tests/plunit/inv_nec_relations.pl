@@ -324,7 +324,7 @@ necessaire_json(interrompue(etablie_sous_hypotheses), true).
 necessaire_json(mal_formee, null).
 
 % avec_annexe(+Codes, +Valeur, -Codes') : la même liste de codes, l'annexe Necessaire de chacun remplacée
-avec_annexe(Cs0, V, Cs) :- maplist([code(N, S, D, annexe(C, _)), code(N, S, D, annexe(C, V))]>>true, Cs0, Cs).
+avec_annexe(Cs0, V, Cs) :- maplist({V}/[code(N, S, D, annexe(C, _)), code(N, S, D, annexe(C, V))]>>true, Cs0, Cs).
 
 % les verdicts du vérificateur : chaque preuve d'un code est acceptée par codage (le statut en dépend) ; ils sont notés comme le fait la commande
 verdicts_de(R, Vs) :-

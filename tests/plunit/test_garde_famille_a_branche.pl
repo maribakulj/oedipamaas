@@ -60,7 +60,19 @@ requete_branche(requete(n, ou([nom(v(p), ['SONS OF NOAH']),
                                               nom(v(dr_x1), ['NOAH'])])]))).
 
 entree_branche(famille_justifiee(S, en)) :- sig_branche(S).
-entrees_valides(Es) :- findall(famille_justifiee(S, L), ( sig_valide(_, _, S), member(L, [en, fr]) ), Es).
+entrees_valides(Es) :- findall(E, ( sig_valide(_, F, S), member(L, [en, fr]), entree_de(F, S, L, E) ), Es).
+
+% protocole 1.10 (spécification de l'identité, A.2) : une signature dont une sélection porte deux variables non identifiées ne
+% s'approuve qu'avec un régime d'identité (arité 3). Calculé ici d'après la requête (ni événement, ni meme/2, ni distincts/2 dans ce
+% fichier), sans le module du moteur : un « et » réunit les variables de ses atomes, un « ou » les garde séparées
+entree_de(F, S, L, E) :-
+    (   deux_variables(F) -> E = famille_justifiee(S, L, coreference_comprise) ; E = famille_justifiee(S, L) ).
+deux_variables(ou(Fs)) :- !, member(F, Fs), deux_variables(F), !.
+deux_variables(et(Fs)) :- !,
+    ( memberchk(ou(_), Fs) -> domain_error(et_sans_ou, et(Fs)) ; true ),       % forme que cette aide ne sait pas lire : jamais en silence
+    variables_de(Fs, [_, _|_]).
+deux_variables(A) :- variables_de(A, [_, _|_]).
+variables_de(T, Vs) :- findall(X, ( sub_term(V, T), nonvar(V), V = v(X) ), Xs), sort(Xs, Vs).
 
 sha256_canonique(Terme, H) :-
     with_output_to(string(S), write_canonical(Terme)),
@@ -129,10 +141,11 @@ test(presque_la_sous_chaine_garde_l_erreur_de_signature,
 test(le_mot_sans_parenthese_est_approuve) :-
     Q = requete(n, relation(v(x), relationnelle, v(y))),
     signature(classe, Q, S), assertion(sub_string(S, _, _, _, "relationnelle")),
-    avec_politique([famille_justifiee(S, en)],
+    E = famille_justifiee(S, en, coreference_comprise),                   % deux variables : un régime est exigé (1.10)
+    avec_politique([E],
                    ( issue(codage:familles_de_la_politique(Es), I),
                      issue(codage:famille_de_requete_justifiee(classe/1/[[type]], Q, en), J) )),
-    assertion(I == vrai), assertion(J == vrai), assertion(Es == [famille_justifiee(S, en)]).
+    assertion(I == vrai), assertion(J == vrai), assertion(Es == [E]).
 
 :- end_tests(garde_negatifs).
 
@@ -143,7 +156,7 @@ mal_formee(E) :- sig_branche(S), member(L, [_, f(x), "en", 1, []]), E = famille_
 mal_formee(famille_justifiee(A, en)) :- sig_branche(S), atom_string(A, S).
 mal_formee(famille_justifiee(Cs, en)) :- sig_branche(S), string_codes(S, Cs).
 mal_formee(famille_justifiee(T, en)) :- sig_branche(S), term_string(T, S).
-mal_formee(famille_justifiee(S, en, x)) :- sig_branche(S).
+mal_formee(famille_justifiee(S, en, x, y)) :- sig_branche(S).        % l'arité 3 est admise depuis le protocole 1.10 (test suivant)
 mal_formee(famille_justifiee(S)) :- sig_branche(S).
 mal_formee(famille(S, en)) :- sig_branche(S).
 mal_formee(S) :- sig_branche(S).
@@ -154,6 +167,11 @@ mal_formee(scene/1/["relationnelle("]).
 test(entree_mal_formee_garde_son_erreur, [forall(mal_formee(E))]) :-
     avec_politique([E], issue(codage:familles_de_la_politique(_), I)),
     assertion(( I = erreur(domain_error(famille_justifiee, E2)), E2 =@= E )).
+
+% protocole 1.10 : l'arité 3 est une forme connue ; une signature à branche y est refusée par la garde, quel que soit le régime
+test(arite_3_refusee_par_la_garde, [forall(member(R, [classes_distinctes, coreference_comprise, x]))]) :-
+    sig_branche(S), E = famille_justifiee(S, en, R),
+    toutes_les_voies_refusent([[E]], E).
 
 % le contrôle de forme reste inchangé sans la sous-chaîne
 test(entree_mal_formee_sans_branche_inchangee,
@@ -194,22 +212,22 @@ test(mele_entre_deux_clauses, [forall(member(Ordre, [avant, apres]))]) :-
 
 % l'entrée à branche triée après toutes les autres (« zzz ») : elle n'est pas sautée pour autant
 test(entree_a_branche_triee_en_dernier) :-
-    entrees_valides(Vs), B = famille_justifiee("zzz relationnelle(", en),
+    entrees_valides(Vs), B = famille_justifiee("zzz relationnelle(", en, classes_distinctes),     % arité 3 : triée après les arités 2
     append(Vs, [B], Es), sort(Es, Triees), assertion(last(Triees, B)),
     toutes_les_voies_refusent([Es], B).
 
 % la requête dont la signature est approuvée dans la même politique n'est pas justifiée : erreur, ni succès ni échec muet
 test(aucune_certification_par_la_politique_refusee) :-
-    sig_valide(Type, F, S), entree_branche(B),
-    avec_politique([famille_justifiee(S, en), B],
+    sig_valide(Type, F, S), entree_de(F, S, en, V), entree_branche(B),
+    avec_politique([V, B],
                    issue(codage:famille_de_requete_justifiee(Type/1/[[type]], requete(p, F), en), I)),
     assertion(refus_de_branche(B, I)).
 
 % la clause fautive retirée, la politique sert de nouveau : le refus ne laisse pas d'état
 test(apres_le_refus_la_politique_valide_sert) :-
-    sig_valide(Type, F, S), entree_branche(B),
-    avec_politique([famille_justifiee(S, en), B], issue(codage:familles_de_la_politique(_), I)),
-    avec_politique([famille_justifiee(S, en)],
+    sig_valide(Type, F, S), entree_de(F, S, en, V), entree_branche(B),
+    avec_politique([V, B], issue(codage:familles_de_la_politique(_), I)),
+    avec_politique([V],
                    issue(codage:famille_de_requete_justifiee(Type/1/[[type]], requete(p, F), en), J)),
     assertion(refus_de_branche(B, I)), assertion(J == vrai).
 
@@ -220,8 +238,9 @@ test(apres_le_refus_la_politique_valide_sert) :-
 :- begin_tests(garde_sans_branche).
 
 test(signature_connue_approuvee_dans_sa_langue_seulement, [forall(sig_valide(Type, F, S))]) :-
-    avec_politique([famille_justifiee(S, en)],
-                   ( assertion(codage:familles_de_la_politique([famille_justifiee(S, en)])),
+    entree_de(F, S, en, E),
+    avec_politique([E],
+                   ( assertion(codage:familles_de_la_politique([E])),
                      assertion(codage:famille_justifiee(S, en)),
                      assertion(\+ codage:famille_justifiee(S, fr)),
                      assertion(codage:famille_de_requete_justifiee(Type/1/[[type]], requete(p, F), en)),
@@ -303,7 +322,7 @@ requete_sans_branche(requete(n, F)) :-
 langue(L) :- random_member(L, [en, fr, essai, 'é']).
 
 entree_a_branche_alea(famille_justifiee(S, L)) :- requete_a_branche(Q), signature(individu, Q, S), langue(L).
-entree_valide_alea(Q-famille_justifiee(S, L)) :- requete_sans_branche(Q), signature(scene, Q, S), langue(L).
+entree_valide_alea(Q-E) :- requete_sans_branche(Q), signature(scene, Q, S), langue(L), Q = requete(_, F), entree_de(F, S, L, E).
 
 % une chaîne quelconque autour de la sous-chaîne (la garde ne lit pas la signature, elle cherche la sous-chaîne)
 chaine_piegee(S) :-
@@ -323,12 +342,12 @@ un_cas :-
     % prémisses : les entrées à branche portent la sous-chaîne et sont canoniques, les autres ne la portent pas
     forall(member(famille_justifiee(S, _), Bs),
            ( assertion(sub_string(S, _, _, _, "relationnelle(")), assertion(signature_valide(S)) )),
-    forall(member(famille_justifiee(S2, _), Vs), assertion(\+ sub_string(S2, _, _, _, "relationnelle("))),
+    forall(( member(V2, Vs), arg(1, V2, S2) ), assertion(\+ sub_string(S2, _, _, _, "relationnelle("))),
     % sans les entrées à branche : acceptée, triée, chaque requête justifiée dans sa langue
     sort(Vs, Triees),
     avec_politique(Vs,
                    ( issue(codage:familles_de_la_politique(Es), I0), assertion(I0-Es == vrai-Triees),
-                     forall(member(Q-famille_justifiee(_, L), QVs),
+                     forall(( member(Q-V3, QVs), arg(2, V3, L) ),
                             assertion(codage:famille_de_requete_justifiee(scene/1/[[type]], Q, L))) )),
     % avec elles, mêlées au hasard en une ou plusieurs clauses : refusée par l'une d'elles, sur les deux voies générales
     append(Bs, Vs, Toutes0), random_permutation(Toutes0, Toutes), eclater(Toutes, Listes),
@@ -359,7 +378,7 @@ test(graine_variable) :- graine_variable(G), campagne(G, 100).
 
 % --- Les attestations de version (§ 16.2, dernière phrase) ------------------------------------------------------------------------
 
-attestation(S, L, version_attestee(S, L, qualification(essai, '2027-01-01', reference))).
+attestation(S, L, version_attestee(S, L, notations(['Z1']), qualification(essai, '2027-01-01', reference))).
 
 avec_attestations(Listes, Goal) :-
     setup_call_cleanup(maplist([L, R]>>assertz(versions_libelle:versions_attestees(L), R), Listes, Refs),
@@ -417,7 +436,7 @@ test(presque_la_sous_chaine,
 
 % limite : la garde vient après le contrôle de forme ; une entrée mal formée qui porte la sous-chaîne garde son erreur
 test(entree_mal_formee, [forall(member(Q, [qualification(essai, '', reference), qualification(essai), aucune]))]) :-
-    sig_branche(S), E = version_attestee(S, en, Q),
+    sig_branche(S), E = version_attestee(S, en, notations(['Z1']), Q),
     issue(versions_libelle:controler_entree(E), I),
     assertion(( I = erreur(domain_error(D, E2)), E2 =@= E, D \== famille_sans_branche )).
 

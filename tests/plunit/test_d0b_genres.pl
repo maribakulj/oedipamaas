@@ -173,7 +173,7 @@ id_doc(Id, Nom, IdDoc) :- format(atom(IdDoc), "~w_~w", [Id, Nom]).
 
 :- begin_tests(d0b_protocole).
 
-test(p_version) :- protocole:version_protocole(V), assertion(V == "1.9").
+test(p_version) :- protocole:version_protocole(V), assertion(V == "1.10").
 
 % A2 amendé : la liste des champs documentés couvre la version en vigueur, et chaque entrée est bien écrite dans le document qu'elle cite
 test(a2_champs_documentes_a_jour) :-
@@ -327,11 +327,12 @@ a1_lot_ref(Sorties) :-
     a1_docs(Docs), lot_sur_base_ref(a1_noyau_ref, Docs, Exit, Sorties, Err),
     (   Exit == 0 -> true ; format(user_error, "  la commande a rendu le code ~w : ~s~n", [Exit, Err]), throw(error(commande_en_echec(Exit), _)) ).
 
-% témoins de la liste fermée (sur des codes écrits à la main, sans commande). C_partiel : un code de définition partielle tel que la 1.9 l'écrit
+% témoins de la liste fermée (sur des codes écrits à la main, sans commande). C_partiel : un code de définition partielle tel que la 1.10 l'écrit
 code_essai(StatutCompilation, Classe, Raison,
            _{notation: "11A", complet: true, compilation: _{statut: StatutCompilation, raisons: []},
+             categorie: _{classe: "exploratoire_non_qualifie", raison: "r", strate: null}, versions_libelle: null,
              exploitabilite: _{exploitable: false, raisons: []},
-             satisfaction: _{statut: "etabli", preuves: [_{terme: "p", rang: 1, temoins: [], type_preuve: "mot_egal", sans_lien_lexical: false}]},
+             satisfaction: _{statut: "etabli", preuves: [_{terme: "p", identites: [], rang: 1, temoins: [], type_preuve: "mot_egal", sans_lien_lexical: false}]},
              usage: _{classe: Classe, appui_lexical: "mot_egal_type", raison: Raison, nature: "presentation", rang: 1, sans_lien_lexical: false}}).
 code_essai_1_4(StatutCompilation, Raison,
                _{notation: "11A", complet: true, compilation: _{statut: StatutCompilation, raisons: []},
@@ -343,7 +344,7 @@ raison_1_4("règle 2 : statut etabli, code complet, appui lexical mot_egal_type"
 raison_1_6("règle 2 : statut etabli, code complet, définition compilée, appui lexical mot_egal_type").
 ramene(C0, C) :- ramener_a_la_1_4(_{codes: [C0]}, S), S.codes = [C].
 meme_json(A, B) :- aide_r:canon_sha(A, H1), aide_r:canon_sha(B, H2), H1 == H2.
-% positif : champs 1.7 à 1.9 ignorés ; partielle rétrogradée et compilee avec « définition compilée » reviennent à la forme 1.4
+% positif : champs 1.7 à 1.10 ignorés ; partielle rétrogradée et compilee avec « définition compilée » reviennent à la forme 1.4
 test(a1_admis_positif) :-
     raison_retrogradee(R3), raison_1_4(R14), raison_1_6(R16),
     code_essai("partielle", "exploratoire", R3, P0), ramene(P0, P), code_essai_1_4("partielle", R14, AttP), assertion(meme_json(P, AttP)),
@@ -356,13 +357,18 @@ test(a1_admis_champ_hors_liste) :-
     raison_retrogradee(R3), raison_1_4(R14), code_essai("partielle", "exploratoire", R3, P0),
     ramene(P0.put(champ_invente, 1), P), code_essai_1_4("partielle", R14, Att),
     assertion(\+ meme_json(P, Att)), assertion(P.champ_invente == 1).
+% limite : les champs de la 1.10 ne sont ignorés qu'à leurs emplacements documentés
+test(a1_admis_limite_1_10) :-
+    raison_retrogradee(R3), code_essai("partielle", "exploratoire", R3, P0),
+    ramene(P0.put(identites, []), P1), assertion(P1.identites == []),
+    ramene(P0.put(usage/categorie, "x"), P2), assertion(P2.usage.categorie == "x").
 % limite : « rang » n'est ignoré qu'à ses emplacements documentés ; une autre raison sur un code partiel n'est pas restituée
 test(a1_admis_limite) :-
     raison_retrogradee(R3), code_essai("partielle", "exploratoire", R3, P0),
     ramene(P0.put(rang, 1), P1), assertion(P1.rang == 1),
     code_essai("partielle", "exploratoire", "règle 3 : statut etabli, au moins une preuve acceptée", Q0), ramene(Q0, Q),
     assertion(Q.usage.classe == "exploratoire").
-% négatif, condition par condition : un code partiel auquel manque UNE des conditions de la règle 2 n'est pas restitué (code rendu tel quel, hors champs 1.7 à 1.9)
+% négatif, condition par condition : un code partiel auquel manque UNE des conditions de la règle 2 n'est pas restitué (code rendu tel quel, hors champs 1.7 à 1.10)
 hors_condition(incomplet, P0, P0.put(complet, false)).
 hors_condition(exploitable, P0, P0.put(exploitabilite/exploitable, true)).
 hors_condition(statut_etablissable, P0, P) :-
@@ -463,10 +469,10 @@ test(a1_lecture_ecrite) :-
     (   Pbs == [] -> true ; forall(member(P, Pbs), format(user_error, "  écart : ~p~n", [P])) ),
     assertion(Pbs == []).
 
-test(a1_protocole_1_9) :-
+test(a1_protocole_1_10) :-
     a1_lot(Sorties-M),
-    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.9" ))),
-    assertion(( get_dict(protocole, M, MP), MP == "1.9" )).
+    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.10" ))),
+    assertion(( get_dict(protocole, M, MP), MP == "1.10" )).
 
 % A2 : le chemin historique : mêmes empreintes, aucun champ ni sous-champ hors de ceux que documente le protocole en vigueur (A2-D0b)
 test(a2_chemin_historique_inchange) :-
@@ -639,7 +645,7 @@ test(a5_ligne_1_5_valide) :-
     forall(member(S, Sorties),
            (   protocole:valider_sortie(S, Es), get_dict(document, S, Id),
                (   Es == [] -> true ; format(user_error, "  écart : ~w : ~p~n", [Id, Es]), fail ) )),
-    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.9" ))),
+    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.10" ))),
     forall(member(S, Sorties), assertion(get_dict(lecture, S, _))).
 
 % une ligne avec texte de figure sans `lecture` est refusée, et l'erreur nomme `lecture`
@@ -676,6 +682,15 @@ m_en_trop(L, L1) :- L1 = L.put(autre_cle, "x").
 m_sans(K, L, L1) :- del_dict(K, L, _, L1).
 m_remplace(V, _, V).
 
+% la 1.10 ajoute, par code, categorie et, par preuve, identites (versions.politique est retiré en entier avec les champs 1.9)
+sans_champs_1_10(S0, S) :-
+    get_dict(codes, S0, Cs0), maplist(sans_categorie_1_10, Cs0, Cs), S = S0.put(codes, Cs).
+sans_categorie_1_10(C0, C) :-
+    del_dict(categorie, C0, _, Ca), del_dict(versions_libelle, Ca, _, C1),
+    get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(del_dict_identites, Ps0, Ps),
+    C = C1.put(satisfaction, S0.put(preuves, Ps)).
+del_dict_identites(P0, P) :- del_dict(identites, P0, _, P).
+
 % la ligne écrite (1.8) sans ce que la 1.7 et la 1.8 ajoutent : usage.rang, rang des preuves, versions.k_rangs, versions.second_rang
 % la 1.9 ajoute versions.politique, usage.sans_lien_lexical et, par preuve, temoins, type_preuve et sans_lien_lexical
 sans_champs_1_9(S0, S) :-
@@ -700,7 +715,7 @@ preuve_sans_rang_1_7(P0, P) :- del_dict(rang, P0, R, P), assertion(R == 1).
 
 % les versions antérieures restent valides : la même ligne, étiquetée 1.4 et sans `lecture`
 test(a5_accepte_1_4_sans_lecture) :-
-    ligne_1_5(S19), sans_champs_1_9(S19, S17), sans_champs_1_7(S17, S), del_dict(lecture, S, _, S0), S1 = S0.put(protocole, "1.4"),
+    ligne_1_5(S110), sans_champs_1_10(S110, S19), sans_champs_1_9(S19, S17), sans_champs_1_7(S17, S), del_dict(lecture, S, _, S0), S1 = S0.put(protocole, "1.4"),
     protocole:valider_sortie(S1, Es),
     (   Es == [] -> true ; format(user_error, "  écart : ~p~n", [Es]) ),
     assertion(Es == []).

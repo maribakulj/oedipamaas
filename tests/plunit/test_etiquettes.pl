@@ -755,7 +755,7 @@ test(valeurs_voisines, [forall(( member(V, [etiquette, 'Etiquettes', etiquettes_
 % toute assertion de la lecture sans l'option est là, inchangée (portées, polarités, modalités comprises)
 test(aucune_assertion_ne_change, [forall(ref_lecteur(Id, L, Ref))]) :-
     lire_ref([etiquettes], Id, L, Fs, E), assertion(is_list(E)),
-    exclude([A]>>memberchk(A, Fs), Ref, Manquantes), assertion(Id-L-Manquantes == Id-L-[]),
+    exclude({Fs}/[A]>>memberchk(A, Fs), Ref, Manquantes), assertion(Id-L-Manquantes == Id-L-[]),
     forall(( member(K, [portee, polarite, modalite, enonciateur]), G =.. [K, _, _] ),
            ( aggregate_all(count, member(G, Fs), N1), aggregate_all(count, member(G, Ref), N0),
              assertion(Id-K-N1 == Id-K-N0) )).

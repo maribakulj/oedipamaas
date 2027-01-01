@@ -248,12 +248,14 @@ DIFFERENCES_PERMISES_DOCUMENT = {"protocole", "qualification", "complet_diagnost
                                  "versions.second_rang",                                                             # deux modes : la 1.8
                                  "versions.politique", "codes[].usage.sans_lien_lexical",                            # politique et témoins : la 1.9
                                  "codes[].satisfaction.preuves[].temoins", "codes[].satisfaction.preuves[].type_preuve",
-                                 "codes[].satisfaction.preuves[].sans_lien_lexical"}
+                                 "codes[].satisfaction.preuves[].sans_lien_lexical",
+                                 "codes[].categorie", "codes[].satisfaction.preuves[].identites", "codes[].versions_libelle"}    # la 1.10
 DIFFERENCES_PERMISES_MANIFESTE = {"protocole", "incomplets_diagnostiques", "documents_sans_description",      # D0 (A1, C3) : la 1.4 ajoute le compteur
                                   "documents_par_ancrage", "versions.marqueurs_recit",                          # D0-b, D-r : la 1.5 ajoute le compteur par ancrage et la liste M
                                   "versions.k_rangs",                                                             # deux rangs : la 1.7
                                   "versions.second_rang",                                                         # deux modes : la 1.8
-                                  "versions.politique"}                                                           # la 1.9
+                                  "versions.politique",                                                            # la 1.9
+                                  "codes_par_categorie"}                                                           # la 1.10
 
 
 @pytest.mark.parametrize("nom", sorted(LOTS))
@@ -274,7 +276,7 @@ def test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee(lots, n
         vues |= diff
         # D0 (A2, A1-3) : ces lots n'ont aucun titre ; declarations et figure n'y paraissent pas (leur apparition sur un document sans titre est un échec)
         assert "declarations" not in o and "figure" not in o, o["document"]
-        assert (o["protocole"], q["protocole"]) == ("1.9", "1.2")      # la commande écrit la 1.9
+        assert (o["protocole"], q["protocole"]) == ("1.10", "1.2")     # la commande écrit la 1.10
         if o["erreur"] is None:
             assert o["versions"]["k_rangs"] == "absents", o["document"]    # le K de la CI ne publie pas rang_relation/2
             assert o["versions"]["second_rang"] == "sans_objet", o["document"]    # ni de manifeste (adaptateur historique)
@@ -383,7 +385,7 @@ def test_b_projection_negatif_toute_cle_ou_valeur_inattendue_leve_une_erreur():
     casse(lambda m: m.pop("complet_diagnostic"))
     casse(lambda m: m.pop("interruption_diagnostique"))
     casse(lambda m: m.update(protocole="1.2"))
-    casse(lambda m: m.update(protocole="2.0"))      # la 1.9 est projetable ; la 2.0 est inconnue
+    casse(lambda m: m.update(protocole="2.0"))      # la 1.10 est projetable ; la 2.0 est inconnue
     casse(lambda m: m.update(qualification=m["qualification"].replace(proj.PHRASE_QUALIFICATION_1_3, "")))                 # phrase absente
     casse(lambda m: m.update(qualification=m["qualification"] + " " + proj.PHRASE_QUALIFICATION_1_3))                      # phrase deux fois
     casse(lambda m: m.update(qualification=m["qualification"] + " fin"))                                                     # pas en fin de chaîne
@@ -854,7 +856,7 @@ def test_e_lot_vide_un_fichier_vide_des_comptes_a_zero_et_le_code_0(base, tmp_pa
     assert (m["documents"], m["erreurs"], m["incomplets"], m["lignes_vides"], m["codes"]) == (0, 0, 0, 0, {})
     assert all(m["couts_ms"][ph] is None for ph in PHASES)               # aucune valeur mesurée : pas d'agrégat (null, que le validateur accepte)
     assert (recap["documents"], recap["erreurs"], recap["incomplets"]) == (0, 0, 0)
-    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.9"
+    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.10"
 
 
 def test_e_lot_de_lignes_blanches_aucune_ligne_de_sortie_et_les_lignes_vides_comptees(base, tmp_path):

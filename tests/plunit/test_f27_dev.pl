@@ -22,6 +22,7 @@
 :- use_module(connaissances_gen, []).
 :- use_module(connaissances_essai).
 :- use_module(familles_d_essai, []).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -323,8 +324,8 @@ nomme(Es, Ch) :- member(erreur(Ch, _), Es), !.
 
 :- begin_tests(f27_protocole).
 
-test(la_commande_ecrit_la_1_9_et_les_versions_anterieures_restent_connues) :-          % la 1.9 (politique, témoins) s'ajoute
-    version_protocole(V), assertion(V == "1.9"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+test(la_commande_ecrit_la_1_10_et_les_versions_anterieures_restent_connues) :-         % la 1.10 (identité, catégories) s'ajoute
+    version_protocole(V), assertion(V == "1.10"), versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 
 test(le_document_1_3_conforme_est_accepte) :- doc13(D), valide(D, Es), assertion(Es == []).
 
@@ -451,7 +452,7 @@ test(la_ligne_d_un_document_diagnostiquement_incomplet, [setup(famille_f_justifi
     Doc = _{id: "d1", options: _{}},
     oedipamaas:document_du_calcul(_, Vs, Doc, ok(Js, Ecartes, SS, Complet, "budget", "satisfaction", [], CD, ID), 30000, lecture,
                                   _{lecture: 1, compilation: 1, indexation: 1, raisonnement: 1, verification: 1}, true, L),
-    assertion(L.protocole == "1.9"), assertion(L.complet == true), assertion(L.interruption == null),
+    assertion(L.protocole == "1.10"), assertion(L.complet == true), assertion(L.interruption == null),
     assertion(L.complet_diagnostic == false), assertion(L.interruption_diagnostique.cause == "delai"),
     assertion(L.interruption_diagnostique.necessaires_interrompues == 2),
     assertion(L.ecartes == []), assertion(L.diagnostic.sans_suffisante == ["f27_s"]),
@@ -487,5 +488,9 @@ installer_retards_et_mock :-
     wrap_predicate(satisfaction:satisfaire_lot(_, _, _, _, Rs), retards_requetes, W, oedipamaas:noter_retards(Rs, W)).
 retirer_retards_et_mock :- retirer_retards, retirer_mock.
 % les requêtes d'essai installées sont approuvées le temps du test : un code établi n'écrit alors aucune erreur de cohérence (I3)
-famille_f_justifiee :- retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes.
+% depuis la 1.10 (VER-26), la traduction lit les versions du libellé d'un code dont la famille est justifiée : chaque notation d'essai a
+% son libellé dans la langue de la traduction (fr), et l'absence de registre des défauts est déclarée (libelles_d_essai.pl)
+famille_f_justifiee :-
+    retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
+    libelle_d_essai(f27_e, fr), libelle_d_essai(f27_s, fr).
 retirer_famille_f :- retractall(codage:familles_justifiees(_)).
