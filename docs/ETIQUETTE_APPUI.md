@@ -4,6 +4,8 @@
 échoué (`docs/mesures/DISCOURS_0101.md`) : elle perdait des codes justes. **Hypothèse nouvelle, question nouvelle.** On ne demande plus « peut-on retirer ce code ? », mais
 « sait-on dire de quoi parle le mot qui l'appuie ? ». L'échec du filtre demeure, et cette option ne permet pas de le rejouer : elle ne retire rien.
 
+**État (1/1/2027) : non qualifiée.** Sur des notices neuves, aucune étiquette n'atteint le critère, ni en français ni en anglais (`docs/mesures/ETIQUETTES_0101.md`). L'option reste désactivée ; ne pas s'appuyer sur ses valeurs.
+
 ## 1. Ce que dit l'étiquette
 
 Elle porte sur l'**appui**, non sur la justesse du code. « Pierre noire sur papier » appuie à tort le code de l'apôtre Pierre ; l'étiquette dit seulement, et avec raison, que

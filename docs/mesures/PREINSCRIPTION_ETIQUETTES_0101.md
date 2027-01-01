@@ -66,3 +66,5 @@ règle et sont exclues ; l'unité y était le code et non le mot. Le même écar
 
 **Toujours publiés** : les comptes par règle (D2, D3-a à D3-d, D4), par strate, la part des textes qui portent chaque étiquette, la justesse pondérée par la taille des strates (le verdict porte sur des strates à parts égales, non sur la population), en anglais les
 comptes par institution, et les mots sur lesquels elle se trompe, sans citer les notices.
+
+**Résultat** : `docs/mesures/ETIQUETTES_0101.md` (ajout du 1/1, après la mesure ; rien d'autre n'a changé au-dessus).
