@@ -485,10 +485,12 @@ fusionner_document(Rangs, I2, L1, L2, L, Sans) :-
 % 1.10 : la catégorie de chaque code, d'après ses champs fusionnés (une ligne en erreur n'a pas de codes : inchangée)
 recategoriser(L0, L) :-
     (   L0.protocole == "1.10", get_dict(codes, L0, Cs0), is_list(Cs0)
-    ->  maplist([C0, C]>>( categorie_fusionnee(C0, Cat), C = C0.put(categorie, Cat) ), Cs0, Cs),
+    ->  maplist(recategoriser_un_code, Cs0, Cs),
         L = L0.put(codes, Cs)
     ;   L = L0
     ).
+% un prédicat nommé : une notation de dict dans le corps d'une lambda serait évaluée avant l'appel, le code encore libre
+recategoriser_un_code(C0, C) :- categorie_fusionnee(C0, Cat), put_dict(categorie, C0, Cat, C).
 
 % sans jumelle, la ligne est sans identifiant (document null : une ligne d'entrée illisible, en erreur)
 motifs(L1, L2, Ms) :-
