@@ -502,3 +502,4 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 31/12 | PR #132 : partition de `Tetes` mot à mot (§ 17.3) | prolog-engineer | Sonnet (frontmatter) | trailers des commits | aucune | `oedipamaas/socle/signature_famille.pl` |
 | 31/12 | PR #132 : tests de la partition de `Tetes` d'après la spécification | test-engineer | Sonnet (frontmatter) | trailers des commits | aucune | `tests/plunit/test_signature_tetes.pl` |
 | 31/12 | PR #132 : tests de l'ordre des étapes et du statut (§ 17.5), sonde | test-engineer | Sonnet (frontmatter) | trailers des commits | aucune ; 11 mutants tués | `tests/plunit/test_ordre_designation_fcr.pl` |
+| 01/01 | PR #132 : attendu de `test_rp_impl.pl` pour les libellés lus par Stanza, dérivé de main et de la règle R-P | test-engineer | Sonnet (frontmatter) | trailers des commits | aucune | `tests/plunit/test_rp_impl.pl` |
