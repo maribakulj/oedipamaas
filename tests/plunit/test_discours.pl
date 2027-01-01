@@ -1,4 +1,4 @@
-/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.2, option
+/*  Ce qu'une notice dit de l'œuvre sans le montrer : docs/DISCOURS_SUR_L_OEUVRE.md 1.3, option
     OEDIPAMAAS_SURETE=discours. Tests écrits d'après la seule spécification, par un autre agent que l'implémenteur.
     Aucune valeur attendue ne vient d'une sortie du moteur. Les phrases sont inventées ; les analyses
     (donnees_portee/arbres_discours.pl) sont celles d'UDPipe, recopiées telles quelles.
@@ -21,9 +21,8 @@
     NON TESTÉ, parce que la spécification ne tranche pas : « vit » (voir) ; les mots étiquetés PROPN dans une fiche
     technique ; le sens retenu pour la racine « metal » (un complément « bronze » : les alliages sont ou non dessous) ;
     « Cette lettre » (WOLF donne à « lettre » un sens de personne, qui l'exclut de D3-a ; D3-b et D3-d ne disent pas si
-    un démonstratif les vaut) ; le sort d'un complément non ancré d'un objet ancré (D3-c, « fan ») ; les titres dont
-    la tête nomme une œuvre tout en disant le sujet (« Danse paysanne », « Peasant dance » : « danse » est sous la racine
-    art et n'a ni sens de personne ni de lieu, D4 la retire ; contraire à l'attente des titres, à arbitrer).
+    un démonstratif les vaut) ; le sort d'un complément non ancré d'un objet ancré (D3-c, « fan ») ; « stands near the
+    painting » (X2 ne le tient pas pour l'œuvre désignée) ; les hyponymes de la danse.
 
     PRÉREQUIS. Les tests de l'effet demandent OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf : WordNet 3.0 et WOLF) ;
     sans elle ils sont SAUTÉS, avec un message. Le test du chemin du noyau demande en plus OEDIPAMAAS_UDPIPE et
@@ -176,6 +175,14 @@ retire(d1, d1_mit_fr,        ['roi', 'mit', 'couronne']).             % « mettr
 retire(d1, d1_ecrivirent_fr, ['moines', 'écrivirent', 'lettre']).      % pluriel : pas une forme en -it
 garde(d1, d1_ecrivit_fr,     ['moine', 'écrivit', 'lettre']).
 garde(d1, d1_conduisit_fr,   ['ange', 'conduisit', 'enfant']).
+% 1.3 : en anglais, après un nom commun sans déterminant, la forme en -ed est un participe de titre
+garde(d1, d1_artists_en,     ['Artists', 'studio']).                   % exemple : « Artists worked » (on retire moins)
+garde(d1, d1_soldiers_en,    ['Soldiers', 'lion']).
+retire(d1, d1_thewoman_en,   ['woman', 'bed']).                        % avec déterminant : une phrase au passé
+retire(d1, d1_thesoldiers_en, ['soldiers', 'fire']).
+retire(d1, d1_elmer_en,      ['Elmer', 'bed']).                        % nom propre absent des noms communs
+retire(d1, d1_delorme_en,    ['Delorme', 'lion']).
+retire(d1, d1_slew_en,       ['Soldiers', 'lion']).                    % passé qui n'est pas en -ed
 
 ancre(d1, d1_ancre_fr,       ['homme']).
 ancre(d1, d1_ancre_en,       ['man']).
@@ -308,6 +315,8 @@ garde(d3b, d3b_paysage_en,     ['landscape']).                         % lieu
 garde(d3b, d3b_paysage_fr,     ['paysage']).
 garde(d3b, d3b_figure_en,      ['figure']).                            % « each », personne
 garde(d3b, d3b_figure_fr,      ['figure']).
+garde(d3b, d3b_danse_fr,       ['danse']).                             % 1.3 : la danse hors de la classe oeuvre
+garde(d3b, d3b_dance_en,       ['dance']).
 
 % D3-c : les compléments de classe oeuvre et leurs compound
 retire(d3c, d3c_set_en,        ['set', 'paintings', 'fan']).           % exemple : « this set of fan paintings »
@@ -322,6 +331,27 @@ garde(d3c, d3c_apples_en,      ['apples', 'table']).                   % complé
 garde(d3c, d3c_boite_fr,       ['pommes', 'table']).
 garde(d3c, d3c_lieu_en,        ['painting', 'rose']).                  % préposition de lieu
 garde(d3c, d3c_lieu_fr,        ['tableau', 'rose']).
+% 1.3 : le complément doit nommer une œuvre
+retire(d3c, d3c_virgin_en,     ['painting']).
+retire(d3c, d3c_vierge_fr,     ['tableau']).                           % exemple : « Ce tableau de la Vierge est célèbre »
+retire(d3c, d3c_nude_en,       ['painting']).
+retire(d3c, d3c_nu_fr,         ['tableau']).
+retire(d3c, d3c_landscape_en,  ['photograph']).
+retire(d3c, d3c_paysage_fr,    ['photographie']).
+retire(d3c, d3c_sculpture_en,  ['photograph', 'sculpture']).
+retire(d3c, d3c_sculpture_fr,  ['photographie', 'sculpture']).
+retire(d3c, d3c_statue_en,     ['engraving', 'statue']).
+retire(d3c, d3c_statue_fr,     ['gravure', 'statue']).
+retire(d3c, d3c_dance_en,      ['painting']).
+retire(d3c, d3c_danse_fr,      ['tableau']).
+garde(d3c, d3c_virgin_en,      ['Virgin']).
+garde(d3c, d3c_vierge_fr,      ['Vierge']).
+garde(d3c, d3c_nude_en,        ['nude']).
+garde(d3c, d3c_nu_fr,          ['nu']).
+garde(d3c, d3c_landscape_en,   ['landscape']).
+garde(d3c, d3c_paysage_fr,     ['paysage']).
+garde(d3c, d3c_dance_en,       ['dance']).
+garde(d3c, d3c_danse_fr,       ['danse']).
 ancre(d3c, d3c_photo_en,       ['set', 'paintings']).
 ancre(d3c, d3c_photo_fr,       ['série', 'gravures']).
 
@@ -366,6 +396,22 @@ retire(d3d, d3d_figcarte_fr,   ['carte']).
 garde(d3d, d3d_figlivre_en,    ['lion']).
 garde(d3d, d3d_figlivre_fr,    ['lion']).
 
+% 1.3 : il nomme une œuvre, mais il est l'objet d'un verbe
+garde(d3d, d3d_fenetre_en,     ['window', 'woman']).
+garde(d3d, d3d_fenetre_fr,     ['fenêtre', 'femme']).                  % exemple : « Une femme ouvre la fenêtre »
+garde(d3d, d3d_casse_fr,       ['fenêtre', 'homme']).
+garde(d3d, d3d_breaks_en,      ['window', 'man']).
+garde(d3d, d3d_burns_en,       ['painting', 'man']).
+garde(d3d, d3d_brule_fr,       ['tableau', 'homme']).
+retire(d3d, d3d_near2_en,      ['painting']).                          % désigné, nomme une œuvre, pas un objet
+retire(d3d, d3d_under2_en,     ['painting']).
+retire(d3d, d3d_pres_fr,       ['tableau']).
+retire(d3d, d3d_sous_fr,       ['tableau']).
+garde(d3d, d3d_near2_en,       ['woman']).
+garde(d3d, d3d_under2_en,      ['dog']).
+garde(d3d, d3d_pres_fr,        ['femme']).
+garde(d3d, d3d_sous_fr,        ['chien']).
+
 % les noms auxquels X2 donne la portée « oeuvre » et que la 1.2 garde : la restriction n'est pas vide (vérifié sous
 % « portees »)
 x2_donne_oeuvre(d3d_livre_ouvert_en, 'book').     x2_donne_oeuvre(d3d_livre_ouvert_fr, 'livre').
@@ -377,6 +423,7 @@ x2_donne_oeuvre(d3d_figarbre_en, 'tree').         x2_donne_oeuvre(d3d_figarbre_f
 x2_donne_oeuvre(d3b_nu_en, 'nude').               x2_donne_oeuvre(d3b_nu_fr, 'nu').
 x2_donne_oeuvre(d3b_paysage_en, 'landscape').     x2_donne_oeuvre(d3b_paysage_fr, 'paysage').
 x2_donne_oeuvre(d3b_vierge_fr, 'vierge').         x2_donne_oeuvre(titre_nm_fr, 'fruits').
+x2_donne_oeuvre(d3d_burns_en, 'painting').        x2_donne_oeuvre(d3d_brule_fr, 'tableau').
 ancre(d3d, d3d_photo_en,       ['frame']).
 ancre(d3d, d3d_photo_fr,       ['cadre']).
 
@@ -479,6 +526,11 @@ garde(d4, d4_sculproi_fr,      ['roi']).
 garde(d4, d4_sculproi_en,      ['king']).
 garde(d4, d4_grreine_fr,       ['reine']).
 garde(d4, d4_grreine_en,       ['queen']).
+% 1.3 : la danse est un sujet
+retire(d4, d4_dance_en,        ['drawing']).
+retire(d4, d4_danse_fr,        ['Dessin']).
+garde(d4, d4_dance_en,         ['dance']).
+garde(d4, d4_danse_fr,         ['danse']).
 
 % --- les titres iconographiques : des phrases sans verbe dont le sujet doit rester --------------------------------------
 titre(titre_vc_fr,  ['Vierge', 'Enfant']).       titre(titre_vc_en,  ['Virgin', 'Child']).
@@ -508,6 +560,19 @@ titre(titre_pmp_fr, ['Peintre', 'modèle']).      titre(titre_pm_en,  ['Painter'
 titre(titre_sa_fr,  ['Berger', 'ange']).         titre(titre_sa_en,  ['Shepherd', 'angel']).
 titre(titre_fp_fr,  ['Figure', 'paysage']).      titre(titre_fp_en,  ['Figure', 'landscape']).
 titre(titre_np_fr,  ['paysage']).                titre(titre_np_en,  ['Nude', 'landscape']).
+% 1.3 : la danse
+titre(titre_da_peasant,  ['dance']).             titre(titre_da_paysanne, ['Danse']).
+titre(titre_da_wedding,  ['dance']).             titre(titre_da_paysans,  ['Danse', 'paysans']).
+titre(titre_da_nymphs,   ['Dance', 'nymphs']).   titre(titre_da_morts,    ['Danse', 'morts']).
+titre(titre_da_death,    ['Dance', 'death']).    titre(titre_da_ladanse,  ['Danse']).
+titre(titre_da_peasants, ['Dance', 'peasants']). titre(titre_da_noce,     ['Danse', 'noce']).
+titre(titre_da_small,    ['dance', 'nymphs']).
+% 1.3 : le participe de titre, au singulier et au pluriel sans déterminant
+titre(titre_pa_dressed,  ['Woman']).             titre(titre_pa_gathered, ['Peasants', 'fire']).
+titre(titre_pa_crowned,  ['Girl', 'flowers']).   titre(titre_pa_killed,   ['Soldiers', 'battle']).
+titre(titre_pa_table,    ['Man', 'table']).      titre(titre_pa_window,   ['Woman', 'window']).
+titre(titre_pa_sheep,    ['Shepherd', 'sheep']). titre(titre_pa_figure,   ['Figure', 'landscape']).
+titre(titre_pa_nymph,    ['Nymph', 'roses']).
 
 % les exemples de la spécification dont l'analyse ne porte rien d'observable : la seule promesse vérifiable est que le
 % nom n'appuie rien (il n'est plus « represente ») et que rien d'autre ne change
@@ -719,6 +784,12 @@ test(premisse_negation_d1,
     assertions_du_mot(F0, Id, M, As),
     assertion(( member(A, As), niee(F0, A), memberchk(portee(A, represente), F0),
                 memberchk(portee(A, non_ancre), F) )).
+test(premisse_participe_de_titre,
+     [forall(member(Id-M, [titre_na_en-'Nude', titre_pa_dressed-'Woman', titre_pa_gathered-'Peasants',
+                           titre_pa_crowned-'Girl', titre_pa_window-'Woman', titre_pa_figure-'Figure',
+                           titre_pa_nymph-'Nymph', d1_artists_en-'Artists', d1_soldiers_en-'Soldiers']))]) :-
+    once(reference_sans(Id, passe_narratif, F)), assertions_du_mot(F, Id, M, As),
+    ( member(A, As), memberchk(portee(A, non_ancre), F) -> R = oui ; R = non ), assertion(Id-M-R == Id-M-oui).
 test(premisse_titres, [forall(( titre(Id, Ms), member(M, Ms) ))]) :-
     once(reference_sans(Id, description, F0)), assertions_du_mot(F0, Id, M, As),
     ( a_represente(F0, As) -> R = oui ; R = non ), assertion(Id-M-R == Id-M-oui).
