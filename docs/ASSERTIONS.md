@@ -35,7 +35,7 @@ d'une relation. Tous sont uniques dans le document.
 | `distinct(E1, E2)` | le texte dit que deux entités désignent deux référents différents (« un autre homme », « l'un… l'autre ») ; sans elle, deux entités non coréférentes ont une identité inconnue (docs/NOYAU.md, § 1) |
 | `incompris(P, Raison)` | passage non interprété ; `Raison` : un atome (`analyse_incertaine`, `hors_couverture`…) |
 | `saillance(E, principal)` | le référent `E` est donné par le texte pour le sujet de l'image : complément d'un pont (« depicts X », « Portrait de X »), ou dans la première phrase figurée de la description (ancrage version 2, `mondes.pl`) ; les autres référents figurés sont des composants |
-| `nombre_grammatical(E, N)` | désignation relationnelle : `singulier` ou `pluriel`, le trait Number de la tête d'une `relation/5` ; absent : nombre inconnu |
+| `nombre_grammatical(E, N)` | désignation relationnelle : `singulier` ou `pluriel`, le trait Number de la tête d'une `relation/5` ; absent, ou contredit par le déterminant de la tête (R-P § 7.5) : nombre inconnu |
 | `determination(E, D)` | désignation relationnelle : la tête d'une `relation/5` a un déterminant défini (`defini`) ou un génitif possesseur (`genitif`) |
 | `quantification(E, Q)` | désignation relationnelle : la tête porte un numéral (`numeral`) ou est le complément d'une quantité (`partitif`) |
 | `modifieur_non_subsectif(E)` | désignation relationnelle : la tête porte un modifieur d'une classe fermée (adoptif, ancien, faux, « ex- »…) |
