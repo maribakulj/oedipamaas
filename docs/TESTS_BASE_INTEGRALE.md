@@ -21,7 +21,7 @@ Avec une base, une donnée absente fait échouer un test qui la nomme. Seul l'h�
 | `OEDIPAMAAS_BASE_REF_1912` | base des références 1.4 (`donnees_1912/base` complétée) | D0-b A1, D-r R3 |
 | `OEDIPAMAAS_K_PRODUCTION`, `OEDIPAMAAS_K` | K de production, passe 1 (`k_production_2612`) | portée par les codes, mesure des étapes, lot parallèle |
 | `OEDIPAMAAS_REGISTRE` | registre des défauts 1.1.0 (`registre_ressources_110`) | C14 |
-| `OEDIPAMAAS_BASE_CHEMIN` | copie de `base_ref_2612d` | témoin indépendant de la politique |
+| `OEDIPAMAAS_BASE_CHEMIN` | la base contrôlée (`OEDIPAMAAS_BASE`), comme sur main | témoin indépendant de la politique |
 | `OEDIPAMAAS_WOLF`, `OEDIPAMAAS_WN_PROLOG` | WOLF (`donnees_1912`) et WordNet Prolog (`conservation_integration_2412`) | désignation relationnelle |
 | `OEDIPAMAAS_CI_BASE`, `OEDIPAMAAS_BASE_DR` | la base contrôlée (`OEDIPAMAAS_BASE`, posée avant) | D0, D0-b, E-2 ; désignation relationnelle |
 
@@ -96,10 +96,9 @@ cp -L /mnt/project-files/campagne_b_rp/base_dr_e7e1e44d/apres/* $D/base_rp_avant
 cp /mnt/project-files/tests_base_integrale/heritage_rp/noms_joints_index.pl $D/base_rp_avant_eh/
 cp /mnt/project-files/donnees_1912/base/* $D/base_ref_d0b/
 for f in "$BI"/*; do [ -e $D/base_ref_d0b/${f##*/} ] || cp "$f" $D/base_ref_d0b/; done   # iconclass, wordnet, etc.
-mkdir -p $D/k_production_p1 $D/base_ref_2612d
+mkdir -p $D/k_production_p1
 cat /mnt/project-files/k_production_2612/passe1.tar.xz.part* | tar -xJf - -C $D/k_production_p1
 tar -xJf /mnt/project-files/registre_ressources_110/registre_ressources_1_1_0.tar.xz -C $D
-cp /mnt/project-files/base_ref_2612d/base/* $D/base_ref_2612d/
 mkdir -p $D/wolf $D/wnprolog
 cp /mnt/project-files/donnees_1912/ressources/omw/omw-1.4/fra/wn-data-fra.tab $D/wolf/
 tar -xJf /mnt/project-files/conservation_integration_2412/sources_publiques.tar.xz -C $D/wnprolog prolog
