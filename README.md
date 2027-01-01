@@ -155,3 +155,7 @@ Le dépôt est sous licence MIT, **sauf `tests/donnees_ci/`** : ces petits extra
 AAT) servent à tester la chaîne complète dans la CI et gardent chacun leur licence propre (CC0, licence de Princeton, CeCILL-C,
 CC BY-SA 4.0, ODC-By 1.0), dite dans `tests/donnees_ci/LICENCES.md` et dans le dossier de chacun. Les modèles d'UDPipe
 (CC BY-NC-SA 4.0) ne sont pas dans le dépôt : la CI les télécharge depuis leur source officielle.
+
+**Code tiers** : `oedipamaas/socle/json_fixe.pl` reprend une partie de `library(json)` de SWI-Prolog 11.0.3, sous licence BSD-2
+(Copyright (c) University of Amsterdam et al.) ; la notice complète est en tête de ce fichier et doit accompagner toute
+distribution, y compris compilée.

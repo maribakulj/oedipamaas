@@ -5,23 +5,46 @@
     moteur sont comparées octet pour octet à leurs références : elles sont écrites ici, dans la mise en forme de 11.0.x, qu'aucune
     option de l'écrivain de 11.1.x ne redonne.
 
-    Repris de library(json) de SWI-Prolog 11.0.3 (packages/json/json.pl), réduit à ce que json_write_dict/3 fait avec les options
-    width/1, null/1, true/1 et false/1 ; une autre option est une erreur, et les crochets json_write_hook/4 et json_dict_pairs/2 ne
-    sont pas lus. Les chaînes et les fins de ligne restent écrites par les primitives C de la bibliothèque
+    Repris de library(json) de SWI-Prolog 11.0.3 (packages/json/json.pl, installé sous library/ext/json/json.pl), réduit à ce que
+    json_write_dict/3 fait avec les options width/1, null/1, true/1 et false/1 ; une autre option est une erreur, et les crochets
+    json_write_hook/4 et json_dict_pairs/2 ne sont pas lus. Les chaînes et les fins de ligne restent écrites par les primitives C de la bibliothèque
     (json_write_string/2, json_write_indent/3).
 
-    Copyright (c) 2007-2024, University of Amsterdam, VU University Amsterdam, CWI Amsterdam, SWI-Prolog Solutions b.v.
+    La notice du fichier repris (BSD-2) suit, recopiée telle quelle.  */
+/*  Part of SWI-Prolog
+
+    Author:        Jan Wielemaker
+    E-mail:        jan@swi-prolog.org
+    WWW:           http://www.swi-prolog.org
+    Copyright (c)  2007-2026, University of Amsterdam
+                              VU University Amsterdam
+                              CWI, Amsterdam
+                              SWI-Prolog Solutions b.v.
     All rights reserved.
-    Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following
-    conditions are met: 1. Redistributions of source code must retain the above copyright notice, this list of conditions and
-    the following disclaimer. 2. Redistributions in binary form must reproduce the above copyright notice, this list of
-    conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
-    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
-    INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
-    IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
-    OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-    PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
-    TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions
+    are met:
+
+    1. Redistributions of source code must retain the above copyright
+       notice, this list of conditions and the following disclaimer.
+
+    2. Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in
+       the documentation and/or other materials provided with the
+       distribution.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+    FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+    COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+    INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+    BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+    LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+    ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
     POSSIBILITY OF SUCH DAMAGE.
 */
 :- module(json_fixe, [ json_fixe_ecrire/3 ]).      % +Flux, +Dict, +Options
