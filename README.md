@@ -147,7 +147,7 @@ oedipamaas-historique-0-2 expliquer base/ descriptions/exemple.json '11H(JEROME)
 
 ## Sources et licences
 
-Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (ODC-By 1.0), Wikidata (CC0), SWI-Prolog (BSD-2). Les liens morphosémantiques de WordNet (Princeton), compilés dans
+Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (selon la distribution : ODC-By 1.0 pour les téléchargements LOD comme `explicit.zip` et l'extrait de la CI ; CC0 pour l'API et le point SPARQL `data.getty.edu/vocab`, d'où viennent les K de production depuis le 17/12 ; dans les deux cas, attribution : « Contains information from the Art & Architecture Thesaurus (AAT), Getty », avec la date de consultation ; voir [docs/LICENCE_AAT.md](docs/LICENCE_AAT.md)), Wikidata (CC0), SWI-Prolog (BSD-2). Les liens morphosémantiques de WordNet (Princeton), compilés dans
 la base, ont une licence non vérifiée : ils ne sont pas redistribués ([docs/INSTALLATION.md](docs/INSTALLATION.md)). Les modèles d'UDPipe, nécessaires
 au moteur, sont sous CC BY-NC-SA 4.0, une licence non commerciale. Pour la baseline 0.2, des modèles de phrases sous licence Apache-2.0 ou MIT.
 
