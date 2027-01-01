@@ -239,7 +239,6 @@ CATEGORIES = {   # docs/TESTS_BASE_INTEGRALE.md, « Restent hors contrôle »
     "graine par défaut": lambda f, c: c.endswith("graine_par_defaut"),
     "synthétique sans base": lambda f, c: c == "synthese_disponible",
     "capacité du système": lambda f, c: c in ("capacite_s9", "en_ligne_swipl"),
-    "référence figée révolue": lambda f, c: f == "test_etiquettes.pl" and c == "reference_applicable",
 }
 
 

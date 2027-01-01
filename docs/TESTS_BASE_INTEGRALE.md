@@ -64,14 +64,17 @@ Ce qui lève chaque saut est écrit dans `outils/ci/regles_sauts.pl` : un saut n
 génération.
 
 Avec `OEDIPAMAAS_EXIGER_DONNEES=1` (et `OEDIPAMAAS_BASE`, obligatoire ; `0` ou variable absente : rien ne change),
-`tests/plunit_sauts.pl` fait de chaque saut à lever, ou sans règle, un échec écrit aussitôt
-(`ERROR: PLUNIT-ECHEC-SAUT <fichier> <groupe> : condition … ; donnée manquante : …`), et `swipl` sort en échec. Restent
-hors contrôle, annoncés par `PLUNIT-SAUT-HORS-CONTROLE` : les graines variables facultatives, l'acceptation D0 à sortie
-figée (`OEDIPAMAAS_D0_ACCEPTATION=1`), la référence figée de `test_etiquettes` (`reference_applicable` : relevée sous le protocole
-1.9 et la base requetes `7212f150…` du commit `856d3a11`, révolus ; la garantie « sortie sans option identique à main » a été
-refaite hors test sur 40 notices, 4 307 codes, à la reprise de main avant la PR 195), les chaînes sur extraits (`*_chaine_ci`, jouées par `tests.yml`), l'index complet de
-l'héritage (facultatif, ci-dessous), les tests liés à la graine par défaut, le groupe synthétique réservé aux exécutions
-sans base et ceux qui demandent une capacité du système (`regr_s9`, lancement de `swipl`).
+`tests/plunit_sauts.pl` fait de chaque saut à lever, ou sans règle, un échec écrit aussitôt (`ERROR: PLUNIT-ECHEC-SAUT <fichier>
+<groupe> : condition … ; donnée manquante : …`), et `swipl` sort en échec. Restent hors contrôle, annoncés par
+`PLUNIT-SAUT-HORS-CONTROLE` : les graines variables facultatives, l'acceptation D0 à sortie figée
+(`OEDIPAMAAS_D0_ACCEPTATION=1`), les chaînes sur extraits (`*_chaine_ci`, jouées par `tests.yml`), l'index complet de l'héritage
+(facultatif, ci-dessous), les tests liés à la graine par défaut, le groupe synthétique réservé aux exécutions sans base et ceux
+qui demandent une capacité du système (`regr_s9`, lancement de `swipl`).
+
+**Référence figée de `test_etiquettes`** (`etiquettes_sortie_figee`) : elle ne se joue que sur la base de son relevé, `base_ref_0101`.
+Elle a été relevée le 1/1/2027 sous le protocole 1.10 par le commit `0caec6c4`, qui ne connaît pas l'option
+(`/mnt/project-files/etiquettes_reference_0101/`). Quand la base de référence ou la sortie change, elle se relève de même, sur un
+code sans l'option ; à défaut, le saut est un échec en mode « données exigées ».
 
 **Données du banc et du vérificateur, archivées (originales)** sous `/mnt/project-files/tests_base_integrale/donnees_banc_0101/`
 (mode d'emploi dans `LISEZMOI.md`) : `OEDIPAMAAS_P2_BASE`, `…_P2_K`, `…_K_COMPILE`, `…_P2_ENTREE`, `…_APPELS_VERIF`
