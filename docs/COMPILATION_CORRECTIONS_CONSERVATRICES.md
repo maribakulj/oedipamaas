@@ -870,9 +870,9 @@ le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests
 vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
 raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
 
-## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.8.1 du 31/12)
+## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.9 du 01/01)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (v0.7 et v0.7.1 pour D5 ; v0.8 et v0.8.1 pour M1, M2, M5 et les limites). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (v0.7 et v0.7.1 pour D5 ; v0.8 et v0.8.1 pour M1, M2, M5 et les limites ; v0.9 pour le degré, DEG). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
@@ -941,6 +941,14 @@ Tout autre mot non représenté est nommé, sans égard à sa forme : possessifs
 
 Un mot est représenté s'il porte la variable d'une entité ou d'un événement, ou si un atome **de son occurrence** le porte (la couverture de C2), y compris
 dans une référence coupée. Le nom d'une relation ou d'un rôle ne porte aucun mot.
+
+**Le degré (v0.9, DEG).** Une occurrence `ADJ` ou `ADV` avec `Degree=Cmp` ou `Degree=Sup`, dont la forme en minuscules diffère du lemme
+(« later » de `late`, « lower » de `low`), dit une relation à un autre terme ou à un ensemble. Le positif ne l'implique pas et n'en est pas une lecture
+(« later » n'implique pas « late »). Elle n'est représentée que si un atome de son occurrence porte sa **forme** : un nom, ou un terme dont les mots
+contiennent, à la suite, ceux de la forme (composé du lexique « lower berth », ou la forme elle-même). La variable, le lemme, une relation ou un lien ne
+suffisent pas : l'occurrence est alors dans le reste, donc nommée par `complement_non_represente`. La condition s'ajoute aux voies de représentation,
+elle n'en crée aucune : la règle ne fait que retirer. Elle vaut aussi pour un membre d'une unité représentée par sa tête. Les dispenses par la fonction
+et par la position ne changent pas. Une forme égale au lemme (« further », « most ») n'est pas concernée. Aucune liste de mots.
 
 **L'occurrence.** Un atome vient de l'occurrence d'un mot quand une de ses variables est dans la phrase du mot et que ce mot est l'occurrence de l'un de ses
 termes (type, nom, propriété, événement) :
@@ -1042,6 +1050,11 @@ introduit (`case`) ou par le lien (`mark`).
   corriger changerait des suffisantes, hors de FCR. Il ne reconnaît pas « e.g » suivi d'un point séparé, ni « p.ex » d'un seul jeton (découpages
   d'UDPipe) : ces marques et leurs exemples restent nommés.
 
+- **Degré (v0.9).** La règle lit le trait `Degree` et le lemme de l'analyseur : un comparatif analytique (« more open », « plus bas »), lu en deux mots,
+  et un comparatif que l'analyseur rend sans trait ou avec un lemme égal à la forme ne sont pas concernés. Aucune occurrence en français dans
+  `base_ref_3112t` (Stanza). Les atomes gardent le positif (`propriete(life, late)`) : la suffisante d'une ligne devenue `partielle` n'est pas corrigée.
+  Les types `individu`, `recit` et `gabarit` restent hors champ. Mesure : `docs/mesures/FCR_DEGRE_0101.md`.
+
 ### 13.3 Mesures (v0.6, index entiers ; « avant » = `main` b7818347 sans FCR)
 
 Les mesures de la v0.8 et de la v0.8.1 (M1, M2, M5 ; « avant » = `main` avec FCR v0.7.1) sont dans `docs/mesures/FCR_SUITE_3112.md`. Les tableaux ci-dessous restent ceux
@@ -1072,3 +1085,37 @@ Définitions `compilee` avant FCR, par examen (D5) :
 
 Précision sur les verdicts manuels du diagnostic (un seul juge, non revus), R/(R+N) parmi les lignes perdues : 48/52 (Stanza), 37/39 (UDPipe), comme en
 v0.3. Les lignes perdues sans verdict n'ont pas été jugées.
+
+## 14. Les mots de genre : seuls ils sont des prédicats sur l'œuvre (31/12)
+
+La règle C3 (§ 2) disait déjà que seuls les mots de `genre/1` et `genre_mode/1` deviennent `genre(W)` ; le compilateur n'en appliquait que la
+raison, et écrivait chaque mot plein en `genre(W)`, en disjonction (une huile sur toile appuyait « symbolic representations of painting »).
+`genre(W)` dit ce qu'**est** l'œuvre ; le sujet du genre (« portraits of musicians ») dit ce qu'elle **montre**, et une requête de genre n'a pas
+d'atome pour cela : le mot du sujet est perdu, et la requête le dit (C3, FCR). Le noyau ne change pas.
+
+- **G1.** Une unité de la définition donne `genre(W)` à la suffisante si elle est `genre(W)`, ou `mot(W)` avec W dans `genre/1` ou `genre_mode/1`, ou
+  un composé dont la tête est dans `genre/1` : le dernier mot en anglais, coupé aux blancs et au trait d'union (« symbolic representation »,
+  « self-portrait ») ; le premier en français, coupé aux blancs seuls (« vue panoramique » ; la tête d'un mot à trait d'union n'y est pas d'un côté
+  fixe). Une tête de deux mots (« nature morte fleurie ») n'est pas reconnue : abstention.
+- **G2.** Aucun mot de genre : suffisante et nécessaire `aucune`, `non_prise_en_charge`, raison `genre_sans_mot_de_genre`. Ni `invalide` ni un échec.
+- **G3.** La nécessaire reste l'ancienne disjonction de tous les mots, plus faible, quand une suffisante existe : la restreindre pourrait créer des
+  réfutations.
+- **G4.** La raison C3 garde son critère (sans les composés) : aucune ligne ne gagne `compilee`.
+- **G5** (option `--coordination-classes`). Une alternative d'un terme exigé n'est dicible que si **tous** ses mots sont de genre (sans quoi la
+  conjonction des seuls mots de genre n'impliquerait plus l'ancienne ; les noms propres ne sont pas des mots). Un terme sans alternative dicible,
+  ou sans lecture, rend sa conjonction indicible : sans juxtaposition, G2 ; dans une juxtaposition, la conjonction disparaît de la disjonction (raison
+  `coordination_incomplete`), et G2 s'il ne reste rien. Les segments juxtaposés hors des coordinations suivent la même règle. Un terme exigé n'est
+  jamais abandonné seul.
+
+Limites :
+- le sujet du genre n'est pas représenté ;
+- `genre(represent)` ou `genre(representation)` seuls sont très généraux ;
+- **`25H` (en et fr) passe de `compilee` à `partielle` : c'est une perte réelle.** Son libellé (« landscapes ») est fidèle, mais `25K` (« landscapes in
+  non-temperate zone »), dont le sujet est perdu, a désormais la même suffisante, et C8 marque les deux sœurs (`collision_de_soeurs`). Le critère C-3
+  de la spécification n'est pas tenu pour cette notation ; C8 n'est pas du lot. Accepté parce que le changement ne fait que retirer ;
+- avec l'option, quand le mot de genre est distribué depuis le contexte (« representation of the Trinity: hand, cross and dove »), aucune alternative
+  n'est dicible et la ligne n'est pas prise en charge (`11B22`, `11B23`, `73C74`, `73C75` en) ;
+- avec l'option, une ligne dont l'autre langue n'a plus de suffisante ne porte plus `divergence_des_langues` (C9 compare deux suffisantes) : son
+  statut reste `partielle`.
+
+Mesure : `docs/mesures/GENRE_OEUVRE_3112.md`.

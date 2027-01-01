@@ -881,9 +881,11 @@ commande écrit `"protocole": "1.10"` sur toutes les lignes et dans le manifeste
   versions: {k, base, regles}}`, triée par `id` ; l'empreinte de la politique les couvre (sans strate, l'empreinte et l'identifiant
   restent ceux de la 1.9 ; avec, l'identifiant commence par `politique-`).
 - `versions.politique.versions_attestees` : les entrées de la politique des versions (`docs/VERSIONS_LIBELLE.md`), attestations
-  `{signature, langue, qualification: {id, date, reference}}` et exclusions `{notation, langue, source}`, toutes en chaînes, dans
-  l'ordre standard des termes. L'empreinte de la politique les couvre (liste vide : l'identifiant et l'empreinte ne changent pas ; sinon
-  l'identifiant commence par `politique-`).
+  `{signature, langue, notations, qualification: {id, date, reference}}` et exclusions `{notation, langue, source}`, toutes en chaînes,
+  dans l'ordre standard des termes. `notations` est la population figée de l'attestation : liste non vide de chaînes non vides,
+  strictement croissante, obligatoire ; une notation hors de la liste n'est pas couverte. L'empreinte de la politique couvre ces
+  entrées, listes comprises (aucune entrée : l'identifiant et l'empreinte ne changent pas ; sinon l'identifiant commence par
+  `politique-`).
 - par code, `versions_libelle` : `null` si la famille du code n'est pas justifiée ; sinon, par langue de l'édition, dans l'ordre des
   langues, `{langue, etat, raison}`, `etat` parmi `absente`, `contredite`, `non_formalisee`, `formalisee` ; `raison` (la source de la
   contradiction, ou la raison de non-formalisation) est nulle pour les deux autres états.

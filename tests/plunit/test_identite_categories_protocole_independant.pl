@@ -197,7 +197,8 @@ preparer :-
     atom_string(KA, Vs.k), atom_string(KA, K), Base = Vs.base, Regles = Vs.regles,       % V7 : les chaînes entières
     findall(strate(Id, L, S, [inventaire_mot_egal], 'A', mesure_essai, versions(K, Base, Regles)),
             ( nth1(I, SL, S-L), format(atom(Id), 's~d', [I]) ), Strates),
-    findall(version_attestee(S, L, qualification(essai, '2027-01-01', 'docs/essai.md')), member(S-L, SL), Attestations),
+    findall(version_attestee(S, L, notations(Ns), qualification(essai, '2027-01-01', 'docs/essai.md')),
+            ( member(S-L, SL), findall(A, member(A-L-S, Sigs), As), sort(As, Ns) ), Attestations),
     format(atom(ExclueA), '~w', [Exclue]),
     Versions = [version_exclue(ExclueA, en, source_essai)|Attestations],
     lancer_avec_politique(qualifie, Familles, Strates, Versions),
