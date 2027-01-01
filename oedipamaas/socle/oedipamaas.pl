@@ -748,6 +748,7 @@ charger_noyau(Base, Langues, KInfo) :-
     ),
     module_property(oedipamaas, file(Ici)), file_directory_name(Ici, Dir),
     directory_file_path(Dir, codage, Codage), use_module(Codage),
+    charger_registre_si_familles(Base, Dir),
     codage:indexer,
     installer_mesures,
     echauffer_noyau(Langues, KInfo).
@@ -756,6 +757,17 @@ charger_noyau(Base, Langues, KInfo) :-
 charger_morphologie_du_noyau :-
     (   predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0 -> true
     ;   charger_morphologie
+    ).
+
+% Le registre des défauts de la base (versions_libelle.pl, amendement A7) : chargé dès que la politique des familles n'est pas vide (un code
+% peut alors devenir établi : un défaut établi contredit la version), par le chargeur de fidelite.pl et sa règle pour une base sans registre.
+% Politique vide : rien n'est chargé. Une politique posée après ce chargement ne le déclenche pas : codage.pl refuse alors d'examiner un
+% « etabli » (exiger_etat_du_registre/0).
+charger_registre_si_familles(Base, Dir) :-
+    codage:familles_de_la_politique(Familles),
+    (   Familles == [] -> true
+    ;   directory_file_path(Dir, fidelite, Fidelite), use_module(Fidelite, []),
+        fidelite:charger_registre_de_la_base(Base)
     ).
 
 % --- La chaîne de la base a été produite par le code chargé -----------------------------------------------------------------------
@@ -1194,7 +1206,8 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
                               ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration,
-                              signature_famille, noms_relationnels, noms_joints, sujets]), Dx = Dir   % les trois derniers : lus par le lecteur (R-P)
+                              signature_famille, versions_libelle, renforcement, alias_refutes,
+                              noms_relationnels, noms_joints, sujets]), Dx = Dir   % les trois derniers : lus par le lecteur (R-P)
                  ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
