@@ -342,7 +342,7 @@ atteint_inclus(C, Mode, N, S) :- fermeture(C, Mode, N, Vus), memberchk(S, Vus).
 % le mode, d'une liste fermée ; l'erreur est levée ici : must_be(oneof(...)) ne lève pas la même d'une version de SWI-Prolog à l'autre.
 % Écrit dans ce fichier : le vérificateur n'importe du dépôt qu'assertions.pl (ses mutants de test le rechargent d'après sa source).
 mode_admis(Mode) :-
-    (   var(Mode) -> instantiation_error(Mode)
+    (   \+ ground(Mode) -> instantiation_error(Mode)
     ;   memberchk(Mode, [certain, tout]) -> true
     ;   type_error(oneof([certain, tout]), Mode)
     ).
