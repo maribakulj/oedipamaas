@@ -18,4 +18,4 @@ Toute diffusion d'un K, ou de résultats qui en dérivent, porte donc la mention
 sert de rectificatif.
 
 **Mélange.** Un K qui combinerait les deux distributions relèverait d'ODC-By pour la part qui vient des téléchargements
-LOD. Aucun K connu n'est dans ce cas au 01/01/2027.
+LOD. Aucun des K inventoriés le 01/01/2027 (configurations et manifestes ; archives et `k.pl` non ouverts) n'est dans ce cas.
