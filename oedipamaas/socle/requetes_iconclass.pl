@@ -945,11 +945,12 @@ raison(Fs, Es, Vs, _, construction_negative(A)) :-
     member(polarite(A, neg), Fs), ( memberchk(A, Es) ; memberchk(A, Vs) ; assertion_de_portee(Fs, Es, A) ).
 raison(Fs, Es, Vs, _, construction_modale(M)) :-
     member(modalite(A, M), Fs), M \== affirme, ( memberchk(A, Es) ; memberchk(A, Vs) ; assertion_de_portee(Fs, Es, A) ).
-assertion_de_portee(Fs, Es, A) :-
-    ( member(propriete(A, E, _, _), Fs) ; member(nom(A, E, _, _), Fs) ; member(relation(A, E, _, _, _), Fs) ), memberchk(E, Es), !.
 raison(Fs, Es, _, _, metalangage(W)) :- member(E, Es), member(propriete(_, E, P, _), Fs), mot(P, W), metalangage(W).
 raison(_, _, _, Cs, non_lie(Xs)) :- composantes(Cs, Ks), Ks = [_, _|_], maplist([K, X]>>( K = [X|_] ), Ks, Xs).
 raison(_, _, Vs, Cs, evenement_sans_participant(V)) :- member(V, Vs), \+ memberchk(role(v(V), _, _), Cs).
+% (après raison/5, pour que ses clauses soient contiguës : v0.8, M6)
+assertion_de_portee(Fs, Es, A) :-
+    ( member(propriete(A, E, _, _), Fs) ; member(nom(A, E, _, _), Fs) ; member(relation(A, E, _, _, _), Fs) ), memberchk(E, Es), !.
 
 % les composantes connexes du graphe de la requête (variables liées par rôle, relation, meme)
 composantes(Cs, Ks) :-

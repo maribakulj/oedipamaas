@@ -352,6 +352,37 @@ résolus sont dans `provenance_lot_fcr/`. La description a été rejouée depuis
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr.json`).
 
+**Provenance, onzième étape : FCR v0.8** (M1 unité à tête dispensée, M2 `case` couvert par son seul gouverneur, M5 requête `invalide` avec
+exception ou échec, M6 ; `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 13). La sortie change légitimement : seule l'empreinte de l'index dans
+`versions.base` change dans les sorties. Même procédure : classes écrites et gelées AVANT toute production de sorties
+(`provenance_lot_fcr_v08/CLASSES_LOT_FCR_V08.md`, sha256 `8b209c9a…` ; la comparaison des seuls index de la base de la CI avait été faite pour savoir
+si les références devaient être refaites, et le fichier le dit) ; l'arbre « après » de la dixième étape (`de1891f8…`, `arbre_apres_lot_fcr.json`,
+rejoué), **augmenté du seul diff du lot** (`provenance_lot_fcr_v08/lot_fcr_v08.diff` : `git diff d0c569ab`, restreint à quatre fichiers moteur, ni docs
+ni tests), appliqué en trois voies. Chaque écart entre la résolution et le diff du lot est listé ligne à ligne
+(`provenance_lot_fcr_v08/controle_hunks.txt`) :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/bilan_mots.pl`, `oedipamaas/socle/requetes_iconclass.pl` | diff du lot, sans conflit |
+| `oedipamaas/socle/fidelite.pl` | conflits de contexte résolus : D5 garde sa forme de la v0.6 (ni le `catch` de la v0.7 ni la v0.7.1, absents ici) et reçoit la branche M5 et `corriger_statut_de_definition/8` ; `parenthese_gabarit_non_lue/4` (C24, absent ici) n'est pas repris |
+| `outils/definitions/compiler_definitions.pl` | conflits résolus : seul l'ajout de l'origine de l'examen (`l/8`) est repris ; ni l'arrêt de la v0.7.1, ni les comptes d'examens impossibles, ni la part renforcée de F-28 L2 (absents ici) |
+
+Contrôles : (1) **périmètre** : seuls ces quatre fichiers changent ; (2) l'arbre AVANT, avec sa base, reproduit les sept références de la dixième étape
+**octet pour octet** ; (3) les `libelles_lus.pl` des deux arbres sont identiques ; (4) les index de la base de la CI de l'arbre « après » sont
+identiques à ceux du code complet de la branche ; (5) écarts dans les classes : 0 feuille hors classe.
+
+Écarts : l'index passe de `89e7cbf3…` à `a1a78dba…`. **Une ligne** de `requetes_index.pl` change (`47C` en français, déjà `partielle`, reçoit
+`complement_non_represente([de])`), et aucun code des sorties ne la porte ; 22 définitions de `definitions_index.pl` passent de `compilee` à `partielle`
+par `detecteur_en_echec(fcr)` (M5), que la commande ne lit pas. Dans les sorties, seul `versions.base` change (17 lignes et 2 manifestes) ; les
+récapitulatifs sont identiques.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_fcr_v08.json` ; arbre résultant `978c1c7dee7bdc248e803fe79d9d2e5edae46c8d`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr_v08.json`).
+
+**FCR v0.8.1** (après revue : classes de membres sous M1, référent du gouverneur sous M2, arrêt sur exception absorbée sous M5) : les références ne
+changent pas, l'index des requêtes de la base de la CI étant le même à l'octet (`a1a78dba…`). L'arbre de la onzième étape reste celui de la v0.8.
+
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
 (l'empreinte SHA-256 des sources du noyau, dont `oedipamaas.pl` : elle change avec tout changement de ce fichier). Tout le reste (codes,
