@@ -71,8 +71,8 @@ test(la_cle_ne_depend_que_de_la_classe_d_equivalence_canonique) :-
 chaine_au_hasard(Cs) :-
     Bases = [0x41, 0x45, 0x61, 0x65, 0x49, 0x3B1, 0x3B7, 0x3C9, 0x391, 0x130],
     Marques = [0x300, 0x301, 0x303, 0x308, 0x313, 0x314, 0x323, 0x342, 0x345, 0x345],
-    random_between(1, 3, Nb), length(Bs, Nb), maplist([B]>>random_member(B, Bases), Bs),
-    random_between(0, 4, Nm), length(Ms, Nm), maplist([M]>>random_member(M, Marques), Ms),
+    random_between(1, 3, Nb), length(Bs, Nb), maplist({Bases}/[B]>>random_member(B, Bases), Bs),
+    random_between(0, 4, Nm), length(Ms, Nm), maplist({Marques}/[M]>>random_member(M, Marques), Ms),
     append(Bs, Ms, Tous), random_permutation(Tous, Cs).
 
 :- end_tests(k_survivants_cle).

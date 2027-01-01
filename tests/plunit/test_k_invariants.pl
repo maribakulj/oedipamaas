@@ -154,7 +154,7 @@ modif(remplace(K, De, Vers), sc(F, G, J, E), sc([K-C1|F0], G, J, E)) :-
 modif(cfg(T), sc(F, G, J, E), sc(F, G1, J, E)) :-
     cle_cfg(T, K), ( selectchk_cfg(K, G, G0, Pos) -> nth0(Pos, G1, T, G0) ; append(G, [T], G1) ).
 modif(sans_cfg(Motif), sc(F, G, J, E), sc(F, G1, J, E)) :-
-    exclude([T]>>( \+ \+ T = Motif ), G, G1), G1 \== G.
+    exclude({Motif}/[T]>>( \+ \+ T = Motif ), G, G1), G1 \== G.
 modif(ajoute_cfg(T), sc(F, G, J, E), sc(F, G1, J, E)) :- append(G, [T], G1).
 modif(jug(T), sc(F, G, _, E), sc(F, G, T, E)).
 modif(jug_ajoute(T), sc(F, G, J, E), sc(F, G, J1, E)) :- string_concat(J, T, J1).
@@ -1480,7 +1480,7 @@ valider_module(M) :-
 valider_k(Ts, Opts, Vs) :- valider_module(M), call(M:valider, Ts, Opts, Vs).
 :- meta_predicate mutant(2, -).
 mutant(Mut, Vs) :- base_run(R), termes_k(R, Ts0), call(Mut, Ts0, Ts), valider_k(Ts, [], Vs).
-ret(Pat, Ts0, Ts) :- exclude([T]>>( \+ \+ T = Pat ), Ts0, Ts), Ts \== Ts0.
+ret(Pat, Ts0, Ts) :- exclude({Pat}/[T]>>( \+ \+ T = Pat ), Ts0, Ts), Ts \== Ts0.
 primaire_de(Vs, Regle) :- member(violation(Regle, primaire, _, _), Vs), !.
 
 :- begin_tests(k_mutants).
@@ -1660,20 +1660,20 @@ alterer_manifeste(R, MuteurK, MuteurM, Dossier) :-
     termes_k(R, Ts0), call(MuteurK, Ts0, Ts), chemin(Dossier, 'k.pl', FK), ecrire_termes_k(FK, Ts),
     sha256_fichier(FK, Sha), size_file(FK, Oct),
     termes_manifeste(R, M0), append(Avant0, [empreinte_k(_)], M0),
-    maplist([T0, T1]>>( T0 = sortie('k.pl', _, _) -> T1 = sortie('k.pl', Sha, Oct) ; T1 = T0 ), Avant0, Avant1),
+    maplist({Sha, Oct}/[T0, T1]>>( T0 = sortie('k.pl', _, _) -> T1 = sortie('k.pl', Sha, Oct) ; T1 = T0 ), Avant0, Avant1),
     call(MuteurM, Avant1, Avant), k_format:empreinte_terme(Avant, H), append(Avant, [empreinte_k(H)], M),
     chemin(Dossier, 'manifeste.pl', FM), ecrire_termes_k(FM, M),
     forall(member(N, ['violations.pl', 'rapport.txt']), ( sortie_chemin(R, N, Src), ( exists_file(Src) -> chemin(Dossier, N, Dst), copy_file(Src, Dst) ; true ) )).
 
 retirer_ligne(Prefixe, Texte, Texte1) :-
-    split_string(Texte, "\n", "", Ls), exclude([L]>>sub_string(L, 0, _, _, Prefixe), Ls, Ls1), Ls \== Ls1, atomic_list_concat(Ls1, '\n', A), atom_string(A, Texte1).
+    split_string(Texte, "\n", "", Ls), exclude({Prefixe}/[L]>>sub_string(L, 0, _, _, Prefixe), Ls, Ls1), Ls \== Ls1, atomic_list_concat(Ls1, '\n', A), atom_string(A, Texte1).
 
 % K copié avec un violations.pl remplacé, dont l'empreinte (sortie('violations.pl', …)) et celle du manifeste sont recalculées :
 % seul le compte des violations du manifeste peut encore révéler la différence
 alterer_violations(R, Termes, Dossier) :-
     alterer(R, identite_termes, Dossier), chemin(Dossier, 'violations.pl', FV), ecrire_termes_k(FV, Termes),
     sha256_fichier(FV, Sha), size_file(FV, Oct), chemin(Dossier, 'manifeste.pl', FM), lire_termes(FM, M0), append(Avant0, [empreinte_k(_)], M0),
-    maplist([T0, T1]>>( T0 = sortie('violations.pl', _, _) -> T1 = sortie('violations.pl', Sha, Oct) ; T1 = T0 ), Avant0, Avant),
+    maplist({Sha, Oct}/[T0, T1]>>( T0 = sortie('violations.pl', _, _) -> T1 = sortie('violations.pl', Sha, Oct) ; T1 = T0 ), Avant0, Avant),
     k_format:empreinte_terme(Avant, H), append(Avant, [empreinte_k(H)], M), ecrire_termes_k(FM, M).
 
 % ancre la tête que la construction R vient de rapporter
