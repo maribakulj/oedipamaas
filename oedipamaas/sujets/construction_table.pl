@@ -161,7 +161,7 @@ construire_table(Opts) :-
                       avertissements-Avertissements,
                       code-obj([empreinte-Code]) ]),
     directory_file_path(Sortie, 'table_sujets.manifeste.json', FM),
-    ecrire_fichier_atomique(FM, [O]>>( ecrire_json(O, Manifeste), nl(O) )).
+    ecrire_fichier_atomique(FM, {Manifeste}/[O]>>( ecrire_json(O, Manifeste), nl(O) )).
 
 % option_facultative(+Cle, +Options, -Valeur) : la valeur (texte non vide) ou `null` (jamais une valeur de remplacement)
 option_facultative(Cle, Opts, V) :-
@@ -303,7 +303,7 @@ empreinte_des_defauts(Defauts, Emp) :-
 
 exclure(L1, Defauts, Gardes, NExclus) :-
     ensemble_en_arbre(Defauts, AD),
-    partition([l1(La, _, N)]>>get_assoc(N-La, AD, _), L1, Exclus, Gardes),
+    partition({AD}/[l1(La, _, N)]>>get_assoc(N-La, AD, _), L1, Exclus, Gardes),
     length(Exclus, NExclus).
 
 % ensemble_en_arbre(+Elements, -Arbre) : appartenance en O(log n) (get_assoc(E, Arbre, _)) ; Elements : liste quelconque

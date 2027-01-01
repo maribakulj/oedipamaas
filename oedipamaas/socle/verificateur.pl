@@ -30,7 +30,7 @@
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
-:- use_module(library(error), [must_be/2]).
+:- use_module(library(error), [instantiation_error/1, type_error/2]).
 :- use_module(assertions, [valider/2]).
 
 % la version du noyau pour laquelle ce vérificateur est écrit
@@ -339,10 +339,17 @@ pas_nomme(K, A, B, F) :- K:sous(A, B), ( K:inclus(A, B) -> F = inclus(A, B) ; F 
 atteint_sous(K, S, Ns) :- ferme(K, sous, [S], [S], Vus), member(N, Ns), memberchk(N, Vus), !.
 % l'inclusion : par des pas certains (Mode = certain) ou par tous (Mode = tout) ; réflexive
 atteint_inclus(C, Mode, N, S) :- fermeture(C, Mode, N, Vus), memberchk(S, Vus).
+% le mode, d'une liste fermée ; l'erreur est levée ici : must_be(oneof(...)) ne lève pas la même d'une version de SWI-Prolog à l'autre.
+% Écrit dans ce fichier : le vérificateur n'importe du dépôt qu'assertions.pl (ses mutants de test le rechargent d'après sa source).
+mode_admis(Mode) :-
+    (   \+ ground(Mode) -> instantiation_error(Mode)
+    ;   memberchk(Mode, [certain, tout]) -> true
+    ;   type_error(oneof([certain, tout]), Mode)
+    ).
 % la fermeture de N (N compris), mémorisée (clé : voir fermeture_memo/5) après un calcul qui a abouti ; ni une clé non close ni un terme
 % cyclique (assertz/1 le refuse) ne se mémorisent
 fermeture(C, Mode, N, Vus) :-
-    must_be(oneof([certain, tout]), Mode),
+    mode_admis(Mode),
     C = c(K, _, _, _, Ex),
     ( Mode == tout -> Promus = [] ; Promus = Ex ),
     (   \+ ( ground(N-Promus), acyclic_term(N-Promus) ) -> ferme_inclus(C, Mode, [N], [N], Vus)

@@ -63,6 +63,7 @@
 :- encoding(utf8).
 :- use_module(library(main)).
 :- use_module(library(json)).
+:- use_module(json_fixe).     % toute écriture JSON comparée : la mise en forme ne dépend pas de la version de SWI-Prolog
 :- use_module(library(optparse)).
 :- use_module(library(crypto)).
 :- use_module(library(memfile)).
@@ -524,12 +525,12 @@ lancer(lot(E, S), _, Ctx, Code) :-
     manifeste_du_lot(Ctx, Vs, E, S, Compte, Vides, Chargement, Duree, M),
     file_name_extension(Racine, _, S), atom_concat(Racine, '.manifeste.json', FM),
     verifier_manifeste(M, Compte.politiques),
-    setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_write_dict(Mo, M, [width(80)]), close(Mo)),
+    setup_call_cleanup(open(FM, write, Mo, [encoding(utf8)]), json_fixe_ecrire(Mo, M, [width(80)]), close(Mo)),
     N = Compte.documents, Ne = Compte.erreurs,
     % A1, C3 : la durée par document ne compte pas les documents sans description (rien n'y a été analysé)
     NAnalyses is N - Compte.sans_description,
     (   NAnalyses =:= 0 -> Ms = 0 ; Ms is round(1000 * Duree / NAnalyses) ),
-    json_write_dict(current_output, _{documents: N, erreurs: Ne, incomplets: M.incomplets, ms_par_document: Ms,
+    json_fixe_ecrire(current_output, _{documents: N, erreurs: Ne, incomplets: M.incomplets, ms_par_document: Ms,
                                        chargement_ms: M.couts_ms.chargement}, [width(0)]), nl,
     Code = Compte.code.
 
@@ -1732,7 +1733,7 @@ atom_json_dict_ecrit(D, D1) :-
           setup_call_cleanup(open_memory_file(MF, read, I, [encoding(utf8)]), json_read_dict(I, D1, []), close(I)) ),
         free_memory_file(MF)).
 
-ecrire_ligne(Out, L) :- json_write_dict(Out, L, [width(0)]), nl(Out).
+ecrire_ligne(Out, L) :- json_fixe_ecrire(Out, L, [width(0)]), nl(Out).
 
 % --- Le manifeste du lot -----------------------------------------------------------------------------------------------
 
