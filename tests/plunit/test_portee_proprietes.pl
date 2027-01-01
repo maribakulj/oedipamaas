@@ -574,6 +574,10 @@ classe_ajoutee(fr, partitif,          [de, 'd\'']).                        % 1.5
 classe_ajoutee(fr, auxiliaire_du_temps, [avoir]).
 classe_ajoutee(en, auxiliaire_du_temps, [have]).
 
+% docs/DISCOURS_SUR_L_OEUVRE.md 1.0, D1 : une classe grammaticale de plus, dont la spécification ne fixe pas les mots
+% (son noyau est vérifié par test_lecture_lexique.pl)
+classe_de_discours(fr, auxiliaire_etre).
+
 nom_ajoute(C) :- memberchk(C, [copule, focalisation, correction, negation_composee, adverbe_de_lieu, partitif,
                                auxiliaire_du_temps]).
 classes_d_avant([negation_det, negation_case, negation_cc, negation_adv, negation_nominale, alternative_cc,
@@ -612,11 +616,18 @@ test(pas_de_declaration_vide, [forall(( lecture_lexique:classe_grammaticale(L, C
 test(commentaire_renvoie_a_la_specification) :-
     fichier_du_lexique(F), read_file_to_string(F, Texte, [encoding(utf8)]),
     assertion(sub_string(Texte, _, _, _, "PORTEE_NEGATION_MODALITE")).
-% l'inventaire : les classes du module sont celles d'avant et les sept nouvelles (1.3 à 1.5), rien d'autre
+% l'inventaire : les classes du module sont celles d'avant, les sept nouvelles (1.3 à 1.5) et auxiliaire_etre
 test(inventaire_des_classes) :-
     findall(C, mot(_, C, _), Cs0), sort(Cs0, Cs),
-    classes_d_avant(Avant), findall(C, classe_ajoutee(_, C, _), Aj), append(Avant, Aj, T0), sort(T0, T),
+    classes_d_avant(Avant), findall(C, classe_ajoutee(_, C, _), Aj), findall(C, classe_de_discours(_, C), Di),
+    append([Avant, Aj, Di], T0), sort(T0, T),
     assertion(Cs == T).
+% la classe ajoutée par DISCOURS_SUR_L_OEUVRE : des mots français seulement, déclarée non close, sans entrée lexicale
+test(classe_de_discours, [forall(classe_de_discours(L, C))]) :-
+    mots(L, C, Ms), assertion(Ms \== []),
+    assertion(\+ ( mot(Autre, C, _), Autre \== L )),
+    findall(J, lecture_lexique:classe_grammaticale(L, C, J), Js), assertion(Js == [non_etablie]),
+    assertion(\+ lecture_lexique:entree_lexicale(_, C, _, _, _)).
 
 :- end_tests(portee_lexique).
 

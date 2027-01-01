@@ -159,7 +159,7 @@ raisonneurs_de("1.10", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
-                  budget_interrompu, compilation_partielle]).
+                  budget_interrompu, compilation_partielle, version_non_etablie]).
 raisons_t1t2([modalite, alternative, portee, ambigu]).
 % protocole 1.0 (noyau 0.3) : le foncteur de l'hypothèse ; protocole 1.1 (noyau 0.4, NOYAU_0_4 § 2 et § 7) : la liste fermée de six natures
 natures_hypotheses([distinction_supposee, sens_suppose, negation_autre_sens]).

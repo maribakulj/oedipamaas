@@ -20,8 +20,12 @@
             etabli          la suffisante est établie, la compilation est « compilee », sa famille de constructions est
                             justifiée (familles_justifiees/1 : C3.3, invariant I3 ; la signature exacte de la suffisante,
                             dans la langue de la requête : I-5, I-4), au moins une preuve est dans le régime d'identité de
-                            l'approbation (identite_famille.pl), et le vérificateur accepte chaque preuve (Detail : les preuves)
-            etablissable    tout cela, sauf que la famille n'est pas encore justifiée, ou que la compilation porte une note
+                            l'approbation (identite_famille.pl), le vérificateur accepte chaque preuve (Detail : les preuves),
+                            et la décision sur les versions linguistiques du libellé est versions_etablies(_)
+                            (versions_libelle.pl ; versions_bloquantes/3). Le régime d'identité et le plafond des versions sont
+                            deux conditions indépendantes
+            etablissable    tout cela, sauf que la famille n'est pas encore justifiée, qu'aucune preuve n'est dans le régime, qu'une
+                            version du libellé bloque, ou que la compilation porte une note
                             renforcee(_) (F-28, R4 : une suffisante renforcée est au plus etablissable, même d'une famille
                             justifiée, jusqu'à une qualification indépendante ; renforcement.pl) : un candidat, jamais un code
             candidat        la suffisante est établie, mais la compilation n'est que partielle
@@ -102,7 +106,7 @@
 */
 :- module(codage, [ coder/4, coder/5, indexer/0, preuves_avant_interruption/1, lot_en_cours/1,
                     justifications_des_refutations/2, familles_de_la_politique/1, famille_justifiee/2,
-                    famille_de_requete_justifiee/3, famille_de_requete_justifiee/4, famille_couvre/4 ]).
+                    famille_de_requete_justifiee/3, famille_de_requete_justifiee/4, famille_couvre/4, versions_bloquantes/3 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -116,6 +120,7 @@
 :- use_module(requetes, []).
 :- use_module(signature_famille, [signature/3, signature_valide/1]).
 :- use_module(identite_famille, [paires_libres_de_signature/2, preuve_dans_le_regime/3]).
+:- use_module(versions_libelle, [decision_des_versions/5, plafond_des_versions/3]).
 :- use_module(connaissances_en, []).
 :- use_module(connaissances_fr, []).
 
@@ -429,7 +434,35 @@ necessaire_annexe(_, R, _) :- domain_error(resultat_de_la_necessaire, R).
 statut_plafonne(K, G, L, Q, St, Fa, Ss, Els, Raisons, Statut, Detail) :-
     must_be(list, Raisons),
     statut(K, G, L, Q, St, Fa, Ss, Els, Statut0, Detail),
-    plafond_de_renforcement(Raisons, Statut0, Statut).
+    plafond_de_renforcement(Raisons, Statut0, Statut1),
+    plafond_des_versions_du_code(L, Q, Fa, Statut1, Statut).
+
+% Les versions du libellé (versions_libelle.pl, § 1.4) : après le plafond de renforcement, seul un statut etabli est examiné (il n'en naît
+% qu'ici : statut/10). La notation est l'identifiant de la requête (celui des résultats du noyau), LQ sa langue, Type celui de sa famille.
+plafond_des_versions_du_code(LQ, Requete, Famille, etabli, Statut) :- !,
+    exiger_etat_du_registre,
+    decision_de_la_requete(LQ, Requete, Famille, Decision),
+    plafond_des_versions(Decision, etabli, Statut).
+plafond_des_versions_du_code(_, _, _, Statut, Statut).
+
+decision_de_la_requete(LQ, requete(N, F), Type/_/_, Decision) :-
+    decision_des_versions(N, LQ, Type, requete(N, F), Decision).
+
+% versions_bloquantes(+Notation, +LQ, -Bloquantes) : pour un code dont la famille est justifiée dans LQ, les versions [L-Etat] qui interdisent
+% « etabli » (versions_libelle:decision_des_versions/5) ; [] quand la décision est versions_etablies(_). La requête et sa famille sont celles de
+% l'index. Sans ligne d'index ou sans famille justifiée : une erreur (l'appelant a déjà constaté la justification). État du registre inconnu : une
+% erreur (exiger_etat_du_registre/0).
+versions_bloquantes(N, LQ, Bloquantes) :-
+    exiger_etat_du_registre,
+    (   requetes_index:requete_compilee(N, LQ, _, Qs, _, _, _, Famille),
+        famille_de_requete_justifiee(Famille, Qs, LQ)
+    ->  true
+    ;   throw(error(erreur_interne(versions_d_un_code_sans_famille_justifiee(N, LQ)), context(codage:versions_bloquantes/3, _)))
+    ),
+    decision_de_la_requete(LQ, Qs, Famille, Decision),
+    (   Decision = versions_non_etablies(Bloquantes) -> true
+    ;   Decision = versions_etablies(_), Bloquantes = []
+    ).
 
 % plafond_de_renforcement(+Raisons, +Statut0, -Statut) : une compilation « compilee » dont les raisons portent une note renforcee(_) donne au
 % plus etablissable, même si sa famille est justifiée. Seul etabli est plafonné (statut/10 ne le rend que pour St == compilee) ;
@@ -484,6 +517,25 @@ exiger_preuves_sans_hypothese(Preuves) :-
     ->  throw(error(erreur_interne(etablie_avec_hypotheses(Id, Hs)), context(codage:statut/10, _)))
     ;   true
     ).
+
+% exiger_etat_du_registre : avant d'examiner un « etabli », l'état du registre des défauts de la base est connu : le registre est chargé, ou son
+% absence est déclarée (base sans_registre : fidelite:registre_absent_declare/0 ; fidelite:charger_registre_de_la_base/1 fait l'un ou l'autre).
+% Sinon « aucun défaut lu » ne dirait pas qu'il n'y en a aucun : un libellé contredit pourrait être établi. Erreur, jamais un repli.
+exiger_etat_du_registre :-
+    (   etat_du_registre_connu -> true
+    ;   throw(error(existence_error(etat_du_registre_des_defauts, registre_des_defauts),
+                    context(codage:exiger_etat_du_registre/0,
+                            'registre des défauts ni chargé ni déclaré absent (fidelite:charger_registre_de_la_base/1) : la politique des familles doit être posée avant charger_noyau')))
+    ).
+
+etat_du_registre_connu :-
+    predicate_property(defauts_ressource:defaut_ressource(_, _, _, _), defined),
+    predicate_property(defauts_ressource:version_registre(_, _), defined),
+    defauts_ressource:version_registre(_, _),
+    !.
+etat_du_registre_connu :-
+    predicate_property(fidelite:registre_absent_declare, defined),
+    fidelite:registre_absent_declare.
 
 % les familles de constructions dont la suffisance est justifiée (C3.3 : un échantillon jugé par famille, borne
 % supérieure de Wilson du taux de requêtes trop faibles ≤ 5 %) ; aucune ne l'est à ce jour. La politique : chaque clause de

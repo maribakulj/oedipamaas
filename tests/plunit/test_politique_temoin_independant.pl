@@ -29,6 +29,7 @@
 :- use_module('../../oedipamaas/socle/signature_famille', []).
 :- use_module(connaissances_essai, []).
 :- use_module(adaptation_04, [k04/3]).
+:- use_module(libelles_d_essai, [libelle_d_essai/2, libeller_les_requetes/0]).
 
 :- dynamic requetes_index:requete_compilee/8.
 
@@ -646,7 +647,9 @@ vider_index :- retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _
 
 k_essai(K) :- k04(connaissances_essai, [fr, en], K).
 
-coder_(L, R) :- graphe(L, G), k_essai(K), codage:coder(L, G, indexe, [k(K), normaliser(non)], R).
+coder_(L, R) :-
+    forall(entree(N, _, _), libelle_d_essai(N, L)),
+    graphe(L, G), k_essai(K), codage:coder(L, G, indexe, [k(K), normaliser(non)], R).
 
 statut(R, N, S) :- memberchk(code(N, S, _, _), R).
 preuves(R, Ps) :- findall(N-D, member(code(N, _, D, _), R), Ps).
@@ -898,6 +901,7 @@ index_ce1 :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
     forall(entree_ce1(N, F),
            assertz(requetes_index:requete_compilee(N, fr, classe, requete(N, F), aucune, compilee, [], classe/1/[[type]]))),
+    libeller_les_requetes,
     codage:reindexer.
 
 coder_ce1(Statuts) :-
