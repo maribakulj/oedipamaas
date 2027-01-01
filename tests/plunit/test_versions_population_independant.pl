@@ -3,7 +3,8 @@
     code testé. Interface : versions_libelle (decision_des_versions/5, politique_des_versions/1), protocole (entree_de_version/2,
     identite_de_politique/6, valider_sortie/2), sortie_noyau:politique_du_noyau/1. Aucune base : notations et langues aa, bb fictives.
 
-    GROUPES (préfixe vp_) :  vp_forme P1 ;  vp_decision P2 ;  vp_plafond P3 ;  vp_generatif P2 à P4 (graine) ;  vp_sortie P5.
+    GROUPES (préfixe vp_) :  vp_forme P1 ;  vp_decision P2 ;  vp_plafond P3 ;  vp_generatif P2 à P4 (graine) ;  vp_sortie P5 ;
+    vp_garde_branche : docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md § 16.2.
     GRAINE : OEDIPAMAAS_GRAINE_VERSIONS_POPULATION (défaut 20270101), écrite sur la sortie d'erreur.
 
     CHOIX DE LECTURE (la spec ne tranche pas) :
@@ -446,3 +447,64 @@ test(champ_absent_refuse_meme_avec_empreinte_recalculee) :-
     recalculee(P0, A, P), refuse(P).
 
 :- end_tests(vp_sortie).
+
+% ---- La garde des familles à branche sur les attestations (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md § 16.2, dernière phrase)
+
+% signature à branche obtenue par signature/3, requête reprise de test_garde_famille_a_branche.pl
+sig_branche(S) :-
+    signature(individu, requete(n, ou([nom(v(p), ['SONS OF NOAH']),
+        relationnelle(v(p), r(pluriel, son, [son], ['SONS OF NOAH']), v(dr_x1),
+                      [type(v(p), son), ou([relation(v(p), '\'s', v(dr_x1)), relation(v(p), of, v(dr_x1))]),
+                       nom(v(dr_x1), ['NOAH'])])])), S).
+
+a_branche(S, L, Ns, version_attestee(S, L, notations(Ns), Q)) :- q(Q).
+
+refus_branche(But, E) :-
+    catch(( But -> R = admise ; R = echec ), error(F, _), R = leve(F)),
+    assertion(( R = leve(domain_error(famille_sans_branche, E2)), E2 =@= E -> true
+              ; format(user_error, "~N~q : ~q~n", [E, R]), fail )).
+
+:- begin_tests(vp_garde_branche, [cleanup(vider)]).
+test(signature_a_branche_refusee_quelle_que_soit_la_langue, [forall(member(L, [aa, bb, en, 'é']))]) :-
+    sig_branche(S), assertion(sub_string(S, _, _, _, "relationnelle(")), assertion(signature_famille:signature_valide(S)),
+    a_branche(S, L, ['Z1'], E), installer(w([], [], [E])),
+    refus_branche(politique_des_versions(_), E).
+% N couvert par une attestation saine, seule, absente de la population fautive : la politique entière est refusée quand même
+test(politique_entiere_refusee_malgre_une_attestation_saine,
+     [forall(( member(L-Ns, [aa-['Z1'], aa-['Z9'], bb-['Z1']]), member(Ordre, [ab, ba, clauses_ab, clauses_ba]) ))]) :-
+    att(['Z1'], 'Q-ok', Ok), sig_branche(S), a_branche(S, L, Ns, E), deux_langues('Z1', N),
+    installer(w([N], [], [Ok])), decision('Z1', D), assertion(D == versions_etablies(attestee('Q-ok'))),
+    ecrire(Ordre, [N], Ok, E),
+    refus_branche(decision('Z1', _), E), refus_branche(politique_des_versions(_), E),
+    refus_branche(sortie_noyau:politique_du_noyau(_), E).
+% la forme d'abord : population ou qualification mauvaise et signature à branche
+test(forme_avant_la_garde, [forall(mauvais_ns(Nom, Ns))]) :-
+    sig_branche(S), a_branche(S, aa, Ns, E), installer(w([], [], [E])),
+    refus(politique_des_versions(_), Nom, E).
+test(qualification_ou_langue_mauvaise_avant_la_garde) :-
+    sig_branche(S), q(Q),
+    forall(member(E, [version_attestee(S, aa, notations(['Z1']), mesure), version_attestee(S, "aa", notations(['Z1']), Q)]),
+           ( installer(w([], [], [E])), refus(politique_des_versions(_), forme, E) )).
+% limite : à branche et non canonique, la garde passe avant signature_valide
+test(garde_avant_signature_valide, [forall(member(S, ["relationnelle(", "signature(classe,relationnelle(", "é relationnelle( é"]))]) :-
+    assertion(\+ signature_famille:signature_valide(S)), a_branche(S, aa, ['Z1'], E), installer(w([], [], [E])),
+    refus_branche(politique_des_versions(_), E).
+test(exclusion_non_concernee) :-
+    sig_branche(S), X = version_exclue('relationnelle(', aa, S), att(['Z1'], 'Q-ok', Ok), deux_langues('Z1', N),
+    installer(w([N], [], [Ok, X])), politique_des_versions(Es), assertion(Es == [X, Ok]),
+    decision('Z1', D), assertion(D == versions_etablies(attestee('Q-ok'))).
+% sans branche, le mot « relationnelle » compris : comme avant
+test(signature_sans_branche_admise) :-
+    signature(classe, requete(n, relation(v(x), relationnelle, v(y))), S),
+    assertion(sub_string(S, _, _, _, "relationnelle")), a_branche(S, aa, ['Z1'], E), att(['Z1'], 'Q-ok', Ok),
+    installer(w([], [], [E, Ok])), politique_des_versions(Es), msort([E, Ok], Attendu), assertion(Es == Attendu).
+% génératif : population, langue et chaîne autour de « relationnelle( » au hasard, graine reproductible
+test(toute_attestation_bien_formee_a_branche_refusee) :-
+    semer(garde_branche), pool(P), sig_branche(S0),
+    forall(between(1, 200, _),
+           ( sous_liste(P, Ns0), ( Ns0 == [] -> Ns = ['Z1'] ; Ns = Ns0 ), random_member(L, [aa, bb, en]),
+             random_member(A, ["", "x", "é ", "signature(classe,"]), random_member(B, ["", ")", " suite", "v1,w1)"]),
+             atomics_to_string([A, "relationnelle(", B], S1), random_member(S, [S0, S1]),
+             a_branche(S, L, Ns, E), att(Ns, 'Q-ok', Ok), installer(w([], [], [Ok, E])),
+             refus_branche(politique_des_versions(_), E) )).
+:- end_tests(vp_garde_branche).

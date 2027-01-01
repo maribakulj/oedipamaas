@@ -376,7 +376,7 @@ test(graine_variable) :- graine_variable(G), campagne(G, 100).
 
 % --- Les attestations de version (§ 16.2, dernière phrase) ------------------------------------------------------------------------
 
-attestation(S, L, version_attestee(S, L, qualification(essai, '2027-01-01', reference))).
+attestation(S, L, version_attestee(S, L, notations(['Z1']), qualification(essai, '2027-01-01', reference))).
 
 avec_attestations(Listes, Goal) :-
     setup_call_cleanup(maplist([L, R]>>assertz(versions_libelle:versions_attestees(L), R), Listes, Refs),
@@ -434,7 +434,7 @@ test(presque_la_sous_chaine,
 
 % limite : la garde vient après le contrôle de forme ; une entrée mal formée qui porte la sous-chaîne garde son erreur
 test(entree_mal_formee, [forall(member(Q, [qualification(essai, '', reference), qualification(essai), aucune]))]) :-
-    sig_branche(S), E = version_attestee(S, en, Q),
+    sig_branche(S), E = version_attestee(S, en, notations(['Z1']), Q),
     issue(versions_libelle:controler_entree(E), I),
     assertion(( I = erreur(domain_error(D, E2)), E2 =@= E, D \== famille_sans_branche )).
 
