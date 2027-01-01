@@ -111,6 +111,16 @@ ressource_presente :-
 grammaticales(Ts) :- ressource_presente, findall(t(L, C, F), lecture_lexique:mot_grammatical(L, C, F), Ts).
 lexicales(Es) :- ressource_presente, findall(e(L, C, M, V, P), lecture_lexique:entree_lexicale(L, C, M, V, P), Es).
 
+% docs/DISCOURS_SUR_L_OEUVRE.md 1.0, D1 : la classe grammaticale auxiliaire_etre. La spécification fixe son nom, sa
+% langue et son caractère grammatical, pas la liste de ses mots : elle sort de l'inventaire « au mot près », et ses
+% propres tests n'exigent qu'un noyau (verbes dont l'auxiliaire est être) et des absents (verbes transitifs, dont le
+% « est … -é » est un passif présent).
+classe_au_contenu_non_fixe(auxiliaire_etre).
+noyau_auxiliaire_etre([aller, arriver, venir, devenir, partir, entrer, 'naître', mourir, rester, tomber]).
+hors_auxiliaire_etre([accompagner, entourer, couronner, 'représenter', avoir, porter, tenir, peindre, 'décorer']).
+
+classes_fixees(Ts, Fixes) :- exclude([t(_, C, _)]>>classe_au_contenu_non_fixe(C), Ts, Fixes).
+
 % un ensemble (trié, sans doublon) par classe de la ressource, puis la liste triée de ces ensembles
 ensembles_par_classe(Paires, Ensembles) :-
     findall(C, member(C-_, Paires), Cs0), sort(Cs0, Cs),
@@ -137,7 +147,7 @@ test(module_present) :-
 
 % § 3 : chaque mot des anciennes listes est dans la ressource, et aucun autre (classes grammaticales)
 test(classes_grammaticales_exactes) :-
-    grammaticales(Ts), findall(C-F, member(t(_, C, F), Ts), Ps), ensembles_par_classe(Ps, Obtenus),
+    grammaticales(Ts0), classes_fixees(Ts0, Ts), findall(C-F, member(t(_, C, F), Ts), Ps), ensembles_par_classe(Ps, Obtenus),
     ensembles_grammaticaux(Attendus), assertion(Obtenus == Attendus).
 % § 3 : la liste de nie_jeton/4 est la classe negation_nominale, fr « pas », en « not », et rien d'autre
 test(negation_nominale_exacte) :-
@@ -149,7 +159,7 @@ test(classes_ouvertes_exactes) :-
     ensembles_ouverts(Attendus), assertion(Obtenus == Attendus).
 % négatif, au mot près : rien en plus (les listes voisines du lecteur ne sont pas déplacées), rien en moins
 test(aucun_mot_en_plus_ni_en_moins) :-
-    grammaticales(Ts), lexicales(Es),
+    grammaticales(Ts0), classes_fixees(Ts0, Ts), lexicales(Es),
     findall(F, ( member(t(_, _, F), Ts) ; member(e(_, _, F, _, _), Es) ), Fs0), sort(Fs0, Fs),
     tous_les_mots(Ms),
     subtract(Fs, Ms, EnPlus), subtract(Ms, Fs, EnMoins),
@@ -169,7 +179,7 @@ test(langues_fr_ou_en) :-
     forall(( member(t(L, _, _), Ts) ; member(e(L, _, _, _, _), Es) ; member(cj(L, _, _), Cj) ),
            assertion(memberchk(L, [fr, en]))).
 test(chaque_mot_dans_sa_langue) :-
-    grammaticales(Ts), lexicales(Es),
+    grammaticales(Ts0), classes_fixees(Ts0, Ts), lexicales(Es),
     findall(L-F, ( member(t(L, _, F), Ts) ; member(e(L, _, F, _, _), Es) ), Ps),
     exclude([L-F]>>langue_de_la_forme(L, F), Ps, Fautes), assertion(Fautes == []).
 
@@ -219,6 +229,20 @@ test(graphie_commune_deux_entrees) :-
 test(graphie_commune_une_solution, [forall(member(S, [aucune, negations]))]) :-
     avec_surete(S, forall(member(N-M, [negation_adj-absent, negation_adj-invisible, presence-visible]),
                           ( solutions_liees(N, M, Sols), assertion(N-M-Sols == N-M-[oui]) ))).
+
+% DISCOURS_SUR_L_OEUVRE, D1 : positif (le noyau), négatif (les transitifs ; aucune entrée anglaise), limite (déclarée
+% non close, sans entrée lexicale)
+test(auxiliaire_etre_noyau) :-
+    grammaticales(Ts), findall(M, member(t(fr, auxiliaire_etre, M), Ts), Ms), noyau_auxiliaire_etre(N),
+    subtract(N, Ms, Manquants), assertion(Manquants == []).
+test(auxiliaire_etre_sans_les_transitifs) :-
+    grammaticales(Ts), findall(M, member(t(fr, auxiliaire_etre, M), Ts), Ms), assertion(Ms \== []),
+    hors_auxiliaire_etre(H), intersection(Ms, H, Fautes), assertion(Fautes == []).
+test(auxiliaire_etre_francaise_grammaticale_non_close) :-
+    grammaticales(Ts), lexicales(Es),
+    findall(L, member(t(L, auxiliaire_etre, _), Ts), Ls0), sort(Ls0, Ls), assertion(Ls == [fr]),
+    findall(Cl, lecture_lexique:classe_grammaticale(fr, auxiliaire_etre, Cl), Cls), assertion(Cls == [non_etablie]),
+    assertion(\+ member(e(_, auxiliaire_etre, _, _, _), Es)).
 
 :- end_tests(lexique_ressource).
 
