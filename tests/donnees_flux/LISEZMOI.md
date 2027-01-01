@@ -383,6 +383,32 @@ Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr_v08.json`
 **FCR v0.8.1** (après revue : classes de membres sous M1, référent du gouverneur sous M2, arrêt sur exception absorbée sous M5) : les références ne
 changent pas, l'index des requêtes de la base de la CI étant le même à l'octet (`a1a78dba…`). L'arbre de la onzième étape reste celui de la v0.8.
 
+**Provenance, douzième étape : les mots de genre** (seuls les mots de genre sont des prédicats sur l'œuvre ;
+`docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 14). La sortie change légitimement : seule l'empreinte de l'index dans `versions.base` change
+dans les sorties. Même procédure : classes écrites AVANT la production des sorties de référence (`provenance_lot_genre/CLASSES_LOT_GENRE.md`, sha256
+`a36dd29d…` ; la sortie du code complet avait été comparée aux références en place pour savoir si elles devaient être refaites, et le fichier le dit) ;
+l'arbre « après » de la onzième étape (`978c1c7d…`, `arbre_apres_lot_fcr_v08.json`, rejoué), **augmenté du seul diff du lot**
+(`provenance_lot_genre/lot_genre.diff` : `git diff 74a10cc2`, restreint à deux fichiers moteur), appliqué en trois voies. Chaque écart entre la
+résolution et le diff du lot est listé ligne à ligne (`provenance_lot_genre/controle_hunks.txt`) :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/requetes_iconclass.pl` | conflits résolus : G1 à G4 seuls ; la coordination des classes (donc G5), absente de cet arbre, n'est pas reprise |
+| `outils/definitions/compiler_definitions.pl` | inchangé : le message modifié par le lot est celui de l'arrêt de la v0.7.1, absent de cet arbre |
+
+Contrôles : (1) **périmètre** : seul `requetes_iconclass.pl` change ; (2) l'arbre AVANT, avec sa base, reproduit les sept références de la onzième
+étape **octet pour octet** ; (3) les `libelles_lus.pl` des deux arbres sont identiques ; (4) l'index des requêtes de la base de la CI de l'arbre
+« après » est identique à celui du code complet de la branche ; (5) écarts dans les classes : 0 feuille hors classe.
+
+Écarts : l'index passe de `a1a78dba…` à `0712d15c…`. **Dix lignes** de `requetes_index.pl` changent, toutes de type genre (`11P1`, `23K`, `25H1`,
+`25H2` et `48C14`, en anglais et en français) : la suffisante ne garde que les mots de genre, et des mots passent à `complement_non_represente` ;
+aucun statut ne change. `definitions_index.pl` est identique. Dans les sorties, seul `versions.base` change (17 lignes et 2 manifestes) ; les
+récapitulatifs sont identiques.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_genre.json` ; arbre résultant `7418a2cf185fac3c2eeb23bda770ccd240c2dbd6`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_genre.json`).
+
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
 (l'empreinte SHA-256 des sources du noyau, dont `oedipamaas.pl` : elle change avec tout changement de ce fichier). Tout le reste (codes,
