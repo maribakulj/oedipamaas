@@ -1119,3 +1119,24 @@ Limites :
   statut reste `partielle`.
 
 Mesure : `docs/mesures/GENRE_OEUVRE_3112.md`.
+
+## 15. Deux noms dits identiques ne sont pas dits distincts (DIS, 01/01)
+
+`distinctions/2` posait `distincts(X, Y)` entre tout couple de noms propres différents d'une alternative (C2.3). Quand la construction du libellé dit
+les deux noms d'un même individu (« God the Father », « John the Baptist », apposition), la même alternative porte aussi `meme(X, Y)` : la
+conjonction était insatisfiable, et aucun texte ne pouvait donner le code. La distinction de deux noms est une **présomption** ; l'identité dite par
+le libellé est un **fait** du libellé, qui la lève et n'est jamais levé par elle.
+
+- **Règle DIS.** `distincts(X, Y)` n'est pas posé quand X et Y sont dans la même classe de la fermeture réflexive, symétrique et transitive des
+  `meme` de la même alternative. Tous les autres `distincts` restent, y compris entre un nom hors de la classe et chacun de ses membres. `meme` ne
+  change pas.
+- **Où.** À la pose (`distinctions/2`, sur les conditions d'une lecture, qui portent déjà ses `meme`), et là où la distribution d'un dépendant réunit
+  les atomes de deux lectures (`sans_distinctions_dites/2`, avec l'option de la coordination des classes). L'héritage des noms ne pose ni `meme` ni
+  `distincts` ; le renommage des variables d'un terme les renomme ensemble.
+- **Effet.** La suffisante perd un conjoint et devient plus faible : des codes peuvent être gagnés sur ces seules lignes. Le statut, les raisons et
+  la nécessaire ne changent pas. Aucun consommateur de `distincts` (vérificateur, satisfaction, inclusion, signature) ne change.
+
+Limite : l'analyseur peut lire une énumération (« Peter, Paul ») comme une apposition ; la requête exige alors que deux individus différents soient le
+même. Elle reste presque insatisfiable par les textes : l'erreur d'identité n'est pas aggravée, elle se mesure (D-3 de la spécification).
+
+Mesure : `docs/mesures/DISTINCTION_0101.md`.
