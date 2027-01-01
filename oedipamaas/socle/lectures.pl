@@ -52,6 +52,7 @@
 :- use_module(library(error)).
 :- use_module(library(ordsets)).
 :- use_module(library(assoc)).
+:- use_module(option_fermee).
 
 % --- La borne (A5) --------------------------------------------------------------------------------------------------------------
 
@@ -116,7 +117,7 @@ controler_terme_(prefere(C, J)) :- controler_forme_du_contexte(C), controler_jus
 
 controler_choix(S, D, Vs) :-
     controler_site(S),
-    must_be(oneof([structure, coordination, portee, voix, argument, relation, antecedent, designe, sens]), D),
+    parmi([structure, coordination, portee, voix, argument, relation, antecedent, designe, sens], D),
     must_be(list, Vs), must_be(ground, Vs),
     ( Vs == [] -> domain_error(domaine_non_vide, Vs) ; true ),
     sort(Vs, Ws), length(Vs, N), ( length(Ws, N) -> true ; domain_error(domaine_sans_doublon, Vs) ).

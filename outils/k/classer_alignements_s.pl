@@ -77,7 +77,7 @@ classer_s(o(Sortie, K, DWn, Wolf, FSyn, Date, FSeuilsA, DSeuils, FEmpr)) :-
     make_directory_path(Sortie),
     racine_du_depot(Racine),
     directory_file_path(K, 'intermediaires', Interm),
-    maplist([N, P]>>directory_file_path(Interm, N, P), ['dbnary_ent.trie', 'dbnary_lien.trie', 'dbnary_enh.trie'], [FEnt, FLien, FEnh]),
+    maplist({Interm}/[N, P]>>directory_file_path(Interm, N, P), ['dbnary_ent.trie', 'dbnary_lien.trie', 'dbnary_enh.trie'], [FEnt, FLien, FEnh]),
     directory_file_path(K, 'manifeste.pl', FMan),
     directory_file_path(DWn, 'data.noun', FData), directory_file_path(DWn, 'index.sense', FSense),
     % --- les seuils : figés et empreints avant toute mesure ----------------------------------------------------------------------------
@@ -120,7 +120,7 @@ classer_s(o(Sortie, K, DWn, Wolf, FSyn, Date, FSeuilsA, DSeuils, FEmpr)) :-
     (   NCo0 =:= NCo1 -> true ; domain_error(autant_de_couples_s_que_de_couples, NCo0-NCo1) ),
     phase(classement_o3s_fait),
     % --- les sorties ---------------------------------------------------------------------------------------------------------------
-    maplist([N, P]>>directory_file_path(Sortie, N, P),
+    maplist({Sortie}/[N, P]>>directory_file_path(Sortie, N, P),
             ['appuis.tsv', 'couples.tsv', 'ordre_par_lemme.tsv', 'comptes.tsv', 'comptes_classes.tsv', 'MANIFESTE.json'],
             [FAppuis, FCouples, FOrdre, FComptes, FClasses, FManif]),
     ecrire_appuis_s(FAppuis, Paires),

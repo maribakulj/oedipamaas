@@ -64,7 +64,7 @@ TOUTE CLÉ OU VALEUR INATTENDUE LÈVE ProjectionImpossible : les ensembles de cl
 interruption, interruption_diagnostique, manifeste), les booléens sont des booléens, `necessaire_etat` est dans la liste fermée du § 4 et cohérent avec
 `necessaire` (I-F27-4). Aucune projection silencieuse.
 
-SÉRIALISATION. La commande écrit chaque ligne par json_write_dict(Out, L, [width(0)]) de SWI-Prolog (mise en forme propre à ce prédicat : espaces
+SÉRIALISATION. La commande écrit chaque ligne par json_fixe_ecrire(Out, L, [width(0)]) (socle/json_fixe.pl, la mise en forme de SWI-Prolog 11.0.x : espaces
 après les deux-points des objets et listes non vides, ordre standard des clés). Elle n'est pas reproduite en Python : `serialiser_comme_la_commande`
 fait relire chaque ligne projetée par tests/serialiser_ligne_json.pl, qui l'écrit avec le même prédicat, les mêmes options. La comparaison reste donc
 octet pour octet. Le contrôle de cette équivalence est un test (la relecture d'une vraie sortie de la commande est identique à elle-même, octet pour octet).
@@ -398,8 +398,8 @@ def projeter_manifeste(m, *, vue_couplee=False):
 
 
 def serialiser_comme_la_commande(lignes):
-    """Une liste de dicts -> le texte JSONL que la commande écrirait (une ligne par dict, saut de ligne final), par json_write_dict(width(0)) de
-    SWI-Prolog (tests/serialiser_ligne_json.pl). Un échec du sérialiseur est une erreur."""
+    """Une liste de dicts -> le texte JSONL que la commande écrirait (une ligne par dict, saut de ligne final), par json_fixe_ecrire(width(0))
+    (tests/serialiser_ligne_json.pl). Un échec du sérialiseur est une erreur."""
     entree = "".join(json.dumps(l, ensure_ascii=False, allow_nan=False) + "\n" for l in lignes)
     p = subprocess.run(["swipl", str(SERIALISEUR)], input=entree.encode("utf-8"), capture_output=True, cwd=RACINE,
                        env={"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "PATH": __import__("os").environ["PATH"]})
