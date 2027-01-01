@@ -25,8 +25,9 @@ Règles de frontière :
   justifie est faux pour le contenu, avec la marque `titre` : il relève du canal des sujets déclarés
   (`docs/CANAL_SUJETS.md`). Le titre d'une autre œuvre est une mention.
   *Précision du 1/1, avant toute nouvelle mesure :* est un titre ce qui est donné comme tel (le champ titre, des guillemets, « titre factice »,
-  une ligne identique au champ titre). Une première ligne qui décrit (« Homme debout de profil, tenant un bâton ») est du contenu, même si la suite
-  n'est faite que de mots-clés. Dans le doute, marque `titre`. La variante qui compte ces lignes comme titres est publiée à côté.
+  une ligne identique au champ titre, même si elle décrit : le champ l'emporte, comme le veut F-37). Une première ligne qui décrit et qu'aucun champ
+  ni aucun signe ne donne comme titre est du contenu, même si la suite n'est faite que de mots-clés. Dans le doute, marque `titre`. La variante qui
+  compte comme contenu une ligne de titre qui décrit est publiée à côté.
 - **Cadrage.** « En buste » est une caractéristique de l'œuvre. Il ne justifie pas 31A222 (« chest, bust ») comme
   contenu. C'est un choix de l'orchestrateur, modifiable par la propriétaire ; l'autre variante est toujours publiée à
   côté. « En pied » et « à mi-corps » suivent la même règle (précision du 1/1), sous la même clé `buste`.
