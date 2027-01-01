@@ -76,6 +76,9 @@ strate_normalisee(E, strate(IdS, LqS, Sig, Natures, NiveauS, MesureS, versions(K
     (   nonvar(E), E = strate(Id, LQ, Sig, Natures, Niveau, Mesure, Versions) -> true ; domain_error(strate, E) ),
     (   atom(Id), Id \== '' -> atom_string(Id, IdS) ; domain_error(identifiant_de_strate, E) ),
     (   atom(LQ), LQ \== '' -> atom_string(LQ, LqS) ; domain_error(langue_de_strate, E) ),
+    % comme pour les familles (codage.pl, controler_entree/1) : aucune strate à branche relationnelle tant que le § 16.2 de
+    % docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md tient
+    (   string(Sig), sub_string(Sig, _, _, _, "relationnelle(") -> domain_error(strate_sans_branche, E) ; true ),
     (   string(Sig), signature_valide(Sig) -> true ; domain_error(signature_de_strate, E) ),
     (   natures_admises_triees(Natures) -> true ; domain_error(natures_de_strate, E) ),
     (   ( Niveau == 'A' ; Niveau == 'B' ) -> atom_string(Niveau, NiveauS) ; domain_error(niveau_de_strate, E) ),

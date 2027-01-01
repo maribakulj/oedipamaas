@@ -628,7 +628,7 @@ verifie_garde(Os, Id, Mot) :-
 verifie_ancre(Os, Id, Mot) :-
     lire_d([], notice, Id, Fn), sans(Id, F0), lire_d(Os, description, Id, Fs),
     assertions_du_mot(F0, Id, Mot, As),
-    include([A]>>memberchk(portee(A, represente), Fn), As, Ancrees),
+    include({Fn}/[A]>>memberchk(portee(A, represente), Fn), As, Ancrees),
     ( Ancrees == [] -> throw(error(premisse_non_tenue(Id, Mot, non_ancre_en_notice), _)) ; true ),
     forall(member(A, Ancrees), ( portee_de(Fs, A, P), assertion(Id-Mot-A-P == Id-Mot-A-represente) )).
 

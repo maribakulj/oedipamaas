@@ -94,6 +94,7 @@ nature_de_la_paire(Trouvees, X-Y, paire(X, Y, N)) :-
 evenements(F, Evs) :- findall(E, evenement_de(F, E), Evs).
 evenement_de(et(Fs), E) :- !, member(F, Fs), evenement_de(F, E).
 evenement_de(ou(Fs), E) :- !, member(F, Fs), evenement_de(F, E).
+evenement_de(relationnelle(_, _, _, Fs), E) :- !, member(F, Fs), evenement_de(F, E).
 evenement_de(evenement(E, _), E).
 evenement_de(role(E, _, _), E).
 
@@ -103,6 +104,7 @@ profils(ou(Fs), Ps) :- !,
     maplist(profils, Fs, Listes),
     append(Listes, Ps0), sort(Ps0, Ps),
     borner(Ps).
+profils(relationnelle(_, _, _, Fs), Ps) :- !, profils(et(Fs), Ps).          % la branche relationnelle (PR 132) : une conjonction d'atomes ordinaires
 profils(A, [P]) :- profil_d_atome(A, P).
 
 conjoindre(F, Ps0, Ps) :-

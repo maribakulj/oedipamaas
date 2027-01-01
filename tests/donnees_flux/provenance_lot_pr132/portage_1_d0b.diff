@@ -1,0 +1,76 @@
+diff --git a/oedipamaas/socle/interpretation.pl b/oedipamaas/socle/interpretation.pl
+index b531835ca6dd6e2c024a188f3d7d3cc83db40e5c..2f074b6887eb0c2a264df5dfc3f8e634662b09ce 100644
+--- a/oedipamaas/socle/interpretation.pl
++++ b/oedipamaas/socle/interpretation.pl
+@@ -26,7 +26,8 @@
+     - portée : ce qui suit « d'après », « after » (une autre œuvre) ; les matériaux et techniques (l'œuvre).
+ */
+ :- module(interpretation, [ interpreter/5,  % +Texte, +Langue, +Genre, +Phrases, -Faits
+-                            interpreter/6   % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
++                            interpreter/6,  % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits
++                            interpreter/7   % +Texte, +Langue, +Genre, +FinTitre, +Phrases, -Faits, +Options
+                           ]).
+ :- encoding(utf8).
+ :- use_module(mondes, []).                 % l'ancrage, version 2
+@@ -93,8 +94,13 @@ agent_case(par). agent_case(by).
+ 
+ interpreter(Texte, Langue, Genre, Phrases, Faits) :- interpreter(Texte, Langue, Genre, 0, Phrases, Faits).
+ % FinTitre : la fin du titre en tête du texte (0 sans titre) ; le titre n'est jamais ce qui annonce le sujet (D15)
+-interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :-
++interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, []).
++% Portage D0-b (main, 0fb526dc) : la seule transmission des options du lecteur ; aucune des règles de D0-b (ancrage requis, récit rapporté)
++% n'est portée. Sans option, le lecteur est celui d'avant.
++interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
++    must_be(list, Options),
+     b_setval(interpretation_langue, Langue),
++    b_setval(interpretation_options, Options),
+     jetons(Phrases, Ts),
+     entites(Ts, Ents),                       % liste de ent(E, Tete, ToksDuNom, TokTete, TokNom-ou-rien)
+     findall(F, fait(Ts, Ents, F), Fs000),
+@@ -278,6 +284,12 @@ referent(Ts, Ents, T, E) :-
+         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
+     ).
+ 
++% Portage de main (0fb526dc) : la fermeture des coréférences, sans la règle de D0-b qui l'emploie
++coref_atteint(Fs, Vus, Tous) :-
++    findall(E2, ( member(E1, Vus), ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ memberchk(E2, Vus) ), Nouveaux0),
++    sort(Nouveaux0, Nouveaux),
++    (   Nouveaux == [] -> Tous = Vus ; append(Vus, Nouveaux, Vus1), coref_atteint(Fs, Vus1, Tous) ).
++
+ % --- Faits ----------------------------------------------------------------------------------------------------------
+ 
+ fait(_, Ents, entite(E, Tete, passage_nom(Ms))) :- member(ent(E, Tete, _, _, Ms), Ents).
+@@ -895,6 +907,9 @@ passage_sans_bornes(passage(_, D, F)) :- \+ ( integer(D), integer(F), D >= 0, D
+ % de posture ; l'ancrage se propage par les relations, les rôles d'un même événement, la coordination, les compléments
+ % du nom et la coréférence. Le reste a la portée « non_ancre » : il n'établit rien.
+ 
++% Portage de main (0fb526dc) : la lecture d'une option
++option_de_lecture(O) :- b_getval(interpretation_options, Os), memberchk(O, Os).
++
+ % prototype de la refonte : actif seulement avec OEDIPAMAAS_REFONTE=1 (banc d'essai), en attendant la décision
+ ancrage_requis(Genre) :- getenv('OEDIPAMAAS_REFONTE', '1'), \+ memberchk(Genre, [description]).
+ 
+diff --git a/oedipamaas/socle/oedipamaas.pl b/oedipamaas/socle/oedipamaas.pl
+index 0d85c08e50c2596e7a920e581cbe692c9c9ffbbd..ce995ec04fbbd7884ee89b56c4834a39b44ef426 100644
+--- a/oedipamaas/socle/oedipamaas.pl
++++ b/oedipamaas/socle/oedipamaas.pl
+@@ -969,6 +969,9 @@ erreur_du_calcul(exception(E), _, _, erreur_interne, null, Msg, null) :- message
+ 
+ phase_d_interruption(P, S) :- ( phases_interruption(Ps), memberchk(P, Ps) -> atom_string(P, S) ; S = "traduction" ).
+ 
++% Portage D0-b : les options que la commande passe au lecteur (aucune dans la version de référence)
++options_de_lecture([]).
++
+ % le calcul d'un document : le lecteur, puis le noyau (codage.pl), qui certifie chaque preuve par le vérificateur.
+ % Res : ok(Codes, Ecartes, SansSuffisante, Complet, Cause, Phase, PreuvesAvantInterruption) | interrompu(Phase) | echec(Code, Msg)
+ calcul_noyau(Ctx, Doc, Phrases, Budget, Delai, Diag, Res) :-
+@@ -977,7 +980,8 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
+     texte_et_titre(Doc, Texte, FinTitre), get_dict(langue, Doc, L), get_dict(genre, Doc, G),
+     nb_setval(phase_courante, lecture),
+     get_time(T0),
+-    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, FinTitre, Phrases, Fs0))
++    options_de_lecture(Options),
++    (   soft_appel(lecture, interpretation:interpreter(Texte, L, G, FinTitre, Phrases, Fs0, Options))
+     ->  dit_par_le_titre(FinTitre, Fs0, Fs), assertions:valider(Fs, Err)
+     ;   Err = lecteur_en_echec, Fs = []
+     ),

@@ -45,7 +45,8 @@
     (socle/coordination_classes.pl ; BASE/definitions_index.pl doit avoir été construit avec le même réglage ; requetes_index.code.empreinte
     porte alors le paramètre coordination_classes). Avec elle seulement : après le lot 3, requetes_iconclass:corriger_coordination/3 applique la suffisante
     renforcée (note renforcee(coordination_de_classe)) et les raisons de la coordination, puis repasse C8 et C9 sur les suffisantes changées ; les raisons acquises avant restent.
-    FCR vient ensuite, sur la suffisante finale, puis R3.
+    FCR vient ensuite, sur la suffisante finale, puis la désignation relationnelle (designation_relationnelle:corriger_designation_relationnelle/2 ;
+    docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5), qui ne change ni statut ni raison, puis R3 sur la liste finale.
 
     F-28 R3 : les raisons FINALES de chaque ligne (après C8, C9, C14, le lot 2, le lot 3, la coordination puis FCR) passent par renforcement:controler_compilations/1 AVANT l'ouverture
     de BASE/requetes_index.pl : une note renforcee(R) dont la règle n'est pas au registre est une erreur error(renforcement(regle_hors_registre(R)), _),
@@ -55,8 +56,15 @@
 :- use_module(socle(oedipamaas)).
 :- use_module(socle(empreinte_code)).
 :- use_module(socle(renforcement), []).
+:- use_module(socle(designation_relationnelle), [corriger_designation_relationnelle/2]).
 :- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
 :- use_module(socle(coordination_classes), []).
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(aggregate)).
+:- use_module(library(filesex)).
+:- use_module(library(solution_sequences)).
+:- use_module(library(thread)).
 
 main :-
     current_prolog_flag(argv, [Base|Opt0]),
@@ -99,7 +107,10 @@ main :-
     % puis C8 et C9 une seconde fois ; aucune ligne n'y gagne « compilee ». Sans l'option, rien
     ( Coordinations == aucune -> Cs4 = Cs3 ; corriger_coordination(Cs3, Coordinations, Cs4) ),
     % FCR (un mot non représenté interdit compilee) : après la coordination, la suffisante est finale ; ligne par ligne, avec ou sans registre
-    fidelite:corriger_complements(Cs4, Cs),
+    fidelite:corriger_complements(Cs4, Cs5),
+    % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5) : la dernière étape d'ensemble, APRÈS
+    % toutes les corrections (coordination et FCR ne voient pas la branche) ; la liste contrôlée ci-dessous est celle qui est écrite
+    corriger_designation_relationnelle(Cs5, Cs),
     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
     atom_concat(Base, '/requetes_index.pl', Sortie),
@@ -130,7 +141,7 @@ main :-
     fidelite:atomes_sans_position(Cs, SansPosition),
     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
     comptes_du_lot3(Cs2, Cs3),
-    comptes_fcr(Cs4, Cs),                                         % la liste juste avant FCR : après la coordination (Cs4 = Cs3 sans l'option)
+    comptes_fcr(Cs4, Cs5),                                        % les listes juste avant et après FCR : après la coordination (Cs4 = Cs3 sans l'option)
     (   Sans == true -> true ; releve_des_defauts(Base, Cs1, Cs14, Opt) ).
 
 % raisons_a_ecrire(+Raisons, -Ecrites) : SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1 (déterminisme) : les variables libres d'une raison (le contexte d'une
