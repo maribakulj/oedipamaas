@@ -45,6 +45,7 @@
 :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
 :- use_module(connaissances_fr, []).       % K (WOLF)
 :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
+:- use_module(discours, [retirer_le_discours/5]).   % l'option de sûreté discours (docs/DISCOURS_SUR_L_OEUVRE.md)
 :- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel ; § 7.3 : les mots d'un nom propre
 :- use_module(noms_joints, []).             % § 7.3 : le nom d'un individu d'Iconclass n'est pas un nom commun
 :- use_module(ressources_designation, []).  % les classes fermées de la désignation relationnelle
@@ -63,6 +64,7 @@
 % lien certain dans K, D30).
 % identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.15 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
+% discours et recit_passe (docs/DISCOURS_SUR_L_OEUVRE.md ; discours.pl) : le chemin du noyau seulement, et l'ancrage acquis par construction ; elle ne fait que retirer.
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
 % --- Lexique grammatical (FR, EN) -----------------------------------------------------------------------------------
@@ -184,14 +186,29 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     identifiants_uniques(Fs01, Fs0),
     qualifier(Ts, Ents, Fs0, Fs10),
     recits(Options, Ts, Ents, Rs, MarqueursSansPortee),    % les portées de M sont calculées AVANT l'ancrage (D-r, amendement 2 du 19/12)
-    ancrer(Genre, FinTitre, Ts, Ents, Rs, Fs10, Fs11),
+    ancrer_le_texte(Genre, FinTitre, Ts, Ents, Rs, Fs10, Fs11, Restreint),
     recit_rapporte(Rs, Ts, Ents, Fs11, Fs12),
     figurer_si_demande(Options, Langue, Ts, Ents, Fs12, Fs13),            % figuré ou mentionné : après les portées et l'ancrage
-    retirer_l_oeuvre_sujet(Fs13, Fs1),                                    % III (option oeuvre_sujet) : après l'ancrage
+    retirer_l_oeuvre_sujet(Fs13, Fs14),                                   % III (option oeuvre_sujet) : après l'ancrage
+    retirer_ce_qui_est_dit_de_l_oeuvre(Restreint, Ts, Ents, Fs14, Fs1),   % l'option discours : en dernier, elle ne fait que retirer
     passages(Texte, Ts, Fs1, Ps),
     append([[texte(Texte), doc(Langue, Genre)], Ps, Fs1], Faits0),
     sort(Faits0, Faits1),
     ordonner(Faits1, Faits).
+
+% L'ancrage du texte, et, sous l'option discours quand il est acquis par construction, l'ancrage restreint (docs/DISCOURS_SUR_L_OEUVRE.md, § 2) devant
+% lequel D1 à D3 cèdent : appliqué aux mêmes assertions et aux mêmes portées de récit, il n'est calculé qu'une fois par texte, l'expérience du
+% passé narratif, si elle est aussi demandée, le partageant. Restreint : restreint(Fr), ou inactif quand l'option n'agit pas.
+ancrer_le_texte(Genre, _, Ts, Ents, Rs, Fs0, Fs, restreint(Fr)) :-
+    once(( option_de_portee(discours) ; option_de_portee(recit_passe) )), \+ ancrage_requis(Genre), !,
+    ancrer_restreint(Ts, Ents, Rs, Fs0, Fr),
+    (   option_de_lecture(experience(passe_narratif)) -> maplist(pn_portee(Ts, Ents, Fs0, Fr), Fs0, Fs) ; Fs = Fs0 ).
+ancrer_le_texte(Genre, FinTitre, Ts, Ents, Rs, Fs0, Fs, inactif) :-
+    ancrer(Genre, FinTitre, Ts, Ents, Rs, Fs0, Fs).
+
+retirer_ce_qui_est_dit_de_l_oeuvre(inactif, _, _, Fs, Fs).
+retirer_ce_qui_est_dit_de_l_oeuvre(restreint(Fr), Ts, Ents, Fs0, Fs) :-
+    retirer_le_discours(Ts, Ents, Fr, Fs0, Fs).
 
 % l'option figuration(_) et sa trace, contrôlées avant tout calcul
 figuration_valide(Options) :-
@@ -2593,14 +2610,50 @@ pn_clause_passee(Ts, P) :-
     pn_formes_finies(Ts, P, Fins),
     (   Fins \== []
     ->  \+ ( member(F, Fins), trait(F, 'Mood', M), memberchk(M, ['Cnd', 'Sub']) ),   % le conditionnel et le subjonctif ne racontent pas (« aurait tué », « eût tué »)
-        (   member(F, Fins), trait(F, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']) -> true
+        (   member(F, Fins), trait(F, 'Tense', Tn), memberchk(Tn, ['Past', 'Imp', 'Pqp']), \+ pn_present_en_it(Ts, P, F), \+ pn_participe_de_titre(Ts, P, F) -> true
         ;   b_getval(interpretation_langue, fr),                              % le passé composé, en français seulement
             trait(P, 'VerbForm', 'Part'), trait(P, 'Tense', 'Past'),
-            enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux), RA \== 'aux:pass', memberchk(A, Fins), trait(A, 'Tense', 'Pres')
+            enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux), RA \== 'aux:pass', memberchk(A, Fins), trait(A, 'Tense', 'Pres'),
+            \+ pn_etre_au_present(Ts, P, A)
         )
     ;   H > 0, rel_de_base(R, RB), memberchk(RB, [xcomp, conj]),
         jeton(Ts, S, H, Hd), pn_clause_passee(Ts, Hd)
     ), !.
+
+% Trois corrections de grammaire qui valent sous l'option recit_passe seulement (docs/DISCOURS_SUR_L_OEUVRE.md, § 2, D1).
+% (1) « être » + participe passé n'est un passé composé que pour un verbe qui se conjugue avec être (classe auxiliaire_etre du lexique) ou un
+% pronominal ; sinon c'est un passif présent (« elle est accompagnée d'un enfant »)
+pn_etre_au_present(Ts, P, t(_, IA, _, LA, _, _, _, _, _, _)) :-
+    option_de_portee(recit_passe), copule(LA),
+    P = t(S, I, _, LP, _, _, _, _, _, _),
+    \+ mot_de_classe(auxiliaire_etre, LP),
+    \+ ( ( enfant(Ts, S, I, X) ; enfant(Ts, S, IA, X) ), pn_reflechi(X) ).
+
+pn_reflechi(X) :- trait(X, 'Reflex', 'Yes'), !.
+pn_reflechi(t(_, _, Fo, _, _, _, _, _, _, _)) :- downcase_atom(Fo, F), memberchk(F, [se, 's\'', 's’']).
+
+% (2) une forme en « -it » d'un infinitif en « -ir » ou « -ire », à la troisième personne du singulier et sans auxiliaire, est aussi un présent (« il bénit ») :
+% le passé simple que l'analyseur lit (Tense=Past) n'est pas tenu pour passé ; l'imparfait (Tense=Imp) n'est pas concerné.
+pn_present_en_it(Ts, P, P) :-
+    option_de_portee(recit_passe), b_getval(interpretation_langue, fr),
+    P = t(S, I, Fo, L, _, _, _, _, _, _),
+    trait(P, 'Tense', 'Past'), trait(P, 'Person', '3'), trait(P, 'Number', 'Sing'),
+    downcase_atom(Fo, F), sub_atom(F, _, 2, 0, it),
+    ( sub_atom(L, _, 2, 0, ir) -> true ; sub_atom(L, _, 3, 0, ire) ),
+    \+ ( enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux) ).
+
+% (3) en anglais, un nom commun sans déterminant ne suffit pas à établir une phrase au passé : la forme en « -ed », la même au passé et au
+% participe, est un participe de titre (« Nude seated on a bed », « Woman dressed in white »).
+pn_participe_de_titre(Ts, P, P) :-
+    option_de_portee(recit_passe), b_getval(interpretation_langue, en),
+    P = t(S, I, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F), sub_atom(F, _, 2, 0, ed),
+    enfant(Ts, S, I, nsubj, N), N = t(_, IN, FN, _, CN, _, _, _, _, _), trait(N, 'Number', Nb), memberchk(Nb, ['Sing', 'Plur']),
+    (   CN == 'NOUN' -> true                                  % en tête de titre, l'analyseur lit un nom propre (« Nude », « Woman »)
+    ;   CN == 'PROPN', IN =:= 1, downcase_atom(FN, FB), once(sens_nominal(en, FB, _)),
+        \+ enfant(Ts, S, IN, flat, _), \+ enfant(Ts, S, IN, compound, _) ),
+    \+ ( member(t(S, _, _, _, _, _, IN, RD, _, _), Ts), rel_de_base(RD, RB), memberchk(RB, [det, nummod]) ),
+    \+ member(t(S, _, _, _, _, _, IN, 'nmod:poss', _, _), Ts),
+    \+ ( enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux) ), !.
 
 % les formes finies d'un prédicat : lui-même, s'il est VerbForm=Fin, et ses auxiliaires et copules qui le sont
 pn_formes_finies(Ts, P, Fins) :-

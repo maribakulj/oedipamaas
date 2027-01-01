@@ -232,7 +232,9 @@ usage(Texte) :-
                        change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
-  OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; identites et oeuvre_sujet
+  OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; discours et recit_passe
+                       (docs/DISCOURS_SUR_L_OEUVRE.md : ce qu'une notice dit de l'œuvre sans le montrer est non_ancre) ne valent que sur le
+                       noyau, quand l'ancrage est acquis par construction ; identites et oeuvre_sujet
                        (docs/PORTEE_NEGATION_MODALITE.md) ne valent que sur le noyau : avec historique-t1t2, elles sont sans effet
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
@@ -1205,7 +1207,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration,
+                              ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration, discours,
                               signature_famille, versions_libelle, renforcement, alias_refutes,
                               noms_relationnels, noms_joints, sujets]), Dx = Dir   % les trois derniers : lus par le lecteur (R-P)
                  ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
@@ -1559,7 +1561,8 @@ assertions_de_figure(Base, Doc0, Fs) :-
     ),
     texte_de_figure(Doc, _),
     atom_string(BaseA, Base),
-    % le lexique (R-J), WordNet et WOLF : les titres de personne (D-R7) et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md, III)
+    % le lexique (R-J), WordNet et WOLF : les titres de personne (D-R7) et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md, III),
+    % discours et recit_passe (docs/DISCOURS_SUR_L_OEUVRE.md)
     charger_ressources_du_lecteur(BaseA),
     Ctx = ctx{genre: inconnu, strict: false},
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, Langue),
@@ -1572,7 +1575,7 @@ assertions_de_figure(Base, Doc0, Fs) :-
 % personne de la désignation relationnelle. Une ressource absente de la base est une erreur (aucun repli).
 charger_ressources_du_lecteur(Base) :-
     charger_ressources(Base),
-    (   predicate_property(ressources:wolf(_, _), defined) -> true
+    (   predicate_property(ressources:wolf(_, _), number_of_clauses(N)), N > 0 -> true     % un wolf/2 déclaré sans clause n'est pas un WOLF chargé
     ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)])
     ).
 
