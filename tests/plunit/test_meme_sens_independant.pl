@@ -635,6 +635,12 @@ test(mot_altere_seul_refuse) :-
     doc111(D), accepte(D), chemin_preuve(D, '22B', 0, Pr), append(Pr, [meme_sens_suppose, 0, mot], Ch),
     maj(Ch, "homme", D, M), append(Pr, [meme_sens_suppose, 0], Ce), assertion(refuse_en(M, Ce)).
 
+% (spécification 1.1, § 3) mot et énoncé changés ensemble : le mot n'est plus celui de l'atome
+test(mot_et_enonce_accordes_mais_faux_refuses) :-
+    doc111(D), accepte(D), chemin_preuve(D, '22B', 0, Pr), append(Pr, [meme_sens_suppose, 0], Ce), lire(Ce, D, El),
+    enonce("homme", "fr", "22B", En), maj(Ce, El.put(_{mot: "homme", enonce: En}), D, M),
+    append(Ce, [mot], Ch), assertion(refuse_en(M, Ch)).
+
 % --- clés en trop ou manquantes ------------------------------------------------------------------------------------------------
 test(cle_manquante_refusee,
      [forall(member(Sc, [[mot], [langue], [texte], [libelle], [enonce], [texte, referent], [texte, champ], [texte, debut],

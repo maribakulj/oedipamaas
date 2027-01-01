@@ -159,7 +159,7 @@ appliquer(T, V0, V) :- call(T, V0, V).
 
 sans_cles(Ks, D0, D) :- foldl([K, A, B]>>( del_dict(K, A, _, B0) -> B = B0 ; B = A ), Ks, D0, D).
 
-preuve_1_4(P0, P) :- sans_cles([rang, temoins, type_preuve, sans_lien_lexical, identites], P0, P).
+preuve_1_4(P0, P) :- sans_cles([rang, temoins, type_preuve, sans_lien_lexical, identites, meme_sens_suppose], P0, P).
 
 code_1_4(C00, C) :-
     sans_cles([categorie, versions_libelle], C00, C0),

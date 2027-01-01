@@ -158,7 +158,11 @@ code_sans_champ(Attendu, C0, C) :-
     get_dict(satisfaction, C0, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_champ(Attendu), Ps0, Ps),
     C = C0.put(satisfaction, S0.put(preuves, Ps)).
 preuve_sans_champ(Attendu, P0, P) :-
-    get_dict(temoins, P0, Ts0), Ts0 \== [], maplist(temoin_sans_champ(Attendu), Ts0, Ts), P = P0.put(temoins, Ts).
+    get_dict(temoins, P0, Ts0), Ts0 \== [], maplist(temoin_sans_champ(Attendu), Ts0, Ts),
+    get_dict(meme_sens_suppose, P0, Ms0), maplist(meme_sens_sans_champ(Attendu), Ms0, Ms),       % la 1.11 reprend le champ du témoin
+    P = P0.put(temoins, Ts).put(meme_sens_suppose, Ms).
+meme_sens_sans_champ(Attendu, M0, M) :-
+    get_dict(texte, M0, X0), get_dict(champ, X0, C), C == Attendu, del(champ, X0, X), M = M0.put(texte, X).
 temoin_sans_champ(Attendu, T0, T) :-
     get_dict(champ, T0, C), ( C == Attendu -> true ; C == null, get_dict(type_appui, T0, "contrainte") ), del(champ, T0, T).
 
@@ -1062,7 +1066,9 @@ sans_categorie_1_10(C0, C) :-
     get_dict(categorie, C0, _), del(categorie, C0, Ca), get_dict(versions_libelle, Ca, _), del(versions_libelle, Ca, C1),
     get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_identites_1_10, Ps0, Ps),
     C = C1.put(satisfaction, S0.put(preuves, Ps)).
-preuve_sans_identites_1_10(P0, P) :- get_dict(identites, P0, _), del(identites, P0, P).
+% la 1.11 ajoute meme_sens_suppose, exigé présent de même
+preuve_sans_identites_1_10(P0, P) :-
+    get_dict(identites, P0, _), del(identites, P0, P1), get_dict(meme_sens_suppose, P1, _), del(meme_sens_suppose, P1, P).
 
 % sans_champs_1_9(+L0, -L) : la ligne sans ce que la 1.9 ajoute ; chaque champ est exigé présent avant d'être retiré
 sans_champs_1_9(L0, L) :-

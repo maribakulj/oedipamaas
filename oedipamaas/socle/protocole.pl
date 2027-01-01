@@ -7,7 +7,7 @@
     obligatoire et de schéma fermé : [{mot, langue, texte : {referent, champ, debut, fin, forme}, libelle : {notation, atome}, enonce}] ;
     elle contrôle : un élément par témoin `mot_egal`, dans l'ordre de `temoins`, égal à son témoin sur referent, champ, debut, fin, forme
     (le `mot` du témoin) et atome ; langue = versions.langues.requete ; libelle.notation = la notation du code (ou de l'entrée du
-    diagnostic) ; enonce recalculé (enonce_meme_sens/4). La 1.10 (l'identité des
+    diagnostic) ; mot = le mot de l'atome ; enonce recalculé (enonce_meme_sens/4). La 1.10 (l'identité des
     entités et les trois catégories de codes ; docs/INTEGRATION_NOYAU.md, « Protocole 1.10 ») est la 1.9 plus
     `versions.politique.familles[].regime_identite`, `versions.politique.strates`, `versions.politique.versions_attestees`, par preuve
     `identites`, par code `categorie` et `versions_libelle` et, au manifeste, `codes_par_categorie` ; elle contrôle : etabli => certifie ;
@@ -1093,7 +1093,18 @@ coherence_meme_sens(D, Ch, P, E) :-
     ;   noeud(M, mot, Mot), string(Mot), noeud(M, langue, L), string(L), noeud(M, libelle, Lib), noeud(Lib, notation, N), string(N),
         noeud(M, enonce, En), enonce_meme_sens(Mot, L, N, Attendu), En \== Attendu,
         sous(Ci, enonce, Ce), err(Ce, "l'énoncé de l'hypothèse de même sens est exigé, tel quel (mot, langue, notation)", E)
+    ;   noeud(M, mot, Mot), string(Mot), noeud(M, libelle, Lib), noeud(Lib, atome, A), string(A), \+ mot_de_l_atome(A, Mot),
+        sous(Ci, mot, Cm), err(Cm, "le mot de l'atome du libellé est attendu", E)
     ).
+% mot_de_l_atome(+Texte, -Mot) : le mot d'un atome lexical écrit (libelle.atome) ; échoue si le texte ne se lit pas comme un tel atome
+mot_de_l_atome(Texte, Mot) :-
+    catch(term_string(A, Texte), error(syntax_error(_), _), fail),
+    nonvar(A), mot_d_un_atome(A, W), atom(W), atom_string(W, Mot).
+mot_d_un_atome(type(_, W), W).
+mot_d_un_atome(genre(W), W).
+mot_d_un_atome(propriete(_, W), W).
+mot_d_un_atome(evenement(_, W), W).
+mot_d_un_atome(relation(_, W, _), W).
 temoin_mot_egal(T) :- noeud(T, type_appui, "mot_egal").
 % les champs d'un élément repris du témoin : (partie de l'élément, champ de la partie, champ du témoin)
 champ_repris_du_temoin(texte, referent, referent).

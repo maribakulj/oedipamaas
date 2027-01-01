@@ -383,7 +383,7 @@ def sans_ajouts(codes):
         c.pop("categorie", None)                      # la 1.10
         c.pop("versions_libelle", None)               # la 1.10 (VER-26)
         for p in c["satisfaction"]["preuves"]:
-            for k in ("temoins", "type_preuve", "sans_lien_lexical", "identites"):
+            for k in ("temoins", "type_preuve", "sans_lien_lexical", "identites", "meme_sens_suppose"):
                 p.pop(k, None)
     return codes
 

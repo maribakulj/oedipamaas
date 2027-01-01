@@ -1,6 +1,6 @@
 # L'hypothèse de même sens (protocole 1.11)
 
-Version 1.0, 1/1/2027. Choix de l'orchestrateur, modifiable. Présentation seulement : aucun statut, preuve, hypothèse du noyau, catégorie,
+Version 1.1, 1/1/2027 (1.1 : le validateur contrôle aussi `mot` ; la version écrite est dite). Choix de l'orchestrateur, modifiable. Présentation seulement : aucun statut, preuve, hypothèse du noyau, catégorie,
 usage, exploitabilité ni ordre des codes ne change. Rien n'est activé en production.
 
 ## 1. Le fait
@@ -13,7 +13,7 @@ côtés : « une vague de froid » appuie 25H2311 (vague).
 deux emplois différer : un mot à deux sens, tous deux connus. L'inventaire ne donne l'égalité de sens que si le mot n'a qu'un sens.
 
 ## 2. Ce que la sortie écrit
-Chaque preuve porte `meme_sens_suppose`, obligatoire en 1.11 : une liste, un élément par témoin `mot_egal`, dans l'ordre de `temoins` ;
+La commande écrit le protocole 1.11. Chaque preuve porte `meme_sens_suppose`, obligatoire en 1.11 : une liste, un élément par témoin `mot_egal`, dans l'ordre de `temoins` ;
 vide sans un tel témoin. Un élément (schéma fermé) :
 
 ```
@@ -39,7 +39,8 @@ vide sans un tel témoin. Un élément (schéma fermé) :
 
 ## 3. Le validateur
 En 1.11 : le champ est obligatoire, de schéma fermé ; autant d'éléments que de témoins `mot_egal`, dans le même ordre, chacun égal à son témoin
-sur `referent`, `champ`, `debut`, `fin`, `forme` et `atome` ; `langue` égale à `versions.langues.requete` ; `libelle.notation` égale à la notation du code (ou
+sur `referent`, `champ`, `debut`, `fin`, `forme` et `atome` ; `langue` égale à `versions.langues.requete` ; `mot` égal au mot
+de `libelle.atome` (un atome illisible est refusé) ; `libelle.notation` égale à la notation du code (ou
 de l'entrée du diagnostic) ; `enonce` recalculé. Dans les versions 1.0 à 1.10, restées valides, le champ est refusé. La fusion des deux passes garde
 le champ de chaque preuve.
 

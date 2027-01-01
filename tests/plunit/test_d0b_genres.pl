@@ -689,7 +689,7 @@ sans_categorie_1_10(C0, C) :-
     del_dict(categorie, C0, _, Ca), del_dict(versions_libelle, Ca, _, C1),
     get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(del_dict_identites, Ps0, Ps),
     C = C1.put(satisfaction, S0.put(preuves, Ps)).
-del_dict_identites(P0, P) :- del_dict(identites, P0, _, P).
+del_dict_identites(P0, P) :- del_dict(identites, P0, _, P1), del_dict(meme_sens_suppose, P1, _, P).       % et la 1.11
 
 % la ligne écrite (1.8) sans ce que la 1.7 et la 1.8 ajoutent : usage.rang, rang des preuves, versions.k_rangs, versions.second_rang
 % la 1.9 ajoute versions.politique, usage.sans_lien_lexical et, par preuve, temoins, type_preuve et sans_lien_lexical

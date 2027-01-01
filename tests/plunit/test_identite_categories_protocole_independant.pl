@@ -337,8 +337,12 @@ sans_nouveaux_code(C0, C) :-
     ( del_dict(versions_libelle, C1, _, C) -> true ; C = C1 ).
 sans_categorie_ni_identites(C0, C) :-
     ( del_dict(categorie, C0, _, C1) -> true ; C1 = C0 ),
-    C1.satisfaction = S0, maplist([P0, P]>>( del_dict(identites, P0, _, P) -> true ; P = P0 ), S0.preuves, Ps),
+    C1.satisfaction = S0, maplist(preuve_sans_identites, S0.preuves, Ps),
     C = C1.put(satisfaction, S0.put(preuves, Ps)).
+
+preuve_sans_identites(P0, P) :-
+    ( del_dict(identites, P0, _, P1) -> true ; P1 = P0 ),
+    ( del_dict(meme_sens_suppose, P1, _, P) -> true ; P = P1 ).                % la 1.11
 
 test(politique_vide_la_sortie_privee_des_champs_nouveaux_est_la_1_9) :-
     lot(vide, R), lot(ref19, R19), length(R.lignes, N), length(R19.lignes, N19), assertion(N == N19),
