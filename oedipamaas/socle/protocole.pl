@@ -813,6 +813,7 @@ un_code(_, Ch, C, E) :- enfant(Ch, C, complet, t_bool, E).
 un_code(D, Ch, C, E) :- depuis_1_3(D), enfant(Ch, C, complet_diagnostic, t_bool, E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, raisons_non_etablissement, t_liste(c_raison), E).
 un_code(D, Ch, C, E) :- depuis_1_9(D), enfant(Ch, C, perimetre_appui, c_perimetre_appui, E).
+un_code(D, Ch, C, E) :- depuis_1_9(D), coherence_perimetre_du_code(D, Ch, C, E).
 un_code(D, Ch, C, E) :- coherence_code(D, Ch, C, E).
 
 c_satisfaction(D, Ch, S, E) :-
@@ -847,6 +848,7 @@ c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, temoins, t_liste(c_temoin)
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, type_preuve, nul_ou(c_type_de_preuve), E).
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, sans_lien_lexical, t_bool, E).
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), coherence_temoins(Ch, P, E).
+c_preuve(D, Ch, P, E) :- depuis_1_9(D), perimetre_sans_option(D, Ch, P, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
@@ -904,13 +906,31 @@ coherence_temoin(Ch, X, E) :-
     err(Ch, Motif, E).
 % additifs facultatifs de la 1.9 (docs/ETIQUETTE_APPUI.md ; OEDIPAMAAS_SURETE=etiquettes) : de quoi parle l'appui
 c_valeur_de_perimetre(Ch, X, E) :- t_vocabulaire_chaines(["oeuvre", "mention", "indetermine"], Ch, X, E).
-regles_de_perimetre(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sens", "E-sujet"]).
+regles_de_perimetre(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-complement", "E-coref", "E-pluriel", "E-reprise", "E-sens",
+                     "E-sujet"]).
 c_perimetre_appui(Ch, X, E) :-
     (   objet(Ch, X, [etiquette, regles, version], [], E)
     ;   enfant(Ch, X, etiquette, c_valeur_de_perimetre, E)
     ;   enfant(Ch, X, regles, c_regles_de_perimetre, E)
-    ;   enfant(Ch, X, version, t_vocabulaire_chaines(["1.0"]), E)
+    ;   enfant(Ch, X, version, t_vocabulaire_chaines(["1.3"]), E)
     ).
+% les deux champs n'existent que sous l'option : versions.reglages.surete la dit
+reglage_etiquettes(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, surete, S), is_list(S), memberchk("etiquettes", S).
+perimetre_sans_option(D, Ch, P, E) :-
+    \+ reglage_etiquettes(D),
+    noeud(P, temoins, Ts), is_list(Ts), nth1(I, Ts, T), noeud(T, perimetre, _),
+    sous(Ch, temoins, C0), sous(C0, I, C1), sous(C1, perimetre, C),
+    err(C, "temoins.perimetre sans etiquettes dans versions.reglages.surete", E).
+% l'étiquette d'un code : sous l'option ; oeuvre ou mention, aucun témoin étiqueté d'une preuve acceptée ne dit autre chose
+coherence_perimetre_du_code(D, Ch, C, E) :-
+    noeud(C, perimetre_appui, P),
+    (   \+ reglage_etiquettes(D) -> Msg = "perimetre_appui sans etiquettes dans versions.reglages.surete"
+    ;   noeud(P, etiquette, V), memberchk(V, ["oeuvre", "mention"]),
+        preuves_du(C, Ps), member(Pr, Ps), noeud(Pr, verificateur, "accepte"),
+        noeud(Pr, temoins, Ts), is_list(Ts), member(T, Ts), noeud(T, perimetre, Vt), Vt \== V
+    ->  Msg = "l'étiquette d'un code oeuvre ou mention est celle de tous ses témoins étiquetés"
+    ),
+    sous(Ch, perimetre_appui, Cp), err(Cp, Msg, E).
 c_regles_de_perimetre(Ch, X, E) :-
     (   X == [] -> err(Ch, "liste non vide attendue", E)
     ;   \+ is_list(X) -> err(Ch, "liste attendue", E)

@@ -1,9 +1,10 @@
-/*  De quoi parle l'appui d'un code (docs/ETIQUETTE_APPUI.md 1.2) : option de sûreté `etiquettes` de OEDIPAMAAS_SURETE, désactivée
+/*  De quoi parle l'appui d'un code (docs/ETIQUETTE_APPUI.md 1.3) : option de sûreté `etiquettes` de OEDIPAMAAS_SURETE, désactivée
     par défaut. Rien n'est retiré et aucune assertion n'est écrite : les étiquettes sortent à part, aucun composant du raisonnement
     ne les lit.
 
-    Les noms reconnus sont ceux de D2, D3 et D4 (discours.pl, ses prédicats repris tels quels) ; s'y ajoutent les signes qu'un
-    praticien est figuré (E-sujet). Les classes sont des synsets racines de la ressource k/figuration_lexique.pl.
+    Les noms reconnus sont ceux de D2, D3 et D4 (discours.pl, ses prédicats repris tels quels) ; les doutes du § 2 les font passer
+    à indetermine. Les classes de sens sont des synsets racines de la ressource k/figuration_lexique.pl ; la classe lexicale du
+    nom de l'œuvre est dans k/etiquette_lexique.pl.
 
     etiqueter_les_appuis(+Ts, +Ents, +Fr, +Fs, +Titres, -Etiquettes)
         Fr : les assertions d'avant l'ancrage passées par l'ancrage restreint ; Fs : les assertions d'avant le retrait de discours ;
@@ -21,6 +22,7 @@
 :- use_module(library(pairs)).
 :- use_module(library(unicode)).
 :- use_module(discours, []).
+:- use_module('../k/etiquette_lexique', [nom_de_l_oeuvre/2]).
 
 etiqueter_les_appuis(Ts, Ents, Fr, Fs, Titres, Etiquettes) :-
     must_be(list, Ts), must_be(list, Ents), must_be(list, Fr), must_be(list, Fs),
@@ -38,12 +40,14 @@ etiqueter_les_appuis(Ts, Ents, Fr, Fs, Titres, Etiquettes) :-
     findall(T, discours:fiche_technique(Ts, La, T), Fiches0),
     sort(Fiches0, Fiches),
     findall(A-V, ( member(T-R, Designes), assertion_posee(Ents, Fs, T, A), sans_ancre(Fr, A),
-                   valeur_de_l_objet(La, Designes, Fiches, T, R, V) ), D3),
-    findall(A-(oeuvre-['D4']), ( member(T, Fiches), assertion_posee(Ents, Fs, T, A) ), D4),
+                   valeur_de_l_objet(Ts, La, Designes, Fiches, T, [R], V) ), D3),
+    findall(A-V, ( member(T, Fiches), assertion_posee(Ents, Fs, T, A),
+                   valeur_de_l_objet(Ts, La, Designes, Fiches, T, ['D4'], V) ), D4),
     append([D2, D3, D4], Paires0),
     sort(Paires0, Paires),
     group_pairs_by_key(Paires, Groupes),
-    maplist(etiquette_de_l_assertion, Groupes, Etiquettes).
+    maplist(etiquette_de_l_assertion, Groupes, Etiquettes0),
+    coreferences(Ents, Fs, Etiquettes0, Etiquettes).
 
 % les connaissances doivent être là : une classe vide ferait une étiquette manquante, en silence (mêmes conditions que discours)
 verifier_ressources(La) :-
@@ -73,23 +77,71 @@ nom_designe(Ts, La, X, Regle) :-
     ;   discours:d3_d(Ts, La, T), X = T, Regle = 'D3-d'
     ).
 
-% D3 donne oeuvre, sauf ce que E-pluriel et E-sens rendent douteux ; un nom que D4 reconnaît aussi y échappe
-valeur_de_l_objet(La, Designes, Fiches, T, Regle, Valeur-[Regle|Doutes]) :-
-    (   memberchk(T, Fiches) -> Doutes = []
-    ;   findall(E, doute(E, La, Designes, T, Regle), Doutes)
-    ),
-    ( Doutes == [] -> Valeur = oeuvre ; Valeur = indetermine ).
+% D3 et D4 donnent oeuvre, sauf ce que les doutes du § 2 rendent douteux ; ils se cumulent
+valeur_de_l_objet(Ts, La, Designes, Fiches, T, RegleD, Valeur-Regles) :-
+    findall(E, doute(E, Ts, La, Designes, Fiches, T, RegleD), Doutes0),
+    sort(Doutes0, Doutes),
+    ( Doutes == [] -> Valeur = oeuvre ; Valeur = indetermine ),
+    append(RegleD, Doutes, Regles).
 
 % E-pluriel : un nom au pluriel que seules D3-b ou D3-d reconnaissent
-doute('E-pluriel', _, Designes, T, Regle) :-
+doute('E-pluriel', _, _, Designes, Fiches, T, [Regle]) :-
     memberchk(Regle, ['D3-b', 'D3-d']),
+    \+ memberchk(T, Fiches),
     interpretation:trait(T, 'Number', 'Plur'),
     \+ ( member(T-R, Designes), \+ memberchk(R, ['D3-b', 'D3-d']) ).
-% E-sens : un nom qui a un sens d'artefact ou d'écrit sans nommer une œuvre (D3-b et D3-c l'exigent déjà)
-doute('E-sens', La, _, T, Regle) :-
+% E-sens : un nom reconnu par D3-a ou D3-d qui n'est pas un nom d'œuvre (D4 y échappe : la fiche désigne l'œuvre)
+doute('E-sens', _, La, _, Fiches, T, [Regle]) :-
     memberchk(Regle, ['D3-a', 'D3-d']),
-    \+ interpretation:l_oeuvre_certaine(T),
-    \+ ( discours:mots_lus(T, Ms), discours:nomme_une_oeuvre(La, Ms) ).
+    \+ memberchk(T, Fiches),
+    \+ nom_d_oeuvre(La, T).
+% E-complement : un composé reconnu par D3-c qui n'est pas un nom d'œuvre ; un complément en « of » / « de » d'un nom d'œuvre, ou
+% un nom qui en dépend
+doute('E-complement', Ts, La, Designes, _, T, _) :-
+    (   memberchk(T-'D3-c', Designes), \+ nom_d_oeuvre(La, T) -> true
+    ;   dans_un_complement(Ts, La, T, [])
+    ).
+% E-reprise : un nom défini ou démonstratif dont le lemme est déjà apparu avec un déterminant indéfini
+doute('E-reprise', Ts, _, _, _, T, _) :-
+    defini_ou_demonstratif(Ts, T),
+    once(discours:deja_indefini(Ts, T)).
+
+% un nom d'œuvre : il nomme une œuvre (D3-b), ou a un lien lexical certain avec la création, la représentation ou l'art (X2), ou
+% est le nom même de l'œuvre. La catégorie n'est pas regardée : l'analyseur se trompe sur la racine d'une fiche (« Buste » adverbe)
+nom_d_oeuvre(La, t(_, _, Fo, L, _, _, _, _, _, _)) :-
+    downcase_atom(L, Lm), downcase_atom(Fo, F),
+    sort([Lm, F], Mots),
+    once(( discours:nomme_une_oeuvre(La, Mots)
+         ; interpretation:ancre_de_l_oeuvre(La, A), interpretation:lien_lexical_certain(La, L, A)
+         ; member(M, Mots), nom_de_l_oeuvre(La, M) )).
+
+% le jeton, ou l'une de ses têtes, est complément en « of » / « de » d'un nom d'œuvre (le chemin des têtes est coupé s'il boucle)
+dans_un_complement(Ts, La, T, Vus) :-
+    T = t(S, I, _, _, _, _, H, _, _, _),
+    H > 0, \+ memberchk(I, Vus),
+    interpretation:jeton(Ts, S, H, Tete),
+    (   complement_en_de(Ts, T), nom_d_oeuvre(La, Tete) -> true
+    ;   dans_un_complement(Ts, La, Tete, [I|Vus])
+    ).
+
+% `obl` aussi : l'analyseur y met le complément d'une racine qu'il prend pour un verbe ou un adverbe (« Buste du sculpteur »)
+complement_en_de(Ts, t(S, I, _, _, _, _, H, R, _, _)) :-
+    (   interpretation:rel_de_base(R, nmod) -> R \== 'nmod:poss'
+    ;   interpretation:rel_de_base(R, obl),
+        interpretation:jeton(Ts, S, H, t(_, _, _, _, C, _, _, _, _, _)), \+ memberchk(C, ['VERB', 'AUX'])
+    ),
+    interpretation:enfant(Ts, S, I, case, t(_, _, Fo, L, _, _, _, _, _, _)),
+    downcase_atom(Fo, F), downcase_atom(L, Lm),
+    ( preposition_de(F) -> true ; preposition_de(Lm) ), !.
+
+preposition_de(M) :- memberchk(M, [of, de, 'd\'', 'd’', du, des]).
+
+defini_ou_demonstratif(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
+    interpretation:enfant(Ts, S, I, det, D), D = t(_, _, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F),
+    (   interpretation:trait(D, 'Definite', 'Def') -> true
+    ;   interpretation:trait(D, 'PronType', 'Dem') -> true
+    ;   memberchk(F, [the, this, that, these, those, le, la, les, 'l\'', 'l’', ce, cet, cette, ces])
+    ), !.
 
 % Conflit : oeuvre et mention sur une même assertion font indetermine
 etiquette_de_l_assertion(A-Paires, etiquette(A, Valeur, Regles)) :-
@@ -98,6 +150,40 @@ etiquette_de_l_assertion(A-Paires, etiquette(A, Valeur, Regles)) :-
     ( Valeurs = [Valeur] -> true ; Valeur = indetermine ),
     append(ListesDeRegles, Regles0),
     sort(Regles0, Regles).
+
+% --- E-coref ------------------------------------------------------------------------------------------------------------------
+
+% le noyau ne garde qu'un appui par atome et par référent (les classes de coref/2) : si une entité du même référent n'a pas
+% d'étiquette (ou en a une autre), elle pourrait seule appuyer le code sans qu'aucune preuve le montre
+coreferences(Ents, Fs, Etiquettes0, Etiquettes) :-
+    findall(E-V, ( member(etiquette(A, V, _), Etiquettes0), entite_de_l_assertion(Ents, Fs, A, E) ), Valeurs0),
+    sort(Valeurs0, Valeurs),
+    maplist(coreference(Ents, Fs, Valeurs), Etiquettes0, Etiquettes).
+
+coreference(Ents, Fs, Valeurs, etiquette(A, V, R), etiquette(A, V1, R1)) :-
+    (   entite_de_l_assertion(Ents, Fs, A, E), autre_du_referent(Fs, E, E2), \+ meme_etiquette(Valeurs, E2, V)
+    ->  V1 = indetermine, ord_add_element(R, 'E-coref', R1)
+    ;   V1 = V, R1 = R
+    ).
+
+meme_etiquette(Valeurs, E, V) :-
+    findall(W, member(E-W, Valeurs), Ws), Ws \== [], \+ ( member(W, Ws), W \== V ).
+
+entite_de_l_assertion(Ents, Fs, A, E) :-
+    (   memberchk(ent(A, _, _, _, _), Ents) -> E = A
+    ;   memberchk(nom(A, E, _, _), Fs) -> true
+    ;   memberchk(propriete(A, E, _, _), Fs)
+    ).
+
+autre_du_referent(Fs, E, E2) :-
+    referent(Fs, [E], [E], Es), member(E2, Es), E2 \== E.
+
+referent(_, [], Vus, Vus).
+referent(Fs, [X|Xs], Vus, Es) :-
+    findall(Y, ( ( member(coref(X, Y), Fs) ; member(coref(Y, X), Fs) ), \+ memberchk(Y, Vus) ), Ys0),
+    sort(Ys0, Ys),
+    append(Vus, Ys, Vus1), append(Xs, Ys, Xs1),
+    referent(Fs, Xs1, Vus1, Es).
 
 % --- E-sujet : un signe qu'un praticien est figuré ----------------------------------------------------------------------------
 
@@ -109,20 +195,33 @@ signe_de_figure(Ts, La, Praticiens, Titres) :-
     (   s1_autoportrait(Ts, La)
     ;   s2_portrait(Ts, La, Praticiens)
     ;   s3_figuration(Ts, La)
-    ;   s4_titre(Ts, Praticiens, Titres)
+    ;   s4_titre(Ts, La, Praticiens, Titres)
+    ;   s5_indefini(Ts, La)
+    ;   s6_attribut_ou_appose(Ts, Praticiens)
     ), !.
+
+% un nom de praticien : un nom commun de la classe praticien, reconnu ou non par D2
+nom_de_praticien(La, P) :-
+    discours:nom_commun(P), discours:mots_lus(P, Ms), discours:dans_la_classe(La, Ms, praticien).
 
 % S1
 s1_autoportrait(Ts, La) :- member(T, Ts), nom_de_la_classe(Ts, La, T, autoportrait).
 
-% S2 : un portrait dont un complément est un nom de D2, ou partage un nom propre avec le groupe d'un nom de D2
+% S2 : un portrait, ou un nom d'œuvre, dont un complément est un nom de praticien, ou partage un nom propre avec le groupe d'un
+% nom de D2 ; pour le portrait tout complément compte, pour un autre nom d'œuvre le seul complément en « of » / « de »
 s2_portrait(Ts, La, Praticiens) :-
-    member(T, Ts), nom_de_la_classe(Ts, La, T, portrait),
-    complement_du_portrait(Ts, T, C),
-    (   memberchk(C, Praticiens)
+    member(T, Ts),
+    (   nom_de_la_classe(Ts, La, T, portrait), complement_du_portrait(Ts, T, C)
+    ;   complement_en_de_de(Ts, T, C), nom_d_oeuvre(La, T)
+    ),
+    (   ( N = C ; sous_noms(Ts, [flat, compound, appos], C, N) ), nom_de_praticien(La, N)
     ;   noms_propres_du_complement(Ts, C, Ns), mots_des_jetons(Ns, Ms),
         member(P, Praticiens), groupe(Ts, P, G), mots_des_jetons(G, Mg), ord_intersect(Ms, Mg)
     ).
+
+complement_en_de_de(Ts, t(S, I, _, _, _, _, _, _, _, _), C) :-
+    interpretation:enfant(Ts, S, I, Rel, C0), memberchk(Rel, [nmod, obl]), complement_en_de(Ts, C0),
+    soi_ou_conjoint(Ts, C0, C).
 
 % nmod (nmod:poss compris : la relation de base), compound, appos, flat, et leurs conjoints
 complement_du_portrait(Ts, t(S, I, _, _, _, _, _, _, _, _), C) :-
@@ -169,12 +268,25 @@ rattache(Ts, t(S, I, _, _, _, _, H, _, _, _), X) :-
     \+ interpretation:enfant(Ts, S, H, obj, _),
     interpretation:enfant(Ts, S, H, nsubj, X), interpretation:propre(X).
 
-% S3 : un nom de praticien, reconnu ou non par D2, objet ou attribut d'un verbe de figuration, ou un tel verbe à objet réfléchi
+% S3 : un nom de praticien objet ou attribut d'un verbe de figuration ; un tel verbe (ou present / présenter) à objet réfléchi ;
+% un nom de praticien sujet d'un verbe dont l'objet direct est un réfléchi anglais en -self
 s3_figuration(Ts, La) :-
-    (   member(P, Ts), discours:nom_commun(P), objet_ou_attribut(Ts, P),
-        discours:mots_lus(P, Ms), discours:dans_la_classe(La, Ms, praticien)
+    (   member(P, Ts), nom_de_praticien(La, P), objet_ou_attribut(Ts, P)
     ;   member(V, Ts), verbe_a_se_montrer(V), objet_reflechi(Ts, V)
+    ;   member(P, Ts), nom_de_praticien(La, P), sujet_d_un_reflechi(Ts, P)
     ).
+
+sujet_d_un_reflechi(Ts, T) :-
+    T = t(S, I, _, _, _, _, H, R, _, _),
+    H > 0,
+    (   interpretation:rel_de_base(R, nsubj), R \== 'nsubj:pass',
+        interpretation:enfant(Ts, S, H, obj, X), reflechi_en_self(X) -> true
+    ;   interpretation:rel_de_base(R, conj), interpretation:jeton(Ts, S, H, Tete), Tete = t(_, IT, _, _, _, _, _, _, _, _),
+        IT \== I, sujet_d_un_reflechi(Ts, Tete)
+    ).
+
+reflechi_en_self(t(_, _, Fo, _, 'PRON', _, _, _, _, _)) :-
+    downcase_atom(Fo, F), ( sub_atom(F, _, _, 0, self) -> true ; sub_atom(F, _, _, 0, selves) ).
 
 verbe_de_figuration(t(_, _, _, L, 'VERB', _, _, _, _, _)) :- interpretation:verbe_de_figuration(L).
 
@@ -183,9 +295,10 @@ verbe_de_figuration(t(_, _, _, L, 'VERB', _, _, _, _, _)) :- interpretation:verb
 verbe_a_se_montrer(V) :- verbe_de_figuration(V), !.
 verbe_a_se_montrer(t(_, _, _, L, 'VERB', _, _, _, _, _)) :- memberchk(L, [present, présenter]).
 
+% le réfléchi au trait ou à la forme
 objet_reflechi(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
     interpretation:enfant(Ts, S, I, Rel, X), memberchk(Rel, [obj, iobj, expl]),
-    interpretation:pn_reflechi(X).
+    ( interpretation:pn_reflechi(X) -> true ; reflechi_en_self(X) ).
 
 objet_ou_attribut(Ts, T) :-
     (   objet_de_figuration(Ts, T) -> true
@@ -229,10 +342,64 @@ participe_de_figuration(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
         interpretation:trait(X, 'PronType', 'Rel')
     ).
 
-% S4 : le titre déclaré contient un nom propre du groupe d'un nom de D2
-s4_titre(Ts, Praticiens, Titres) :-
-    member(Titre, Titres), mots_compares(Titre, Mt),
-    member(P, Praticiens), groupe(Ts, P, G), mots_des_jetons(G, Mg), ord_intersect(Mt, Mg).
+% S4 : le titre déclaré contient un nom propre du groupe d'un nom de D2, ou un mot des classes autoportrait ou portrait. Le titre
+% n'est pas analysé : ses mots sont comparés tels quels (et sans un « s » ou un « x » final)
+s4_titre(Ts, La, Praticiens, Titres) :-
+    member(Titre, Titres),
+    (   mots_compares(Titre, Mt),
+        member(P, Praticiens), groupe(Ts, P, G), mots_des_jetons(G, Mg), ord_intersect(Mt, Mg)
+    ;   mot_du_titre(Titre, M), langue_du_titre(La, Lt),
+        member(Classe, [autoportrait, portrait]), discours:dans_la_classe(Lt, [M], Classe)
+    ).
+
+% la langue du titre n'est pas connue : celle de la notice, et l'anglais (WordNet est toujours chargé)
+langue_du_titre(La, La).
+langue_du_titre(La, en) :- La \== en.
+
+% les mots du titre en minuscules, accents gardés : le mot à trait d'union entier, sans ses traits, et ses parties
+mot_du_titre(Titre, Mot) :-
+    string_lower(Titre, Min), string_codes(Min, Cs0),
+    maplist(lettre_trait_ou_blanc, Cs0, Cs), atom_codes(A, Cs),
+    atomic_list_concat(Blocs, ' ', A), member(Bloc, Blocs), Bloc \== '',
+    atomic_list_concat(Parties, '-', Bloc),
+    (   Forme = Bloc ; atomic_list_concat(Parties, Forme) ; member(Forme, Parties) ),
+    Forme \== '',
+    ( Mot = Forme ; sans_pluriel(Forme, Mot) ).
+
+lettre_trait_ou_blanc(C, R) :- ( ( code_type(C, alpha) ; C == 0'- ) -> R = C ; R = 0' ).
+
+sans_pluriel(F, M) :- member(Fin, [s, x]), atom_concat(M, Fin, F), M \== ''.
+
+% S5 : un nom de praticien introduit par un déterminant indéfini, qui n'est ni attribut, ni apposé, ni complément en « as » / « comme »
+s5_indefini(Ts, La) :-
+    member(P, Ts), nom_de_praticien(La, P),
+    P = t(S, I, _, _, _, _, _, R, _, _),
+    indefini(Ts, S, I),
+    \+ interpretation:enfant(Ts, S, I, cop, _),
+    \+ interpretation:rel_de_base(R, appos),
+    \+ discours:en_qualite_de(Ts, S, I).
+
+indefini(Ts, S, I) :-
+    interpretation:enfant(Ts, S, I, det, D), D = t(_, _, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F),
+    (   interpretation:trait(D, 'Definite', 'Ind') -> true
+    ;   interpretation:trait(D, 'PronType', 'Ind') -> true
+    ;   memberchk(F, [a, an, un, une])
+    ), !.
+
+% S6 : un nom de D2 attribut d'un sujet nom commun, ou apposé d'un nom commun (ses conjoints de même)
+s6_attribut_ou_appose(Ts, Praticiens) :-
+    member(P, Praticiens), soi_ou_premier_conjoint(Ts, P, Q), attribut_ou_appose(Ts, Q), !.
+
+soi_ou_premier_conjoint(_, P, P).
+soi_ou_premier_conjoint(Ts, t(S, _, _, _, _, _, H, R, _, _), Tete) :-
+    H > 0, interpretation:rel_de_base(R, conj), interpretation:jeton(Ts, S, H, Tete).
+
+attribut_ou_appose(Ts, t(S, I, _, _, _, _, H, R, _, _)) :-
+    (   interpretation:enfant(Ts, S, I, cop, _),
+        interpretation:enfant(Ts, S, I, nsubj, X), discours:nom_commun(X) -> true
+    ;   H > 0, interpretation:rel_de_base(R, appos),
+        interpretation:jeton(Ts, S, H, Tete), discours:nom_commun(Tete)
+    ).
 
 % --- Les mots -----------------------------------------------------------------------------------------------------------------
 
@@ -286,7 +453,7 @@ lettre_ou_blanc(C, R) :- ( code_type(C, alpha) -> R = C ; R = 0' ).
 
 % --- L'étiquette d'un code (§ 3) ----------------------------------------------------------------------------------------------
 
-etiquette_du_code(ParPreuve, _{etiquette: E, regles: Regles, version: "1.0"}) :-
+etiquette_du_code(ParPreuve, _{etiquette: E, regles: Regles, version: "1.3"}) :-
     must_be(list(list), ParPreuve),
     ParPreuve \== [],
     \+ memberchk([], ParPreuve),                             % une preuve sans étiquette : le code n'en a pas

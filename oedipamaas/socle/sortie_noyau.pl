@@ -251,7 +251,7 @@ un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Code, J) :-
     usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, Rang, UsageDuCode),
     usage_temoigne(Lu, PJs, ClasseCode, UsageDuCode, UsageJ),
     J1 = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageJ),
-    (   Lu = lu(_, _, _, _, _, [_|_]), perimetre_du_code(Lu, Ps, PJs, Perimetre)
+    (   Lu = lu(_, _, _, _, _, [_|_]), CodeComplet == true, perimetre_du_code(Lu, Ps, PJs, Perimetre)
     ->  J = J1.put(perimetre_appui, Perimetre)
     ;   J = J1
     ).
@@ -924,8 +924,10 @@ temoin(_, _, J, _) :- domain_error(jugement_d_une_preuve, J).
 etiquette_de_l_appui(lu(_, _, _, _, _, Etiquettes), appui(_, Id), Valeur, Regles) :-
     memberchk(etiquette(Id, Valeur, Regles), Etiquettes).
 
-% le champ perimetre_appui d'un code (§ 3), sur ses preuves que le vérificateur a acceptées ; échoue s'il n'en a pas
+% le champ perimetre_appui d'un code (§ 3), sur ses preuves que le vérificateur a acceptées ; échoue s'il n'en a pas, et si une
+% preuve n'a pas été vérifiée (code incomplet : on ne sait pas ce qu'elle dirait)
 perimetre_du_code(Lu, Ps, PJs, Champ) :-
+    \+ ( member(PJ, PJs), get_dict(verificateur, PJ, "non_verifie") ),
     maplist(acceptee_ou_non(Lu), Ps, PJs, ParPreuve0),
     exclude(==(ecartee), ParPreuve0, ParPreuve),
     etiquette_du_code(ParPreuve, Champ).
