@@ -1,0 +1,3053 @@
+diff --git a/oedipamaas/socle/assertions.pl b/oedipamaas/socle/assertions.pl
+index 8276c525..6b4f1e81 100644
+--- a/oedipamaas/socle/assertions.pl
++++ b/oedipamaas/socle/assertions.pl
+@@ -110,6 +110,15 @@ erreur(Fs, evenement_inconnu(F)) :-
+     member(F, Fs), F = role(V, _, _), \+ memberchk(evenement(V, _, _), Fs).
+ erreur(Fs, role(R)) :- member(role(_, R, _), Fs), \+ role_permis(R).
+ erreur(Fs, nombre(E, N)) :- member(nombre(E, N), Fs), \+ ( integer(N), N >= 1 ).
++erreur(Fs, nombre_grammatical(E, N)) :- member(nombre_grammatical(E, N), Fs), \+ memberchk(N, [singulier, pluriel]).
++erreur(Fs, determination(E, D)) :- member(determination(E, D), Fs), \+ memberchk(D, [defini, genitif]).
++erreur(Fs, quantification(E, Q)) :- member(quantification(E, Q), Fs), \+ memberchk(Q, [numeral, partitif]).
++erreur(Fs, nom_sans_titre(A, N)) :-
++    member(nom_sans_titre(A, N), Fs), \+ ( atom(N), memberchk(nom(A, _, _, _), Fs) ).
++erreur(Fs, nom_sans_titre(A, plusieurs(N))) :-                     % au plus un par assertion de nom
++    setof(A0, X^member(nom_sans_titre(A0, X), Fs), As), member(A, As),
++    aggregate_all(count, ( member(F, Fs), F = nom_sans_titre(A0, _), A0 == A ), N), N > 1.
++erreur(Fs, nom_incomplet(A)) :- member(nom_incomplet(A), Fs), \+ memberchk(nom(A, _, _, _), Fs).
+ erreur(Fs, qualificatif(Q, A, nombre(N))) :-
+     assertion(Fs, A), qualificatif(Q, _),
+     aggregate_all(count, ( member(F, Fs), F =.. [Q, A0, _], A0 == A ), N), N =\= 1.
+@@ -140,6 +149,15 @@ terme_connu(coref(_, _)).
+ terme_connu(distinct(_, _)).
+ terme_connu(incompris(_, _)).
+ terme_connu(saillance(_, principal)).
++% la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 7, P-5 à P-7, D-R6, D-R7) : des faits EN PLUS
++terme_connu(nombre_grammatical(_, _)).
++terme_connu(determination(_, _)).
++terme_connu(quantification(_, _)).
++terme_connu(modifieur_non_subsectif(_)).
++terme_connu(coordonne(_)).
++terme_connu(tete_personne(_)).
++terme_connu(nom_sans_titre(_, _)).
++terme_connu(nom_incomplet(_)).
+ 
+ passage_de(entite(_, _, P), P).
+ passage_de(nom(_, _, _, P), P).
+@@ -159,6 +177,12 @@ entite_citee(coref(E, _), E).
+ entite_citee(coref(_, E), E).
+ entite_citee(distinct(E, _), E).
+ entite_citee(distinct(_, E), E).
++entite_citee(nombre_grammatical(E, _), E).
++entite_citee(determination(E, _), E).
++entite_citee(quantification(E, _), E).
++entite_citee(modifieur_non_subsectif(E), E).
++entite_citee(coordonne(E), E).
++entite_citee(tete_personne(E), E).
+ 
+ mot_de(entite(_, W, _), W). mot_de(nom(_, _, W, _), W). mot_de(propriete(_, _, W, _), W).
+ mot_de(evenement(_, W, _), W). mot_de(relation(_, _, W, _, _), W).
+diff --git a/oedipamaas/socle/codage.pl b/oedipamaas/socle/codage.pl
+index 06da849e..22d9e32a 100644
+--- a/oedipamaas/socle/codage.pl
++++ b/oedipamaas/socle/codage.pl
+@@ -106,6 +106,7 @@ reindexer :- retractall(cle(_, _, _)), retractall(indexe), indexer.
+ 
+ cas_dnf(et(Fs), As) :- !, cas_liste(Fs, As).
+ cas_dnf(ou(Fs), As) :- !, member(F, Fs), cas_dnf(F, As).
++cas_dnf(relationnelle(_, _, _, Fs), As) :- !, cas_liste(Fs, As).     % la branche relationnelle : une conjonction
+ cas_dnf(A, [A]).
+ cas_liste([], []).
+ cas_liste([F|Fs], As) :- cas_dnf(F, A1), cas_liste(Fs, A2), append(A1, A2, As).
+@@ -130,13 +131,16 @@ cle_mot(relation, relation(_, T, _), T).
+ cles_du_graphe(K, L, G, Cs) :-
+     satisfaction:ouvrir_session(K),
+     findall(LT, ( LT = L ; member(doc(LT, _), G) ), LTs0), sort(LTs0, LTs),
+-    findall(nom(C), ( member(nom(_, _, Nom, _), G), K:cle_de_nom(Nom, C0), cles_de_nom_du_graphe(K, L, LTs, C0, Ca), member(C, Ca) ), Cn),
++    findall(nom(C), ( nom_du_graphe(G, Nom), K:cle_de_nom(Nom, C0), cles_de_nom_du_graphe(K, L, LTs, C0, Ca), member(C, Ca) ), Cn),
+     findall(Cat-W, mot_du_graphe(G, Cat, W), CW0), sort(CW0, CW),
+     findall(X, ( member(Cat-W, CW), satisfaction:noeuds_de_type(K, L, Cat, W, S0s), member(S0, S0s), atteint(K, S0, X) ), Xs0),
+     sort(Xs0, Xs),
+     index_inverse(K, L),                          % une fois par document : la signature de K se calcule à chaque appel
+     findall(mot(T), ( member(X, Xs), inv_noeud(K, L, X, T) ), Cm),
+     append([[toujours], Cn, Cm], Cs0), sort(Cs0, Cs).
++% les noms du graphe, et le nom sans titre que la branche relationnelle lit (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, D-R7)
++nom_du_graphe(G, Nom) :- member(nom(_, _, Nom, _), G).
++nom_du_graphe(G, Nom) :- member(nom_sans_titre(_, Nom), G).
+ mot_du_graphe(G, n, W) :- member(entite(_, W, _), G), atom(W), W \== nom_propre.
+ mot_du_graphe(G, a, W) :- member(propriete(_, _, W, _), G), atom(W).
+ mot_du_graphe(G, v, W) :- member(evenement(_, W, _), G), atom(W).
+diff --git a/oedipamaas/socle/definitions.pl b/oedipamaas/socle/definitions.pl
+index f05561b7..32bf78d0 100644
+--- a/oedipamaas/socle/definitions.pl
++++ b/oedipamaas/socle/definitions.pl
+@@ -41,6 +41,8 @@
+ :- use_module(libelles_iconclass, []).
+ :- use_module(sujets, []).
+ :- use_module(noms_propres, [role_titre_de_saint/1]).
++:- use_module(notation, []).
++:- use_module(noms_relationnels).     % R-P : la forme des noms relationnels et leurs formes (partagées avec le lexique)
+ 
+ % Le type est recalculé sur la lecture en cache (libelles_iconclass:type_de_libelle/4) : changer la typologie ne
+ % demande pas de relire les libellés
+@@ -91,9 +93,6 @@ mots_de_parenthese(L, C, Us) :-
+     split_string(C, " ,;:/", " ,;:/.()'", Ps), exclude(==(""), Ps, Ps1),
+     findall(mot(W), ( member(P0, Ps1), atom_string(P, P0), \+ mot_ferme(P), alphabetique(P), \+ metalangage(P),
+                       downcase_atom(P, Pm), lemme_simple(L, Pm, W) ), Us0), list_to_set(Us0, Us).
+-% R5 (§ 6.3) : les lemmes nominaux de la morphologie ; absente (non chargée ou non indexée) elle lève l'exception du § 6.1 (sujets:morphologie_exigee/0),
+-% jamais un échec silencieux ; une autre erreur se propage
+-lemmes_nom(Mot, Ls) :- sujets:morphologie_exigee, morphologie:lemmes(Mot, n, Ls).
+ lemme_simple(en, P, W) :- ( lemmes_nom(P, [W|_]) -> true ; W = P ), !.
+ lemme_simple(_, P, P).
+ 
+@@ -355,15 +354,6 @@ noms_de(S, K) :-
+     joindre(Fs, Nom0), raisonnement:normaliser_nom(Nom0, K0),           % « Pierre d'Alcantara »
+     atom_codes(K0, Cs0), exclude([C]>>memberchk(C, `;:,.`), Cs0, Cs), atom_codes(K1, Cs), normalize_space(atom(K), K1),
+     K \== ''.
+-titre(F) :- downcase_atom(F, W), memberchk(W, ['st.', st, saint, sainte, ste, 'ste.', 's.']).
+-
+-mot_ferme(F) :- downcase_atom(F, W0), elision_retiree(W0, W), ( sujets:ferme(en, W) ; sujets:ferme(fr, W) ; atom_length(W, 1) ), !.
+-% « d' », « l' », « qu' » : le mot élidé (de, le, que) ; « d » seul a une lettre
+-elision_retiree(W0, W) :- ( ( sub_atom(W0, B, 1, 0, '\'') ; sub_atom(W0, B, 1, 0, '’') ), B > 0 -> sub_atom(W0, 0, B, _, W1), elide(W1, W) ; W = W0 ).
+-elide(d, de) :- !. elide(l, le) :- !. elide(qu, que) :- !. elide(s, se) :- !. elide(n, ne) :- !. elide(j, je) :- !.
+-elide(m, me) :- !. elide(t, te) :- !. elide(c, ce) :- !. elide(W, W).
+-alphabetique(F) :- atom_codes(F, Cs), Cs = [C|_], code_type(C, alpha), \+ code_type(C, digit(_)).
+-
+ % Le lemme d'une tête, ou d'un composé dont elle est la tête : en anglais, un composé que WordNet connaît (« still
+ % life », « book of hours ») ; en français, un composé qui est un mot clé français d'Iconclass (« nature morte », « lit
+ % de mort », « maison d'arrêt ») : Iconclass lui-même fournit le lexique des composés
+@@ -420,6 +410,8 @@ conditions(classe, _, L, _, Ph, Ms, Cs) :-
+ % (« the father of Mary » : MARY n'est pas un nom de JOACHIM ; sans_complements_de_relation/4, R-C), ni le nom d'une
+ % autre personne citée par les mots clés (les membres de FOURTEEN HOLY HELPERS ; mots_cles_de_la_personne/3, R-K). Les deux
+ % règles ne font que retirer des clés d'une liste : jamais le nom de la notation, jamais une clé de plus.
++% R-P (docs/CAMPAGNE_B_RP.md) : quand le nom de la notation est relationnel (FILIPPO'S SON, DION'S WIFE), le possesseur ne
++% nomme pas la personne ; sa clé est retirée de la liste réunie (sans_possesseur/4).
+ conditions(individu, N, L, _, Ph, Ms, Cs) :-
+     mots(Ph, Ws), avant_deux_points(Ws, Ws0), premier_segment(Ws0, Ws1),
+     nom_de_la_notation(N, Kn),
+@@ -430,7 +422,10 @@ conditions(individu, N, L, _, Ph, Ms, Cs) :-
+     findall(compatible(r, W), ( member(M, Ws0), M = mot(_, _, _, 'NOUN', _, _, _, _, _), \+ propre(M), lemme(M, W) ), Cp),
+     autre_langue(N, L, Ka),
+     append(Ks, Ka, Ks2), sort(Ks2, Ks3),
+-    (   Ks3 \== [] -> Cs = [nom(r, Ks3)|Cp]
++    sans_possesseur(N, Kn, Ks3, Ks4),                                  % R-P
++    formes_de_la_personne(N, L, Kn, Fs),                               % R-P3 : les formes relationnelles de la langue L
++    append(Ks4, Fs, Ks5), sort(Ks5, Ks6),
++    (   Ks6 \== [] -> Cs = [nom(r, Ks6)|Cp]
+     ;   sub_atom(N, _, _, _, '(...)') -> Cs = [nom(r, a_remplir)|Cp]
+     ).
+ 
+@@ -487,9 +482,14 @@ noms_de_la_personne(Kn, Ks, Ks1) :- include(meme_personne(Kn), Ks, Ks1).
+ 
+ meme_personne([], _) :- !.
+ meme_personne([Kn], K) :-
+-    atomic_list_concat(As0, ' ', K), atomic_list_concat(Bs, ' ', Kn), maplist(sans_elision, As0, As),
++    atomic_list_concat(Bs0, ' ', Kn), sans_mots_du_possesseur(Kn, Bs0, Bs),
++    partage_un_mot(K, Bs).
++% un mot d'au moins quatre lettres de la clé K (hors élision) est l'un des mots Bs
++partage_un_mot(K, Bs) :-
++    atomic_list_concat(As0, ' ', K), maplist(sans_elision, As0, As),
+     member(X, As), atom_length(X, Lg), Lg >= 4, memberchk(X, Bs), !.
+-sans_elision(A0, A) :- ( sub_atom(A0, B, 1, _, '\''), B =< 2 -> sub_atom(A0, _, _, 0, A1), B1 is B + 1, sub_atom(A0, B1, _, 0, A), A1 = A1 ; A = A0 ).
++% deux clés de mots clés (R-K) qui ont un mot commun : aucune des deux n'est le nom d'une notation, pas de possesseur
++mot_partage(A, B) :- atomic_list_concat(Bs, ' ', A), partage_un_mot(B, Bs).
+ 
+ % --- D2 : une clé n'est un nom de la personne que si elle l'identifie ----------------------------------------------
+ %
+@@ -534,26 +534,25 @@ complements_de_relation(Kn, Ws, WsAutre, Ex) :-
+     findall(K, member(K-non, Ps), Ex0), findall(K, member(K-oui, Ps), Pr),
+     sort(Ex0, Ex1), subtract(Ex1, Pr, Ex).
+ % les clés des compléments de relation d'un segment (règle 1), dans l'ordre des rangs
+-complements_de_rang(Ws, Ks) :-
+-    findall(K, ( append(Avant, [M|Reste], Ws), propre(M), \+ dans_une_suite(Avant),
+-                 once(complement_de_relation(Avant)),
+-                 suite(Reste, S1), noms_de([M|S1], K) ), Ks).
++complements_de_rang(Ws, Ks) :- findall(K, complement_et_tete(Ws, _, K), Ks).
++% K : la clé d'un complément de relation ; Q : la tête de cette relation (le mot qui précède le lien)
++complement_et_tete(Ws, Q, K) :-
++    append(Avant, [M|Reste], Ws), propre(M), \+ dans_une_suite(Avant),
++    once(complement_de_relation(Avant, Q)),
++    suite(Reste, S1), noms_de([M|S1], K).
+ % règle 2 : le nom de la notation, un mot commun de quatre lettres, une forme du nom (D-a)
+ % (v4 : les mots de Kn sont pris après séparation sur les espaces ET la ponctuation : BRUTUS, D.J. a pour mots BRUTUS, D, J ;
+ % les filtres d'avant le lot, noms_de_la_personne/3 et nom_de_la_personne/3, gardent leur lecture : une clé ne peut pas entrer)
+ protege(Kn, K) :- ( memberchk(K, Kn) ; mot_commun_avec_kn(Kn, K) ; forme_du_nom(Kn, K) ), !.
+ mot_commun_avec_kn([], _) :- !.
+ mot_commun_avec_kn([Kn], K) :-
+-    atomic_list_concat(As0, ' ', K), mots_de_kn(Kn, Bs), maplist(sans_elision, As0, As),
+-    member(X, As), atom_length(X, Lg), Lg >= 4, memberchk(X, Bs), !.
+-% les mots d'un nom de notation : séparés sur les espaces, la virgule, le point et les parenthèses
+-mots_de_kn(Kn, Ws) :-
+-    split_string(Kn, " ,.()", "", Ps0), exclude(==(""), Ps0, Ps), maplist([S, A]>>atom_string(A, S), Ps, Ws).
++    mots_de_kn(Kn, Bs0), sans_mots_du_possesseur(Kn, Bs0, Bs),
++    partage_un_mot(K, Bs).
+ protege_seul(Kn, K, K-P) :- ( protege(Kn, K) -> P = oui ; P = non ).
+ % D-c : le complément de même rang de l'autre langue, quand il est protégé, protège celui-ci (c'est sa traduction)
+ protege_par(Kn, K, K2, K-P) :- ( ( protege(Kn, K) ; protege(Kn, K2) ) -> P = oui ; P = non ).
+ % les mots qui précèdent le nom propre : un lien (et son article éventuel), et avant lui un mot qui n'est pas un nom propre
+-complement_de_relation(Avant) :-
++complement_de_relation(Avant, Q) :-
+     (   append(Av2, [Li], Avant)
+     ;   append(Av2, [Li, Ar], Avant), article_de_complement(Ar)
+     ),
+@@ -566,13 +565,11 @@ article_de_complement(mot(_, F, _, _, _, _, _, _, _)) :-
+ % une forme du nom de la notation : le premier mot de K et celui de Kn ont un préfixe commun d'au moins 4 lettres qui couvre
+ % au moins la longueur du plus court moins 2 (NERO / NERON, HOMER / HOMERE, AUGUSTUS / AUGUSTE, FULVIA / FULVIE)
+ forme_du_nom([Kn], K) :-
+-    premier_mot(K, A), mots_de_kn(Kn, [B|_]),
+-    atom_codes(A, As), atom_codes(B, Bs), prefixe_commun(As, Bs, P),
+-    length(As, LA), length(Bs, LB), Min is min(LA, LB),
+-    P >= 4, P >= Min - 2.
+-premier_mot(K, W) :- ( sub_atom(K, B, _, _, ' ') -> sub_atom(K, 0, B, _, W) ; W = K ), !.
+-prefixe_commun([C|As], [C|Bs], P) :- !, prefixe_commun(As, Bs, P0), P is P0 + 1.
+-prefixe_commun(_, _, 0).
++    mots_de_kn(Kn, Bs0), sans_mots_du_possesseur(Kn, Bs0, Bs),          % R-P : le possesseur n'est pas un mot de Kn
++    forme_du_premier_mot(Bs, K).
++% D-d (R-K) : comme avant R-P, sur le nom entier, possesseur compris (docs/CAMPAGNE_B_RP.md, § 6)
++forme_du_nom_entier([Kn], K) :- mots_de_kn(Kn, Bs), forme_du_premier_mot(Bs, K).
++forme_du_premier_mot([B|_], K) :- premier_mot(K, A), meme_forme(A, B).
+ 
+ % R-K. Les mots clés « Nom (St) » d'une notation, dans une langue, qui nomment au moins deux personnes distinctes (des
+ % noms qui n'ont pas de mot commun de quatre lettres) sont ceux des membres d'un groupe (FOURTEEN HOLY HELPERS) ou des
+@@ -591,9 +588,9 @@ mots_cles_de_la_langue(N, L2, Kn, Kc) :-
+ % Mcs : les mots clés d'une notation dans une langue ; Kc : les noms de la personne qu'ils apportent
+ noms_des_mots_cles(Kn, Mcs, Kc) :-
+     findall(K-S-A, mot_cle_nom(Kn, Mcs, K, S, A), Ms),
+-    findall(K, ( member(K-saint-_, Ms), \+ forme_du_nom(Kn, K) ), Comptes0), sort(Comptes0, Comptes),
++    findall(K, ( member(K-saint-_, Ms), \+ forme_du_nom_entier(Kn, K) ), Comptes0), sort(Comptes0, Comptes),
+     (   nomme_plusieurs_personnes(Kn, Comptes) -> Groupe = oui ; Groupe = non ),
+-    findall(K, ( member(K-S-adm, Ms), ( Groupe == non ; S \== saint ; forme_du_nom(Kn, K) ) ), Kc0),
++    findall(K, ( member(K-S-adm, Ms), ( Groupe == non ; S \== saint ; forme_du_nom_entier(Kn, K) ) ), Kc0),
+     sort(Kc0, Kc).
+ % un mot clé « Nom (rôle) » : la clé K du nom, S = saint si le rôle est un titre de saint (A3), A = adm si c'est un nom de
+ % la personne (nom_de_la_personne/3)
+@@ -606,12 +603,112 @@ mot_cle_nom(Kn, Mcs, K, S, A) :-
+     ( S == saint ; A == adm ).
+ nomme_plusieurs_personnes(Kn, Ks) :-
+     Kn = [K0], \+ paire([K0]),
+-    member(A, Ks), member(B, Ks), A @< B, \+ meme_personne([A], B), \+ meme_personne([B], A), !.
++    member(A, Ks), member(B, Ks), A @< B, \+ mot_partage(A, B), \+ mot_partage(B, A), !.
+ paire([K]) :- sub_atom(K, _, _, _, ' & ').
+ 
+ premier_segment(Ws, S) :- segments_(Ws, [], [S|_]), !.
+ premier_segment(Ws, Ws).
+ 
++% --- R-P : le possesseur d'un nom relationnel ne nomme pas la personne (docs/CAMPAGNE_B_RP.md) -----------------------
++%
++% Le nom Kn d'une notation d'individu (ou de récit) est RELATIONNEL (§ 1) s'il a la forme « X'S R » (génitif, 'S ou S') ou
++% « R OF X », « R DE X », « R D'X », où X est une suite de mots de nom propre (au moins un) et R une suite non vide de mots
++% dont la tête est un nom commun (lemme nom de WordNet en minuscules, qui n'est pas lui-même la clé d'un individu) : SON,
++% WIFE, DAUGHTERS, MARTYRS… Aucune liste de noms de relation n'est écrite. La tête de R est son dernier mot (« X'S R »),
++% ou le mot qui précède le lien (« R OF X »). Kn est lu segment par segment (les virgules) : « AEDON, WIFE OF ZETHUS »,
++% « SWIFT, GULLIVER'S TRAVELS ». Un mot de X n'est ni d'une classe fermée ni un nom commun (§ 6) ; un titre de saint
++% n'entre pas dans X : « OF THE ROUND TABLE » n'a pas de X.
++% X est le possesseur : ses mots ne sont pas des mots de Kn (règle 2, D-a, D-c, meme_personne/2) et ses clés sont
++% retirées de la liste (sans_possesseur/4). R-K, D-d compris, s'applique comme avant R-P (§ 6).
++% La traduction de R (§ 6) : un mot du même synset nominal, de WordNet (anglais) ou de WOLF (français). WOLF
++% (ressources:wolf/2) doit être chargé dès qu'il est consulté : son absence lève une erreur, il n'y a pas de repli.
++
++% relationnel(+Kn, -X, -Tete) : X, les mots du possesseur ; Tete, la tête de R ; échoue si Kn n'est pas relationnel
++% (noms_relationnels:relationnel/4, avec la clé d'un individu telle que les définitions la connaissent : le type du libellé)
++relationnel(Kn, X, Tete) :- noms_relationnels:relationnel(Kn, definitions:cle_d_individu, X, Tete).
++nom_commun(Mot) :- noms_relationnels:nom_commun(Mot, definitions:cle_d_individu).
++
++% U est le nom d'une notation d'individu (« 11H(JOHN) »)
++:- table cle_d_individu/1.
++cle_d_individu(U) :-
++    atomic_list_concat(['(', U, ')'], P),
++    libelles_lus:partie(N, en, 1, _, _, _, _), sub_atom(N, _, _, _, P),
++    type_libelle(N, individu), !.
++
++% les mots Ws d'un nom de notation Kn, sans ceux du possesseur (« FILIPPO'S », « SEBASTE, »)
++sans_mots_du_possesseur(Kn, Ws0, Ws) :-
++    (   relationnel(Kn, X, _) -> exclude(mot_du_possesseur(X), Ws0, Ws) ; Ws = Ws0 ).
++mot_du_possesseur(X, W0) :-
++    ( atom_concat(W1, ',', W0) -> true ; W1 = W0 ),
++    ( genitif(W1, W2) -> true ; member(D, ['D\'', 'D’']), atom_concat(D, W2, W1) -> true ; W2 = W1 ),
++    memberchk(W2, X).
++
++% possesseur(+N, +Kn, -P) : P = p(Rs, KX, Compls) quand Kn est relationnel (Rs : les lemmes de la tête de R ; KX : la clé de
++% X ; Compls : les clés que les libellés donnent à X), aucun sinon
++possesseur(N, [Kn], p(Rs, KX, Compls)) :-
++    relationnel(Kn, X, Tete), !,
++    atomic_list_concat(X, ' ', KX),
++    lemmes_de_r(Tete, Rs),
++    complements_du_possesseur(N, Rs, Compls).
++possesseur(_, _, aucun).
++
++% sans_possesseur(+N, +Kn, +Ks0, -Ks) : quand Kn est relationnel, les clés qui nomment le possesseur X sont retirées de la
++% liste (les deux langues) : X lui-même, une forme de X au sens de D-a, et le complément d'une relation dont la tête est R
++% ou sa traduction (« fils de Filippe », avec sa variante « Filippe (Philippe) »). Une clé qui contient R ou sa traduction
++% (« FILIPPO FILS ») est un nom relationnel : elle n'est jamais retirée. Condition : la liste garde une clé qui contient R
++% ou sa traduction ; sinon rien n'est retiré. Retrait pur : aucune clé ajoutée ; une autre personne (PASIPHAE pour
++% ORION'S DAUGHTERS) n'est pas touchée.
++sans_possesseur(N, Kn, Ks0, Ks) :-
++    possesseur(N, Kn, P),
++    (   P = p(Rs, _, _), Kn = [K0],
++        exclude(nomme_le_possesseur(P), Ks0, Ks1),
++        garde_r(Rs, K0, Ks1)
++    ->  Ks = Ks1
++    ;   Ks = Ks0
++    ).
++% (le nom de la notation d'abord : il contient R et ne demande aucun lexique)
++garde_r(Rs, Kn, Ks) :- ( memberchk(Kn, Ks) -> true ; member(K, Ks), contient_r(Rs, K) -> true ).
++
++% la clé K nomme le possesseur et n'est pas un nom relationnel
++nomme_le_possesseur(p(Rs, KX, Compls), K) :-
++    (   K == KX -> true
++    ;   premier_mot(K, A), premier_mot(KX, B), meme_forme(A, B) -> true
++    ;   memberchk(K, Compls)
++    ),
++    \+ contient_r(Rs, K).
++
++% le mot Q (tête d'une relation d'un libellé de langue L) est R ou sa traduction
++tete_de_la_relation(L, Rs, mot(_, F, Lm, _, _, _, _, _, _)) :-
++    downcase_atom(F, Fm), downcase_atom(Lm, Lmm),
++    (   L == en, lemmes_nom(Fm, Ls) -> Cs = [Fm, Lmm|Ls] ; Cs = [Fm, Lmm] ),
++    (   member(C, Cs), memberchk(C, Rs) -> true
++    ;   member(C, Cs), mot_de_synset_de_r(L, Rs, C) -> true
++    ).
++
++% les clés que les libellés donnent au possesseur : dans chaque langue, le complément (du premier segment) d'une relation
++% dont la tête est R ou sa traduction, et la variante entre parenthèses qui le suit. Le complément d'une autre relation
++% (« the friend of Andrea ») n'en est pas : il relève de R-C.
++complements_du_possesseur(N, Rs, Ks) :-
++    findall(K, ( member(L, [en, fr]), complement_du_possesseur(N, L, Rs, C),
++                 ( K = C ; variante_du_complement(N, L, C, K) ) ),
++            Ks0),
++    sort(Ks0, Ks).
++complement_du_possesseur(N, L, Rs, C) :-
++    segment_du_libelle(N, L, Ws), complement_et_tete(Ws, Q, C), tete_de_la_relation(L, Rs, Q).
++% la variante V d'une partie « … C (V) » du libellé brut : par la convention d'Iconclass, une variante du mot qui la
++% précède, ici une autre écriture du complément C (limite déclarée : § 6 ; contrôle : tests/plunit/test_rp_impl.pl)
++variante_du_complement(N, L, C, K) :-
++    libelles_lus:partie(N, L, 1, _, _, Ms, _),
++    member(variante(V), Ms),
++    iconclass:libelle(N, L, Brut),
++    atomic_list_concat([' (', V, ')'], Suite), sub_atom(Brut, B, _, _, Suite), sub_atom(Brut, 0, B, _, Avant),
++    raisonnement:normaliser_nom(Avant, A), finit_par_le_nom(A, C),
++    raisonnement:normaliser_nom(V, K).
++finit_par_le_nom(A, C) :-
++    (   A == C -> true
++    ;   atom_concat(Debut, C, A), sub_atom(Debut, _, 1, 0, D), memberchk(D, [' ', '\'', '’']) -> true
++    ).
++
+ % les parties de gabarit d'une notation (« - miraculous activities and events », « - portrayed alone ») : un aspect
+ % exigé, par ses têtes
+ aspects(N, L, As) :-
+@@ -647,15 +744,6 @@ nom_et_type(Ms, Ph, Cs0, Cs) :-
+     ;   Cs = Cs0
+     ).
+ 
+-% le nom d'une notation à nom : 11H(PETER) → PETER ; 61B2(PETRARCA, Francesco) → PETRARCA FRANCESCO
+-% (le nom est entre la première parenthèse et sa fermante, où qu'elle soit : 11H(PETER OF ALCANTARA)8)
+-nom_de_la_notation(N, [K]) :-
+-    sub_atom(N, B, 1, _, '('), B1 is B + 1, sub_atom(N, E, 1, _, ')'), E > B1, !,
+-    Lg is E - B1, sub_atom(N, B1, Lg, _, Nom),
+-    Nom \== '...', \+ sub_atom(Nom, 0, 1, _, '+'), !,
+-    raisonnement:normaliser_nom(Nom, K).
+-nom_de_la_notation(_, []).
+-
+ % les noms de la même notation dans l'autre langue (« Pierre » pour PETER) : variantes du même individu, filtrés comme
+ % ceux de la langue : noms_de_la_personne/3, puis R-C (le complément d'un nom de relation du libellé de l'autre langue)
+ autre_langue(N, L, Ka) :-
+@@ -670,6 +758,19 @@ autre_langue(N, L, Ka) :-
+     ;   Ka = []
+     ).
+ 
++% R-P3 (§ 7) : les formes relationnelles de la personne dans la langue L, quand R-P s'applique (Kn relationnel). Elles sont
++% partagées par toutes les notations de même nom, racine et descendantes (§ 7.1) : elles ne dépendent que de Kn. Retrait
++% fait avant (sans_possesseur/4) : ces formes contiennent R, elles ne seraient pas retirées.
++formes_de_la_personne(_, _, [], []).
++formes_de_la_personne(_, L, [Kn], Fs) :-
++    (   relationnel(Kn, _, _)
++    ->  formes_partagees(Kn, En, Fr),
++        ( L == en -> Fs = En ; Fs = Fr )
++    ;   Fs = []
++    ).
++:- table formes_partagees/3.                  % calculées une fois par nom (toutes les notations du nom y contribuent)
++formes_partagees(Kn, En, Fr) :- noms_relationnels:formes_du_nom(Kn, definitions:cle_d_individu, En, Fr).
++
+ % --- L'héritage (§ 3.4) : la personne du récit ou de l'individu dont la notation fait partie ------------------------
+ 
+ heritage(Type, _, _, []) :- memberchk(Type, [individu, recit, rubrique]), !.
+diff --git a/oedipamaas/socle/designation_relationnelle.pl b/oedipamaas/socle/designation_relationnelle.pl
+new file mode 100644
+index 00000000..5e9d19a2
+--- /dev/null
++++ b/oedipamaas/socle/designation_relationnelle.pl
+@@ -0,0 +1,158 @@
++/*  La désignation relationnelle : la compilation de la branche (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 2, 6, 7).
++
++    Un individu dont le nom de notation Kn est relationnel (R-P : « X'S R », « R OF X ») est désigné par ses formes (nom/2)
++    ET par la description R(p, x), nom(x, X). Chaque atome nom(v(V), Ks) d'une suffisante dont Ks contient le nom Kn de la
++    notation (ou de son ancêtre) devient
++        ou([nom(v(V), Ks), relationnelle(v(V), r(Nombre, Tete, Tetes, Ks), v(dr_xI), [type(v(V), Tete), D, nom(v(dr_xI), KsX)]), ...])
++    D : la disjonction des marques de la langue de la requête (ressources_designation:marque_relation/2). Une branche par tête
++    de R dans la langue de la requête ; les variables des possesseurs sont fraîches (N4).
++
++    La branche n'est ajoutée qu'à la suffisante : la nécessaire ne la porte pas (un code obtenu par la seule branche a donc
++    necessaire: false). Elle s'ajoute APRÈS toutes les corrections de l'index (compiler_tout.pl, compiler_avec_voisins/3), qui
++    ne la voient pas.
++
++    Aucune branche (la notation garde sa requête) quand :
++      - Kn n'est pas relationnel ;
++      - R n'est pas un seul mot (hors article) dans Kn (« MERRY WIVES OF WINDSOR » : un modifieur de R n'est pas lu) ;
++      - la tête de R est un nom déverbal ou agentif (P-3) ;
++      - aucune tête de R n'est trouvée dans la langue de la requête (en français, la traduction de R, lue dans les formes
++        françaises de Ks, parmi les mots WOLF des synsets de R) ;
++      - aucune clé de possesseur.
++*/
++:- module(designation_relationnelle, [ corriger_designation_relationnelle/2,  % +Compilations, -Compilations
++                                       ajouter_branches/4,            % +N, +Langue, +Formule, -Formule
++                                       deverbal/2,                    % +Langue, +Lemme
++                                       nombre_de_la_tete/2            % +TeteDeKn, -singulier|pluriel
++                                     ]).
++:- encoding(utf8).
++:- use_module(library(lists)).
++:- use_module(library(apply)).
++:- use_module(library(error)).
++:- use_module(noms_relationnels, [nom_de_la_notation/2, relationnel/4, relation_de_forme/4, lemmes_de_r/2, contient_r/2,
++                                  mot_de_synset_de_r/3, lemmes_nom/2]).
++:- use_module(ressources_designation).
++:- use_module(requetes, [bien_formee/2]).
++:- use_module(definitions, []).
++:- use_module(arbre, []).
++
++% --- les compilations de l'index ---------------------------------------------------------------------------------------
++
++% une étape d'ensemble de la compilation (la convention corriger_* de compiler_tout.pl) : les raisons et les statuts ne
++% changent pas, seules les suffisantes reçoivent la branche
++corriger_designation_relationnelle(Cs0, Cs) :-
++    must_be(list, Cs0),
++    maplist(ajouter_a_une, Cs0, Cs).
++ajouter_a_une(compilation(N, L, T, requete(Id, F0), Nec, St, Rs, Fa), compilation(N, L, T, requete(Id, F), Nec, St, Rs, Fa)) :-
++    memberchk(St, [compilee, partielle]), !,
++    ajouter_branches(N, L, F0, F),
++    (   F == F0 -> true
++    ;   bien_formee(requete(Id, F), Es), ( Es == [] -> true ; throw(error(branche_mal_formee(N, L, Es), _)) )
++    ).
++ajouter_a_une(C, C).
++
++ajouter_branches(N, L, F0, F) :-
++    must_be(oneof([en, fr]), L),
++    ajouter_(F0, N, L, F, 1, _).
++
++ajouter_(et(Fs0), N, L, et(Fs), I0, I) :- !, ajouter_liste(Fs0, N, L, Fs, I0, I).
++ajouter_(ou(Fs0), N, L, ou(Fs), I0, I) :- !, ajouter_liste(Fs0, N, L, Fs, I0, I).
++ajouter_(nom(v(V), Ks), N, L, F, I0, I) :-
++    branches(N, L, v(V), Ks, I0, I, Bs), Bs \== [], !,
++    F = ou([nom(v(V), Ks)|Bs]).
++ajouter_(F, _, _, F, I, I).
++ajouter_liste([], _, _, [], I, I).
++ajouter_liste([F0|Fs0], N, L, [F|Fs], I0, I) :- ajouter_(F0, N, L, F, I0, I1), ajouter_liste(Fs0, N, L, Fs, I1, I).
++
++% --- les branches d'un atome nom ---------------------------------------------------------------------------------------
++
++branches(N, L, P, Ks, I0, I, Bs) :-
++    (   notation_relationnelle(N, Ks, Kn, Tete),
++        r_est_un_mot(Kn, Tete),
++        lemmes_de_r(Tete, Tetes), Tetes \== [],
++        \+ ( member(T0, Tetes), deverbal(en, T0) )
++    ->  nombre_de_la_tete(Tete, Nombre),
++        tetes_de_la_langue(L, Tetes, Ks, Rqs0),
++        exclude(deverbal(L), Rqs0, Rqs),
++        cles_des_possesseurs(Kn, Tetes, Ks, KsX),
++        marques(L, Marques),
++        (   KsX == []
++        ->  Bs = [], I = I0
++        ;   branches_(Rqs, P, Nombre, Tetes, Ks, KsX, Marques, I0, I, Bs)
++        )
++    ;   Bs = [], I = I0
++    ).
++
++branches_([], _, _, _, _, _, _, I, I, []).
++branches_([Rq|Rqs], P, Nb, Tetes, Ks, KsX, Marques, I0, I,
++          [relationnelle(P, r(Nb, Rq, Tetes, Ks), X, [type(P, Rq), D, nom(X, KsX)])|Bs]) :-
++    atom_concat(dr_x, I0, Nx), X = v(Nx), I1 is I0 + 1,
++    findall(relation(P, M, X), member(M, Marques), Rels),
++    ( Rels = [D] -> true ; D = ou(Rels) ),
++    branches_(Rqs, P, Nb, Tetes, Ks, KsX, Marques, I1, I, Bs).
++
++marques(L, Ms) :-
++    findall(M, marque_relation(L, M), Ms0), sort(Ms0, Ms),
++    ( Ms \== [] -> true ; throw(error(existence_error(marques_relation, L), _)) ).
++
++% le nom Kn de la notation N, sinon de son premier ancêtre nommé, quand Ks le contient et qu'il est relationnel
++notation_relationnelle(N, Ks, Kn, Tete) :-
++    (   A = N ; arbre:ancetre(N, A) ),
++    nom_de_la_notation(A, [Kn]), memberchk(Kn, Ks),
++    relationnel(Kn, definitions:cle_d_individu, _, Tete), !.
++
++% R, dans le segment de Kn qui porte la relation, est le seul mot Tete (article mis à part)
++r_est_un_mot(Kn, Tete) :-
++    atomic_list_concat(Segments, ',', Kn),
++    member(S, Segments), atomic_list_concat(Ws0, ' ', S), exclude(==(''), Ws0, Ws),
++    (   append(_, [G|R0], Ws), noms_relationnels:genitif(G, _), exclude(article_de_la_notation, R0, R), R == [Tete]
++    ;   append(Avant0, [Lien|_], Ws), lien_de_la_notation(Lien), exclude(article_de_la_notation, Avant0, Avant), Avant == [Tete]
++    ), !.
++
++% le nombre de la notation (P-5) : celui de la tête de R dans Kn, par le lemme et la forme de WordNet
++nombre_de_la_tete(Tete, Nb) :-
++    must_be(atom, Tete), downcase_atom(Tete, W),
++    (   lemmes_nom(W, Ls), member(L, Ls), L \== W, wordnet:s(_, _, L, n, _, _) -> Nb = pluriel ; Nb = singulier ).
++
++% les têtes de R dans la langue de la requête : en anglais les lemmes de la tête de Kn ; en français les mots WOLF des mêmes
++% synsets qui sont la tête d'une forme relationnelle française de Ks (au singulier ou au pluriel)
++tetes_de_la_langue(en, Tetes, _, Tetes).
++tetes_de_la_langue(fr, Tetes, Ks, Rqs) :-
++    findall(W,
++            ( member(K, Ks), relation_de_forme(K, definitions:cle_d_individu, _, Tk), contient_r(Tetes, Tk),
++              downcase_atom(Tk, T), mot_de_synset_de_r(fr, Tetes, W0), downcase_atom(W0, W), meme_mot(W, T) ),
++            Ws0),
++    sort(Ws0, Rqs).
++meme_mot(W, W) :- !.
++meme_mot(W, T) :- ( atom_concat(W, s, T) ; atom_concat(W, x, T) ), !.
++
++% les clés du possesseur : le X de chaque forme de Ks qui porte R ou sa traduction, et celui de Kn
++cles_des_possesseurs(Kn, Tetes, Ks, KsX) :-
++    findall(KX,
++            ( member(K, [Kn|Ks]), possesseur_de(K, Tetes, X), atomic_list_concat(X, ' ', KX) ),
++            KXs),
++    sort(KXs, KsX).
++possesseur_de(K, Tetes, X) :-
++    (   relationnel(K, definitions:cle_d_individu, X, Tk), contient_r(Tetes, Tk)
++    ;   relation_de_forme(K, definitions:cle_d_individu, X, Tk), contient_r(Tetes, Tk)
++    ).
++
++% --- P-3 : les noms déverbaux ou agentifs ------------------------------------------------------------------------------
++
++% deverbal(+Langue, +Lemme) : un suffixe agentif ET un lien dérivationnel de WordNet vers un verbe. En anglais, le verbe
++% n'est pas le nom lui-même (conversion : father, mother) et partage son radical (found -> founder, succeed -> successor).
++% En français, les synsets du mot (WOLF) ont un lien dérivationnel vers un verbe : le radical ne se compare pas d'une langue
++% à l'autre.
++deverbal(L, W) :-
++    atom(W), suffixe_agentif(L, S), atom_concat(Base, S, W), Base \== '', !,
++    derive_d_un_verbe(L, W).
++derive_d_un_verbe(en, W) :-
++    wordnet:s(S, Num, W, n, _, _), wordnet:der(S, Num, S2, Num2), wordnet:s(S2, Num2, V, v, _, _),
++    V \== W, meme_radical(W, V), !.
++derive_d_un_verbe(fr, W) :-
++    ressources:wolf(S, W), wordnet:s(S, Num, _, n, _, _), wordnet:der(S, Num, S2, Num2), wordnet:s(S2, Num2, _, v, _, _), !.
++
++meme_radical(N, V) :-
++    atom_codes(N, Ns), atom_codes(V, Vs), prefixe_commun(Ns, Vs, P),
++    length(Ns, LN), length(Vs, LV), P >= max(3, min(LN, LV) - 2).
++prefixe_commun([C|As], [C|Bs], P) :- !, prefixe_commun(As, Bs, P0), P is P0 + 1.
++prefixe_commun(_, _, 0).
+diff --git a/oedipamaas/socle/inclusion.pl b/oedipamaas/socle/inclusion.pl
+index aeb630d0..446f27fb 100644
+--- a/oedipamaas/socle/inclusion.pl
++++ b/oedipamaas/socle/inclusion.pl
+@@ -41,6 +41,12 @@
+     La normalisation n'est pas une équivalence (elle n'est pas monotone : le participant unique) : un graphe canonique
+     qu'elle change rend le résultat indéterminé. Un budget épuisé, une requête mal formée, un fragment non pris en
+     charge (deux prédicats pour un événement) : indéterminé, jamais une inclusion ni une non-inclusion.
++
++    La désignation relationnelle (relationnelle/4 ; docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, D-R2) : une preuve qui passe
++    par la branche porte toujours son hypothèse, aucun graphe n'établit donc une requête par elle. Une sélection de Q1 qui
++    contient une branche n'est pas un cas : elle n'oblige rien. Le verdict porte sur l'établissement seul ; il ne compare pas
++    les branches (deux requêtes qui ne diffèrent que par elles sont équivalentes). Une requête Q1 sans aucun cas (la branche
++    seule) est indéterminée, jamais incluse par le vide.
+ */
+ :- module(inclusion, [ inclusion/6, comparer/6, cas_de/2, canonique/3, k_etendu/2 ]).
+ :- encoding(utf8).
+@@ -74,11 +80,13 @@ inclusion(K, N, Q1, Q2, Opts, R) :-
+     satisfaction:ouvrir_session(K),
+     k_etendu(K, Ke),
+     findall(As, cas_de(F1, As), Cas),
+-    catch(premier_contre_exemple(Ke, K, L, N, Cas, Q1, Q2, R), E,
+-          (   E = fragment(X) -> R = indetermine(X)
+-          ;   ressource(E) -> throw(E)                  % un budget ou une limite de temps : jamais un verdict
+-          ;   R = indetermine(erreur(E))
+-          )).
++    (   Cas == [] -> R = indetermine(aucun_cas_certifiable)
++    ;   catch(premier_contre_exemple(Ke, K, L, N, Cas, Q1, Q2, R), E,
++              (   E = fragment(X) -> R = indetermine(X)
++              ;   ressource(E) -> throw(E)              % un budget ou une limite de temps : jamais un verdict
++              ;   R = indetermine(erreur(E))
++              ))
++    ).
+ 
+ ressource(time_limit_exceeded).
+ ressource(time_limit_exceeded(_)).
+@@ -169,6 +177,7 @@ contre_exemple_par_negation(Ke, K, L, G, Q1, Q2, Ps, As, non(negation(As, T2)))
+ cas_de(et(Fs), As) :- !, cas_liste(Fs, As).
+ cas_de(ou(Fs), As) :- !, member(F, Fs), cas_de(F, As).
+ cas_de(nom(X, Ks), [nom(X, [K])]) :- !, member(K, Ks).
++cas_de(relationnelle(_, _, _, _), _) :- !, fail.           % jamais établie (en-tête)
+ cas_de(A, [A]).
+ cas_liste([], []).
+ cas_liste([F|Fs], As) :- cas_de(F, A1), cas_liste(Fs, A2), append(A1, A2, As).
+diff --git a/oedipamaas/socle/interpretation.pl b/oedipamaas/socle/interpretation.pl
+index afa64d3a..a574a309 100644
+--- a/oedipamaas/socle/interpretation.pl
++++ b/oedipamaas/socle/interpretation.pl
+@@ -7,7 +7,9 @@
+     Couvert au J1 (le reste va dans incompris/2) :
+     - référents : noms communs et noms propres ; un nom propre en plusieurs mots (flat, compound) est un seul nom ;
+       un nom propre complément d'un autre par une particule, attesté par le lexique des noms joints de la base
+-      (« Joseph of Arimathaea » ; R-J), est joint à ce nom ;
++      (« Joseph of Arimathaea » ; R-J), est joint à ce nom ; avec l'option noms_relationnels(true), une suite de mots qui
++      forme un nom relationnel du lexique (« Noah's sons », « la femme de Dion » ; R-P3) nomme de plus le référent de la tête,
++      si le possesseur est un nom propre complet (§§ 7.2 à 7.4, I-P6 : « the son of Filippo Lippi » n'est pas joint) ;
+       un titre (« saint », « Saint ») rattaché à un nom propre en devient la tête (« Saint Jérôme » : entite saint,
+       nom Jérôme) ;
+     - propriétés : adjectifs épithètes (amod), participes sans complément (« agenouillé », « kneeling »), attributs
+@@ -37,6 +39,9 @@
+ :- use_module(connaissances_en, []).       % K (WordNet), lu seulement par les options de sûreté
+ :- use_module(connaissances_fr, []).       % K (WOLF)
+ :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
++:- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel ; § 7.3 : les mots d'un nom propre
++:- use_module(noms_joints, []).             % § 7.3 : le nom d'un individu d'Iconclass n'est pas un nom commun
++:- use_module(ressources_designation, []).  % les classes fermées de la désignation relationnelle
+ 
+ % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
+ % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
+@@ -98,6 +103,10 @@ agent_case(par). agent_case(by).
+ interpreter(Texte, Langue, Genre, Phrases, Faits) :- interpreter(Texte, Langue, Genre, 0, Phrases, Faits).
+ % FinTitre : la fin du titre en tête du texte (0 sans titre) ; le titre n'est jamais ce qui annonce le sujet (D15)
+ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, []).
++%   noms_relationnels(true) : la jonction des noms relationnels (R-P3, section « R-P3 » plus bas). Sans elle, rien ne change : la compilation des libellés
++%       (interpreter/5) lit comme avant.
++%   designation_relationnelle(true) : les traits de la tête et du relatum que la désignation relationnelle lit (section « La désignation
++%       relationnelle » plus bas) : des faits en plus, aucun retiré. Sans elle, rien ne change.
+ % Portage D0-b (main, 0fb526dc) : la seule transmission des options du lecteur ; aucune des règles de D0-b (ancrage requis, récit rapporté)
+ % n'est portée. Sans option, le lecteur est celui d'avant.
+ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
+@@ -109,7 +118,10 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
+     jonctions_du_lexique(Ts, Jonctions),     % R-J (noms joints par une particule), calculées une fois, avant les entités
+     b_setval(interpretation_jonctions, Jonctions),
+     entites(Ts, Ents),                       % liste de ent(E, Tete, ToksDuNom, TokTete, TokNom-ou-rien)
+-    findall(F, fait(Ts, Ents, F), Fs000),
++    findall(F, fait(Ts, Ents, F), Fs000a),
++    noms_relationnels_du_texte(Ts, Ents, Fs000b),      % R-P3 : des noms en plus, aucun fait retiré
++    traits_de_la_designation(Ts, Ents, Fs000a, Fs000c), % désignation relationnelle : des faits en plus, aucun retiré
++    append([Fs000a, Fs000b, Fs000c], Fs000),
+     sort(Fs000, Fs00),                       % les doublons exacts (même fait trouvé deux fois) s'effacent
+     maplist(nom_du_texte(Texte), Fs00, Fs01),
+     identifiants_uniques(Fs01, Fs0),
+@@ -140,6 +152,8 @@ nom_du_texte(Texte, nom(A, E, texte_de(Ns), P), nom(A, E, Nom, P)) :- !,
+     ;   findall(Fo, member(t(_, _, Fo, _, _, _, _, _, _, _), Ns), Fos), atomic_list_concat(Fos, ' ', Nom0)
+     ),
+     sans_point_final(Nom0, Nom).
++nom_du_texte(Texte, nom(A, E, relationnel(Ns), P), nom(A, E, Nom, P)) :- !,
++    graphie_relationnelle(Texte, Ns, Nom).
+ nom_du_texte(_, F, F).
+ 
+ sans_point_final(N0, N) :- ( sub_atom(N0, B, 1, 0, '.'), B > 1 -> sub_atom(N0, 0, B, _, N) ; N = N0 ).
+@@ -425,6 +439,375 @@ coref_atteint(Fs, Vus, Tous) :-
+     sort(Nouveaux0, Nouveaux),
+     (   Nouveaux == [] -> Tous = Vus ; append(Vus, Nouveaux, Vus1), coref_atteint(Fs, Vus1, Tous) ).
+ 
++% --- R-P3 : les noms relationnels (docs/CAMPAGNE_B_RP.md, § 7) ------------------------------------------------------
++%
++% Une suite de mots contigus d'une phrase dont la clé (la graphie de surface, apostrophe droite) est un nom relationnel du
++% lexique (noms_joints_index:nom_relationnel/1 : « NOAH'S SONS », « SONS OF NOAH », « FEMME DE DION ») donne au référent du
++% mot qui est la tête de la relation (« sons », « femme » : nom commun ou nom propre) ce nom de plus. La jonction se fait
++% sur les mots, quelle que soit l'analyse en dépendances (le génitif « 's » ou « ' », les deux après un « s » ; « d' » lu
++% en flat:name). Elle n'ôte
++% rien : le possesseur reste un référent nommé (« Noah » reste Noé), les autres faits sont ceux d'avant. La désignation
++% reste une hypothèse du noyau (D1c § 10). Seulement avec l'option noms_relationnels(true) (le chemin du noyau).
++%
++% Le lexique est celui de la base, que la commande exige (oedipamaas:exiger_noms_joints/1) ; un lexique fourni par un test,
++% sans nom_relationnel/1, n'a pas de nom relationnel. Une suite qui est une clé mais sans position de jeton est une
++% erreur, comme pour R-J (graphie_de_surface/2). Une tête que la lecture ne range pas parmi les référents ne reçoit rien.
++% Un nom joint ne coupe pas un nom propre plus long du texte (§ 7.2, I-P6 : possesseur_complet/3).
++noms_relationnels_du_texte(Ts, Ents, Fs) :-
++    (   option_de_lecture(noms_relationnels(true)),
++        predicate_property(noms_joints_index:nom_relationnel(_), defined)
++    ->  findall(P-D-N, ( noms_joints_index:nom_relationnel(K), mots_extremes(K, P, D, N) ), Bords0),
++        sort(Bords0, Bords),
++        findall(F, nom_relationnel_du_texte(Ts, Ents, Bords, F), Fs0),
++        sort(Fs0, Fs)
++    ;   Fs = []
++    ).
++
++% le premier et le dernier mot d'une clé, et le nombre maximal de jetons de la suite (un mot peut en donner deux :
++% « Noah 's », « du » = de le)
++mots_extremes(K, Premier, Dernier, Max) :-
++    atomic_list_concat(Ws, ' ', K), Ws = [Premier|_], last(Ws, Dernier), length(Ws, L), Max is 2 * L.
++
++nom_relationnel_du_texte(Ts, Ents, Bords, nom(A, E, relationnel(Ns), passage_nom(Ns))) :-
++    append(_, [T1|Suite], Ts),
++    forme_de_jeton(T1, F1),
++    member(Premier-Dernier-Max, Bords), sub_atom(Premier, 0, _, _, F1),   % « NOAH » commence « NOAH'S »
++    suite_de_la_phrase(T1, Suite, Max, Ns),
++    last(Ns, Tn), forme_de_jeton(Tn, Fn), sub_atom(Dernier, _, _, 0, Fn),  % « ORION » finit « D'ORION »
++    b_getval(interpretation_texte, Texte),
++    graphie_relationnelle(Texte, Ns, Nom), normaliser_nom(Nom, K),
++    once(noms_joints_index:nom_relationnel(K)),
++    once(tete_de_forme(K, Tete, Sens)),
++    possesseur_complet(Ts, Ns, Sens),
++    jeton_de_tete(Ns, Tete, Sens, H),
++    once(entite_du_jeton(Ts, Ents, H, E)),
++    \+ deja_nomme(Texte, Ents, E, K),
++    atom_concat(n_, E, A).
++
++% les suites Ns de la même phrase qui commencent à T1, de Max jetons au plus
++suite_de_la_phrase(T1, Suite, Max, [T1|Ms]) :-
++    T1 = t(S, _, _, _, _, _, _, _, _, _), Reste is Max - 1,
++    prefixe_de_phrase(S, Suite, Reste, Ms).
++prefixe_de_phrase(_, _, _, []).
++prefixe_de_phrase(S, [T|Ts], N, [T|Ms]) :-
++    N > 0, T = t(S, _, _, _, _, _, _, _, _, _), N1 is N - 1, prefixe_de_phrase(S, Ts, N1, Ms).
++
++forme_de_jeton(t(_, _, Fo, _, _, _, _, _, _, _), F) :-
++    normaliser_nom(Fo, F0), apostrophe_droite(F0, F), F \== ''.
++
++apostrophe_droite(A0, A) :- atomic_list_concat(Ps, '’', A0), atomic_list_concat(Ps, '\'', A).
++
++% la graphie du texte de la suite, avec l'apostrophe droite des clés du lexique et des listes (la clé v1 n'est pas changée)
++graphie_relationnelle(_, Ns, Nom) :-
++    graphie_de_surface(Ns, Nom0), apostrophe_droite(Nom0, Nom1),
++    graphie_du_genitif(Nom1, Nom).
++
++% le génitif d'un nom en « s » s'écrit « ' » ou « 's » (« Proetus' », « Proetus's ») : la graphie retenue est celle qui
++% est une clé du lexique ; si aucune ne l'est, celle du texte
++graphie_du_genitif(Nom, Nom) :- est_nom_relationnel(Nom), !.
++graphie_du_genitif(Nom0, Nom) :-
++    atomic_list_concat(Ws0, ' ', Nom0), append(A, [W0|B], Ws0), autre_genitif(W0, W),
++    append(A, [W|B], Ws), atomic_list_concat(Ws, ' ', Nom), est_nom_relationnel(Nom), !.
++graphie_du_genitif(Nom, Nom).
++
++est_nom_relationnel(Nom) :- normaliser_nom(Nom, K), once(noms_joints_index:nom_relationnel(K)).
++
++autre_genitif(W0, W) :-
++    downcase_atom(W0, M),
++    (   atom_concat(_, 's\'s', M) -> sub_atom(W0, 0, _, 1, W)
++    ;   atom_concat(_, 's\'', M) -> atom_concat(W0, s, W)
++    ).
++
++% le jeton de la tête de la relation : le dernier qui a cette forme pour un génitif, le premier sinon
++jeton_de_tete(Ns, Tete, Sens, H) :-
++    findall(T, ( member(T, Ns), forme_de_jeton(T, Tete) ), Hs),
++    (   Sens == genitif -> last(Hs, H) ; Hs = [H|_] ).
++
++% § 7.2 (I-P6) : un nom propre du texte se lit en entier. La suite Ns n'est jointe que si le possesseur, tel qu'il est
++% écrit dans la forme (les jetons Xs), est un nom complet. La fin du nom se juge par les mots (§§ 7.3 et 7.4), section
++% « Où finit le nom » ci-dessous. La ponctuation est un jeton : un nom qu'elle sépare n'est pas contigu ; la phrase de l'analyseur
++% borne le nom.
++possesseur_complet(Ts, Ns, Sens) :-
++    jetons_du_possesseur(Sens, Ns, Xs),
++    \+ nom_poursuivi_apres(Ts, Ns, Sens, Xs),
++    \+ nom_poursuivi_avant(Ts, Sens, Xs).
++
++% Les jetons du possesseur, lus aux positions dans la graphie de la suite, quel que soit le découpage de l'analyseur
++% (« Noah » « 's », ou « Noah's » d'un seul jeton avec le modèle français ; « d' » seul ou collé à « Orion ») :
++% « R OF X », ce qui suit le dernier lien ; « X'S R », ce qui précède la marque du génitif, depuis la dernière virgule
++% (« SWIFT, GULLIVER'S TRAVELS » : Gulliver). Une suite sans la marque de sa construction est une erreur.
++jetons_du_possesseur(Sens, Ns, Xs) :-
++    graphie_de_surface(Ns, Nom0), apostrophe_droite(Nom0, Nom1), downcase_atom(Nom1, Nom2),
++    atom_chars(Nom2, Cs0), maplist(espace_unifie, Cs0, Cs), atom_chars(G, Cs),
++    (   bornes_du_possesseur(Sens, G, A0, B0) -> true
++    ;   throw(error(existence_error(marque_de_la_forme, Sens-G), context(interpretation:jetons_du_possesseur/3, _)))
++    ),
++    Ns = [t(_, _, _, _, _, _, _, _, D0, _)|_], A is D0 + A0, B is D0 + B0,
++    include(chevauche(A, B), Ns, Xs),
++    (   Xs \== [] -> true
++    ;   throw(error(existence_error(jetons_du_possesseur, Sens-G), context(interpretation:jetons_du_possesseur/3, _)))
++    ).
++espace_unifie(C, E) :- ( char_type(C, space) -> E = ' ' ; E = C ).
++chevauche(A, B, t(_, _, _, _, _, _, _, _, D, F)) :- F > A, D < B.
++bornes_du_possesseur(genitif, G, A, B) :-
++    findall(P, ( member(M, ['\'s ', '\' ']), sub_atom(G, P, _, _, M) ), Ps), max_list(Ps, B),
++    findall(V, ( sub_atom(G, P0, 1, _, ','), P0 < B, V is P0 + 1 ), Vs), max_list([0|Vs], A).
++bornes_du_possesseur(lien, G, A, B) :-
++    findall(E, ( member(L, [' of ', ' de ', ' du ', ' des ', ' d\'']), sub_atom(G, P, N, _, L), E is P + N ), Es),
++    max_list(Es, A), atom_length(G, B).
++
++% --- Où finit le nom (§§ 7.3 et 7.4) --------------------------------------------------------------------------------
++%
++% Deux critères, selon le côté du mot voisin.
++%   - Du côté de X (§ 7.4 : mot_du_cote_de_x/2) : après la suite « R OF X » (elle finit par X), ou avant X pour « X'S R ».
++%     Un mot à majuscule initiale, de classe ouverte, hors titre, prolonge le nom ; hors tête de phrase, même s'il est un
++%     nom commun de WordNet (« Orion Smith », « Maroc City ») ; en tête de phrase, la majuscule ne dit rien et le critère
++%     du § 6 reste (« King Dion's wife », « Young Noah's sons »).
++%   - De l'autre côté (§ 7.3 : mot_de_nom_propre/1, le critère du § 6) : après la suite « X'S R » (elle finit par R), le
++%     mot suivant ne compte que s'il est aussi relié à X par flat ou compound (le « nom propre contigu » ne compte que du
++%     côté de X : « Noah's sons Shem » est une apposition).
++% Après « R OF X », le nom continue aussi par une particule de nom joint suivie d'un mot du côté de X, avec au plus un
++% article entre eux, comme dans R-J (« de Champaigne »).
++nom_poursuivi_apres(Ts, Ns, Sens, Xs) :-
++    last(Ns, t(S, I, _, _, _, _, _, _, _, _)), J is I + 1, jeton(Ts, S, J, N),
++    (   Sens == lien
++    ->  ( mot_du_cote_de_x(Ts, N) -> true ; particule_puis_nom(Ts, N) )
++    ;   mot_de_nom_propre(N), lie_au_nom(N, Xs)
++    ).
++nom_poursuivi_avant(Ts, genitif, Xs) :-
++    Xs = [t(S, I, _, _, _, _, _, _, _, _)|_], J is I - 1, jeton(Ts, S, J, P),
++    mot_du_cote_de_x(Ts, P).
++
++% § 7.4 : le mot T, voisin de X, est employé comme nom propre. La marque du génitif n'est pas une partie du mot.
++mot_du_cote_de_x(Ts, T) :-
++    mot_sans_genitif(T, F),
++    mot_a_majuscule(F),
++    \+ est_titre(T),
++    (   en_tete_de_phrase(Ts, T) -> mot_propre(F) ; true ).
++
++% aucun mot (jeton qui porte une lettre ou un chiffre : un guillemet n'en est pas un) avant T dans sa phrase
++en_tete_de_phrase(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
++    \+ ( member(t(S, K, Fo, _, _, _, _, _, _, _), Ts), K < I, porte_un_mot(Fo) ).
++porte_un_mot(Fo) :- atom_codes(Fo, Cs), member(C, Cs), code_type(C, alnum), !.
++
++% un mot à majuscule initiale de classe ouverte : ni titre, ni mot d'une classe fermée. Le mot écrit sans majuscule n'est
++% pas reconnu (limite déclarée du § 7.3 : « noah webster »).
++mot_a_majuscule(F) :-
++    noms_relationnels:alphabetique(F), capitale(F),
++    \+ noms_relationnels:titre(F), \+ mot_clos(F).
++% un mot de nom propre au sens du § 6, comme le possesseur d'une forme (noms_relationnels:relationnel/4) : le précédent,
++% qui n'est pas un nom commun de WordNet (un nom d'individu d'Iconclass, « John », n'est pas un nom commun). Demande
++% WordNet et la morphologie indexée (leur absence lève une erreur).
++mot_de_nom_propre(T) :-
++    mot_sans_genitif(T, F),
++    mot_propre(F),
++    \+ est_titre(T).
++mot_propre(F) :-
++    mot_a_majuscule(F),
++    \+ noms_relationnels:nom_commun(F, noms_joints:cle_d_individu_du_code).
++% un mot d'une classe fermée, ou une élision seule (« d' ») ; un mot à apostrophe intérieure (« O'Brien ») est lu entier :
++% noms_relationnels:mot_ferme/1 n'en lirait que le début
++mot_clos(F) :-
++    (   sub_atom(F, B, 1, A, '\''), B > 0, A > 0
++    ->  downcase_atom(F, W), ( sujets:ferme(en, W) ; sujets:ferme(fr, W) )
++    ;   noms_relationnels:mot_ferme(F)
++    ), !.
++% la forme du jeton, apostrophe droite, sans la marque du génitif (« Smith's », que le modèle français ne sépare pas)
++mot_sans_genitif(t(_, _, Fo, _, _, _, _, _, _, _), F) :-
++    apostrophe_droite(Fo, F0),
++    (   member(M, ['\'s', '\'S']), atom_concat(F1, M, F0), F1 \== '' -> F = F1 ; F = F0 ).
++
++% C est une particule de nom joint suivie d'un mot à majuscule du côté de X (jamais en tête de phrase : § 7.4) ; « d' »
++% peut être collé au nom (« d'Orléans »)
++particule_puis_nom(Ts, C) :-
++    C = t(S, I, Fo, _, _, _, _, _, _, _), apostrophe_droite(Fo, F0),
++    (   downcase_atom(F0, F), particule_de_nom_joint(F)
++    ->  J is I + 1, jeton(Ts, S, J, A),
++        (   article(A) -> K is J + 1, jeton(Ts, S, K, N) ; N = A ),
++        mot_du_cote_de_x(Ts, N)
++    ;   sub_atom(F0, 0, 2, _, P), downcase_atom(P, 'd\''), sub_atom(F0, 2, _, 0, Nom), Nom \== '',
++        mot_a_majuscule(Nom)
++    ).
++
++% W fait partie du même nom qu'un jeton de X : l'un dépend de l'autre par flat ou compound, ou les deux sont des parties
++% flat d'un même nom (« Lucius Cassius Dion » : Cassius et Dion dépendent de Lucius)
++lie_au_nom(W, Xs) :- member(X, Xs), meme_nom(W, X), !.
++meme_nom(t(S, I1, _, _, _, _, H1, R1, _, _), t(S, I2, _, _, _, _, H2, R2, _, _)) :-
++    rel_de_base(R1, B1), rel_de_base(R2, B2),
++    (   H1 == I2, lien_de_grappe(B1) -> true
++    ;   H2 == I1, lien_de_grappe(B2) -> true
++    ;   H1 == H2, B1 == flat, B2 == flat
++    ).
++
++% le référent porte déjà ce nom (R-J, ou une grappe de la grammaire)
++deja_nomme(Texte, Ents, E, K) :-
++    member(ent(E, _, Ns, _, _), Ents), Ns \== [],
++    nom_du_texte(Texte, nom(_, _, texte_de(Ns), _), nom(_, _, Nom, _)),
++    normaliser_nom(Nom, K0), apostrophe_droite(K0, K), !.
++
++% --- La désignation relationnelle : les traits de la tête et du relatum (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) ------
++%
++% Des faits EN PLUS, seulement avec l'option designation_relationnelle(true) (le chemin du noyau), sur les entités que le lecteur
++% met en relation par un complément de nom (relation/5). E1 est la tête (celle qui porte le complément), E2 le complément :
++%     nombre_grammatical(E1, singulier|pluriel)   le trait Number de la tête (P-5) ; absent : aucun fait (nombre inconnu)
++%     determination(E1, defini|genitif)           un déterminant défini, ou un génitif possesseur (« Noah's sons »)
++%     quantification(E1, numeral|partitif)        un numéral (nummod) sur la tête, ou la tête complément (of, de, d') d'un
++%                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
++%     modifieur_non_subsectif(E1)                 adoptif, ancien, faux, « ex- »… (D-R6 ; ressources_designation)
++%     coordonne(E2)                               le relatum est coordonné (« of Noah and Lot », « of Noah or Lot » ; P-7)
++%     tete_personne(E)                            E, la tête ou l'un de ses coréférents, est un nom de personne (P-6 : « the
++%                                                 wife of Noah's son » ; « study » n'en est pas) : en anglais, le premier sens
++%                                                 nominal du lemme descend de person.n.01 par les seules hyperonymies
++%                                                 (§ 11 ; en français, au moins un des synsets nominaux de premier rang, § 12)
++%     nom_incomplet(A)                            le nom du relatum (A, son assertion de nom) ne se lit pas en entier :
++%                                                 il continue (« Dion of Syracuse », « Filippe de Champaigne », « Orion
++%                                                 Smith », « Rose Noah » ; §§ 7.2 à 7.4 de R-P, D-R7), un titre de
++%                                                 personne excepté avant lui
++% et, pour un nom propre écrit avec un titre de personne au sens de WordNet (D-R7 : « King Dion », « Prophet Noah ») :
++%     nom_sans_titre(A, Nom)                      le nom sans le titre, que la seule branche relationnelle lit (A, l'assertion
++%                                                 de nom) ; l'assertion nom/4 n'est pas changée.
++traits_de_la_designation(Ts, Ents, Fs, Ts1) :-
++    (   option_de_lecture(designation_relationnelle(true))
++    ->  findall(F, trait_de_designation(Ts, Ents, Fs, F), F0), sort(F0, Ts1)
++    ;   Ts1 = []
++    ).
++
++trait_de_designation(Ts, Ents, Fs, F) :-
++    member(relation(_, E1, _, _, _), Fs),
++    memberchk(ent(E1, _, _, T, _), Ents),
++    trait_de_la_tete(Ts, T, E1, F).
++trait_de_designation(Ts, Ents, Fs, coordonne(E2)) :-
++    member(relation(_, _, _, E2, _), Fs),
++    memberchk(ent(E2, _, _, T, _), Ents),
++    once(coordonnee(Ts, T)).
++trait_de_designation(Ts, Ents, Fs, nom_incomplet(A)) :-
++    member(relation(_, _, _, E2, _), Fs),
++    memberchk(ent(E2, _, Ns, _, _), Ents), Ns \== [],
++    once(nom_prolonge(Ts, Ns)),
++    atom_concat(n_, E2, A).
++trait_de_designation(_, Ents, Fs, tete_personne(E)) :-
++    member(relation(_, E1, _, _, _), Fs),
++    coref_atteint(Fs, [E1], Es), member(E, Es),             % la tête gouvernante se lit aussi sur ses coréférents (§ 10)
++    memberchk(ent(E, _, _, T, _), Ents),
++    once(nom_de_personne(T)).
++% au plus un nom_sans_titre par assertion de nom (§ 14 ; docs/ASSERTIONS.md) : une entité, sa première lecture
++trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
++    findall(E-Ns, ( member(ent(E, _, Ns, _, _), Ents), Ns = [_, _|_] ), Noms0), sort(1, @<, Noms0, Noms),
++    member(E-Ns, Noms),
++    once(( sans_titre_de_personne(Ns, Reste), Reste \== Ns,
++           b_getval(interpretation_texte, Texte),
++           nom_du_texte(Texte, nom(_, _, texte_de(Reste), passage_nom(Reste)), nom(_, _, Nom, _)) )),
++    atom_concat(n_, E, A).
++
++trait_de_la_tete(_, T, E, nombre_grammatical(E, N)) :-
++    (   trait(T, 'Number', 'Plur') -> N = pluriel ; trait(T, 'Number', 'Sing') -> N = singulier ).
++trait_de_la_tete(Ts, T, E, determination(E, defini)) :-
++    T = t(S, I, _, _, _, _, _, _, _, _),
++    once(( enfant(Ts, S, I, det, D), trait(D, 'Definite', 'Def') )).
++trait_de_la_tete(Ts, T, E, determination(E, genitif)) :-
++    T = t(S, I, _, _, _, _, _, _, _, _),
++    once(( enfant(Ts, S, I, D), D = t(_, ID, _, _, C, _, _, 'nmod:poss', _, _), memberchk(C, ['NOUN', 'PROPN']),
++           enfant(Ts, S, ID, case, _) )).
++trait_de_la_tete(Ts, T, E, quantification(E, numeral)) :-
++    T = t(S, I, _, _, _, _, _, _, _, _),
++    once(enfant(Ts, S, I, nummod, _)).
++trait_de_la_tete(Ts, T, E, quantification(E, partitif)) :-
++    T = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, nmod),
++    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), ressources_designation:marque_partitive(_, LC) )),
++    once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
++trait_de_la_tete(Ts, T, E, modifieur_non_subsectif(E)) :-
++    once(modifie_non_subsectif(Ts, T)).
++
++modifie_non_subsectif(Ts, t(S, I, Fo, L, _, _, _, _, _, _)) :-
++    b_getval(interpretation_langue, Langue),
++    (   member(N, [Fo, L]), ressources_designation:mot_non_subsectif(nom, Langue, N)       % « ex-wife » (§ 14)
++    ;   enfant(Ts, S, I, C), C = t(_, IC, FoC, LC, _, _, _, RC, _, _), rel_de_base(RC, RB),
++        memberchk(RB, [amod, compound, advmod]),
++        ( W = FoC ; W = LC ; forme_a_trait_d_union(Ts, S, IC, W) ),
++        ressources_designation:mot_non_subsectif(propriete, Langue, W)
++    ).
++% « so-called », « soi-disant », « would-be » : des mots à trait d'union, que l'analyseur découpe parfois
++forme_a_trait_d_union(Ts, S, I, W) :-
++    I0 is I - 2, I1 is I - 1,
++    jeton(Ts, S, I0, t(_, _, A, _, _, _, _, _, _, _)), jeton(Ts, S, I1, t(_, _, '-', _, _, _, _, _, _, _)),
++    jeton(Ts, S, I, t(_, _, B, _, _, _, _, _, _, _)),
++    atomic_list_concat([A, B], '-', W0), downcase_atom(W0, W).
++
++coordonnee(Ts, T) :-
++    T = t(S, I, _, _, _, _, _, R, _, _),
++    (   rel_de_base(R, conj)
++    ;   enfant(Ts, S, I, conj, _)
++    ;   enfant(Ts, S, I, RB, t(_, IA, _, _, _, _, _, _, _, _)), memberchk(RB, [appos, flat]),
++        enfant(Ts, S, IA, conj, _)
++    ).
++
++% le nom Ns du relatum se poursuit : après lui (mot à majuscule, ou particule de nom joint suivie d'un tel mot : le critère de
++% la suite « R OF X »), ou avant lui (mot à majuscule qui n'est pas un titre de personne au sens de WordNet, D-R7)
++nom_prolonge(Ts, Ns) :- nom_poursuivi_apres(Ts, Ns, lien, Ns).
++nom_prolonge(Ts, [t(S, I, _, _, _, _, _, _, _, _)|_]) :-
++    J is I - 1, jeton(Ts, S, J, P),
++    mot_du_cote_de_x(Ts, P), \+ titre_de_personne(P).
++
++% le nom sans les titres de personne qui le commencent (D-R7) : au moins un mot reste
++sans_titre_de_personne([T|Ts], Reste) :-
++    Ts \== [], titre_de_personne(T), !,
++    sans_titre_de_personne(Ts, Reste).
++sans_titre_de_personne(Ts, Ts).
++
++% un titre de personne au sens de WordNet (P-4) : un sens nominal commun (lemme en minuscules) descend, par les seules
++% hyperonymies, d'une racine de ressources_designation:racine_titre/1 ; ou la classe saint de R-P
++titre_de_personne(t(_, _, Fo, _, _, _, _, _, _, _)) :-
++    downcase_atom(Fo, W),
++    (   noms_relationnels:titre(W) -> true
++    ;   b_getval(interpretation_langue, Langue),
++        synset_du_mot(Langue, W, S), sous_un_titre(S)
++    ), !.
++synset_du_mot(en, W, S) :-
++    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
++    wordnet:s(S, _, W, n, _, _).
++% les seuls synsets NOMINAUX (§ 12) : WOLF associe aussi au mot des synsets verbaux et adjectivaux, et la hiérarchie des
++% verbes de WordNet 3.0 a un cycle que la montée des hyperonymes ne finit pas (« porte », « maison »)
++synset_du_mot(fr, W, S) :-
++    ( predicate_property(ressources:wolf(_, _), defined) -> true ; throw(error(existence_error(ressource, wolf), _)) ),
++    ressources:wolf(S, W), S // 100000000 =:= 1.
++sous_un_titre(S) :- sous_une_racine(ressources_designation:racine_titre, S).
++
++% un nom de personne : le PREMIER sens nominal du lemme descend de person.n.01 (§ 11). En anglais, le sens de rang 1 dans
++% WordNet 3.0. En français (§ 12), le rang d'un synset nominal de WOLF est son rang WordNet pour son mot de tête anglais, le
++% premier rang du mot français est le plus petit de ces rangs, et, en cas d'ex aequo, AU MOINS UN synset de ce rang suffit
++% (« enfant », « roi », « modèle »). Un mot sans aucun sens nominal connu n'en est pas un.
++nom_de_personne(t(_, _, _, L, _, _, _, _, _, _)) :-
++    downcase_atom(L, W), b_getval(interpretation_langue, Langue),
++    personne_par_le_sens(Langue, W).
++personne_par_le_sens(en, W) :-
++    premier_sens_anglais(W, S),
++    sous_une_racine(ressources_designation:racine_personne, S).
++personne_par_le_sens(fr, W) :-
++    findall(R-S, ( synset_du_mot(fr, W, S), rang_du_synset(S, R) ), RSs),
++    pairs_keys(RSs, Rs), min_list(Rs, Premier),
++    member(Premier-S1, RSs),
++    sous_une_racine(ressources_designation:racine_personne, S1), !.
++% le rang du synset : celui de son mot de tête (le premier mot, W_num 1, de wn_s.pl) ; un synset de WOLF que WordNet ne
++% connaît pas est une erreur de la ressource, pas un synset à ignorer
++rang_du_synset(S, Rang) :-
++    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
++    (   wordnet:s(S, 1, _, n, R, _) -> Rang = R
++    ;   throw(error(existence_error(mot_de_tete_wordnet, S), context(interpretation:rang_du_synset/2, _)))
++    ).
++% le rang de WordNet compte les sens d'un lemme sans la casse (« God » est le premier sens de « god ») : la forme en
++% minuscules d'abord, sinon la forme à majuscule qui porte le rang 1
++premier_sens_anglais(W, S) :-
++    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
++    (   wordnet:s(S, _, W, n, 1, _) -> true
++    ;   wordnet:s(S, _, M, n, 1, _), M \== W, downcase_atom(M, W) -> true
++    ).
++
++% S est une racine, ou descend d'une racine par les seules hyperonymies (sans les instances, P-4)
++sous_une_racine(Racine, S) :- call(Racine, S), !.
++sous_une_racine(Racine, S) :-
++    ( predicate_property(wordnet:hyp(_, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
++    wordnet:hyp(S, P), sous_une_racine(Racine, P), !.
++
+ % --- Faits ----------------------------------------------------------------------------------------------------------
+ 
+ fait(_, Ents, entite(E, Tete, passage_nom(Ms))) :- member(ent(E, Tete, _, _, Ms), Ents).
+diff --git a/oedipamaas/socle/noms_joints.pl b/oedipamaas/socle/noms_joints.pl
+index dc91c851..de5ece14 100644
+--- a/oedipamaas/socle/noms_joints.pl
++++ b/oedipamaas/socle/noms_joints.pl
+@@ -16,11 +16,25 @@
+ 
+     Demande : iconclass et wordnet chargés, la morphologie indexée (outils/noms_joints/construire_noms_joints.pl).
+ 
+-    Écrit BASE/noms_joints_index.pl : le module noms_joints_index, nom_joint(Cle), trié, sans doublon. Un lexique vide
+-    (un Iconclass sans nom à particule) est une donnée valide ; seul un lexique absent est une erreur (au lecteur).  */
++    Une source de plus, à part (R-P3, docs/CAMPAGNE_B_RP.md, § 7) : les FORMES RELATIONNELLES des individus à nom
++    relationnel (noms_relationnels:formes_du_nom/4 : Kn, mots clés de la forme « X'S R » / « R OF X » / « R DE X »,
++    alternant anglais, partagés par les notations de même nom), que le lecteur joint aussi par le génitif et sous une tête
++    nom commun, en gardant le possesseur comme référent (interpretation.pl). Elles sont écrites comme nom_relationnel(Cle), et n'entrent pas dans nom_joint/1 :
++    la règle R-J et les libellés sont lus comme avant. Sans les libellés analysés (que le lexique précède), le type d'une
++    notation est celui que donnent son code, son gabarit et la marque de récit de son libellé ; le test rp_base de
++    tests/plunit/test_rp_impl.pl contrôle que ces formes sont celles que les définitions mettent dans les listes.
++
++    Demande en plus, pour les formes relationnelles : ressources chargées (WOLF, la traduction de la relation).
++
++    Écrit BASE/noms_joints_index.pl : le module noms_joints_index, nom_joint(Cle) et nom_relationnel(Cle), triés, sans
++    doublon. Un lexique vide (un Iconclass sans nom à particule) est une donnée valide ; seul un lexique absent est une
++    erreur (au lecteur).  */
+ :- module(noms_joints, [ cles_des_noms_joints/1,      % -Cles (triées, sans doublon)
++                         cles_des_noms_relationnels/1,   % -Cles (triées, sans doublon)
++                         cle_d_individu_du_code/1,   % +U (capitales) : le nom d'une notation d'individu (aussi pour le lecteur, § 7.3)
+                          cle_a_particule/1,           % +Cle
+-                         ecrire_noms_joints/2         % +Fichier, +Cles
++                         ecrire_noms_joints/2,        % +Fichier, +Cles (sans forme relationnelle)
++                         ecrire_noms_joints/3         % +Fichier, +Cles, +ClesRelationnelles
+                        ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+@@ -28,6 +42,7 @@
+ :- use_module(noms_propres, [normaliser_nom/2, tete_mot_cle/2, particule_de_nom_joint/1, role_titre_de_saint/1]).
+ :- use_module(notation).
+ :- use_module(libelles_iconclass, []).
++:- use_module(noms_relationnels, [nom_de_la_notation/2, formes_du_nom/4]).
+ 
+ cles_des_noms_joints(Cles) :-
+     findall(N, notation_d_individu(N), Ns),
+@@ -56,6 +71,31 @@ cle_de_mot_cle(N, K) :-
+     sub_atom(Mot, _, _, _, ' ('), role_titre_de_saint(Mot), tete_mot_cle(Mot, Nom),
+     normaliser_nom(Nom, K), cle_a_particule(K).
+ 
++% --- R-P3 : les formes relationnelles des individus à nom relationnel -----------------------------------------------
++
++% Un nom est retenu dès qu'un individu ou un récit le porte ; ses formes viennent de toutes les notations qui le portent
++% (formes partagées, § 7.1), comme dans les listes (definitions.pl).
++cles_des_noms_relationnels(Cles) :-
++    findall(Kn, ( iconclass:n(N), nom_de_la_notation(N, [Kn]), notation_relationnelle(N, Kn) ), Kns0),
++    sort(Kns0, Kns),
++    findall(K, ( member(Kn, Kns), formes_du_nom(Kn, cle_d_individu_du_code, En, Fr), ( member(K, En) ; member(K, Fr) ) ),
++            Ks),
++    sort(Ks, Cles).
++
++% un individu ou un récit à nom relationnel (le nom d'abord : le typage du gabarit coûte davantage)
++notation_relationnelle(N, Kn) :-
++    noms_relationnels:relationnel(Kn, noms_joints:cle_d_individu_du_code, _, _),
++    once(( libelles_iconclass:gabarit_de_personnes(N) ; heros_de_legende(N) ; recit_marque(N) )).
++recit_marque(N) :-
++    iconclass:libelle(N, en, T), libelles_iconclass:pretraiter(T, _, Ms), memberchk(recit, Ms).
++
++% U est le nom d'une notation d'individu (« 11H(JOHN) ») : « john » n'est pas alors un nom commun de relation
++:- table cle_d_individu_du_code/1.
++cle_d_individu_du_code(U) :-
++    atomic_list_concat(['(', U, ')'], P),
++    iconclass:n(N), sub_atom(N, _, _, _, P),
++    once(( libelles_iconclass:gabarit_de_personnes(N) ; heros_de_legende(N) )), !.
++
+ cle_a_particule(K) :-
+     atomic_list_concat([_|Suite], ' ', K),
+     append(_, [Mot|Apres], Suite),
+@@ -70,10 +110,15 @@ mot_particule(Mot) :- particule_de_nom_joint(P), upcase_atom(P, Mot), !.
+ elision_collee(Mot) :-
+     member(Elision, ['D\'', 'D’']), atom_concat(Elision, Reste, Mot), Reste \== '', !.
+ 
+-ecrire_noms_joints(Fichier, Cles) :-
+-    must_be(atom, Fichier), must_be(list(atom), Cles),
++ecrire_noms_joints(Fichier, Cles) :- ecrire_noms_joints(Fichier, Cles, []).
++
++ecrire_noms_joints(Fichier, Cles, Relationnelles) :-
++    must_be(atom, Fichier), must_be(list(atom), Cles), must_be(list(atom), Relationnelles),
+     setup_call_cleanup(open(Fichier, write, S, [encoding(utf8)]),
+-        ( format(S, ":- module(noms_joints_index, [nom_joint/1]).~n:- encoding(utf8).~n", []),
+-          ( Cles == [] -> format(S, ":- dynamic nom_joint/1.~n", []) ; true ),     % vide : défini, et non absent
+-          forall(member(K, Cles), format(S, "nom_joint(~q).~n", [K])) ),
++        ( format(S, ":- module(noms_joints_index, [nom_joint/1, nom_relationnel/1]).~n:- encoding(utf8).~n", []),
++          ecrire_cles(S, nom_joint, Cles),
++          ecrire_cles(S, nom_relationnel, Relationnelles) ),
+         close(S)).
++ecrire_cles(S, P, Cles) :-
++    (   Cles == [] -> format(S, ":- dynamic ~w/1.~n", [P]) ; true ),     % vide : défini, et non absent
++    forall(member(K, Cles), format(S, "~w(~q).~n", [P, K])).
+diff --git a/oedipamaas/socle/noms_relationnels.pl b/oedipamaas/socle/noms_relationnels.pl
+new file mode 100644
+index 00000000..27574016
+--- /dev/null
++++ b/oedipamaas/socle/noms_relationnels.pl
+@@ -0,0 +1,307 @@
++/*  Les noms relationnels (R-P, docs/CAMPAGNE_B_RP.md), module partagé par les définitions (definitions.pl) et par le
++    constructeur du lexique des noms joints (noms_joints.pl), pour qu'ils appliquent la même règle. Il ne lit qu'Iconclass
++    (codes, libellés bruts, mots clés), WordNet et WOLF : jamais les libellés analysés (libelles_lus), que le lexique précède
++    dans la chaîne de la base.
++
++    Un nom est RELATIONNEL (§ 1) s'il a la forme « X'S R » (génitif, 'S ou S') ou « R OF X », « R DE X », « R D'X » : X une
++    suite de mots de nom propre (au moins un), R une suite non vide dont la tête est un nom commun (lemme nom de WordNet en
++    minuscules qui n'est pas lui-même la clé d'un individu). Ce dernier critère est donné par l'appelant (:Individu), les
++    définitions et le lexique n'ayant pas la même source pour le type des notations.
++
++    Les FORMES RELATIONNELLES d'un individu (§ 7, R-P3), formes_propres/5 : le nom de la notation (Kn), les mots clés en et
++    fr de la notation qui ont la forme d'un nom relationnel (avec en plus « R DU X », « R DES X »), de même relation (tête R
++    ou sa traduction) et de même possesseur ; en anglais seulement, l'alternant « X'S R » <=> « R OF X ». Aucune liste de
++    noms, de relations ou de notations ; aucune traduction ajoutée ; aucune clé faite de X seul.
++    Ces formes sont PARTAGÉES par toutes les notations qui portent le même nom entre parenthèses, racine et descendantes
++    (§ 7.1), formes_du_nom/4 : le même individu.
++
++    Demande : iconclass et wordnet chargés, la morphologie indexée ; ressources (WOLF) dès qu'une traduction est consultée :
++    son absence lève une erreur, il n'y a pas de repli.  */
++:- module(noms_relationnels, [ relationnel/4,            % +Kn, :Individu, -X, -Tete
++                               nom_commun/2,             % +Mot, :Individu
++                               nom_de_la_notation/2,     % +N, -[K] ou []
++                               formes_propres/5,         % +N, +Kn, :Individu, -En, -Fr
++                               formes_du_nom/4,          % +Kn, :Individu, -En, -Fr
++                               tete_de_forme/3,          % +Cle, -Tete, -Sens (genitif | lien)
++                               lemmes_de_r/2,            % +Tete, -Rs
++                               contient_r/2,             % +Rs, +Cle
++                             relation_de_forme/4,      % +Cle, :Individu, -X, -Tete
++                               mot_de_synset_de_r/3,     % +Langue, +Rs, -Mot
++                               meme_forme/2,             % +Mot, +Mot
++                               premier_mot/2,            % +Cle, -Mot
++                               mots_de_kn/2,             % +Kn, -Mots
++                               sans_elision/2,           % +Mot, -Mot
++                               genitif/2,                % +Mot, -MotSansMarque
++                               lemmes_nom/2,             % +Mot, -Lemmes
++                               titre/1, mot_ferme/1, alphabetique/1
++                             ]).
++:- encoding(utf8).
++:- use_module(library(lists)).
++:- use_module(library(apply)).
++:- use_module(library(pairs)).
++:- use_module(library(yall)).
++:- use_module(noms_propres, [normaliser_nom/2]).
++:- use_module(sujets, []).
++
++:- meta_predicate relationnel(+, 1, -, -), relation_de_forme(+, 1, -, -), nom_commun(+, 1), formes_propres(+, +, 1, -, -),
++                  formes_du_nom(+, 1, -, -).
++
++% --- Mots -----------------------------------------------------------------------------------------------------------
++
++titre(F) :- downcase_atom(F, W), memberchk(W, ['st.', st, saint, sainte, ste, 'ste.', 's.']).
++
++mot_ferme(F) :- downcase_atom(F, W0), elision_retiree(W0, W), ( sujets:ferme(en, W) ; sujets:ferme(fr, W) ; atom_length(W, 1) ), !.
++% « d' », « l' », « qu' » : le mot élidé (de, le, que) ; « d » seul a une lettre
++elision_retiree(W0, W) :- ( ( sub_atom(W0, B, 1, 0, '\'') ; sub_atom(W0, B, 1, 0, '’') ), B > 0 -> sub_atom(W0, 0, B, _, W1), elide(W1, W) ; W = W0 ).
++elide(d, de) :- !. elide(l, le) :- !. elide(qu, que) :- !. elide(s, se) :- !. elide(n, ne) :- !. elide(j, je) :- !.
++elide(m, me) :- !. elide(t, te) :- !. elide(c, ce) :- !. elide(W, W).
++alphabetique(F) :- atom_codes(F, Cs), Cs = [C|_], code_type(C, alpha), \+ code_type(C, digit(_)).
++
++% R5 (§ 6.3 de FONDEMENTS) : les lemmes nominaux de la morphologie ; absente (non chargée ou non indexée) elle lève
++% l'exception du § 6.1 (sujets:morphologie_exigee/0), jamais un échec silencieux ; une autre erreur se propage
++lemmes_nom(Mot, Ls) :- sujets:morphologie_exigee, morphologie:lemmes(Mot, n, Ls).
++
++% les mots d'un nom de notation : séparés sur les espaces, la virgule, le point et les parenthèses
++mots_de_kn(Kn, Ws) :-
++    split_string(Kn, " ,.()", "", Ps0), exclude(==(""), Ps0, Ps), maplist([S, A]>>atom_string(A, S), Ps, Ws).
++sans_elision(A0, A) :- ( sub_atom(A0, B, 1, _, '\''), B =< 2 -> sub_atom(A0, _, _, 0, A1), B1 is B + 1, sub_atom(A0, B1, _, 0, A), A1 = A1 ; A = A0 ).
++
++% le nom d'une notation à nom : 11H(PETER) → PETER ; 61B2(PETRARCA, Francesco) → PETRARCA FRANCESCO
++% (le nom est entre la première parenthèse et sa fermante, où qu'elle soit : 11H(PETER OF ALCANTARA)8)
++nom_de_la_notation(N, [K]) :-
++    sub_atom(N, B, 1, _, '('), B1 is B + 1, sub_atom(N, E, 1, _, ')'), E > B1, !,
++    Lg is E - B1, sub_atom(N, B1, Lg, _, Nom),
++    Nom \== '...', \+ sub_atom(Nom, 0, 1, _, '+'), !,
++    normaliser_nom(Nom, K).
++nom_de_la_notation(_, []).
++
++% deux mots dont l'un est une forme de l'autre au sens de D-a
++meme_forme(A, B) :-
++    atom_codes(A, As), atom_codes(B, Bs), prefixe_commun(As, Bs, P),
++    length(As, LA), length(Bs, LB), Min is min(LA, LB),
++    P >= 4, P >= Min - 2.
++premier_mot(K, W) :- ( sub_atom(K, B, _, _, ' ') -> sub_atom(K, 0, B, _, W) ; W = K ), !.
++prefixe_commun([C|As], [C|Bs], P) :- !, prefixe_commun(As, Bs, P0), P is P0 + 1.
++prefixe_commun(_, _, 0).
++
++% --- La forme d'un nom relationnel ----------------------------------------------------------------------------------
++
++% relationnel(+Kn, :Individu, -X, -Tete) : X, les mots du possesseur ; Tete, la tête de R ; échoue si Kn n'est pas
++% relationnel. Kn est lu segment par segment (les virgules) : « AEDON, WIFE OF ZETHUS », « SWIFT, GULLIVER'S TRAVELS ».
++relationnel(Kn, Individu, X, Tete) :-
++    atomic_list_concat(Morceaux, ',', Kn),
++    maplist([M, Ws]>>( atomic_list_concat(Ws0, ' ', M), exclude(==(''), Ws0, Ws) ), Morceaux, Segments),
++    once(( append(_, [Seg|_], Segments), relation_dans(Seg, ['OF', 'DE'], Individu, X, Tete), nom_commun(Tete, Individu) )).
++
++% la relation d'une suite de mots : génitif (« FILIPPO'S SON ») ou complément par l'un des liens Liens (ou « D' » collé)
++relation_dans(Seg, _, Individu, X, Tete) :-
++    append(Avant, [G|R], Seg), R \== [], genitif(G, G0),
++    last(R, Tete),
++    append(Avant, [G0], X0), mots_propres(X0, Individu, X).
++relation_dans(Seg, Liens, Individu, X, Tete) :-
++    append(Avant, [Lien|Ap], Seg), last(Avant, Tete),
++    complement_de_kn(Liens, Lien, Ap, X0), mots_propres(X0, Individu, X).
++genitif(G, G0) :-
++    member(Suffixe-Garde, ['\'S'-0, '’S'-0, 'S\''-1, 'S’'-1]),
++    atom_concat(Base, Suffixe, G), Base \== '', !,
++    ( Garde =:= 1 -> atom_concat(Base, 'S', G0) ; G0 = Base ).
++complement_de_kn(Liens, Lien, Ap, Ap) :- memberchk(Lien, Liens), !.
++complement_de_kn(_, Mot, Ap, [Y|Ap]) :- member(D, ['D\'', 'D’']), atom_concat(D, Y, Mot), Y \== '', !.
++
++% les mots de nom propre d'un X : tous, sauf les titres ; au moins un
++mots_propres(X0, Individu, X) :-
++    exclude(titre, X0, X), X \== [],
++    forall(member(W, X), ( alphabetique(W), \+ mot_ferme(W), \+ nom_commun(W, Individu) )).
++
++% un nom commun : un lemme (le mot ou son lemme nominal) que WordNet connaît comme nom EN MINUSCULES et qui n'est pas la
++% clé d'un individu (JOHN, PETER : call(Individu, U))
++nom_commun(Mot, Individu) :-
++    downcase_atom(Mot, W),
++    (   L = W ; lemmes_nom(W, Ls), member(L, Ls) ),
++    wordnet:s(_, _, L, n, _, _),
++    upcase_atom(L, U), \+ call(Individu, U), !.
++
++% --- La traduction de R : même synset nominal de WordNet (anglais) ou de WOLF (français) ----------------------------
++
++% les lemmes nominaux de la tête de R (« DAUGHTERS » : daughter ; « CHILDREN » : child)
++lemmes_de_r(Tete, Rs) :-
++    downcase_atom(Tete, W),
++    findall(L, ( ( L = W ; lemmes_nom(W, Ls), member(L, Ls) ), wordnet:s(_, _, L, n, _, _) ), Rs0),
++    sort(Rs0, Rs).
++synset_de_r(Rs, S) :- member(R, Rs), wordnet:s(S, _, R, n, _, _).
++% un mot d'un synset de R, dans la langue donnée
++mot_de_synset_de_r(en, Rs, W) :- synset_de_r(Rs, S), wordnet:s(S, _, W, n, _, _).
++mot_de_synset_de_r(fr, Rs, W) :- synset_de_r(Rs, S), ressources:wolf(S, W).
++
++% la clé K contient R ou sa traduction (en mots, jamais en sous-chaîne ; pluriels compris) : R et ses synonymes anglais
++% d'abord, puis WOLF
++contient_r(Rs, K) :-
++    mots_de_kn(K, Ws0), maplist(sans_elision, Ws0, Ws),
++    (   member(R, Rs), upcase_atom(R, T), contient_le_terme(Ws, T) -> true
++    ;   member(L, [en, fr]), mot_de_synset_de_r(L, Rs, M), normaliser_nom(M, T), contient_le_terme(Ws, T) -> true
++    ).
++% T (clé d'un ou plusieurs mots) se lit dans la suite de mots Ws
++contient_le_terme(Ws, T) :-
++    atomic_list_concat(Ts, ' ', T), append(_, Suite, Ws), formes_des_mots(Ts, Suite), !.
++formes_des_mots([], _).
++formes_des_mots([T|Ts], [W|Ws]) :- forme_du_mot(W, T), formes_des_mots(Ts, Ws).
++% le mot W est le mot T ou son pluriel
++forme_du_mot(W, T) :-
++    (   W == T -> true
++    ;   atom_concat(T, 'S', W) -> true
++    ;   downcase_atom(W, Wm), lemmes_nom(Wm, Ls), member(L, Ls), upcase_atom(L, T) -> true
++    ).
++
++% --- R-P3 : les formes relationnelles d'un individu (§ 7) -----------------------------------------------------------
++
++% formes_propres(+N, +Kn, :Individu, -En, -Fr) : les formes que la notation N, de nom Kn, apporte à la liste anglaise et à
++% la liste française (triées, sans doublon) ; [] et [] quand Kn n'est pas relationnel. Kn est dans les deux ; une forme
++% d'une langue n'est jamais dans l'autre ; l'alternant du génitif n'est ajouté qu'en anglais.
++formes_propres(_, [], _, [], []) :- !.
++formes_propres(N, [Kn], Individu, En, Fr) :-
++    (   relationnel(Kn, Individu, X, Tete)
++    ->  atomic_list_concat(X, ' ', KX),
++        lemmes_de_r(Tete, Rs),
++        possesseurs_traduits(N, Rs, Individu, Trads),
++        formes_des_mots_cles(N, en, Rs, KX, Trads, Individu, McEn),
++        formes_des_mots_cles(N, fr, Rs, KX, Trads, Individu, McFr),
++        findall(A, ( member(F, [Kn|McEn]), alternant(F, Individu, A) ), Alts),
++        append([[Kn], McEn, Alts], En0), sort(En0, En),
++        sort([Kn|McFr], Fr)
++    ;   En = [], Fr = []
++    ).
++
++% formes_du_nom(+Kn, :Individu, -En, -Fr) : § 7.1, les formes sont partagées par les notations du même nom : la réunion
++% des formes_propres/5 de toutes les notations qui portent (Kn). Une forme attestée par un mot clé de l'une vaut pour
++% toutes. Le possesseur d'un mot clé est jugé avec les libellés de la notation qui le porte (« la même notation », § 7.1).
++formes_du_nom(Kn, Individu, En, Fr) :-
++    must_be(atom, Kn),
++    notations_du_nom(Kn, Ns),
++    findall(E-F, ( member(N, Ns), formes_propres(N, [Kn], Individu, E, F) ), EFs),
++    pairs_keys_values(EFs, Es, Fs),
++    append(Es, E0), sort(E0, En),
++    append(Fs, F0), sort(F0, Fr).
++
++% toutes les notations qui portent le nom Kn ; aucune est une erreur (Iconclass non chargé, ou un nom qu'elle n'a pas)
++notations_du_nom(Kn, Ns) :-
++    findall(N, ( iconclass:n(N), nom_de_la_notation(N, [K]), K == Kn ), Ns),
++    ( Ns == [] -> throw(error(existence_error(notations_du_nom, Kn), _)) ; true ).
++
++% les mots clés de la langue L qui ont la forme d'un nom relationnel, avec la même relation (tête R ou sa traduction,
++% contient_r/2 : un mot clé français n'est pas soumis au critère « nom commun » du WordNet anglais) et le même possesseur
++formes_des_mots_cles(N, L, Rs, KX, Trads, Individu, Ks) :-
++    findall(K, ( iconclass:mot_cle(N, L, Mc), forme_de_mot_cle(Mc, K),
++                 relation_de_forme(K, Individu, Xk, Tk),
++                 contient_r(Rs, Tk),
++                 atomic_list_concat(Xk, ' ', KXk), meme_possesseur(KXk, KX, Trads) ),
++            Ks0),
++    sort(Ks0, Ks).
++
++% la clé d'un mot clé : la convention d'inversion d'Iconclass (un article final entre parenthèses, « fils de Noé (les) »,
++% est l'article initial « les fils de Noé ») et l'article ne fait pas partie de la clé. Un mot clé qui garde une
++% parenthèse (« Nom (rôle) ») ou une virgule n'est pas lui-même de la forme relationnelle
++forme_de_mot_cle(Mc, K) :-
++    cle_typographique(Mc, K0),
++    sans_article_final(K0, K1),
++    sans_article_initial(K1, K),
++    K \== '', \+ sub_atom(K, _, _, _, '('), \+ sub_atom(K, _, _, _, ',').
++
++% la clé v1, avec l'apostrophe droite (les clés des listes et du lexique ; docs/CAMPAGNE_B_D1C.md, § 7)
++cle_typographique(Texte, K) :-
++    normaliser_nom(Texte, K0),
++    atomic_list_concat(Ps, '’', K0), atomic_list_concat(Ps, '\'', K).
++
++article_de_forme('THE'). article_de_forme('A'). article_de_forme('AN').
++article_de_forme('LE'). article_de_forme('LA'). article_de_forme('LES'). article_de_forme('L\'').
++article_de_forme('UN'). article_de_forme('UNE').
++
++sans_article_final(K0, K) :-
++    (   article_de_forme(A), atomic_list_concat([' (', A, ')'], Fin), atom_concat(K1, Fin, K0) -> K = K1 ; K = K0 ).
++sans_article_initial(K0, K) :-
++    (   article_de_forme(A), A \== 'L\'', atom_concat(A, ' ', P), atom_concat(P, K1, K0) -> K = K1
++    ;   atom_concat('L\'', K1, K0) -> K = K1
++    ;   K = K0
++    ).
++
++% la relation d'une forme entière (sans découpage en segments) : OF, DE, DU, DES, D'. La tête n'est pas jugée ici : les
++% appelants exigent R ou sa traduction (contient_r/2)
++relation_de_forme(K, Individu, X, Tete) :-
++    atomic_list_concat(Ws, ' ', K),
++    once(relation_dans(Ws, ['OF', 'DE', 'DU', 'DES'], Individu, X, Tete)).
++
++% le même possesseur : X, une forme de X au sens de D-a, ou sa traduction ou sa variante entre parenthèses au sens du § 6
++meme_possesseur(KXk, KX, Trads) :-
++    (   KXk == KX -> true
++    ;   premier_mot(KXk, A), premier_mot(KX, B), meme_forme(A, B) -> true
++    ;   memberchk(KXk, Trads)
++    ).
++
++% ce que les libellés bruts de N (deux langues) donnent au possesseur, au sens du § 6 : le complément d'une relation dont la
++% tête est R ou sa traduction (« les fils de Noé » : NOE), et la variante entre parenthèses qui le suit (« fils de Filippe
++% (Philippe) » : PHILIPPE). Un libellé est lu par segments (ponctuation, et « - » entre espaces, qui sépare un aspect dans
++% Iconclass : « filles de Protée - petite enfance ») ; les parenthèses initiales (« (story of) ») et l'article initial sont
++% retirés.
++possesseurs_traduits(N, Rs, Individu, Ks) :-
++    findall(K, ( member(L, [en, fr]), iconclass:libelle(N, L, T), segment_brut(T, Seg),
++                 possesseur_du_segment(Seg, Rs, Individu, K) ),
++            Ks0),
++    sort(Ks0, Ks).
++segment_brut(T, Seg) :-
++    atomic_list_concat(Aspects, ' - ', T), member(A, Aspects),
++    split_string(A, ",;:.", " ", Ss), member(S0, Ss), sans_parentheses_initiales(S0, S), S \== "", atom_string(Seg, S).
++sans_parentheses_initiales(S0, S) :-
++    (   sub_string(S0, 0, 1, _, "("), sub_string(S0, _, 1, A, ")")
++    ->  sub_string(S0, _, A, 0, S1), split_string(S1, "", " ", [S2]), sans_parentheses_initiales(S2, S)
++    ;   S = S0
++    ).
++possesseur_du_segment(Seg, Rs, Individu, K) :-
++    avant_la_parenthese(Seg, Principal, Variantes),
++    cle_typographique(Principal, K0), sans_article_initial(K0, K1),
++    relation_de_forme(K1, Individu, X, Tete), contient_r(Rs, Tete),
++    atomic_list_concat(X, ' ', KX),
++    (   K = KX
++    ;   member(V, Variantes), cle_typographique(V, K)
++    ).
++% « fils de Filippe (Philippe) » : « fils de Filippe » et ["Philippe"] ; une parenthèse qui ne commence pas par une
++% majuscule (une précision, « (hors du contexte biblique) ») n'est pas une variante
++avant_la_parenthese(Seg, Principal, Variantes) :-
++    (   sub_atom(Seg, B, _, _, ' (')
++    ->  sub_atom(Seg, 0, B, _, Principal),
++        findall(V, ( sub_atom(Seg, B1, 2, _, ' ('), B2 is B1 + 2, sub_atom(Seg, B2, _, 0, Reste),
++                     once(sub_atom(Reste, F, 1, _, ')')), sub_atom(Reste, 0, F, _, V),
++                     sub_atom(V, 0, 1, _, C), char_type(C, upper(_)) ),
++                Variantes)
++    ;   Principal = Seg, Variantes = []
++    ).
++
++% l'alternant du génitif anglais : « X'S R » <=> « R OF X » (la même construction de l'anglais). Seulement pour une forme
++% entière (un nom « Auteur, Titre » n'en a pas). Le possessif d'un nom en S s'écrit avec l'apostrophe seule, comme
++% Iconclass (CECROPS' DAUGHTERS).
++alternant(F, Individu, A) :-
++    \+ sub_atom(F, _, _, _, ','),
++    atomic_list_concat(Ws, ' ', F),
++    once(alternant_des_mots(Ws, Individu, As)),
++    atomic_list_concat(As, ' ', A).
++alternant_des_mots(Ws, Individu, As) :-                    % « X'S R » -> « R OF X »
++    append(Avant, [G|R], Ws), R \== [], genitif(G, G0),
++    append(Avant, [G0], Possesseur), mots_propres(Possesseur, Individu, _),
++    append([R, ['OF'], Possesseur], As).
++alternant_des_mots(Ws, Individu, As) :-                    % « R OF X » -> « X'S R »
++    append(R, ['OF'|Possesseur], Ws), R \== [], Possesseur \== [],
++    mots_propres(Possesseur, Individu, _),
++    append(Debut, [Dernier], Possesseur), possessif(Dernier, G),
++    append([Debut, [G], R], As).
++possessif(W, G) :- ( atom_concat(_, 'S', W) -> atom_concat(W, '\'', G) ; atom_concat(W, '\'S', G) ).
++
++% tete_de_forme(+Cle, -Tete, -Sens) : le mot de la clé d'une forme relationnelle qui est la tête de R, et la construction
++% (genitif : le mot est le dernier de la suite ; lien : il précède le lien). Lecture syntaxique seule, pour le lecteur.
++tete_de_forme(K, Tete, Sens) :-
++    atomic_list_concat(Ws0, ' ', K), exclude(==(''), Ws0, Ws),
++    (   append(_, [G|R], Ws), R \== [], genitif(G, _)
++    ->  last(R, Tete0), Sens = genitif
++    ;   append(Avant, [Lien|_], Ws), lien_de_forme(Lien), Avant \== []
++    ->  last(Avant, Tete0), Sens = lien
++    ),
++    ( atom_concat(Tete, ',', Tete0) -> true ; Tete = Tete0 ).
++lien_de_forme(L) :- memberchk(L, ['OF', 'DE', 'DU', 'DES']), !.
++lien_de_forme(L) :- atom_concat('D\'', _, L).
+diff --git a/oedipamaas/socle/oedipamaas.pl b/oedipamaas/socle/oedipamaas.pl
+index 245caf96..593083a4 100644
+--- a/oedipamaas/socle/oedipamaas.pl
++++ b/oedipamaas/socle/oedipamaas.pl
+@@ -96,14 +96,22 @@ charger_ressources(Base) :-
+     ),
+     charger_noms_joints(Base).
+ 
+-% le lexique des noms joints par une particule (R-J, interpretation.pl) : chargé s'il est dans la base. Absent, rien n'est
++% le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
++% dans la base ; un lexique de la base sans les noms relationnels (produit par un code antérieur) est refusé. Absent, rien n'est
+ % mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
+ % commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
+ % présent (un test qui le fournit) est gardé.
+ charger_noms_joints(Base) :-
+     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
+     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
+-        (   exists_file(F) -> load_files(F, [redefine_module(true)]) ; true )
++        (   exists_file(F)
++        ->  load_files(F, [redefine_module(true)]),
++            (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
++            ;   throw(error(existence_error(noms_relationnels, F),
++                            context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
++            )
++        ;   true
++        )
+     ).
+ 
+ % la commande : le lexique est demandé au chargement, avant tout document
+@@ -463,14 +471,16 @@ charger_chemin(Ctx, Langues) :-
+ 
+ mesure_mur(Goal, Ms) :- get_time(T0), once(Goal), get_time(T1), Ms is round((T1 - T0) * 1000000) / 1000.0.
+ 
+-% la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), le lexique du français, l'index des
+-% requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par phase). Ni la
+-% morphologie, ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas chargé.
++% la base du noyau : ce que le lecteur et le noyau demandent (charger_ressources), la morphologie (le lecteur juge les noms
++% communs : la fin du nom d'un possesseur, docs/CAMPAGNE_B_RP.md, § 7.3 ; charger_ressources ne la charge pas), le lexique du
++% français, l'index des requêtes compilées ; puis le noyau (une fois par processus : l'index de codage.pl, les mesures par
++% phase). Ni l'index de T1/T2, ni la couche de sens, ni raisonnement.pl : le raisonneur historique n'est pas préparé.
+ charger_noyau(Base) :- charger_noyau(Base, [], aucun).
+ charger_noyau(Base, Langues) :- charger_noyau(Base, Langues, aucun).
+ charger_noyau(Base, Langues, KInfo) :-
+     controler_index_requetes(Base),
+     charger_ressources(Base),
++    charger_morphologie_du_noyau,
+     (   current_predicate(requetes_index:requete_compilee/8) -> true
+     ;   directory_file_path(Base, 'ressources.qlf', R), load_files(R, [redefine_module(true)]),
+         charger_requetes(Base, _)
+@@ -481,6 +491,12 @@ charger_noyau(Base, Langues, KInfo) :-
+     installer_mesures,
+     echauffer_noyau(Langues, KInfo).
+ 
++% la morphologie du chemin du noyau, indexée une fois (un index vide ne compte pas : sujets:morphologie_exigee/0)
++charger_morphologie_du_noyau :-
++    (   predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0 -> true
++    ;   charger_morphologie
++    ).
++
+ % --- La chaîne de la base a été produite par le code chargé -----------------------------------------------------------------------
+ %
+ % Le point d'entrée unique du chargement de l'index pour la commande et le codage est charger_noyau/3 ; il appelle d'abord
+@@ -846,7 +862,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
+     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
+     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
+                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation,
+-                              connaissances_commun, connaissances_en, connaissances_fr]), Dx = Dir
++                              ressources_designation, connaissances_commun, connaissances_en, connaissances_fr]), Dx = Dir
+                  ; member(X, [adaptateur_historique, connaissances_k]), Dx = DirK ),
+                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
+     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
+@@ -993,7 +1009,7 @@ erreur_du_calcul(exception(E), _, _, erreur_interne, null, Msg, null) :- message
+ phase_d_interruption(P, S) :- ( phases_interruption(Ps), memberchk(P, Ps) -> atom_string(P, S) ; S = "traduction" ).
+ 
+ % Portage D0-b : les options que la commande passe au lecteur (aucune dans la version de référence)
+-options_de_lecture([]).
++options_de_lecture([noms_relationnels(true), designation_relationnelle(true)]).
+ 
+ % le calcul d'un document : le lecteur, puis le noyau (codage.pl), qui certifie chaque preuve par le vérificateur.
+ % Res : ok(Codes, Ecartes, SansSuffisante, Complet, Cause, Phase, PreuvesAvantInterruption) | interrompu(Phase) | echec(Code, Msg)
+diff --git a/oedipamaas/socle/requetes.pl b/oedipamaas/socle/requetes.pl
+index 3d3878f7..032bad43 100644
+--- a/oedipamaas/socle/requetes.pl
++++ b/oedipamaas/socle/requetes.pl
+@@ -5,6 +5,19 @@
+     sous_formule(+Formule, +Chemin, -F) la sous-formule à cette position (indices à partir de 1)
+     variables(+Terme, -Vs)              les variables v(_) d'un terme, sans doublon
+     sorte(+Formule, +V, -Sorte)         referent | evenement
++
++    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 2, § 6 D-R1, § 7 P-1) a un constructeur,
++    relationnelle(P, R, X, Atomes), une conjonction d'atomes ORDINAIRES marquée pour que la preuve qui passe par elle porte
++    son hypothèse obligatoire :
++        P = v(Np), la variable de l'individu désigné ; X = v(Nx), la variable du possesseur, FRAÎCHE (N4 : elle n'apparaît
++            nulle part hors de cette branche) ;
++        R = r(Nombre, Tete, Tetes, Ks) : Nombre (singulier | pluriel) de la notation ; Tete, la tête de R dans la langue de la
++            requête (le lemme de l'atome type) ; Tetes, les lemmes anglais de la tête de R (le même synset, D-R6) ; Ks, les clés
++            de la notation (celles de son atome nom(v(P), Ks)) ;
++        Atomes = [type(P, Tete), D, nom(X, KsX)] : D est relation(P, M, X), ou ou([relation(P, M1, X), ...]) sur les marques M
++            du génitif et du complément de nom (P-2) ; KsX, les clés du possesseur.
++    Le constructeur est transparent pour les chemins (l'enfant I d'une branche est l'atome I, comme d'un « et ») et pour la
++    sélection.
+ */
+ :- module(requetes, [ bien_formee/2, atomes/2, sous_formule/3, variables/2, sorte/3, atome/1, contrainte/1 ]).
+ :- encoding(utf8).
+@@ -28,13 +41,15 @@ atomes(F, As) :- atomes(F, [], As0), reverse(As0, As1), As = As1.
+ atomes(F, Ch, As) :- atomes_(F, Ch, [], As).
+ atomes_(et(Fs), Ch, A0, A) :- !, enfants(Fs, Ch, 1, A0, A).
+ atomes_(ou(Fs), Ch, A0, A) :- !, enfants(Fs, Ch, 1, A0, A).
++atomes_(relationnelle(_, _, _, Fs), Ch, A0, A) :- !, enfants(Fs, Ch, 1, A0, A).
+ atomes_(F, Ch, A0, [C-F|A0]) :- reverse(Ch, C).
+ enfants([], _, _, A, A).
+ enfants([F|Fs], Ch, I, A0, A) :- atomes_(F, [I|Ch], A0, A1), I1 is I + 1, enfants(Fs, Ch, I1, A1, A).
+ 
+ sous_formule(F, [], F) :- !.
+ sous_formule(et(Fs), [I|Is], G) :- !, nth1(I, Fs, F), sous_formule(F, Is, G).
+-sous_formule(ou(Fs), [I|Is], G) :- nth1(I, Fs, F), sous_formule(F, Is, G).
++sous_formule(ou(Fs), [I|Is], G) :- !, nth1(I, Fs, F), sous_formule(F, Is, G).
++sous_formule(relationnelle(_, _, _, Fs), [I|Is], G) :- nth1(I, Fs, F), sous_formule(F, Is, G).
+ 
+ variables(T, Vs) :- findall(V, sous_terme_variable(T, V), Vs0), list_to_set(Vs0, Vs).
+ sous_terme_variable(v(N), v(N)) :- !.
+@@ -53,6 +68,14 @@ bien_formee(R, [pas_une_requete(R)]).
+ erreur(F, forme(G)) :- sous_terme_formule(F, G), \+ forme_connue(G).
+ erreur(F, ou_a_une_branche(G)) :- sous_terme_formule(F, G), G = ou(Fs), length(Fs, L), L < 2.
+ erreur(F, et_vide) :- sous_terme_formule(F, et([])).
++% la variable du possesseur d'une branche est fraîche (N4) : hors de la branche, elle n'apparaît nulle part ; deux branches au
++% même X sont mal formées (§ 9, G), même identiques
++erreur(F, variable_de_branche_partagee(X)) :-
++    findall(X0, ( sous_terme_formule(F, G), nonvar(G), G = relationnelle(_, _, X0, _), branche_valide(G) ), Xs0),
++    msort(Xs0, Xs), append(_, [X, Y|_], Xs), X == Y.
++erreur(F, variable_de_branche_partagee(X)) :-
++    sous_terme_formule(F, G), G = relationnelle(_, _, X, _), branche_valide(G),
++    hors_de(F, G, F1), variables(F1, Vs), memberchk(X, Vs).
+ erreur(F, variable_sans_atome(V)) :-
+     atomes(F, As), variables(F, Vs), member(V, Vs),
+     \+ ( member(_-A, As), atome(A), variables(A, Va), memberchk(V, Va) ).
+@@ -77,6 +100,7 @@ erreur(F, argument(A)) :- atomes(F, As), member(_-A, As), \+ arguments_valides(A
+ 
+ forme_connue(et(L)) :- is_list(L).
+ forme_connue(ou(L)) :- is_list(L).
++forme_connue(relationnelle(P, R, X, As)) :- branche_valide(relationnelle(P, R, X, As)).
+ forme_connue(A) :- atome(A).
+ forme_connue(C) :- contrainte(C).
+ 
+@@ -84,8 +108,10 @@ mal_liee(et(Fs), Ctx, Co) :- !,
+     nth1(I, Fs, Fi), findall(V, ( nth1(J, Fs, Fj), J \== I, garanties(Fj, Gs), member(V, Gs) ), Vs),
+     append(Ctx, Vs, Ctx1), mal_liee(Fi, Ctx1, Co).
+ mal_liee(ou(Fs), Ctx, Co) :- !, member(Fi, Fs), mal_liee(Fi, Ctx, Co).
++mal_liee(relationnelle(_, _, _, Fs), Ctx, Co) :- !, mal_liee(et(Fs), Ctx, Co).
+ mal_liee(Co, Ctx, Co) :- contrainte(Co), variables(Co, Vc), member(V, Vc), \+ memberchk(V, Ctx).
+ garanties(et(Fs), Vs) :- !, findall(V, ( member(Fi, Fs), garanties(Fi, Gi), member(V, Gi) ), Vs0), sort(Vs0, Vs).
++garanties(relationnelle(_, _, _, Fs), Vs) :- !, garanties(et(Fs), Vs).
+ garanties(ou([F|Fs]), Vs) :- !,
+     garanties(F, V0), foldl(garanties_communes, Fs, V0, Vs).
+ garanties(A, Vs) :- atome(A), !, variables(A, Vs).
+@@ -95,6 +121,27 @@ garanties_communes(Fi, A0, A) :- garanties(Fi, Gi), intersection(A0, Gi, A).
+ sous_terme_formule(F, F).
+ sous_terme_formule(et(Fs), G) :- is_list(Fs), member(F, Fs), sous_terme_formule(F, G).
+ sous_terme_formule(ou(Fs), G) :- is_list(Fs), member(F, Fs), sous_terme_formule(F, G).
++sous_terme_formule(relationnelle(_, _, _, Fs), G) :- is_list(Fs), member(F, Fs), sous_terme_formule(F, G).
++
++% F1 : la formule F où la branche G (une occurrence) est remplacée par genre(x), pour lire les variables du reste
++hors_de(F, G, genre(hors_branche)) :- F == G, !.
++hors_de(et(Fs), G, et(Hs)) :- !, maplist(hors_de_(G), Fs, Hs).
++hors_de(ou(Fs), G, ou(Hs)) :- !, maplist(hors_de_(G), Fs, Hs).
++hors_de(relationnelle(P, R, X, Fs), G, relationnelle(P, R, X, Hs)) :- !, maplist(hors_de_(G), Fs, Hs).
++hors_de(F, _, F).
++hors_de_(G, F, F1) :- hors_de(F, G, F1).
++
++% la forme close d'une branche relationnelle (en-tête)
++branche_valide(relationnelle(P, r(Nb, Tete, Tetes, Ks), X, [type(P1, Tete1), D, nom(X1, KsX)])) :-
++    P = v(Np), X = v(Nx), atom(Np), atom(Nx), Np \== Nx, P1 == P, X1 == X,
++    memberchk(Nb, [singulier, pluriel]), atom(Tete), Tete1 == Tete,
++    liste_d_atomes(Tetes), liste_d_atomes(Ks), liste_d_atomes(KsX),
++    marques_de_la_branche(D, P, X).
++marques_de_la_branche(relation(P1, M, X1), P, X) :- !, P1 == P, X1 == X, atom(M).
++marques_de_la_branche(ou(Rs), P, X) :-
++    is_list(Rs), Rs = [_, _|_], maplist(marque_de_la_branche(P, X), Rs).
++marque_de_la_branche(P, X, R) :- R = relation(P1, M, X1), P1 == P, X1 == X, atom(M).
++liste_d_atomes(L) :- is_list(L), L \== [], maplist(atom, L).
+ 
+ % un type, un prédicat, une propriété, une relation : un lemme (atome) ou un identifiant de concept de K (entier)
+ arguments_valides(type(v(_), T)) :- type_valide(T).
+@@ -112,4 +159,5 @@ type_valide(T) :- ( atom(T) ; integer(T) ), !.
+ % les sélections d'une formule : tous les enfants d'un « et », un enfant d'un « ou »
+ selection(et(Fs), Sel) :- !, is_list(Fs), maplist(selection, Fs, Ss), append(Ss, Sel).
+ selection(ou(Fs), Sel) :- !, is_list(Fs), member(F, Fs), selection(F, Sel).
++selection(relationnelle(_, _, _, Fs), Sel) :- !, selection(et(Fs), Sel).
+ selection(A, [A]).
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index 1eafd77d..65af6630 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -92,6 +92,7 @@
+ :- use_module(arbre).
+ :- use_module(fidelite, []).
+ :- use_module(necessaire_separee, []).
++:- use_module(designation_relationnelle, []).
+ :- use_module(empreinte_code, []).
+ 
+ compiler(N, L, Compilation) :-
+@@ -279,7 +280,9 @@ compiler_avec_voisins(N, L, C) :-
+     % lot 3 (C20, C21), APRÈS le lot 2, de même : ajoute des raisons relation_generalisee(Prep, Role), ne change ni Q_s ni Q_n
+     fidelite:corriger_lot3(Cs2, Cs3),
+     % FCR, APRÈS le lot 3 (la suffisante est finale) : une compilee dont un mot n'est pas représenté devient partielle ; une partielle reçoit la raison
+-    fidelite:corriger_complements(Cs3, Cs),
++    fidelite:corriger_complements(Cs3, Cs5),
++    % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl (§ 17.5)
++    designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs),
+     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
+     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+ 
+diff --git a/oedipamaas/socle/ressources_designation.pl b/oedipamaas/socle/ressources_designation.pl
+new file mode 100644
+index 00000000..4e5bfca5
+--- /dev/null
++++ b/oedipamaas/socle/ressources_designation.pl
+@@ -0,0 +1,89 @@
++/*  Les classes fermées de la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 6 et § 7).
++
++    Ce sont des ressources linguistiques, pas des règles du moteur : le moteur, le lecteur et la compilation les LISENT.
++    Aucune liste propre à Iconclass.
++
++    marque_relation(L, M)      les marques du génitif et du complément de nom de la langue L (P-2). M est le mot de
++                               l'assertion relation/5 que le lecteur rend (le lemme de l'enfant `case`), en minuscules.
++                               L'apostrophe courbe est la même marque que l'apostrophe droite (variante graphique).
++    suffixe_agentif(L, S)      les suffixes d'un nom déverbal ou agentif (P-3).
++    modifieur_non_subsectif(L, W)  les modifieurs de la tête qui annulent la branche (D-R6), formes du lemme comprises
++                               (masculin et féminin en français).
++    prefixe_non_subsectif(L, P)    les mêmes, en préfixe collé (« ex-wife »).
++    mot_non_subsectif(Sorte, L, W) LE test commun des modifieurs non subsectifs (§ 14, B-2), à appeler par le lecteur, le
++                               moteur, l'oracle et le vérificateur, pour qu'aucun ne produise une preuve qu'un autre refuse.
++                               W est comparé en minuscules. Sorte = propriete (le mot d'une propriété, ou d'un modifieur lu
++                               par le lecteur) : W est dans la classe fermée, ou commence par le préfixe « ex- » ;
++                               Sorte = nom (le mot d'une entité, la tête ou un coréférent) : le préfixe « ex- » seulement.
++    article_de_la_notation(A)  les articles (en, fr) qu'on met à part dans un libellé de notation, en majuscules.
++    lien_de_la_notation(M)     les mots qui lient R à X dans un libellé de la forme « R OF X », en majuscules.
++    marque_partitive(L, M)     les marques du complément d'une quantité (« two of », « deux des … de »), en minuscules.
++    racine_titre(S)            les synsets WordNet 3.0 (identifiant avec le préfixe de catégorie 1) sous lesquels un sens
++                               est un titre de personne (P-4) : souverain, aristocrate, dignitaire, chef religieux (« religious
++                               leader » et « spiritual leader »), prophète (deux sens). La classe `saint` n'est pas ici :
++                               WordNet ne la classe pas ; elle est celle de noms_relationnels:titre/1 (R-P, § 6).
++    racine_personne(S)         le synset WordNet 3.0 person.n.01 : un nom de personne est un nom dont le premier sens nominal en
++                               descend (§ 11 ; en français, au moins un des synsets nominaux de premier rang, § 12) (P-6
++                               amendé : seule une tête complément d'un nom de personne est écartée).
++*/
++:- module(ressources_designation, [ marque_relation/2, suffixe_agentif/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2,
++                                    mot_non_subsectif/3, article_de_la_notation/1, lien_de_la_notation/1, marque_partitive/2,
++                                    racine_titre/1, racine_personne/1 ]).
++:- encoding(utf8).
++:- use_module(library(error)).
++
++marque_relation(en, '\'s').
++marque_relation(en, '\'').
++marque_relation(en, of).
++marque_relation(en, '’s').
++marque_relation(en, '’').
++marque_relation(fr, de).
++marque_relation(fr, 'd\'').
++marque_relation(fr, 'd’').
++marque_relation(fr, du).
++marque_relation(fr, des).
++
++suffixe_agentif(en, er).
++suffixe_agentif(en, or).
++suffixe_agentif(en, ant).
++suffixe_agentif(en, ent).
++suffixe_agentif(fr, eur).
++suffixe_agentif(fr, euse).
++suffixe_agentif(fr, teur).
++suffixe_agentif(fr, trice).
++suffixe_agentif(fr, ant).
++
++modifieur_non_subsectif(en, W) :- memberchk(W, [adoptive, spiritual, putative, alleged, 'so-called', former, ex, 'would-be', false]).
++modifieur_non_subsectif(fr, W) :-
++    memberchk(W, [adoptif, adoptive, spirituel, spirituelle, putatif, putative, 'prétendu', 'prétendue', 'soi-disant',
++                  ancien, ancienne, ex, faux, fausse]).
++
++prefixe_non_subsectif(_, 'ex-').
++
++mot_non_subsectif(Sorte, L, W) :-
++    must_be(oneof([propriete, nom]), Sorte), must_be(oneof([en, fr]), L), must_be(atom, W),
++    downcase_atom(W, M),
++    (   Sorte == propriete, modifieur_non_subsectif(L, M) -> true
++    ;   prefixe_non_subsectif(L, P), atom_concat(P, _, M)
++    ),
++    !.
++
++article_de_la_notation(A) :- memberchk(A, ['THE', 'A', 'AN', 'LE', 'LA', 'LES', 'UN', 'UNE']).
++
++lien_de_la_notation('OF').
++lien_de_la_notation('DE').
++
++marque_partitive(en, of).
++marque_partitive(fr, de).
++marque_partitive(fr, 'd\'').
++marque_partitive(fr, 'd’').
++
++racine_titre(110628644).        % sovereign, monarch
++racine_titre(109807754).        % aristocrat
++racine_titre(110748620).        % dignitary
++racine_titre(110519494).        % religious leader
++racine_titre(109505153).        % spiritual leader
++racine_titre(110483530).        % prophet (seer)
++racine_titre(110483890).        % prophet
++
++racine_personne(100007846).     % person, individual (person.n.01)
+diff --git a/oedipamaas/socle/satisfaction.pl b/oedipamaas/socle/satisfaction.pl
+index f4c96168..165a9ddc 100644
+--- a/oedipamaas/socle/satisfaction.pl
++++ b/oedipamaas/socle/satisfaction.pl
+@@ -68,6 +68,15 @@
+ 
+     Le graphe est chargé dans un module temporaire, propre à l'appel : deux documents ne se mêlent jamais.
+ 
++    LA DÉSIGNATION RELATIONNELLE (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 et 7). La requête peut porter
++    relationnelle(P, R, X, Atomes) (requetes.pl). Elle est évaluée comme la conjonction et(Atomes), chaque atome sous la forme
++    interne dr(R, Atome) (interne/2), qui ne sort jamais du module : preuves, partiel, contradictions et vues rendent l'atome
++    de la requête. Sous dr(R, _), l'appui POSITIF est restreint (« La désignation relationnelle : les appuis ») ; l'appui
++    négatif est celui de l'atome, par les règles existantes (les restrictions ne nient ni ne réfutent jamais, N1). Toute
++    preuve qui passe par la branche porte hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : elle
++    n'est jamais certifiée (D-R2). Le nom de la notation nié sur la tête suit les règles d'un nom nié (§ 14, D-1) : certain,
++    la branche est exclue ; possible, la preuve porte en plus negation_autre_designation (premisse_relationnelle/6).
++
+     LES MUTUALISATIONS (rapport de performance, §§ 6, 8, 9 : calculs identiques partagés, JAMAIS d'élagage) :
+       - un mémo des appuis par document (appui_/7 : mêmes solutions, même ordre ; le budget compte chaque solution rendue
+         comme sans mémo, donc ses dates d'épuisement ne changent pas) : dans le module du document, détruit avec lui ;
+@@ -96,6 +105,7 @@
+ :- use_module(requetes).
+ :- use_module(assertions, [valider/2]).
+ :- use_module(preference, [politique/3]).
++:- use_module(ressources_designation, []).
+ 
+ version_noyau('noyau 0.4').
+ budget(300000).                  % appuis examinés par requête
+@@ -160,7 +170,9 @@ solutions_classees(K, G, requete(Id, F), Opts, Vue) :-
+     avec_session(K, Opts, solutions_classees_(K, G, Id, F, Opts, Vue)).
+ solutions_classees_(K, G, Id, F, Opts, Vue) :-
+     controler(G, requete(Id, F)),
+-    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), poser_preference(M, Opts), vue(K, M, F, [budget(inf)], Vue) )).
++    interne(F, Fi),
++    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), poser_preference(M, Opts), vue(K, M, Fi, [budget(inf)], Vue0) )),
++    vue_externe(Vue0, Vue).
+ 
+ controler(G, requete(Id, F)) :-
+     requetes:bien_formee(requete(Id, F), Es),
+@@ -175,7 +187,10 @@ empreinte(G, H) :- msort(G, Gs), variant_sha1(Gs, H).
+ 
+ predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
+            modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, doc/2, classe/2, empreinte/1, cert/1, compteur/1,
+-           limite/1, echeance/1, langues/2, memo_trie/1, preference/1]).
++           limite/1, echeance/1, langues/2, memo_trie/1, preference/1,
++           % la désignation relationnelle : les traits de la tête et du relatum (interpretation.pl)
++           nombre_grammatical/2, determination/2, quantification/2, modifieur_non_subsectif/1, coordonne/1, nom_sans_titre/2,
++           nom_incomplet/1, tete_personne/1]).
+ 
+ charger(M, G) :-
+     predicats(Ps), forall(member(P, Ps), dynamic(M:P)),
+@@ -792,6 +807,36 @@ lien_neg(K, M, P, L, Cat, T, W, negation(Cl, Faits, Cat, T, W, L)) :-
+     ;   Classe = connaissance(Faits) -> Cl = negc
+     ).
+ 
++% La désignation relationnelle : les appuis (§§ 6 et 7). L'atome dr(R, A) est un atome A d'une branche relationnelle ; R =
++% r(Nombre, Tete, Tetes, Ks). L'appui positif :
++%   type    une tête admise (tete_admise/6), son mot lu dans un sens qui est un nœud de Tete ET d'une tête anglaise de Tetes
++%           (le même synset, D-R6), sans aucun pas ;
++%   relation  le mot de l'assertion est la marque de l'atome (P-2 : la branche est inerte si la langue du texte n'est pas
++%           celle de la requête), lue par les règles ordinaires des sens (§ 9, A : un sens de la marque que K inventorie sans
++%           exhaustivité demande sens_inventorie) ; la tête E1 admise, de ce synset et présente ; le relatum E2 non coordonné
++%           (P-7), qui peut n'être que mentionné : sa présence n'est pas demandée (P-6 amendé, § 8, Q-2) ;
++%   nom     du possesseur : x doit être nommé, sa portée est quelconque (§ 9, H ; D-R8), celle de l'assertion de nom comme
++%           celle du porteur, toutes deux positives, affirmées, hors alternative ; l'énonciateur suit la règle ordinaire (D) ;
++%           le nom sans son titre (D-R7), et seulement s'il est lu en entier (nom_incomplet/1 : il ne continue ni avant ni
++%           après ; §§ 7.2 à 7.4 de R-P).
++% L'appui négatif est celui de A.
++appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), type(R, Tete)), pos, Q, appui(E, E, P, Lien)) :-
++    M:entite(E, W, P), W \== nom_propre, M:classe(E, R), qualifie(M, E, pos, represente, Q),
++    tete_admise(K, M, E, R, Nb, Ks),
++    lien_meme_synset(K, M, L, W, Tete, Tetes, Lien).
++appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), relation(R1, Mq, R2)), pos, Q, appui(A, E1, P, Lien)) :-
++    M:langues(LT, LQ), LT == LQ, L == LT,
++    M:relation(A, E1, Mq, E2, P), M:classe(E1, R1), M:classe(E2, R2), \+ M:coordonne(E2),
++    qualifie(M, A, pos, represente, Q0), present(M, E1),
++    tete_admise(K, M, E1, R1, Nb, Ks),
++    M:entite(E1, W1, _), W1 \== nom_propre, once(lien_meme_synset(K, M, L, W1, Tete, Tetes, _)),
++    lien_pos(K, M, L, r, Mq, Mq, Lien),
++    effectif(M, Q0, [E1], Q1), Q = Q1.
++appui_core(K, M, _, _, dr(_, nom(R, Ks)), pos, Q, appui(A, E, P, Lien)) :-
++    nom_de_relatum(M, A, E, Nom, P), \+ M:nom_incomplet(A), M:classe(E, R),
++    qualifie(M, A, pos, _, Q0), once(qualifie(M, E, pos, _, _)), effectif_du_porteur(M, Q0, E, Q),
++    member(Kq, Ks), lien_de_nom(K, M, Nom, [Kq], Lien).
++appui_core(K, M, P0, L, dr(_, A), neg, Q, Ap) :- appui_core(K, M, P0, L, A, neg, Q, Ap).
+ appui_core(K, M, _, L, type(R, T), pos, Q, appui(E, E, P, Lien)) :-
+     M:entite(E, W, P), W \== nom_propre, M:classe(E, R), qualifie(M, E, pos, represente, Q), lien_pos(K, M, L, n, W, T, Lien).
+ % une entité niée nue : prédicative (sa classe a un membre présent), elle nie le type de sa classe ; seule dans sa
+@@ -820,9 +865,14 @@ appui_core(K, M, P0, _, nom(R, Ks), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
+ % la prémisse d'un appui de nom (l'assertion avec son propre nom) est l'atome nom(R, [C]) lu dans LT (§ 6, arbitrage B) : niée de façon certaine par un nom nié de la
+ % classe de MÊME FORME d'origine (le même Nom) ou dont la clé touche certainement C (la règle de la négation d'un nom, L = LT) ; possiblement (negl) par un nom nié dont la
+ % clé touche possiblement C (la même clé sous une autre forme, ou un couple relié)
+-appui_core(K, M, P0, _, nom_prem(R, Nom, C), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
++% La forme d'origine d'un nom écrit avec un titre et lu sans lui par le lien (désignation relationnelle ; la prémisse est
++% alors titre(Nom, SansTitre) et la clé C n'est pas celle de Nom) est la forme sans titre, des deux côtés (§ 9, F).
++appui_core(K, M, P0, _, nom_prem(R, Forme, C), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
+     M:langues(LT, _),
+-    M:nom(A, E, Nom2, P), M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
++    (   Forme = titre(Nom0, Court), \+ K:cle_de_nom(Nom0, C) -> Nom = Court, nom_de_relatum(M, A, E, Nom2, P)
++    ;   ( Forme = titre(Nom, _) -> true ; Nom = Forme ), M:nom(A, E, Nom2, P)
++    ),
++    M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
+     (   Nom2 == Nom -> Sg = neg
+     ;   K:cle_de_nom(Nom2, C2), nom_classe(K, P0, LT, LT, C2, C, Cl), ( Cl == certain -> Sg = neg ; Sg = negl )
+     ).
+@@ -854,6 +904,128 @@ appui_core(K, M, _, L, genre(T), pos, Q, appui(E, E, P, Lien)) :-
+ appui_core(K, M, P0, L, genre(T), neg, Q, appui(E, E, P, Lien)) :-                 % niée : nue seulement (§ 1.1)
+     M:entite(E, W, P), W \== nom_propre, qualifie(M, E, neg, oeuvre, Q), nue(M, E), lien_neg(K, M, P0, L, n, T, W, Lien).
+ 
++% la forme interne d'une requête (en-tête) : la branche relationnelle devient la conjonction de ses atomes marqués ; les
++% chemins sont inchangés (relationnelle(…, Atomes) et et(Atomes) ont les mêmes indices)
++interne(et(Fs), et(Is)) :- !, maplist(interne, Fs, Is).
++interne(ou(Fs), ou(Is)) :- !, maplist(interne, Fs, Is).
++interne(relationnelle(_, R, _, Fs), et(Is)) :- !, maplist(marquer_atome(R), Fs, Is).
++interne(F, F).
++marquer_atome(R, ou(Fs), ou(Is)) :- !, maplist(marquer_atome(R), Fs, Is).
++marquer_atome(R, A, dr(R, A)).
++externe(dr(_, A), A) :- !.
++externe(A, A).
++% un atome : un atome de requête, ou un atome marqué de la forme interne
++atome_i(A) :- requetes:atome(A).
++atome_i(dr(_, _)).
++
++% l'énonciateur d'un appui de nom du possesseur (§ 9, D) : la règle ordinaire (effectif/4), le porteur pouvant n'avoir
++% qu'une portée qui n'est pas l'image (§ 9, H)
++effectif_du_porteur(M, Q0, E, Q) :-
++    (   Q0 == auteur, \+ qualifie(M, E, pos, _, auteur) -> once(qualifie(M, E, pos, _, Q1)), Q = Q1
++    ;   Q = Q0
++    ).
++% le nom du possesseur : sans son titre de personne quand le lecteur l'a lu (D-R7)
++nom_de_relatum(M, A, E, Nom, P) :- M:nom(A, E, N0, P), ( M:nom_sans_titre(A, N1) -> Nom = N1 ; Nom = N0 ).
++% le nom d'un appui de nom : celui de l'assertion, ou son nom sans titre quand la clé du lien est celle de ce dernier
++nom_de_l_appui(K, M, O, Lien, Nom) :-
++    M:nom(O, _, N0, _),
++    (   M:nom_sans_titre(O, N1), lien_nom_cle(Lien, C), \+ K:cle_de_nom(N0, C), K:cle_de_nom(N1, C) -> Nom = N1 ; Nom = N0 ).
++
++% tete_admise(+K, +M, +E, +Classe, +Nombre, +Ks) : la mention E peut être la tête d'une désignation relationnelle
++%   - le nombre de la notation (P-5 amendé, § 8, Q-1) : le Number de la tête est celui de la notation, avec un déterminant
++%     défini ou un génitif, sans partitif (la définitude décide : un numéral donne le cardinal de la somme) ; un trait absent
++%     laisse le nombre inconnu : pas admise ;
++%   - sans modifieur non subsectif (D-R6) : ni trait, ni propriété, ni nom préfixé « ex- », sur toute la classe ;
++%   - sa classe n'est pas le complément, par une marque de P-2, d'une autre classe dont une mention, coréférentes
++%     comprises, est un nom de personne (P-6 amendé, §§ 9 et 10), quelles que soient la polarité de la relation et la
++%     présence de cette classe ;
++%   - sa classe n'a pas, par une marque de P-2, deux compléments de classes différentes : c'est une coordination (§ 9, G) ;
++%   - sa classe ne porte aucun nom dont les candidats sont certainement distincts de ceux des clés de la notation (D-R2),
++%     le nom lu sans son titre (§ 9, C) ;
++%   - le nom de la notation n'est pas nié de façon certaine sur sa classe (§ 14, D-1 (a) : premisse_relationnelle/6).
++tete_admise(K, M, E, R, Nb, Ks) :-
++    M:langues(LT, LQ),
++    nombre_admis(M, E, Nb),
++    \+ modifiee_non_subsectivement(M, LT, R),
++    \+ complement_d_une_personne(M, LT, R),
++    \+ deux_relata(M, LT, R),
++    \+ nom_distinct_porte(K, M, LT, LQ, R, Ks),
++    premisse_relationnelle(K, M, [], R, Ks, _).
++nombre_admis(M, E, Nb) :-
++    once(M:nombre_grammatical(E, Nb)), \+ ( M:nombre_grammatical(E, N2), N2 \== Nb ),
++    once(M:determination(E, _)),
++    \+ M:quantification(E, partitif).
++% la classe fermée se lit sur la tête et ses coréférents (§ 9, E)
++modifiee_non_subsectivement(M, LT, R) :-
++    M:classe(E, R),
++    (   M:modifieur_non_subsectif(E) -> true
++    ;   M:entite(E, N, _), ressources_designation:mot_non_subsectif(nom, LT, N) -> true
++    ;   M:propriete(_, E, W, _), ressources_designation:mot_non_subsectif(propriete, LT, W)
++    ),
++    !.
++complement_d_une_personne(M, LT, R) :-
++    M:classe(E2, R), M:relation(_, E1, Mq, E2, _), ressources_designation:marque_relation(LT, Mq),
++    M:classe(E1, R1), R1 \== R, M:tete_personne(E3), M:classe(E3, R1), !.
++deux_relata(M, LT, R) :-
++    findall(R2,
++            ( M:classe(E, R), M:relation(_, E, Mq, E2, _), ressources_designation:marque_relation(LT, Mq), M:classe(E2, R2) ),
++            Rs0),
++    sort(Rs0, [_, _|_]).
++nom_distinct_porte(K, M, LT, LQ, R, Ks) :-
++    cibles_designe(K, LQ, Ks, Cibles), Cibles \== [],
++    M:classe(E, R), nom_de_relatum(M, A, E, Nom, _), M:polarite(A, pos), K:cle_de_nom(Nom, C),
++    dom_designe(K, LT, C, Dom), Dom \== [],
++    forall(( member(I, Dom), member(J, Cibles) ), certainement_distincts(K, I, J, _)), !.
++
++% le même synset (D-R6) : un lien positif dont le sens témoin S0 est un nœud de la tête Tete (langue de la requête) et d'une
++% tête anglaise de la notation, sans aucun pas
++lien_meme_synset(K, M, L, W, Tete, Tetes, Lien) :-
++    M:langues(LT, _), liens_pos(K, LT, L, n, W, Tete, Liens), member(l(S0, Lien, _, _), Liens),
++    chemin_nul(Lien, S0), noeuds_type(K, L, n, Tete, Ns, _), memberchk(S0, Ns),
++    once(( member(T, Tetes), noeuds_type(K, en, n, T, Es, _), memberchk(S0, Es) )).
++chemin_nul(couverture(_, S0, Chs), S0) :- memberchk([S0], Chs).
++chemin_nul(chemin(_, [S0]), S0).
++
++% la désignation relationnelle : l'hypothèse obligatoire de chaque branche de la sélection (D-R1) : Oe la mention de la tête
++% (celle qui porte le complément), Ox l'assertion de nom du possesseur, Ks les clés de la notation ; et, quand le nom de la
++% notation est nié de façon seulement possible sur p, negation_autre_designation (§ 14, D-1 (a)). P : les faits tenus pour
++% certains par les hypothèses de connaissance de la preuve
++hypotheses_relationnelles(K, M, Hp, As, Choix, Hs) :-
++    pairs_keys_values(Paires, As, Choix),
++    findall(hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)),
++            ( member(dr(r(_, Tete, _, Ks), relation(_, _, X))-r(_, appui(_, Oe, _, _), _), Paires),
++              member(dr(_, nom(X1, _))-r(_, appui(Ox, _, _, _), _), Paires), X1 == X ),
++            Hs0),
++    faits_tenus(Hp, P),
++    findall(H, ( member(Br, Paires), branche_de_tete(Br, R, Ks), premisse_relationnelle(K, M, P, R, Ks, Hn),
++                 member(H, Hn) ),
++            Hs1),
++    append(Hs0, Hs1, Hs2), sort(Hs2, Hs).
++% l'atome « type » d'une branche de la sélection : p (la classe R de la tête) et les clés Ks de la notation
++branche_de_tete(dr(r(_, _, _, Ks), type(_, _))-r(type(R, _), _, _), R, Ks).
++faits_tenus(Hs, P) :- findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs), sort(Fs, P).
++
++% L'hypothèse relationnelle « p désigne Ks » se traite comme la prémisse de nom(v(p), Ks) (§ 14, D-1 (a)), par les règles de
++% la négation d'un nom, clé par clé (la liste est la disjonction de ses clés) : une clé niée de façon certaine sur la classe R
++% de p (sous les faits tenus P, INC-4) ne porte pas la prémisse ; aucune clé restante : échec, la branche est exclue. Hs = []
++% si une clé restante n'est pas niée ; sinon negation_autre_designation(nom(R, Ks)), la prémisse entière, Ks telle que la
++% branche la porte
++premisse_relationnelle(K, M, P, R, Ks, Hs) :-
++    M:langues(LT, LQ),
++    exclude(cle_niee(K, M, P, LT, LQ, R, certain), Ks, Restantes),
++    Restantes = [_|_],
++    (   member(Kq, Restantes), \+ cle_niee(K, M, P, LT, LQ, R, _, Kq) -> Hs = []
++    ;   Hs = [hyp(designation, negation_autre_designation(nom(R, Ks)))]
++    ).
++cle_niee(K, M, P, LT, LQ, R, Cl, Kq) :- nom_niee(K, M, P, LT, LQ, R, Kq, _, _, _, _, Cl), !.
++% INC-4 pour la prémisse d'une branche : sous les faits des hypothèses de connaissance des appuis retenus, elle n'est pas
++% niée de façon certaine
++premisses_relationnelles_tenues(K, M, Hc, As, Choix) :-
++    findall(H, ( member(r(_, _, Ha), Choix), member(H, Ha) ), Has),
++    append(Hc, Has, Hp), faits_tenus(Hp, P),
++    pairs_keys_values(Paires, As, Choix),
++    forall(( member(Br, Paires), branche_de_tete(Br, R, Ks) ), premisse_relationnelle(K, M, P, R, Ks, _)).
++
+ % le lien d'un nom vers les clés de l'atome (§ 6) : designation/3, designation_chaine/2 ou designation_par_cle/1
+ lien_de_nom(K, M, Nom, Ks, Lien) :-
+     M:langues(LT, LQ), K:cle_de_nom(Nom, C), liens_nom(K, LT, LQ, C, Ks, Liens), member(l(_, Lien, _, _), Liens).
+@@ -1081,7 +1253,7 @@ choisir(pos, _, _, Gs, S, g(C, Co), Reste) :-
+     forall(member(V, Vs), memberchk(V-_, S)), !.
+ choisir(Sg, K, M, Gs, S, G, Reste) :-
+     M:langues(_, LQ),
+-    findall(N-g(C, A), ( member(g(C, A), Gs), requetes:atome(A), signe_appui(Sg, Sa), instancier(A, S, Ai, _),
++    findall(N-g(C, A), ( member(g(C, A), Gs), atome_i(A), signe_appui(Sg, Sa), instancier(A, S, Ai, _),
+                          aggregate_all(count, appui_(K, M, LQ, Ai, Sa, _, _), N) ), Ns), Ns \== [], !,
+     keysort(Ns, [_-G|_]), selectchk(G, Gs, Reste).
+ choisir(_, _, _, [G|Reste], _, G, Reste).
+@@ -1114,7 +1286,7 @@ enfants(C, Fs, Gs) :- findall(g(C1, Fi), ( nth1(I, Fs, Fi), append(C, [I], C1) )
+ % ancrer une variable non liée : par un appui (de l'un ou l'autre signe) d'un atome de la formule qui la contient
+ ancrer(_, _, _, V, S, S) :- memberchk(V-_, S), !.
+ ancrer(K, M, F0, V, S0, S) :-
+-    requetes:atomes(F0, As), member(_-A, As), requetes:atome(A), requetes:variables(A, Va), memberchk(V, Va),
++    requetes:atomes(F0, As), member(_-A, As), atome_i(A), requetes:variables(A, Va), memberchk(V, Va),
+     instancier(A, S0, Ai, Ls), member(Sg, [pos, neg]), distinct(Ai, appui(K, M, Ai, Sg, _, _)), lier(Ls, S0, S).
+ 
+ instancier(v(N), S, X, L) :- !, ( memberchk(v(N)-X0, S) -> X = X0, L = [] ; L = [v(N)-X] ).
+@@ -1146,11 +1318,13 @@ vue(K, M, F, Opts, vue(Cert, Cmin, NCmin, Fmin)) :-
+ 
+ 
+ certifiable(K, M, S, Sel, Cl) :-
+-    findall(A, ( member(_-A, Sel), requetes:atome(A) ), As),
++    findall(A, ( member(_-A, Sel), atome_i(A) ), As),
+     hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es), classes_distinctes(K, M, S, Sel, Ds),
+     retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix),
+     findall(H, ( member(r(_, _, Ha0), Choix), member(H, Ha0) ), Ha),
+-    append(Hc, Ha, Hs0), sort(Hs0, Hs),
++    append(Hc, Ha, Hp),
++    hypotheses_relationnelles(K, M, Hp, As, Choix, Hr),
++    append([Hp, Hr], Hs0), sort(Hs0, Hs),
+     ( Hs == [] -> Cl = vraie ; Cl = sous_hypotheses(Hs) ).
+ 
+ % les hypothèses des contraintes d'une sélection sous σ : les distinctions supposées (identité) et celles de l'existence de
+@@ -1176,7 +1350,8 @@ nature_h(negation_autre_designation(_), designation).
+ % Es : les entités citées par les justifications etablie(distinct(E1, E2)) et nombre(E) des contraintes (INC-4, correction 8)
+ retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix) :-
+     maplist(candidats_d_atome(K, M, S), As, Css),
+-    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \+ inc6_violee(K, M, Choix, Hc, Ds) )).
++    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \+ inc6_violee(K, M, Choix, Hc, Ds),
++           premisses_relationnelles_tenues(K, M, Hc, As, Choix) )).
+ % LE point d'appel de la politique de préférence (docs/POLITIQUE_PREFERENCE.md, § 4.2), et le seul : ni liens_pos/7, ni les tables, ni
+ % l'énumération des arbres, ni la négation ne la voient. Un atome nom(R, Ks) est la disjonction de ses clés : ses candidats sont ceux de nom(R, [Kq]) pour chaque Kq de Ks,
+ % rangés ensemble ; un appui par une clé certainement touchée par une négation ne certifie rien (le candidat est écarté), un appui par une clé possiblement touchée porte
+@@ -1187,9 +1362,9 @@ retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix) :-
+ % l'ordre historique départage (H, puis Appui-Atome). Le rangement est une permutation de Cs0 : aucun candidat n'est ajouté ni retiré.
+ candidats_d_atome(K, M, S, A, Ai-Cs) :-
+     lie(A, S, Ai),
+-    findall((L-Hs)-(Ap-Ai2),
++    findall((L-Hs)-(Ap-E2),
+             ( atome_par_cle(Ai, Ai2), \+ appui(K, M, Ai2, neg, _, _),
+-              appui_sain(K, M, Ai2, Ap), hypotheses_d_appui(K, M, Ai2, Ap, Hs), length(Hs, L) ),
++              appui_sain(K, M, Ai2, Ap), externe(Ai2, E2), hypotheses_d_appui(K, M, E2, Ap, Hs), length(Hs, L) ),
+             Cs0),
+     Cs0 \== [],
+     (   M:preference(Pol) -> true
+@@ -1197,6 +1372,8 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
+     ),
+     (   Pol == historique
+     ->  msort(Cs0, Cs)                                       % le code d'avant, inchangé
++    ;   Ai = dr(_, nom(_, _))
++    ->  msort(Cs0, Cs)                                       % de même pour l'atome de nom de la branche relationnelle
+     ;   M:langues(LT, LQ),
+         findall(c(L, Cle, Hs, Ap-Ai2),
+                 ( member((L-Hs)-(Ap-Ai2), Cs0),
+@@ -1216,6 +1393,7 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
+     ).
+ % l'atome d'une clé : nom(R, Ks) donne nom(R, [Kq]) pour chaque Kq ; tout autre atome est lui-même
+ atome_par_cle(nom(R, Ks), nom(R, [Kq])) :- !, member(Kq, Ks).
++atome_par_cle(dr(R, nom(X, Ks)), dr(R, nom(X, [Kq]))) :- !, member(Kq, Ks).
+ atome_par_cle(A, A).
+ choix_conjoint(_, _, [], Acc, _, _, Choix) :- reverse(Acc, Choix).
+ choix_conjoint(K, M, [_-Cs|Css], Acc, Hc, Es, Choix) :-
+@@ -1274,7 +1452,7 @@ classe_de_nom(M, O, R) :- M:nom(O, E, _, _), M:classe(E, R).
+ % (deux désignations closes sur des individus sans lien ne sont jamais établies).
+ inc5_appuis_violee(K, M, Acc) :-
+     M:langues(LT, LQ),
+-    findall(R-O-Is, ( member(r(nom(R, [Kq]), appui(O, _, _, _), _), Acc), M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C),
++    findall(R-O-Is, ( member(r(nom(R, [Kq]), appui(O, _, _, Li), _), Acc), nom_de_l_appui(K, M, O, Li, Nom), K:cle_de_nom(Nom, C),
+                       individus_retenus(K, LT, LQ, C, [Kq], Is), Is \== [] ),
+             Ps),
+     append(Pre, [R-_-I2|_], Ps), member(R-_-I1, Pre),
+@@ -1292,7 +1470,7 @@ inc6_violee(K, M, Choix, _, Ds) :-
+     comp_de_classe(K, M, LT, LQ, Choix, Rb, Cb), Cb \== [],
+     append(Ca, Cb, Is), \+ ( member(X, Is), member(Y, Is), \+ alias_mem(K, tout, [], X, Y) ), !.
+ comp_de_classe(K, M, LT, LQ, Choix, R, Comp) :-
+-    findall(Cl, ( member(r(nom(R, [Kq]), appui(O, _, _, _), _), Choix), M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C),
++    findall(Cl, ( member(r(nom(R, [Kq]), appui(O, _, _, Li), _), Choix), nom_de_l_appui(K, M, O, Li, Nom), K:cle_de_nom(Nom, C),
+                   individus_retenus(K, LT, LQ, C, [Kq], Is), Is \== [], composantes(K, Is, Cl) ),
+             Cls),
+     (   Cls = [C1|Reste] -> foldl([X, A0, A]>>intersection(A0, X, A), Reste, C1, Comp0), sort(Comp0, Comp) ; Comp = [] ).
+@@ -1359,7 +1537,7 @@ entite_citee(nombre(E), E).
+ % lecture de « pomme » ne s'y établit, même sous hypothèse)
+ appui_sain(K, M, Ai, Ap) :-
+     M:langues(_, LQ),
+-    appui_(K, M, LQ, Ai, pos, auteur, Ap), \+ conteste(K, M, Ai, Ap), lecture_possible(K, M, Ai, Ap).
++    appui_(K, M, LQ, Ai, pos, auteur, Ap), externe(Ai, E), \+ conteste(K, M, E, Ap), lecture_possible(K, M, E, Ap).
+ lecture_possible(K, M, Ai, Ap) :-
+     (   Ap = appui(_, _, _, Lien), lien_s0(Lien, _, S0), base(M, Ai, Ap, B)
+     ->  M:langues(LT, _), au_sens(B, S0, Bs), \+ appui_(K, M, LT, Bs, neg, _, _)
+@@ -1381,7 +1559,7 @@ hypothese_d_appui(K, M, Ai, appui(O, _, _, Lien), H) :-
+ % un appui de nom (§ 6) : les hypothèses de connaissance des chaînes citées, et designation_supposee(O, C, Ks) sauf si la désignation de C
+ % dans LT est certainement exhaustive (R1 seulement)
+ hypothese_d_appui(K, M, nom(_, Ks), appui(O, _, _, Lien), H) :-
+-    M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C), M:langues(LT, LQ),
++    nom_de_l_appui(K, M, O, Lien, Nom), K:cle_de_nom(Nom, C), M:langues(LT, LQ),
+     liens_nom(K, LT, LQ, C, Ks, Liens), member(l(_, Lien, HypsK, Extra), Liens),
+     (   member(H, HypsK)
+     ;   Extra == supposee, H = hyp(designation, designation_supposee(O, C, Ks))
+@@ -1430,7 +1608,9 @@ porteur_nie(K, M, E) :-
+ base(_, type(R, _), appui(_, _, _, Lien), type(R, W)) :- lien_s0(Lien, W, _).
+ % la prémisse d'un appui de nom : l'assertion avec son propre nom ; contestée de façon certaine par un nom nié de même forme d'origine
+ % (§ 6), possiblement par un nom de même clé : nom_prem(R, Nom, C), dont l'hypothèse s'écrit negation_autre_designation(nom(R, [C]))
+-base(M, nom(R, _), appui(A, _, _, Lien), nom_prem(R, Nom, C)) :- lien_nom_cle(Lien, C), M:nom(A, _, Nom, _).
++base(M, nom(R, _), appui(A, _, _, Lien), nom_prem(R, Forme, C)) :-
++    lien_nom_cle(Lien, C), M:nom(A, _, Nom, _),
++    ( M:nom_sans_titre(A, Court) -> Forme = titre(Nom, Court) ; Forme = Nom ).
+ base(_, propriete(R, _), appui(_, _, _, Lien), propriete(R, W)) :- lien_s0(Lien, W, _).
+ base(_, evenement(V, _), appui(_, _, _, Lien), evenement(V, W)) :- lien_s0(Lien, W, _).
+ base(_, relation(R1, _, R2), appui(_, _, _, Lien), relation(R1, W, R2)) :- lien_s0(Lien, W, _).
+@@ -1449,7 +1629,8 @@ minimales(Ss0, Ms) :- sort(Ss0, Ss), findall(S, ( member(S, Ss), \+ ( member(T,
+ % L'échéance (option echeance(T)) couvre la requête entière, mise en forme comprise (comme le faisait temps(S)) ; dépassée,
+ % le résultat est celui de temps(S) dépassé, même si une solution certifiable vraie avait été trouvée (comportement de
+ % satisfaire/5 avec temps(S), gardé tel quel ; docs/NOYAU.md, § 4.5).
+-resoudre(K, M, Id, F, Opts, Resultat) :-
++resoudre(K, M, Id, F0, Opts, Resultat) :-
++    interne(F0, F),                               % la désignation relationnelle : forme interne (en-tête)
+     poser_langues(M, Opts), poser_preference(M, Opts),
+     retractall(M:echeance(_)),
+     retractall(M:cert(_)),                        % le module sert à toute la liste : aucune certification de la requête d'avant (Q3)
+@@ -1502,8 +1683,9 @@ statut_certifie(K, M, Id, F, Cert, Statut, Elements) :-
+ % un contradictoire, avec sa nature : interne (un même énonciateur des deux côtés) ou documentaire
+ contradiction(K, M, F, S, contradictoire(S, Nature, Atomes)) :-
+     requetes:atomes(F, As),
+-    findall(A-Qp-Qn, ( member(_-A, As), requetes:atome(A), lie(A, S, Ai),
+-                       setof(Q, Ap^appui(K, M, Ai, pos, Q, Ap), Qp), setof(Q, Ap^appui(K, M, Ai, neg, Q, Ap), Qn) ), Atomes),
++    findall(E-Qp-Qn, ( member(_-A, As), atome_i(A), lie(A, S, Ai),
++                       setof(Q, Ap^appui(K, M, Ai, pos, Q, Ap), Qp), setof(Q, Ap^appui(K, M, Ai, neg, Q, Ap), Qn), externe(A, E) ),
++            Atomes),
+     ( member(_-Qp-Qn, Atomes), member(Q, Qp), memberchk(Q, Qn) -> Nature = interne ; Nature = documentaire ).
+ 
+ % une réfutation (D31) : sa portée (la substitution partielle qu'elle réfute, jamais la notation ni le document) et ses
+@@ -1511,7 +1693,7 @@ contradiction(K, M, F, S, contradictoire(S, Nature, Atomes)) :-
+ % de K, avec sa source, pour une contrainte)
+ refutation(K, M, F, S, refutation(S, substitution, Fondements)) :-
+     requetes:atomes(F, As),
+-    findall(Q, ( member(_-A, As), requetes:atome(A), lie(A, S, Ai), appui(K, M, Ai, neg, Q, _) ), Qs),
++    findall(Q, ( member(_-A, As), atome_i(A), lie(A, S, Ai), appui(K, M, Ai, neg, Q, _) ), Qs),
+     findall(documentaire(Src),
+             ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
+               contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]), Co = meme(X1, Y1), memberchk(X1-A1, S),
+@@ -1524,15 +1706,15 @@ refutation(K, M, F, S, refutation(S, substitution, Fondements)) :-
+                      ; true ) ), Ts),
+     append([Qs, Ds, Ts], Fs0), sort(Fs0, Fondements).
+ 
+-regime(F, classement) :- requetes:atomes(F, As), forall(( member(_-A, As), requetes:atome(A) ), A = genre(_)), !.
++regime(F, classement) :- requetes:atomes(F, As), forall(( member(_-A, As), atome_i(A) ), A = genre(_)), !.
+ regime(_, figuration).
+ 
+ preuve(K, M, Id, Rg, cert(Cl, S, Sel), preuve(Id, [noyau(V), connaissances(Vk), graphe(H), langues(LT, LQ)], Rg, S, Js, Hs)) :-
+     version_noyau(V), K:version(Vk), M:empreinte(H), M:langues(LT, LQ),
+-    findall(C-A, ( member(C-A, Sel), requetes:atome(A) ), CAs), pairs_values(CAs, As),
++    findall(C-A, ( member(C-A, Sel), atome_i(A) ), CAs), pairs_values(CAs, As),
+     hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es), classes_distinctes(K, M, S, Sel, Ds),
+     retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix),      % les mêmes appuis que la certification (lot 4)
+-    findall(j(C, A, Ap), ( nth1(I, CAs, C-A), nth1(I, Choix, r(_, Ap, _)) ), Ja),
++    findall(j(C, E, Ap), ( nth1(I, CAs, C-A), nth1(I, Choix, r(_, Ap, _)), externe(A, E) ), Ja),
+     findall(j(C, Co, contrainte(J)), ( member(C-Co, Sel), requetes:contrainte(Co),
+                                        contrainte_valeur(K, M, Co, S, X), justification(X, J) ), Jc),
+     append(Ja, Jc, Js0), sort(Js0, Js),
+@@ -1546,8 +1728,15 @@ justification(h(_), hypothese).
+ partiel(K, M, F, partiel(Sat, Manq)) :-
+     retractall(M:limite(_)), M:langues(_, LQ),
+     requetes:atomes(F, As),
+-    findall(C-A, ( member(C-A, As), requetes:atome(A), instancier(A, [], Ai, _), once(appui_(K, M, LQ, Ai, pos, _, _)) ), Sat),
+-    findall(C-A, ( member(C-A, As), requetes:atome(A), \+ memberchk(C-A, Sat) ), Manq).
++    findall(C-A, ( member(C-A, As), atome_i(A), instancier(A, [], Ai, _), once(appui_(K, M, LQ, Ai, pos, _, _)) ), Sat0),
++    findall(C-A, ( member(C-A, As), atome_i(A), \+ memberchk(C-A, Sat0) ), Manq0),
++    maplist(atome_externe, Sat0, Sat), maplist(atome_externe, Manq0, Manq).
++atome_externe(C-A, C-E) :- externe(A, E).
++
++% la vue (solutions_classees/5) rend les atomes de la requête
++vue_externe(vue(Cert0, Cmin, NCmin, Fmin), vue(Cert, Cmin, NCmin, Fmin)) :-
++    maplist([cert(Cl, S, Sel0), cert(Cl, S, Sel)]>>maplist(selection_externe, Sel0, Sel), Cert0, Cert).
++selection_externe(C-A, C-E) :- externe(A, E).
+ 
+ % =================================================================================================================
+ % Le lien lexical de 0.3, pour les K au format 0.3 (K:sens/3, connaissances_en/fr) : l'option de sûreté X2 du lecteur
+diff --git a/oedipamaas/socle/satisfaction_reference.pl b/oedipamaas/socle/satisfaction_reference.pl
+index da606b0d..52711364 100644
+--- a/oedipamaas/socle/satisfaction_reference.pl
++++ b/oedipamaas/socle/satisfaction_reference.pl
+@@ -30,6 +30,16 @@
+     statut_reference(+K, +Graphe, +Requete, +Options, -Statut)
+     preuves_reference(+K, +Graphe, +Requete, +Options, -Preuves)    une preuve 0.4 par solution certifiable, dans l ordre standard de preuve/6
+     satisfaire_reference(+K, +Graphe, +Requete, +Options, -resultat(Statut, Preuves, complet))
++    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 14 ; les derniers l'emportent) :
++    le constructeur relationnelle(P, R, X, Atomes) est une conjonction dont les atomes portent une marque interne
++    dr(Chemin, R, Atome) ; leurs appuis POSITIFS sont restreints (section « La désignation relationnelle »), leurs appuis
++    négatifs sont ceux de l'atome ordinaire (N1). La notation de la branche se traite comme la prémisse de nom(P, Ks) (§ 14, D-1) :
++    une négation certaine de Ks sur la classe de p retire les appuis positifs, une négation possible ajoute
++    negation_autre_designation(nom(R, Ks)). Toute preuve dont la sélection passe par la branche porte, en plus des
++    hypothèses ordinaires, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : jamais certifiée (D-R2).
++    La marque interne n'apparaît ni dans la vue ni dans la preuve. Les classes fermées (marques du génitif, modifieurs non
++    subsectifs) sont celles de ressources_designation.pl, qui est une ressource et non une règle.
++
+     Options : [langue_requete(LQ)], obligatoire ; toute autre option est une erreur options_invalides(...).
+     vue_reference/4 et statut_reference/4 (l'appel de 0.3, sans options) lèvent options_invalides : jamais de langue
+     de requête devinée.
+@@ -41,6 +51,7 @@
+ :- use_module(library(apply)).
+ :- use_module(library(pairs)).
+ :- use_module(library(error)).
++:- use_module(ressources_designation, [marque_relation/2, mot_non_subsectif/3]).
+ 
+ vue_reference(_, _, _, _) :-
+     throw(error(options_invalides(langue_requete_obligatoire),
+@@ -77,6 +88,7 @@ contexte(K, G, Opts, ctx(K, G, LT, LQ, [])) :-
+                             ;   throw(error(options_invalides(option_inconnue(O)), _)) )),
+     findall(L, member(doc(L, _), G), Ls),
+     (   Ls = [LT] -> true ; throw(error(options_invalides(doc_2_absent_ou_multiple(Ls)), _)) ),
++    au_plus_un_nom_sans_titre(G),
+     inv_k5(ctx(K, G, LT, LQ, [])).
+ 
+ % INV-K5 (§ 6), précondition de K : aucun alias certain entre deux individus certainement distincts. Contrôlée à la première
+@@ -117,12 +129,14 @@ signature_k(K, Sig) :-
+ vue_reference(K, G, Q, Opts, Vue) :- vue_et_preuves(K, G, Q, Opts, Vue, _).
+ preuves_reference(K, G, Q, Opts, Ps) :- vue_et_preuves(K, G, Q, Opts, _, Ps).
+ 
+-vue_et_preuves(K, G, requete(Id, F), Opts, vue(Cert, Cmin, NCmin, Fmin), Preuves) :-
++vue_et_preuves(K, G, requete(Id, F0), Opts, vue(Cert, Cmin, NCmin, Fmin), Preuves) :-
+     contexte(K, G, Opts, C),
++    marquer(F0, [], F),
++    variables_de_branche_propres(F0),
+     vars_formule(F, Vs),
+-    findall(cert(Cl, S, Sel)-Pr,
++    findall(cert(Cl, S, SelN)-Pr,
+             ( selection(F, [], Sel0), sort(Sel0, Sel), vars_atomes(Sel, VsS), totale(G, F, VsS, S0), sort(S0, S),
+-              certifiable(C, Sel, S, Cl, Co, Jc), preuve(C, Id, F, S, Sel, Cl, Co, Jc, Pr) ), Cp0),
++              certifiable(C, Sel, S, Cl, Co, Jc), preuve(C, Id, F, S, Sel, Cl, Co, Jc, Pr), maplist(nu_chemin, Sel, SelN) ), Cp0),
+     sort(Cp0, Cp), pairs_keys_values(Cp, Cert, Preuves0),
+     sort(Preuves0, Preuves),                                  % NOYAU 0.4, point 11 : l'ordre standard des termes preuve/6
+     findall(S-V, ( partielle(G, F, Vs, S0), sort(S0, S), ancree(C, F, S), valeur(C, F, S, V) ), SVs),
+@@ -133,9 +147,52 @@ vue_et_preuves(K, G, requete(Id, F), Opts, vue(Cert, Cmin, NCmin, Fmin), Preuves
+ % --- Formules, sélections, variables ---------------------------------------------------------------------------------
+ 
+ atome(type(_, _)). atome(nom(_, _)). atome(propriete(_, _)). atome(evenement(_, _)). atome(role(_, _, _)).
+-atome(relation(_, _, _)). atome(genre(_)).
++atome(relation(_, _, _)). atome(genre(_)). atome(dr(_, _, _)).
+ contrainte(meme(_, _)). contrainte(distincts(_, _)). contrainte(nombre(_, _)).
+ 
++% marquer(F, Chemin, F1) : chaque branche relationnelle devient un « et » dont les atomes portent dr(CheminDeLaBranche, R, A) ;
++% les chemins sont ceux de la requête (l'enfant I d'une branche est l'atome I). Une branche de forme invalide est une erreur.
++marquer(et(Fs), Ch, et(Gs)) :- !, marquer_liste(Fs, Ch, 1, Gs).
++marquer(ou(Fs), Ch, ou(Gs)) :- !, marquer_liste(Fs, Ch, 1, Gs).
++marquer(relationnelle(P, R, X, As), Ch, et(Gs)) :- !,
++    (   forme_de_branche(P, R, X, As) -> maplist(marquer_atome(Ch, R), As, Gs)
++    ;   throw(error(requete_invalide(branche_relationnelle_mal_formee(relationnelle(P, R, X, As))), _))
++    ).
++marquer(A, _, A).
++marquer_liste([], _, _, []).
++marquer_liste([F|Fs], Ch, I, [G|Gs]) :- append(Ch, [I], Ch1), marquer(F, Ch1, G), I1 is I + 1, marquer_liste(Fs, Ch, I1, Gs).
++marquer_atome(Ch, R, ou(Rels), ou(Ms)) :- !, maplist(marquer_un(Ch, R), Rels, Ms).
++marquer_atome(Ch, R, A, dr(Ch, R, A)).
++marquer_un(Ch, R, A, dr(Ch, R, A)).
++forme_de_branche(P, r(Nb, Tete, Tetes, Ks), X, [type(P1, Tete1), D, nom(X1, KsX)]) :-
++    P = v(Np), X = v(Nx), atom(Np), atom(Nx), Np \== Nx, P1 == P, X1 == X,
++    memberchk(Nb, [singulier, pluriel]), atom(Tete), Tete1 == Tete,
++    cles_closes(Tetes), cles_closes(Ks), cles_closes(KsX),
++    (   D = ou(Rels) -> is_list(Rels), Rels = [_, _|_], maplist(marque_de_branche(P, X), Rels)
++    ;   marque_de_branche(P, X, D)
++    ).
++marque_de_branche(P, X, R) :- R = relation(P1, M, X1), P1 == P, X1 == X, atom(M).
++% N4, § 9 (G) : la variable du possesseur d'une branche n'est lue nulle part hors d'elle (deux branches au même X comprises)
++variables_de_branche_propres(F) :-
++    findall(Ch-X, branche_en(F, [], Ch, X), Bs),
++    findall(Pos-Vs, ( feuille_en(F, [], Pos, L), vars_formule(L, Vs) ), Ls),
++    (   member(Ch-X, Bs), member(Pos-Vs, Ls), \+ append(Ch, _, Pos), memberchk(X, Vs)
++    ->  throw(error(requete_invalide(variable_de_branche_partagee(X)), _))
++    ;   true
++    ).
++% les fils d'un noeud de la formule, avec leur chemin
++enfant_en(F, P, G, P1) :-
++    ( F = et(Fs) -> true ; F = ou(Fs) -> true ; F = relationnelle(_, _, _, Fs) ),
++    nth1(I, Fs, G), append(P, [I], P1).
++branche_en(relationnelle(_, _, X, _), Ch, Ch, X).
++branche_en(F, P, Ch, X) :- compound(F), enfant_en(F, P, G, P1), branche_en(G, P1, Ch, X).
++feuille_en(F, P, Pos, L) :- ( F = et(_) ; F = ou(_) ; F = relationnelle(_, _, _, _) ), !, enfant_en(F, P, G, P1), feuille_en(G, P1, Pos, L).
++feuille_en(F, P, P, F).
++cles_closes(L) :- is_list(L), L \== [], maplist(atom, L).
++nu(dr(_, _, A), A) :- !.
++nu(A, A).
++nu_chemin(C-A0, C-A) :- nu(A0, A).
++
+ feuilles(et(Fs), Ls) :- !, maplist(feuilles, Fs, Lss), append(Lss, Ls).
+ feuilles(ou(Fs), Ls) :- !, maplist(feuilles, Fs, Lss), append(Lss, Ls).
+ feuilles(L, [L]).
+@@ -382,6 +439,7 @@ fait_sur_couple(C, _, _, N, S, F) :-
+ 
+ % neg_q(C, L, S, A, Statut, Q) : une négation de l'atome A (lu dans L) sous S ; une liste de noms n'est niée que si
+ % chacun l'est (D24) : seulement certaine
++neg_q(C, L, S, dr(_, _, A), Stat, Q) :- !, neg_q(C, L, S, A, Stat, Q).          % N1 : les négations sont les ordinaires
+ neg_q(C, L, S, nom(X, Ks), certaine, _) :- !,                       % § 6 : la négation d'un nom (D24 : chaque clé de Ks est touchée)
+     val(S, X, R), nie_liste(C, L, R, Ks, certaine).
+ neg_q(C, L, S, nom_cite(X, Cl, Nom), certaine, _) :- !,                % § 6 : la prémisse d'un nom (l'atome nom(R, [Cl]) lu dans LT)
+@@ -394,6 +452,10 @@ hyps_neg(C, L, nom(R, Ks), Hs) :- !,                                    % § 6 :
+     (   nie_liste(C, L, R, Ks, certaine) -> Hs = []
+     ;   nie_liste(C, L, R, Ks, possible) -> Hs = [hyp(designation, negation_autre_designation(nom(R, Ks)))]
+     ;   Hs = [] ).
++hyps_neg(C, L, notation(R, Ks), Hs) :- !,                               % § 14 (D-1) : la liste entière de la notation
++    (   nie_liste(C, L, R, Ks, certaine) -> Hs = []
++    ;   nie_liste(C, L, R, Ks, possible) -> Hs = [hyp(designation, negation_autre_designation(nom(R, Ks)))]
++    ;   Hs = [] ).
+ hyps_neg(C, L, nom_cite(R, Cl, Nom), Hs) :- !,                           % § 6 : la prémisse, niée possiblement
+     (   prem_niee(C, L, R, Cl, Nom, certaine) -> Hs = []
+     ;   prem_niee(C, L, R, Cl, Nom, possible) -> Hs = [hyp(designation, negation_autre_designation(nom(R, [Cl])))]
+@@ -410,15 +472,17 @@ hyp_de_statut(C, L, Ag, connaissance(Fs), hyp(Nat, negation_non_etablie(L, Ag, F
+ % appui(C, S, A, Signe) : un appui de ce signe existe pour l'atome A (lu dans LQ) entièrement lié sous S ; pos, ou
+ % neg (une négation certaine)
+ appui(C, S, A, pos) :-
+-    base(C, S, A, any, b(_, _, _, _, _, _, _, Lex)),
++    base(C, S, A, any, b(_, _, _, O, _, _, _, Lex)),
+     (   Lex = lex(Cat, W, T) -> positif(C, Cat, W, T)
+     ;   Lex = nom(Cl, Ks) -> liens_nom(C, _, Cl, Ks, [_|_])
++    ;   Lex = meme_sens(W, Tete, Tetes) -> once(lien_meme_sens(C, O, W, Tete, Tetes, _, _, _))
+     ;   true ).
+ appui(C, S, A, neg) :- C = ctx(_, _, _, LQ, _), neg_q(C, LQ, S, A, certaine, _).
+ 
+ % base(C, S, A, Mode, b(Assertion, Entite, Passage, Occurrence, B, Es, Vs, Lex)) : les appuis de la forme de A ;
+ % B : l'assertion reformée avec son propre mot ; Es, Vs : les entités et événements que l'appui cite ; Lex : le lien
+ % lexical qu'il demande
++base(C, S, dr(_, R, A), Mo, B) :- !, base_branche(C, S, R, A, Mo, B).
+ base(C, S, type(X, T), Mo, b(E, E, P, E, type(X, W), [E], [], lex(n, W, T))) :-
+     C = ctx(_, G, _, _, _),
+     val(S, X, R), member(entite(E, W, P), G), W \== nom_propre, dans_la_classe(G, E, R), qual(G, Mo, E, pos, represente).
+@@ -445,6 +509,136 @@ base(C, _, genre(T), Mo, b(E, E, P, E, genre(W), [], [], lex(n, W, T))) :-
+     C = ctx(_, G, _, _, _),
+     member(entite(E, W, P), G), W \== nom_propre, qual(G, Mo, E, pos, oeuvre).
+ 
++% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) -----------------------------------
++%
++% Les appuis positifs d'un atome de la branche. R = r(Nombre, Tete, Tetes, Ks). Aucun appui négatif n'est défini ici : la
++% négation est celle de l'atome ordinaire (N1). Mo : any (la valeur de Belnap) ou auteur (la certification).
++
++% type(P, Tete) : la tête admise, présente, au même synset que R (D-R6 : aucun pas)
++base_branche(C, S, R, type(X, T), Mo, b(E, E, P, E, type(X, W), [E], [], meme_sens(W, T, Tetes))) :-
++    C = ctx(_, G, _, _, _), R = r(_, _, Tetes, _),
++    val(S, X, Cl), member(entite(E, W, P), G), W \== nom_propre, dans_la_classe(G, E, Cl),
++    qual(G, Mo, E, pos, represente),
++    tete_admise(C, R, E, Cl).
++% relation(P, M, X) : le mot du texte, dans la langue de la requête (P-2), lié à la marque par les règles ordinaires des sens
++% (§ 9, A) ; la tête E1 est présente, admise et au même
++% synset ; le complément E2 n'a pas à être présent (Q-2) et n'est pas coordonné ; la tête n'a pas d'autre relatum (P-7, c5)
++base_branche(C, S, R, relation(X, M, Y), Mo,
++             b(A, E1, P, A, relation(X, M, Y), [E1, E2], [], lex(r, M, M))) :-
++    C = ctx(_, G, LT, LQ, _), R = r(_, Tete, Tetes, _),
++    LT == LQ, marque_relation(LT, M),
++    val(S, X, R1), val(S, Y, R2),
++    member(relation(A, E1, M, E2, P), G), dans_la_classe(G, E1, R1), dans_la_classe(G, E2, R2),
++    qual(G, Mo, A, pos, represente), pres(G, Mo, E1),
++    \+ member(coordonne(E2), G),
++    \+ autre_relatum(G, LT, R1, R2),
++    member(entite(E1, W1, _), G), W1 \== nom_propre,
++    tete_admise(C, R, E1, R1),
++    once(sens_meme_synset(C, W1, Tete, Tetes, _)).
++% nom(X, KsX) : le porteur n'est que nommé (D-R8, § 9 H : toute portée) ; le nom est celui sans titre de
++% personne s'il existe (D-R7) ; un nom qui continue ne désigne pas (§§ 7.2 à 7.4 de R-P)
++base_branche(C, S, _, nom(X, Ks), Mo, b(A, E, P, A, nom_cite(X, Cl, Nom), [E], [], nom(Cl, Ks))) :-
++    C = ctx(K, G, _, _, _),
++    val(S, X, R), member(nom(A, E, Nom0, P), G), dans_la_classe(G, E, R),
++    nomme(G, Mo, A), nomme(G, Mo, E),
++    \+ member(nom_incomplet(A), G),
++    nom_effectif(G, A, Nom0, Nom),
++    K:cle_de_nom(Nom, Cl).
++
++% P-7, contre-modèle c5 (« the sons of Noah and of Lot » : une entité, deux relata) : la tête (classe R1) a, par une marque du
++% génitif ou du complément de nom, un relatum hors de la classe R2. Comme pour la portée, l'assertion de relation compte quelle
++% que soit sa polarité : la désignation est alors seulement absente (N1).
++autre_relatum(G, LT, R1, R2) :-
++    member(relation(_, E3, M, E4, _), G), marque_relation(LT, M), dans_la_classe(G, E3, R1), \+ dans_la_classe(G, E4, R2), !.
++
++nomme(G, Mo, A) :-
++    qualifie(G, A, pos, _, Q), ( Mo == auteur -> Q == auteur ; true ), !.            % § 9, H : toute portée
++
++nom_effectif(G, A, Nom0, Nom) :- ( memberchk(nom_sans_titre(A, N), G) -> Nom = N ; Nom = Nom0 ).   % au plus un (contexte/4)
++
++% le contrat des assertions : au plus un nom_sans_titre par assertion de nom ; un graphe qui en donne deux est refusé
++au_plus_un_nom_sans_titre(G) :-
++    findall(A, member(nom_sans_titre(A, _), G), As0), msort(As0, As),
++    (   append(_, [A1, A2|_], As), A1 == A2 -> throw(error(graphe_invalide(nom_sans_titre_multiple(A1)), _)) ; true ).
++
++% la tête admise (interface § 2.3, Q-1) : E, de classe Cl, a le nombre de la notation et lui seul, un déterminant défini ou un
++% génitif, n'est pas partitive, n'a ni modifieur non subsectif ni propriété de la classe fermée, n'est pas le complément d'une
++% personne (§ 9, P-6), et ne porte aucun nom certainement distinct de ceux de la notation (D-R2)
++tete_admise(C, r(Nb, _, _, Ks), E, Cl) :-
++    C = ctx(_, G, _, _, _),
++    memberchk(nombre_grammatical(E, Nb), G),
++    \+ ( member(nombre_grammatical(E, N2), G), N2 \== Nb ),
++    once(member(determination(E, _), G)),
++    \+ member(quantification(E, partitif), G),
++    \+ ( member(modifieur_non_subsectif(E2), G), dans_la_classe(G, E2, Cl) ),     % § 9, E : toute la classe
++    \+ classe_non_subsective(C, Cl),
++    \+ complement_d_une_personne(C, Cl),
++    \+ notation_niee_certaine(C, Cl, Ks),
++    \+ nom_porte_distinct(C, Cl, Ks).
++
++% § 14 (D-1, option (a)) : l'hypothèse relationnelle se traite comme la prémisse de nom(v(p), Ks), lue dans la langue de la
++% requête : une négation certaine de Ks (D24 : chaque clé touchée) sur la classe de p retire à la branche tout appui positif
++% (aucun appui négatif n'est ajouté : N1) ; une négation possible ajoute negation_autre_designation (hyps_des_notations/3)
++notation_niee_certaine(C, Cl, Ks) :- C = ctx(_, _, _, LQ, _), nie_liste(C, LQ, Cl, Ks, certaine).
++
++% § 14, B-2 : le test est celui des ressources (mot_non_subsectif/3 : minuscules, préfixe « ex- »), sur le mot de toute
++% propriété de la classe et sur le mot de toute mention de la classe (« ex-wife », « ex-épouse » : le préfixe seulement)
++classe_non_subsective(C, Cl) :-
++    C = ctx(_, G, LT, _, _),
++    (   member(propriete(_, E, W, _), G), Sorte = propriete ; member(entite(E, W, _), G), Sorte = nom ),
++    dans_la_classe(G, E, Cl), mot_non_subsectif(Sorte, LT, W), !.
++
++% P-6 (§§ 9 et 10) : la classe est le complément, par une marque du génitif ou du complément de nom, d'une autre classe dont
++% une mention, quelle qu'elle soit (coréférentes comprises), est un nom de personne (tete_personne/1) ; quelles que soient la
++% polarité de la relation et la présence de cette entité (B, I). Le critère lexical (§ 11 : le premier sens nominal de
++% WordNet descend de person.n.01) est jugé par le lecteur, qui écrit le trait ; ici, seul ce fait est lu. Le mot se rejuge à
++% part depuis les sources de WordNet (tete_personne_reference.pl, que ce module ne charge pas)
++complement_d_une_personne(C, Cl) :-
++    C = ctx(_, G, LT, _, _),
++    member(relation(_, E1, M, E2, _), G), marque_relation(LT, M), dans_la_classe(G, E2, Cl),
++    \+ dans_la_classe(G, E1, Cl), dans_la_classe(G, E1, R1),
++    member(tete_personne(E), G), dans_la_classe(G, E, R1), !.
++
++% D-R2 : un nom porté par la classe (assertion positive ; lu sans son titre de personne, § 9 C) désigne des individus tous
++% certainement distincts de tous ceux des clés de la notation
++nom_porte_distinct(C, Cl, Ks) :-
++    C = ctx(K, G, LT, LQ, _),
++    member(nom(A, E, Nom0, _), G), dans_la_classe(G, E, Cl), memberchk(polarite(A, pos), G),
++    nom_effectif(G, A, Nom0, Nom),
++    K:cle_de_nom(Nom, Clef), dom_k(C, LT, Clef, Is), Is \== [],
++    cibles_k(C, LQ, Ks, Js), Js \== [],
++    forall(( member(I, Is), member(J, Js) ), distincts_certains(C, I, J, _)), !.
++
++% S0, un sens du mot W qui est un nœud de la tête dans la langue de la requête ET d'un des lemmes anglais : le même synset
++sens_meme_synset(C, W, Tete, Tetes, S0) :-
++    C = ctx(_, _, LT, LQ, _),
++    sens_k(C, LT, n, W, Ss), member(S0, Ss),
++    noeuds_k(C, LQ, n, Tete, Nq), memberchk(S0, Nq),
++    once(( member(T, Tetes), noeuds_k(C, en, n, T, Ne), memberchk(S0, Ne) )).
++
++% un lien lexical de la tête vers Tete dont le sens témoin S0 est au même synset, sans aucun pas (sa chaîne est [S0])
++lien_meme_sens(C, O, W, Tete, Tetes, Lien, Hs, S0) :-
++    liens_lex(C, n, W, Tete, O, Liens),
++    member(lien(Lien, Hs, S0), Liens),
++    temoin_direct(Lien, S0),
++    once(sens_temoin_meme_synset(C, W, Tete, Tetes, S0)).
++temoin_direct(chemin(_, [S0]), S0).
++temoin_direct(couverture(_, S0, Chs), S0) :- memberchk([S0], Chs).
++sens_temoin_meme_synset(C, W, Tete, Tetes, S0) :- sens_meme_synset(C, W, Tete, Tetes, S), S == S0.
++
++% la preuve qui passe par une branche porte une hypothèse par branche de la sélection : Oe, la tête de l'appui de relation ; Ox,
++% l'assertion de nom du possesseur ; Ks, les clés de la notation
++hyps_de_branches(Sel, Co, Hs) :-
++    findall(A, ( member(_-A, Sel), atome(A) ), As),
++    pairs_de(As, Co, Ps),
++    findall(Ch-R, member(dr(Ch, R, _)-_, Ps), Bs0), sort(Bs0, Bs),
++    maplist(hyp_de_branche(Ps), Bs, Hs).
++pairs_de([], [], []).
++pairs_de([A|As], [Cd|Cds], [A-Cd|Ps]) :- pairs_de(As, Cds, Ps).
++hyp_de_branche(Ps, Ch-r(_, Tete, _, Ks), hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks))) :-
++    memberchk(dr(Ch, _, relation(_, _, _))-cand(appui(_, Oe, _, _), _, _, _), Ps),
++    memberchk(dr(Ch, _, nom(_, _))-cand(appui(Ox, _, _, _), _, _, _), Ps).
++
+ % --- Les individus et les noms propres, d'après NOYAU 0.4, § 6 (tranche 2) -----------------------------------------------
+ 
+ % les primitives de K de la tranche 2 ; un K qui ne définit pas une primitive vaut une primitive vide (aucun individu : « sans
+@@ -783,37 +977,40 @@ instancies([A|As], S, [B|Bs]) :- instancie(A, S, B), instancies(As, S, Bs).
+ % les candidats d'un atome : les couples (appui, S0), rangés par nombre d'hypothèses, puis dans l'ordre standard de
+ % (Hypothèses, Appui) ; (Nombre-Hypotheses)-cand(Appui, Occurrence, Premisses, Hypotheses)
+ candidats_atome(C, S, A, Cs) :-
+-    findall((L-Hs)-cand(Appui, Occ, prem(A1, B, Es, Vs), Hs),
+-            ( par_une_cle(A, A1),
++    findall((L-Hs)-cand(Appui, Occ, prem(A0, B, Es, Vs), Hs),
++            ( par_une_cle(A, A1), nu(A1, A0),
+               base(C, S, A1, auteur, b(Ass, Ent, Pass, O, B, Es, Vs, Lex)),
+               lien_de(C, Lex, O, B, Lien, HsL, Occ),
+               Appui = appui(Ass, Ent, Pass, Lien),
+-              premisses_non_niees(C, S, A1, B, Es, Vs),
+-              hyps_negs(C, S, A1, B, Es, Vs, HsN), append(HsL, HsN, Hs0), sort(Hs0, Hs), length(Hs, L) ), Cs0),
++              premisses_non_niees(C, S, A0, B, Es, Vs),
++              hyps_negs(C, S, A0, B, Es, Vs, HsN), append(HsL, HsN, Hs0), sort(Hs0, Hs), length(Hs, L) ), Cs0),
+     Cs0 \== [], msort(Cs0, Cs).
+ % § 6 : nom(X, Ks) est la disjonction de ses clés ; un appui passe par une clé Kq de Ks (les candidats de toutes les clés sont rangés ensemble)
+ par_une_cle(nom(X, Ks), nom(X, [Kq])) :- !, member(Kq, Ks).
++par_une_cle(dr(Ch, R, A), dr(Ch, R, A1)) :- !, par_une_cle(A, A1).
+ par_une_cle(A, A).
+ lien_de(C, lex(Cat, W, T), O, B, Lien, Hs, occ(O, Cat, W, S0, B)) :-
+     liens_lex(C, Cat, W, T, O, Liens), member(lien(Lien, Hs, S0), Liens).
+ lien_de(C, nom(Cl, Ks), O, _, Lien, Hs, nomocc(O, Cl, Ks)) :-
+     liens_nom(C, O, Cl, Ks, Liens), member(lien(Lien, Hs), Liens).
++lien_de(C, meme_sens(W, Tete, Tetes), O, B, Lien, Hs, occ(O, n, W, S0, B)) :-
++    lien_meme_sens(C, O, W, Tete, Tetes, Lien, Hs, S0).
+ lien_de(_, role, _, _, egal, [], nolex).
+ 
+ % les combinaisons de candidats, dans l'ordre lexicographique des atomes ; la première qui satisfait les
+ % incompatibilités INC-1 à INC-4 (hypothèses des contraintes comprises)
+-choisir_candidats(C, S, Css, Jc, Hc, Co, Hs) :-
++choisir_candidats(C, S, Css, Jc, Hc, Ns, Co, Hs) :-
+     findall(Co0, combinaison(Css, Co0), Cos),
+     member(Co, Cos),
+     findall(H, ( member(cand(_, _, _, Hx), Co), member(H, Hx) ), Hs1), append(Hc, Hs1, Hs2), sort(Hs2, Hs),
+-    compatibles(C, S, Co, Jc, Hs), !.
++    compatibles(C, S, Co, Jc, Ns, Hs), !.
+ combinaison([], []).
+ combinaison([Cs|Css], [Cd|Co]) :- member(_-Cd, Cs), combinaison(Css, Co).
+ 
+ % --- Les incompatibilités, d'après NOYAU 0.4, § 2 --------------------------------------------------------------------
+ 
+-compatibles(C, S, Co, Jc, Hs) :-
+-    inc1(Co), inc2(C, S, Co), inc3(C, Hs), inc4(C, S, Co, Jc, Hs), inc5(C, S, Co), inc6(C, S, Co, Jc).
++compatibles(C, S, Co, Jc, Ns, Hs) :-
++    inc1(Co), inc2(C, S, Co), inc3(C, Hs), inc4(C, S, Co, Jc, Ns, Hs), inc5(C, S, Co), inc6(C, S, Co, Jc).
+ occurrences(Co, Os) :- findall(Oc, ( member(cand(_, Oc, _, _), Co), Oc = occ(_, _, _, _, _) ), Os).
+ % INC-1 : une occurrence, un sens témoin
+ inc1(Co) :- occurrences(Co, Os), forall(( member(occ(O, _, _, S1, _), Os), member(occ(O, _, _, S2, _), Os) ), S1 == S2).
+@@ -844,12 +1041,13 @@ inclut_tous(C, Ns, S) :- forall(member(N, Ns), atteint_inclus(C, tout, N, S)).
+ % (etablie(distinct(E1, E2)), nombre(E)) ; (b) aucune négation_non_etablie de la preuve ne devient certaine ni possible
+ % par lecture (§ 3.3 : des pas inclus certains et des faits de sens certains) ; (c) (B4, tranche 2) K, ces faits tenus pour certains, reste
+ % conforme à INV-K5 : aucun fait distincts certain n'a ses extrémités reliées par des alias certains (dont ceux que ces faits promeuvent)
+-inc4(C, S, Co, Jc, Hs) :-
++inc4(C, S, Co, Jc, Ns, Hs) :-
+     C = ctx(K, G, LT, LQ, Ex),
+     findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs0), append(Ex, Fs0, Fs1), sort(Fs1, Fs),
+     C2 = ctx(K, G, LT, LQ, Fs),
+     \+ ( Fs \== [], distincts_k(K, A0, B0, Src0), certain(C2, distincts(A0, B0, Src0)), reliees(C2, certain, A0, B0) ),
+     forall(member(cand(_, _, prem(A, B, Es, Vs), _), Co), premisses_non_niees(C2, S, A, B, Es, Vs)),
++    forall(member(n(Rn, Ksn), Ns), \+ notation_niee_certaine(C2, Rn, Ksn)),           % D-1 : prémisse de la branche
+     forall(( member(_-j(_, J, _), Jc), entites_justifiees(J, Ej), member(E, Ej) ), \+ existence_niee(C2, E)),
+     forall(member(hyp(_, negation_non_etablie(L, Ag, Faits)), Hs),
+            \+ ( touche(C, Ag, Cat, T, _, W2, _), statut_neg(C, L, Cat, T, W2, connaissance(Faits)),
+@@ -867,9 +1065,20 @@ certifiable(C, Sel, S, Cl, Co, Jc) :-
+     forall(member(_-Ct, PCs), ( lies(Ct, S), contrainte_val(C, S, Ct, X), memberchk(X, [v, h]) )),
+     findall(P-j(Ct, J, Hx), ( member(P-Ct, PCs), justif_contrainte(C, S, Ct, J, Hx) ), Jc),
+     findall(H, ( member(_-j(_, _, Hx), Jc), member(H, Hx) ), Hc0), sort(Hc0, Hc),
+-    choisir_candidats(C, S, Css, Jc, Hc, Co, Hs),
++    notations_de_branches(Sel, S, Ns),
++    choisir_candidats(C, S, Css, Jc, Hc, Ns, Co, Hs0),
++    hyps_de_branches(Sel, Co, HsB),                                    % D-R1, D-R2 : jamais certifiée par une branche
++    hyps_des_notations(C, Ns, HsN),                                    % D-1 : la négation seulement possible de Ks
++    append([Hs0, HsB, HsN], Hs1), sort(Hs1, Hs),
+     ( Hs == [] -> Cl = vraie ; Cl = sous_hypotheses(Hs) ).
+ 
++% n(Classe, Ks) : la notation et la classe de p de chaque branche que la sélection traverse
++notations_de_branches(Sel, S, Ns) :-
++    findall(n(R, Ks), ( member(_-dr(_, r(_, _, _, Ks), type(X, _)), Sel), val(S, X, R) ), Ns0), sort(Ns0, Ns).
++hyps_des_notations(C, Ns, Hs) :-
++    C = ctx(_, _, _, LQ, _),
++    findall(H, ( member(n(R, Ks), Ns), hyps_neg(C, LQ, notation(R, Ks), Hx), member(H, Hx) ), Hs0), sort(Hs0, Hs).
++
+ % la justification d'une contrainte certifiable et ses hypothèses : celles de l'existence des entités qu'elle cite
+ % (une négation seulement possible), ou la distinction supposée
+ justif_contrainte(C, S, meme(X, Y), egalite, Hs) :-
+@@ -903,7 +1112,7 @@ preuve(C, Id, F, S, Sel, Cl, Co, Jc, preuve(Id, Vers, Rg, S, Js, Hs)) :-
+     justifications(Sel, Co, Jc, Js),
+     (   Cl = sous_hypotheses(Hs) -> true ; Hs = [] ).
+ justifications([], _, _, []).
+-justifications([P-A|Sel], Co, Jc, [j(P, A, Ap)|Js]) :- atome(A), !,
+-    Co = [cand(Ap, _, _, _)|Co1], justifications(Sel, Co1, Jc, Js).
++justifications([P-A0|Sel], Co, Jc, [j(P, A, Ap)|Js]) :- atome(A0), !,
++    nu(A0, A), Co = [cand(Ap, _, _, _)|Co1], justifications(Sel, Co1, Jc, Js).
+ justifications([P-Ct|Sel], Co, Jc, [j(P, Ct, contrainte(J))|Js]) :-
+     memberchk(P-j(_, J, _), Jc), justifications(Sel, Co, Jc, Js).
+diff --git a/oedipamaas/socle/tete_personne_reference.pl b/oedipamaas/socle/tete_personne_reference.pl
+new file mode 100644
+index 00000000..2e7d6478
+--- /dev/null
++++ b/oedipamaas/socle/tete_personne_reference.pl
+@@ -0,0 +1,139 @@
++/*  Vérification indépendante du terme tete_personne/1 (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 11 à § 13).
++
++    L'oracle (satisfaction_reference.pl) et le vérificateur (verificateur.pl) LISENT tete_personne(E) dans le graphe : c'est le
++    lecteur qui juge le mot. Ce module rejuge le mot depuis les sources brutes (WordNet 3.0 en Prolog : wn_s.pl, wn_hyp.pl ;
++    WOLF : wn-data-fra.tab), sans la base compilée, sans le lecteur et sans le moteur. Ni l'oracle ni le vérificateur ne le
++    chargent : il sert aux tests et aux comparaisons.
++
++    Règle :
++    - seuls les synsets nominaux comptent (§ 12) ;
++    - on monte à person.n.01 par les seules hyperonymies : les instances ne comptent pas (§ 12) ;
++    - anglais : le mot est un nom de personne si son premier sens nominal descend de person.n.01 (§ 11) ;
++    - français : le rang d'un synset WOLF est le rang WordNet de ce synset pour son mot de tête anglais (mot 1 de wn_s.pl) ;
++      le premier rang du mot français est le minimum parmi ses synsets nominaux ; à égalité, au moins un synset de premier
++      rang qui descend de person.n.01 suffit (§ 12) ;
++    - français : le mot est cherché dans WOLF en minuscules, sans confondre les casses : une entrée à majuscule (nom propre,
++      gentilé) n'est pas la tête et ne prête ni son sens ni son rang à son homographe en minuscules (§ 13) ;
++    - un mot sans sens connu n'est pas un nom de personne. */
++:- module(tete_personne_reference, [
++    charger_personnes/2,        % +DossierWordNetProlog, +FichierWolf
++    jugement_personne/3,        % +Langue, +Lemme, -Jugement
++    verifier_tetes_personne/3   % +Langue, +Graphe, -Ecarts
++]).
++:- encoding(utf8).
++:- use_module(library(lists)).
++:- use_module(library(apply)).
++:- use_module(library(aggregate)).
++:- use_module(library(error)).
++:- use_module(library(readutil)).
++:- use_module(ressources_designation, [marque_relation/2]).
++
++% sens(Mot, Synset, Rang) : noms seulement, mot en minuscules ; rang_tete(Synset, Rang) : rang du mot de tête du synset ;
++% wolf_synset(Mot, Synset) : mot tel que WOLF l'écrit
++:- dynamic sens/3, rang_tete/2, hyperonyme/2, wolf_synset/2, charge/0.
++
++personne_n_01(100007846).
++
++charger_personnes(DirWn, Wolf) :-
++    must_be(atom, DirWn), must_be(atom, Wolf),
++    vider,
++    directory_file_path(DirWn, 'wn_s.pl', Fs), directory_file_path(DirWn, 'wn_hyp.pl', Fh),
++    lire_clauses(Fs, noter_sens), lire_clauses(Fh, noter_hyp),
++    lire_wolf(Wolf),
++    forall(member(T, [sens(_, _, _), rang_tete(_, _), hyperonyme(_, _), wolf_synset(_, _)]), exige(T)),
++    % un synset nominal de WOLF sans rang dans WordNet rendrait le minimum faux en silence : on le refuse
++    forall(wolf_synset(Mot, Id), ( rang_tete(Id, _) -> true ; throw(error(existence_error(rang_wordnet, Mot-Id), _)) )),
++    assertz(charge).
++
++vider :-
++    retractall(sens(_, _, _)), retractall(rang_tete(_, _)), retractall(hyperonyme(_, _)),
++    retractall(wolf_synset(_, _)), retractall(charge).
++
++exige(T) :- ( \+ \+ call(T) -> true ; functor(T, Nom, _), throw(error(existence_error(donnees_wordnet, Nom), _)) ).
++
++lire_clauses(Fichier, Noter) :-
++    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire_termes(S, Noter), close(S)).
++lire_termes(S, Noter) :-
++    read_term(S, T, []),
++    (   T == end_of_file -> true
++    ;   call(Noter, T), lire_termes(S, Noter) ).
++
++% les noms : identifiants de synset en 1xxxxxxxx
++nom_synset(Id) :- Id >= 100000000, Id < 200000000.
++noter_sens(s(Id, Num, Mot, _, Rang, _)) :- !,
++    (   nom_synset(Id)
++    ->  downcase_atom(Mot, M), assertz(sens(M, Id, Rang)),
++        ( Num =:= 1 -> assertz(rang_tete(Id, Rang)) ; true )
++    ;   true ).
++noter_sens(_).
++noter_hyp(hyp(A, B)) :- !, ( nom_synset(A) -> assertz(hyperonyme(A, B)) ; true ).
++noter_hyp(_).
++
++% lignes « 00007846-n <tab> fra:lemma <tab> mot »
++lire_wolf(Fichier) :-
++    setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire_lignes(S), close(S)).
++lire_lignes(S) :-
++    read_line_to_string(S, L),
++    (   L == end_of_file -> true
++    ;   noter_wolf(L), lire_lignes(S) ).
++noter_wolf(L) :-
++    (   split_string(L, "\t", "", [Code, Type, Mot0]), sub_string(Type, _, _, 0, "lemma"),
++        string_concat(Chiffres, "-n", Code), number_string(N, Chiffres)
++    ->  Id is 100000000 + N, atom_string(Mot, Mot0), assertz(wolf_synset(Mot, Id))
++    ;   true ).
++
++% --- le jugement -----------------------------------------------------------------------------------------------------
++
++descend_de_personne(Id) :- monter([Id], []).
++monter([X|Pile], Vus) :-
++    (   personne_n_01(X) -> true
++    ;   memberchk(X, Vus) -> monter(Pile, Vus)
++    ;   findall(P, hyperonyme(X, P), Ps), append(Ps, Pile, Pile1), monter(Pile1, [X|Vus]) ).
++
++jugement_personne(Langue, Lemme, Jugement) :-
++    must_be(oneof([en, fr]), Langue), must_be(atom, Lemme),
++    ( charge -> true ; throw(error(existence_error(donnees_wordnet, non_chargees), _)) ),
++    downcase_atom(Lemme, M),
++    premiers_synsets(Langue, M, Ids),
++    ( member(Id, Ids), descend_de_personne(Id) -> J = oui ; J = non ), !,
++    Jugement = J.
++
++% les synsets de premier rang du mot ; la liste est vide pour un mot sans sens nominal connu
++premiers_synsets(en, M, Ids) :-
++    findall(Id, sens(M, Id, 1), Ids0), sort(Ids0, Ids),
++    ( Ids = [_, _|_] -> throw(error(domain_error(un_seul_premier_sens, M-Ids), _)) ; true ).
++premiers_synsets(fr, M, Ids) :-
++    findall(R-Id, ( wolf_synset(M, Id), rang_tete(Id, R) ), Paires),
++    (   aggregate_all(min(R0), member(R0-_, Paires), Min)
++    ->  findall(Id, member(Min-Id, Paires), Ids0), sort(Ids0, Ids)
++    ;   Ids = [] ).
++
++% --- un graphe -------------------------------------------------------------------------------------------------------
++
++% Ecarts :
++%   injustifie(E, Mots)   tete_personne(E) alors qu'aucune mention de sa classe n'est un nom de personne
++%   manquant(E, Mots)     E gouverne par une marque du génitif, une mention de sa classe est un nom de personne, aucun trait
++verifier_tetes_personne(Langue, G, Ecarts) :-
++    must_be(oneof([en, fr]), Langue), must_be(list, G),
++    findall(E, member(tete_personne(E), G), Traits0), sort(Traits0, Traits),
++    findall(E, ( member(relation(_, E, M, _, _), G), marque_relation(Langue, M) ), Gouv0), sort(Gouv0, Gouv),
++    findall(X, ( member(E, Traits), ecart_trait(Langue, G, E, X) ), X1),
++    findall(X, ( member(E, Gouv), ecart_manquant(Langue, G, E, X) ), X2),
++    append(X1, X2, Xs), sort(Xs, Ecarts).
++
++ecart_trait(Langue, G, E, injustifie(E, Mots)) :-
++    mots_de_classe(G, E, Mots),
++    \+ ( member(W, Mots), jugement_personne(Langue, W, oui) ).
++ecart_manquant(Langue, G, E, manquant(E, Mots)) :-
++    classe(G, E, Cl), \+ ( member(E2, Cl), memberchk(tete_personne(E2), G) ),
++    mots_de_classe(G, E, Mots),
++    member(W, Mots), jugement_personne(Langue, W, oui), !.
++
++mot(G, E, W) :- member(entite(E, W, _), G).
++mots_de_classe(G, E, Mots) :- classe(G, E, Cl), findall(W, ( member(E2, Cl), mot(G, E2, W) ), Ws), sort(Ws, Mots).
++% la classe de coréférence
++classe(G, E, Cl) :- fermer(G, [E], [E], Cl).
++fermer(_, [], Cl, Cl).
++fermer(G, [X|Pile], Vus, Cl) :-
++    findall(Y, ( ( member(coref(X, Y), G) ; member(coref(Y, X), G) ), \+ memberchk(Y, Vus) ), Ys0), sort(Ys0, Ys),
++    append(Ys, Vus, Vus1), append(Ys, Pile, Pile1), fermer(G, Pile1, Vus1, Cl).
+diff --git a/oedipamaas/socle/verificateur.pl b/oedipamaas/socle/verificateur.pl
+index a76e8017..01f94358 100644
+--- a/oedipamaas/socle/verificateur.pl
++++ b/oedipamaas/socle/verificateur.pl
+@@ -22,6 +22,15 @@
+     INV-K5 est contrôlée (raison fondements) ; D26 oppose les noms portés aux noms admissibles ; pas d'alias, I0 et témoin documentaire
+     sous leurs formes canoniques.
+ 
++    La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 14) : le constructeur
++    relationnelle(P, R, X, Atomes) se lit comme un « et » pour les chemins et la sélection. Avant les contrôles qui lisent les
++    appuis, chaque appui d'un atome d'une branche est marqué br(Chemin, R, Appui) (marquer_preuve/3), ce qui lui donne les
++    conditions de la branche (section « La désignation relationnelle »). V5 exige en plus, pour chaque branche que la preuve
++    traverse, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : aucune preuve passant par la branche
++    n'est acceptée sans elle, donc aucune n'est certifiée. Les négations restent celles des atomes ordinaires (N1), et la notation
++    de la branche se traite comme la prémisse de nom(P, Ks) (§ 14, D-1) : niée certainement sur la classe de p, la preuve est
++    refusée (V7, pas_d_appui_negatif) ; niée possiblement, elle exige negation_autre_designation(nom(R, Ks)) (V5).
++
+     verifier(+K, +Graphe, +Requete, +Preuve, -Verdict)
+         L'appel de 0.3 : lève une erreur verificateur_appel_obsolete. Aucune langue de requête n'est devinée ni lue dans
+         la preuve ; aucun repli. Les appelants (codage.pl, la commande) passent à verifier/6 à l'intégration.
+@@ -31,6 +40,7 @@
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+ :- use_module(assertions, [valider/2]).
++:- use_module(ressources_designation, [marque_relation/2, mot_non_subsectif/3]).
+ 
+ % la version du noyau pour laquelle ce vérificateur est écrit
+ version_attendue('noyau 0.4').
+@@ -51,10 +61,16 @@ verifier(K, G, Q, LQ, P, Verdict) :-
+     ;   \+ forme_requete(Q)                             -> Verdict = rejete([requete_mal_formee])
+     ;   \+ forme_preuve(P)                              -> Verdict = rejete([preuve_mal_formee])
+     ;   langue_du_texte(G, LT), C = c(K, G, LT, LQ, []),
+-        findall(Nom, ( controle(Nom), \+ catch(etabli(Nom, C, Q, P), E, echec_ou_ressource(E)) ), Rs),
++        marquer_preuve(Q, P, Pm),
++        findall(Nom, ( controle(Nom), preuve_du_controle(Nom, P, Pm, P1),
++                       \+ catch(etabli(Nom, C, Q, P1), E, echec_ou_ressource(E)) ), Rs),
+         ( Rs == [] -> Verdict = accepte ; Verdict = rejete(Rs) )
+     ).
+ 
++% les contrôles de la requête et de la forme lisent la preuve telle quelle ; ceux qui lisent les appuis, la preuve marquée
++preuve_du_controle(Nom, P, Pm, P1) :-
++    ( memberchk(Nom, [requete, versions, langues, regime, chemins, selection]) -> P1 = P ; P1 = Pm ).
++
+ % La validation du graphe (assertions:valider/2), mémorisée par empreinte du graphe. Le vérificateur la calcule lui-même, une fois par
+ % graphe : sa règle est celle de assertions.pl, que le vérificateur lit comme avant ; seul son résultat est gardé (le verdict est le même
+ % avec et sans mémo : tests/plunit/test_commande_04.pl). L'empreinte est celle du terme du graphe (variant_sha1/2, l'ordre compte : deux
+@@ -99,8 +115,9 @@ controle(N) :- member(N, [requete, versions, langues, regime, chemins, selection
+ % --- La forme (§ 4) --------------------------------------------------------------------------------------------------
+ 
+ forme_requete(requete(Id, F)) :-
+-    atom(Id), formule(F),
++    atom(Id), formule(F), variables_de_branche_fraiches(F),
+     \+ ( sous_formule(F, Co), contrainte(Co), vars(Co, Vc), member(V, Vc), evenementielle(F, V) ).  % D35
++formule(relationnelle(P, R, X, As)) :- !, ground(P-R-X-As), branche_de_requete(P, R, X, As), maplist(formule, As).
+ formule(et(Fs)) :- !, is_list(Fs), Fs \== [], maplist(formule, Fs).
+ formule(ou(Fs)) :- !, is_list(Fs), Fs = [_, _|_], maplist(formule, Fs).
+ formule(F) :- ground(F), ( atome(F) ; contrainte(F) ).
+@@ -134,6 +151,8 @@ forme_contenu(connaissance(F, _, Cd)) :- compound(F), nonvar(Cd).
+ forme_contenu(distinction_supposee(X, Y, N1, N2)) :- X = v(_), Y = v(_), is_list(N1), is_list(N2).
+ forme_contenu(designation_supposee(O, Cl, Ks)) :- atom(O), atom(Cl), is_list(Ks), maplist(atom, Ks).
+ forme_contenu(negation_autre_designation(A)) :- compound(A).
++forme_contenu(designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) :-
++    atom(Oe), atom(Tete), atom(Ox), is_list(Ks), Ks \== [], maplist(atom, Ks).
+ forme_appui(A, appui(_, E, P, _)) :- atome(A), atom(E), atom(P).
+ forme_appui(A, contrainte(_)) :- contrainte(A).
+ 
+@@ -234,10 +253,13 @@ niveau(2, C, S, Hs, Js) :-
+ niveau(3, C, S, Hs, Js) :-
+     findall(H, ( member(j(_, A, Ap), Js), atome(A), hyp_requise(C, S, A, Ap, H) ), Hr1),
+     findall(H, ( member(j(_, Co, contrainte(J)), Js), hyp_de_contrainte(C, S, Co, J, H) ), Hr2),
+-    append(Hr1, Hr2, Hr0), sort(Hr0, Hr),
++    findall(H, hyp_de_branche(Js, H), Hr3),                                        % D-R1, D-R2
++    findall(H, hyp_de_notation(C, S, Js, H), Hr4),                                 % D-1 (§ 14)
++    append([Hr1, Hr2, Hr3, Hr4], Hr0), sort(Hr0, Hr),
+     Hs == Hr.
+ niveau(4, C, S, _, Js) :-
+     C = c(_, _, LT, LQ, _),
++    \+ notation_de_branche_niee(C, S, Js),                                         % D-1 (§ 14)
+     \+ ( member(j(_, A, Ap), Js), atome(A), premisse_citee(C, S, A, Ap, B, Es, Vs),
+          (   instancie(A, S, Ag), nie_certain(C, LQ, Ag)
+          ;   instancie(B, S, Bg), nie_certain(C, LT, Bg)
+@@ -256,6 +278,7 @@ nature_dictee(c(K, _, _, _, _), negation_non_etablie(_, _, Fs), N) :-
+ nature_dictee(_, distinction_supposee(_, _, _, _), identite).
+ nature_dictee(_, designation_supposee(_, _, _), designation).
+ nature_dictee(_, negation_autre_designation(_), designation).
++nature_dictee(_, designation_relationnelle_supposee(_, _, _, _), designation).
+ 
+ % --- K : sens, nœuds, fondements --------------------------------------------------------------------------------------
+ 
+@@ -345,12 +368,14 @@ fondement_conforme(C, F, Hs) :-
+ 
+ % mot_cite(C, S, A, Ap, Cat, W, T, O, Lien) : l'appui cite une assertion de mot W (catégorie Cat), pour un atome de type T ;
+ % O est l'occurrence (l'assertion de l'appui) et Lien le lien cité
++mot_cite(C, S, A, br(_, _, Ap), Cat, W, T, O, L) :- mot_cite(C, S, A, Ap, Cat, W, T, O, L).
+ mot_cite(c(_, G, _, _, _), _, type(_, T), appui(E, E, _, L), n, W, T, E, L) :- memberchk(entite(E, W, _), G).
+ mot_cite(c(_, G, _, _, _), _, propriete(_, T), appui(A, _, _, L), a, W, T, A, L) :- memberchk(propriete(A, _, W, _), G).
+ mot_cite(c(_, G, _, _, _), _, evenement(_, T), appui(V, V, _, L), v, W, T, V, L) :- memberchk(evenement(V, W, _), G).
+ mot_cite(c(_, G, _, _, _), _, relation(_, T, _), appui(A, _, _, L), r, W, T, A, L) :- memberchk(relation(A, _, W, _, _), G).
+ mot_cite(c(_, G, _, _, _), _, genre(T), appui(E, E, _, L), n, W, T, E, L) :- memberchk(entite(E, W, _), G).
+ 
++lien_cite_valide(C, _, A, br(_, R, Ap)) :- !, lien_de_branche(C, R, A, Ap).
+ lien_cite_valide(C, S, A, Ap) :-
+     (   mot_cite(C, S, A, Ap, Cat, W, T, _, Lien) -> lien_lexical_valide(C, Cat, W, T, Lien)
+     ;   A = nom(_, Ks), Ap = appui(Ass, _, _, Lien) -> lien_de_nom(C, Ass, Ks, Lien)
+@@ -369,7 +394,10 @@ lien_lexical_valide(C, Cat, W, T, Lien) :-
+ % un lien de nom (§ 6, V3) : designation/3 si chaque individu de Dom(LT, Cle) a une chaîne (recalculé), designation_chaine/2 sinon ;
+ % designation_par_cle/1 si Cle est la clé de Ks et qu'aucune des deux désignations de Cle n'est certainement exhaustive (vide ou non)
+ lien_de_nom(C, Ass, Ks, Lien) :-
+-    C = c(K, G, LT, LQ, _), memberchk(nom(Ass, _, Nom, _), G), K:cle_de_nom(Nom, Cl),
++    C = c(_, G, _, _, _), memberchk(nom(Ass, _, Nom, _), G),
++    lien_de_la_forme(C, Nom, Ks, Lien).
++lien_de_la_forme(C, Nom, Ks, Lien) :-
++    C = c(K, _, LT, LQ, _), K:cle_de_nom(Nom, Cl),
+     individus(C, LT, Cl, Dom), individus_de(C, LQ, Ks, Cibles),
+     (   Lien = designation_par_cle(Cl0)
+     ->  Cl0 == Cl, memberchk(Cl, Ks), \+ designation_certaine(C, LT, Cl), \+ designation_certaine(C, LQ, Cl)
+@@ -381,6 +409,7 @@ lien_de_nom(C, Ass, Ks, Lien) :-
+     ).
+ 
+ % les faits que cite un appui : ceux de ses chemins, et l'exhaustivité du mot pour une couverture
++faits_cites(C, S, A, br(_, _, Ap), Fs) :- A \= nom(_, _), !, faits_cites(C, S, A, Ap, Fs).
+ faits_cites(C, S, A, Ap, Fs) :-
+     mot_cite(C, S, A, Ap, Cat, W, T, _, Lien), !, C = c(K, _, LT, _, _),
+     (   Lien = couverture(_, _, Chs)
+@@ -431,6 +460,9 @@ hyp_requise(C, S, A, Ap, H) :-
+ 
+ % les prémisses d'un appui cité : l'assertion reformée avec son propre mot, les entités et les événements cités
+ premisse_citee(C, S, A, Ap, B, Es, Vs) :- premisse_(C, S, A, Ap, B, Es, Vs).
++premisse_(c(K, G, _, _, _), _, nom(X, _), br(_, _, appui(A, E, _, _)), nom_cite(X, Cl, Nom), [E], []) :- !,
++    memberchk(nom(A, E, Nom0, _), G), nom_lu_par_la_branche(G, A, Nom0, Nom), K:cle_de_nom(Nom, Cl).
++premisse_(C, S, A, br(_, _, Ap), B, Es, Vs) :- premisse_(C, S, A, Ap, B, Es, Vs).
+ premisse_(c(_, G, _, _, _), _, type(X, _), appui(E, E, _, _), type(X, W), [E], []) :- memberchk(entite(E, W, _), G).
+ premisse_(c(K, G, _, _, _), _, nom(X, _), appui(A, E, _, _), nom_cite(X, Cl, Nom), [E], []) :-
+     memberchk(nom(A, E, Nom, _), G), K:cle_de_nom(Nom, Cl).
+@@ -605,6 +637,7 @@ inc4(C, S, Js, Hs) :-
+          ;   instancie(B, S, Bg), nie_certain(C2, LT, Bg)
+          ;   member(E, Es), inexistante(C2, E)
+          ;   member(V, Vs), evenement_nie(C2, V) ) ),
++    \+ notation_de_branche_niee(C2, S, Js),                                        % D-1 : prémisse de la branche
+     \+ ( member(j(_, _, contrainte(J)), Js), entites_citees(J, Ec), member(E, Ec), inexistante(C2, E) ),
+     \+ ( member(hyp(_, negation_non_etablie(L, Ag, Faits)), Hs),
+          cible(C, Ag, Cat, T, _, W2), statut(C, L, Cat, T, W2, connaissance(Faits)),
+@@ -613,23 +646,154 @@ inc4(C, S, Js, Hs) :-
+ entites_citees(etablie(distinct(E1, E2)), [E1, E2]).
+ entites_citees(nombre(E), [E]).
+ 
++% --- La désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 à 11) ----------------------------
++
++% la forme d'une branche : P et X deux variables distinctes, les atomes type(P, Tete), relation(P, M, X) (ou leur disjonction
++% sur les marques), nom(X, ClesDuPossesseur)
++branche_de_requete(v(Np), r(Nb, Tete, Tetes, Ks), v(Nx), [type(v(Np), Tete), D, nom(v(Nx), KsX)]) :-
++    atom(Np), atom(Nx), Np \== Nx, memberchk(Nb, [singulier, pluriel]), atom(Tete),
++    maplist([L]>>( is_list(L), L \== [], maplist(atom, L) ), [Tetes, Ks, KsX]),
++    (   D = ou(Ds) -> is_list(Ds), Ds = [_, _|_], maplist(marque_de_requete(Np, Nx), Ds)
++    ;   marque_de_requete(Np, Nx, D)
++    ).
++marque_de_requete(Np, Nx, relation(v(Np), M, v(Nx))) :- atom(M).
++% N4 : la variable du possesseur d'une branche n'apparaît nulle part hors d'elle
++variables_de_branche_fraiches(F) :-
++    findall(Pos-L, feuille(F, [], Pos, L), Ls),
++    findall(Ch-X, branche(F, [], Ch, _, X), Bs),
++    \+ ( member(Ch-X, Bs), member(Pos-L, Ls), \+ append(Ch, _, Pos), vars(L, Vs), memberchk(X, Vs) ).
++feuille(et(Fs), P, Pos, L) :- !, nth1(I, Fs, F), append(P, [I], P1), feuille(F, P1, Pos, L).
++feuille(ou(Fs), P, Pos, L) :- !, nth1(I, Fs, F), append(P, [I], P1), feuille(F, P1, Pos, L).
++feuille(relationnelle(_, _, _, Fs), P, Pos, L) :- !, feuille(et(Fs), P, Pos, L).
++feuille(L, P, P, L).
++branche(relationnelle(_, R, X, _), P, P, R, X).
++branche(et(Fs), P, Ch, R, X) :- nth1(I, Fs, F), append(P, [I], P1), branche(F, P1, Ch, R, X).
++branche(ou(Fs), P, Ch, R, X) :- nth1(I, Fs, F), append(P, [I], P1), branche(F, P1, Ch, R, X).
++
++% la preuve marquée : l'appui d'un atome dont le chemin traverse une branche est br(CheminDeLaBranche, R, Appui)
++marquer_preuve(requete(_, F), preuve(Id, Vs, Rg, S, Js, Hs), preuve(Id, Vs, Rg, S, Js1, Hs)) :-
++    findall(Ch-R, branche(F, [], Ch, R, _), Bs),
++    maplist(marquer_j(Bs), Js, Js1).
++marquer_j(Bs, j(C, A, Ap), j(C, A, Ap1)) :-
++    (   Ap = appui(_, _, _, _), member(Ch-R, Bs), append(Ch, [_|_], C) -> Ap1 = br(Ch, R, Ap) ; Ap1 = Ap ).
++
++% le nom que la branche lit : sans titre de personne s'il y en a un (D-R7) ; au plus un (assertions.pl : graphe_invalide)
++nom_lu_par_la_branche(G, A, Nom0, Nom) :- ( memberchk(nom_sans_titre(A, N), G) -> Nom = N ; Nom = Nom0 ).
++
++% l'appui positif d'un atome de la branche, de l'auteur
++appui_de_branche(C, S, R, type(X, _), appui(E, E, P, _)) :-
++    C = c(_, G, _, _, _),
++    member(entite(E, W, P), G), W \== nom_propre, val(S, X, Cl), meme_classe(G, E, Cl),
++    porteur_admis(G, E),
++    tete_de_branche(C, R, E, Cl).
++appui_de_branche(C, S, R, relation(X, M, Y), appui(A, E1, P, _)) :-
++    C = c(_, G, LT, LQ, _),
++    LT == LQ, marque_relation(LT, M),                                      % P-2 : la langue du texte est celle de la requête
++    member(relation(A, E1, M, E2, P), G), val(S, X, R1), val(S, Y, R2), meme_classe(G, E1, R1), meme_classe(G, E2, R2),
++    qualifie(G, A, pos, represente, auteur), porteur_admis(G, E1),         % Q-2 : seule la tête doit être présente
++    \+ memberchk(coordonne(E2), G),                                        % P-7
++    \+ un_second_relatum(G, LT, R1, R2),                                   % P-7, c5 : deux relata de la même tête
++    memberchk(entite(E1, W1, _), G), W1 \== nom_propre,
++    tete_de_branche(C, R, E1, R1),
++    meme_synset_que_la_tete(C, R, W1, _).
++appui_de_branche(c(_, G, _, _, _), S, _, nom(X, _), appui(A, E, P, _)) :-
++    member(nom(A, E, _, P), G), val(S, X, Cl), meme_classe(G, E, Cl),
++    nomme_par_l_auteur(G, A), nomme_par_l_auteur(G, E),                    % D-R8, P-6 : porteur nommé, pas forcément présent
++    \+ memberchk(nom_incomplet(A), G).
++un_second_relatum(G, LT, Cl1, Cl2) :-
++    member(relation(_, E, M, F, _), G), marque_relation(LT, M), meme_classe(G, E, Cl1), \+ meme_classe(G, F, Cl2), !.
++nomme_par_l_auteur(G, A) :- once(qualifie(G, A, pos, _, auteur)).                        % § 9, H : toute portée
++
++% le lien cité d'un atome de la branche (V3)
++lien_de_branche(C, R, type(_, T), appui(E, E, _, Lien)) :-
++    C = c(_, G, _, _, _), memberchk(entite(E, W, _), G),
++    lien_lexical_valide(C, n, W, T, Lien),
++    ( Lien = chemin(_, [S0]) -> true ; Lien = couverture(_, S0, Chs), memberchk([S0], Chs) ),     % aucun pas (D-R6)
++    meme_synset_que_la_tete(C, R, W, S0).
++lien_de_branche(C, _, relation(_, M, _), appui(A, _, _, Lien)) :-
++    C = c(_, G, LT, LQ, _), LT == LQ, marque_relation(LT, M), memberchk(relation(A, _, M, _, _), G),
++    lien_lexical_valide(C, r, M, M, Lien).                                 % § 9, A : les règles ordinaires des sens
++lien_de_branche(C, _, nom(_, Ks), appui(Ass, _, _, Lien)) :-
++    C = c(_, G, _, _, _), memberchk(nom(Ass, _, Nom0, _), G), nom_lu_par_la_branche(G, Ass, Nom0, Nom),
++    lien_de_la_forme(C, Nom, Ks, Lien).
++
++% un sens S0 du mot W est un nœud de la tête dans la langue de la requête et d'un des lemmes anglais (le même synset)
++meme_synset_que_la_tete(C, r(_, Tete, Tetes, _), W, S0) :-
++    C = c(_, _, LT, LQ, _),
++    sens_du_mot(C, LT, n, W, Ss), member(S0, Ss),
++    noeuds(C, LQ, n, Tete, Nq), memberchk(S0, Nq),
++    member(T, Tetes), noeuds(C, en, n, T, Ne), memberchk(S0, Ne), !.
++
++% la tête admise E, de classe Cl, pour une notation de nombre Nb et de clés Ks
++tete_de_branche(C, r(Nb, _, _, Ks), E, Cl) :-
++    C = c(_, G, _, _, _),
++    findall(N, member(nombre_grammatical(E, N), G), Ns0), sort(Ns0, [Nb]),       % P-5 : ce nombre et lui seul
++    memberchk(determination(E, _), G),                                            % défini ou génitif ; le numéral est admis (Q-1)
++    \+ memberchk(quantification(E, partitif), G),                                 % P-7 : la partie ne désigne pas
++    \+ ( member(modifieur_non_subsectif(E3), G), meme_classe(G, E3, Cl) ),        % D-R6, § 9, E : toute la classe
++    \+ classe_non_subsective(C, Cl),                                              % D-R6, § 14, B-2
++    \+ complement_d_une_personne(C, Cl),                                          % P-6 (§ 9) : la portée
++    \+ nom_incompatible_porte(C, Cl, Ks).                                         % D-R2
++% une propriété ou une mention de la classe dont le mot est un modifieur non subsectif (le test commun des ressources)
++classe_non_subsective(c(_, G, LT, _, _), Cl) :-
++    member(propriete(_, E, W, _), G), meme_classe(G, E, Cl), mot_non_subsectif(propriete, LT, W), !.
++classe_non_subsective(c(_, G, LT, _, _), Cl) :-
++    member(entite(E, W, _), G), meme_classe(G, E, Cl), mot_non_subsectif(nom, LT, W), !.
++% la classe Cl est le complément d'une autre classe dont une mention, coréférentes comprises, est un nom de personne
++% (tete_personne/1, § 11 : le critère lexical est celui du lecteur) ; ni la polarité de la relation ni la présence de cette
++% classe ne comptent
++complement_d_une_personne(c(_, G, LT, _, _), Cl) :-
++    member(relation(_, Tr, M, Co, _), G), marque_relation(LT, M), meme_classe(G, Co, Cl),
++    \+ meme_classe(G, Tr, Cl), meme_classe(G, Tr, Rtr),
++    member(tete_personne(E), G), meme_classe(G, E, Rtr), !.
++% un nom que la classe porte désigne des individus, tous certainement distincts de tous ceux des clés de la notation
++nom_incompatible_porte(C, Cl, Ks) :-
++    C = c(K, G, LT, LQ, _),
++    member(nom(A, E, Nom0, _), G), meme_classe(G, E, Cl), memberchk(polarite(A, pos), G),
++    nom_lu_par_la_branche(G, A, Nom0, Nom),                               % § 9, C : la forme sans titre
++    K:cle_de_nom(Nom, Clef),
++    individus(C, LT, Clef, Is), Is \== [], individus_de(C, LQ, Ks, Js), Js \== [],
++    \+ ( member(I, Is), member(J, Js), \+ couple_certain(C, I, J, _) ), !.
++
++% V5 : une hypothèse par branche que la preuve traverse ; Oe l'entité de l'appui de relation, Ox l'assertion de nom du possesseur
++hyp_de_branche(Js, hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks))) :-
++    findall(Ch-r(Tete0, Ks0), member(j(_, _, br(Ch, r(_, Tete0, _, Ks0), _)), Js), Bs0), sort(Bs0, Bs),
++    member(Ch-r(Tete, Ks), Bs),
++    memberchk(j(_, relation(_, _, _), br(Ch, _, appui(_, Oe, _, _))), Js),
++    memberchk(j(_, nom(_, _), br(Ch, _, appui(Ox, _, _, _))), Js).
++
++% § 14 (D-1, option (a)) : l'hypothèse relationnelle se traite comme la prémisse de nom(v(p), Ks), lue dans la langue de la
++% requête. R est la classe de p, Ks les clés de la notation d'une branche que la preuve traverse.
++notation_traversee(S, Js, R, Ks) :-
++    member(j(_, type(X, _), br(_, r(_, _, _, Ks), _)), Js), val(S, X, R).
++% une négation certaine exclut la branche : la preuve est refusée (V7)
++notation_de_branche_niee(C, S, Js) :-
++    C = c(_, _, _, LQ, _), notation_traversee(S, Js, R, Ks), nie_certain(C, LQ, nom(R, Ks)), !.
++% une négation seulement possible demande negation_autre_designation (V5)
++hyp_de_notation(C, S, Js, H) :-
++    C = c(_, _, _, LQ, _), notation_traversee(S, Js, R, Ks), nies_possibles(C, LQ, nom(R, Ks), Hs), member(H, Hs).
++
+ % --- La formule ------------------------------------------------------------------------------------------------------
+ 
+ sous_formule(F, F).
++sous_formule(relationnelle(_, _, _, Fs), A) :- member(F, Fs), sous_formule(F, A).
+ sous_formule(et(Fs), A) :- member(F, Fs), sous_formule(F, A).
+ sous_formule(ou(Fs), A) :- member(F, Fs), sous_formule(F, A).
+ 
+ position(F, [], F).
+ position(et(Fs), [I|Is], A) :- nth1(I, Fs, F), position(F, Is, A).
+ position(ou(Fs), [I|Is], A) :- nth1(I, Fs, F), position(F, Is, A).
++position(relationnelle(_, _, _, Fs), [I|Is], A) :- nth1(I, Fs, F), position(F, Is, A).
+ 
+ satisfait(et(Fs), C, Cs) :- !, forall(nth1(I, Fs, F), ( append(C, [I], C1), satisfait(F, C1, Cs) )).
+ satisfait(ou(Fs), C, Cs) :- !, once(( nth1(I, Fs, F), append(C, [I], C1), satisfait(F, C1, Cs) )).
++satisfait(relationnelle(_, _, _, Fs), C, Cs) :- !, satisfait(et(Fs), C, Cs).
+ satisfait(_, C, Cs) :- memberchk(C, Cs).
+ 
+ % un chemin justifié n'est pas dans une branche d'un « ou » autre que celle qui est justifiée
+ dans_la_selection(_, _, [], _) :- !.
+ dans_la_selection(et(Fs), P, [I|Is], Cs) :- !, nth1(I, Fs, F), append(P, [I], P1), dans_la_selection(F, P1, Is, Cs).
++dans_la_selection(relationnelle(_, _, _, Fs), P, Is, Cs) :- !, dans_la_selection(et(Fs), P, Is, Cs).
+ dans_la_selection(ou(Fs), P, [I|Is], Cs) :-
+     nth1(I, Fs, F), append(P, [I], P1),
+     \+ ( member(C2, Cs), append(P, [J|_], C2), J \== I ),                   % une seule branche du « ou »
+@@ -667,6 +831,7 @@ sans_autre_dit(G, E) :-
+     \+ member(distinct(E, _), G), \+ member(distinct(_, E), G).
+ 
+ % un appui positif cité : il existe, de l'auteur, admissible, conforme à σ (le lien est contrôlé à part)
++appui_cite(C, S, A, br(_, R, Ap)) :- appui_de_branche(C, S, R, A, Ap).
+ appui_cite(c(_, G, _, _, _), S, type(X, _), appui(E, E, P, _)) :-
+     member(entite(E, W, P), G), W \== nom_propre, val(S, X, R), meme_classe(G, E, R),
+     qualifie(G, E, pos, represente, auteur).
+@@ -751,6 +916,8 @@ faits_chaine(C, Cle, Ks, Ch, Fs) :-
+ % un appui de nom cité : sa clé, ses clés, l'assertion, son nom et son lien
+ appui_nom(c(K, G, _, _, _), _, nom(_, Ks), appui(Ass, _, _, Lien), Cl, Ks, Ass, Nom, Lien) :-
+     memberchk(nom(Ass, _, Nom, _), G), K:cle_de_nom(Nom, Cl).
++appui_nom(c(K, G, _, _, _), _, nom(_, Ks), br(_, _, appui(Ass, _, _, Lien)), Cl, Ks, Ass, Nom, Lien) :-
++    memberchk(nom(Ass, _, Nom0, _), G), nom_lu_par_la_branche(G, Ass, Nom0, Nom), K:cle_de_nom(Nom, Cl).
+ 
+ % Ret(O, Cle, Ks) : les individus de Dom(LT, Cle) reliés, par des alias quelconques, à un individu de Cibles(LQ, Ks). Il ne dépend que de
+ % (Cle, Ks), jamais du lien cité.
+diff --git a/outils/noms_joints/construire_noms_joints.pl b/outils/noms_joints/construire_noms_joints.pl
+index 78d5856a..3f95466c 100644
+--- a/outils/noms_joints/construire_noms_joints.pl
++++ b/outils/noms_joints/construire_noms_joints.pl
+@@ -1,6 +1,6 @@
+ /*  Construit le lexique des noms joints par une particule (oedipamaas/socle/noms_joints.pl ; règle R-J, lot 1 bis D1c) :
+         swipl outils/noms_joints/construire_noms_joints.pl BASE
+-    BASE contient iconclass.qlf et wordnet.qlf. Écrit BASE/noms_joints_index.pl, puis BASE/noms_joints_index.code.empreinte
++    BASE contient iconclass.qlf, wordnet.qlf et ressources.qlf (WOLF : les formes relationnelles de R-P3). Écrit BASE/noms_joints_index.pl, puis BASE/noms_joints_index.code.empreinte
+     (le code chargé et les fichiers de la base lus : socle/empreinte_code.pl ; la commande refuse un lexique que le code chargé
+     n'a pas produit). Le lexique est lu par la compilation des définitions et des requêtes : il est une entrée de ces deux
+     maillons, et le reconstruire avec un autre contenu les périme (outils/base/reconstruire_chaine.pl).  */
+@@ -15,13 +15,14 @@ main(Argv) :-
+     ;   throw(error(domain_error(arguments, Argv), context(main/1, 'usage : construire_noms_joints.pl BASE')))
+     ),
+     absolute_file_name(Base0, Base, [file_type(directory), access(read)]),
+-    forall(member(F, ['iconclass.qlf', 'wordnet.qlf']),
++    forall(member(F, ['iconclass.qlf', 'wordnet.qlf', 'ressources.qlf']),
+            ( directory_file_path(Base, F, C), load_files(C, [redefine_module(true)]) )),
+     use_module(socle(morphologie)),              % après WordNet : son index se construit à la demande
+     morphologie:indexer,
+     cles_des_noms_joints(Cles),
+-    length(Cles, N),
++    cles_des_noms_relationnels(Relationnelles),
++    length(Cles, N), length(Relationnelles, NR),
+     directory_file_path(Base, 'noms_joints_index.pl', Sortie),
+-    ecrire_noms_joints(Sortie, Cles),
+-    format(user_error, "~d noms joints~n", [N]),
++    ecrire_noms_joints(Sortie, Cles, Relationnelles),
++    format(user_error, "~d noms joints, ~d noms relationnels~n", [N, NR]),
+     ecrire_empreinte_du_programme(Base, noms_joints_index, [], []).
+diff --git a/outils/requetes/compiler_tout.pl b/outils/requetes/compiler_tout.pl
+index e8535c2f..1d66a2db 100644
+--- a/outils/requetes/compiler_tout.pl
++++ b/outils/requetes/compiler_tout.pl
+@@ -33,6 +33,7 @@
+ :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle', S), asserta(user:file_search_path(socle, S)).
+ :- use_module(socle(oedipamaas)).
+ :- use_module(socle(empreinte_code)).
++:- use_module(socle(designation_relationnelle), [corriger_designation_relationnelle/2]).
+ 
+ main :-
+     current_prolog_flag(argv, [Base|Opt]),
+@@ -60,7 +61,10 @@ main :-
+     % lot 3 (C20, C21) : après le lot 2, ligne par ligne, avec ou sans registre
+     fidelite:corriger_lot3(Cs2, Cs3),
+     % FCR (un mot non représenté interdit compilee) : après le lot 3, la suffisante est finale ; ligne par ligne, avec ou sans registre
+-    fidelite:corriger_complements(Cs3, Cs),
++    fidelite:corriger_complements(Cs3, Cs5),
++    % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) : la dernière étape d'ensemble, APRÈS toutes les
++    % corrections, qui ne voient pas la branche ; la liste contrôlée ci-dessous est celle qui est écrite
++    corriger_designation_relationnelle(Cs5, Cs),
+     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
+     atom_concat(Base, '/requetes_index.pl', Sortie),
+     setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]),
+@@ -83,7 +87,7 @@ main :-
+     fidelite:atomes_sans_position(Cs, SansPosition),
+     format(user_error, "lot 2 : atomes sans position, non couverts par C16, C17 et C19 (genre-prefixe-nombre) : ~q~n", [SansPosition]),
+     comptes_du_lot3(Cs2, Cs3),
+-    comptes_fcr(Cs3, Cs).
++    comptes_fcr(Cs3, Cs5).
+ 
+ % comptes_du_lot3(+ApresLot2, +ApresLot3) : sur la sortie d'erreur, l'état des interrupteurs (fidelite:detecteurs_lot3/1), les lignes qui portent chaque raison (tous statuts), les lignes
+ % (notation, langue) qui passent de compilee à partielle par rôles réduits et par langue, et les atomes dont la préposition source est introuvable (aucune raison :

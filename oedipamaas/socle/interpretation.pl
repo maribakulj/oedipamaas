@@ -7,7 +7,9 @@
     Couvert au J1 (le reste va dans incompris/2) :
     - référents : noms communs et noms propres ; un nom propre en plusieurs mots (flat, compound) est un seul nom ;
       un nom propre complément d'un autre par une particule, attesté par le lexique des noms joints de la base
-      (« Joseph of Arimathaea » ; R-J), est joint à ce nom ;
+      (« Joseph of Arimathaea » ; R-J), est joint à ce nom ; avec l'option noms_relationnels(true), une suite de mots qui
+      forme un nom relationnel du lexique (« Noah's sons », « la femme de Dion » ; R-P3) nomme de plus le référent de la tête,
+      si le possesseur est un nom propre complet (§§ 7.2 à 7.4, I-P6 : « the son of Filippo Lippi » n'est pas joint) ;
       un titre (« saint », « Saint ») rattaché à un nom propre en devient la tête (« Saint Jérôme » : entite saint,
       nom Jérôme) ;
     - propriétés : adjectifs épithètes (amod), participes sans complément (« agenouillé », « kneeling »), attributs
@@ -44,6 +46,16 @@
 :- use_module(connaissances_fr, []).       % K (WOLF)
 :- use_module(noms_propres, [normaliser_nom/2, particule_de_nom_joint/1]).   % R-J : la clé v1 et les particules
 :- use_module(discours, [retirer_le_discours/5]).   % l'option de sûreté discours (docs/DISCOURS_SUR_L_OEUVRE.md)
+:- use_module(noms_relationnels, [tete_de_forme/3]).   % R-P3 : la tête d'un nom relationnel ; § 7.3 : les mots d'un nom propre
+:- use_module(noms_joints, []).             % § 7.3 : le nom d'un individu d'Iconclass n'est pas un nom commun
+:- use_module(ressources_designation, []).  % les classes fermées de la désignation relationnelle
+:- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(pairs)).
+:- use_module(library(assoc)).
+:- use_module(library(ordsets)).          % ord_subtract/3 (option identites) : importé, jamais autochargé sous le délai d'un document
+:- use_module(library(aggregate)).
+:- use_module(library(error)).
 
 % --- Les options de sûreté (expériences X1 à X3 de docs/EXPERIENCES_C7.md ; docs/mesures/SURETE_LECTEUR.md) --------
 % OEDIPAMAAS_SURETE : une liste d'options séparées par des virgules ; sans elle, le lecteur est celui d'avant les
@@ -141,6 +153,10 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits) :- interpreter(Texte
 %   experience(passe_narratif) : EXPÉRIMENTALE, désactivée par défaut (étude E2, Q-R13 (b) ; section « Le passé narratif » plus bas, qui écrit la règle exacte). Avec
 %       ancrage(par_construction), une proposition au passé fini non rattachée à l'image (ancrage RESTREINT) est `non_ancre`. Sans effet avec ancrage(requis) (déjà
 %       requis). Exige l'option ancrage(_) (le chemin du noyau) ; toute autre valeur que passe_narratif est une erreur. Sans cette option, rien ne change.
+%   noms_relationnels(true) : la jonction des noms relationnels (R-P3, section « R-P3 » plus bas). Sans elle, rien ne change : la compilation des libellés
+%       (interpreter/5) lit comme avant.
+%   designation_relationnelle(true) : les traits de la tête et du relatum que la désignation relationnelle lit (section « La désignation
+%       relationnelle » plus bas) : des faits en plus, aucun retiré. Sans elle, rien ne change.
 %   figuration(Regles) : DÉSACTIVÉE par défaut (docs/FIGURATION_ET_MENTION.md ; figuration.pl) : Regles ⊆ [f1,f2,f3,f4,f5]. Après les portées et l'ancrage,
 %       le statut des entités est calculé et `portee` et `modalite` sont réécrites (une règle retire un appui, elle n'en crée pas). Sans cette option, rien ne
 %       change. figuration_trace(T), avec elle seulement : T, variable, reçoit la trace du diagnostic (des figuration(Assertion, Regle, Avant, Apres), hors des
@@ -156,12 +172,16 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
     b_setval(interpretation_langue, Langue),
     b_setval(interpretation_options, Options),
     b_setval(interpretation_texte, Texte),
+    b_setval(interpretation_phrases, Phrases),   % § 7.5 : le lemme de l'analyseur, que jetons/2 réécrit pour certains mots
     jetons(Phrases, Ts),
     jonctions_du_lexique(Ts, Jonctions),     % R-J (noms joints par une particule), calculées une fois, avant les entités
     b_setval(interpretation_jonctions, Jonctions),
     entites(Ts, Ents),                       % liste de ent(E, Tete, ToksDuNom, TokTete, TokNom-ou-rien)
     preparer_la_portee(Ts, Ents),            % les options identites et oeuvre_sujet : rien sans elles
-    findall(F, fait(Ts, Ents, F), Fs000),
+    findall(F, fait(Ts, Ents, F), Fs000a),
+    noms_relationnels_du_texte(Ts, Ents, Fs000b),      % R-P3 : des noms en plus, aucun fait retiré
+    traits_de_la_designation(Ts, Ents, Fs000a, Fs000c), % désignation relationnelle : des faits en plus, aucun retiré
+    append([Fs000a, Fs000b, Fs000c], Fs000),
     sort(Fs000, Fs00),                       % les doublons exacts (même fait trouvé deux fois) s'effacent
     maplist(nom_du_texte(Texte), Fs00, Fs01),
     identifiants_uniques(Fs01, Fs0),
@@ -227,6 +247,8 @@ nom_du_texte(Texte, nom(A, E, texte_de(Ns), P), nom(A, E, Nom, P)) :- !,
     ;   findall(Fo, member(t(_, _, Fo, _, _, _, _, _, _, _), Ns), Fos), atomic_list_concat(Fos, ' ', Nom0)
     ),
     sans_point_final(Nom0, Nom).
+nom_du_texte(Texte, nom(A, E, relationnel(Ns), P), nom(A, E, Nom, P)) :- !,
+    graphie_relationnelle(Texte, Ns, Nom).
 nom_du_texte(_, F, F).
 
 sans_point_final(N0, N) :- ( sub_atom(N0, B, 1, 0, '.'), B > 1 -> sub_atom(N0, 0, B, _, N) ; N = N0 ).
@@ -285,7 +307,8 @@ remonter_tetes(S, I, Tetes, V0, Chemin, Parcourus, V) :-
         )
     ).
 
-marquer(Is, V0, V) :- foldl([I, A0, A]>>put_assoc(I, A0, x, A), Is, V0, V).
+marquer(Is, V0, V) :- foldl(marquer_jeton, Is, V0, V).
+marquer_jeton(I, A0, A) :- put_assoc(I, A0, x, A).
 
 % le lemme en minuscules, sauf pour un nom propre (la forme écrite) ; un nom commun en tête de phrase et en capitale
 % (« Portrait », « Allégorie » : la forme ordinaire d'un titre) prend sa forme en minuscules, l'analyseur le
@@ -321,7 +344,8 @@ est_titre(t(_, _, Fo, L, _, _, _, _, _, _)) :- ( downcase_atom(Fo, F), titre(F) 
 mot_du_nom(Ts, T) :- \+ est_titre(T), \+ elision(T), ( propre(T) -> true ; capitale_liee_a_un_titre(Ts, T) ).
 
 elision(t(_, _, Fo, _, _, _, _, _, _, _)) :-
-    atom_codes(Fo, Cs), include([C]>>code_type(C, alpha), Cs, Ls), length(Ls, N), N < 2.
+    atom_codes(Fo, Cs), include(code_alphabetique, Cs, Ls), length(Ls, N), N < 2.
+code_alphabetique(C) :- code_type(C, alpha).
 
 capitale_liee_a_un_titre(Ts, T) :-
     T = t(S, I, Fo, _, C, _, H, _, _, _), I > 1, memberchk(C, ['ADJ', 'NOUN', 'X']), capitale(Fo),
@@ -554,6 +578,499 @@ referent(Ts, Ents, T, E) :-
         jeton(Ts, S, H, V), V = t(_, _, _, _, _, _, HN, RV, _, _), rel_de_base(RV, acl),
         jeton(Ts, S, HN, N), entite_du_jeton(Ts, Ents, N, E)
     ).
+
+% --- R-P3 : les noms relationnels (docs/CAMPAGNE_B_RP.md, § 7) ------------------------------------------------------
+%
+% Une suite de mots contigus d'une phrase dont la clé (la graphie de surface, apostrophe droite) est un nom relationnel du
+% lexique (noms_joints_index:nom_relationnel/1 : « NOAH'S SONS », « SONS OF NOAH », « FEMME DE DION ») donne au référent du
+% mot qui est la tête de la relation (« sons », « femme » : nom commun ou nom propre) ce nom de plus. La jonction se fait
+% sur les mots, quelle que soit l'analyse en dépendances (le génitif « 's » ou « ' », les deux après un « s » ; « d' » lu
+% en flat:name). Elle n'ôte
+% rien : le possesseur reste un référent nommé (« Noah » reste Noé), les autres faits sont ceux d'avant. La désignation
+% reste une hypothèse du noyau (D1c § 10). Seulement avec l'option noms_relationnels(true) (le chemin du noyau).
+%
+% Le lexique est celui de la base, que la commande exige (oedipamaas:exiger_noms_joints/1) ; un lexique fourni par un test,
+% sans nom_relationnel/1, n'a pas de nom relationnel. Une suite qui est une clé mais sans position de jeton est une
+% erreur, comme pour R-J (graphie_de_surface/2). Une tête que la lecture ne range pas parmi les référents ne reçoit rien.
+% Un nom joint ne coupe pas un nom propre plus long du texte (§ 7.2, I-P6 : possesseur_complet/3).
+% Le nom d'un groupe ne va ni à un membre ni à une partie (§ 7.5, I-P7 : une_partie_du_groupe/3).
+noms_relationnels_du_texte(Ts, Ents, Fs) :-
+    (   option_de_lecture(noms_relationnels(true)),
+        predicate_property(noms_joints_index:nom_relationnel(_), defined)
+    ->  findall(P-D-N, ( noms_joints_index:nom_relationnel(K), mots_extremes(K, P, D, N) ), Bords0),
+        sort(Bords0, Bords),
+        findall(F, nom_relationnel_du_texte(Ts, Ents, Bords, F), Fs0),
+        sort(Fs0, Fs)
+    ;   Fs = []
+    ).
+
+% le premier et le dernier mot d'une clé, et le nombre maximal de jetons de la suite (un mot peut en donner deux :
+% « Noah 's », « du » = de le)
+mots_extremes(K, Premier, Dernier, Max) :-
+    atomic_list_concat(Ws, ' ', K), Ws = [Premier|_], last(Ws, Dernier), length(Ws, L), Max is 2 * L.
+
+nom_relationnel_du_texte(Ts, Ents, Bords, nom(A, E, relationnel(Ns), passage_nom(Ns))) :-
+    append(_, [T1|Suite], Ts),
+    forme_de_jeton(T1, F1),
+    member(Premier-Dernier-Max, Bords), sub_atom(Premier, 0, _, _, F1),   % « NOAH » commence « NOAH'S »
+    suite_de_la_phrase(T1, Suite, Max, Ns),
+    last(Ns, Tn), forme_de_jeton(Tn, Fn), sub_atom(Dernier, _, _, 0, Fn),  % « ORION » finit « D'ORION »
+    b_getval(interpretation_texte, Texte),
+    graphie_relationnelle(Texte, Ns, Nom), normaliser_nom(Nom, K),
+    once(noms_joints_index:nom_relationnel(K)),
+    once(tete_de_forme(K, Tete, Sens)),
+    possesseur_complet(Ts, Ns, Sens),
+    jeton_de_tete(Ns, Tete, Sens, H),
+    once(entite_du_jeton(Ts, Ents, H, E)),
+    \+ deja_nomme(Texte, Ents, E, K),
+    \+ une_partie_du_groupe(Ts, K, H),
+    atom_concat(n_, E, A).
+
+% les suites Ns de la même phrase qui commencent à T1, de Max jetons au plus
+suite_de_la_phrase(T1, Suite, Max, [T1|Ms]) :-
+    T1 = t(S, _, _, _, _, _, _, _, _, _), Reste is Max - 1,
+    prefixe_de_phrase(S, Suite, Reste, Ms).
+prefixe_de_phrase(_, _, _, []).
+prefixe_de_phrase(S, [T|Ts], N, [T|Ms]) :-
+    N > 0, T = t(S, _, _, _, _, _, _, _, _, _), N1 is N - 1, prefixe_de_phrase(S, Ts, N1, Ms).
+
+forme_de_jeton(t(_, _, Fo, _, _, _, _, _, _, _), F) :-
+    normaliser_nom(Fo, F0), apostrophe_droite(F0, F), F \== ''.
+
+apostrophe_droite(A0, A) :- atomic_list_concat(Ps, '’', A0), atomic_list_concat(Ps, '\'', A).
+
+% la graphie du texte de la suite, avec l'apostrophe droite des clés du lexique et des listes (la clé v1 n'est pas changée)
+graphie_relationnelle(_, Ns, Nom) :-
+    graphie_de_surface(Ns, Nom0), apostrophe_droite(Nom0, Nom1),
+    graphie_du_genitif(Nom1, Nom).
+
+% le génitif d'un nom en « s » s'écrit « ' » ou « 's » (« Proetus' », « Proetus's ») : la graphie retenue est celle qui
+% est une clé du lexique ; si aucune ne l'est, celle du texte
+graphie_du_genitif(Nom, Nom) :- est_nom_relationnel(Nom), !.
+graphie_du_genitif(Nom0, Nom) :-
+    atomic_list_concat(Ws0, ' ', Nom0), append(A, [W0|B], Ws0), autre_genitif(W0, W),
+    append(A, [W|B], Ws), atomic_list_concat(Ws, ' ', Nom), est_nom_relationnel(Nom), !.
+graphie_du_genitif(Nom, Nom).
+
+est_nom_relationnel(Nom) :- normaliser_nom(Nom, K), once(noms_joints_index:nom_relationnel(K)).
+
+autre_genitif(W0, W) :-
+    downcase_atom(W0, M),
+    (   atom_concat(_, 's\'s', M) -> sub_atom(W0, 0, _, 1, W)
+    ;   atom_concat(_, 's\'', M) -> atom_concat(W0, s, W)
+    ).
+
+% le jeton de la tête de la relation : le dernier qui a cette forme pour un génitif, le premier sinon
+jeton_de_tete(Ns, Tete, Sens, H) :-
+    findall(T, ( member(T, Ns), forme_de_jeton(T, Tete) ), Hs),
+    (   Sens == genitif -> last(Hs, H) ; Hs = [H|_] ).
+
+% § 7.2 (I-P6) : un nom propre du texte se lit en entier. La suite Ns n'est jointe que si le possesseur, tel qu'il est
+% écrit dans la forme (les jetons Xs), est un nom complet. La fin du nom se juge par les mots (§§ 7.3 et 7.4), section
+% « Où finit le nom » ci-dessous. La ponctuation est un jeton : un nom qu'elle sépare n'est pas contigu ; la phrase de l'analyseur
+% borne le nom.
+possesseur_complet(Ts, Ns, Sens) :-
+    jetons_du_possesseur(Sens, Ns, Xs),
+    \+ nom_poursuivi_apres(Ts, Ns, Sens, Xs),
+    \+ nom_poursuivi_avant(Ts, Sens, Xs).
+
+% Les jetons du possesseur, lus aux positions dans la graphie de la suite, quel que soit le découpage de l'analyseur
+% (« Noah » « 's », ou « Noah's » d'un seul jeton avec le modèle français ; « d' » seul ou collé à « Orion ») :
+% « R OF X », ce qui suit le dernier lien ; « X'S R », ce qui précède la marque du génitif, depuis la dernière virgule
+% (« SWIFT, GULLIVER'S TRAVELS » : Gulliver). Une suite sans la marque de sa construction est une erreur.
+jetons_du_possesseur(Sens, Ns, Xs) :-
+    graphie_de_surface(Ns, Nom0), apostrophe_droite(Nom0, Nom1), downcase_atom(Nom1, Nom2),
+    atom_chars(Nom2, Cs0), maplist(espace_unifie, Cs0, Cs), atom_chars(G, Cs),
+    (   bornes_du_possesseur(Sens, G, A0, B0) -> true
+    ;   throw(error(existence_error(marque_de_la_forme, Sens-G), context(interpretation:jetons_du_possesseur/3, _)))
+    ),
+    Ns = [t(_, _, _, _, _, _, _, _, D0, _)|_], A is D0 + A0, B is D0 + B0,
+    include(chevauche(A, B), Ns, Xs),
+    (   Xs \== [] -> true
+    ;   throw(error(existence_error(jetons_du_possesseur, Sens-G), context(interpretation:jetons_du_possesseur/3, _)))
+    ).
+espace_unifie(C, E) :- ( char_type(C, space) -> E = ' ' ; E = C ).
+chevauche(A, B, t(_, _, _, _, _, _, _, _, D, F)) :- F > A, D < B.
+bornes_du_possesseur(genitif, G, A, B) :-
+    findall(P, ( member(M, ['\'s ', '\' ']), sub_atom(G, P, _, _, M) ), Ps), max_list(Ps, B),
+    findall(V, ( sub_atom(G, P0, 1, _, ','), P0 < B, V is P0 + 1 ), Vs), max_list([0|Vs], A).
+bornes_du_possesseur(lien, G, A, B) :-
+    findall(E, ( member(L, [' of ', ' de ', ' du ', ' des ', ' d\'']), sub_atom(G, P, N, _, L), E is P + N ), Es),
+    max_list(Es, A), atom_length(G, B).
+
+% --- Où finit le nom (§§ 7.3 et 7.4) --------------------------------------------------------------------------------
+%
+% Deux critères, selon le côté du mot voisin.
+%   - Du côté de X (§ 7.4 : mot_du_cote_de_x/2) : après la suite « R OF X » (elle finit par X), ou avant X pour « X'S R ».
+%     Un mot à majuscule initiale, de classe ouverte, hors titre, prolonge le nom ; hors tête de phrase, même s'il est un
+%     nom commun de WordNet (« Orion Smith », « Maroc City ») ; en tête de phrase, la majuscule ne dit rien et le critère
+%     du § 6 reste (« King Dion's wife », « Young Noah's sons »).
+%   - De l'autre côté (§ 7.3 : mot_de_nom_propre/1, le critère du § 6) : après la suite « X'S R » (elle finit par R), le
+%     mot suivant ne compte que s'il est aussi relié à X par flat ou compound (le « nom propre contigu » ne compte que du
+%     côté de X : « Noah's sons Shem » est une apposition).
+% Après « R OF X », le nom continue aussi par une particule de nom joint suivie d'un mot du côté de X, avec au plus un
+% article entre eux, comme dans R-J (« de Champaigne »).
+nom_poursuivi_apres(Ts, Ns, Sens, Xs) :-
+    last(Ns, t(S, I, _, _, _, _, _, _, _, _)), J is I + 1, jeton(Ts, S, J, N),
+    (   Sens == lien
+    ->  ( mot_du_cote_de_x(Ts, N) -> true ; particule_puis_nom(Ts, N) )
+    ;   mot_de_nom_propre(N), lie_au_nom(N, Xs)
+    ).
+nom_poursuivi_avant(Ts, genitif, Xs) :-
+    Xs = [t(S, I, _, _, _, _, _, _, _, _)|_], J is I - 1, jeton(Ts, S, J, P),
+    mot_du_cote_de_x(Ts, P).
+
+% § 7.4 : le mot T, voisin de X, est employé comme nom propre. La marque du génitif n'est pas une partie du mot.
+mot_du_cote_de_x(Ts, T) :-
+    mot_sans_genitif(T, F),
+    mot_a_majuscule(F),
+    \+ est_titre(T),
+    (   en_tete_de_phrase(Ts, T) -> mot_propre(F) ; true ).
+
+% aucun mot (jeton qui porte une lettre ou un chiffre : un guillemet n'en est pas un) avant T dans sa phrase
+en_tete_de_phrase(Ts, t(S, I, _, _, _, _, _, _, _, _)) :-
+    \+ ( member(t(S, K, Fo, _, _, _, _, _, _, _), Ts), K < I, porte_un_mot(Fo) ).
+porte_un_mot(Fo) :- atom_codes(Fo, Cs), member(C, Cs), code_type(C, alnum), !.
+
+% un mot à majuscule initiale de classe ouverte : ni titre, ni mot d'une classe fermée. Le mot écrit sans majuscule n'est
+% pas reconnu (limite déclarée du § 7.3 : « noah webster »).
+mot_a_majuscule(F) :-
+    noms_relationnels:alphabetique(F), capitale(F),
+    \+ noms_relationnels:titre(F), \+ mot_clos(F).
+% un mot de nom propre au sens du § 6, comme le possesseur d'une forme (noms_relationnels:relationnel/4) : le précédent,
+% qui n'est pas un nom commun de WordNet (un nom d'individu d'Iconclass, « John », n'est pas un nom commun). Demande
+% WordNet et la morphologie indexée (leur absence lève une erreur).
+mot_de_nom_propre(T) :-
+    mot_sans_genitif(T, F),
+    mot_propre(F),
+    \+ est_titre(T).
+mot_propre(F) :-
+    mot_a_majuscule(F),
+    \+ noms_relationnels:nom_commun(F, noms_joints:cle_d_individu_du_code).
+% un mot d'une classe fermée, ou une élision seule (« d' ») ; un mot à apostrophe intérieure (« O'Brien ») est lu entier :
+% noms_relationnels:mot_ferme/1 n'en lirait que le début
+mot_clos(F) :-
+    (   sub_atom(F, B, 1, A, '\''), B > 0, A > 0
+    ->  downcase_atom(F, W), ( sujets:ferme(en, W) ; sujets:ferme(fr, W) )
+    ;   noms_relationnels:mot_ferme(F)
+    ), !.
+% la forme du jeton, apostrophe droite, sans la marque du génitif (« Smith's », que le modèle français ne sépare pas)
+mot_sans_genitif(t(_, _, Fo, _, _, _, _, _, _, _), F) :-
+    apostrophe_droite(Fo, F0),
+    (   member(M, ['\'s', '\'S']), atom_concat(F1, M, F0), F1 \== '' -> F = F1 ; F = F0 ).
+
+% C est une particule de nom joint suivie d'un mot à majuscule du côté de X (jamais en tête de phrase : § 7.4) ; « d' »
+% peut être collé au nom (« d'Orléans »)
+particule_puis_nom(Ts, C) :-
+    C = t(S, I, Fo, _, _, _, _, _, _, _), apostrophe_droite(Fo, F0),
+    (   downcase_atom(F0, F), particule_de_nom_joint(F)
+    ->  J is I + 1, jeton(Ts, S, J, A),
+        (   article(A) -> K is J + 1, jeton(Ts, S, K, N) ; N = A ),
+        mot_du_cote_de_x(Ts, N)
+    ;   sub_atom(F0, 0, 2, _, P), downcase_atom(P, E), particule_de_nom_joint(E), atom_concat(_, '\'', E),    % élidée
+        sub_atom(F0, 2, _, 0, Nom), Nom \== '',
+        mot_a_majuscule(Nom)
+    ).
+
+% W fait partie du même nom qu'un jeton de X : l'un dépend de l'autre par flat ou compound, ou les deux sont des parties
+% flat d'un même nom (« Lucius Cassius Dion » : Cassius et Dion dépendent de Lucius)
+lie_au_nom(W, Xs) :- member(X, Xs), meme_nom(W, X), !.
+meme_nom(t(S, I1, _, _, _, _, H1, R1, _, _), t(S, I2, _, _, _, _, H2, R2, _, _)) :-
+    rel_de_base(R1, B1), rel_de_base(R2, B2),
+    (   H1 == I2, lien_de_grappe(B1) -> true
+    ;   H2 == I1, lien_de_grappe(B2) -> true
+    ;   H1 == H2, B1 == flat, B2 == flat
+    ).
+
+% --- Le nombre de la tête et le partitif (§ 7.5) ----------------------------------------------------------------------
+%
+% Un nom pluriel dénote un groupe : la forme qui ne vient que de notations au pluriel n'est pas jointe quand la tête du
+% texte est prise dans un partitif (celui de P-5, tete_partitive/2 : il l'emporte sur un pluriel) ou est au singulier.
+une_partie_du_groupe(Ts, K, H) :-
+    nom_au_seul_pluriel(K),
+    (   tete_partitive(Ts, H) -> true
+    ;   nombre_dans_le_texte(Ts, H, singulier)
+    ).
+
+% La clé a le seul fait pluriel (le lexique : un fait par nombre attesté ; un nom au singulier ou indécidable parmi ses
+% sources la soustrait à la règle). La commande refuse un lexique de base sans nombre_relationnel/2
+% (oedipamaas:charger_noms_joints/1) ; un lexique posé en mémoire par un test, sans ce prédicat, n'atteste aucun nombre :
+% aucune de ses clés n'est au pluriel.
+nom_au_seul_pluriel(K) :-
+    predicate_property(noms_joints_index:nombre_relationnel(_, _), defined),
+    once(noms_joints_index:nombre_relationnel(K, pluriel)),
+    \+ ( noms_joints_index:nombre_relationnel(K, N), N \== pluriel ).
+
+% le nombre de la tête H, par le premier indice qui décide : 1 et 2, nombre_du_contexte/3 ; 3 et 4, pour une graphie qui
+% distingue les nombres, nombre_de_la_forme/2. Sinon indécidable : échec
+nombre_dans_le_texte(Ts, H, N) :-
+    (   nombre_du_contexte(Ts, H, N0) -> N = N0
+    ;   nombre_hors_apposition(Ts, H, N)
+    ).
+% les indices 1 et 2, que la jonction lit d'abord et que nombre_grammatical/2 oppose à la valeur qu'il expose : un
+% déterminant qui porte un nombre ; sans lui et pour une graphie la même aux deux nombres, l'apposition, et elle seule
+% (l'analyseur ne ferait que deviner : son trait Number ne décide pas)
+nombre_du_contexte(Ts, H, N) :-
+    (   nombre_du_determinant(Ts, H, N0) -> N = N0
+    ;   graphie_invariable(H), nombre_par_l_apposition(Ts, H, N)
+    ).
+% les indices 1, 3 et 4, ceux aussi du nom commun auquel la tête est apposée : jamais l'apposition (la récursion est bornée)
+nombre_hors_apposition(Ts, T, N) :-
+    (   nombre_du_determinant(Ts, T, N0) -> N = N0
+    ;   \+ graphie_invariable(T), nombre_de_la_forme(T, N)
+    ).
+% la forme écrite quand elle décide (indice 3), quel que soit le trait ; sinon le trait Number (indice 4). Le même code pour
+% la jonction et pour nombre_grammatical/2, que la branche relationnelle lit aussi pour une graphie invariable (le trait)
+nombre_de_la_forme(T, N) :-
+    (   pluriel_par_la_forme(T) -> N0 = pluriel
+    ;   trait(T, 'Number', V), nombre_du_trait(V, N0)
+    ),
+    N = N0.
+% indice 3, en anglais seulement, la langue dont le noyau a la morphologie (rien en français ne la demande) : la forme
+% écrite diffère, casse ignorée, d'un nom dont elle est le pluriel (« Daughters », « SONS », lus noms propres, sont leur
+% propre lemme pour l'analyseur). C'est le prédicat qui donne le nombre de la notation (« princess », « glass » ne sont pas
+% des pluriels). La morphologie est exigée chargée et indexée, WordNet avec elle : leur absence lève une erreur
+pluriel_par_la_forme(t(_, _, Fo, _, _, _, _, _, _, _)) :-
+    b_getval(interpretation_langue, en),
+    noms_relationnels:nombre_de_la_tete(Fo, pluriel).
+nombre_du_trait('Sing', singulier).
+nombre_du_trait('Plur', pluriel).
+
+% les déterminants de la tête qui portent un nombre, et le même (des déterminants en désaccord ne décident pas)
+nombre_du_determinant(Ts, t(S, I, _, _, _, _, _, _, _, _), N) :-
+    findall(N0, ( enfant(Ts, S, I, det, D), trait(D, 'Number', V), nombre_du_trait(V, N0) ), Ns0),
+    sort(Ns0, [N]).
+
+% « fils » : la forme écrite est le lemme que l'analyseur donne (le singulier), finit comme un invariable de la langue et
+% ce lemme est un nom connu de WOLF (un synset nominal ; WOLF absent : erreur). « Martyrs » ou « Poèmes » lus noms propres
+% ont leur forme pour lemme, qui n'est pas un nom connu. Le lemme de l'analyseur, et non celui du jeton : jetons/2 remplace
+% celui d'un nom propre, ou d'un nom commun à majuscule en tête de phrase, par la forme écrite (« Filles » y deviendrait un
+% invariable). La forme du jeton peut avoir perdu un point final (sans_point/3) : c'est elle qui est comparée
+graphie_invariable(t(S, I, Fo, _, _, _, _, _, _, _)) :-
+    b_getval(interpretation_langue, Langue),
+    b_getval(interpretation_phrases, Phrases),
+    nth1(S, Phrases, phrase(Ms)),
+    memberchk(mot(I, _, Lemme, _, _, _, _, _, _), Ms),
+    downcase_atom(Fo, F), downcase_atom(Lemme, F),
+    ressources_designation:finale_invariable(Langue, Fin), atom_concat(_, Fin, F), !,
+    once(synset_du_mot(Langue, F, _)).
+
+% l'apposition de la tête à un nom propre (« Sem, fils de Noé ») : non coordonné, un singulier ; à des noms propres
+% coordonnés (« Sem et Cham, fils de Noé »), un pluriel. Sans nom propre, à un nom commun de personne (« Un jeune homme,
+% fils de Noé » ; le nom de personne de P-6, ni « détail » ni « Dessin »), dont le nombre se lit par les indices 1, 3 et 4 ;
+% indécidable, aucune décision. Un nom propre coordonné à autre chose qu'un nom propre, ou un nom commun coordonné, ne
+% décide pas
+nombre_par_l_apposition(Ts, H, N) :-
+    (   once(nom_appose(Ts, H, 'PROPN', P))
+    ->  coordonnes_du_nom(Ts, H, P, Cs),
+        (   Cs == [] -> N = singulier
+        ;   member(C, Cs), propre(C) -> N = pluriel
+        )
+    ;   once(( nom_appose(Ts, H, 'NOUN', P), nom_de_personne(P) )),
+        coordonnes_du_nom(Ts, H, P, []),
+        nombre_hors_apposition(Ts, P, N)
+    ).
+% P, le nom de la catégorie Cat (PROPN ou NOUN) que la tête complète en apposition, ou qui la complète ; un deux-points
+% entre les deux (« Dessin : fils de Noé ») : ce n'est pas une apposition
+nom_appose(Ts, t(S, I, _, _, _, _, G, R, _, _), Cat, P) :-
+    (   rel_de_base(R, appos), jeton(Ts, S, G, P)
+    ;   enfant(Ts, S, I, appos, P)
+    ),
+    P = t(_, IP, _, _, Cat, _, _, _, _, _),
+    \+ deux_points_entre(Ts, S, I, IP).
+deux_points_entre(Ts, S, I, J) :-
+    Debut is min(I, J), Fin is max(I, J),
+    member(t(S, K, ':', _, _, _, _, _, _, _), Ts), K > Debut, K < Fin, !.
+% les termes coordonnés à P, du même côté de la tête que lui (« Sem, fils de Noé, et sa femme » : Sem n'est pas
+% coordonné avant son apposition)
+coordonnes_du_nom(Ts, t(_, IH, _, _, _, _, _, _, _, _), P, Cs) :-
+    P = t(S, IP, _, _, _, _, G, R, _, _),
+    (   rel_de_base(R, conj), jeton(Ts, S, G, Premier) -> true ; Premier = P ),
+    Premier = t(S, IPremier, _, _, _, _, _, _, _, _),
+    findall(C,
+            ( ( C = Premier ; enfant(Ts, S, IPremier, conj, C) ),
+              C = t(_, IC, _, _, _, _, _, _, _, _), IC =\= IP,
+              ( IC < IH, IP < IH -> true ; IC > IH, IP > IH ) ),
+            Cs).
+
+% le référent porte déjà ce nom (R-J, ou une grappe de la grammaire)
+deja_nomme(Texte, Ents, E, K) :-
+    member(ent(E, _, Ns, _, _), Ents), Ns \== [],
+    nom_du_texte(Texte, nom(_, _, texte_de(Ns), _), nom(_, _, Nom, _)),
+    normaliser_nom(Nom, K0), apostrophe_droite(K0, K), !.
+
+% --- La désignation relationnelle : les traits de la tête et du relatum (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md) ------
+%
+% Des faits EN PLUS, seulement avec l'option designation_relationnelle(true) (le chemin du noyau), sur les entités que le lecteur
+% met en relation par un complément de nom (relation/5). E1 est la tête (celle qui porte le complément), E2 le complément :
+%     nombre_grammatical(E1, singulier|pluriel)   le nombre de la tête (P-5) : celui de sa forme écrite quand elle décide (en
+%                                                 anglais), sinon le trait Number (§ 7.5 de R-P, indices 3 et 4) ; aucun des
+%                                                 deux, ou une valeur que le déterminant ou l'apposition de la tête contredit
+%                                                 (indices 1 et 2) : aucun fait (nombre inconnu)
+%     determination(E1, defini|genitif)           un déterminant défini, ou un génitif possesseur (« Noah's sons »)
+%     quantification(E1, numeral|partitif)        un numéral (nummod) sur la tête, ou la tête complément (of, de, d') d'un
+%                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
+%     modifieur_non_subsectif(E1)                 adoptif, ancien, faux, « ex- »… (D-R6 ; ressources_designation)
+%     coordonne(E2)                               le relatum est coordonné (« of Noah and Lot », « of Noah or Lot » ; P-7)
+%     tete_personne(E)                            E, la tête ou l'un de ses coréférents, est un nom de personne (P-6 : « the
+%                                                 wife of Noah's son » ; « study » n'en est pas) : en anglais, le premier sens
+%                                                 nominal du lemme descend de person.n.01 par les seules hyperonymies
+%                                                 (§ 11 ; en français, au moins un des synsets nominaux de premier rang, § 12)
+%     nom_incomplet(A)                            le nom du relatum (A, son assertion de nom) ne se lit pas en entier :
+%                                                 il continue (« Dion of Syracuse », « Filippe de Champaigne », « Orion
+%                                                 Smith », « Rose Noah » ; §§ 7.2 à 7.4 de R-P, D-R7), un titre de
+%                                                 personne excepté avant lui
+% et, pour un nom propre écrit avec un titre de personne au sens de WordNet (D-R7 : « King Dion », « Prophet Noah ») :
+%     nom_sans_titre(A, Nom)                      le nom sans le titre, que la seule branche relationnelle lit (A, l'assertion
+%                                                 de nom) ; l'assertion nom/4 n'est pas changée.
+traits_de_la_designation(Ts, Ents, Fs, Ts1) :-
+    (   option_de_lecture(designation_relationnelle(true))
+    ->  findall(F, trait_de_designation(Ts, Ents, Fs, F), F0), sort(F0, Ts1)
+    ;   Ts1 = []
+    ).
+
+trait_de_designation(Ts, Ents, Fs, F) :-
+    member(relation(_, E1, _, _, _), Fs),
+    memberchk(ent(E1, _, _, T, _), Ents),
+    trait_de_la_tete(Ts, T, E1, F).
+trait_de_designation(Ts, Ents, Fs, coordonne(E2)) :-
+    member(relation(_, _, _, E2, _), Fs),
+    memberchk(ent(E2, _, _, T, _), Ents),
+    once(coordonnee(Ts, T)).
+trait_de_designation(Ts, Ents, Fs, nom_incomplet(A)) :-
+    member(relation(_, _, _, E2, _), Fs),
+    memberchk(ent(E2, _, Ns, _, _), Ents), Ns \== [],
+    once(nom_prolonge(Ts, Ns)),
+    atom_concat(n_, E2, A).
+trait_de_designation(_, Ents, Fs, tete_personne(E)) :-
+    member(relation(_, E1, _, _, _), Fs),
+    coref_atteint(Fs, [E1], Es), member(E, Es),             % la tête gouvernante se lit aussi sur ses coréférents (§ 10)
+    memberchk(ent(E, _, _, T, _), Ents),
+    once(nom_de_personne(T)).
+% au plus un nom_sans_titre par assertion de nom (§ 14 ; docs/ASSERTIONS.md) : une entité, sa première lecture
+trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
+    findall(E-Ns, ( member(ent(E, _, Ns, _, _), Ents), Ns = [_, _|_] ), Noms0), sort(1, @<, Noms0, Noms),
+    member(E-Ns, Noms),
+    once(( sans_titre_de_personne(Ns, Reste), Reste \== Ns,
+           b_getval(interpretation_texte, Texte),
+           nom_du_texte(Texte, nom(_, _, texte_de(Reste), passage_nom(Reste)), nom(_, _, Nom, _)) )),
+    atom_concat(n_, E, A).
+
+trait_de_la_tete(Ts, T, E, nombre_grammatical(E, N)) :-
+    nombre_de_la_forme(T, N),
+    % § 7.5 : la même lecture que la jonction ; une valeur que le déterminant ou l'apposition contredit n'est pas exposée
+    \+ ( nombre_du_contexte(Ts, T, D), D \== N ).
+trait_de_la_tete(Ts, T, E, determination(E, defini)) :-
+    T = t(S, I, _, _, _, _, _, _, _, _),
+    once(( enfant(Ts, S, I, det, D), trait(D, 'Definite', 'Def') )).
+trait_de_la_tete(Ts, T, E, determination(E, genitif)) :-
+    T = t(S, I, _, _, _, _, _, _, _, _),
+    once(( enfant(Ts, S, I, D), D = t(_, ID, _, _, C, _, _, 'nmod:poss', _, _), memberchk(C, ['NOUN', 'PROPN']),
+           enfant(Ts, S, ID, case, _) )).
+trait_de_la_tete(Ts, T, E, quantification(E, numeral)) :-
+    T = t(S, I, _, _, _, _, _, _, _, _),
+    once(enfant(Ts, S, I, nummod, _)).
+trait_de_la_tete(Ts, T, E, quantification(E, partitif)) :-
+    tete_partitive(Ts, T).
+trait_de_la_tete(Ts, T, E, modifieur_non_subsectif(E)) :-
+    once(modifie_non_subsectif(Ts, T)).
+
+% LE partitif (P-5 ; § 7.5 de R-P : le même pour la branche et pour la jonction) : la tête est complément (of, de, d')
+% d'un numéral, pronom, déterminant, adjectif ou adverbe (« two of », « l'un des »)
+tete_partitive(Ts, t(S, I, _, _, _, _, H, R, _, _)) :-
+    rel_de_base(R, nmod),
+    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), ressources_designation:marque_partitive(_, LC) )),
+    once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
+
+modifie_non_subsectif(Ts, t(S, I, Fo, L, _, _, _, _, _, _)) :-
+    b_getval(interpretation_langue, Langue),
+    (   member(N, [Fo, L]), ressources_designation:mot_non_subsectif(nom, Langue, N)       % « ex-wife » (§ 14)
+    ;   enfant(Ts, S, I, C), C = t(_, IC, FoC, LC, _, _, _, RC, _, _), rel_de_base(RC, RB),
+        memberchk(RB, [amod, compound, advmod]),
+        ( W = FoC ; W = LC ; forme_a_trait_d_union(Ts, S, IC, W) ),
+        ressources_designation:mot_non_subsectif(propriete, Langue, W)
+    ).
+% « so-called », « soi-disant », « would-be » : des mots à trait d'union, que l'analyseur découpe parfois
+forme_a_trait_d_union(Ts, S, I, W) :-
+    I0 is I - 2, I1 is I - 1,
+    jeton(Ts, S, I0, t(_, _, A, _, _, _, _, _, _, _)), jeton(Ts, S, I1, t(_, _, '-', _, _, _, _, _, _, _)),
+    jeton(Ts, S, I, t(_, _, B, _, _, _, _, _, _, _)),
+    atomic_list_concat([A, B], '-', W0), downcase_atom(W0, W).
+
+coordonnee(Ts, T) :-
+    T = t(S, I, _, _, _, _, _, R, _, _),
+    (   rel_de_base(R, conj)
+    ;   enfant(Ts, S, I, conj, _)
+    ;   enfant(Ts, S, I, RB, t(_, IA, _, _, _, _, _, _, _, _)), memberchk(RB, [appos, flat]),
+        enfant(Ts, S, IA, conj, _)
+    ).
+
+% le nom Ns du relatum se poursuit : après lui (mot à majuscule, ou particule de nom joint suivie d'un tel mot : le critère de
+% la suite « R OF X »), ou avant lui (mot à majuscule qui n'est pas un titre de personne au sens de WordNet, D-R7)
+nom_prolonge(Ts, Ns) :- nom_poursuivi_apres(Ts, Ns, lien, Ns).
+nom_prolonge(Ts, [t(S, I, _, _, _, _, _, _, _, _)|_]) :-
+    J is I - 1, jeton(Ts, S, J, P),
+    mot_du_cote_de_x(Ts, P), \+ titre_de_personne(P).
+
+% le nom sans les titres de personne qui le commencent (D-R7) : au moins un mot reste
+sans_titre_de_personne([T|Ts], Reste) :-
+    Ts \== [], titre_de_personne(T), !,
+    sans_titre_de_personne(Ts, Reste).
+sans_titre_de_personne(Ts, Ts).
+
+% un titre de personne au sens de WordNet (P-4) : un sens nominal commun (lemme en minuscules) descend, par les seules
+% hyperonymies, d'une racine de ressources_designation:racine_titre/1 ; ou la classe saint de R-P
+titre_de_personne(t(_, _, Fo, _, _, _, _, _, _, _)) :-
+    downcase_atom(Fo, W),
+    (   noms_relationnels:titre(W) -> true
+    ;   b_getval(interpretation_langue, Langue),
+        synset_du_mot(Langue, W, S), sous_un_titre(S)
+    ), !.
+synset_du_mot(en, W, S) :-
+    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    wordnet:s(S, _, W, n, _, _).
+% les seuls synsets NOMINAUX (§ 12) : WOLF associe aussi au mot des synsets verbaux et adjectivaux, et la hiérarchie des
+% verbes de WordNet 3.0 a un cycle que la montée des hyperonymes ne finit pas (« porte », « maison »)
+synset_du_mot(fr, W, S) :-
+    ( predicate_property(ressources:wolf(_, _), defined) -> true ; throw(error(existence_error(ressource, wolf), _)) ),
+    ressources:wolf(S, W), S // 100000000 =:= 1.
+sous_un_titre(S) :- sous_une_racine(ressources_designation:racine_titre, S).
+
+% un nom de personne : le PREMIER sens nominal du lemme descend de person.n.01 (§ 11). En anglais, le sens de rang 1 dans
+% WordNet 3.0. En français (§ 12), le rang d'un synset nominal de WOLF est son rang WordNet pour son mot de tête anglais, le
+% premier rang du mot français est le plus petit de ces rangs, et, en cas d'ex aequo, AU MOINS UN synset de ce rang suffit
+% (« enfant », « roi », « modèle »). Un mot sans aucun sens nominal connu n'en est pas un.
+nom_de_personne(t(_, _, _, L, _, _, _, _, _, _)) :-
+    downcase_atom(L, W), b_getval(interpretation_langue, Langue),
+    personne_par_le_sens(Langue, W).
+personne_par_le_sens(en, W) :-
+    premier_sens_anglais(W, S),
+    sous_une_racine(ressources_designation:racine_personne, S).
+personne_par_le_sens(fr, W) :-
+    findall(R-S, ( synset_du_mot(fr, W, S), rang_du_synset(S, R) ), RSs),
+    pairs_keys(RSs, Rs), min_list(Rs, Premier),
+    member(Premier-S1, RSs),
+    sous_une_racine(ressources_designation:racine_personne, S1), !.
+% le rang du synset : celui de son mot de tête (le premier mot, W_num 1, de wn_s.pl) ; un synset de WOLF que WordNet ne
+% connaît pas est une erreur de la ressource, pas un synset à ignorer
+rang_du_synset(S, Rang) :-
+    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    (   wordnet:s(S, 1, _, n, R, _) -> Rang = R
+    ;   throw(error(existence_error(mot_de_tete_wordnet, S), context(interpretation:rang_du_synset/2, _)))
+    ).
+% le rang de WordNet compte les sens d'un lemme sans la casse (« God » est le premier sens de « god ») : la forme en
+% minuscules d'abord, sinon la forme à majuscule qui porte le rang 1
+premier_sens_anglais(W, S) :-
+    ( predicate_property(wordnet:s(_, _, _, _, _, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    (   wordnet:s(S, _, W, n, 1, _) -> true
+    ;   wordnet:s(S, _, M, n, 1, _), M \== W, downcase_atom(M, W) -> true
+    ).
+
+% S est une racine, ou descend d'une racine par les seules hyperonymies (sans les instances, P-4)
+sous_une_racine(Racine, S) :- call(Racine, S), !.
+sous_une_racine(Racine, S) :-
+    ( predicate_property(wordnet:hyp(_, _), defined) -> true ; throw(error(existence_error(ressource, wordnet), _)) ),
+    wordnet:hyp(S, P), sous_une_racine(Racine, P), !.
 
 % --- La portée : les options identites et oeuvre_sujet (docs/PORTEE_NEGATION_MODALITE.md 0.15, « Mise en œuvre de I et III ») ---------
 

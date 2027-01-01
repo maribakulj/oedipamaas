@@ -5,7 +5,10 @@
 
 Les ressources intégrales sont lues sous --donnees (hors du dépôt, jamais modifiées) ; le script écrit sous --sortie :
   iconclass/   un sous-arbre d'Iconclass (CC0), au format du dépôt iconclass/data
-  wordnet/     les synsets de WordNet 3.0 atteignables depuis les mots des textes (hyperonymes compris) : dict/ et prolog/
+  wordnet/     les synsets de WordNet 3.0 atteignables depuis les mots des textes (hyperonymes compris) : dict/ et prolog/ ;
+               et, pour tout autre synset que garde l'extrait de WOLF, sa chaîne d'hyperonymes (wn_hyp.pl seul) jusqu'aux
+               racines, avec le seul mot 1 de chaque synset de la chaîne dans prolog/wn_s.pl (extrait CLOS,
+               docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 12.1)
   wolf/        les lignes de WOLF (CeCILL-C) des mêmes synsets
   dbnary/      les blocs DBnary français (CC BY-SA 4.0) des lemmes que lit K, en Turtle compressé (bz2)
   aat/         les concepts de l'AAT (ODC-By 1.0) du sous-arbre que lit K, en archive zip sans compression
@@ -43,7 +46,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
-VERSION_SCRIPT = "extraire_donnees_ci 1"
+VERSION_SCRIPT = "extraire_donnees_ci 3"
 
 # --- ce qui est lu sous --donnees (chemins relatifs, comme dans oedipamaas/k/configs/verticale.pl) ---------------------
 ICONCLASS = "iconclass-data"
@@ -181,11 +184,14 @@ class WordNet:
             sid, mot = int(m.group(1)), m.group(2).replace("''", "'")
             self.mots[cle(mot)].add(sid)
             self.de_synset[sid].add(cle(mot))
-        self.parents = defaultdict(set)
+        self.parents = defaultdict(set)         # hyp et ins (la fermeture des synsets retenus)
+        self.hyperonymes = defaultdict(set)     # hyp seul (la chaîne du § 12.1 : les instances n'y montent pas)
         for r in ("hyp", "ins"):
             for l in self.lignes[r]:
                 a, b = map(int, re.findall(r"\d+", l))
                 self.parents[a].add(b)
+                if r == "hyp":
+                    self.hyperonymes[a].add(b)
 
     def synsets_de(self, formes):
         out = set()
@@ -193,11 +199,12 @@ class WordNet:
             out |= self.mots.get(f, set())
         return out
 
-    def cloture(self, amorces):
+    def cloture(self, amorces, liens=None):
+        liens = self.parents if liens is None else liens
         vus, file = set(amorces), deque(amorces)
         while file:
             s = file.popleft()
-            for p in self.parents.get(s, ()):
+            for p in liens.get(s, ()):
                 if p not in vus:
                     vus.add(p)
                     file.append(p)
@@ -214,6 +221,33 @@ class WordNet:
             else:
                 ok = all(n in retenus for n in nums)
             if ok:
+                out.append(l)
+        return out
+
+    def lignes_s_closes(self, retenus, tetes_seules):
+        """wn_s.pl clos (§ 12.1) : toutes les lignes des synsets retenus et, pour les synsets de `tetes_seules`, le seul mot 1
+        (leur mot de tête, qui donne le rang du synset) ; l'ordre de la source. Un synset de `tetes_seules` sans mot 1 dans
+        WordNet est une erreur de la ressource : le script échoue."""
+        out, trouves = [], set()
+        for l in self.lignes["s"]:
+            sid, w_num = (int(x) for x in re.findall(r"\d+", l)[:2])
+            if sid in retenus:
+                out.append(l)
+            elif sid in tetes_seules and w_num == 1:
+                out.append(l)
+                trouves.add(sid)
+        manquants = sorted(tetes_seules - trouves)
+        if manquants:
+            raise SystemExit(f"synsets de la clôture de WOLF sans mot de tête dans WordNet ({len(manquants)}) : {manquants[:20]}")
+        return out
+
+    def lignes_hyp_closes(self, retenus, ajoutes):
+        """wn_hyp.pl clos (§ 12.1) : les lignes internes aux synsets retenus et toutes les lignes d'hyperonymie des synsets de
+        `ajoutes` (la chaîne hors des retenus, dont l'hyperonyme est donc dans la chaîne) ; l'ordre de la source."""
+        out = []
+        for l in self.lignes["hyp"]:
+            a, b = (int(x) for x in re.findall(r"\d+", l))
+            if (a in retenus and b in retenus) or a in ajoutes:
                 out.append(l)
         return out
 
@@ -626,12 +660,32 @@ def extraire(donnees, sortie):
     infos["wordnet"] = {"synsets": len(retenus), "amorces_anglaises": len(amorces_wn), "amorces_wolf": len(amorces_wolf),
                         "synsets_de_k": len(k_sel), "cles_de_k": len(cles_k), "sens_ouverts_nominaux": len(ouverts_wn - k_sel)}
 
+    # WOLF garde aussi les synsets des sens ouverts de K, hors de la fermeture : WordNet en porte le mot de tête (§ 12.1)
+    gardes_wolf = retenus | ouverts_wolf
+    synsets_wolf = {sid for sid, _, _ in wolf_lignes if sid in gardes_wolf}
+    # la clôture hyperonymique (§ 12.1) : la chaîne de chaque synset de WOLF jusqu'aux racines. Ce qui en sort des retenus
+    # n'a que son mot de tête et ses lignes de wn_hyp.pl. Les bouts des chaînes nominales (synsets sans hyperonyme dans la
+    # source : la racine et les instances) sont déclarés au manifeste : le contrôle de la construction refuse tout autre bout
+    chaine = wn.cloture(synsets_wolf, wn.hyperonymes)
+    ajoutes = chaine - retenus
+    if not chaine or not ajoutes:
+        raise SystemExit("clôture du § 12.1 : ensemble attendu vide")
+    infos["wordnet"]["mots_de_tete_hors_fermeture"] = len(ajoutes)
+    infos["wordnet"]["synsets_nominaux_sans_hyperonyme_des_chaines_de_wolf"] = sorted(
+        s for s in chaine if s // 100000000 == 1 and not wn.hyperonymes.get(s))
+
     for r in RELATIONS_WN:
-        out.texte(f"wordnet/prolog/wn_{r}.pl", wn.lignes_de(r, retenus), "latin-1")
+        if r == "s":
+            lignes = wn.lignes_s_closes(retenus, ajoutes)
+        elif r == "hyp":
+            lignes = wn.lignes_hyp_closes(retenus, ajoutes)
+        else:
+            lignes = wn.lignes_de(r, retenus)
+        out.texte(f"wordnet/prolog/wn_{r}.pl", lignes, "latin-1")
         sources[f"{WN_PROLOG}/wn_{r}.pl"] = wn.sources[f"{WN_PROLOG}/wn_{r}.pl"]
     dd = Path(donnees) / WN_DICT
     # dict/data.noun porte aussi les synsets nominaux des sens ouverts de K (sans leurs ancêtres : K ne lit que leurs lemmes) ;
-    # les fichiers wn_*.pl, eux, ne portent que la fermeture
+    # les fichiers wn_*.pl, eux, ne portent que la fermeture, hors ce que wn_s.pl et wn_hyp.pl ajoutent pour WOLF (§ 12.1)
     for nom, pre, gardes in (("data.noun", 1, retenus | ouverts_wn), ("data.verb", 2, retenus)):
         sources[f"{WN_DICT}/{nom}"] = dd / nom
         out.texte(f"wordnet/dict/{nom}", data_wordnet(dd / nom, gardes, pre), "latin-1")
@@ -645,7 +699,6 @@ def extraire(donnees, sortie):
     out.ecrire("wordnet/LICENSE", (Path(donnees) / WN_LICENCE).read_bytes())
 
     # WOLF : l'en-tête, puis les lignes des synsets retenus, dans l'ordre du fichier
-    gardes_wolf = retenus | ouverts_wolf
     out.texte("wolf/wn-data-fra.tab", wolf_en_tete + [l for sid, l, _ in wolf_lignes if sid in gardes_wolf])
     lic = Path(donnees) / WOLF_DOSSIER / "LICENSE"
     sources[f"{WOLF_DOSSIER}/LICENSE"] = lic

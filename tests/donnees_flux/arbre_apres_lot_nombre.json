@@ -1,0 +1,36 @@
+{
+ "nom": "lot_nombre",
+ "arbre": "88c032733c19e804783d5944b4239c00d1297372",
+ "rejeu": "git read-tree ARBRE, puis, dans l'ordre, git apply --cached DIFF et git write-tree (arbre_resultant de chaque étape) ; harnais posé ensuite",
+ "etapes": [
+  {
+   "nom": "rp_nombre_de_la_tete",
+   "diff": "provenance_lot_nombre/lot.diff",
+   "sha256": "f2a9c249db268641dedd8ba90158f6441ce754d7c87ee94bd0a8cf036f6e41c4",
+   "origine": "git diff 20be345f ad9ff0a1 -- oedipamaas outils (R-P § 7.5 : 6463a481 et ad9ff0a1), en trois voies ; un conflit d'imports résolu (controle_hunks.txt)",
+   "arbre_resultant": "d56b430354e3a63a4460c0a6919f309f53efd012"
+  }
+ ],
+ "avant": {
+  "arbre_resultant": "88c032733c19e804783d5944b4239c00d1297372",
+  "note": "l'arbre de la quatorzième étape : il reproduit les références de la quatorzième étape octet pour octet"
+ },
+ "harnais": [
+  {
+   "fichier": "tests/test_chaine_ci_flux.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "5db43a235309dd9f3ed2c5ba00774a5dc341ddfdeee9ac25959d4e4c62d59b84"
+  },
+  {
+   "fichier": "tests/donnees_flux/produire_attendu.py",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "ea8bb89141c33119af8246f87b3f48bd1beda2b2d29bc6969a60ac9659247e66"
+  },
+  {
+   "fichier": "tests/donnees_flux/entree_avec_fautes.jsonl",
+   "depuis": "ede42b4d2f17da8812695a7df981b65c4a40d0dc",
+   "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
+  }
+ ],
+ "arbre_resultant": "d56b430354e3a63a4460c0a6919f309f53efd012"
+}

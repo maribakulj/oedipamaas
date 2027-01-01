@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée)** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du seul changement de FCR, puis du seul changement de FCR v0.8, puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet, puis sa clôture hyperonymique, puis le seul changement de R-P § 7.5** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -55,7 +55,11 @@ change. Les références ne s'écrivent que si ce contrôle passe (un écart hor
 
 **Arbre de référence F-5 (a), pour le refaire.**
 - Arbre avant le lot : `0b6067c641d56264296ff91c3f14cd3c70693030`. C'est l'objet arbre git de la fusion `c5f8ca7` ⊕ `c6745e4`, avec les trois
-  fichiers de `ede42b4`.
+  fichiers de `ede42b4`. Il ne contient **pas** le harnais (`tests/test_chaine_ci_flux.py`, `tests/donnees_flux/produire_attendu.py`,
+  `tests/donnees_flux/entree_avec_fautes.jsonl`) : aucun fichier ne manque au tableau ci-dessus, et ajouter ces trois fichiers de `ede42b4`
+  donne un autre objet, `4ae981143bbd4d305e8c9d241dcb7baf701ca1a9`. Le harnais se pose sur l'extraction de l'arbre, après les remplacements
+  et les diffs : les arbres résultants des étapes plus bas sont eux aussi sans lui. L'objet `0b6067c6…` est archivé hors du dépôt
+  (bundle git `arbre_0b6067c6.bundle`, pièces du projet, `campagne_b_rp/ref_flux_2712/`).
 - Arbre après le lot : le même arbre, avec cinq fichiers remplacés :
 
 | fichier | source | sha256 |
@@ -382,6 +386,190 @@ Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_fcr_v08.json`
 
 **FCR v0.8.1** (après revue : classes de membres sous M1, référent du gouverneur sous M2, arrêt sur exception absorbée sous M5) : les références ne
 changent pas, l'index des requêtes de la base de la CI étant le même à l'octet (`a1a78dba…`). L'arbre de la onzième étape reste celui de la v0.8.
+
+**Provenance, douzième étape : R-P v3.4 et désignation relationnelle** (PR 132 ; `docs/CAMPAGNE_B_RP.md`,
+`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`). La sortie change légitimement : le lecteur ajoute au graphe d'un document des faits sur la tête
+et le relatum (`nombre_grammatical`, `determination`, `coordonne`, etc.), donc l'empreinte `graphe(H)` portée par les preuves. La procédure des
+étapes précédentes (l'arbre de référence augmenté du seul diff du lot) ne suffisait pas : le lot se branche sur du code de main que l'arbre
+n'avait pas (aucun argument d'options au lecteur ; pas de R-J), et la résolution « sans appel à un prédicat absent » aurait laissé la
+désignation inactive. L'étape est donc faite en deux temps, déclarés ; cet élargissement de la procédure (le portage) a été retenu par le
+coordinateur et accepté sous conditions par le fil d'intégration.
+
+Cette étape a d'abord été la dixième, partie de l'arbre de la neuvième (`6dd1c4fb…`). Elle a été relue là par une revue ciblée du fil
+d'intégration, verdict non bloquant, qui a reproduit la référence depuis un arbre reconstruit par elle (pièces du projet,
+`revues_2612/pr132_ref_flux/`). Main ayant ajouté FCR, elle a été refaite en onzième depuis l'arbre « après » de la dixième étape
+(`de1891f8…`), puis relue et reproduite à l'octet par la revue du 1er janvier (pièces du projet, `revues_0101/pr132/REVUE_OPUS.md`).
+Main ayant ajouté FCR v0.8, elle est **refaite** en douzième depuis l'arbre « après » de la onzième étape (`978c1c7d…`,
+`arbre_apres_lot_fcr_v08.json`, rejoué à l'identique). Cette reprise (étapes 12 à 15) a été relue et rejouée à l'identique
+par le fil d'intégration (1er janvier, sept fichiers identiques à l'octet).
+
+0. **Contrôle 0** : l'arbre `978c1c7d…`, avec sa base de la CI, reproduit les sept références de la onzième étape **octet pour octet**.
+1. **Portage des seules dépendances**, sans le lot : (a) D0-b, la seule transmission des options du lecteur (`interpreter/7`,
+   `option_de_lecture/1`, `options_de_lecture([])` dans la commande) et `coref_atteint/3` (commit `0fb526dc` ; aucune règle de D0-b :
+   ni ancrage requis, ni récit rapporté) ; (b) R-J (D1c, PR 107 : `git diff 0ed963ac^1 0ed963ac`, restreint à `oedipamaas/` et `outils/`).
+   Les deux diffs de la première production s'appliquent sans changement (`provenance_lot_pr132/controle_hunks_sur_etape0.txt`).
+   **Contrôle 1** : l'arbre porté (`8bab0006…`), avec sa base de la CI, reproduit les sept références de la onzième étape **octet pour octet**.
+2. **Le seul changement du lot** : le lot résolu à la reprise après FCR (`provenance_lot_pr132/lot.diff`, inchangé ; issu de
+   `provenance_lot_pr132/lot_sur_etape0.diff`, `git diff 343dbcee e7e1e44d`). Il s'applique sans conflit sur l'arbre porté après FCR
+   v0.8, ce qui donne `f98aadcc…`. Ses deux conflits d'origine, sur les fichiers que FCR avait changés (`requetes_iconclass.pl`,
+   `compiler_tout.pl`), restent résolus dans l'ordre du § 17.5 : FCR, puis la désignation relationnelle
+   (`provenance_lot_pr132/controle_hunks.txt`).
+
+Classes d'écart (`provenance_lot_pr132/CLASSES_LOT_DR.md`, sha256 `d1db3719…`, inchangées) : l'argument `H` des termes `graphe(H)` dans
+`sortie_reference_descriptions_ci.jsonl.gz`, rien d'autre. Elles ont été écrites à la première production ; elles sont antérieures à toute
+production de la reprise. Résultat : six fichiers identiques octet pour octet ; dans `sortie_reference_descriptions_ci.jsonl.gz`,
+**613 termes `graphe(H)` sur 663** changent, dans 9 documents sur 10, et chaque ligne est identique une fois `H` masqué.
+**Contrôle 2** (chaque terme expliqué) : la commande est rejouée dans l'arbre porté avec le lot, chaque graphe dont l'empreinte est calculée
+est relevé ; privé des faits du lot, il redonne l'ancienne empreinte à la même place, pour les 613 termes (0 sans explication ; R-P n'ajoute
+aucun nom dans ces extraits). `en-03` ne reçoit aucun fait et garde ses 50 empreintes. L'index (`a1a78dba…`), les définitions et les
+libellés lus de la base sont identiques avec et sans le lot. La référence est produite par `produire_attendu.py` dans l'arbre de
+référence, jamais copiée d'une sortie de la tête ; aucun test ni la projection ne masque `graphe(H)`.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_pr132.json` (les trois diffs de `provenance_lot_pr132/`, à appliquer
+dans l'ordre sur `978c1c7d…`, puis le harnais, posé sur l'extraction) ; arbre résultant `f98aadccacd3a041a155fa3abc95fc4b7995be98`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_pr132.json`).
+
+**Provenance, treizième étape : la clôture des extraits pour WOLF et WordNet** (PR 132 ;
+`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, § 12.1). Ce sont les DONNÉES de la CI qui changent, pas le code. L'extrait de WOLF
+gardait 564 synsets nominaux (sur 1 223) dont `wn_s.pl` n'avait pas le mot de tête : la désignation relationnelle levait
+`existence_error(mot_de_tete_wordnet, _)` sur « Une image de Dieu. ». `outils/ci/extraire_donnees_ci.py` ajoute désormais, dans
+`wn_s.pl` seul, le mot 1 de ces synsets (564 lignes ajoutées, aucune retirée ni modifiée), et `outils/ci/construire_base_ci.sh`
+échoue si un synset de WOLF compilé n'a pas son mot de tête (`outils/ci/controler_cloture.pl`).
+
+**Voie choisie.** L'autre voie, retirer ces synsets de l'extrait de WOLF, ne changeait aucun code dans les sorties (mesure de la
+première production), mais elle supprimait l'inventaire des sens pour lequel l'extraction les garde (`docs/SPECIFICATION_K.md`,
+§ 7.1 : sinon un mot paraîtrait moins ambigu qu'il ne l'est). L'ajout suit la procédure déclarée, au prix de la mesure défavorable
+ci-dessous.
+
+**Régénération de l'extrait.** Les ressources intégrales de DBnary et de l'AAT n'étaient pas sur la machine. Le script a été lancé
+avec les extraits committés à leur place : NON MODIFIÉ, il redonne ainsi tous les extraits octet pour octet, seules les quatre
+empreintes de sources de DBnary et de l'AAT différant dans le manifeste. Après la modification, seul `wn_s.pl` change. Dans
+`MANIFESTE.json`, ces quatre empreintes restent celles des sources intégrales. `--verifier` sur les sources intégrales reste à
+jouer par la campagne intégrale.
+
+**Production.** L'arbre de la douzième étape (`f98aadcc…`) est augmenté du seul diff des données (`provenance_lot_cloture/lot.diff`,
+inchangé), ce qui donne `e2f6465b…` (`arbre_apres_lot_cloture.json`) ; les références sont produites par `produire_attendu.py` dans
+cet arbre, avec la base de la CI construite dans cet arbre. Son `requetes_index.pl` passe de `a1a78dba…` à `4926f6ec…`.
+
+Classes d'écart (`provenance_lot_cloture/CLASSES_LOT_CLOTURE.md`, inchangées, antérieures à toute production de la reprise ; sha256
+`a9cdc436…` à la première production, `b1b98df8…` depuis l'ajout d'une note de numérotation ; les rangs cités dans cette note datent
+d'avant FCR v0.8 : ajouter un). Tous les écarts y entrent :
+
+| fichier | lignes changées | ce qui change |
+|---|---|---|
+| `sortie_reference_descriptions_ci.jsonl.gz` | 10 | `versions.base` ; en plus, ligne 3 (`en-03`), le code `46E223` est retiré (45 -> 44) |
+| `sortie_reference_avec_fautes.jsonl.gz` | 6 | `versions.base` |
+| `sortie_reference_texte.jsonl.gz` | 1 | `versions.base` |
+| `manifeste_reference_descriptions_ci.json` | 2 feuilles | `versions.base` ; `codes.conditionnel` 490 -> 489 (le code retiré) |
+| `manifeste_reference_avec_fautes.json` | 1 feuille | `versions.base` |
+| les deux récapitulatifs | 0 | identiques |
+
+**Chaque écart expliqué**, rejoué sur l'arbre de la reprise :
+- `46E223` (« parcel, packet ») : la seule ligne du mot `parcel` ajoutée à l'ancien `wn_s.pl` suffit à le faire disparaître, et sans
+  elle (les 563 autres lignes ajoutées) il reste. `parcel` entre dans le WordNet de la CI sans `packet` (qui n'est le mot 1 d'aucun des
+  synsets ajoutés) : la définition passe de `compilee`, disjonction, type `classe`, à `partielle` (`divergence_des_langues`), type
+  `scene`. Le code retiré était `conditionnel`, sur l'hypothèse `sens_suppose(e_1_13,garden,parcel)`. **Mesure défavorable, gardée** :
+  la base intégrale a pour `46E223` la définition d'avant (`compilee`) ; l'écart de la CI vient de son WordNet partiel.
+- L'index change de 5 lignes, les mêmes qu'à la première production : `46E223` en et fr ; `23U2` en et fr (type `classe` -> `scene`,
+  comme dans la base intégrale ; mots `measurement` et `instrument`) ; `47D8(PLANE)` en (`compilee` -> `partielle`,
+  `genre_du_gabarit_incompatible` ; mots `tool` et `plane`, ajoutés sans hyperonymes ; la base intégrale a `compilee`). Aucun code de
+  ces deux dernières notations n'est dans les sorties. Aucune raison `complement_non_represente` (FCR) ne change.
+
+**Limite de la clôture.** Les synsets ajoutés n'ont que leur mot de tête : ni hyperonymes, ni `lexfile`. 50 d'entre eux descendent de
+`person.n.01` dans WordNet 3.0 et 379 n'ont pas de ligne dans `dict/data.noun` : dans la base de la CI, le test « nom de personne »
+ne les voit pas comme des personnes. La base de la CI ne vaut pas la base intégrale sur ce point. (Limite de cet état ; levée à la
+quatorzième étape.)
+
+**Provenance, quatorzième étape : la clôture hyperonymique** (PR 132 ; `docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, § 12.1,
+précision du 28/12). Chaque synset ajouté à la treizième étape apporte sa chaîne d'hyperonymes (`wn_hyp.pl` seul) jusqu'aux
+racines, avec le mot 1 de chaque synset de la chaîne : `wn_s.pl` gagne 470 lignes (1 034 depuis la douzième étape), `wn_hyp.pl`
+1 049, sans ligne retirée ni modifiée. `outils/ci/controler_cloture.pl` contrôle la chaîne : mot de tête de chaque synset, et
+chaîne nominale arrêtée seulement sur une instance ou sur un bout déclaré au manifeste (la racine `entity` et les instances,
+lues dans les sources). Les 50 synsets de personnes parmi les 564 sont reconnus comme tels, et `jugement_personne/3` en
+français donne sur les 1 426 lemmes de l'extrait de WOLF les mêmes réponses qu'avec WordNet entier (mesure de la première
+production ; les données n'ont pas changé).
+
+**Extrait.** DBnary intégral présent (empreintes du manifeste vérifiées) ; l'AAT intégral ne l'est pas, son extrait committé a
+été donné en entrée et son empreinte de source dans le manifeste reste celle de l'archive intégrale. Le script non modifié
+redonne ainsi tous les extraits octet pour octet.
+
+**Production.** L'arbre de la treizième étape (`e2f6465b…`) augmenté de `provenance_lot_cloture_hyp/lot.diff` (inchangé) donne
+`88c03273…` (`arbre_apres_lot_cloture_hyp.json`). L'arbre `0b6067c6…` vient du paquet git archivé avec les pièces du projet
+(`campagne_b_rp/ref_flux_2712/arbre_0b6067c6.bundle`). `requetes_index.pl` passe de `4926f6ec…` à `9c9309d0…`. Classes :
+`provenance_lot_cloture_hyp/CLASSES_LOT_CLOTURE_HYP.md` (inchangées, antérieures à toute production de la reprise ; sha256
+`994ed7b9…` à la première production, `c427998b…` depuis la note de numérotation). Le recoupement avec la base de la tête est fait
+à la quinzième étape.
+
+Lignes changées, par rapport à la référence de la douzième étape :
+
+| fichier | ce qui change | cause |
+|---|---|---|
+| les trois sorties (17 lignes) et les deux manifestes | `versions.base` | lignes de l'index (ci-dessous) |
+| `descriptions_ci`, ligne 3 (`en-03`) ; manifeste | `46E223` retiré (45 -> 44) ; `codes.conditionnel` 490 -> 489 | `parcel` sans `packet` (treizième étape, inchangé) |
+| `descriptions_ci`, ligne 2 (`en-02`) | `11P342`, `11P3612` : `coordination_non_resolue` et `non_couvert('etc.')` remplacées par `non_couvert(assembly)`, et la recopie dans `raisons_non_etablissement` ; la raison de FCR reste | `assembly`, mot de tête d'un hyperonyme de `chamber` (la seule ligne `assembly`, ajoutée à l'arbre de la treizième étape, donne les mêmes sorties hors `versions.base`) |
+| les deux récapitulatifs | rien | |
+
+**Index** (par rapport à la treizième étape, 24 lignes ; les mêmes qu'à la première production, où chacune a été reproduite par
+l'ajout d'UNE chaîne ; à la reprise, seuls `parcel` et `assembly` ont été rejoués) :
+
+| chaîne ajoutée (synset de départ) : mots apportés | lignes de l'index |
+|---|---|
+| `chamber` : assembly | `11P342` en, `11P3612` en |
+| `person` (105217688) : body, human body | `31A22`, `31A27`, `31A271` en |
+| `corner kick` : motion, stroke, kick… | `31A273` en et fr |
+| `sight` : sense… | `31A3` en |
+| `deference` : manner… | `46A8` en |
+| `house` (108224580) : community | `46A821` en |
+| `capacity` : industry… | `47D8` en |
+| `plane` : hand tool, edge tool… | `47D8(PLANE)` en et fr |
+| `objet d'art` : art, work of art | `48A7` en et fr |
+| `abstraction` : art, graphic art, painting | `48C5`, `48C51` en |
+| `part` (105256358) : line | `49D32` en et fr, `49D321` fr |
+| `element` (113877408) : line, straight line | `49D321` en |
+| `surgery` : medical science… | `49G` en |
+| `none` : hour… | `92D2`, `92D22` en |
+
+Depuis la douzième étape s'y ajoutent `46E223` en et fr et `23U2` en et fr (treizième étape) ; `47D8(PLANE)` en, rendue
+`partielle` à la treizième, revient à son texte d'avant.
+
+**Mesure de la première production** (avant FCR ; comparaison de l'index de la CI à celui de la base intégrale lue par UDPipe,
+`base_ref_2712b`, numéros de variables ignorés) : 1 164 lignes sur 1 414 identiques avant la clôture hyperonymique, 1 175 après.
+**Défavorables, gardées** : `46E223` (intégrale `compilee`, CI `partielle`) et `48C51` en (intégrale `compilee`, CI `partielle`,
+`non_couvert(painting)`). Le WordNet de la CI reste partiel : les mots des chaînes sont les seuls mots de tête. La comparaison
+n'a pas été refaite après FCR.
+
+**Provenance, quinzième étape : le nombre de la tête et le partitif** (PR 132 ; `docs/CAMPAGNE_B_RP.md`, § 7.5). La forme
+relationnelle qui ne vient que de notations au pluriel n'est plus jointe à une tête au singulier ou prise dans un partitif, et
+`nombre_grammatical` n'est plus exposé quand le déterminant contredit le trait Number. La règle ne fait que retirer.
+
+Une étape à part, après les clôtures, plutôt qu'un ajout au diff de la douzième : les diffs, les classes et les références des
+étapes 12 à 14 restent ceux du lot tel qu'ils le décrivaient, et l'effet du § 7.5 se mesure seul.
+
+Même procédure : classes écrites et gelées AVANT toute production (`provenance_lot_nombre/CLASSES_LOT_NOMBRE.md`, sha256
+`2acb6f90…`) ; l'arbre « après » de la quatorzième étape (`88c03273…`), **augmenté du seul diff du point**
+(`provenance_lot_nombre/lot.diff` : `git diff 20be345f ad9ff0a1`, restreint à `oedipamaas/` et `outils/`, sept fichiers), appliqué
+en trois voies. Un seul conflit, sur les imports de `outils/noms_joints/construire_noms_joints.pl` : seuls les deux imports du point
+sont repris ; les lignes `+`/`-` de chaque fichier sont celles du diff d'origine (`provenance_lot_nombre/controle_hunks.txt`).
+
+Contrôles : (1) l'arbre AVANT, avec sa base de la CI, donne les références de la quatorzième étape ; (2) aucun prédicat indéfini
+de plus (passe statique sur tous les `.pl` de `oedipamaas/` et `outils/`) ; (3) l'index, les définitions et les libellés lus sont
+identiques avant et après ; seul `noms_joints_index.pl` change (il déclare `nombre_relationnel/2`, vide).
+
+Écarts : **aucun**, les sept fichiers sont identiques à l'octet à ceux de la quatorzième étape. La base de la CI n'a aucun nom
+relationnel (`0 noms relationnels` à la construction du lexique) : ces références **n'exercent pas** la règle du § 7.5, que seuls
+ses tests couvrent (`tests/plunit/test_rp_nombre_spec.pl`).
+
+**Recoupement** : `requetes_index.pl`, `definitions_index.pl` et `noms_joints_index.pl` de l'arbre `d56b4303…` sont identiques à ceux
+de la base construite depuis la tête de la branche ; `libelles_lus.pl` n'en diffère que par la déclaration de l'analyseur, que
+l'arbre de référence ne connaît pas. L'écrivain JSON à mise en forme fixée (PR 180) redonne les mêmes octets que celui de
+SWI-Prolog 11.0.3, par lequel les références sont écrites : les sorties brutes de la tête et de cet arbre (JSONL, manifestes,
+récapitulatifs) sont réécrites à l'identique par les deux écrivains.
+
+**Arbre de référence du point, pour le refaire** : `arbre_apres_lot_nombre.json` ; arbre résultant
+`d56b430354e3a63a4460c0a6919f309f53efd012`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_nombre.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
