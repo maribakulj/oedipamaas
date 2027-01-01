@@ -54,3 +54,10 @@ Les notices de réglage annonçaient 3 et 6 codes montrés sur 204 et 113 en ang
 - Notices consommées : 2 572, inscrites au registre, et deux intervalles de 15 000 rangs parcourus par filtre. Tout est désormais du développement.
 
 Données, jugements, clé et scripts : `/mnt/project-files/mes_etiquettes_0101/`.
+
+## Suites écartées avant tout code
+
+Estimées sur des données déjà jugées (`/mnt/project-files/revues_0101/etiquettes/marque_positive/ESTIMATION.md`), sans valeur de qualification :
+- **Marque inverse, « le texte dit que l'image le montre »** : une notice montre le plus souvent sans le dire. L'objet d'un verbe de figuration ne couvre que 18 des 1 300 codes de la sonde, et 3 des 42 noms montrés parmi les leurres. Plus large, le témoin
+  tombe à 67 % au plus en anglais.
+- **« Un nom nu sous préposition n'introduit pas d'individu »** : la part de codes justes est la même avec et sans (17,5 % et 16,3 % en anglais, 28,8 % et 26,8 % en français).
