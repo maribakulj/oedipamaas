@@ -1,10 +1,14 @@
-# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.3, 31/12, option désactivée)
+# Ce qu'une notice dit de l'œuvre sans le montrer (spécification 1.4, 1/1, options désactivées)
 
 **Origine.** Une mesure sur 1 400 notices neuves (31/12, jugements par modèle, conventions de
 `docs/PERIMETRES_INDEXATION.md`) a donné, pour la meilleure case du moteur, 19 % de codes justes en anglais et 31 % en
 français. Sur 240 codes jugés par langue, 106 sont de simples mentions et 28 ne valent que pour l'œuvre en anglais ;
 24 et 55 en français. Cause : une notice sans genre déclaré est lue comme la description d'une image. Ces notices servent au
 réglage ; la qualification se fera sur d'autres.
+
+**Deux options, indépendantes.** `discours` applique D2, D3 et D4 ; `recit_passe` applique D1 et ses corrections de grammaire. Elles ont
+été séparées après avoir vu les notices de développement (§ 4) : D1 y fait quatre des cinq pertes et n'apporte presque rien en français. Elles se
+qualifient séparément.
 
 ## 1. Le principe
 
@@ -28,11 +32,11 @@ l'analyseur donne « draw » pour lemme au nom « drawing ».
 
 ## 2. Les règles
 
-Option `discours` de `OEDIPAMAAS_SURETE`, désactivée par défaut, sur le chemin du noyau, quand l'ancrage est acquis par construction.
+Options `discours` et `recit_passe` de `OEDIPAMAAS_SURETE`, désactivées par défaut, sur le chemin du noyau, quand l'ancrage est acquis par construction.
 Elle ne change rien quand il est déjà requis.
 
 **D1, le récit.** Une assertion d'une proposition au passé fini est retirée : c'est l'expérience `passe_narratif`, reprise telle quelle, avec
-trois corrections de grammaire, qui valent sous `discours` seulement. Une assertion niée n'est pas réécrite (le § 1 l'emporte) :
+trois corrections de grammaire, qui valent sous `recit_passe` seulement. Une assertion niée n'est pas réécrite (le § 1 l'emporte) :
 - en français, être + participe passé n'est un passé composé que pour les verbes qui se conjuguent avec être (classe grammaticale
   `auxiliaire_etre` du lexique de lecture) ou les pronominaux. « Elle est accompagnée d'un enfant » est un passif présent ;
 - une forme en `-it` d'un infinitif en `-ir` ou `-ire` (« écrit », et « guérit » que l'analyseur ramène à « guérire »), à la troisième personne du singulier et sans auxiliaire, analysée au passé simple, est aussi un présent
@@ -104,9 +108,18 @@ Pertes connues, trouvées en revue et gardées :
 - en anglais, « put » et « lay » présents sont lus comme passés ;
 - avec l'expérience `passe_narratif`, les corrections de D1 valent aussi pour elle : elle retire alors moins qu'elle seule.
 
-Sur les 480 codes de développement jugés (jugements par modèle), au niveau de la lecture et avec le code de cette version : en anglais,
-19 % à 28 % de justes (44 sur 155), 83 codes non justes retirés et 2 justes perdus sur 46 ; en français, 31 % à 36 % (72 sur 199), 38 non justes
-retirés et 3 justes perdus sur 75. Ces notices ont servi à écrire les règles : le chiffre ne prouve rien.
+Sur les 480 codes de développement jugés (jugements par modèle), au niveau de la lecture :
+
+| codes retirés | anglais, justes (sur 46) | anglais, non justes (sur 194) | français, justes (sur 75) | français, non justes (sur 165) |
+|---|---|---|---|---|
+| D1 (`recit_passe`) | 2 | 54 | 2 | 6 |
+| D2, praticien | 0 | 30 | 0 | 1 |
+| D3, objet | 0 | 13 | 0 | 13 |
+| D4, fiche technique | 0 | 0 | 1 | 21 |
+| D1 à D4 | 2 | 83 | 3 | 38 |
+
+Avec les deux options, la précision passe de 19 % à 28 % en anglais et de 31 % à 36 % en français. Ces notices ont servi à écrire les
+règles et à les séparer : ces chiffres ne prouvent rien.
 
 Restent hors de portée, et le sont dit : les vérités générales (« teabowls are important tools »), les comparaisons (« recalls
 Song pieces »), les inscriptions recopiées, les sens étrangers au texte (53 et 65 des codes jugés, la première cause en français).

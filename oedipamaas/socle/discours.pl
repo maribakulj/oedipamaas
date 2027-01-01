@@ -1,5 +1,5 @@
-/*  Ce qu'une notice dit de l'œuvre sans le montrer (docs/DISCOURS_SUR_L_OEUVRE.md 1.1) : option de sûreté `discours` de
-    OEDIPAMAAS_SURETE, désactivée par défaut.
+/*  Ce qu'une notice dit de l'œuvre sans le montrer (docs/DISCOURS_SUR_L_OEUVRE.md 1.4) : options de sûreté `discours` (D2 à D4)
+    et `recit_passe` (D1) de OEDIPAMAAS_SURETE, désactivées par défaut et indépendantes.
 
     Des règles qui ne font que retirer : `portee represente` devient `portee non_ancre`, rien d'autre ; une assertion de polarité
     neg n'est pas touchée. D1 à D3 cèdent devant l'ancrage restreint (interpretation:ancrer_restreint/5), que l'appelant calcule
@@ -22,15 +22,16 @@ retirer_le_discours(Ts, Ents, Fr, Fs0, Fs) :-
     must_be(list, Fr), must_be(list, Fs0),
     b_getval(interpretation_langue, La),
     verifier_ressources(La),
-    % D1 : le récit (l'expérience du passé narratif, avec les deux corrections de grammaire de pn_clause_passee/2)
-    findall(A, ( member(portee(A, represente), Fs0), memberchk(portee(A, non_ancre), Fr),
+    % D1 : le récit (l'expérience du passé narratif, avec les corrections de grammaire de pn_clause_passee/2)
+    findall(A, ( interpretation:option_de_portee(recit_passe),
+                 member(portee(A, represente), Fs0), memberchk(portee(A, non_ancre), Fr),
                  interpretation:pn_assertion_au_passe(Ts, Ents, Fs0, A) ), D1),
     % D2 et D3 : les noms retirés (entité, nom/4, propriétés) ; D1 à D3 cèdent devant une ancre
-    findall(T, ( member(T, Ts), praticien_nomme(Ts, La, T) ; objet_designe(Ts, La, T) ), Noms0),
+    findall(T, ( interpretation:option_de_portee(discours), member(T, Ts), ( praticien_nomme(Ts, La, T) ; objet_designe(Ts, La, T) ) ), Noms0),
     sort(Noms0, Noms),
     findall(A, ( member(T, Noms), assertion_du_nom(Ents, Fs0, T, A), memberchk(portee(A, non_ancre), Fr) ), D23),
     % D4 : la fiche technique ; les noms retirés de même, sans regarder l'ancrage
-    findall(T, fiche_technique(Ts, La, T), Fiches0),
+    findall(T, ( interpretation:option_de_portee(discours), fiche_technique(Ts, La, T) ), Fiches0),
     sort(Fiches0, Fiches),
     findall(A, ( member(T, Fiches), assertion_du_nom(Ents, Fs0, T, A) ), D4),
     append([D1, D23, D4], As0), sort(As0, As1),

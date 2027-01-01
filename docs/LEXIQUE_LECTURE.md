@@ -74,7 +74,7 @@ elles n'ont pas de provenance par entrée : un commentaire du module renvoie à 
   d'identité.
 - `partitif` : de, d' (fr). Il introduit l'objet nié (« ne représente pas de lion ») sous l'option `oeuvre_sujet`.
 - `auxiliaire_du_temps` : avoir (fr), have (en). Un `aux` de cette classe ne rend pas la construction modale (1.5).
-- `auxiliaire_etre` (fr) : les verbes qui se conjuguent avec être (aller, venir, naître, rester…), comparés au lemme ; hors d'eux et des pronominaux, être + participe passé est un passif présent. Lue sous l'option `discours` seulement (`docs/DISCOURS_SUR_L_OEUVRE.md`, D1). Elle n'est pas close.
+- `auxiliaire_etre` (fr) : les verbes qui se conjuguent avec être (aller, venir, naître, rester…), comparés au lemme ; hors d'eux et des pronominaux, être + participe passé est un passif présent. Lue sous l'option `recit_passe` seulement (`docs/DISCOURS_SUR_L_OEUVRE.md`, D1). Elle n'est pas close.
 
 ## 4. Étape B : des classes ouvertes tirées des ressources (après l'étape A, mesurée)
 

@@ -224,8 +224,8 @@ usage(Texte) :-
                        change pas
   --stanza DOSSIER     le dossier des modèles de Stanza (OEDIPAMAAS_ANALYSEUR=stanza ; aussi OEDIPAMAAS_STANZA)
   --aide, --version    cette aide ; les versions
-  OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; discours
-                       (docs/DISCOURS_SUR_L_OEUVRE.md : ce qu'une notice dit de l'œuvre sans le montrer est non_ancre) ne vaut que sur le
+  OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; discours et recit_passe
+                       (docs/DISCOURS_SUR_L_OEUVRE.md : ce qu'une notice dit de l'œuvre sans le montrer est non_ancre) ne valent que sur le
                        noyau, quand l'ancrage est acquis par construction ; identites et oeuvre_sujet
                        (docs/PORTEE_NEGATION_MODALITE.md) ne valent que sur le noyau : avec historique-t1t2, elles sont sans effet
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
@@ -1539,7 +1539,7 @@ assertions_de_figure(Base, Doc0, Fs) :-
     (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
     % oeuvre_sujet et discours interrogent WOLF pour le français (docs/PORTEE_NEGATION_MODALITE.md, III ; docs/DISCOURS_SUR_L_OEUVRE.md) :
     % charger_ressources ne le charge pas. Un wolf/2 déclaré sans aucune clause n'est pas un WOLF chargé
-    (   ( interpretation:option_surete(oeuvre_sujet) ; interpretation:option_surete(discours) ),
+    (   ( interpretation:option_surete(oeuvre_sujet) ; interpretation:option_surete(discours) ; interpretation:option_surete(recit_passe) ),
         \+ ( predicate_property(ressources:wolf(_, _), number_of_clauses(N)), N > 0 )
     ->  directory_file_path(BaseA, 'ressources.qlf', Wolf), load_files(Wolf, [redefine_module(true)])
     ;   true

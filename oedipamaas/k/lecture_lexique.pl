@@ -138,7 +138,7 @@ mot_grammatical(fr, auxiliaire_du_temps, avoir).
 mot_grammatical(en, auxiliaire_du_temps, have).
 
 % les verbes qui se conjuguent avec être, comparés au lemme : « être » + leur participe passé est un passé composé (l'option de sûreté
-% discours, docs/DISCOURS_SUR_L_OEUVRE.md, D1 ; hors de cette liste et des pronominaux, c'est un passif présent)
+% recit_passe, docs/DISCOURS_SUR_L_OEUVRE.md, D1 ; hors de cette liste et des pronominaux, c'est un passif présent)
 mot_grammatical(fr, auxiliaire_etre, aller).
 mot_grammatical(fr, auxiliaire_etre, arriver).
 mot_grammatical(fr, auxiliaire_etre, venir).

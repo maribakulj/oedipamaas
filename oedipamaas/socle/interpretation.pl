@@ -52,7 +52,7 @@
 % lien certain dans K, D30).
 % identites (I-a à I-e) et oeuvre_sujet (III, partitif nié) : docs/PORTEE_NEGATION_MODALITE.md 0.15 (sections « I » et « III » plus bas), sur le
 % chemin du noyau seulement (option_de_portee/1).
-% discours (docs/DISCOURS_SUR_L_OEUVRE.md ; discours.pl) : le chemin du noyau seulement, et l'ancrage acquis par construction ; elle ne fait que retirer.
+% discours et recit_passe (docs/DISCOURS_SUR_L_OEUVRE.md ; discours.pl) : le chemin du noyau seulement, et l'ancrage acquis par construction ; elle ne fait que retirer.
 option_surete(O) :- getenv('OEDIPAMAAS_SURETE', V), atomic_list_concat(Os, ',', V), memberchk(O, Os), !.
 
 % --- Lexique grammatical (FR, EN) -----------------------------------------------------------------------------------
@@ -181,7 +181,7 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options, MarqueursSa
 % lequel D1 à D3 cèdent : appliqué aux mêmes assertions et aux mêmes portées de récit, il n'est calculé qu'une fois par texte, l'expérience du
 % passé narratif, si elle est aussi demandée, le partageant. Restreint : restreint(Fr), ou inactif quand l'option n'agit pas.
 ancrer_le_texte(Genre, _, Ts, Ents, Rs, Fs0, Fs, restreint(Fr)) :-
-    option_de_portee(discours), \+ ancrage_requis(Genre), !,
+    once(( option_de_portee(discours) ; option_de_portee(recit_passe) )), \+ ancrage_requis(Genre), !,
     ancrer_restreint(Ts, Ents, Rs, Fs0, Fr),
     (   option_de_lecture(experience(passe_narratif)) -> maplist(pn_portee(Ts, Ents, Fs0, Fr), Fs0, Fs) ; Fs = Fs0 ).
 ancrer_le_texte(Genre, FinTitre, Ts, Ents, Rs, Fs0, Fs, inactif) :-
@@ -2227,11 +2227,11 @@ pn_clause_passee(Ts, P) :-
         jeton(Ts, S, H, Hd), pn_clause_passee(Ts, Hd)
     ), !.
 
-% Deux corrections de grammaire qui valent sous l'option discours seulement (docs/DISCOURS_SUR_L_OEUVRE.md, § 2, D1), en français.
+% Trois corrections de grammaire qui valent sous l'option recit_passe seulement (docs/DISCOURS_SUR_L_OEUVRE.md, § 2, D1).
 % (1) « être » + participe passé n'est un passé composé que pour un verbe qui se conjugue avec être (classe auxiliaire_etre du lexique) ou un
 % pronominal ; sinon c'est un passif présent (« elle est accompagnée d'un enfant »)
 pn_etre_au_present(Ts, P, t(_, IA, _, LA, _, _, _, _, _, _)) :-
-    option_de_portee(discours), copule(LA),
+    option_de_portee(recit_passe), copule(LA),
     P = t(S, I, _, LP, _, _, _, _, _, _),
     \+ mot_de_classe(auxiliaire_etre, LP),
     \+ ( ( enfant(Ts, S, I, X) ; enfant(Ts, S, IA, X) ), pn_reflechi(X) ).
@@ -2242,7 +2242,7 @@ pn_reflechi(t(_, _, Fo, _, _, _, _, _, _, _)) :- downcase_atom(Fo, F), memberchk
 % (2) une forme en « -it » d'un infinitif en « -ir » ou « -ire », à la troisième personne du singulier et sans auxiliaire, est aussi un présent (« il bénit ») :
 % le passé simple que l'analyseur lit (Tense=Past) n'est pas tenu pour passé ; l'imparfait (Tense=Imp) n'est pas concerné.
 pn_present_en_it(Ts, P, P) :-
-    option_de_portee(discours), b_getval(interpretation_langue, fr),
+    option_de_portee(recit_passe), b_getval(interpretation_langue, fr),
     P = t(S, I, Fo, L, _, _, _, _, _, _),
     trait(P, 'Tense', 'Past'), trait(P, 'Person', '3'), trait(P, 'Number', 'Sing'),
     downcase_atom(Fo, F), sub_atom(F, _, 2, 0, it),
@@ -2252,7 +2252,7 @@ pn_present_en_it(Ts, P, P) :-
 % (3) en anglais, un nom commun sans déterminant ne suffit pas à établir une phrase au passé : la forme en « -ed », la même au passé et au
 % participe, est un participe de titre (« Nude seated on a bed », « Woman dressed in white »).
 pn_participe_de_titre(Ts, P, P) :-
-    option_de_portee(discours), b_getval(interpretation_langue, en),
+    option_de_portee(recit_passe), b_getval(interpretation_langue, en),
     P = t(S, I, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F), sub_atom(F, _, 2, 0, ed),
     enfant(Ts, S, I, nsubj, N), N = t(_, IN, FN, _, CN, _, _, _, _, _), trait(N, 'Number', Nb), memberchk(Nb, ['Sing', 'Plur']),
     (   CN == 'NOUN' -> true                                  % en tête de titre, l'analyseur lit un nom propre (« Nude », « Woman »)

@@ -83,7 +83,7 @@ lire_d(Os, Genre, Id, Fs) :-
     lire_analyse(Os, La, G-A, T, Ps, Fs).
 
 sans(Id, Fs) :- lire_d([], description, Id, Fs).
-disc(Id, Fs) :- lire_d([discours], description, Id, Fs).
+disc(Id, Fs) :- lire_d([discours, recit_passe], description, Id, Fs).
 
 % --- les assertions d'un mot ------------------------------------------------------------------------------------------
 
@@ -715,11 +715,11 @@ test(exemples_hors_de_portee, [forall(member(Id, [hors_teabowls_en, hors_song_en
     sans(Id, F0), disc(Id, Fs), assertion(memberchk(portee(_, represente), F0)), assertion(Id-Fs == Id-F0).
 % « Elle ne change rien quand il est déjà requis » (notice, cartel, savant)
 test(ancrage_requis_sans_effet, [forall(( member(G, [notice, cartel, savant]), cas_disc(Id, _, _, _) ))]) :-
-    lire_d([], G, Id, F0), lire_d([discours], G, Id, Fs), assertion(Id-G-Fs == Id-G-F0).
+    lire_d([], G, Id, F0), lire_d([discours, recit_passe], G, Id, Fs), assertion(Id-G-Fs == Id-G-F0).
 % « sur le chemin du noyau » : sans l'option ancrage(_), rien ne change
 test(hors_du_chemin_du_noyau_sans_effet, [forall(cas_disc(Id, La, T, Ps))]) :-
     avec_surete([], interpretation:interpreter(T, La, description, 0, Ps, F0)),
-    avec_surete([discours], interpretation:interpreter(T, La, description, 0, Ps, Fs)),
+    avec_surete([discours, recit_passe], interpretation:interpreter(T, La, description, 0, Ps, Fs)),
     assertion(Id-Fs == Id-F0).
 % l'option jointe à une autre ne fait toujours que retirer, par rapport à la lecture avec l'autre seule
 test(retrait_seul_avec_portees, [forall(cas_disc(Id, _, _, _))]) :-
@@ -840,7 +840,7 @@ test(absente_est_une_erreur,
      [forall(member(Mode-Id, [sans_wordnet-d3a_cup_en, sans_wordnet-d2_des_en, sans_wordnet-d4_silk_en,
                               sans_wordnet-d3a_assiette_fr, sans_wolf-d3a_assiette_fr, sans_wolf-d2_des_fr,
                               sans_wolf-d4_soie_fr]))]) :-
-    lire_fils(Mode, Id, [discours], S),
+    lire_fils(Mode, Id, [discours, recit_passe], S),
     assertion(sub_string(S, 0, _, _, "ERREUR existence_error(")).
 :- end_tests(discours_ressources_absentes).
 
@@ -861,7 +861,7 @@ chaine_ou_saut :-
 enfant_noyau(Base, Langue, Texte) :-
     abolir_la_base_vide,
     dossier_discours(D), directory_file_path(D, '../../oedipamaas/socle/oedipamaas', Moteur), use_module(Moteur, []),
-    setenv('OEDIPAMAAS_SURETE', discours),
+    setenv('OEDIPAMAAS_SURETE', 'discours,recit_passe'),
     oedipamaas:assertions_de_figure(Base, _{id: "x", texte: Texte, langue: Langue, genre: "description"}, Fs),
     forall(( member(entite(E, T, _), Fs), memberchk(portee(E, P), Fs) ), format("~w=~w~n", [T, P])).
 
@@ -976,9 +976,9 @@ attendu_p(p(_, sujet, Classe, _, _, TD, Temps, _), P) :-
 verifier_p(C) :-
     C = p(La, _, _, N, _, _, _, _), phrase_p(C, Js),
     lire_j([], description-par_construction, La, Js, F0, T),
-    lire_j([discours], description-par_construction, La, Js, Fs, T),
+    lire_j([discours, recit_passe], description-par_construction, La, Js, Fs, T),
     lire_j([], notice-requis, La, Js, N0, T),
-    lire_j([discours], notice-requis, La, Js, Nd, T),
+    lire_j([discours, recit_passe], notice-requis, La, Js, Nd, T),
     retrait_seul(C, F0, Fs),
     assertion(C-Nd == C-N0),
     atom_length(N, L), once(( sub_string(T, D, L, _, Forme), atom_string(N, Forme) )), Fin is D + L,
@@ -1053,9 +1053,9 @@ attendu_f(_, _, _, P0, P0).
 verifier_f(C) :-
     C = f(La, Items, Comps, Det), phrase_f(C, Js),
     lire_j([], description-par_construction, La, Js, F0, T),
-    lire_j([discours], description-par_construction, La, Js, Fs, T),
+    lire_j([discours, recit_passe], description-par_construction, La, Js, Fs, T),
     lire_j([], notice-requis, La, Js, N0, T),
-    lire_j([discours], notice-requis, La, Js, Nd, T),
+    lire_j([discours, recit_passe], notice-requis, La, Js, Nd, T),
     retrait_seul(C, F0, Fs),
     assertion(C-Nd == C-N0),
     ( est_fiche(Items, Comps, Det) -> Fiche = oui ; Fiche = non ),
