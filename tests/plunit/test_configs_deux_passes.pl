@@ -77,9 +77,9 @@ defauts_d(T1, T2, Ds) :-
     (   K1 = [A], K2 = [B], A == B -> Ds = [] ; Ds = [k_nomme(K1, K2)] ).
 
 % --- mutations en mémoire des listes lues --------------------------------------------------------------------------------------
-sans_cle(Cle, Ts, R) :- exclude([T]>>(T = config(C, _), C == Cle), Ts, R).
+sans_cle(Cle, Ts, R) :- exclude({Cle}/[T]>>(T = config(C, _), C == Cle), Ts, R).
 avec_valeur(Cle, V, Ts, R) :- sans_cle(Cle, Ts, R0), append(R0, [config(Cle, V)], R).
-remplacer(Cle, V, Ts, R) :- maplist([T, U]>>(( T = config(C, _), C == Cle ) -> U = config(C, V) ; U = T), Ts, R).
+remplacer(Cle, V, Ts, R) :- maplist({Cle, V}/[T, U]>>(( T = config(C, _), C == Cle ) -> U = config(C, V) ; U = T), Ts, R).
 
 altere(config(C, V), config(C, autre(V))) :- !.
 altere(T, U) :- T =.. [F|As], append(Debut, [Dernier], As), !, append(Debut, [autre(Dernier)], Bs), U =.. [F|Bs].
