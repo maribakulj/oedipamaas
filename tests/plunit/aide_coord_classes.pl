@@ -67,10 +67,13 @@ main([Code, Base, Avant, Sortie, Mode]) :-
     resume(Parents, Unites, Resume),
     setup_call_cleanup(open(Sortie, write, S, [type(binary)]), fast_write(S, resultat(Resume, Unites, Extra)), close(S)).
 
-% le code courant porte l'option (il la faut) ; le code d'avant la règle n'a pas le fichier : rien à activer
+% le code courant porte l'option (il la faut) ; le code d'avant la règle n'a pas le fichier : rien à activer.
+% OEDIPAMAAS_AIDE_SANS_OPTION=1 : le code courant sans la règle (la référence des attendus qui reprennent le terme tel que le moteur
+% le compile aujourd'hui, test_coord_classes_spec.pl, avec_reference_sans_option/1)
 activer_si_option(Code) :-
     atomic_list_concat([Code, '/oedipamaas/socle/coordination_classes.pl'], F),
-    (   exists_file(F) -> use_module(F, []), coordination_classes:activer_coordination_classes
+    (   \+ getenv('OEDIPAMAAS_AIDE_SANS_OPTION', '1'), exists_file(F)
+    ->  use_module(F, []), coordination_classes:activer_coordination_classes
     ;   true
     ).
 
