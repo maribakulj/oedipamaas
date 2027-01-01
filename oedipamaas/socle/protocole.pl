@@ -587,11 +587,13 @@ identite_de_politique(Entrees, Strates, Versions, Identifiant, Empreinte, Emprei
     string_concat("politique-", Court, Identifiant).
 
 % entree_de_version(+Entree, -Normalisee) : une entrée de versions_libelle:politique_des_versions/1 sous la forme que la sortie écrit et que
-% le validateur relit : les mêmes foncteurs, tous les arguments en chaînes (un terme composé : sa forme écrite). La commande trie les
-% entrées normalisées.
-entree_de_version(version_attestee(Sig, L, qualification(Id, Date, Ref)),
-                  version_attestee(SigS, LS, qualification(IdS, DateS, RefS))) :- !,
-    maplist(texte_d_entree, [Sig, L, Id, Date, Ref], [SigS, LS, IdS, DateS, RefS]).
+% le validateur relit : les mêmes foncteurs, tous les arguments en chaînes (un terme composé : sa forme écrite). La population d'une
+% attestation reste une liste notations(Ns), retriée dans l'ordre standard des chaînes (msort : un doublon n'est pas effacé, le
+% validateur le refuse). La commande trie les entrées normalisées.
+entree_de_version(version_attestee(Sig, L, notations(Ns), qualification(Id, Date, Ref)),
+                  version_attestee(SigS, LS, notations(NsS), qualification(IdS, DateS, RefS))) :- !,
+    maplist(texte_d_entree, [Sig, L, Id, Date, Ref], [SigS, LS, IdS, DateS, RefS]),
+    must_be(list, Ns), maplist(texte_d_entree, Ns, Ns0), msort(Ns0, NsS).
 entree_de_version(version_exclue(N, L, Source), version_exclue(NS, LS, SourceS)) :- !,
     maplist(texte_d_entree, [N, L, Source], [NS, LS, SourceS]).
 entree_de_version(E, _) :- domain_error(entree_de_la_politique_des_versions, E).
@@ -654,25 +656,33 @@ entree_de_famille_lue(D, F, Entree) :-
         ( Regime == sans_objet -> Entree = famille_justifiee(Sig, LQ) ; Entree = famille_justifiee(Sig, LQ, Regime) )
     ;   Entree = famille_justifiee(Sig, LQ)
     ).
-% 1.10 : une entrée de versions.politique.versions_attestees : une attestation {signature, langue, qualification} ou une exclusion
-% {notation, langue, source}
+% 1.10 : une entrée de versions.politique.versions_attestees : une attestation {signature, langue, notations, qualification} ou une
+% exclusion {notation, langue, source}
 entree_de_version_lue(X, Entree) :-
     (   noeud(X, signature, Sig)
-    ->  noeud(X, langue, L), noeud(X, qualification, Q), noeud(Q, id, Id), noeud(Q, date, Date), noeud(Q, reference, Ref),
-        maplist(string, [Sig, L, Id, Date, Ref]),
-        Entree = version_attestee(Sig, L, qualification(Id, Date, Ref))
+    ->  noeud(X, langue, L), noeud(X, notations, Ns), noeud(X, qualification, Q),
+        noeud(Q, id, Id), noeud(Q, date, Date), noeud(Q, reference, Ref),
+        maplist(string, [Sig, L, Id, Date, Ref]), is_list(Ns), maplist(string, Ns),
+        Entree = version_attestee(Sig, L, notations(Ns), qualification(Id, Date, Ref))
     ;   noeud(X, notation, N), noeud(X, langue, L), noeud(X, source, S), maplist(string, [N, L, S]),
         Entree = version_exclue(N, L, S)
     ).
 c_entree_de_version(Ch, X, E) :-
     (   is_dict(X), get_dict(signature, X, _)
-    ->  (   objet(Ch, X, [signature, langue, qualification], [], E)
+    ->  (   objet(Ch, X, [signature, langue, notations, qualification], [], E)
         ;   member(K, [signature, langue]), enfant(Ch, X, K, t_chaine, E)
+        ;   enfant(Ch, X, notations, c_population_de_version, E)
         ;   enfant(Ch, X, qualification, c_qualification_de_version, E)
         )
     ;   (   objet(Ch, X, [notation, langue, source], [], E)
         ;   member(K, [notation, langue, source]), enfant(Ch, X, K, t_chaine, E)
         )
+    ).
+% la population d'une attestation : liste non vide de chaînes non vides, strictement croissante
+c_population_de_version(Ch, X, E) :-
+    (   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   t_liste(t_chaine, Ch, X, E)
+    ;   is_list(X), sort(X, Tries), Tries \== X, err(Ch, "notations triées et sans doublon attendues", E)
     ).
 c_qualification_de_version(Ch, X, E) :-
     (   objet(Ch, X, [id, date, reference], [], E)

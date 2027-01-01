@@ -19,7 +19,8 @@ celui d'une autre langue est signalé, sans effet : dans la famille étudiée, 1
 l'anglais ; ils ne le confirment pas.
 
 **La décision**, pour un code prouvé par la définition en L_Q :
-- la version L_Q est `formalisee` et **attestée** pour cette signature exacte : les autres versions ne bloquent plus
+- la version L_Q est `formalisee` et **attestée** pour cette signature exacte, et la notation figure dans la liste figée de
+  l'attestation : les autres versions ne bloquent plus
   (lemme R⁺ : une version suffisante établit le code) ;
 - L_Q est `formalisee` et seule version présente : même effet (F∨) ;
 - sinon chaque autre version présente bloque : c'est l'option A, toujours en vigueur par défaut.
@@ -37,7 +38,8 @@ de la notice.
 L'architecture 0.3 demandait une documentation de l'éditeur ou une relecture humaine. Choix de l'orchestrateur, réversible,
 d'après CLO-26 (la relecture humaine n'est pas une condition systématique) et la règle des contre-annotations par modèle :
 une mesure à l'aveugle sur un tirage de la population peut fonder une attestation, **étiquetée « par modèle »**. Ce n'est pas
-une validation scientifique indépendante. Même règle, même tirage et même seuil pour toute langue.
+une validation scientifique indépendante. Même règle, même tirage et même seuil pour toute langue. Ce choix touche un
+critère de qualification : il reste **provisoire et sans effet** tant que la propriétaire ne l'a pas décidé.
 
 ## 3. La mesure du 31/12
 
@@ -66,14 +68,34 @@ communes. Le concept d'une notation n'est connu que par ses versions et sa place
 traduites de l'anglais, une erreur de l'anglais s'y propage et devient invisible : le 0 / 200 anglais est à lire
 ainsi, non comme une préséance.
 
-## 4. Avant toute activation
+## 4. L'examen exhaustif des éléments naturels (1/1/2027)
+
+Liste figée de 69 notations (Iconclass 25F, 25G, 25H, 26, 34B), proposée par le chantier du chemin complet sur la justesse
+des codes, sans regarder la fidélité des libellés. Toutes sont jugées, dans les deux langues : rien n'est extrapolé, et le
+5 / 200 français reste acquis pour la famille entière. Méthode écrite avant les feuilles : deux annotateurs de modèles
+différents, à l'aveugle ; un seul refus exclut la version, sans adjudication.
+
+| | anglais | français |
+|---|---|---|
+| versions attestables | **69 / 69** | **67 / 69** |
+| erreurs de contrôle vues | 12 / 12 | 28 / 28, dont 16 défauts réels du registre |
+
+- **Exclues en français** : 25F714 (« mites » pour *mites*, les acariens) et 26D42 (« glaçon » pour *icicle*, trop large).
+- **Gardée** : 25F34, « hiboux » pour *owls*, plus étroit : ce qui montre un hibou montre bien le sujet ; le français trouvera moins
+  de cas.
+- **Limites** : jugements par modèle ; une erreur commune à toutes les versions reste invisible ; 40 contrôles vus sur 40
+  n'excluent pas une faute manquée. La définition compilée, le sens du mot et la lecture des notices ne sont pas examinés ici.
+
+## 5. Avant toute activation
 
 1. L'identité et l'empreinte de la politique des versions dans la sortie (I-3), avec l'état des versions par code : fait en
    protocole 1.10 (`versions.politique.versions_attestees`, `codes[].versions_libelle` ; `docs/INTEGRATION_NOYAU.md`).
-2. Une **population figée** par attestation : une notation ajoutée après la mesure ne doit pas en bénéficier.
+2. Une **population figée** par attestation : fait. `version_attestee(Signature, L, notations(Ns), qualification(Id, Date, Ref))`, liste
+   obligatoire, publiée et couverte par l'empreinte de la politique ; une notation hors de la liste n'est pas couverte.
 3. Une édition complète, contrôlée au manifeste : une langue manquante ferait croire une version seule.
 4. Les notations trouvées fautives entrent comme exclusions, avec leur source.
 5. Le registre des défauts chargé est celui de la base servie.
+6. La décision de la propriétaire sur le fondement « par modèle » (§ 2).
 
 Pour le français, un nouveau tirage demande un changement de méthode décidé d'avance, par exemple une population
 resserrée par un critère mécanique qui ne prenne aucune langue pour référence.

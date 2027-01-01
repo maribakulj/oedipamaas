@@ -110,7 +110,7 @@ avec_monde(Langues, Entrees, Lignes, F, Goal) :-
     append([C1, C2, C3], Cs),
     avec_clauses(Cs, Goal).
 
-attestation(F, LQ, version_attestee(S, LQ, qualification(essai, '2027-01-01', 'docs/essai.md'))) :- sig(F, S).
+attestation(F, LQ, version_attestee(S, LQ, notations(['N']), qualification(essai, '2027-01-01', 'docs/essai.md'))) :- sig(F, S).
 exclusion(N, L, version_exclue(N, L, source_essai)).
 
 % =============================================================================================================================
@@ -1073,10 +1073,10 @@ avec_versions(Listes, Goal) :-
 empreinte_d_aujourd_hui(Es, H) :-
     with_output_to(string(T), write_canonical(Es)), crypto_data_hash(T, X, [algorithm(sha256), encoding(utf8)]),
     string_concat("sha256:", X, H).
-autre_entree_de_version(S, version_attestee(S, fr, qualification(q2, '2027-01-01', 'docs/essai.md'))).
-autre_entree_de_version(S, version_attestee(S, fr, qualification(q1, '2027-01-02', 'docs/essai.md'))).
-autre_entree_de_version(S, version_attestee(S, fr, qualification(q1, '2027-01-01', 'docs/autre.md'))).
-autre_entree_de_version(S, version_attestee(S, en, qualification(q1, '2027-01-01', 'docs/essai.md'))).
+autre_entree_de_version(S, version_attestee(S, fr, notations(['N']), qualification(q2, '2027-01-01', 'docs/essai.md'))).
+autre_entree_de_version(S, version_attestee(S, fr, notations(['N']), qualification(q1, '2027-01-02', 'docs/essai.md'))).
+autre_entree_de_version(S, version_attestee(S, fr, notations(['N']), qualification(q1, '2027-01-01', 'docs/autre.md'))).
+autre_entree_de_version(S, version_attestee(S, en, notations(['N']), qualification(q1, '2027-01-01', 'docs/essai.md'))).
 autre_entree_de_version(_, version_exclue('N', de, src)).
 
 identites_attendues(Proof, Paires, Attendu) :-
@@ -1120,7 +1120,7 @@ test(sans_attestation_ni_strate_identite_d_aujourd_hui) :-             % V2
     assertion(P.empreinte == H), assertion(P.identifiant == Id).
 test(l_empreinte_couvre_les_attestations) :-                            % V2, I-3
     s_sans(S), politique([], P0), politique([famille_justifiee(S, fr)], F0),
-    A = version_attestee(S, fr, qualification(q1, '2027-01-01', 'docs/essai.md')),
+    A = version_attestee(S, fr, notations(['N']), qualification(q1, '2027-01-01', 'docs/essai.md')),
     avec_versions([[A]], politique([], P1)), avec_versions([[A]], politique([famille_justifiee(S, fr)], F1)),
     assertion(P1.empreinte \== P0.empreinte), assertion(F1.empreinte \== F0.empreinte), assertion(length(P1.versions_attestees, 1)),
     forall(autre_entree_de_version(S, B),
@@ -1128,11 +1128,11 @@ test(l_empreinte_couvre_les_attestations) :-                            % V2, I-
     avec_versions([[]], politique([], P3)),                              % limite : une clause à liste vide est la liste vide
     assertion(P3.identifiant-P3.empreinte == P0.identifiant-P0.empreinte).
 test(les_entrees_publiees_triees) :-                                    % V2 : formes et ordre standard
-    s_sans(S), A = version_attestee(S, fr, qualification(q1, '2027-01-01', 'docs/essai.md')), E = version_exclue('N', de, src),
+    s_sans(S), A = version_attestee(S, fr, notations(['N']), qualification(q1, '2027-01-01', 'docs/essai.md')), E = version_exclue('N', de, src),
     avec_versions([[E, A]], politique([], P1)), avec_versions([[A], [E]], politique([], P2)),
     assertion(P1.empreinte == P2.empreinte), assertion(P1.versions_attestees =@= P2.versions_attestees),
-    P1.versions_attestees = [JA, JE],
-    dict_keys(JA, KA), assertion(KA == [langue, qualification, signature]),
+    P1.versions_attestees = [JE, JA],
+    dict_keys(JA, KA), assertion(KA == [langue, notations, qualification, signature]),
     Q = JA.qualification, dict_keys(Q, KQ), assertion(KQ == [date, id, reference]),
     dict_keys(JE, KE), assertion(KE == [langue, notation, source]),
     assertion(JA.signature == S), assertion(JA.langue == "fr"), assertion(JE.notation == "N"), assertion(JE.langue == "de").

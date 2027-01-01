@@ -220,7 +220,7 @@ test(identite_de_politique_avec_strate, [true(I1 \== I2)]) :-
 % V2 : les attestations et exclusions sont dans versions.politique et l'empreinte les couvre ; le validateur les relit et recalcule
 avec_attestations(Entrees, But) :-
     setup_call_cleanup(assertz(versions_libelle:versions_attestees(Entrees), Ref), once(But), erase(Ref)).
-attestations([version_exclue('25F23', fr, src), version_attestee(S, en, qualification(q1, '2027-01-01', ref))]) :- sig(S).
+attestations([version_exclue('25F23', fr, src), version_attestee(S, en, notations(['25F23']), qualification(q1, '2027-01-01', ref))]) :- sig(S).
 erreurs_de_politique(P, Es) :-
     findall(E, protocole:c_politique(_{protocole: "1.10", raisonneur: "noyau-0.4"}, 'versions/politique', P, E), Es).
 
@@ -229,17 +229,17 @@ test(liste_vide_identite_inchangee, [true(A == B)]) :-
 test(attestations_ecrites_triees_et_couvertes) :-
     sortie_noyau:politique_du_noyau(P0), attestations(As), avec_attestations(As, sortie_noyau:politique_du_noyau(P)),
     assertion(P0.versions_attestees == []), assertion(P0.identifiant == "aucune"),
-    P.versions_attestees = [A, X],
+    P.versions_attestees = [X, A],
     assertion(A.qualification =@= _{id: "q1", date: "2027-01-01", reference: "ref"}),
     assertion(X =@= _{notation: "25F23", langue: "fr", source: "src"}),
     assertion(P.empreinte \== P0.empreinte), assertion(sub_string(P.identifiant, 0, _, _, "politique-")),
     erreurs_de_politique(P, Es), assertion(Es == []), erreurs_de_politique(P0, Es0), assertion(Es0 == []).
 test(ordre_ou_contenu_change_refuse) :-
     attestations(As), avec_attestations(As, sortie_noyau:politique_du_noyau(P)),
-    P.versions_attestees = [A, X],
-    erreurs_de_politique(P.put(versions_attestees, [X, A]), E1), assertion(E1 \== []),
+    P.versions_attestees = [X, A],
+    erreurs_de_politique(P.put(versions_attestees, [A, X]), E1), assertion(E1 \== []),
     erreurs_de_politique(P.put(versions_attestees, [A]), E2), assertion(E2 \== []),
-    erreurs_de_politique(P.put(versions_attestees, [A, X.put(source, "autre")]), E3), assertion(E3 \== []).
+    erreurs_de_politique(P.put(versions_attestees, [X.put(source, "autre"), A]), E3), assertion(E3 \== []).
 
 % V3 : versions_libelle nul si et seulement si la famille n'est pas justifiée ; une version par langue, dans l'ordre
 fautes_de_versions(FJ, Vs, N) :-

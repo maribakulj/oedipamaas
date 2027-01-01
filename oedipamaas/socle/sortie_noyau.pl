@@ -155,8 +155,8 @@ politique_du_noyau(_{identifiant: Id, empreinte: H, familles: Fs, strates: Ss, v
     maplist(famille_de_la_politique, Es, Hs, Fs),
     maplist(strate_de_la_politique_json, Strates, Ss),
     maplist(entree_de_version_json, Versions, Vs).
-entree_de_version_json(version_attestee(Sig, L, qualification(Id, D, R)),
-                       _{signature: Sig, langue: L, qualification: _{id: Id, date: D, reference: R}}).
+entree_de_version_json(version_attestee(Sig, L, notations(Ns), qualification(Id, D, R)),
+                       _{signature: Sig, langue: L, notations: Ns, qualification: _{id: Id, date: D, reference: R}}).
 entree_de_version_json(version_exclue(N, L, S), _{notation: N, langue: L, source: S}).
 famille_de_la_politique(famille_justifiee(Sig, LQ), H, J) :- famille_json(Sig, LQ, H, "sans_objet", J).
 famille_de_la_politique(famille_justifiee(Sig, LQ, Regime), H, J) :- atom_string(Regime, R), famille_json(Sig, LQ, H, R, J).
