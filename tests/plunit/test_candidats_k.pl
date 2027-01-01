@@ -94,7 +94,7 @@ octets(Sortie, Nom, Octets) :-
 % les lignes d'un triplet : liste des Cs de candidats_k.tsv pour (L, C, W)
 du_triplet(Lignes, L, C, W, Rs) :-
     atom_string(L, LS), atom_string(C, CS), atom_string(W, WS),
-    include([[L1, C1, W1|_]]>>( L1 == LS, C1 == CS, W1 == WS ), Lignes, Rs).
+    include({LS, CS, WS}/[[L1, C1, W1|_]]>>( L1 == LS, C1 == CS, W1 == WS ), Lignes, Rs).
 colonne(N, Ligne, V) :- nth1(N, Ligne, V).      % 4 noeud, 5 nature, 6 identifiant, 7 fondement, 8 ressources, 9 appuis
 
 % sens/4 en-processus sur un K donné, formé comme la colonne noeud (write_canonical), triées

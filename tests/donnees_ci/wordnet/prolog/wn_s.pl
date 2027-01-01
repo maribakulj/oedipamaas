@@ -11,6 +11,7 @@ s(100004258,1,'living thing',n,1,1).
 s(100004258,2,'animate thing',n,1,0).
 s(100004475,1,'organism',n,1,9).
 s(100004475,2,'being',n,2,6).
+s(100006269,1,'life',n,10,5).
 s(100007347,1,'causal agent',n,1,0).
 s(100007347,2,'cause',n,4,4).
 s(100007347,3,'causal agency',n,1,0).
@@ -37,12 +38,15 @@ s(100021265,1,'food',n,1,29).
 s(100021265,2,'nutrient',n,1,1).
 s(100021939,1,'artifact',n,1,1).
 s(100021939,2,'artefact',n,1,0).
+s(100022903,1,'article',n,2,6).
 s(100023100,1,'psychological feature',n,1,0).
 s(100023271,1,'cognition',n,1,0).
 s(100023271,2,'knowledge',n,1,45).
 s(100023271,3,'noesis',n,1,0).
+s(100023773,1,'motivation',n,1,5).
 s(100024264,1,'attribute',n,2,1).
 s(100024720,1,'state',n,2,39).
+s(100026192,1,'feeling',n,1,49).
 s(100027167,1,'location',n,1,992).
 s(100027807,1,'shape',n,2,6).
 s(100027807,2,'form',n,6,8).
@@ -57,16 +61,47 @@ s(100031264,1,'group',n,1,1345).
 s(100031264,2,'grouping',n,1,5).
 s(100031921,1,'relation',n,1,23).
 s(100032613,1,'possession',n,2,6).
+s(100032823,1,'social relation',n,1,1).
 s(100033020,1,'communication',n,2,9).
 s(100033615,1,'measure',n,2,5).
 s(100033615,2,'quantity',n,1,15).
 s(100033615,3,'amount',n,3,20).
+s(100034213,1,'phenomenon',n,1,25).
+s(100034479,1,'thing',n,2,52).
+s(100035189,1,'accomplishment',n,1,7).
 s(100037396,1,'action',n,1,94).
+s(100039021,1,'interaction',n,1,15).
+s(100040152,1,'interchange',n,2,1).
+s(100040804,1,'dealings',n,1,1).
+s(100040962,1,'relation',n,6,0).
+s(100043195,1,'discovery',n,1,12).
+s(100044150,1,'implementation',n,2,1).
 s(100046522,1,'touch',n,5,2).
 s(100046522,2,'touching',n,2,0).
+s(100062806,1,'attainment',n,1,1).
+s(100063652,1,'success',n,2,23).
+s(100097504,1,'performance',n,3,13).
+s(100098385,1,'mechanism',n,2,3).
+s(100136329,1,'kick',n,1,3).
+s(100137279,1,'place kick',n,1,0).
+s(100137534,1,'free kick',n,1,0).
+s(100137709,1,'corner kick',n,1,0).
 s(100150591,1,'lick',n,2,0).
 s(100150591,2,'lap',n,6,0).
+s(100151497,1,'determination',n,1,7).
+s(100155487,1,'localization',n,1,2).
+s(100161243,1,'choice',n,2,8).
+s(100162632,1,'decision',n,1,25).
+s(100165942,1,'move',n,1,8).
+s(100168237,1,'maneuver',n,4,0).
+s(100172710,1,'means',n,1,50).
+s(100173761,1,'instrument',n,2,4).
+s(100174412,1,'measure',n,1,5).
+s(100186634,1,'score',n,10,0).
 s(100191142,1,'change',n,3,17).
+s(100199130,1,'change of state',n,1,0).
+s(100235435,1,'beginning',n,5,2).
+s(100238022,1,'introduction',n,1,3).
 s(100279835,1,'motion',n,6,1).
 s(100279835,2,'movement',n,2,16).
 s(100279835,3,'move',n,4,0).
@@ -86,8 +121,19 @@ s(100315986,2,'transport',n,6,0).
 s(100315986,3,'transfer',n,1,20).
 s(100315986,4,'transferral',n,1,0).
 s(100315986,5,'conveyance',n,5,0).
+s(100317207,1,'delivery',n,1,3).
+s(100318391,1,'service',n,13,0).
 s(100318735,1,'carry',n,1,1).
+s(100331950,1,'motion',n,3,6).
+s(100342028,1,'rotation',n,1,3).
+s(100345641,1,'wind',n,8,0).
+s(100349369,1,'stroke',n,12,0).
+s(100376063,1,'change of integrity',n,1,0).
+s(100383606,1,'separation',n,9,0).
+s(100391599,1,'removal',n,1,9).
+s(100392848,1,'abstraction',n,2,3).
 s(100407535,1,'activity',n,1,43).
+s(100409211,1,'operation',n,11,0).
 s(100417397,1,'embrace',n,1,2).
 s(100417397,2,'embracing',n,1,1).
 s(100417397,3,'embracement',n,1,0).
@@ -111,6 +157,7 @@ s(100431005,2,'joke',n,2,1).
 s(100431005,3,'jocularity',n,3,0).
 s(100431893,1,'play',n,8,1).
 s(100431893,2,'child''s play',n,2,0).
+s(100432164,1,'house',n,7,1).
 s(100455599,1,'game',n,1,38).
 s(100456199,1,'game',n,2,26).
 s(100457382,1,'turn',n,3,4).
@@ -126,6 +173,7 @@ s(100548326,1,'acting',n,1,5).
 s(100548326,2,'playing',n,3,0).
 s(100548326,3,'playacting',n,1,1).
 s(100548326,4,'performing',n,1,0).
+s(100548802,1,'portrayal',n,2,1).
 s(100557588,1,'play',n,3,8).
 s(100575365,1,'cinch',n,1,2).
 s(100575365,2,'breeze',n,2,0).
@@ -137,6 +185,7 @@ s(100575365,7,'pushover',n,2,0).
 s(100575365,8,'walkover',n,2,0).
 s(100575365,9,'piece of cake',n,1,0).
 s(100575741,1,'work',n,1,90).
+s(100577068,1,'operation',n,7,2).
 s(100582388,1,'occupation',n,1,7).
 s(100582388,2,'business',n,3,13).
 s(100582388,3,'job',n,1,76).
@@ -144,6 +193,11 @@ s(100582388,4,'line of work',n,1,1).
 s(100582388,5,'line',n,19,2).
 s(100583089,1,'game',n,10,0).
 s(100583089,2,'biz',n,1,0).
+s(100606370,1,'trade',n,2,16).
+s(100620752,1,'labor',n,2,20).
+s(100621627,1,'effort',n,2,12).
+s(100624738,1,'exercise',n,1,26).
+s(100625699,1,'set',n,3,6).
 s(100633864,1,'investigation',n,2,8).
 s(100633864,2,'investigating',n,1,1).
 s(100635012,1,'police work',n,1,0).
@@ -153,6 +207,12 @@ s(100635850,2,'scrutiny',n,1,3).
 s(100644503,1,'survey',n,1,5).
 s(100644503,2,'study',n,1,90).
 s(100652466,1,'surveillance',n,1,2).
+s(100654885,1,'care',n,1,9).
+s(100664849,1,'nourishment',n,2,0).
+s(100671351,1,'operation',n,6,2).
+s(100719494,1,'duty',n,2,12).
+s(100720565,1,'function',n,3,7).
+s(100720951,1,'capacity',n,5,1).
 s(100732746,1,'wrongdoing',n,2,0).
 s(100732746,2,'wrongful conduct',n,1,0).
 s(100732746,3,'misconduct',n,2,0).
@@ -165,10 +225,15 @@ s(100751145,2,'misrepresentation',n,2,0).
 s(100751944,1,'lying',n,1,0).
 s(100751944,2,'prevarication',n,3,0).
 s(100751944,3,'fabrication',n,5,0).
+s(100786195,1,'attempt',n,1,49).
+s(100787465,1,'contribution',n,1,12).
 s(100795720,1,'undertaking',n,1,1).
 s(100795720,2,'project',n,1,23).
 s(100795720,3,'task',n,1,18).
 s(100795720,4,'labor',n,7,0).
+s(100796886,1,'enterprise',n,1,8).
+s(100797878,1,'venture',n,1,3).
+s(100798245,1,'campaign',n,2,5).
 s(100803617,1,'control',n,5,5).
 s(100812274,1,'grasping',n,2,0).
 s(100812274,2,'taking hold',n,1,0).
@@ -183,7 +248,19 @@ s(100812526,6,'grip',n,1,7).
 s(100812526,7,'hold',n,1,5).
 s(100830257,1,'wear',n,3,0).
 s(100830257,2,'wearing',n,2,0).
+s(100835032,1,'breath',n,1,15).
+s(100835267,1,'exhalation',n,2,0).
+s(100836537,1,'wind',n,3,1).
+s(100838098,1,'consumption',n,1,2).
+s(100838367,1,'eating',n,1,3).
+s(100839597,1,'fart',n,1,0).
 s(100858188,1,'sleeping',n,3,0).
+s(100859001,1,'reaction',n,3,7).
+s(100863513,1,'reflex',n,1,5).
+s(100868910,1,'calculation',n,1,7).
+s(100869583,1,'mathematical process',n,1,0).
+s(100872107,1,'summation',n,4,0).
+s(100872541,1,'arithmetic operation',n,1,0).
 s(100876737,1,'sensory activity',n,1,0).
 s(100876874,1,'sensing',n,2,0).
 s(100876874,2,'perception',n,5,0).
@@ -196,6 +273,19 @@ s(100878648,1,'gaze',n,1,8).
 s(100878648,2,'regard',n,4,1).
 s(100880662,1,'watch',n,3,3).
 s(100880662,2,'vigil',n,3,0).
+s(100881545,1,'lookout',n,4,0).
+s(100881649,1,'view',n,3,9).
+s(100898518,1,'representation',n,10,0).
+s(100900375,1,'pictorial representation',n,1,0).
+s(100901083,1,'imaging',n,2,0).
+s(100901316,1,'X-raying',n,1,0).
+s(100901476,1,'computerized tomography',n,1,0).
+s(100908492,1,'creation',n,1,5).
+s(100908909,1,'creating from raw materials',n,1,0).
+s(100911048,1,'construction',n,1,25).
+s(100913705,1,'production',n,7,0).
+s(100914795,1,'capacity',n,4,3).
+s(100923444,1,'industry',n,2,15).
 s(100947128,1,'use',n,1,90).
 s(100947128,2,'usage',n,1,9).
 s(100947128,3,'utilization',n,1,3).
@@ -203,6 +293,10 @@ s(100947128,4,'utilisation',n,1,0).
 s(100947128,5,'employment',n,4,1).
 s(100947128,6,'exercise',n,2,3).
 s(100947596,1,'play',n,6,1).
+s(100955060,1,'operation',n,5,4).
+s(100996969,1,'measurement',n,1,19).
+s(101023820,1,'procedure',n,1,41).
+s(101024392,1,'medical procedure',n,1,0).
 s(101027379,1,'ceremony',n,3,2).
 s(101028082,1,'religious ceremony',n,1,0).
 s(101028082,2,'religious ritual',n,1,0).
@@ -210,6 +304,12 @@ s(101029406,1,'rite',n,1,2).
 s(101029406,2,'religious rite',n,1,0).
 s(101029671,1,'vigil',n,2,0).
 s(101029671,2,'watch',n,6,0).
+s(101032040,1,'service',n,3,5).
+s(101034385,1,'none',n,2,0).
+s(101051331,1,'placement',n,3,1).
+s(101052853,1,'set',n,7,1).
+s(101057200,1,'provision',n,2,4).
+s(101057759,1,'feeding',n,2,6).
 s(101062583,1,'inactivity',n,3,0).
 s(101064148,1,'rest',n,2,6).
 s(101064148,2,'ease',n,5,0).
@@ -219,18 +319,47 @@ s(101064863,1,'quiescence',n,2,0).
 s(101064863,2,'quiescency',n,2,0).
 s(101064863,3,'dormancy',n,2,0).
 s(101064863,4,'sleeping',n,2,0).
+s(101080366,1,'group action',n,1,1).
+s(101083077,1,'distribution',n,3,7).
+s(101083645,1,'allotment',n,2,1).
+s(101085098,1,'parcel',n,2,1).
+s(101090446,1,'commerce',n,1,10).
+s(101094725,1,'commercial enterprise',n,2,0).
+s(101095753,1,'business activity',n,1,1).
+s(101095966,1,'operation',n,2,11).
+s(101097292,1,'market',n,1,12).
+s(101106808,1,'transaction',n,1,2).
+s(101111375,1,'rental',n,2,0).
+s(101120259,1,'undertaking',n,2,0).
+s(101173038,1,'blow',n,1,25).
+s(101181475,1,'due process',n,1,5).
+s(101182654,1,'lawsuit',n,1,0).
+s(101184814,1,'proceeding',n,1,1).
+s(101187810,1,'judgment',n,3,4).
+s(101191158,1,'opinion',n,5,2).
+s(101264050,1,'reference',n,7,2).
+s(101313093,1,'Animalia',n,1,0).
 s(101317541,1,'domestic animal',n,1,1).
 s(101317541,2,'domesticated animal',n,1,0).
+s(101321456,1,'adult',n,2,5).
 s(101321579,1,'young',n,1,7).
 s(101321579,2,'offspring',n,3,0).
 s(101321854,1,'young mammal',n,1,0).
+s(101322221,1,'baby',n,6,0).
 s(101322685,1,'cub',n,3,0).
 s(101322685,2,'young carnivore',n,1,0).
 s(101323068,1,'tiger cub',n,1,0).
+s(101324431,1,'carnivore',n,2,0).
+s(101325417,1,'horn',n,2,3).
+s(101325853,1,'horn',n,6,1).
 s(101342529,1,'animal order',n,1,0).
+s(101459791,1,'fetus',n,1,0).
+s(101460108,1,'monster',n,5,0).
 s(101466257,1,'chordate',n,1,0).
+s(101471070,1,'Vertebrata',n,1,0).
 s(101471682,1,'vertebrate',n,1,1).
 s(101471682,2,'craniate',n,1,0).
+s(101502262,1,'Aves',n,1,0).
 s(101503061,1,'bird',n,1,29).
 s(101507175,1,'bird genus',n,1,0).
 s(101604330,1,'bird of prey',n,1,0).
@@ -241,10 +370,15 @@ s(101613294,2,'bird of Jove',n,1,0).
 s(101613615,1,'young bird',n,1,0).
 s(101614195,1,'Aquila',n,3,0).
 s(101614195,2,'genus Aquila',n,1,0).
+s(101627424,1,'amphibian',n,3,0).
+s(101629276,1,'salamander',n,1,1).
+s(101630284,1,'newt',n,1,0).
+s(101657723,1,'reptile genus',n,1,0).
 s(101661091,1,'reptile',n,1,1).
 s(101661091,2,'reptilian',n,1,0).
 s(101661818,1,'diapsid',n,1,0).
 s(101661818,2,'diapsid reptile',n,1,0).
+s(101662060,1,'Diapsida',n,1,0).
 s(101674216,1,'saurian',n,1,0).
 s(101674464,1,'lizard',n,1,1).
 s(101687665,1,'agamid',n,1,0).
@@ -252,6 +386,7 @@ s(101687665,2,'agamid lizard',n,1,0).
 s(101688589,1,'dragon',n,4,0).
 s(101688589,2,'flying dragon',n,1,0).
 s(101688589,3,'flying lizard',n,1,0).
+s(101693020,1,'Lacerta',n,1,0).
 s(101726390,1,'Serpentes',n,1,0).
 s(101726390,2,'suborder Serpentes',n,1,0).
 s(101726390,3,'Ophidia',n,1,0).
@@ -259,11 +394,18 @@ s(101726390,4,'suborder Ophidia',n,1,0).
 s(101726692,1,'snake',n,1,20).
 s(101726692,2,'serpent',n,1,5).
 s(101726692,3,'ophidian',n,1,0).
+s(101789386,1,'gallinaceous bird',n,1,0).
+s(101789740,1,'domestic fowl',n,1,0).
 s(101844917,1,'aquatic bird',n,1,0).
+s(101845132,1,'waterfowl',n,1,0).
 s(101858441,1,'swan',n,1,1).
 s(101858906,1,'cygnet',n,1,0).
+s(101861465,1,'Mammalia',n,1,0).
 s(101861778,1,'mammal',n,1,3).
 s(101861778,2,'mammalian',n,1,0).
+s(101862557,1,'mammal family',n,1,0).
+s(101864707,1,'mammal genus',n,1,0).
+s(101886220,1,'Eutheria',n,1,0).
 s(101886756,1,'placental',n,1,0).
 s(101886756,2,'placental mammal',n,1,0).
 s(101886756,3,'eutherian',n,1,0).
@@ -279,8 +421,15 @@ s(102103406,1,'working dog',n,1,0).
 s(102104523,1,'shepherd dog',n,1,0).
 s(102104523,2,'sheepdog',n,1,0).
 s(102104523,3,'sheep dog',n,1,0).
+s(102115335,1,'wild dog',n,1,1).
+s(102116450,1,'raccoon dog',n,1,0).
+s(102120692,1,'Felidae',n,1,0).
 s(102120997,1,'feline',n,1,0).
 s(102120997,2,'felid',n,1,0).
+s(102121234,1,'Felis',n,1,0).
+s(102121620,1,'cat',n,1,18).
+s(102121808,1,'domestic cat',n,1,0).
+s(102122725,1,'tom',n,2,0).
 s(102127808,1,'big cat',n,1,0).
 s(102127808,2,'cat',n,7,0).
 s(102129165,1,'lion',n,1,2).
@@ -289,6 +438,7 @@ s(102129165,3,'Panthera leo',n,1,0).
 s(102129604,1,'tiger',n,2,1).
 s(102129604,2,'Panthera tigris',n,1,0).
 s(102151625,1,'wing',n,1,8).
+s(102152740,1,'predator',n,2,0).
 s(102152991,1,'game',n,4,7).
 s(102153445,1,'animal foot',n,1,0).
 s(102153445,2,'foot',n,4,4).
@@ -307,8 +457,19 @@ s(102411705,1,'sheep',n,1,14).
 s(102412440,1,'lamb',n,1,5).
 s(102413131,1,'domestic sheep',n,1,0).
 s(102413131,2,'Ovis aries',n,1,0).
+s(102419796,1,'antelope',n,1,6).
+s(102424305,1,'kudu',n,1,0).
+s(102424486,1,'greater kudu',n,1,0).
+s(102460684,1,'Cyclopes',n,1,0).
 s(102464065,1,'stifle',n,1,0).
 s(102464065,2,'knee',n,2,3).
+s(102469914,1,'primate',n,2,0).
+s(102471762,1,'hominid',n,1,0).
+s(102472293,1,'homo',n,2,0).
+s(102472987,1,'world',n,8,0).
+s(102474777,1,'Homo sapiens',n,1,0).
+s(102475669,1,'Homo sapiens sapiens',n,1,0).
+s(102669001,1,'abstraction',n,4,2).
 s(102671062,1,'access',n,3,2).
 s(102671062,2,'approach',n,3,2).
 s(102679415,1,'addition',n,1,5).
@@ -318,52 +479,92 @@ s(102688443,1,'airfoil',n,1,0).
 s(102688443,2,'aerofoil',n,1,0).
 s(102688443,3,'control surface',n,1,0).
 s(102688443,4,'surface',n,6,0).
+s(102694426,1,'alarm',n,2,3).
 s(102713594,1,'annex',n,1,0).
 s(102713594,2,'annexe',n,1,0).
 s(102713594,3,'extension',n,12,0).
 s(102713594,4,'wing',n,11,0).
+s(102727825,1,'apparatus',n,1,22).
 s(102728763,1,'appendage',n,3,0).
+s(102729837,1,'appliance',n,2,0).
+s(102729965,1,'appliance',n,1,0).
 s(102735688,1,'area',n,5,8).
 s(102737833,1,'arm',n,2,3).
 s(102737833,2,'branch',n,6,0).
 s(102737833,3,'limb',n,6,0).
+s(102743547,1,'art',n,1,49).
+s(102761834,1,'automobile horn',n,1,0).
+s(102772554,1,'badminton equipment',n,1,0).
+s(102790012,1,'bar',n,14,0).
 s(102796623,1,'barrier',n,1,4).
+s(102797881,1,'base',n,3,3).
 s(102799897,1,'baseball equipment',n,1,0).
 s(102819474,1,'bed',n,2,3).
+s(102821627,1,'bedroom',n,1,22).
+s(102852523,1,'block',n,1,29).
 s(102870092,1,'book',n,2,10).
 s(102870092,2,'volume',n,3,8).
 s(102870526,1,'book',n,11,0).
+s(102886599,1,'brace',n,9,0).
+s(102887079,1,'brace',n,7,0).
 s(102891788,1,'brass',n,2,2).
 s(102891788,2,'brass instrument',n,1,0).
+s(102892201,1,'brass',n,7,0).
+s(102892304,1,'brass',n,5,1).
+s(102898369,1,'brickwork',n,1,0).
 s(102913152,1,'building',n,1,48).
 s(102913152,2,'edifice',n,1,2).
+s(102955247,1,'capacitor',n,1,2).
 s(102964634,1,'cargo area',n,1,0).
 s(102964634,2,'cargo deck',n,1,0).
 s(102964634,3,'cargo hold',n,1,0).
 s(102964634,4,'hold',n,9,0).
 s(102964634,5,'storage area',n,1,0).
+s(102974003,1,'car wheel',n,1,0).
+s(102974697,1,'case',n,5,7).
+s(102983507,1,'Caterpillar',n,2,0).
+s(102985606,1,'cat-o''-nine-tails',n,1,0).
 s(102991302,1,'cell',n,7,0).
 s(102991302,2,'jail cell',n,1,0).
 s(102991302,3,'prison cell',n,1,0).
+s(103003730,1,'chamber',n,1,6).
+s(103004146,1,'chamber',n,3,1).
+s(103014440,1,'chessman',n,1,0).
+s(103023878,1,'chock',n,1,1).
 s(103033362,1,'circuit',n,1,4).
 s(103033362,2,'electrical circuit',n,1,0).
 s(103033362,3,'electric circuit',n,1,1).
 s(103050026,1,'cloth covering',n,1,0).
+s(103051540,1,'clothing',n,1,9).
+s(103076708,1,'commodity',n,1,4).
 s(103081021,1,'component',n,3,4).
 s(103081021,2,'constituent',n,1,7).
 s(103081021,3,'element',n,2,10).
 s(103084420,1,'computer circuit',n,1,0).
+s(103093574,1,'consumer goods',n,1,0).
+s(103094503,1,'container',n,1,5).
+s(103100490,1,'conveyance',n,3,0).
+s(103109486,1,'corner',n,4,9).
+s(103109693,1,'corner',n,11,0).
+s(103109881,1,'corner',n,3,11).
 s(103110669,1,'cornet',n,1,0).
 s(103110669,2,'horn',n,5,1).
 s(103110669,3,'trumpet',n,1,1).
 s(103110669,4,'trump',n,3,0).
 s(103122748,1,'covering',n,2,0).
 s(103129123,1,'creation',n,2,4).
+s(103154073,1,'cutter',n,6,0).
+s(103154446,1,'cutting implement',n,1,0).
+s(103169390,1,'decoration',n,1,4).
 s(103171356,1,'defensive structure',n,1,0).
 s(103171356,2,'defense',n,10,0).
 s(103171356,3,'defence',n,7,0).
+s(103175604,1,'dental appliance',n,1,0).
+s(103178782,1,'design',n,4,2).
 s(103179701,1,'desk',n,1,24).
 s(103183080,1,'device',n,1,36).
+s(103185562,1,'device',n,5,0).
+s(103185746,1,'device',n,4,0).
 s(103221720,1,'door',n,1,98).
 s(103222176,1,'door',n,5,0).
 s(103222318,1,'door',n,4,0).
@@ -371,13 +572,21 @@ s(103224032,1,'doorway',n,1,11).
 s(103224032,2,'door',n,2,36).
 s(103224032,3,'room access',n,1,0).
 s(103224032,4,'threshold',n,3,1).
+s(103233423,1,'draw',n,4,0).
 s(103234306,1,'drawing',n,2,5).
 s(103247620,1,'drug',n,1,30).
 s(103248958,1,'drug of abuse',n,1,0).
 s(103248958,2,'street drug',n,1,0).
+s(103257877,1,'durables',n,1,0).
+s(103259505,1,'dwelling',n,1,11).
+s(103264136,1,'edge',n,3,5).
 s(103264542,1,'edge',n,6,1).
+s(103265032,1,'edge tool',n,1,0).
+s(103265874,1,'effigy',n,1,0).
 s(103269401,1,'electrical device',n,1,0).
+s(103278248,1,'electronic equipment',n,1,1).
 s(103282060,1,'embankment',n,1,5).
+s(103282591,1,'emblem',n,1,3).
 s(103285912,1,'enclosure',n,1,2).
 s(103290771,1,'entrance',n,1,10).
 s(103290771,2,'entranceway',n,1,1).
@@ -385,15 +594,21 @@ s(103290771,3,'entryway',n,1,0).
 s(103290771,4,'entry',n,5,1).
 s(103290771,5,'entree',n,3,0).
 s(103294048,1,'equipment',n,1,48).
+s(103297735,1,'establishment',n,4,3).
 s(103304730,1,'explosive',n,1,0).
+s(103309808,1,'fabric',n,1,11).
+s(103325769,1,'feature',n,6,0).
 s(103327234,1,'fence',n,1,32).
 s(103327234,2,'fencing',n,1,2).
 s(103327841,1,'fender',n,1,1).
 s(103327841,2,'wing',n,10,0).
+s(103334912,1,'fifth wheel',n,2,0).
+s(103343853,1,'firearm',n,1,6).
 s(103348454,1,'firework',n,1,2).
 s(103348454,2,'pyrotechnic',n,1,0).
 s(103357376,1,'flap',n,1,3).
 s(103378442,1,'foot',n,11,0).
+s(103384535,1,'form',n,16,0).
 s(103387016,1,'foundation',n,3,1).
 s(103387016,2,'base',n,2,3).
 s(103387016,3,'fundament',n,3,0).
@@ -401,10 +616,12 @@ s(103387016,4,'foot',n,5,2).
 s(103387016,5,'groundwork',n,2,0).
 s(103387016,6,'substructure',n,2,0).
 s(103387016,7,'understructure',n,1,0).
+s(103394916,1,'French horn',n,1,1).
 s(103405265,1,'furnishing',n,2,0).
 s(103405725,1,'furniture',n,1,11).
 s(103405725,2,'piece of furniture',n,1,0).
 s(103405725,3,'article of furniture',n,1,0).
+s(103414162,1,'game equipment',n,1,0).
 s(103417345,1,'garden',n,1,7).
 s(103417749,1,'garden',n,3,6).
 s(103427296,1,'gate',n,1,18).
@@ -414,32 +631,58 @@ s(103427909,1,'gate',n,4,0).
 s(103428477,1,'gateway',n,1,1).
 s(103452741,1,'grand piano',n,1,0).
 s(103452741,2,'grand',n,2,0).
+s(103453809,1,'graphic art',n,1,0).
 s(103457902,1,'greenhouse',n,1,1).
 s(103457902,2,'nursery',n,2,0).
 s(103457902,3,'glasshouse',n,1,0).
+s(103461119,1,'grocery',n,2,0).
+s(103467984,1,'gun',n,1,72).
+s(103471974,1,'Guy',n,2,1).
 s(103485997,1,'handle',n,1,4).
 s(103485997,2,'grip',n,2,1).
 s(103485997,3,'handgrip',n,1,0).
 s(103485997,4,'hold',n,8,0).
+s(103488603,1,'hand shovel',n,1,0).
+s(103489162,1,'hand tool',n,1,2).
 s(103492250,1,'harbor',n,2,0).
 s(103492250,2,'harbour',n,2,0).
 s(103499796,1,'haven',n,1,1).
 s(103499796,2,'oasis',n,2,0).
+s(103508628,1,'heating element',n,1,0).
 s(103525252,1,'hold',n,7,0).
 s(103525252,2,'keep',n,3,0).
 s(103525372,1,'hold',n,6,0).
 s(103526198,1,'hole',n,2,9).
+s(103528100,1,'home',n,9,0).
+s(103528901,1,'home plate',n,1,2).
 s(103536348,1,'horizontal surface',n,1,0).
 s(103536348,2,'level',n,6,1).
+s(103536761,1,'horn',n,9,0).
+s(103536931,1,'horn',n,4,1).
+s(103537085,1,'horn',n,1,7).
+s(103537241,1,'horn',n,8,0).
+s(103541091,1,'hospital room',n,1,0).
+s(103544360,1,'house',n,1,157).
+s(103545150,1,'house',n,12,0).
+s(103546340,1,'housing',n,1,4).
+s(103546766,1,'housing',n,2,0).
 s(103563967,1,'implement',n,1,2).
+s(103566329,1,'inclined plane',n,1,0).
+s(103574555,1,'institution',n,2,2).
 s(103574816,1,'instrument',n,1,23).
 s(103575240,1,'instrumentality',n,3,0).
 s(103575240,2,'instrumentation',n,1,3).
 s(103575691,1,'instrument of execution',n,1,0).
 s(103578656,1,'interface',n,4,0).
 s(103578656,2,'port',n,5,0).
+s(103581125,1,'intersection',n,2,2).
+s(103588414,1,'item',n,3,16).
+s(103599628,1,'job',n,3,4).
+s(103605722,1,'junction',n,1,1).
+s(103608870,1,'kat',n,1,0).
 s(103614532,1,'keyboard instrument',n,1,0).
 s(103621473,1,'kite',n,3,0).
+s(103622058,1,'klaxon',n,1,0).
 s(103622698,1,'knee',n,3,1).
 s(103641706,1,'lap',n,4,0).
 s(103641706,2,'overlap',n,3,0).
@@ -450,10 +693,24 @@ s(103642928,2,'port',n,4,1).
 s(103650173,1,'layer',n,1,8).
 s(103650173,2,'bed',n,6,0).
 s(103652226,1,'leaf',n,3,0).
+s(103674440,1,'linkage',n,3,0).
+s(103700963,1,'machine',n,4,1).
+s(103716327,1,'man',n,10,0).
 s(103717447,1,'manhole',n,1,0).
+s(103718458,1,'manor',n,1,1).
+s(103719053,1,'mansion',n,2,0).
+s(103725717,1,'masonry',n,1,2).
+s(103729951,1,'material',n,4,5).
 s(103733925,1,'measuring instrument',n,1,0).
 s(103733925,2,'measuring system',n,1,0).
 s(103733925,3,'measuring device',n,1,0).
+s(103735637,1,'measuring stick',n,1,0).
+s(103736970,1,'mechanical device',n,1,0).
+s(103738241,1,'mechanical system',n,1,0).
+s(103738472,1,'mechanism',n,5,0).
+s(103743902,1,'memorial',n,3,0).
+s(103748886,1,'merchandise',n,1,4).
+s(103779370,1,'mold',n,2,1).
 s(103792048,1,'mound',n,4,0).
 s(103792048,2,'hill',n,2,1).
 s(103792334,1,'mound',n,1,5).
@@ -462,12 +719,18 @@ s(103792334,3,'pitcher''s mound',n,1,0).
 s(103795580,1,'movable barrier',n,1,0).
 s(103800933,1,'musical instrument',n,1,1).
 s(103800933,2,'instrument',n,6,0).
+s(103827536,1,'noisemaker',n,1,2).
+s(103835412,1,'number',n,11,0).
+s(103838535,1,'objet d''art',n,1,1).
 s(103839993,1,'obstruction',n,1,4).
 s(103839993,2,'obstructor',n,2,0).
 s(103839993,3,'obstructer',n,2,0).
 s(103839993,4,'impediment',n,2,0).
 s(103839993,5,'impedimenta',n,1,0).
 s(103848729,1,'opening',n,10,0).
+s(103850245,1,'operating room',n,1,0).
+s(103863108,1,'overall',n,1,4).
+s(103876519,1,'painting',n,1,13).
 s(103892891,1,'part',n,2,24).
 s(103892891,2,'portion',n,2,4).
 s(103894379,1,'partition',n,1,2).
@@ -481,15 +744,23 @@ s(103915437,2,'percussive instrument',n,1,1).
 s(103928116,1,'piano',n,1,10).
 s(103928116,2,'pianoforte',n,1,0).
 s(103928116,3,'forte-piano',n,1,1).
+s(103932203,1,'piece',n,1,23).
+s(103932499,1,'piece',n,2,13).
+s(103954731,1,'plane',n,5,0).
+s(103958097,1,'plastic art',n,1,0).
 s(103961939,1,'platform',n,1,5).
 s(103964744,1,'plaything',n,1,0).
 s(103964744,2,'toy',n,1,4).
+s(103967788,1,'plowshare',n,1,2).
+s(103980178,1,'pommel',n,2,0).
 s(103984908,1,'port',n,3,1).
 s(103984908,2,'embrasure',n,1,0).
 s(103984908,3,'porthole',n,2,0).
+s(103988170,1,'post',n,4,2).
 s(104007894,1,'product',n,2,25).
 s(104007894,2,'production',n,3,6).
 s(104008947,1,'projection',n,4,1).
+s(104014297,1,'protective covering',n,1,0).
 s(104051825,1,'rampart',n,1,2).
 s(104051825,2,'bulwark',n,1,0).
 s(104051825,3,'wall',n,8,0).
@@ -497,19 +768,27 @@ s(104071102,1,'refuge',n,3,0).
 s(104071102,2,'sanctuary',n,2,0).
 s(104071102,3,'asylum',n,1,0).
 s(104076846,1,'representation',n,2,10).
+s(104085181,1,'reverse',n,4,0).
 s(104105893,1,'room',n,1,116).
+s(104157320,1,'sculpture',n,1,9).
 s(104164989,1,'section',n,4,10).
 s(104164989,2,'segment',n,1,4).
+s(104170037,1,'self-propelled vehicle',n,1,0).
 s(104174500,1,'serpent',n,3,0).
 s(104174596,1,'serpent',n,2,0).
+s(104176528,1,'set',n,13,0).
+s(104190747,1,'shell',n,8,0).
 s(104191595,1,'shelter',n,1,56).
 s(104206948,1,'shoulder',n,5,0).
 s(104206948,2,'berm',n,2,0).
 s(104207151,1,'shoulder',n,4,0).
+s(104208210,1,'shovel',n,1,2).
+s(104212282,1,'shuttlecock',n,1,0).
 s(104213626,1,'side',n,5,11).
 s(104227144,1,'sketch',n,1,15).
 s(104227144,2,'study',n,7,2).
 s(104248010,1,'snake',n,5,0).
+s(104266486,1,'spade',n,2,1).
 s(104270891,1,'spear',n,1,1).
 s(104270891,2,'lance',n,1,2).
 s(104270891,3,'shaft',n,7,0).
@@ -518,24 +797,42 @@ s(104271148,2,'gig',n,2,0).
 s(104271148,3,'fizgig',n,1,0).
 s(104271148,4,'fishgig',n,1,0).
 s(104271148,5,'lance',n,2,0).
+s(104274807,1,'sphinx',n,3,0).
 s(104285146,1,'sports equipment',n,1,0).
 s(104296562,1,'stage',n,3,15).
+s(104297476,1,'stage set',n,1,0).
 s(104298906,1,'stake',n,3,1).
+s(104301242,1,'standard',n,5,0).
+s(104306847,1,'statue',n,1,5).
+s(104307419,1,'stay',n,5,0).
+s(104320126,1,'stimulant',n,2,1).
+s(104336034,1,'strengthener',n,1,0).
 s(104338517,1,'stringed instrument',n,1,0).
 s(104340935,1,'stronghold',n,1,0).
 s(104340935,2,'fastness',n,3,0).
+s(104341414,1,'structural member',n,1,0).
 s(104341686,1,'structure',n,1,24).
 s(104341686,2,'construction',n,4,1).
 s(104345028,1,'study',n,5,6).
+s(104347225,1,'subject',n,2,14).
+s(104353803,1,'sum',n,5,1).
 s(104359589,1,'support',n,10,1).
 s(104360501,1,'support',n,7,2).
 s(104361095,1,'supporting structure',n,1,0).
 s(104362025,1,'surface',n,1,90).
+s(104363991,1,'surgery',n,2,0).
+s(104377057,1,'system',n,1,43).
 s(104379243,1,'table',n,2,25).
 s(104379964,1,'table',n,3,5).
+s(104384199,1,'tail',n,6,0).
+s(104424218,1,'thing',n,4,36).
 s(104437953,1,'timepiece',n,1,1).
 s(104437953,2,'timekeeper',n,3,0).
 s(104437953,3,'horologe',n,1,0).
+s(104451818,1,'tool',n,1,15).
+s(104464852,1,'tracked vehicle',n,1,0).
+s(104515129,1,'upright',n,1,0).
+s(104524313,1,'vehicle',n,1,9).
 s(104546855,1,'wall',n,1,82).
 s(104547592,1,'wall',n,7,0).
 s(104547821,1,'wall',n,6,0).
@@ -545,6 +842,10 @@ s(104564698,1,'way',n,6,16).
 s(104565375,1,'weapon',n,1,29).
 s(104565375,2,'arm',n,3,1).
 s(104565375,3,'weapon system',n,1,4).
+s(104569520,1,'wedge',n,6,0).
+s(104574999,1,'wheel',n,1,12).
+s(104576211,1,'wheeled vehicle',n,1,0).
+s(104577769,1,'whip',n,1,3).
 s(104586932,1,'wind instrument',n,1,0).
 s(104586932,2,'wind',n,6,0).
 s(104592741,1,'wing',n,2,6).
@@ -553,47 +854,126 @@ s(104592962,2,'offstage',n,1,1).
 s(104592962,3,'backstage',n,1,2).
 s(104599396,1,'work',n,2,76).
 s(104599396,2,'piece of work',n,1,0).
+s(104600912,1,'work-clothing',n,1,0).
+s(104601690,1,'work of art',n,1,3).
+s(104602044,1,'workplace',n,1,0).
 s(104610879,1,'yard',n,2,12).
 s(104610879,2,'grounds',n,2,5).
 s(104610879,3,'curtilage',n,1,0).
+s(104616059,1,'trait',n,1,3).
+s(104617289,1,'thing',n,9,20).
+s(104673965,1,'appearance',n,1,19).
+s(104674861,1,'view',n,10,0).
+s(104677716,1,'persona',n,2,0).
+s(104712735,1,'compatibility',n,2,0).
+s(104713428,1,'agreement',n,2,8).
+s(104715487,1,'suitability',n,1,1).
 s(104723816,1,'quality',n,1,42).
+s(104731497,1,'characteristic',n,2,6).
+s(104742535,1,'sameness',n,1,3).
+s(104743024,1,'identity',n,4,2).
+s(104743370,1,'oneness',n,1,2).
+s(104764412,1,'generality',n,2,0).
+s(104765355,1,'prevalence',n,1,1).
+s(104765586,1,'currency',n,2,1).
+s(104765851,1,'totality',n,2,0).
+s(104767347,1,'regularity',n,2,1).
+s(104768483,1,'orderliness',n,1,1).
+s(104768657,1,'organization',n,5,0).
 s(104773351,1,'mobility',n,1,2).
 s(104773899,1,'movability',n,1,0).
 s(104773899,2,'movableness',n,1,0).
 s(104774511,1,'looseness',n,5,0).
 s(104774511,2,'play',n,13,0).
+s(104819026,1,'comprehensibility',n,1,0).
+s(104820258,1,'clarity',n,1,17).
+s(104897762,1,'demeanor',n,1,3).
+s(104910135,1,'manner',n,2,17).
+s(104912732,1,'courtesy',n,3,0).
+s(104913839,1,'deference',n,2,0).
 s(104916342,1,'property',n,2,26).
 s(104924103,1,'age',n,1,75).
 s(104928416,1,'youngness',n,1,0).
 s(104928585,1,'youth',n,6,1).
 s(104928585,2,'youthfulness',n,1,0).
 s(104928585,3,'juvenility',n,2,0).
+s(104983122,1,'sound property',n,1,0).
+s(104990220,1,'volume',n,6,1).
+s(105029706,1,'strength',n,1,42).
+s(105032565,1,'endurance',n,1,4).
+s(105033410,1,'tolerance',n,1,1).
+s(105033569,1,'capacity',n,9,0).
+s(105044528,1,'temporal property',n,1,0).
+s(105044673,1,'temporal arrangement',n,1,0).
+s(105046009,1,'timing',n,1,6).
+s(105050115,1,'presentness',n,1,1).
+s(105050379,1,'currentness',n,1,0).
+s(105074774,1,'position',n,7,7).
+s(105075602,1,'placement',n,1,6).
+s(105083328,1,'spacing',n,2,1).
+s(105084201,1,'distance',n,1,54).
+s(105084889,1,'piece',n,9,1).
+s(105090441,1,'magnitude',n,1,15).
 s(105095691,1,'size',n,2,3).
+s(105096294,1,'number',n,9,1).
 s(105097081,1,'small',n,2,0).
+s(105099389,1,'bulk',n,2,1).
+s(105107765,1,'amount',n,2,39).
+s(105108740,1,'quantity',n,2,7).
+s(105115040,1,'abundance',n,1,2).
+s(105115568,1,'plenty',n,1,13).
+s(105121418,1,'number',n,1,131).
+s(105123416,1,'extent',n,2,15).
+s(105138208,1,'worth',n,2,4).
+s(105138488,1,'value',n,2,52).
+s(105153520,1,'competence',n,1,7).
+s(105153795,1,'fitness',n,4,0).
+s(105154114,1,'proficiency',n,1,1).
+s(105163807,1,'price',n,3,2).
+s(105164353,1,'death toll',n,1,0).
+s(105168261,1,'importance',n,1,50).
+s(105169242,1,'matter',n,5,1).
+s(105169813,1,'significance',n,1,21).
+s(105170574,1,'consequence',n,3,3).
 s(105174653,1,'right',n,1,41).
+s(105176082,1,'due',n,1,4).
 s(105176188,1,'entree',n,2,0).
 s(105176188,2,'access',n,1,2).
 s(105176188,3,'accession',n,5,0).
 s(105176188,4,'admission',n,4,0).
 s(105176188,5,'admittance',n,1,0).
+s(105177285,1,'legal right',n,1,0).
 s(105180881,1,'door',n,3,5).
 s(105190804,1,'power',n,1,62).
 s(105190804,2,'powerfulness',n,1,1).
 s(105196375,1,'control',n,1,19).
 s(105197232,1,'hold',n,3,2).
+s(105200169,1,'ability',n,1,19).
+s(105202497,1,'capability',n,1,8).
+s(105203397,1,'capacity',n,1,15).
+s(105216365,1,'body',n,1,113).
+s(105217168,1,'human body',n,1,2).
+s(105217688,1,'person',n,2,1).
+s(105218788,1,'live body',n,1,0).
+s(105218899,1,'apparatus',n,2,0).
+s(105219097,1,'system',n,8,1).
 s(105220461,1,'body part',n,1,2).
+s(105221895,1,'area',n,3,20).
 s(105225090,1,'external body part',n,1,0).
 s(105225602,1,'structure',n,4,3).
 s(105225602,2,'anatomical structure',n,1,0).
 s(105225602,3,'complex body part',n,1,0).
 s(105225602,4,'bodily structure',n,1,0).
 s(105225602,5,'body structure',n,1,0).
+s(105237227,1,'system',n,6,7).
+s(105256358,1,'part',n,10,3).
 s(105267345,1,'tissue',n,1,37).
 s(105267548,1,'animal tissue',n,1,0).
 s(105269901,1,'bone',n,1,10).
 s(105269901,2,'os',n,5,0).
 s(105286536,1,'connective tissue',n,1,1).
 s(105297523,1,'organ',n,1,8).
+s(105470189,1,'process',n,5,0).
 s(105540121,1,'skull',n,1,5).
 s(105540513,1,'cranium',n,1,0).
 s(105540513,2,'braincase',n,1,0).
@@ -645,22 +1025,59 @@ s(105612809,1,'open',n,4,0).
 s(105612809,2,'surface',n,5,1).
 s(105616246,1,'ability',n,2,9).
 s(105616246,2,'power',n,3,13).
+s(105616786,1,'know-how',n,1,1).
+s(105622456,1,'aptitude',n,1,3).
+s(105622956,1,'capacity',n,8,0).
+s(105623181,1,'capability',n,3,0).
+s(105623628,1,'compass',n,3,0).
+s(105623818,1,'sight',n,5,2).
+s(105623937,1,'natural ability',n,1,0).
+s(105624042,1,'endowment',n,1,1).
+s(105624254,1,'bent',n,4,0).
+s(105624461,1,'flair',n,1,2).
 s(105624700,1,'creativity',n,1,2).
 s(105624700,2,'creativeness',n,1,1).
 s(105624700,3,'creative thinking',n,1,0).
 s(105625465,1,'imagination',n,1,16).
 s(105625465,2,'imaginativeness',n,1,0).
 s(105625465,3,'vision',n,4,2).
+s(105632446,1,'fantasy',n,1,3).
+s(105633672,1,'inventiveness',n,1,0).
+s(105633860,1,'resource',n,3,2).
+s(105636887,1,'skill',n,2,10).
+s(105637558,1,'skill',n,1,39).
+s(105640433,1,'skillfulness',n,1,0).
+s(105642175,1,'adeptness',n,1,0).
 s(105650329,1,'faculty',n,1,4).
 s(105650329,2,'mental faculty',n,1,0).
 s(105650329,3,'module',n,1,0).
 s(105650579,1,'attention',n,5,2).
+s(105651680,1,'reason',n,3,3).
+s(105651971,1,'sense',n,3,16).
+s(105652396,1,'modality',n,3,0).
+s(105652926,1,'sensitivity',n,1,8).
+s(105653848,1,'exteroception',n,1,0).
+s(105654362,1,'sight',n,3,6).
+s(105660268,1,'method',n,1,95).
+s(105661996,1,'system',n,4,10).
+s(105669934,1,'cognitive state',n,1,0).
+s(105670710,1,'concern',n,1,21).
+s(105671325,1,'matter',n,1,35).
+s(105674584,1,'set',n,12,0).
+s(105675130,1,'consciousness',n,1,20).
+s(105675905,1,'awareness',n,1,10).
+s(105677952,1,'awareness',n,2,2).
 s(105681117,1,'sleeping',n,1,1).
+s(105682570,1,'curiosity',n,1,19).
+s(105682950,1,'interest',n,1,62).
+s(105700087,1,'preoccupation',n,2,1).
+s(105700625,1,'abstractedness',n,1,0).
 s(105701363,1,'process',n,2,3).
 s(105701363,2,'cognitive process',n,1,0).
 s(105701363,3,'mental process',n,1,0).
 s(105701363,4,'operation',n,9,0).
 s(105701363,5,'cognitive operation',n,1,0).
+s(105701738,1,'process',n,4,0).
 s(105701944,1,'basic cognitive process',n,1,0).
 s(105702275,1,'attention',n,1,56).
 s(105702275,2,'attending',n,1,0).
@@ -670,15 +1087,28 @@ s(105704266,2,'engrossment',n,1,0).
 s(105704266,3,'absorption',n,5,0).
 s(105704266,4,'immersion',n,3,0).
 s(105705355,1,'study',n,4,6).
+s(105708432,1,'perception',n,3,4).
+s(105710860,1,'visual perception',n,1,0).
+s(105726345,1,'structure',n,3,7).
+s(105726596,1,'arrangement',n,3,4).
+s(105732756,1,'classification',n,3,0).
+s(105733583,1,'appraisal',n,1,1).
+s(105736149,1,'evaluation',n,2,3).
+s(105737153,1,'mark',n,1,5).
 s(105752544,1,'learning',n,1,4).
 s(105752544,2,'acquisition',n,3,0).
 s(105755883,1,'study',n,2,17).
 s(105755883,2,'work',n,4,11).
+s(105760202,1,'memory',n,2,15).
+s(105763916,1,'association',n,4,3).
 s(105765159,1,'representational process',n,1,0).
 s(105765415,1,'symbol',n,2,2).
 s(105765415,2,'symbolization',n,2,0).
 s(105765415,3,'symbolisation',n,2,0).
 s(105765415,4,'symbolic representation',n,1,0).
+s(105767733,1,'imagination',n,2,9).
+s(105768252,1,'vision',n,1,13).
+s(105769314,1,'chimera',n,2,0).
 s(105770664,1,'higher cognitive process',n,1,0).
 s(105770926,1,'thinking',n,1,11).
 s(105770926,2,'thought',n,2,21).
@@ -686,6 +1116,10 @@ s(105770926,3,'thought process',n,1,0).
 s(105770926,4,'cerebration',n,1,0).
 s(105770926,5,'intellection',n,1,0).
 s(105770926,6,'mentation',n,1,0).
+s(105772356,1,'reasoning',n,1,5).
+s(105773923,1,'conjecture',n,3,0).
+s(105779371,1,'theorization',n,1,0).
+s(105780104,1,'abstraction',n,3,2).
 s(105784242,1,'cogitation',n,2,0).
 s(105784242,2,'study',n,8,1).
 s(105784831,1,'consideration',n,1,17).
@@ -695,7 +1129,12 @@ s(105785508,3,'reflexion',n,4,0).
 s(105785508,4,'rumination',n,1,0).
 s(105785508,5,'musing',n,1,1).
 s(105785508,6,'thoughtfulness',n,1,0).
+s(105788149,1,'decision making',n,1,2).
+s(105790944,1,'option',n,2,0).
+s(105794694,1,'planning',n,3,3).
+s(105795044,1,'agreement',n,4,2).
 s(105804793,1,'knowing',n,1,0).
+s(105805157,1,'cognizance',n,2,0).
 s(105805475,1,'understanding',n,1,38).
 s(105805475,2,'apprehension',n,2,3).
 s(105805475,3,'discernment',n,1,0).
@@ -703,9 +1142,23 @@ s(105805475,4,'savvy',n,1,0).
 s(105806623,1,'appreciation',n,1,7).
 s(105806623,2,'grasp',n,1,0).
 s(105806623,3,'hold',n,2,2).
+s(105807540,1,'realization',n,1,3).
 s(105809192,1,'content',n,5,2).
 s(105809192,2,'cognitive content',n,1,0).
 s(105809192,3,'mental object',n,1,0).
+s(105810948,1,'object',n,4,1).
+s(105811214,1,'food',n,3,0).
+s(105814291,1,'topic',n,2,2).
+s(105815517,1,'area',n,2,27).
+s(105816287,1,'information',n,2,47).
+s(105816622,1,'datum',n,1,5).
+s(105816790,1,'reading',n,3,3).
+s(105817145,1,'acquaintance',n,1,2).
+s(105817396,1,'fact',n,1,85).
+s(105817845,1,'detail',n,1,26).
+s(105819149,1,'reason',n,6,0).
+s(105820170,1,'respect',n,1,15).
+s(105823932,1,'evidence',n,1,54).
 s(105833840,1,'idea',n,1,151).
 s(105833840,2,'thought',n,1,70).
 s(105835747,1,'concept',n,1,37).
@@ -713,19 +1166,63 @@ s(105835747,2,'conception',n,1,11).
 s(105835747,3,'construct',n,1,0).
 s(105854150,1,'abstraction',n,1,5).
 s(105854150,2,'abstract',n,1,2).
+s(105855004,1,'thing',n,3,36).
+s(105855125,1,'quantity',n,3,0).
+s(105855517,1,'quantum',n,2,0).
+s(105855748,1,'quantum',n,1,0).
+s(105857459,1,'variable',n,2,2).
+s(105858093,1,'independent variable',n,1,0).
+s(105858317,1,'factor',n,6,0).
+s(105859630,1,'product',n,3,8).
+s(105861067,1,'sum',n,2,4).
 s(105867413,1,'part',n,9,7).
 s(105867413,2,'section',n,6,1).
 s(105867413,3,'division',n,2,6).
+s(105868954,1,'component',n,1,20).
+s(105869584,1,'whole',n,1,8).
+s(105869857,1,'unit',n,4,6).
+s(105893653,1,'misconception',n,1,3).
+s(105896059,1,'illusion',n,2,6).
 s(105898568,1,'plan',n,1,63).
 s(105898568,2,'program',n,1,106).
 s(105898568,3,'programme',n,6,0).
 s(105902545,1,'plan of action',n,1,0).
+s(105902872,1,'system',n,7,6).
 s(105905348,1,'scheme',n,1,10).
 s(105905348,2,'strategy',n,1,12).
 s(105907682,1,'plot',n,1,9).
 s(105907682,2,'secret plan',n,1,0).
 s(105907682,3,'game',n,8,0).
+s(105919866,1,'meaning',n,2,31).
+s(105921123,1,'kernel',n,3,0).
+s(105922305,1,'stuff',n,7,0).
+s(105922949,1,'reference',n,6,3).
+s(105923314,1,'reference',n,10,0).
+s(105923696,1,'ideal',n,1,7).
+s(105923983,1,'value',n,6,0).
+s(105924920,1,'criterion',n,2,2).
+s(105926676,1,'representation',n,1,10).
+s(105929008,1,'character',n,4,9).
+s(105930136,1,'percept',n,1,0).
+s(105930574,1,'ground',n,8,0).
+s(105932477,1,'visual percept',n,1,0).
+s(105933054,1,'sight',n,1,17).
+s(105933246,1,'view',n,2,12).
 s(105941423,1,'belief',n,1,19).
+s(105943300,1,'doctrine',n,1,20).
+s(105944958,1,'expectation',n,1,5).
+s(105955323,1,'principle',n,2,9).
+s(105956651,1,'legal principle',n,1,0).
+s(105957428,1,'relation back',n,1,0).
+s(105972781,1,'mechanism',n,4,0).
+s(105980875,1,'goal',n,1,34).
+s(105981230,1,'aim',n,2,4).
+s(105982152,1,'purpose',n,1,75).
+s(105983463,1,'view',n,7,4).
+s(105983801,1,'business',n,5,9).
+s(105984182,1,'thing',n,10,4).
+s(105984287,1,'education',n,2,10).
+s(105985999,1,'eruditeness',n,1,0).
 s(105996646,1,'discipline',n,1,2).
 s(105996646,2,'subject',n,3,11).
 s(105996646,3,'subject area',n,1,0).
@@ -734,14 +1231,49 @@ s(105996646,5,'field',n,4,18).
 s(105996646,6,'field of study',n,1,0).
 s(105996646,7,'study',n,6,3).
 s(105996646,8,'bailiwick',n,2,0).
+s(105997814,1,'region',n,5,0).
 s(105999266,1,'knowledge domain',n,1,0).
 s(105999266,2,'knowledge base',n,1,0).
 s(105999266,3,'domain',n,5,0).
+s(105999797,1,'science',n,1,5).
+s(106000400,1,'natural science',n,1,1).
+s(106016853,1,'group',n,3,0).
+s(106037298,1,'life science',n,1,1).
+s(106045562,1,'medical science',n,1,0).
+s(106063588,1,'surgery',n,1,0).
+s(106084469,1,'chemistry',n,1,5).
+s(106135806,1,'metrology',n,1,0).
 s(106153846,1,'humanistic discipline',n,1,0).
 s(106153846,2,'humanities',n,1,0).
 s(106153846,3,'liberal arts',n,1,1).
 s(106153846,4,'arts',n,1,5).
 s(106157326,1,'performing arts',n,1,0).
+s(106167328,1,'philosophical doctrine',n,1,0).
+s(106193203,1,'attitude',n,1,65).
+s(106196584,1,'inclination',n,1,2).
+s(106199702,1,'bent',n,1,2).
+s(106206800,1,'respect',n,3,5).
+s(106207029,1,'estimate',n,5,0).
+s(106207199,1,'reputation',n,3,0).
+s(106208021,1,'orientation',n,2,1).
+s(106208751,1,'position',n,3,18).
+s(106269396,1,'piece',n,6,2).
+s(106282651,1,'language',n,1,48).
+s(106284225,1,'language unit',n,1,0).
+s(106286395,1,'word',n,1,117).
+s(106291318,1,'function word',n,1,0).
+s(106309383,1,'grammatical category',n,1,0).
+s(106309931,1,'subject',n,5,4).
+s(106310237,1,'object',n,3,2).
+s(106310945,1,'case',n,11,1).
+s(106312966,1,'constituent',n,4,0).
+s(106313457,1,'syntagma',n,1,0).
+s(106324475,1,'determiner',n,2,0).
+s(106324669,1,'article',n,4,0).
+s(106326526,1,'number',n,10,0).
+s(106326797,1,'person',n,3,0).
+s(106331803,1,'semantic role',n,1,0).
+s(106332731,1,'instrumental role',n,1,0).
 s(106349220,1,'written communication',n,1,0).
 s(106349220,2,'written language',n,1,4).
 s(106349220,3,'black and white',n,1,0).
@@ -752,10 +1284,22 @@ s(106359877,1,'writing',n,4,2).
 s(106362953,1,'writing',n,2,6).
 s(106362953,2,'written material',n,1,0).
 s(106362953,3,'piece of writing',n,1,0).
+s(106364329,1,'literary composition',n,1,0).
+s(106366581,1,'allegory',n,3,0).
+s(106367107,1,'fiction',n,1,14).
+s(106368425,1,'fantasy',n,2,1).
+s(106369829,1,'story',n,2,14).
+s(106372095,1,'fable',n,2,0).
 s(106392001,1,'section',n,1,43).
 s(106392001,2,'subdivision',n,4,0).
 s(106394865,1,'book',n,10,0).
+s(106400271,1,'passage',n,2,5).
+s(106401107,1,'place',n,12,2).
+s(106409562,1,'essay',n,1,13).
+s(106409752,1,'composition',n,8,0).
 s(106410904,1,'book',n,1,46).
+s(106413666,1,'volume',n,4,4).
+s(106417598,1,'reference book',n,1,0).
 s(106429590,1,'sacred text',n,1,0).
 s(106429590,2,'sacred writing',n,1,1).
 s(106429590,3,'religious writing',n,1,0).
@@ -776,10 +1320,22 @@ s(106461609,4,'Book',n,8,0).
 s(106470073,1,'document',n,1,3).
 s(106470073,2,'written document',n,1,0).
 s(106470073,3,'papers',n,1,13).
+s(106473168,1,'copyright',n,1,0).
+s(106479665,1,'legal document',n,1,0).
 s(106482401,1,'item',n,1,31).
 s(106482401,2,'point',n,12,2).
 s(106483454,1,'place',n,15,1).
 s(106483454,2,'position',n,14,0).
+s(106502378,1,'written record',n,1,0).
+s(106503724,1,'entry',n,1,10).
+s(106520944,1,'contract',n,1,19).
+s(106523132,1,'lease',n,2,1).
+s(106536853,1,'bill',n,1,22).
+s(106543781,1,'brief',n,1,2).
+s(106544142,1,'will',n,3,6).
+s(106545137,1,'deed',n,1,1).
+s(106552984,1,'writ',n,1,2).
+s(106556692,1,'summons',n,3,0).
 s(106582761,1,'call',n,10,0).
 s(106584891,1,'instruction',n,4,0).
 s(106584891,2,'command',n,7,0).
@@ -790,19 +1346,53 @@ s(106598915,1,'message',n,2,11).
 s(106598915,2,'content',n,2,8).
 s(106598915,3,'subject matter',n,1,3).
 s(106598915,4,'substance',n,6,0).
+s(106599788,1,'subject',n,1,20).
+s(106600684,1,'digression',n,1,0).
 s(106619065,1,'show',n,3,0).
 s(106634376,1,'information',n,1,102).
 s(106634376,2,'info',n,1,0).
+s(106635509,1,'material',n,2,34).
 s(106636259,1,'fact',n,2,34).
 s(106636524,1,'record',n,5,3).
 s(106636524,2,'record book',n,1,0).
 s(106636524,3,'book',n,3,2).
+s(106643408,1,'evidence',n,2,23).
+s(106643763,1,'clue',n,2,2).
+s(106646243,1,'sign',n,1,18).
+s(106647206,1,'record',n,1,26).
+s(106648724,1,'argument',n,1,22).
+s(106649426,1,'case',n,9,3).
+s(106650701,1,'guidance',n,1,8).
+s(106651577,1,'tip',n,3,3).
+s(106652242,1,'rule',n,3,10).
+s(106664845,1,'etiquette',n,1,1).
+s(106681177,1,'news',n,2,17).
+s(106681551,1,'report',n,3,10).
+s(106686736,1,'approval',n,4,0).
+s(106693198,1,'praise',n,1,5).
+s(106694540,1,'recommendation',n,2,1).
+s(106694796,1,'character',n,7,1).
+s(106696483,1,'award',n,2,6).
+s(106706317,1,'mention',n,3,0).
 s(106722453,1,'statement',n,1,58).
+s(106723908,1,'thing',n,7,26).
+s(106738281,1,'explanation',n,1,28).
+s(106739990,1,'reason',n,2,29).
+s(106740183,1,'justification',n,2,2).
+s(106740402,1,'cause',n,2,9).
 s(106756407,1,'falsehood',n,1,0).
 s(106756407,2,'falsity',n,2,1).
 s(106756407,3,'untruth',n,1,1).
 s(106756831,1,'lie',n,1,13).
 s(106756831,2,'prevarication',n,1,0).
+s(106757057,1,'fib',n,1,0).
+s(106762711,1,'comment',n,2,6).
+s(106763273,1,'note',n,7,1).
+s(106763681,1,'citation',n,3,0).
+s(106765044,1,'remark',n,1,32).
+s(106766190,1,'mention',n,1,8).
+s(106770275,1,'agreement',n,1,9).
+s(106771653,1,'written agreement',n,1,0).
 s(106776138,1,'wit',n,1,9).
 s(106776138,2,'humor',n,1,8).
 s(106776138,3,'humour',n,2,0).
@@ -811,25 +1401,57 @@ s(106776138,5,'wittiness',n,1,0).
 s(106780882,1,'fun',n,2,3).
 s(106780882,2,'play',n,12,0).
 s(106780882,3,'sport',n,7,0).
+s(106782019,1,'opinion',n,2,4).
+s(106783265,1,'side',n,10,1).
+s(106783768,1,'question',n,2,50).
+s(106786629,1,'direction',n,6,2).
+s(106791372,1,'signal',n,1,16).
+s(106797169,1,'indication',n,1,13).
+s(106803157,1,'alarm',n,3,0).
+s(106806469,1,'symbol',n,1,18).
+s(106808493,1,'notation',n,1,2).
+s(106808720,1,'mathematical notation',n,1,0).
+s(106811625,1,'sign',n,11,0).
+s(106814870,1,'musical notation',n,1,0).
+s(106817623,1,'written symbol',n,1,0).
+s(106817782,1,'mark',n,10,0).
+s(106864725,1,'measure',n,7,0).
+s(106873252,1,'visual communication',n,1,0).
+s(106876144,1,'sign',n,9,1).
+s(106876309,1,'gesture',n,2,4).
 s(106880664,1,'emblem',n,2,2).
 s(106880664,2,'allegory',n,2,0).
 s(106881563,1,'eagle',n,4,0).
+s(106887726,1,'display',n,5,0).
+s(106888944,1,'sight',n,2,12).
+s(106891493,1,'performance',n,1,27).
+s(106892016,1,'act',n,4,3).
+s(106894544,1,'artificial language',n,1,0).
+s(106905680,1,'pidgin',n,1,1).
+s(106905828,1,'Chinook Jargon',n,1,0).
 s(107007684,1,'dramatic composition',n,1,0).
 s(107007684,2,'dramatic work',n,1,0).
 s(107007945,1,'play',n,1,32).
 s(107007945,2,'drama',n,1,12).
 s(107007945,3,'dramatic play',n,1,0).
+s(107008680,1,'fragment',n,3,0).
+s(107009042,1,'snatch',n,1,0).
 s(107009946,1,'script',n,1,6).
 s(107009946,2,'book',n,4,1).
 s(107009946,3,'playscript',n,1,0).
+s(107013549,1,'string',n,5,1).
+s(107013736,1,'string of words',n,1,0).
 s(107018931,1,'play',n,2,10).
 s(107020895,1,'music',n,1,51).
+s(107028373,1,'tune',n,1,12).
+s(107030718,1,'part',n,11,2).
 s(107037465,1,'musical composition',n,1,1).
 s(107037465,2,'opus',n,1,2).
 s(107037465,3,'composition',n,4,1).
 s(107037465,4,'piece',n,4,7).
 s(107037465,5,'piece of music',n,1,0).
 s(107043518,1,'etude',n,1,0).
+s(107044543,1,'fantasia',n,1,1).
 s(107048627,1,'study',n,10,0).
 s(107066659,1,'expressive style',n,1,0).
 s(107066659,2,'style',n,2,7).
@@ -850,43 +1472,105 @@ s(107094843,1,'metrical foot',n,1,0).
 s(107094843,2,'foot',n,10,0).
 s(107094843,3,'metrical unit',n,1,0).
 s(107109019,1,'auditory communication',n,1,0).
+s(107109196,1,'speech',n,2,7).
+s(107109847,1,'utterance',n,1,1).
+s(107120524,1,'cry',n,1,13).
+s(107123870,1,'boo',n,1,0).
+s(107133701,1,'conversation',n,1,20).
+s(107135734,1,'talk',n,1,12).
+s(107136711,1,'wind',n,4,0).
+s(107151380,1,'saying',n,1,0).
+s(107152259,1,'motto',n,1,2).
+s(107160883,1,'speech act',n,1,0).
+s(107167578,1,'submission',n,1,3).
+s(107175241,1,'agreement',n,6,0).
+s(107180183,1,'harmony',n,4,0).
+s(107204401,1,'denial',n,1,4).
+s(107204911,1,'negative',n,1,1).
+s(107205104,1,'no',n,1,21).
+s(107208338,1,'objection',n,2,3).
+s(107209965,1,'gripe',n,1,1).
+s(107212190,1,'informing',n,2,0).
+s(107217924,1,'report',n,2,10).
 s(107218470,1,'report',n,1,50).
 s(107218470,2,'study',n,3,6).
 s(107218470,3,'written report',n,1,0).
+s(107220300,1,'report card',n,1,0).
+s(107258332,1,'reference point',n,1,0).
+s(107258664,1,'reference',n,8,0).
 s(107260623,1,'standard',n,1,11).
 s(107260623,2,'criterion',n,1,3).
 s(107260623,3,'measure',n,5,1).
 s(107260623,4,'touchstone',n,1,1).
+s(107262579,1,'indicator',n,2,2).
+s(107265508,1,'horn',n,3,1).
+s(107276018,1,'sign',n,10,0).
 s(107283608,1,'happening',n,1,2).
 s(107283608,2,'occurrence',n,1,29).
 s(107283608,3,'occurrent',n,1,0).
 s(107283608,4,'natural event',n,1,0).
+s(107285403,1,'experience',n,3,28).
+s(107288485,1,'vision',n,5,1).
 s(107288639,1,'social event',n,1,1).
+s(107289014,1,'trouble',n,3,11).
+s(107289831,1,'thing',n,5,32).
+s(107290905,1,'beginning',n,1,18).
 s(107296428,1,'change',n,1,46).
 s(107296428,2,'alteration',n,1,4).
 s(107296428,3,'modification',n,4,0).
+s(107301336,1,'accident',n,1,7).
+s(107304852,1,'misfortune',n,1,4).
+s(107308889,1,'case',n,1,72).
+s(107309457,1,'piece',n,5,4).
+s(107309781,1,'movement',n,3,14).
+s(107311115,1,'change of location',n,1,0).
+s(107314427,1,'mishap',n,2,0).
+s(107323922,1,'origin',n,3,1).
+s(107326557,1,'cause',n,1,18).
+s(107332956,1,'fatality',n,1,0).
+s(107340094,1,'casualty',n,4,0).
+s(107355491,1,'death',n,1,45).
+s(107355887,1,'decrease',n,1,5).
+s(107361717,1,'fatal accident',n,1,0).
+s(107362386,1,'drop',n,6,0).
+s(107362830,1,'gravitation',n,2,0).
+s(107363346,1,'descent',n,1,2).
+s(107363545,1,'set',n,11,0).
+s(107371293,1,'sound',n,4,11).
+s(107383823,1,'footfall',n,1,0).
 s(107411851,1,'shimmer',n,1,0).
 s(107411851,2,'play',n,11,0).
+s(107447261,1,'affair',n,3,4).
+s(107447641,1,'party',n,4,6).
 s(107456188,1,'contest',n,1,8).
 s(107456188,2,'competition',n,2,4).
 s(107464725,1,'tournament',n,1,6).
 s(107464725,2,'tourney',n,1,0).
 s(107465159,1,'open',n,3,0).
+s(107480356,1,'thing',n,11,0).
 s(107555863,1,'food',n,2,0).
 s(107555863,2,'solid food',n,1,0).
 s(107560652,1,'fare',n,4,0).
+s(107560903,1,'diet',n,3,0).
+s(107561112,1,'diet',n,1,8).
 s(107565259,1,'board',n,4,0).
 s(107565259,2,'table',n,6,0).
 s(107566340,1,'foodstuff',n,2,0).
 s(107566340,2,'food product',n,1,0).
+s(107567707,1,'meal',n,3,0).
+s(107570720,1,'nutriment',n,1,0).
+s(107578363,1,'helping',n,1,0).
+s(107644382,1,'bird',n,2,1).
 s(107649854,1,'meat',n,1,4).
 s(107650449,1,'game',n,7,0).
 s(107653394,1,'cut',n,6,0).
 s(107653394,2,'cut of meat',n,1,0).
+s(107655626,1,'side',n,9,1).
 s(107661583,1,'shoulder',n,2,0).
 s(107666733,1,'mouton',n,1,0).
 s(107666733,2,'mutton',n,1,2).
 s(107667151,1,'lamb',n,5,0).
+s(107800091,1,'feed',n,1,32).
 s(107809096,1,'ingredient',n,3,0).
 s(107809096,2,'fixings',n,1,0).
 s(107809368,1,'flavorer',n,1,0).
@@ -913,6 +1597,7 @@ s(107900825,1,'port',n,2,1).
 s(107900825,2,'port wine',n,1,0).
 s(107938773,1,'arrangement',n,2,4).
 s(107939382,1,'array',n,1,4).
+s(107940552,1,'kingdom',n,5,0).
 s(107941170,1,'biological group',n,1,0).
 s(107942152,1,'people',n,1,257).
 s(107943480,1,'age group',n,1,1).
@@ -928,19 +1613,49 @@ s(107951464,4,'assemblage',n,4,0).
 s(107954211,1,'book',n,7,0).
 s(107954211,2,'rule book',n,1,0).
 s(107954441,1,'book',n,6,0).
+s(107954731,1,'bunch',n,3,1).
+s(107955280,1,'ensemble',n,4,0).
+s(107959016,1,'sum',n,3,1).
+s(107965085,1,'body',n,2,19).
+s(107969695,1,'kin',n,2,0).
+s(107970406,1,'family',n,2,52).
+s(107973241,1,'building',n,4,0).
 s(107974025,1,'class',n,3,6).
 s(107974025,2,'stratum',n,2,0).
 s(107974025,3,'social class',n,1,5).
 s(107974025,4,'socio-economic class',n,1,0).
 s(107975026,1,'gathering',n,1,3).
 s(107975026,2,'assemblage',n,1,2).
+s(107985948,1,'room',n,4,0).
+s(107989373,1,'marriage',n,2,10).
 s(107992450,1,'taxonomic group',n,1,0).
 s(107992450,2,'taxonomic category',n,1,0).
 s(107992450,3,'taxon',n,1,0).
+s(107993776,1,'wildlife',n,1,3).
+s(107996689,1,'set',n,1,23).
+s(107997703,1,'class',n,1,15).
+s(107999699,1,'set',n,2,14).
+s(108001209,1,'subset',n,1,0).
 s(108008335,1,'organization',n,1,29).
 s(108008335,2,'organisation',n,2,0).
+s(108056231,1,'enterprise',n,2,5).
+s(108057206,1,'agency',n,2,6).
+s(108061042,1,'business',n,1,35).
+s(108077292,1,'administrative unit',n,1,0).
+s(108102555,1,'phylum',n,2,0).
+s(108103777,1,'class',n,7,0).
 s(108106934,1,'order',n,12,0).
+s(108107499,1,'family',n,6,2).
 s(108108972,1,'genus',n,2,1).
+s(108112096,1,'profession',n,1,7).
+s(108112402,1,'legal profession',n,1,0).
+s(108143163,1,'Bureau of Engraving and Printing',n,1,0).
+s(108163792,1,'assembly',n,4,0).
+s(108164585,1,'administration',n,2,3).
+s(108184861,1,'company',n,6,3).
+s(108188235,1,'ensemble',n,1,5).
+s(108188449,1,'chorus',n,4,0).
+s(108189089,1,'corps de ballet',n,1,0).
 s(108189659,1,'unit',n,3,9).
 s(108189659,2,'social unit',n,1,0).
 s(108190754,1,'army unit',n,1,0).
@@ -949,40 +1664,74 @@ s(108198398,1,'military unit',n,1,1).
 s(108198398,2,'military force',n,1,3).
 s(108198398,3,'military group',n,1,0).
 s(108198398,4,'force',n,5,10).
+s(108216900,1,'section',n,10,0).
+s(108217135,1,'brass section',n,1,0).
 s(108219493,1,'wing',n,4,2).
+s(108223802,1,'community',n,1,67).
+s(108224580,1,'house',n,3,1).
+s(108246613,1,'musical organization',n,1,0).
+s(108252211,1,'social gathering',n,1,0).
+s(108252602,1,'party',n,2,14).
 s(108266235,1,'table',n,1,52).
 s(108266235,2,'tabular array',n,1,0).
+s(108272652,1,'score',n,4,4).
+s(108287586,1,'staff',n,3,1).
+s(108318904,1,'chamber',n,4,0).
+s(108337324,1,'agency',n,1,20).
+s(108381165,1,'management',n,2,8).
+s(108381296,1,'house',n,9,0).
 s(108390157,1,'infantry',n,1,13).
 s(108390157,2,'foot',n,9,0).
+s(108403631,1,'occupational group',n,1,0).
 s(108426461,1,'formation',n,1,7).
+s(108430568,1,'line',n,1,51).
+s(108435388,1,'system',n,2,23).
+s(108436036,1,'organism',n,2,0).
 s(108436759,1,'vegetation',n,1,2).
 s(108436759,2,'flora',n,1,0).
 s(108436759,3,'botany',n,1,0).
 s(108439808,1,'garden',n,2,6).
+s(108456993,1,'ordering',n,1,4).
+s(108457976,1,'series',n,1,40).
+s(108459252,1,'sequence',n,1,13).
 s(108477634,1,'womanhood',n,2,0).
 s(108477634,2,'woman',n,4,0).
 s(108477634,3,'fair sex',n,1,0).
 s(108480135,1,'table',n,5,0).
+s(108480512,1,'number',n,7,1).
 s(108482113,1,'flank',n,1,3).
 s(108482113,2,'wing',n,5,1).
+s(108490402,1,'base',n,14,0).
+s(108491027,1,'address',n,2,5).
 s(108491826,1,'administrative district',n,1,0).
 s(108491826,2,'administrative division',n,1,0).
 s(108491826,3,'territorial division',n,1,0).
 s(108493825,1,'wing',n,7,0).
 s(108497294,1,'area',n,1,146).
 s(108497294,2,'country',n,5,3).
+s(108507558,1,'beginning',n,4,2).
 s(108511570,1,'foot',n,3,8).
 s(108511970,1,'bottom',n,2,5).
 s(108512259,1,'boundary',n,1,4).
 s(108512259,2,'bound',n,2,0).
 s(108512259,3,'bounds',n,1,1).
+s(108513718,1,'place',n,2,38).
 s(108524735,1,'city',n,1,103).
 s(108524735,2,'metropolis',n,1,7).
 s(108524735,3,'urban center',n,1,2).
+s(108541841,1,'zone',n,2,0).
+s(108544275,1,'corner',n,2,15).
+s(108544419,1,'corner',n,1,20).
+s(108544593,1,'corner',n,10,0).
 s(108552138,1,'district',n,1,38).
 s(108552138,2,'territory',n,1,6).
 s(108552138,3,'territorial dominion',n,1,0).
 s(108552138,4,'dominion',n,2,0).
+s(108558963,1,'residence',n,1,11).
+s(108559508,1,'home',n,1,55).
+s(108560952,1,'view',n,4,7).
+s(108567235,1,'environment',n,2,1).
+s(108568579,1,'element',n,4,1).
 s(108568978,1,'extremity',n,4,0).
 s(108569998,1,'field',n,1,49).
 s(108574314,1,'geographical area',n,1,1).
@@ -994,10 +1743,14 @@ s(108578706,2,'geographical point',n,1,0).
 s(108585056,1,'holy place',n,1,0).
 s(108585056,2,'sanctum',n,2,0).
 s(108585056,3,'holy',n,1,0).
+s(108585158,1,'home',n,6,1).
+s(108590369,1,'jurisdiction',n,2,1).
 s(108591680,1,'layer',n,2,1).
 s(108592656,1,'limit',n,4,1).
 s(108592656,2,'demarcation',n,1,2).
 s(108592656,3,'demarcation line',n,1,0).
+s(108593130,1,'limit',n,3,1).
+s(108593262,1,'line',n,11,6).
 s(108613593,1,'outside',n,1,7).
 s(108613593,2,'exterior',n,1,1).
 s(108613733,1,'outdoors',n,1,0).
@@ -1012,6 +1765,7 @@ s(108625073,1,'right',n,2,27).
 s(108625297,1,'stage right',n,1,1).
 s(108625297,2,'right stage',n,1,0).
 s(108626283,1,'municipality',n,1,0).
+s(108628921,1,'range',n,2,14).
 s(108630039,1,'region',n,1,65).
 s(108630039,2,'part',n,5,15).
 s(108630985,1,'region',n,3,2).
@@ -1022,7 +1776,14 @@ s(108639058,1,'seaport',n,1,0).
 s(108639058,2,'haven',n,2,0).
 s(108639058,3,'harbor',n,1,8).
 s(108639058,4,'harbour',n,1,0).
+s(108641113,1,'vicinity',n,1,4).
+s(108642037,1,'place',n,4,17).
+s(108645963,1,'scene',n,1,18).
+s(108648322,1,'section',n,3,11).
+s(108649345,1,'side',n,1,91).
+s(108651247,1,'site',n,1,51).
 s(108657249,1,'stratum',n,1,3).
+s(108659993,1,'corner',n,5,5).
 s(108664443,1,'topographic point',n,1,0).
 s(108664443,2,'place',n,1,77).
 s(108664443,3,'spot',n,1,23).
@@ -1037,6 +1798,8 @@ s(108674739,3,'plot of ground',n,1,0).
 s(108674739,4,'patch',n,2,3).
 s(108675967,1,'urban area',n,1,3).
 s(108675967,2,'populated area',n,1,0).
+s(108677525,1,'venue',n,2,0).
+s(108677628,1,'venue',n,1,0).
 s(108685677,1,'sign of the zodiac',n,1,0).
 s(108685677,2,'star sign',n,1,0).
 s(108685677,3,'sign',n,5,2).
@@ -1049,9 +1812,18 @@ s(108686821,3,'Lion',n,4,0).
 s(108687709,1,'Capricorn',n,3,0).
 s(108687709,2,'Capricorn the Goat',n,1,0).
 s(108687709,3,'Goat',n,4,0).
+s(108688247,1,'zone',n,1,1).
 s(108804319,1,'Aquila',n,2,0).
 s(108804319,2,'L''Aquila',n,1,0).
 s(108804319,3,'Aquila degli Abruzzi',n,1,0).
+s(108887716,1,'Man',n,9,0).
+s(108906952,1,'Tibet',n,1,2).
+s(109178821,1,'rational motive',n,1,0).
+s(109178999,1,'reason',n,1,76).
+s(109179606,1,'why',n,1,0).
+s(109184834,1,'psychic energy',n,1,0).
+s(109184975,1,'incitement',n,3,0).
+s(109185280,1,'signal',n,2,1).
 s(109202142,1,'Aquila',n,1,0).
 s(109225146,1,'body of water',n,1,1).
 s(109225146,2,'water',n,2,41).
@@ -1059,6 +1831,7 @@ s(109228324,1,'branch',n,5,0).
 s(109235713,1,'Capricornus',n,1,0).
 s(109235713,2,'Capricorn',n,2,0).
 s(109252970,1,'constellation',n,2,0).
+s(109257011,1,'corner',n,9,1).
 s(109267602,1,'distributary',n,1,0).
 s(109269717,1,'Draco',n,2,0).
 s(109269717,2,'Dragon',n,3,0).
@@ -1070,6 +1843,7 @@ s(109303008,1,'hill',n,1,33).
 s(109304376,1,'hogback',n,1,0).
 s(109304376,2,'horseback',n,2,0).
 s(109337833,1,'Leo',n,2,0).
+s(109349797,1,'mechanism',n,3,2).
 s(109351086,1,'Mensa',n,1,0).
 s(109351905,1,'mesa',n,1,0).
 s(109351905,2,'table',n,4,0).
@@ -1080,10 +1854,12 @@ s(109385911,2,'piece',n,3,8).
 s(109409752,1,'ridge',n,4,0).
 s(109409752,2,'ridgeline',n,1,0).
 s(109430259,1,'Serpens',n,1,0).
+s(109438554,1,'Snake',n,3,0).
 s(109448361,1,'stream',n,1,20).
 s(109448361,2,'watercourse',n,2,0).
 s(109453008,1,'tableland',n,1,0).
 s(109453008,2,'plateau',n,1,0).
+s(109465459,1,'unit',n,5,2).
 s(109474162,1,'wall',n,2,15).
 s(109474412,1,'wall',n,5,0).
 s(109483738,1,'imaginary being',n,1,0).
@@ -1092,8 +1868,11 @@ s(109484664,1,'mythical being',n,1,0).
 s(109491966,1,'monster',n,1,5).
 s(109492123,1,'mythical monster',n,1,0).
 s(109492123,2,'mythical creature',n,1,0).
+s(109493562,1,'Chimera',n,1,0).
 s(109494388,1,'dragon',n,1,6).
 s(109494388,2,'firedrake',n,1,0).
+s(109495962,1,'gryphon',n,1,0).
+s(109502298,1,'Sphinx',n,2,0).
 s(109504135,1,'spiritual being',n,1,1).
 s(109504135,2,'supernatural being',n,1,0).
 s(109505153,1,'spiritual leader',n,1,0).
@@ -1104,9 +1883,19 @@ s(109505418,4,'immortal',n,2,0).
 s(109510904,1,'Egyptian deity',n,1,0).
 s(109513569,1,'Set',n,10,0).
 s(109513569,2,'Seth',n,2,0).
+s(109524440,1,'Asura',n,1,0).
+s(109538757,1,'faun',n,1,0).
+s(109545171,1,'familiar',n,3,0).
+s(109545324,1,'spirit',n,4,7).
+s(109552681,1,'Roman deity',n,1,0).
+s(109573145,1,'Triton',n,1,0).
+s(109587565,1,'fictional character',n,1,0).
 s(109605289,1,'adult',n,1,5).
 s(109605289,2,'grownup',n,1,4).
+s(109606527,1,'anomaly',n,2,0).
+s(109607280,1,'applicant',n,1,13).
 s(109609232,1,'capitalist',n,2,0).
+s(109610405,1,'commoner',n,1,1).
 s(109610660,1,'communicator',n,1,0).
 s(109613191,1,'contestant',n,1,1).
 s(109614315,1,'creator',n,2,1).
@@ -1121,6 +1910,7 @@ s(109616922,1,'entertainer',n,1,1).
 s(109619168,1,'female',n,2,4).
 s(109619168,2,'female person',n,1,0).
 s(109619824,1,'individualist',n,1,3).
+s(109620078,1,'inhabitant',n,1,4).
 s(109621359,1,'innocent',n,1,0).
 s(109621359,2,'inexperienced person',n,1,1).
 s(109621545,1,'intellectual',n,1,3).
@@ -1128,7 +1918,9 @@ s(109621545,2,'intellect',n,3,0).
 s(109622049,1,'juvenile',n,1,0).
 s(109622049,2,'juvenile person',n,1,0).
 s(109622302,1,'lover',n,1,7).
+s(109622745,1,'lover',n,3,0).
 s(109623038,1,'leader',n,1,23).
+s(109624168,1,'male',n,2,4).
 s(109628382,1,'religious person',n,1,0).
 s(109630641,1,'unfortunate',n,1,1).
 s(109630641,2,'unfortunate person',n,1,0).
@@ -1137,15 +1929,23 @@ s(109631129,2,'persona non grata',n,2,0).
 s(109631463,1,'unpleasant person',n,1,0).
 s(109631463,2,'disagreeable person',n,1,0).
 s(109632518,1,'worker',n,1,29).
+s(109633969,1,'wrongdoer',n,1,0).
+s(109636106,1,'person of color',n,1,0).
+s(109636339,1,'Black',n,5,0).
+s(109638245,1,'Tom',n,1,0).
+s(109686536,1,'European',n,1,2).
+s(109702673,1,'Angle',n,3,0).
 s(109752795,1,'Leo',n,1,0).
 s(109752795,2,'Lion',n,3,0).
 s(109753498,1,'Capricorn',n,1,0).
 s(109753498,2,'Goat',n,3,0).
+s(109763784,1,'acquaintance',n,3,1).
 s(109765278,1,'actor',n,1,14).
 s(109765278,2,'histrion',n,1,0).
 s(109765278,3,'player',n,3,1).
 s(109765278,4,'thespian',n,1,0).
 s(109765278,5,'role player',n,2,0).
+s(109767197,1,'actor',n,2,0).
 s(109767700,1,'actress',n,1,3).
 s(109777353,1,'agent',n,2,6).
 s(109796323,1,'anthropologist',n,1,3).
@@ -1157,27 +1957,42 @@ s(109807754,3,'patrician',n,2,0).
 s(109812068,1,'illustrator',n,1,2).
 s(109812338,1,'artist',n,1,44).
 s(109812338,2,'creative person',n,1,0).
+s(109815790,1,'assistant',n,1,7).
 s(109820263,1,'athlete',n,1,7).
 s(109820263,2,'jock',n,1,0).
+s(109821253,1,'attacker',n,1,3).
 s(109831962,1,'bad person',n,1,0).
 s(109835506,1,'ballplayer',n,1,8).
 s(109835506,2,'baseball player',n,1,0).
+s(109845589,1,'beast',n,2,1).
+s(109853881,1,'big shot',n,1,1).
+s(109863238,1,'body servant',n,1,1).
+s(109871364,1,'boyfriend',n,1,0).
+s(109879297,1,'bully',n,1,1).
 s(109882007,1,'businessman',n,1,10).
 s(109882007,2,'man of affairs',n,1,1).
 s(109882716,1,'businessperson',n,1,0).
 s(109882716,2,'bourgeois',n,1,0).
+s(109898892,1,'case',n,6,5).
+s(109899782,1,'casualty',n,1,0).
+s(109900153,1,'cat',n,3,0).
 s(109902353,1,'cavalryman',n,2,1).
 s(109902353,2,'trooper',n,4,0).
 s(109903153,1,'celebrity',n,1,1).
 s(109903153,2,'famous person',n,1,0).
+s(109908025,1,'chap',n,1,1).
+s(109909060,1,'character',n,5,4).
 s(109911226,1,'charwoman',n,1,0).
 s(109911226,2,'char',n,2,0).
 s(109911226,3,'cleaning woman',n,1,0).
 s(109911226,4,'cleaning lady',n,1,0).
 s(109911226,5,'woman',n,3,0).
+s(109918554,1,'child',n,3,1).
+s(109921409,1,'chump',n,1,1).
 s(109921792,1,'Church Father',n,1,3).
 s(109921792,2,'Father of the Church',n,1,0).
 s(109921792,3,'Father',n,4,2).
+s(109923418,1,'cipher',n,4,0).
 s(109924996,1,'civil rights leader',n,1,0).
 s(109924996,2,'civil rights worker',n,1,0).
 s(109924996,3,'civil rights activist',n,1,0).
@@ -1187,6 +2002,10 @@ s(109927451,2,'reverend',n,1,1).
 s(109927451,3,'man of the cloth',n,1,0).
 s(109940146,1,'comedian',n,1,4).
 s(109940146,2,'comic',n,1,0).
+s(109956147,1,'connection',n,4,2).
+s(109976429,1,'creature',n,2,2).
+s(109976551,1,'creature',n,3,1).
+s(109989045,1,'dame',n,1,1).
 s(110013927,1,'diplomat',n,1,4).
 s(110013927,2,'diplomatist',n,1,0).
 s(110020890,1,'doctor',n,1,73).
@@ -1210,8 +2029,16 @@ s(110053808,1,'employee',n,1,57).
 s(110058777,1,'enlisted person',n,1,0).
 s(110064405,1,'essayist',n,1,0).
 s(110064405,2,'litterateur',n,1,0).
+s(110077106,1,'familiar',n,1,0).
+s(110083358,1,'fellow',n,6,0).
 s(110099375,1,'follower',n,1,7).
+s(110100761,1,'fool',n,1,25).
 s(110101078,1,'foot',n,8,0).
+s(110109443,1,'freak',n,1,4).
+s(110123711,1,'geezer',n,1,0).
+s(110126177,1,'generator',n,3,0).
+s(110128909,1,'giant',n,5,0).
+s(110129464,1,'gigolo',n,1,0).
 s(110129825,1,'girl',n,1,80).
 s(110129825,2,'miss',n,1,3).
 s(110129825,3,'missy',n,1,0).
@@ -1223,7 +2050,9 @@ s(110130686,1,'girlfriend',n,2,1).
 s(110130686,2,'girl',n,4,6).
 s(110130686,3,'lady friend',n,1,0).
 s(110138767,1,'good person',n,1,1).
+s(110139347,1,'gossip',n,3,0).
 s(110150071,1,'guard',n,1,15).
+s(110153414,1,'guy',n,1,33).
 s(110161273,1,'harridan',n,1,0).
 s(110164747,1,'head of state',n,1,0).
 s(110164747,2,'chief of state',n,1,0).
@@ -1245,14 +2074,18 @@ s(110176679,2,'hand',n,2,5).
 s(110176679,3,'hired man',n,1,2).
 s(110179291,1,'hockey player',n,1,0).
 s(110179291,2,'ice-hockey player',n,1,0).
+s(110182913,1,'homosexual',n,1,1).
 s(110200781,1,'important person',n,1,0).
 s(110200781,2,'influential person',n,1,0).
 s(110200781,3,'personage',n,2,0).
+s(110203839,1,'individual',n,2,14).
+s(110209616,1,'instrument',n,3,1).
 s(110231515,1,'king',n,1,19).
 s(110231515,2,'male monarch',n,1,0).
 s(110231515,3,'Rex',n,1,0).
 s(110233445,1,'King of England',n,1,0).
 s(110233445,2,'King of Great Britain',n,1,0).
+s(110235142,1,'kingpin',n,1,0).
 s(110235549,1,'relative',n,1,8).
 s(110235549,2,'relation',n,3,0).
 s(110241300,1,'laborer',n,1,5).
@@ -1269,8 +2102,10 @@ s(110247358,4,'jeune fille',n,1,0).
 s(110251779,1,'learner',n,1,1).
 s(110251779,2,'scholar',n,2,1).
 s(110251779,3,'assimilator',n,1,0).
+s(110257647,1,'libertine',n,1,1).
 s(110265070,1,'lion',n,2,0).
 s(110265070,2,'social lion',n,1,0).
+s(110266328,1,'literate',n,1,0).
 s(110270628,1,'loner',n,1,0).
 s(110270628,2,'lone wolf',n,1,0).
 s(110270628,3,'lone hand',n,1,0).
@@ -1282,9 +2117,19 @@ s(110271216,5,'watch',n,5,0).
 s(110271216,6,'spotter',n,3,0).
 s(110271216,7,'scout',n,1,1).
 s(110271216,8,'picket',n,1,2).
+s(110273669,1,'Lot',n,7,0).
+s(110274474,1,'lounge lizard',n,1,0).
+s(110276238,1,'luminary',n,1,1).
 s(110282482,1,'maid',n,2,0).
 s(110282482,2,'maiden',n,1,3).
+s(110284064,1,'maker',n,1,8).
+s(110287213,1,'man',n,1,749).
+s(110288516,1,'man',n,8,0).
+s(110288763,1,'man',n,6,3).
+s(110289039,1,'man',n,3,87).
+s(110292192,1,'manservant',n,1,1).
 s(110296832,1,'martyr',n,2,0).
+s(110300654,1,'material',n,5,0).
 s(110305802,1,'medical practitioner',n,1,0).
 s(110305802,2,'medical man',n,1,1).
 s(110308504,1,'memorizer',n,1,0).
@@ -1298,9 +2143,11 @@ s(110325243,4,'saint',n,3,1).
 s(110325243,5,'apotheosis',n,1,0).
 s(110325243,6,'nonesuch',n,1,0).
 s(110325243,7,'nonsuch',n,1,0).
+s(110329945,1,'monster',n,4,0).
 s(110340312,1,'musician',n,1,15).
 s(110340312,2,'instrumentalist',n,1,1).
 s(110340312,3,'player',n,2,3).
+s(110341660,1,'mutant',n,1,1).
 s(110351874,1,'negotiator',n,1,0).
 s(110351874,2,'negotiant',n,1,0).
 s(110351874,3,'treater',n,1,0).
@@ -1308,9 +2155,16 @@ s(110354265,1,'neurologist',n,1,0).
 s(110354265,2,'brain doctor',n,1,0).
 s(110372373,1,'official',n,1,23).
 s(110372373,2,'functionary',n,1,0).
+s(110373998,1,'offspring',n,1,3).
+s(110402824,1,'party',n,5,1).
 s(110408552,1,'patron saint',n,1,2).
+s(110410815,1,'peasant',n,3,0).
 s(110415638,1,'performer',n,1,8).
 s(110415638,2,'performing artist',n,1,0).
+s(110417168,1,'perpetrator',n,1,0).
+s(110417682,1,'personage',n,1,1).
+s(110418101,1,'personification',n,1,1).
+s(110418302,1,'embodiment',n,1,1).
 s(110428004,1,'physicist',n,1,3).
 s(110439851,1,'player',n,1,20).
 s(110439851,2,'participant',n,2,0).
@@ -1358,6 +2212,7 @@ s(110569411,1,'secret agent',n,1,0).
 s(110569411,2,'intelligence officer',n,1,0).
 s(110569411,3,'intelligence agent',n,1,0).
 s(110569411,4,'operative',n,1,0).
+s(110582154,1,'servant',n,1,9).
 s(110582746,1,'serviceman',n,1,0).
 s(110582746,2,'military man',n,1,1).
 s(110582746,3,'man',n,2,346).
@@ -1373,6 +2228,7 @@ s(110599354,2,'simple',n,2,0).
 s(110605985,1,'skilled worker',n,1,5).
 s(110605985,2,'trained worker',n,1,1).
 s(110605985,3,'skilled workman',n,1,0).
+s(110609325,1,'slave',n,1,18).
 s(110615702,1,'snake',n,2,0).
 s(110615702,2,'snake in the grass',n,1,0).
 s(110619642,1,'social scientist',n,1,0).
@@ -1382,6 +2238,7 @@ s(110628644,2,'crowned head',n,1,0).
 s(110628644,3,'monarch',n,1,2).
 s(110632576,1,'specialist',n,2,1).
 s(110632576,2,'medical specialist',n,1,0).
+s(110635788,1,'sphinx',n,1,0).
 s(110636746,1,'spitfire',n,1,0).
 s(110640620,1,'spouse',n,1,3).
 s(110640620,2,'partner',n,1,8).
@@ -1392,6 +2249,7 @@ s(110650162,1,'statesman',n,1,4).
 s(110650162,2,'solon',n,1,0).
 s(110650162,3,'national leader',n,1,1).
 s(110666464,1,'study',n,9,0).
+s(110668666,1,'subject',n,6,2).
 s(110705448,1,'theatrical producer',n,1,0).
 s(110705615,1,'theologian',n,1,9).
 s(110705615,2,'theologist',n,1,0).
@@ -1400,6 +2258,8 @@ s(110705615,4,'theologiser',n,1,0).
 s(110737964,1,'unicorn',n,1,0).
 s(110739636,1,'unpleasant woman',n,1,0).
 s(110739636,2,'disagreeable woman',n,1,0).
+s(110745332,1,'valet',n,1,2).
+s(110748620,1,'very important person',n,1,0).
 s(110752093,1,'victim',n,1,8).
 s(110752480,1,'victim',n,2,4).
 s(110752480,2,'dupe',n,1,0).
@@ -1418,6 +2278,7 @@ s(110791221,3,'working man',n,1,0).
 s(110791221,4,'working person',n,1,0).
 s(110794014,1,'writer',n,1,36).
 s(110794014,2,'author',n,1,38).
+s(110801291,1,'writer',n,2,5).
 s(110804406,1,'young person',n,1,0).
 s(110804406,2,'youth',n,1,323).
 s(110804406,3,'younker',n,1,0).
@@ -1455,6 +2316,7 @@ s(111083064,3,'St. Jerome',n,1,0).
 s(111083064,4,'Hieronymus',n,1,0).
 s(111083064,5,'Eusebius Hieronymus',n,1,0).
 s(111083064,6,'Eusebius Sophronius Hieronymus',n,1,0).
+s(111113489,1,'Kyd',n,1,0).
 s(111115029,1,'Lamb',n,2,0).
 s(111115029,2,'Charles Lamb',n,1,0).
 s(111115029,3,'Elia',n,1,0).
@@ -1483,34 +2345,82 @@ s(111404140,2,'Whitney Young',n,1,0).
 s(111404140,3,'Whitney Moore Young Jr.',n,1,0).
 s(111404280,1,'Young',n,2,0).
 s(111404280,2,'Loretta Young',n,1,0).
+s(111408559,1,'natural phenomenon',n,1,1).
+s(111409059,1,'chemical phenomenon',n,1,0).
+s(111410625,1,'consequence',n,1,18).
+s(111414608,1,'influence',n,4,3).
+s(111415492,1,'wind',n,2,1).
+s(111419404,1,'physical phenomenon',n,1,2).
+s(111425580,1,'atmospheric phenomenon',n,1,0).
+s(111433546,1,'capacitance',n,1,1).
+s(111449002,1,'electrical phenomenon',n,1,0).
+s(111461825,1,'gale',n,1,0).
+s(111524662,1,'weather',n,1,20).
+s(111525955,1,'wind',n,1,28).
+s(112392070,1,'nettle',n,1,0).
 s(112425281,1,'liliaceous plant',n,1,0).
 s(112431434,1,'alliaceous plant',n,1,0).
 s(112434775,1,'garlic',n,1,0).
 s(112434775,2,'Allium sativum',n,1,0).
 s(113083586,1,'vascular plant',n,1,0).
 s(113083586,2,'tracheophyte',n,1,0).
+s(113085113,1,'weed',n,1,3).
+s(113086908,1,'plant part',n,1,0).
 s(113103136,1,'woody plant',n,1,0).
 s(113103136,2,'ligneous plant',n,1,0).
 s(113104059,1,'tree',n,1,107).
 s(113134302,1,'bulbous plant',n,1,0).
+s(113137010,1,'kernel',n,1,0).
+s(113244109,1,'property',n,1,30).
+s(113245626,1,'personal property',n,1,2).
+s(113246475,1,'real property',n,1,2).
+s(113246662,1,'estate',n,2,2).
+s(113248393,1,'lease',n,1,1).
+s(113251154,1,'stuff',n,3,1).
+s(113252168,1,'manor',n,2,0).
+s(113252973,1,'transferred property',n,1,0).
+s(113253255,1,'acquisition',n,2,0).
+s(113253612,1,'purchase',n,2,3).
+s(113253751,1,'bargain',n,2,0).
 s(113256691,1,'gross',n,2,0).
 s(113256691,2,'revenue',n,1,5).
 s(113256691,3,'receipts',n,1,2).
 s(113258269,1,'gate',n,3,0).
+s(113285176,1,'share',n,1,29).
+s(113286524,1,'slice',n,1,3).
+s(113308864,1,'levy',n,1,0).
+s(113308999,1,'tax',n,1,44).
+s(113313899,1,'indirect tax',n,1,0).
+s(113315999,1,'duty',n,3,2).
+s(113317269,1,'tonnage',n,1,0).
 s(113329641,1,'assets',n,1,0).
 s(113331198,1,'sum',n,1,12).
 s(113331198,2,'sum of money',n,1,1).
 s(113331198,3,'amount',n,1,40).
 s(113331198,4,'amount of money',n,1,1).
+s(113342135,1,'share',n,2,12).
+s(113353607,1,'capital',n,2,3).
+s(113353858,1,'means',n,3,0).
 s(113372961,1,'medium of exchange',n,1,0).
 s(113372961,2,'monetary system',n,1,0).
+s(113373214,1,'standard',n,4,0).
+s(113384877,1,'money',n,3,0).
 s(113385913,1,'currency',n,1,1).
+s(113386614,1,'cash',n,1,9).
+s(113387479,1,'change',n,9,0).
+s(113387689,1,'change',n,5,2).
 s(113387877,1,'coinage',n,1,0).
 s(113387877,2,'mintage',n,1,0).
 s(113387877,3,'specie',n,1,0).
 s(113387877,4,'metal money',n,1,0).
+s(113388111,1,'change',n,8,0).
 s(113388245,1,'coin',n,1,7).
+s(113390139,1,'nickel',n,2,1).
+s(113390244,1,'quarter',n,10,0).
+s(113390626,1,'penny',n,2,1).
 s(113392472,1,'eagle',n,3,0).
+s(113396054,1,'liabilities',n,1,0).
+s(113400798,1,'charge',n,8,0).
 s(113403331,1,'document',n,3,0).
 s(113403643,1,'record',n,7,1).
 s(113404248,1,'ledger',n,1,5).
@@ -1518,15 +2428,30 @@ s(113404248,2,'leger',n,1,0).
 s(113404248,3,'account book',n,1,0).
 s(113404248,4,'book of account',n,1,0).
 s(113404248,5,'book',n,5,0).
+s(113405296,1,'entry',n,3,2).
+s(113405962,1,'accounting',n,4,0).
+s(113412321,1,'register',n,3,0).
+s(113416345,1,'security',n,4,0).
+s(113417071,1,'stock certificate',n,1,0).
 s(113440063,1,'bodily process',n,1,0).
 s(113440063,2,'body process',n,1,0).
 s(113440063,3,'bodily function',n,1,1).
 s(113440063,4,'activity',n,3,13).
+s(113446390,1,'chemical process',n,1,0).
+s(113455487,1,'data processing',n,1,1).
+s(113491060,1,'hardening',n,2,0).
+s(113512506,1,'mechanism',n,1,8).
+s(113518963,1,'natural process',n,1,0).
+s(113523661,1,'nutrition',n,1,0).
+s(113524925,1,'operation',n,4,4).
+s(113525549,1,'operation',n,8,0).
 s(113526110,1,'organic process',n,1,0).
 s(113526110,2,'biological process',n,1,0).
+s(113541167,1,'processing',n,1,2).
 s(113575869,1,'fundamental quantity',n,1,0).
 s(113575869,2,'fundamental measure',n,1,0).
 s(113576101,1,'definite quantity',n,1,0).
+s(113576355,1,'indefinite quantity',n,1,0).
 s(113577171,1,'system of measurement',n,1,0).
 s(113577171,2,'metric',n,3,0).
 s(113582013,1,'number',n,2,63).
@@ -1536,35 +2461,93 @@ s(113594585,1,'score',n,3,4).
 s(113595968,1,'eagle',n,2,0).
 s(113600404,1,'area unit',n,1,0).
 s(113600404,2,'square measure',n,1,0).
+s(113600822,1,'volume unit',n,1,0).
 s(113603305,1,'linear unit',n,1,0).
 s(113603305,2,'linear measure',n,1,0).
+s(113604275,1,'metric unit',n,1,0).
+s(113617952,1,'standard',n,3,0).
 s(113650045,1,'foot',n,2,81).
 s(113650045,2,'ft',n,1,0).
 s(113712689,1,'em',n,1,0).
 s(113712689,2,'em quad',n,1,0).
 s(113712689,3,'mutton quad',n,1,0).
+s(113755053,1,'capacity',n,6,0).
+s(113759146,1,'region',n,4,0).
+s(113760316,1,'small indefinite quantity',n,1,0).
+s(113762717,1,'little',n,1,12).
+s(113779032,1,'volume',n,1,25).
+s(113779244,1,'volume',n,5,2).
+s(113779374,1,'capacity',n,3,6).
+s(113780449,1,'relations',n,1,14).
+s(113780719,1,'relationship',n,1,25).
+s(113783581,1,'mathematical relation',n,1,0).
+s(113783816,1,'function',n,1,43).
+s(113784906,1,'metric function',n,1,0).
+s(113791389,1,'connection',n,1,14).
+s(113792579,1,'linkage',n,1,0).
+s(113794417,1,'relevance',n,1,7).
+s(113796779,1,'grammatical relation',n,1,0).
+s(113797142,1,'linguistic relation',n,1,0).
+s(113797313,1,'agreement',n,5,0).
 s(113809207,1,'part',n,1,113).
 s(113809207,2,'portion',n,1,31).
 s(113809207,3,'component part',n,1,0).
 s(113809207,4,'component',n,2,10).
 s(113809207,5,'constituent',n,3,0).
+s(113809920,1,'detail',n,2,9).
+s(113810323,1,'unit',n,2,13).
+s(113812607,1,'kinship',n,2,1).
+s(113815152,1,'magnitude relation',n,1,0).
+s(113819207,1,'ratio',n,1,21).
+s(113840958,1,'chemistry',n,3,0).
+s(113844212,1,'interrelation',n,1,5).
+s(113854649,1,'opposition',n,2,4).
+s(113856574,1,'polarity',n,2,1).
+s(113860793,1,'solid',n,3,0).
 s(113862780,1,'figure',n,6,8).
 s(113863186,1,'plane figure',n,1,0).
 s(113863186,2,'two-dimensional figure',n,1,0).
+s(113863473,1,'solid figure',n,1,0).
+s(113863771,1,'line',n,4,13).
+s(113864965,1,'concave shape',n,1,0).
+s(113866144,1,'polygon',n,1,0).
+s(113869991,1,'straight line',n,1,7).
+s(113872421,1,'recess',n,2,0).
+s(113877408,1,'element',n,7,0).
+s(113879320,1,'triangle',n,1,2).
+s(113897996,1,'balance',n,4,0).
+s(113898315,1,'symmetry',n,2,1).
 s(113912260,1,'tree',n,2,0).
 s(113912260,2,'tree diagram',n,1,0).
+s(113919547,1,'wedge',n,1,1).
 s(113920835,1,'condition',n,1,72).
 s(113920835,2,'status',n,2,1).
+s(113925752,1,'situation',n,2,18).
+s(113926786,1,'place',n,6,7).
 s(113927383,1,'situation',n,1,66).
 s(113927383,2,'state of affairs',n,1,1).
+s(113928388,1,'relationship',n,2,9).
 s(113928668,1,'relationship',n,3,8).
+s(113930245,1,'acquaintance',n,2,1).
+s(113932421,1,'acceptance',n,3,1).
+s(113934465,1,'element',n,6,0).
 s(113934596,1,'environment',n,1,21).
+s(113939892,1,'degree',n,2,17).
+s(113941125,1,'extent',n,1,23).
+s(113943968,1,'thing',n,1,72).
+s(113945919,1,'status',n,1,20).
+s(113947867,1,'place',n,13,1).
+s(113948136,1,'standing',n,1,3).
+s(113950812,1,'Holy Order',n,1,0).
+s(113954253,1,'being',n,1,12).
 s(113962498,1,'death',n,3,24).
 s(113962765,1,'rest',n,5,1).
 s(113962765,2,'eternal rest',n,1,0).
 s(113962765,3,'sleep',n,4,0).
 s(113962765,4,'eternal sleep',n,1,0).
 s(113962765,5,'quietus',n,1,0).
+s(113968547,1,'order',n,3,7).
+s(113969243,1,'harmony',n,3,1).
 s(113991823,1,'freedom',n,1,26).
 s(113993842,1,'free rein',n,1,1).
 s(113993842,2,'play',n,10,0).
@@ -1578,6 +2561,8 @@ s(113999663,4,'custody',n,1,1).
 s(114006945,1,'action',n,2,18).
 s(114006945,2,'activity',n,2,36).
 s(114006945,3,'activeness',n,1,0).
+s(114007546,1,'agency',n,3,1).
+s(114008806,1,'operation',n,1,12).
 s(114009763,1,'play',n,5,2).
 s(114024882,1,'sleep',n,1,23).
 s(114024882,2,'slumber',n,1,1).
@@ -1586,10 +2571,40 @@ s(114025993,2,'sopor',n,1,0).
 s(114034177,1,'physical condition',n,1,0).
 s(114034177,2,'physiological state',n,1,0).
 s(114034177,3,'physiological condition',n,1,0).
+s(114051917,1,'pathological state',n,1,0).
+s(114052046,1,'ill health',n,1,1).
+s(114061805,1,'illness',n,1,6).
+s(114070360,1,'disease',n,1,26).
+s(114122053,1,'communicable disease',n,1,0).
+s(114127211,1,'infectious disease',n,1,3).
+s(114143415,1,'tuberculosis',n,1,4).
+s(114144064,1,'pulmonary tuberculosis',n,1,0).
+s(114301785,1,'sign',n,6,1).
+s(114373582,1,'psychological state',n,1,0).
+s(114379130,1,'mental health',n,1,1).
+s(114379501,1,'sanity',n,1,1).
+s(114379703,1,'lucidity',n,2,0).
+s(114379829,1,'rationality',n,1,0).
 s(114408086,1,'difficulty',n,3,11).
+s(114408646,1,'predicament',n,1,1).
+s(114408951,1,'corner',n,8,1).
+s(114411884,1,'vogue',n,2,0).
 s(114424780,1,'maturity',n,2,11).
 s(114424780,2,'matureness',n,1,0).
 s(114425853,1,'youth',n,4,2).
+s(114436875,1,'honor',n,2,3).
+s(114437552,1,'esteem',n,1,2).
+s(114444326,1,'monopoly',n,1,5).
+s(114445072,1,'corner',n,7,1).
+s(114460565,1,'integrity',n,1,3).
+s(114460974,1,'completeness',n,1,2).
+s(114461231,1,'entirety',n,1,2).
+s(114479615,1,'state of matter',n,1,1).
+s(114480772,1,'solid',n,2,1).
+s(114481929,1,'possibility',n,2,18).
+s(114483917,1,'opportunity',n,1,67).
+s(114485436,1,'room',n,3,3).
+s(114513694,1,'home',n,7,0).
 s(114514039,1,'sphere',n,1,5).
 s(114514039,2,'domain',n,1,4).
 s(114514039,3,'area',n,4,9).
@@ -1608,31 +2623,50 @@ s(114526182,5,'flavor',n,1,3).
 s(114526182,6,'flavour',n,1,0).
 s(114526182,7,'look',n,4,0).
 s(114526182,8,'smell',n,3,1).
+s(114530061,1,'susceptibility',n,1,2).
+s(114530836,1,'capability',n,2,0).
 s(114564779,1,'wall',n,4,0).
 s(114580897,1,'material',n,1,73).
 s(114580897,2,'stuff',n,1,5).
+s(114586258,1,'mixture',n,1,11).
+s(114586769,1,'alloy',n,1,0).
+s(114622893,1,'chemical element',n,1,0).
+s(114716997,1,'brass',n,1,11).
+s(114755804,1,'animal material',n,1,0).
+s(114758027,1,'horn',n,7,0).
 s(114778436,1,'agent',n,3,5).
 s(114806838,1,'chemical',n,1,6).
 s(114806838,2,'chemical substance',n,1,0).
 s(114818238,1,'compound',n,2,1).
 s(114818238,2,'chemical compound',n,1,0).
+s(114822563,1,'copper-base alloy',n,1,0).
+s(114840755,1,'element',n,5,0).
 s(114853392,1,'low explosive',n,1,0).
 s(114939900,1,'fluid',n,1,25).
 s(114940386,1,'liquid',n,1,6).
 s(114943814,1,'lye',n,1,0).
 s(115014529,1,'caustic',n,1,0).
 s(115046900,1,'solid',n,1,14).
+s(115110096,1,'essence',n,2,0).
 s(115113229,1,'time period',n,1,4).
 s(115113229,2,'period of time',n,1,7).
 s(115113229,3,'period',n,1,94).
 s(115118100,1,'hours',n,1,9).
 s(115118228,1,'work time',n,1,0).
+s(115122231,1,'time',n,3,114).
+s(115129927,1,'clock time',n,1,0).
 s(115144371,1,'time of life',n,1,2).
 s(115147713,1,'youth',n,3,5).
 s(115180528,1,'point',n,6,9).
 s(115180528,2,'point in time',n,1,0).
+s(115224486,1,'term',n,2,8).
+s(115224692,1,'prison term',n,1,0).
+s(115225076,1,'life sentence',n,1,0).
 s(115226451,1,'term',n,6,0).
 s(115226451,2,'full term',n,1,0).
+s(115228378,1,'hour',n,2,22).
+s(115228787,1,'none',n,1,0).
+s(115246353,1,'while',n,1,23).
 s(115256417,1,'set',n,8,0).
 s(115256567,1,'game',n,5,0).
 s(115256915,1,'playing period',n,1,0).

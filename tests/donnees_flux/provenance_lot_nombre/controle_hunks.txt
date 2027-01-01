@@ -1,0 +1,12 @@
+# Quinzième étape (R-P § 7.5) : contrôle hunk par hunk, lot reçu (git diff 20be345f ad9ff0a1) contre lot résolu
+== oedipamaas/socle/designation_relationnelle.pl : précédent +2 -7 ; reçu +2 -7 ; écarts 0
+== oedipamaas/socle/interpretation.pl : précédent +90 -6 ; reçu +90 -6 ; écarts 0
+== oedipamaas/socle/noms_joints.pl : précédent +48 -10 ; reçu +48 -10 ; écarts 0
+== oedipamaas/socle/noms_relationnels.pl : précédent +8 -0 ; reçu +8 -0 ; écarts 0
+== oedipamaas/socle/oedipamaas.pl : précédent +8 -4 ; reçu +8 -4 ; écarts 0
+== oedipamaas/socle/ressources_designation.pl : précédent +7 -1 ; reçu +7 -1 ; écarts 0
+== outils/noms_joints/construire_noms_joints.pl : précédent +15 -2 ; reçu +15 -2 ; écarts 0
+
+Conflit résolu (outils/noms_joints/construire_noms_joints.pl, imports) : des lignes « lot » du conflit, seules library(pairs) et
+library(aggregate), ajoutées par le point, sont reprises ; library(lists), library(filesex) et library(main) sont des lignes de main,
+absentes de l'arbre de référence (autochargées à la construction).

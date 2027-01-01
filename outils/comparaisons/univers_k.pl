@@ -87,7 +87,7 @@ sans_requete_dans_les_deux_langues(Tous, En, Fr, _{en: NSE, fr: NSF}) :-
 hors_univers_tout(F, Tous, N) :-
     read_file_to_string(F, Str, [encoding(utf8)]), split_string(Str, "\n", "", Ls0), exclude(==(""), Ls0, Ls),
     findall(A, ( member(L, Ls), atom_string(A, L) ), Ats), sort(Ats, Set),
-    exclude([X]>>ord_memberchk(X, Set), Tous, Hors), length(Hors, N).
+    exclude({Set}/[X]>>ord_memberchk(X, Set), Tous, Hors), length(Hors, N).
 
 ecrire_liste(Dir, Nom, Notations) :-
     atomic_list_concat([Dir, '/', Nom], F),

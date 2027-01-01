@@ -69,6 +69,7 @@
 :- use_module(library(ordsets)).
 :- use_module(library(pairs)).
 :- use_module(library(yall)).
+:- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle/json_fixe', P), use_module(P, [json_fixe_ecrire/3]).
 :- use_module(library(readutil)).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/socle/protocole', P), use_module(P, [valider_sortie/2]).
 :- prolog_load_context(directory, D), atom_concat(D, '/../../oedipamaas/k/lire_k', P), use_module(P, [lire_fichier_k/3]).
@@ -137,7 +138,7 @@ fusionner(F1, D1, F2, D2, Sortie, Rapport) :-
     R = _{passe_1: P1, passe_2: P2, sortie: SortieS, versions_rangs: Rangs, documents: N, codes_rang_1: N1, codes_rang_2: N2,
           codes_rang_2_sans_preuve_acceptee: NS, documents_sans_rang_2: Ecartes, manifestes: _{passe_1: C1, passe_2: C2}},
     cite(M1, C1), cite(M2, C2),
-    setup_call_cleanup(open(Rapport, write, O, [encoding(utf8)]), ( json_write_dict(O, R, [width(80)]), nl(O) ), close(O)).
+    setup_call_cleanup(open(Rapport, write, O, [encoding(utf8)]), ( json_fixe_ecrire(O, R, [width(80)]), nl(O) ), close(O)).
 
 % --- Les manifestes de K ---------------------------------------------------------------------------------------------
 
@@ -450,7 +451,7 @@ fusion_d_un_document(I1, I2, O, Rangs, L2s, R1, b(N1, N2, NS, Sans)) :-
     aggregate_all(count, ( member(C, Cs), rang(C, 1) ), N1),
     aggregate_all(count, ( member(C, Cs), rang(C, 2) ), N2),
     aggregate_all(count, ( member(C, Cs), rang(C, 2), \+ preuve_acceptee(C) ), NS),
-    json_write_dict(O, L, [width(0)]), nl(O).
+    json_fixe_ecrire(O, L, [width(0)]), nl(O).
 
 % la ligne déjà contrôlée, relue à sa position
 relire(I, R, L) :-

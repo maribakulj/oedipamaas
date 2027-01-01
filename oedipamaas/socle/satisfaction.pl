@@ -78,6 +78,15 @@
 
     Le graphe est chargé dans un module temporaire, propre à l'appel : deux documents ne se mêlent jamais.
 
+    LA DÉSIGNATION RELATIONNELLE (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 6 et 7). La requête peut porter
+    relationnelle(P, R, X, Atomes) (requetes.pl). Elle est évaluée comme la conjonction et(Atomes), chaque atome sous la forme
+    interne dr(R, Atome) (interne/2), qui ne sort jamais du module : preuves, partiel, contradictions et vues rendent l'atome
+    de la requête. Sous dr(R, _), l'appui POSITIF est restreint (« La désignation relationnelle : les appuis ») ; l'appui
+    négatif est celui de l'atome, par les règles existantes (les restrictions ne nient ni ne réfutent jamais, N1). Toute
+    preuve qui passe par la branche porte hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)) : elle
+    n'est jamais certifiée (D-R2). Le nom de la notation nié sur la tête suit les règles d'un nom nié (§ 14, D-1) : certain,
+    la branche est exclue ; possible, la preuve porte en plus negation_autre_designation (premisse_relationnelle/6).
+
     LES MUTUALISATIONS (rapport de performance, §§ 6, 8, 9 : calculs identiques partagés, JAMAIS d'élagage) :
       - un mémo des appuis par document (appui_/7 : mêmes solutions, même ordre ; le budget compte chaque solution rendue
         comme sans mémo, donc ses dates d'épuisement ne changent pas) : dans le module du document, détruit avec lui ;
@@ -107,6 +116,9 @@
 :- use_module(requetes).
 :- use_module(assertions, [valider/2]).
 :- use_module(preference, [politique/3]).
+:- use_module(ressources_designation, []).
+:- use_module(library(aggregate)).
+:- use_module(library(modules)).
 
 version_noyau('noyau 0.4').
 budget(300000).                  % appuis examinés par requête
@@ -177,7 +189,9 @@ solutions_classees(K, G, requete(Id, F), Opts, Vue) :-
     avec_session(K, Opts, solutions_classees_(K, G, Id, F, Opts, Vue)).
 solutions_classees_(K, G, Id, F, Opts, Vue) :-
     controler(G, requete(Id, F)),
-    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), poser_preference(M, Opts), vue(K, M, F, [budget(inf)], Vue) )).
+    interne(F, Fi),
+    in_temporary_module(M, charger(M, G), ( poser_langues(M, Opts), poser_preference(M, Opts), vue(K, M, Fi, [budget(inf)], Vue0) )),
+    vue_externe(Vue0, Vue).
 
 controler(G, requete(Id, F)) :-
     requetes:bien_formee(requete(Id, F), Es),
@@ -192,7 +206,10 @@ empreinte(G, H) :- msort(G, Gs), variant_sha1(Gs, H).
 
 predicats([entite/3, nom/4, propriete/4, evenement/3, role/3, relation/5, coref/2, distinct/2, nombre/2, polarite/2,
            modalite/2, portee/2, enonciateur/2, alternative/2, passage/3, doc/2, classe/2, empreinte/1, cert/1, compteur/1,
-           limite/1, echeance/1, langues/2, memo_trie/1, preference/1]).
+           limite/1, echeance/1, langues/2, memo_trie/1, preference/1,
+           % la désignation relationnelle : les traits de la tête et du relatum (interpretation.pl)
+           nombre_grammatical/2, determination/2, quantification/2, modifieur_non_subsectif/1, coordonne/1, nom_sans_titre/2,
+           nom_incomplet/1, tete_personne/1]).
 
 charger(M, G) :-
     predicats(Ps), forall(member(P, Ps), dynamic(M:P)),
@@ -809,6 +826,36 @@ lien_neg(K, M, P, L, Cat, T, W, negation(Cl, Faits, Cat, T, W, L)) :-
     ;   Classe = connaissance(Faits) -> Cl = negc
     ).
 
+% La désignation relationnelle : les appuis (§§ 6 et 7). L'atome dr(R, A) est un atome A d'une branche relationnelle ; R =
+% r(Nombre, Tete, Tetes, Ks). L'appui positif :
+%   type    une tête admise (tete_admise/6), son mot lu dans un sens qui est un nœud de Tete ET d'une tête anglaise de Tetes
+%           (le même synset, D-R6), sans aucun pas ;
+%   relation  le mot de l'assertion est la marque de l'atome (P-2 : la branche est inerte si la langue du texte n'est pas
+%           celle de la requête), lue par les règles ordinaires des sens (§ 9, A : un sens de la marque que K inventorie sans
+%           exhaustivité demande sens_inventorie) ; la tête E1 admise, de ce synset et présente ; le relatum E2 non coordonné
+%           (P-7), qui peut n'être que mentionné : sa présence n'est pas demandée (P-6 amendé, § 8, Q-2) ;
+%   nom     du possesseur : x doit être nommé, sa portée est quelconque (§ 9, H ; D-R8), celle de l'assertion de nom comme
+%           celle du porteur, toutes deux positives, affirmées, hors alternative ; l'énonciateur suit la règle ordinaire (D) ;
+%           le nom sans son titre (D-R7), et seulement s'il est lu en entier (nom_incomplet/1 : il ne continue ni avant ni
+%           après ; §§ 7.2 à 7.4 de R-P).
+% L'appui négatif est celui de A.
+appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), type(R, Tete)), pos, Q, appui(E, E, P, Lien)) :-
+    M:entite(E, W, P), W \== nom_propre, M:classe(E, R), qualifie(M, E, pos, represente, Q),
+    tete_admise(K, M, E, R, Nb, Ks),
+    lien_meme_synset(K, M, L, W, Tete, Tetes, Lien).
+appui_core(K, M, _, L, dr(r(Nb, Tete, Tetes, Ks), relation(R1, Mq, R2)), pos, Q, appui(A, E1, P, Lien)) :-
+    M:langues(LT, LQ), LT == LQ, L == LT,
+    M:relation(A, E1, Mq, E2, P), M:classe(E1, R1), M:classe(E2, R2), \+ M:coordonne(E2),
+    qualifie(M, A, pos, represente, Q0), present(M, E1),
+    tete_admise(K, M, E1, R1, Nb, Ks),
+    M:entite(E1, W1, _), W1 \== nom_propre, once(lien_meme_synset(K, M, L, W1, Tete, Tetes, _)),
+    lien_pos(K, M, L, r, Mq, Mq, Lien),
+    effectif(M, Q0, [E1], Q1), Q = Q1.
+appui_core(K, M, _, _, dr(_, nom(R, Ks)), pos, Q, appui(A, E, P, Lien)) :-
+    nom_de_relatum(M, A, E, Nom, P), \+ M:nom_incomplet(A), M:classe(E, R),
+    qualifie(M, A, pos, _, Q0), once(qualifie(M, E, pos, _, _)), effectif_du_porteur(M, Q0, E, Q),
+    member(Kq, Ks), lien_de_nom(K, M, Nom, [Kq], Lien).
+appui_core(K, M, P0, L, dr(_, A), neg, Q, Ap) :- appui_core(K, M, P0, L, A, neg, Q, Ap).
 appui_core(K, M, _, L, type(R, T), pos, Q, appui(E, E, P, Lien)) :-
     M:entite(E, W, P), W \== nom_propre, M:classe(E, R), qualifie(M, E, pos, represente, Q), lien_pos(K, M, L, n, W, T, Lien).
 % une entité niée nue : prédicative (sa classe a un membre présent), elle nie le type de sa classe ; seule dans sa
@@ -837,9 +884,14 @@ appui_core(K, M, P0, _, nom(R, Ks), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
 % la prémisse d'un appui de nom (l'assertion avec son propre nom) est l'atome nom(R, [C]) lu dans LT (§ 6, arbitrage B) : niée de façon certaine par un nom nié de la
 % classe de MÊME FORME d'origine (le même Nom) ou dont la clé touche certainement C (la règle de la négation d'un nom, L = LT) ; possiblement (negl) par un nom nié dont la
 % clé touche possiblement C (la même clé sous une autre forme, ou un couple relié)
-appui_core(K, M, P0, _, nom_prem(R, Nom, C), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
+% La forme d'origine d'un nom écrit avec un titre et lu sans lui par le lien (désignation relationnelle ; la prémisse est
+% alors titre(Nom, SansTitre) et la clé C n'est pas celle de Nom) est la forme sans titre, des deux côtés (§ 9, F).
+appui_core(K, M, P0, _, nom_prem(R, Forme, C), neg, Q, appui(A, E, P, negation_nom(Sg))) :-
     M:langues(LT, _),
-    M:nom(A, E, Nom2, P), M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
+    (   Forme = titre(Nom0, Court), \+ K:cle_de_nom(Nom0, C) -> Nom = Court, nom_de_relatum(M, A, E, Nom2, P)
+    ;   ( Forme = titre(Nom, _) -> true ; Nom = Forme ), M:nom(A, E, Nom2, P)
+    ),
+    M:classe(E, R), qualifie(M, A, neg, represente, Q), present(M, E),
     (   Nom2 == Nom -> Sg = neg
     ;   K:cle_de_nom(Nom2, C2), nom_classe(K, P0, LT, LT, C2, C, Cl), ( Cl == certain -> Sg = neg ; Sg = negl )
     ).
@@ -870,6 +922,128 @@ appui_core(K, M, _, L, genre(T), pos, Q, appui(E, E, P, Lien)) :-
     M:entite(E, W, P), W \== nom_propre, qualifie(M, E, pos, oeuvre, Q), lien_pos(K, M, L, n, W, T, Lien).
 appui_core(K, M, P0, L, genre(T), neg, Q, appui(E, E, P, Lien)) :-                 % niée : nue seulement (§ 1.1)
     M:entite(E, W, P), W \== nom_propre, qualifie(M, E, neg, oeuvre, Q), nue(M, E), lien_neg(K, M, P0, L, n, T, W, Lien).
+
+% la forme interne d'une requête (en-tête) : la branche relationnelle devient la conjonction de ses atomes marqués ; les
+% chemins sont inchangés (relationnelle(…, Atomes) et et(Atomes) ont les mêmes indices)
+interne(et(Fs), et(Is)) :- !, maplist(interne, Fs, Is).
+interne(ou(Fs), ou(Is)) :- !, maplist(interne, Fs, Is).
+interne(relationnelle(_, R, _, Fs), et(Is)) :- !, maplist(marquer_atome(R), Fs, Is).
+interne(F, F).
+marquer_atome(R, ou(Fs), ou(Is)) :- !, maplist(marquer_atome(R), Fs, Is).
+marquer_atome(R, A, dr(R, A)).
+externe(dr(_, A), A) :- !.
+externe(A, A).
+% un atome : un atome de requête, ou un atome marqué de la forme interne
+atome_i(A) :- requetes:atome(A).
+atome_i(dr(_, _)).
+
+% l'énonciateur d'un appui de nom du possesseur (§ 9, D) : la règle ordinaire (effectif/4), le porteur pouvant n'avoir
+% qu'une portée qui n'est pas l'image (§ 9, H)
+effectif_du_porteur(M, Q0, E, Q) :-
+    (   Q0 == auteur, \+ qualifie(M, E, pos, _, auteur) -> once(qualifie(M, E, pos, _, Q1)), Q = Q1
+    ;   Q = Q0
+    ).
+% le nom du possesseur : sans son titre de personne quand le lecteur l'a lu (D-R7)
+nom_de_relatum(M, A, E, Nom, P) :- M:nom(A, E, N0, P), ( M:nom_sans_titre(A, N1) -> Nom = N1 ; Nom = N0 ).
+% le nom d'un appui de nom : celui de l'assertion, ou son nom sans titre quand la clé du lien est celle de ce dernier
+nom_de_l_appui(K, M, O, Lien, Nom) :-
+    M:nom(O, _, N0, _),
+    (   M:nom_sans_titre(O, N1), lien_nom_cle(Lien, C), \+ K:cle_de_nom(N0, C), K:cle_de_nom(N1, C) -> Nom = N1 ; Nom = N0 ).
+
+% tete_admise(+K, +M, +E, +Classe, +Nombre, +Ks) : la mention E peut être la tête d'une désignation relationnelle
+%   - le nombre de la notation (P-5 amendé, § 8, Q-1) : le Number de la tête est celui de la notation, avec un déterminant
+%     défini ou un génitif, sans partitif (la définitude décide : un numéral donne le cardinal de la somme) ; un trait absent
+%     laisse le nombre inconnu : pas admise ;
+%   - sans modifieur non subsectif (D-R6) : ni trait, ni propriété, ni nom préfixé « ex- », sur toute la classe ;
+%   - sa classe n'est pas le complément, par une marque de P-2, d'une autre classe dont une mention, coréférentes
+%     comprises, est un nom de personne (P-6 amendé, §§ 9 et 10), quelles que soient la polarité de la relation et la
+%     présence de cette classe ;
+%   - sa classe n'a pas, par une marque de P-2, deux compléments de classes différentes : c'est une coordination (§ 9, G) ;
+%   - sa classe ne porte aucun nom dont les candidats sont certainement distincts de ceux des clés de la notation (D-R2),
+%     le nom lu sans son titre (§ 9, C) ;
+%   - le nom de la notation n'est pas nié de façon certaine sur sa classe (§ 14, D-1 (a) : premisse_relationnelle/6).
+tete_admise(K, M, E, R, Nb, Ks) :-
+    M:langues(LT, LQ),
+    nombre_admis(M, E, Nb),
+    \+ modifiee_non_subsectivement(M, LT, R),
+    \+ complement_d_une_personne(M, LT, R),
+    \+ deux_relata(M, LT, R),
+    \+ nom_distinct_porte(K, M, LT, LQ, R, Ks),
+    premisse_relationnelle(K, M, [], R, Ks, _).
+nombre_admis(M, E, Nb) :-
+    once(M:nombre_grammatical(E, Nb)), \+ ( M:nombre_grammatical(E, N2), N2 \== Nb ),
+    once(M:determination(E, _)),
+    \+ M:quantification(E, partitif).
+% la classe fermée se lit sur la tête et ses coréférents (§ 9, E)
+modifiee_non_subsectivement(M, LT, R) :-
+    M:classe(E, R),
+    (   M:modifieur_non_subsectif(E) -> true
+    ;   M:entite(E, N, _), ressources_designation:mot_non_subsectif(nom, LT, N) -> true
+    ;   M:propriete(_, E, W, _), ressources_designation:mot_non_subsectif(propriete, LT, W)
+    ),
+    !.
+complement_d_une_personne(M, LT, R) :-
+    M:classe(E2, R), M:relation(_, E1, Mq, E2, _), ressources_designation:marque_relation(LT, Mq),
+    M:classe(E1, R1), R1 \== R, M:tete_personne(E3), M:classe(E3, R1), !.
+deux_relata(M, LT, R) :-
+    findall(R2,
+            ( M:classe(E, R), M:relation(_, E, Mq, E2, _), ressources_designation:marque_relation(LT, Mq), M:classe(E2, R2) ),
+            Rs0),
+    sort(Rs0, [_, _|_]).
+nom_distinct_porte(K, M, LT, LQ, R, Ks) :-
+    cibles_designe(K, LQ, Ks, Cibles), Cibles \== [],
+    M:classe(E, R), nom_de_relatum(M, A, E, Nom, _), M:polarite(A, pos), K:cle_de_nom(Nom, C),
+    dom_designe(K, LT, C, Dom), Dom \== [],
+    forall(( member(I, Dom), member(J, Cibles) ), certainement_distincts(K, I, J, _)), !.
+
+% le même synset (D-R6) : un lien positif dont le sens témoin S0 est un nœud de la tête Tete (langue de la requête) et d'une
+% tête anglaise de la notation, sans aucun pas
+lien_meme_synset(K, M, L, W, Tete, Tetes, Lien) :-
+    M:langues(LT, _), liens_pos(K, LT, L, n, W, Tete, Liens), member(l(S0, Lien, _, _), Liens),
+    chemin_nul(Lien, S0), noeuds_type(K, L, n, Tete, Ns, _), memberchk(S0, Ns),
+    once(( member(T, Tetes), noeuds_type(K, en, n, T, Es, _), memberchk(S0, Es) )).
+chemin_nul(couverture(_, S0, Chs), S0) :- memberchk([S0], Chs).
+chemin_nul(chemin(_, [S0]), S0).
+
+% la désignation relationnelle : l'hypothèse obligatoire de chaque branche de la sélection (D-R1) : Oe la mention de la tête
+% (celle qui porte le complément), Ox l'assertion de nom du possesseur, Ks les clés de la notation ; et, quand le nom de la
+% notation est nié de façon seulement possible sur p, negation_autre_designation (§ 14, D-1 (a)). P : les faits tenus pour
+% certains par les hypothèses de connaissance de la preuve
+hypotheses_relationnelles(K, M, Hp, As, Choix, Hs) :-
+    pairs_keys_values(Paires, As, Choix),
+    findall(hyp(designation, designation_relationnelle_supposee(Oe, Tete, Ox, Ks)),
+            ( member(dr(r(_, Tete, _, Ks), relation(_, _, X))-r(_, appui(_, Oe, _, _), _), Paires),
+              member(dr(_, nom(X1, _))-r(_, appui(Ox, _, _, _), _), Paires), X1 == X ),
+            Hs0),
+    faits_tenus(Hp, P),
+    findall(H, ( member(Br, Paires), branche_de_tete(Br, R, Ks), premisse_relationnelle(K, M, P, R, Ks, Hn),
+                 member(H, Hn) ),
+            Hs1),
+    append(Hs0, Hs1, Hs2), sort(Hs2, Hs).
+% l'atome « type » d'une branche de la sélection : p (la classe R de la tête) et les clés Ks de la notation
+branche_de_tete(dr(r(_, _, _, Ks), type(_, _))-r(type(R, _), _, _), R, Ks).
+faits_tenus(Hs, P) :- findall(F, member(hyp(_, connaissance(F, _, _)), Hs), Fs), sort(Fs, P).
+
+% L'hypothèse relationnelle « p désigne Ks » se traite comme la prémisse de nom(v(p), Ks) (§ 14, D-1 (a)), par les règles de
+% la négation d'un nom, clé par clé (la liste est la disjonction de ses clés) : une clé niée de façon certaine sur la classe R
+% de p (sous les faits tenus P, INC-4) ne porte pas la prémisse ; aucune clé restante : échec, la branche est exclue. Hs = []
+% si une clé restante n'est pas niée ; sinon negation_autre_designation(nom(R, Ks)), la prémisse entière, Ks telle que la
+% branche la porte
+premisse_relationnelle(K, M, P, R, Ks, Hs) :-
+    M:langues(LT, LQ),
+    exclude(cle_niee(K, M, P, LT, LQ, R, certain), Ks, Restantes),
+    Restantes = [_|_],
+    (   member(Kq, Restantes), \+ cle_niee(K, M, P, LT, LQ, R, _, Kq) -> Hs = []
+    ;   Hs = [hyp(designation, negation_autre_designation(nom(R, Ks)))]
+    ).
+cle_niee(K, M, P, LT, LQ, R, Cl, Kq) :- nom_niee(K, M, P, LT, LQ, R, Kq, _, _, _, _, Cl), !.
+% INC-4 pour la prémisse d'une branche : sous les faits des hypothèses de connaissance des appuis retenus, elle n'est pas
+% niée de façon certaine
+premisses_relationnelles_tenues(K, M, Hc, As, Choix) :-
+    findall(H, ( member(r(_, _, Ha), Choix), member(H, Ha) ), Has),
+    append(Hc, Has, Hp), faits_tenus(Hp, P),
+    pairs_keys_values(Paires, As, Choix),
+    forall(( member(Br, Paires), branche_de_tete(Br, R, Ks) ), premisse_relationnelle(K, M, P, R, Ks, _)).
 
 % le lien d'un nom vers les clés de l'atome (§ 6) : designation/3, designation_chaine/2 ou designation_par_cle/1
 lien_de_nom(K, M, Nom, Ks, Lien) :-
@@ -1099,7 +1273,7 @@ choisir(pos, _, _, Gs, S, g(C, Co), Reste) :-
     forall(member(V, Vs), memberchk(V-_, S)), !.
 choisir(Sg, K, M, Gs, S, G, Reste) :-
     M:langues(_, LQ),
-    findall(N-g(C, A), ( member(g(C, A), Gs), requetes:atome(A), signe_appui(Sg, Sa), instancier(A, S, Ai, _),
+    findall(N-g(C, A), ( member(g(C, A), Gs), atome_i(A), signe_appui(Sg, Sa), instancier(A, S, Ai, _),
                          aggregate_all(count, appui_(K, M, LQ, Ai, Sa, _, _), N) ), Ns), Ns \== [], !,
     keysort(Ns, [_-G|_]), selectchk(G, Gs, Reste).
 choisir(_, _, _, [G|Reste], _, G, Reste).
@@ -1132,7 +1306,7 @@ enfants(C, Fs, Gs) :- findall(g(C1, Fi), ( nth1(I, Fs, Fi), append(C, [I], C1) )
 % ancrer une variable non liée : par un appui (de l'un ou l'autre signe) d'un atome de la formule qui la contient
 ancrer(_, _, _, V, S, S) :- memberchk(V-_, S), !.
 ancrer(K, M, F0, V, S0, S) :-
-    requetes:atomes(F0, As), member(_-A, As), requetes:atome(A), requetes:variables(A, Va), memberchk(V, Va),
+    requetes:atomes(F0, As), member(_-A, As), atome_i(A), requetes:variables(A, Va), memberchk(V, Va),
     instancier(A, S0, Ai, Ls), member(Sg, [pos, neg]), distinct(Ai, appui(K, M, Ai, Sg, _, _)), lier(Ls, S0, S).
 
 instancier(v(N), S, X, L) :- !, ( memberchk(v(N)-X0, S) -> X = X0, L = [] ; L = [v(N)-X] ).
@@ -1164,11 +1338,13 @@ vue(K, M, F, Opts, vue(Cert, Cmin, NCmin, Fmin)) :-
 
 
 certifiable(K, M, S, Sel, Cl) :-
-    findall(A, ( member(_-A, Sel), requetes:atome(A) ), As),
+    findall(A, ( member(_-A, Sel), atome_i(A) ), As),
     hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es), classes_distinctes(K, M, S, Sel, Ds),
     retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix),
     findall(H, ( member(r(_, _, Ha0), Choix), member(H, Ha0) ), Ha),
-    append(Hc, Ha, Hs0), sort(Hs0, Hs),
+    append(Hc, Ha, Hp),
+    hypotheses_relationnelles(K, M, Hp, As, Choix, Hr),
+    append([Hp, Hr], Hs0), sort(Hs0, Hs),
     ( Hs == [] -> Cl = vraie ; Cl = sous_hypotheses(Hs) ).
 
 % les hypothèses des contraintes d'une sélection sous σ : les distinctions supposées (identité) et celles de l'existence de
@@ -1194,7 +1370,8 @@ nature_h(negation_autre_designation(_), designation).
 % Es : les entités citées par les justifications etablie(distinct(E1, E2)) et nombre(E) des contraintes (INC-4, correction 8)
 retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix) :-
     maplist(candidats_d_atome(K, M, S), As, Css),
-    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \+ inc6_violee(K, M, Choix, Hc, Ds) )).
+    once(( choix_conjoint(K, M, Css, [], Hc, Es, Choix), \+ inc6_violee(K, M, Choix, Hc, Ds),
+           premisses_relationnelles_tenues(K, M, Hc, As, Choix) )).
 % LE point d'appel de la politique de préférence (docs/POLITIQUE_PREFERENCE.md, § 4.2), et le seul : ni liens_pos/7, ni les tables, ni
 % l'énumération des arbres, ni la négation ne la voient. Un atome nom(R, Ks) est la disjonction de ses clés : ses candidats sont ceux de nom(R, [Kq]) pour chaque Kq de Ks,
 % rangés ensemble ; un appui par une clé certainement touchée par une négation ne certifie rien (le candidat est écarté), un appui par une clé possiblement touchée porte
@@ -1209,9 +1386,9 @@ retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix) :-
 % pas la changer. Un atome non nom (type, propriete, evenement, role, relation, genre) garde le comportement ci-dessus.
 candidats_d_atome(K, M, S, A, Ai-Cs) :-
     lie(A, S, Ai),
-    findall((L-Hs)-(Ap-Ai2),
+    findall((L-Hs)-(Ap-E2),
             ( atome_par_cle(Ai, Ai2), \+ appui(K, M, Ai2, neg, _, _),
-              appui_sain(K, M, Ai2, Ap), hypotheses_d_appui(K, M, Ai2, Ap, Hs), length(Hs, L) ),
+              appui_sain(K, M, Ai2, Ap), externe(Ai2, E2), hypotheses_d_appui(K, M, E2, Ap, Hs), length(Hs, L) ),
             Cs0),
     Cs0 \== [],
     (   M:preference(Pol) -> true
@@ -1221,6 +1398,8 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
     ->  msort(Cs0, Cs)                                       % le code d'avant, inchangé
     ;   Ai = nom(_, _)
     ->  msort(Cs0, Cs)                                       % G1 (§ 4.1, point 6) : jamais de clé pour un atome nom ; l'ordre historique, quelle que soit la politique
+    ;   Ai = dr(_, nom(_, _))
+    ->  msort(Cs0, Cs)                                       % de même pour l'atome de nom de la branche relationnelle
     ;   M:langues(LT, LQ),
         findall(c(L, Cle, Hs, Ap-Ai2),
                 ( member((L-Hs)-(Ap-Ai2), Cs0),
@@ -1240,6 +1419,7 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
     ).
 % l'atome d'une clé : nom(R, Ks) donne nom(R, [Kq]) pour chaque Kq ; tout autre atome est lui-même
 atome_par_cle(nom(R, Ks), nom(R, [Kq])) :- !, member(Kq, Ks).
+atome_par_cle(dr(R, nom(X, Ks)), dr(R, nom(X, [Kq]))) :- !, member(Kq, Ks).
 atome_par_cle(A, A).
 choix_conjoint(_, _, [], Acc, _, _, Choix) :- reverse(Acc, Choix).
 choix_conjoint(K, M, [_-Cs|Css], Acc, Hc, Es, Choix) :-
@@ -1298,7 +1478,7 @@ classe_de_nom(M, O, R) :- M:nom(O, E, _, _), M:classe(E, R).
 % (deux désignations closes sur des individus sans lien ne sont jamais établies).
 inc5_appuis_violee(K, M, Acc) :-
     M:langues(LT, LQ),
-    findall(R-O-Is, ( member(r(nom(R, [Kq]), appui(O, _, _, _), _), Acc), M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C),
+    findall(R-O-Is, ( member(r(nom(R, [Kq]), appui(O, _, _, Li), _), Acc), nom_de_l_appui(K, M, O, Li, Nom), K:cle_de_nom(Nom, C),
                       individus_retenus(K, LT, LQ, C, [Kq], Is), Is \== [] ),
             Ps),
     append(Pre, [R-_-I2|_], Ps), member(R-_-I1, Pre),
@@ -1316,7 +1496,7 @@ inc6_violee(K, M, Choix, _, Ds) :-
     comp_de_classe(K, M, LT, LQ, Choix, Rb, Cb), Cb \== [],
     append(Ca, Cb, Is), \+ ( member(X, Is), member(Y, Is), \+ alias_mem(K, tout, [], X, Y) ), !.
 comp_de_classe(K, M, LT, LQ, Choix, R, Comp) :-
-    findall(Cl, ( member(r(nom(R, [Kq]), appui(O, _, _, _), _), Choix), M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C),
+    findall(Cl, ( member(r(nom(R, [Kq]), appui(O, _, _, Li), _), Choix), nom_de_l_appui(K, M, O, Li, Nom), K:cle_de_nom(Nom, C),
                   individus_retenus(K, LT, LQ, C, [Kq], Is), Is \== [], composantes(K, Is, Cl) ),
             Cls),
     (   Cls = [C1|Reste] -> foldl([X, A0, A]>>intersection(A0, X, A), Reste, C1, Comp0), sort(Comp0, Comp) ; Comp = [] ).
@@ -1383,7 +1563,7 @@ entite_citee(nombre(E), E).
 % lecture de « pomme » ne s'y établit, même sous hypothèse)
 appui_sain(K, M, Ai, Ap) :-
     M:langues(_, LQ),
-    appui_(K, M, LQ, Ai, pos, auteur, Ap), \+ conteste(K, M, Ai, Ap), lecture_possible(K, M, Ai, Ap).
+    appui_(K, M, LQ, Ai, pos, auteur, Ap), externe(Ai, E), \+ conteste(K, M, E, Ap), lecture_possible(K, M, E, Ap).
 lecture_possible(K, M, Ai, Ap) :-
     (   Ap = appui(_, _, _, Lien), lien_s0(Lien, _, S0), base(M, Ai, Ap, B)
     ->  M:langues(LT, _), au_sens(B, S0, Bs), \+ appui_(K, M, LT, Bs, neg, _, _)
@@ -1405,7 +1585,7 @@ hypothese_d_appui(K, M, Ai, appui(O, _, _, Lien), H) :-
 % un appui de nom (§ 6) : les hypothèses de connaissance des chaînes citées, et designation_supposee(O, C, Ks) sauf si la désignation de C
 % dans LT est certainement exhaustive (R1 seulement)
 hypothese_d_appui(K, M, nom(_, Ks), appui(O, _, _, Lien), H) :-
-    M:nom(O, _, Nom, _), K:cle_de_nom(Nom, C), M:langues(LT, LQ),
+    nom_de_l_appui(K, M, O, Lien, Nom), K:cle_de_nom(Nom, C), M:langues(LT, LQ),
     liens_nom(K, LT, LQ, C, Ks, Liens), member(l(_, Lien, HypsK, Extra), Liens),
     (   member(H, HypsK)
     ;   Extra == supposee, H = hyp(designation, designation_supposee(O, C, Ks))
@@ -1454,7 +1634,9 @@ porteur_nie(K, M, E) :-
 base(_, type(R, _), appui(_, _, _, Lien), type(R, W)) :- lien_s0(Lien, W, _).
 % la prémisse d'un appui de nom : l'assertion avec son propre nom ; contestée de façon certaine par un nom nié de même forme d'origine
 % (§ 6), possiblement par un nom de même clé : nom_prem(R, Nom, C), dont l'hypothèse s'écrit negation_autre_designation(nom(R, [C]))
-base(M, nom(R, _), appui(A, _, _, Lien), nom_prem(R, Nom, C)) :- lien_nom_cle(Lien, C), M:nom(A, _, Nom, _).
+base(M, nom(R, _), appui(A, _, _, Lien), nom_prem(R, Forme, C)) :-
+    lien_nom_cle(Lien, C), M:nom(A, _, Nom, _),
+    ( M:nom_sans_titre(A, Court) -> Forme = titre(Nom, Court) ; Forme = Nom ).
 base(_, propriete(R, _), appui(_, _, _, Lien), propriete(R, W)) :- lien_s0(Lien, W, _).
 base(_, evenement(V, _), appui(_, _, _, Lien), evenement(V, W)) :- lien_s0(Lien, W, _).
 base(_, relation(R1, _, R2), appui(_, _, _, Lien), relation(R1, W, R2)) :- lien_s0(Lien, W, _).
@@ -1473,7 +1655,8 @@ minimales(Ss0, Ms) :- sort(Ss0, Ss), findall(S, ( member(S, Ss), \+ ( member(T, 
 % L'échéance (option echeance(T)) couvre la requête entière, mise en forme comprise (comme le faisait temps(S)) ; dépassée,
 % le résultat est celui de temps(S) dépassé, même si une solution certifiable vraie avait été trouvée (comportement de
 % satisfaire/5 avec temps(S), gardé tel quel ; docs/NOYAU.md, § 4.5).
-resoudre(K, M, Id, F, Opts, Resultat) :-
+resoudre(K, M, Id, F0, Opts, Resultat) :-
+    interne(F0, F),                               % la désignation relationnelle : forme interne (en-tête)
     poser_langues(M, Opts), poser_preference(M, Opts),
     retractall(M:echeance(_)),
     retractall(M:cert(_)),                        % le module sert à toute la liste : aucune certification de la requête d'avant (Q3)
@@ -1526,8 +1709,9 @@ statut_certifie(K, M, Id, F, Cert, Statut, Elements) :-
 % un contradictoire, avec sa nature : interne (un même énonciateur des deux côtés) ou documentaire
 contradiction(K, M, F, S, contradictoire(S, Nature, Atomes)) :-
     requetes:atomes(F, As),
-    findall(A-Qp-Qn, ( member(_-A, As), requetes:atome(A), lie(A, S, Ai),
-                       setof(Q, Ap^appui(K, M, Ai, pos, Q, Ap), Qp), setof(Q, Ap^appui(K, M, Ai, neg, Q, Ap), Qn) ), Atomes),
+    findall(E-Qp-Qn, ( member(_-A, As), atome_i(A), lie(A, S, Ai),
+                       setof(Q, Ap^appui(K, M, Ai, pos, Q, Ap), Qp), setof(Q, Ap^appui(K, M, Ai, neg, Q, Ap), Qn), externe(A, E) ),
+            Atomes),
     ( member(_-Qp-Qn, Atomes), member(Q, Qp), memberchk(Q, Qn) -> Nature = interne ; Nature = documentaire ).
 
 % une réfutation (D31) : sa portée (la substitution partielle qu'elle réfute, jamais la notation ni le document) et ses
@@ -1541,7 +1725,7 @@ refutation(K, M, F, Id, S, R) :-
 
 refutation_(K, M, F, S, refutation(S, substitution, Fondements), Js) :-
     requetes:atomes(F, As),
-    findall(Q, ( member(_-A, As), requetes:atome(A), lie(A, S, Ai), appui(K, M, Ai, neg, Q, _) ), Qs),
+    findall(Q, ( member(_-A, As), atome_i(A), lie(A, S, Ai), appui(K, M, Ai, neg, Q, _) ), Qs),
     findall(documentaire(Src)-J,
             ( member(_-Co, As), requetes:contrainte(Co), requetes:variables(Co, Vs), forall(member(V, Vs), memberchk(V-_, S)),
               contrainte_valeur(K, M, Co, S, X), memberchk(X, [f, b]), Co = meme(X1, Y1), memberchk(X1-A1, S),
@@ -1556,15 +1740,15 @@ refutation_(K, M, F, S, refutation(S, substitution, Fondements), Js) :-
     pairs_keys_values(DJs, Ds, Js0), M:langues(LT, _), findall(justif(LT, J), member(J, Js0), Js),
     append([Qs, Ds, Ts], Fs0), sort(Fs0, Fondements).
 
-regime(F, classement) :- requetes:atomes(F, As), forall(( member(_-A, As), requetes:atome(A) ), A = genre(_)), !.
+regime(F, classement) :- requetes:atomes(F, As), forall(( member(_-A, As), atome_i(A) ), A = genre(_)), !.
 regime(_, figuration).
 
 preuve(K, M, Id, Rg, cert(Cl, S, Sel), preuve(Id, [noyau(V), connaissances(Vk), graphe(H), langues(LT, LQ)], Rg, S, Js, Hs)) :-
     version_noyau(V), K:version(Vk), M:empreinte(H), M:langues(LT, LQ),
-    findall(C-A, ( member(C-A, Sel), requetes:atome(A) ), CAs), pairs_values(CAs, As),
+    findall(C-A, ( member(C-A, Sel), atome_i(A) ), CAs), pairs_values(CAs, As),
     hyps_contraintes(K, M, S, Sel, Hc), entites_citees(K, M, S, Sel, Es), classes_distinctes(K, M, S, Sel, Ds),
     retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix),      % les mêmes appuis que la certification (lot 4)
-    findall(j(C, A, Ap), ( nth1(I, CAs, C-A), nth1(I, Choix, r(_, Ap, _)) ), Ja),
+    findall(j(C, E, Ap), ( nth1(I, CAs, C-A), nth1(I, Choix, r(_, Ap, _)), externe(A, E) ), Ja),
     findall(j(C, Co, contrainte(J)), ( member(C-Co, Sel), requetes:contrainte(Co),
                                        contrainte_valeur(K, M, Co, S, X), justification(X, J) ), Jc),
     append(Ja, Jc, Js0), sort(Js0, Js),
@@ -1578,8 +1762,15 @@ justification(h(_), hypothese).
 partiel(K, M, F, partiel(Sat, Manq)) :-
     retractall(M:limite(_)), M:langues(_, LQ),
     requetes:atomes(F, As),
-    findall(C-A, ( member(C-A, As), requetes:atome(A), instancier(A, [], Ai, _), once(appui_(K, M, LQ, Ai, pos, _, _)) ), Sat),
-    findall(C-A, ( member(C-A, As), requetes:atome(A), \+ memberchk(C-A, Sat) ), Manq).
+    findall(C-A, ( member(C-A, As), atome_i(A), instancier(A, [], Ai, _), once(appui_(K, M, LQ, Ai, pos, _, _)) ), Sat0),
+    findall(C-A, ( member(C-A, As), atome_i(A), \+ memberchk(C-A, Sat0) ), Manq0),
+    maplist(atome_externe, Sat0, Sat), maplist(atome_externe, Manq0, Manq).
+atome_externe(C-A, C-E) :- externe(A, E).
+
+% la vue (solutions_classees/5) rend les atomes de la requête
+vue_externe(vue(Cert0, Cmin, NCmin, Fmin), vue(Cert, Cmin, NCmin, Fmin)) :-
+    maplist([cert(Cl, S, Sel0), cert(Cl, S, Sel)]>>maplist(selection_externe, Sel0, Sel), Cert0, Cert).
+selection_externe(C-A, C-E) :- externe(A, E).
 
 % =================================================================================================================
 % Le lien lexical de 0.3, pour les K au format 0.3 (K:sens/3, connaissances_en/fr) : l'option de sûreté X2 du lecteur
