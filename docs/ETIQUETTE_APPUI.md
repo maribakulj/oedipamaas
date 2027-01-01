@@ -1,4 +1,4 @@
-# Dire de quoi parle l'appui d'un code : l'œuvre, une mention, ou on ne sait pas (spécification 1.0, 1/1, option désactivée)
+# Dire de quoi parle l'appui d'un code : l'œuvre, une mention, ou on ne sait pas (spécification 1.1, 1/1, option désactivée)
 
 **Origine.** Arbitrages de la propriétaire du 31/12, § 6 : deux périmètres, le contenu et l'œuvre, et la simple mention à part. Comme filtre, l'option `discours` a
 échoué (`docs/mesures/DISCOURS_0101.md`) : elle perdait des codes justes. **Hypothèse nouvelle, question nouvelle.** On ne demande plus « peut-on retirer ce code ? », mais
@@ -24,14 +24,15 @@ de D2, D3 et D4 (`docs/DISCOURS_SUR_L_OEUVRE.md`, § 2), inchangés, avec les m�
 même exception pour une assertion niée. Seules les assertions de portée `represente` en reçoivent une. Elle se calcule avant le retrait de `discours`, si les deux options sont demandées.
 
 - **E-oeuvre.** D3 et D4 donnent `oeuvre`.
-- **E-pluriel.** Un nom au pluriel (`Number=Plur`) reconnu par D3-d seulement donne `indetermine` : « les tableaux », « these paintings recall… » peuvent être d'autres œuvres.
+- **E-pluriel.** Un nom au pluriel (`Number=Plur`) que seules D3-b ou D3-d reconnaissent donne `indetermine` : « les tableaux », « her sculptures », « in the photographs » peuvent être d'autres œuvres.
+  Le démonstratif (D3-a : « these prints »), ses compléments (D3-c) et la fiche technique (D4) désignent bien l'œuvre décrite : `oeuvre`.
 - **E-mention.** D2 donne `mention`.
 - **E-sujet.** D2 suppose que le praticien nommé est l'auteur. Si le texte donne un signe qu'un praticien est **figuré**, D2 donne `indetermine` pour tout le texte. Un signe est :
   - S1 : un nom de la classe `autoportrait` (synset self-portrait et ses hyponymes) ;
   - S2 : un nom de la classe `portrait` (synset du portrait comme image d'une personne, et ses hyponymes) dont un complément (`nmod`, `compound`, `appos`, `flat`, `nmod:poss`) est un nom de D2, ou partage un nom propre avec
     le groupe d'un nom de D2 ;
-  - S3 : un nom de D2 est objet ou attribut d'un verbe de figuration de X2 (représenter, montrer, `represent`, `depict`…), quel que soit son sujet (« the face represents the
-    artist »), ou ce verbe a un objet réfléchi (« he presents himself as », « il se représente ») ;
+  - S3 : un nom de D2 est objet d'un verbe de figuration de X2 (représenter, montrer, `represent`, `depict`…), sujet de son passif, ou complément en « as » / « comme » de l'un d'eux, quel que soit le sujet
+    (« the face represents the artist ») ; ou ce verbe, ou `present` / `présenter`, a un objet réfléchi (« he presents himself as », « il se représente ») ;
   - S4 : le titre déclaré contient un nom propre du groupe d'un nom de D2 (titre « Paul Signac », texte « Paul Signac, peintre… »). Le titre n'est ni analysé ni tenu pour une
     preuve (F-37) : on compare ses mots, et il ne peut que faire douter.
 
@@ -49,7 +50,7 @@ Elle se lit sur ses preuves acceptées. Une preuve est étiquetée si l'un de se
 - Toutes les preuves étiquetées, et tous leurs témoins étiquetés disent `oeuvre` : `oeuvre`. Tous disent `mention` : `mention`. Sinon : `indetermine`.
 
 **Sortie.** Un champ additif du code, `perimetre_appui` : `{"etiquette": …, "regles": […], "version": "1.0"}`, `regles` étant la liste triée des règles en jeu parmi `D2`, `D3-a`, `D3-b`,
-`D3-c`, `D3-d`, `D4`, `E-pluriel`, `E-sujet`. Il est absent du code sans étiquette. Le témoin étiqueté porte de même `perimetre` (une valeur). Le validateur du protocole les connaît.
+`D3-c`, `D3-d`, `D4`, `E-pluriel`, `E-sujet` ; une règle E s'ajoute à la règle D qu'elle corrige, et D3-d ne figure que si D3-a et D3-b ne s'appliquent pas. Il est absent du code sans étiquette. Le témoin étiqueté porte de même `perimetre` (une valeur). Le validateur du protocole les connaît.
 
 ## 4. Invariants et tests
 
@@ -64,7 +65,7 @@ Elle se lit sur ses preuves acceptées. Une preuve est étiquetée si l'un de se
 Sur les 549 codes que D2 à D4 touchent dans la meilleure case des notices du 1/1, devenues notices de développement (jugements par modèle, sur les codes et non sur les mots) :
 - en anglais, 214 des 221 codes appuyés par D2 seule sont cités ou ne valent que pour l'œuvre, et 6 sont justes : l'artiste y est le sujet, d'où E-sujet ;
 - D3 et D4 : les codes faux pour une « autre » raison (22 en anglais, 51 en français) viennent presque tous d'un mot qui parle bien de l'œuvre, pris dans un sens étranger (« sheet » lu drap, « pierre noire » lu l'apôtre) ;
-- des noms au pluriel sous D3-d désignent d'autres œuvres, d'où E-pluriel.
+- des noms au pluriel sous D3-b et D3-d désignent d'autres œuvres, d'où E-pluriel.
 
 Ces notices ont servi à écrire la règle : rien de cela ne la qualifie.
 
