@@ -40,9 +40,9 @@ etiqueter_les_appuis(Ts, Ents, Fr, Fs, Titres, Etiquettes) :-
     findall(T, discours:fiche_technique(Ts, La, T), Fiches0),
     sort(Fiches0, Fiches),
     findall(A-V, ( member(T-R, Designes), assertion_posee(Ents, Fs, T, A), sans_ancre(Fr, A),
-                   valeur_de_l_objet(Ts, La, Designes, Fiches, T, [R], V) ), D3),
+                   valeur_de_l_objet(Ts, La, Fs, Designes, Fiches, T, A, [R], V) ), D3),
     findall(A-V, ( member(T, Fiches), assertion_posee(Ents, Fs, T, A),
-                   valeur_de_l_objet(Ts, La, Designes, Fiches, T, ['D4'], V) ), D4),
+                   valeur_de_l_objet(Ts, La, Fs, Designes, Fiches, T, A, ['D4'], V) ), D4),
     append([D2, D3, D4], Paires0),
     sort(Paires0, Paires),
     group_pairs_by_key(Paires, Groupes),
@@ -78,9 +78,10 @@ nom_designe(Ts, La, X, Regle) :-
     ).
 
 % D3 et D4 donnent oeuvre, sauf ce que les doutes du § 2 rendent douteux ; ils se cumulent
-valeur_de_l_objet(Ts, La, Designes, Fiches, T, RegleD, Valeur-Regles) :-
+valeur_de_l_objet(Ts, La, Fs, Designes, Fiches, T, A, RegleD, Valeur-Regles) :-
     findall(E, doute(E, Ts, La, Designes, Fiches, T, RegleD), Doutes0),
-    sort(Doutes0, Doutes),
+    (   composant_sans_oeuvre(Ts, La, Fs, T, A) -> Doutes1 = ['E-complement'|Doutes0] ; Doutes1 = Doutes0 ),
+    sort(Doutes1, Doutes),
     ( Doutes == [] -> Valeur = oeuvre ; Valeur = indetermine ),
     append(RegleD, Doutes, Regles).
 
@@ -95,10 +96,11 @@ doute('E-sens', _, La, _, Fiches, T, [Regle]) :-
     memberchk(Regle, ['D3-a', 'D3-d']),
     \+ memberchk(T, Fiches),
     \+ nom_d_oeuvre(La, T).
-% E-complement : un composé reconnu par D3-c qui n'est pas un nom d'œuvre ; un complément en « of » / « de » d'un nom d'œuvre, ou
-% un nom qui en dépend
-doute('E-complement', Ts, La, Designes, _, T, _) :-
+% E-complement : un composé reconnu par D3-c, ou par D4 sous un nom d'œuvre, qui n'est pas un nom d'œuvre ; un complément en
+% « of » / « de » d'un nom d'œuvre, ou un nom qui en dépend
+doute('E-complement', Ts, La, Designes, Fiches, T, _) :-
     (   memberchk(T-'D3-c', Designes), \+ nom_d_oeuvre(La, T) -> true
+    ;   memberchk(T, Fiches), composant_d_une_oeuvre(Ts, La, T) -> true
     ;   dans_un_complement(Ts, La, T, [])
     ).
 % E-reprise : un nom défini ou démonstratif dont le lemme est déjà apparu avec un déterminant indéfini
@@ -114,6 +116,27 @@ nom_d_oeuvre(La, t(_, _, Fo, L, _, _, _, _, _, _)) :-
     once(( discours:nomme_une_oeuvre(La, Mots)
          ; interpretation:ancre_de_l_oeuvre(La, A), interpretation:lien_lexical_certain(La, L, A)
          ; member(M, Mots), nom_de_l_oeuvre(La, M) )).
+
+% un composé sous un nom d'œuvre qui n'est pas lui-même un nom d'œuvre (« flower drawings »)
+composant_d_une_oeuvre(Ts, La, t(S, I, Fo, L, C, Tr, H, R, De, Fi)) :-
+    M = t(S, I, Fo, L, C, Tr, H, R, De, Fi),
+    H > 0, interpretation:jeton(Ts, S, H, Tete),
+    composant(La, M), nom_d_oeuvre(La, Tete), \+ nom_d_oeuvre(La, M).
+
+composant(_, t(_, _, _, _, _, _, _, R, _, _)) :- interpretation:rel_de_base(R, compound), !.
+% l'analyseur fait d'un nom anglais qui en précède un autre une épithète (« Flower drawings ») : un mot qui est un nom et
+% n'est pas un adjectif pour WordNet
+composant(en, t(_, _, _, L, C, _, _, R, _, _)) :-
+    memberchk(C, ['ADJ', 'NOUN', 'PROPN']), interpretation:rel_de_base(R, amod),
+    downcase_atom(L, Lm),
+    once(wordnet:s(_, _, Lm, n, _, _)),
+    \+ ( wordnet:s(_, _, Lm, Type, _, _), memberchk(Type, [a, s]) ).
+
+% le même doute pour la propriété que le lecteur tire d'un tel composé du nom
+composant_sans_oeuvre(Ts, La, Fs, t(S, I, _, _, _, _, _, _, _, _), A) :-
+    memberchk(propriete(A, _, _, passage_de(M)), Fs),
+    M = t(S, _, _, _, _, _, I, _, _, _),
+    composant_d_une_oeuvre(Ts, La, M).
 
 % le jeton, ou l'une de ses têtes, est complément en « of » / « de » d'un nom d'œuvre (le chemin des têtes est coupé s'il boucle)
 dans_un_complement(Ts, La, T, Vus) :-
@@ -153,15 +176,16 @@ etiquette_de_l_assertion(A-Paires, etiquette(A, Valeur, Regles)) :-
 
 % --- E-coref ------------------------------------------------------------------------------------------------------------------
 
-% le noyau ne garde qu'un appui par atome et par référent (les classes de coref/2) : si une entité du même référent n'a pas
-% d'étiquette (ou en a une autre), elle pourrait seule appuyer le code sans qu'aucune preuve le montre
+% le noyau ne garde qu'un appui par atome et par référent (les classes de coref/2) : si une entité du même référent, autre
+% qu'un nom propre, n'a pas d'étiquette (ou en a une autre), elle pourrait seule appuyer le code sans qu'aucune preuve le montre
 coreferences(Ents, Fs, Etiquettes0, Etiquettes) :-
     findall(E-V, ( member(etiquette(A, V, _), Etiquettes0), entite_de_l_assertion(Ents, Fs, A, E) ), Valeurs0),
     sort(Valeurs0, Valeurs),
     maplist(coreference(Ents, Fs, Valeurs), Etiquettes0, Etiquettes).
 
 coreference(Ents, Fs, Valeurs, etiquette(A, V, R), etiquette(A, V1, R1)) :-
-    (   entite_de_l_assertion(Ents, Fs, A, E), autre_du_referent(Fs, E, E2), \+ meme_etiquette(Valeurs, E2, V)
+    (   entite_de_l_assertion(Ents, Fs, A, E), autre_du_referent(Fs, E, E2), \+ nommee_par_un_nom_propre(Ents, E2),
+        \+ meme_etiquette(Valeurs, E2, V)
     ->  V1 = indetermine, ord_add_element(R, 'E-coref', R1)
     ;   V1 = V, R1 = R
     ).
@@ -174,6 +198,9 @@ entite_de_l_assertion(Ents, Fs, A, E) :-
     ;   memberchk(nom(A, E, _, _), Fs) -> true
     ;   memberchk(propriete(A, E, _, _), Fs)
     ).
+
+% un nom propre ne compte pas comme autre entité (la fermeture passe quand même par lui)
+nommee_par_un_nom_propre(Ents, E) :- member(ent(E, _, _, T, _), Ents), interpretation:propre(T), !.
 
 autre_du_referent(Fs, E, E2) :-
     referent(Fs, [E], [E], Es), member(E2, Es), E2 \== E.
