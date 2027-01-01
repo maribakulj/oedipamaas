@@ -79,6 +79,15 @@ le délai doux interrompt une étape compte tout de même le temps passé jusqu'
 
 ## 5. Limites
 
+- **Relevés du 26/12 au 1/1 (limite datée).** Du protocole 1.9 (`8bc1ddff`, 26/12) jusqu'à la PR 196 (fusionnée le 1/1, `97d0a232`),
+  les mesures sous-estiment la sélection (la traduction des codes, `codes_vers_json/7`, n'était pas enveloppée), gonflent « hors
+  étapes » d'autant, et gonflent l'indexation (le recalcul du graphe des témoins y était compté). Les relevés de cette période ne se
+  comparent pas à ceux d'après sur ces trois lignes. Relevés archivés concernés : **aucun trouvé, à vérifier**. Contrôle du 1/1 : les
+  entrées datées de la période et repérées dans `conservation/REGISTRE_ARCHIVES.tsv` par leurs noms de mesure et de coût
+  (`modes_2612/cout_modes.tar.xz`, `coord_classes_2512/mesure_banc_{2612,v06_2612,2712}`, `pivot_022_2612/mesure_banc_2612`,
+  `campagne_b_rp/mesure_banc_2712`, `chemin_2612`, `portee_2712`, `figuration_2512/figuration_campb_2612`, FCR v0.8) ne montrent ni
+  fichier `mesures_etapes` ni script qui pose l'option là où ils ont été lus ; `docs/mesures/` n'a pas de relevé par étapes daté de
+  la période. Le reste de l'archive n'a pas été parcouru.
 - Le raisonneur `historique-t1t2` n'a pas les étapes du noyau (ni `lire_la_figure/5`, ni `codage:coder/5`) : `chargement.etapes_absentes` nomme celles dont le prédicat n'est pas chargé, et les documents n'ont que leur total et la sélection. Ce chemin n'est pas testé ici.
 - Linux seulement (`/proc`) : ailleurs, l'erreur d'existence est levée, jamais une mesure inventée.
 - Une exception (délai doux, garde dure) qui traverse une enveloppe y est comptée puis relancée telle quelle ; le cumul repart de zéro à
