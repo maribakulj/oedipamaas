@@ -1,8 +1,9 @@
 # Tests plunit sur base intégrale : données, variables, lancement
 
-Six fichiers de `tests/plunit/` demandent, en plus d'une base intégrale, des données d'acceptation figées, hors du dépôt.
-Sans `OEDIPAMAAS_BASE`, leurs groupes sur base sont sautés, comme en CI. Avec une base, une donnée absente fait échouer
-un test qui nomme la variable : aucun repli sur la base courante.
+Cinq fichiers de `tests/plunit/` demandent, en plus d'une base intégrale, des données d'acceptation figées, hors du dépôt
+(un sixième, INV-NEC, ne demande que la base). Sans `OEDIPAMAAS_BASE`, leurs groupes sur base sont sautés, comme en CI.
+Avec une base, une donnée absente fait échouer un test qui la nomme. Seul l'héritage a un repli : sans
+`OEDIPAMAAS_HERITAGE_BASE`, il prend `OEDIPAMAAS_BASE`, et la refuse (test en échec) si elle n'est pas d'avant E-H.
 
 ## Variables
 
@@ -20,6 +21,14 @@ un test qui nomme la variable : aucun repli sur la base courante.
 | `OEDIPAMAAS_BASE_REF_1912` | base des références 1.4 (`donnees_1912/base` complétée) | D0-b A1, D-r R3 |
 
 INV-NEC (`test_inv_nec_base.pl`) ne demande que la base.
+
+**Lot 3 : acceptation figée d'un lot clos.** Neuf tests de `lot3_index_complet` lisent l'index d'après archivé
+(`comptes_*` (3), `differentiel_ensemble_notation_langue_role`, `differentiel_index_apres_contre_la_liste`,
+`invariants_sur_toutes_les_lignes`, `les_deux_lignes_du_paragraphe_3_…`, `aucune_compilee_avec_raison_du_lot`,
+`oracle_ici_egale_l_index_d_apres`). Ils vérifient la donnée du code `d883734b`, **pas le code courant**, et ne peuvent pas
+détecter une régression de celui-ci : c'est voulu. Le code courant est jugé par les groupes synthétiques, les lignes
+réelles et `differentiel_moteur_sur_les_lignes_d_avant`. La garde « index d'après périmé » admet cet index à sa seule somme
+sha256 ; tout autre fichier plus ancien que le code reste refusé.
 
 ## Archives et restauration
 
@@ -56,8 +65,14 @@ for f in c24_parenthese_gabarit_spec lot3_detecteurs_spec heritage_noms d0b_genr
 done
 ```
 
-**Un échec attendu** : `heritage_noms_invariant_stanza:aucune_ligne_ne_gagne_compilee_73A237_en` (invariant « aucune ligne
-ne gagne `compilee` » de l'héritage des noms, en défaut sous la lecture Stanza). Tout autre échec est un résultat.
+**Un échec attendu** : `heritage_noms_invariant_stanza:aucune_ligne_ne_gagne_compilee_73A237_en`, avec la seule violation
+`gagne_compilee(partielle)` (invariant « aucune ligne ne gagne `compilee` » de l'héritage des noms, en défaut sous la
+lecture Stanza). Tout autre échec est un résultat, `autres_invariants_73A237_en` compris.
+
+Héritage, code de retour : une donnée d'acceptation absente ou refusée fait échouer le test nommé
+`heritage_noms_donnees:donnees_d_acceptation_presentes_et_chargees` et `swipl` sort avec le code 1 (et non le code 2
+de l'ancienne erreur de setup ; écart accepté par l'orchestrateur). Le message affiche l'erreur du chargement : une
+régression du code qui le ferait échouer apparaît sous ce même test.
 
 ## Index complet de l'héritage (facultatif, environ 7 minutes)
 
