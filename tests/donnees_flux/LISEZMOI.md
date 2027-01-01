@@ -367,7 +367,8 @@ coordinateur et accepté sous conditions par le fil d'intégration.
 Cette étape a d'abord été la dixième, partie de l'arbre de la neuvième (`6dd1c4fb…`). Elle a été relue là par une revue ciblée du fil
 d'intégration, verdict non bloquant, qui a reproduit la référence depuis un arbre reconstruit par elle (pièces du projet,
 `revues_2612/pr132_ref_flux/`). Main ayant ajouté FCR, elle est **refaite** depuis l'arbre « après » de la dixième étape (`de1891f8…`,
-`arbre_apres_lot_fcr.json`, rejoué à l'identique). **Cette reprise n'a pas encore été relue.** Elle a été produite par l'implémenteur du lot.
+`arbre_apres_lot_fcr.json`, rejoué à l'identique). Elle a été produite par l'implémenteur du lot, puis
+relue et reproduite à l'octet par la revue du 1er janvier (pièces du projet, `revues_0101/pr132/REVUE_OPUS.md`).
 
 0. **Contrôle 0** : l'arbre `de1891f8…`, avec sa base de la CI, reproduit les sept références de la dixième étape **octet pour octet**.
 1. **Portage des seules dépendances**, sans le lot : (a) D0-b, la seule transmission des options du lecteur (`interpreter/7`,

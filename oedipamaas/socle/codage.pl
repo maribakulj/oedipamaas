@@ -547,8 +547,8 @@ etat_du_registre_connu :-
 
 % familles_de_la_politique(-Entrees) : les entrées, triées ; une entrée d'une autre forme (dont l'ancienne, Type/NA/Formes), ou dont
 % la chaîne n'est pas une signature canonique (elle n'approuverait jamais rien), est une erreur, jamais ignorée. Aucune famille à
-% branche n'est approuvable (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2) tant que la limite du § 16.1 n'est pas tranchée :
-% une chaîne qui contient « relationnelle( » lève domain_error(famille_sans_branche, Entree)
+% branche n'est approuvable (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 16.2) tant que les signatures ne portent pas la distinction des
+% individus (CE7, CE8 : § 17.4 ; la limite du § 16.1, elle, est tranchée par le § 17.3) : une chaîne qui contient « relationnelle( » lève domain_error(famille_sans_branche, Entree)
 familles_de_la_politique(Entrees) :-
     findall(Fs, familles_justifiees(Fs), Listes),
     maplist(must_be(list), Listes),

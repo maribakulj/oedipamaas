@@ -1,5 +1,7 @@
 # Douzième étape (clôture hyperonymique, § 12.1) : classes d'écart, figées avant toute production depuis l'arbre de référence
 
+*Numérotation d'origine. Depuis l'ajout de FCR par main (dixième étape), cette étape est la treizième du LISEZMOI ; les rangs cités ici se décalent d'un.*
+
 Figées APRÈS avoir observé la sortie de la tête de la branche sur la base des extraits clos (écart vu : deux codes dont les
 raisons de compilation changent et l'empreinte de l'index), et AVANT toute production depuis l'arbre de référence.
 

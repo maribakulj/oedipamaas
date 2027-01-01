@@ -274,8 +274,10 @@ conséquences.
 
 - **Q-3 est retiré : la jonction de R-P v3 est rétablie, et la branche s'y ajoute.** La branche relationnelle est un
   chemin de plus, et non un remplacement. La jonction garde ses limites déclarées : elle désigne encore, comme
-  hypothèse, la coordination, le partitif et « adoptive son », comme main le faisait déjà par X. Ce n'est pas une
-  régression, mais une limite, à lever plus tard si les mesures le justifient. Les deux chemins se mesurent séparément
+  hypothèse, la coordination et « adoptive son ». En anglais, main le faisait déjà par X ; en français, non (« les fils de Noé
+  et de Lot » n'avait aucun code sur main) : c'est alors un faux que la jonction ajoute. *(Rectifié le 1er janvier : ce passage
+  disait « comme main le faisait déjà » pour les deux langues. Le singulier et le partitif, qu'il ne distinguait pas, sont
+  retirés de la jonction par le § 7.5 de R-P.)* Les deux chemins se mesurent séparément
   (N6). I-P5 de R-P reprend sa forme du § 7 (lisibilité par la jonction). `test_rp_v3_spec.pl` revient à ses attentes
   d'avant le tour 2, et `test_rp_impl.pl` reprend les siennes.
 - **P-6 amendé, la portée.** Une tête e est écartée seulement si elle est le complément, par une marque de P-2, d'une
@@ -447,7 +449,8 @@ refuse toute entrée `famille_justifiee(Sig, LQ)` dont la chaîne `Sig` contient
 est l'erreur `domain_error(famille_sans_branche, E)`, où `E` est l'entrée entière. Il est levé après le contrôle de
 forme et avant celui de `signature_valide/1`. Comme toute erreur de la politique, il n'est jamais ignoré : la politique
 entière est refusée, et rien ne se certifie par elle. Une politique sans aucune entrée à branche se comporte exactement
-comme avant. Cette garde se lève par décision, en même temps que le choix entre (a) et (b) (remplacé par le § 17.4 : la garde reste).
+comme avant. Cette garde se lève par décision, en même temps que le choix entre (a) et (b) (remplacé par le § 17.4 : la garde reste). Depuis le
+1er janvier, `versions_libelle:controler_entree/1` applique la même garde aux attestations de version (PR 176).
 
 ## 17. Décisions de la propriétaire du 31/12 et leurs suites
 

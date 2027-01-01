@@ -165,7 +165,7 @@ Ce sont des faux que main n'avait pas, même s'ils restent conditionnels.
   plus long que X. Cela se teste de bout en bout : « the son of Filippo Lippi », « the sons of Noah Webster », « la
   femme de Dion Cassius », « the daughters of Orion Smith » ne désignent pas la notation relationnelle.
 - **Pertes déclarées, qui relèvent de la désignation relationnelle générale** (elles étaient trouvées sur main par le
-  seul X, donc par le mauvais chemin) : le singulier « Ham, son of Noah » ou « Noah's son Ham » pour NOAH'S SONS, la
+  seul X, donc par le mauvais chemin ; en anglais seulement, car main ne lisait pas « Noé ») : le singulier « Ham, son of Noah » ou « Noah's son Ham » pour NOAH'S SONS, la
   forme mixte « les fils de Noah », et la forme non contiguë « Noah's three sons ». La v3 garde aussi une ambiguïté
   déclarée : « les filles de Protée » désigne PROETUS' DAUGHTERS, d'après le libellé fr d'Iconclass (Protée est aussi le
   dieu marin).
@@ -199,6 +199,39 @@ employé comme nom propre.
 - **Limite déclarée.** « The wife of Dion of Syracuse » n'est plus désignée, car l'épithète de lieu prolonge le nom par
   la particule. L'épithète relève de la désignation relationnelle générale
   (`docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`).
+
+### 7.5 Le nombre de la tête et le partitif (orchestrateur, 1er janvier, après la revue de la reprise de main)
+
+« Fils » a la même graphie aux deux nombres. La jonction donnait donc NOAH'S SONS, sous hypothèse, pour « un fils de Noé »,
+« Sem, fils de Noé » et « l'un des fils de Noé », ce que main ne faisait pas. Or une partie ne désigne pas le groupe (D-R5 de la
+désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1).
+
+- **Règle (principe général : un nom pluriel dénote un groupe ; ni un membre ni une partie ne portent ce nom).** Quand la forme jointe
+  vient d'une notation dont le nom est au **pluriel**, la jonction n'a pas lieu si la tête, dans le texte, est au **singulier** ou
+  prise dans un **partitif**. La règle vaut dans les deux langues, sur les deux constructions (« R of X », « X's R »).
+- **Nombre de la notation.** C'est celui de la tête de R dans le nom de la notation (Kn), comme en P-5. Le lexique
+  (`noms_joints_index.pl`) l'écrit à côté des formes, par un fait de plus ; `nom_relationnel/1` ne change pas. Une forme qui vient à la fois
+  d'une notation au singulier et d'une notation au pluriel, ou d'un nom dont le nombre n'est pas décidable, n'est pas soumise à la règle.
+  Ces formes sont comptées et déclarées.
+- **Nombre de la tête dans le texte**, par le premier indice qui décide :
+  1. un déterminant qui porte un nombre (« un », « le », « ce » ; « les », « des », « ces ») ;
+  2. sans un tel déterminant, et si la graphie de la tête est la même aux deux nombres : l'apposition à un nom propre non coordonné
+     (« Sem, fils de Noé ») est un singulier ; à des noms coordonnés (« Sem et Cham, fils de Noé »), un pluriel ;
+  3. le trait `Number` de la tête ;
+  4. sinon, le nombre est indécidable.
+- **Partitif.** Celui de P-5 (`quantification(_, partitif)`) : « l'un des fils de Noé », « one of Noah's sons », « two of the sons of Noah ». Le
+  partitif l'emporte sur un pluriel. Un seul code dit ce qu'est un partitif, pour la branche et pour la jonction.
+- **Indécidable : rien ne change**, la jonction a lieu sous hypothèse. C'est une limite déclarée.
+- **Retrait pur.** La règle ne fait qu'empêcher l'assertion de nom relationnel. Aucun autre fait ne change, et aucune liste de noms
+  n'intervient.
+- **Invariant I-P7 (nouveau).** Pour une notation relationnelle au pluriel, un texte dont la seule mention est au singulier ou
+  partitive ne la désigne ni par la jonction ni par la branche.
+- **Limites déclarées.**
+  - La coordination des possesseurs (« les fils de Noé et de Lot ») désigne encore par la jonction. En anglais, main le faisait
+    déjà ; en français, c'est un faux de plus que main.
+  - Un numéral sans déterminant (« two sons of Noah », « deux fils de Noé ») ne décide pas : il reste un pluriel.
+  - Le cas inverse (notation au singulier, tête au pluriel : « les fils de Filippo ») n'est pas traité.
+  - Une erreur de l'analyseur sur `Number`, sans déterminant, passe dans la règle.
 
 ## 8. Changements de statut après la fusion de l'héritage des noms (orchestrateur, 28/12, I-P3)
 
