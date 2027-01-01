@@ -30,7 +30,10 @@
                   oedipamaas:preuves_avant_interruption/5 (la vérification des preuves trouvées avant une interruption) ;
                   sous-étapes comptées DANS le noyau : indexation (normalisation:enrichir/3, codage:candidates/5), raisonnement
                   (satisfaction:satisfaire_lot/5), verification (verificateur:verifier/6)
-      selection   sortie_noyau:codes_vers_json/5 (la traduction des codes en sortie), oedipamaas:usages_du_document/4 (les usages
+                  La commande rappelle enrichir/3 hors de coder/5 (oedipamaas:source_des_temoins/4 recalcule le graphe que le noyau a
+                  lu) : hors du noyau, ce calcul est compté dans le noyau (temps, inférences), sans appel de plus, et pas dans la
+                  sous-étape indexation
+      selection   sortie_noyau:codes_vers_json/7 (la traduction des codes en sortie), oedipamaas:usages_du_document/4 (les usages
                   retenus), oedipamaas:valider_ligne/4 (le contrôle de la ligne par le protocole) et oedipamaas:ecrire_ligne/2
                   (sous-étape « ecriture », comptée dans la sélection)
       (la politique de préférence entre preuves admissibles est exécutée DANS la recherche (satisfaction.pl, poser_preference/2 et
@@ -98,7 +101,7 @@ enveloppe(indexation,   normalisation:enrichir(_, _, _)).
 enveloppe(indexation,   codage:candidates(_, _, _, _, _)).
 enveloppe(raisonnement, satisfaction:satisfaire_lot(_, _, _, _, _)).
 enveloppe(verification, verificateur:verifier(_, _, _, _, _, _)).
-enveloppe(selection,    sortie_noyau:codes_vers_json(_, _, _, _, _)).
+enveloppe(selection,    sortie_noyau:codes_vers_json(_, _, _, _, _, _, _)).   % l'arité de la commande (/6 y passe aussi)
 enveloppe(selection,    oedipamaas:usages_du_document(_, _, _, _)).
 enveloppe(selection,    oedipamaas:valider_ligne(_, _, _, _)).
 enveloppe(ecriture,     oedipamaas:ecrire_ligne(_, _)).     % comptée dans « ecriture » ET dans « selection » (ecriture/1)
@@ -156,13 +159,29 @@ installer_une(Etape, M:Tete) :-
     functor(Tete, F, A),
     (   current_module(M), current_predicate(M:F/A)
     ->  nom_enveloppe(Nom, Etape, M:Tete),
-        (   Etape == ecriture
-        ->  wrap_predicate(M:Tete, Nom, W, mesure_etapes:ecriture(W))
-        ;   wrap_predicate(M:Tete, Nom, W, mesure_etapes:etape(Etape, W))
-        ),
+        corps_d_enveloppe(Etape, M:Tete, W, Corps),
+        wrap_predicate(M:Tete, Nom, W, Corps),
         assertz(installee(Etape, M:Tete))
     ;   assertz(absente(Etape, M:F/A))
     ).
+
+% corps_d_enveloppe(+Etape, +Module:Tete, ?But, -Corps) : ce que fait l'enveloppe autour du but enveloppé
+corps_d_enveloppe(ecriture, _, W, mesure_etapes:ecriture(W)) :- !.
+corps_d_enveloppe(indexation, normalisation:enrichir(_, _, _), W, mesure_etapes:enrichissement(W)) :- !.
+corps_d_enveloppe(Etape, _, W, mesure_etapes:etape(Etape, W)).
+
+% l'enrichissement du graphe. « indexation » est une sous-étape DU noyau (§ 3) : dans coder/5, l'appel y est compté. Hors du noyau
+% (oedipamaas:source_des_temoins/4 recalcule le graphe que le noyau a lu, pour les témoins), son temps et ses inférences vont au
+% noyau seul, sans appel de plus (les appels du noyau sont ceux de coder/5 et de preuves_avant_interruption/5)
+enrichissement(Goal) :-
+    (   dans_l_etape(noyau)
+    ->  etape(indexation, Goal)
+    ;   etape(noyau, 0, Goal)
+    ).
+
+% dans_l_etape(+Etape) : un appel de l'étape est en cours (profondeur non nulle)
+dans_l_etape(Etape) :-
+    cle_etape(Etape, I), nb_getval(me_acc, C), arg(I, C, e(_, _, _, _, P)), P > 0.
 
 % --- Le cumul par étape ---------------------------------------------------------------------------------------------------
 
@@ -184,8 +203,12 @@ instant(i(Cpu, Inf, Mur)) :- statistics(cputime, Cpu), statistics(inferences, In
 % (dedans / dehors) évite de sortir deux fois : après une sortie non déterministe le chronomètre est arrêté (« dehors »), la reprise le
 % relance, et une coupure ou une exception de la suite n'a rien à défaire.
 etape(Etape, Goal) :-
+    etape(Etape, 1, Goal).
+
+% etape(+Etape, +Appels, :Goal) : la même, chaque sortie de Goal ajoutant Appels (0 ou 1) au compte des appels de l'étape
+etape(Etape, Appels, Goal) :-
     cle_etape(Etape, I), nb_getval(me_acc, C), arg(I, C, E),
-    S = s(rien, dehors),
+    S = s(rien, dehors, Appels),
     setup_call_catcher_cleanup(sig_atomic(entrer(E, S)),
                                etape_suivie(E, S, Goal),
                                _Catcher,
@@ -218,7 +241,7 @@ sortir(E, S) :-
         (   P =:= 0
         ->  arg(1, S, i(C0, I0, M0)), instant(i(C1, I1, M1)),
             arg(1, E, Cc), arg(2, E, Ic), arg(3, E, Mc), arg(4, E, Ac),
-            Cc1 is Cc + (C1 - C0), Ic1 is Ic + (I1 - I0), Mc1 is Mc + (M1 - M0), Ac1 is Ac + 1,
+            arg(3, S, N), Cc1 is Cc + (C1 - C0), Ic1 is Ic + (I1 - I0), Mc1 is Mc + (M1 - M0), Ac1 is Ac + N,
             nb_setarg(1, E, Cc1), nb_setarg(2, E, Ic1), nb_setarg(3, E, Mc1), nb_setarg(4, E, Ac1)
         ;   true
         )
