@@ -115,6 +115,7 @@
 :- use_module('../../oedipamaas/socle/inclusion', []).
 :- use_module(connaissances_essai, []).
 :- use_module(familles_d_essai, []).
+:- use_module(identite_par_la_forme, [sans_identites_etablies/3]).
 :- use_module(subsomption_d_essai, [subsume_requete/2]).
 :- use_module(adaptation_04, [k04/3]).
 :- use_module(library(plunit)).
@@ -204,23 +205,21 @@ avec_reference_sans_option(But) :-
           oublier_memos, maplist([M]>>assertz(M), Memos) )).
 oublier_memos :- forall(memo_de_reference(M), retractall(M)).
 
-% DIS (SPEC_DISTINCTION) : distincts(X, Y) n'est pas posé quand X et Y sont dans la même classe des meme de la même alternative.
-% sans_distinction_levee(+Requete0, -Requete) : la requête d'une référence antérieure à DIS, ces seules distinctions retirées.
-sans_distinction_levee(requete(N, F0), requete(N, F)) :- !, sans_dis_(F0, F).
-sans_distinction_levee(R, R).
-sans_dis_(ou(Fs0), ou(Fs)) :- !, maplist(sans_dis_, Fs0, Fs).
-sans_dis_(et(Fs0), F) :- !,
-    maplist(sans_dis_, Fs0, Fs1),
-    findall(X-Y, ( member(G, Fs1), nonvar(G), G = meme(X, Y) ), Memes),
-    exclude({Memes}/[G]>>( nonvar(G), G = distincts(A, B), meme_classe(Memes, A, B) ), Fs1, Fs2),
-    (   Fs2 = [F] -> true ; F = et(Fs2) ).
-sans_dis_(F, F).
-meme_classe(Memes, A, B) :- classe_de(Memes, [A], [A], C), member(Z, C), Z == B, !.
-classe_de(_, [], Vus, Vus).
-classe_de(Memes, [X|File], Vus0, Vus) :-
-    findall(Y, ( member(P-Q, Memes), ( P == X, Y = Q ; Q == X, Y = P ), \+ ( member(V, Vus0), V == Y ) ), Ys0),
-    sort(Ys0, Ys), append(Vus0, Ys, Vus1), append(File, Ys, File1),
-    classe_de(Memes, File1, Vus1, Vus).
+% DIS v0.2 (SPEC_DISTINCTION, « identité dite par la forme ») : contre une référence antérieure à DIS, D-2 bis n'admet que le retrait
+% des distincts entre identités établies, l'ajout de identite_non_etablie/2 (seulement sur une suffisante qui garde la contradiction,
+% D-1 bis) et la baisse de statut qu'il entraîne.
+% sous_dis_avant(+N-L, +Requete0, -Requete) : la référence sans les seuls distincts entre identités dites par la forme
+% (identite_par_la_forme.pl, sans code du moteur). Partie 1 : les variables des aspects n'établissent rien (un retrait sur elles ferait
+% échouer le test, à examiner).
+sous_dis_avant(N-L, Q0, Q) :-
+    (   Q0 = requete(_, _), once(( sub_term(M, Q0), nonvar(M), M = meme(_, _) )), libelles_lus:partie(N, L, 1, _, _, _, Ph)
+    ->  sans_identites_etablies(Ph, Q0, Q) ; Q = Q0 ).
+raison_identite(Rs) :- member(R, Rs), nonvar(R), R = identite_non_etablie(_, _), !.
+% statut_sous_dis(+Suffisante, +Raisons, +StatutAvant, -StatutAttendu)
+statut_sous_dis(S, Rs, St0, St) :-
+    (   raison_identite(Rs)
+    ->  assertion(contradictoire(S)), ( St0 == compilee -> St = partielle ; St = St0 )
+    ;   St = St0 ).
 
 charger_la_base :-
     (   base_chargee -> true
@@ -730,10 +729,11 @@ test(la_necessaire_equivaut_a_l_ancienne, [forall(( exige(N, L, A), A \== g2 ))]
     ;   assertion(Ne == aucune) ).
 % SPEC_GENRE G1 : pour les lignes de genre (23M11, 43A343, 48C30, 48C90111), la suffisante de l'avant est restreinte aux mots de genre.
 test(sans_coordination_conjonctive_sans_note_ni_changement, [forall(inchange_cas(N, L, _))]) :-
-    avant(N, L, S00, Ne0, St0, _), suffisante(N, L, S1, Ne, St, Rs),
-    % DIS (SPEC_DISTINCTION, D-2) : les distincts levés sont hors de la comparaison (12I12 en) ; leur absence est jugée par
-    % test_distinction_noms.pl
-    sans_distinction_levee(S00, S0), sans_distinction_levee(S1, S),
+    avant(N, L, S00, Ne0, St00, _), suffisante(N, L, S, Ne, St, Rs),
+    % DIS v0.2 : 12I12 en (« Islam, Mohammedanism », apposition sans déterminant) n'est pas une identité dite par la forme : l'attendu
+    % d'origine revient (distincts gardés) ; seuls s'ajoutent la raison et la baisse de statut (D-1 bis, D-2 bis)
+    sous_dis_avant(N-L, S00, S0), statut_sous_dis(S, Rs, St00, St0),
+    ( N-L == '12I12'-en -> assertion(raison_identite(Rs)), assertion(St \== compilee) ; true ),
     assertion(attendue_sous_g1(L, q(S0, Ne0, St0, libre), q(S, Ne, St, Rs))), nombre_de_notes(Rs, K), assertion(K == 0).
 test(une_disjonction_reste_etablie_par_un_seul_terme) :-
     suffisante('31A5349', en, S, _, _, _), assertion(etablie(en, S, [moustache])).
@@ -3845,12 +3845,13 @@ conjoints(A, [A]).
 
 :- begin_tests(coord_11l61, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-% DIS (SPEC_DISTINCTION, D-2) : la seule différence admise avec la référence antérieure est le retrait des distincts levés
+% DIS v0.2, D-2 bis : seules différences admises avec la référence antérieure, le retrait des distincts entre identités établies
+% (lecture UDPipe : « 'De Civitate Dei', la Cité » est la forme (b) ; Stanza n'y lit aucun meme), la raison et la baisse de statut
 test(r4_la_ligne_11L61_fr_ne_change_pas) :-
     avant_def('11L61', fr, D0), definition_de('11L61', fr, D), assertion(D =@= D0),
-    avant('11L61', fr, S00, Ne00, St0, _), suffisante('11L61', fr, S1, Ne1, St, Rs),
-    sans_distinction_levee(S00, S0), sans_distinction_levee(Ne00, Ne0),
-    sans_distinction_levee(S1, S), sans_distinction_levee(Ne1, Ne),
+    avant('11L61', fr, S00, Ne00, St00, _), suffisante('11L61', fr, S, Ne, St, Rs),
+    sous_dis_avant('11L61'-fr, S00, S0), sous_dis_avant('11L61'-fr, Ne00, Ne0),
+    statut_sous_dis(S, Rs, St00, St0), ( contradictoire(S) -> assertion(raison_identite(Rs)) ; true ),
     assertion(S-Ne =@= S0-Ne0), assertion(St == St0), nombre_de_notes(Rs, K), assertion(K == 0).
 % lecture UDPipe seulement : Stanza lit « De Civitate Dei » en flat:foreign et « Cité » en apposition, sans contradiction
 test(temoin_la_contradiction_est_deja_dans_l_index_d_avant, [condition(lecture_udpipe)]) :-
@@ -3858,11 +3859,10 @@ test(temoin_la_contradiction_est_deja_dans_l_index_d_avant, [condition(lecture_u
     incluse(fr, S0, S0, R), assertion(R = indetermine(_)).
 test(defaut_anterieur_la_suffisante_de_11L61_fr_implique_l_ancienne) :-
     avant('11L61', fr, S00, _, _, _), suffisante('11L61', fr, S, _, _, _),
-    sans_distinction_levee(S00, S0),                       % DIS : l'ancienne sans la contradiction meme/distincts
-    % l'identité vaut inclusion : l'inclusion d'une requête qui porte « meme » n'est pas décidée, même dans elle-même
-    ( S =@= S0 -> R = oui ; incluse(fr, S, S0, R) ),
-    ( R == oui -> true ; format(user_error, "coord_11l61 : défaut de lecture antérieur, ~q~n", [R]) ),
-    assertion(R == oui).
+    sous_dis_avant('11L61'-fr, S00, S0),                   % DIS v0.2 : l'ancienne sans les distincts entre identités établies
+    % l'identité vaut inclusion : l'inclusion d'une requête qui porte « meme » n'est pas décidée, même dans elle-même ; seconde preuve
+    % admise, la θ-subsomption (sans_gain/3)
+    ( S =@= S0 -> true ; sans_gain(fr, S, S0) ).
 
 :- end_tests(coord_11l61).
 
@@ -3878,8 +3878,8 @@ inchangee_requete(N-L) :-
     ;   true ).
 retrait_pur_depuis_avant(N-L) :-
     (   once(avant_requete(N, L, S0, Ne0, _, _))
-    ->  suffisante(N, L, S2, Ne, _, _), sans_distinction_levee(S0, S1), sans_distinction_levee(S2, S),
-        (   Ne =@= Ne0, ( S =@= S1 -> true ; S1 = requete(_, _), incluse(L, S, S1, R), R == oui ) -> true
+    ->  suffisante(N, L, S, Ne, _, _), sous_dis_avant(N-L, S0, S1), sous_dis_avant(N-L, Ne0, Ne1),
+        (   Ne =@= Ne1, ( S =@= S1 -> true ; S1 = requete(_, _), sans_gain(L, S, S1) ) -> true
         ;   format(user_error, "coord_inchanges : ~w ~w : ni inchangée ni retrait pur : avant ~q, après ~q~n", [N, L, S0-Ne0, S-Ne]), fail )
     ;   true ).
 inchangee_definition(N-L) :-

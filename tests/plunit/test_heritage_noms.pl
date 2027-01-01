@@ -72,10 +72,17 @@
     `partielle`. L'échec d'une base compilée sans DEG est désormais un résultat comme un autre.
     OEDIPAMAAS_INDEX_APRES (requetes_index.pl reconstruit avec le nouveau code) active le contrôle sur
     l'index complet ; sans elle il est sauté, avec un avertissement.
+    DIS (SPEC_DISTINCTION.md v0.2). L'index d'avant, figé, porte encore les distincts(X, Y) entre deux noms que le libellé dit identiques :
+    sa suffisante est insatisfiable et ne peut pas être impliquée. De la suffisante d'AVANT, et d'elle seule, sont retirés les distincts
+    entre deux variables que la v0.2 tient pour établies identiques (identite_par_la_forme.pl : formes (a) et (b), fermeture sur les
+    seules identités établies ; aucun code du moteur). La nécessaire, l'après et les autres conjoints restent ; toutes les assertions
+    restent. Témoins : groupe heritage_noms_controle, tests « dis_* ».
+
     GÉNÉRATIF. Graine 20261226, ou OEDIPAMAAS_GRAINE_HERITAGE ; taille 150, ou OEDIPAMAAS_TAILLE_HERITAGE (par strate) ;
     un échec écrit la graine, la ligne et les violations.  */
 :- encoding(utf8).
 :- use_module(library(plunit)).
+:- use_module(identite_par_la_forme, [sans_identites_etablies/3]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(random)).
@@ -141,6 +148,16 @@ charger :-
     charger_avant,
     assertz(charge).
 
+% les lignes d'un index d'AVANT DIS : la suffisante sans les distincts levés par la v0.2 (libellé lu : libelles_lus:partie/7 ; sans
+% libellé, rien n'est retiré)
+lire_lignes_avant(Fichier, Lignes) :-
+    lire_lignes(Fichier, Ls), maplist(ligne_sous_dis, Ls, Lignes).
+ligne_sous_dis((N-L)-l(T, S0, Ne, St, Rs), (N-L)-l(T, S, Ne, St, Rs)) :-
+    (   S0 = requete(_, F), sub_term(M, F), nonvar(M), M = meme(_, _),
+        libelles_lus:partie(N, L, 1, _, _, _, Phrases)
+    ->  sans_identites_etablies(Phrases, S0, S)
+    ;   S = S0 ).
+
 lire_lignes(Fichier, Lignes) :-
     setup_call_cleanup(open(Fichier, read, S, [encoding(utf8)]), lire_(S, Lignes), close(S)).
 lire_(S, Ls) :-
@@ -152,7 +169,7 @@ lire_(S, Ls) :-
 
 % L'index d'avant doit bien être un index d'AVANT : sinon tout « retrait » serait vide de sens. Erreur, pas de repli.
 charger_avant :-
-    chemin_avant(P), lire_lignes(P, Ls),
+    chemin_avant(P), lire_lignes_avant(P, Ls),
     forall(member((N-L)-R, Ls), ( avant(N, L, _) -> true ; assertz(avant(N, L, R)) )),
     (   avant('71H1451', en, l(_, requete(_, F), _, _, _)), paire_de(F, _-Ks), msort(Ks, ['DAVID', 'GOLIATH']) -> true
     ;   throw(error(domain_error(index_d_avant_l_heritage_corrige, P),
@@ -728,6 +745,28 @@ test(implique_conjonction_perdue_negatif, [fail]) :-
     implique(requete(a, nom(v(x), ['DAVID'])), requete(a, et([nom(v(x), ['DAVID']), type(v(y), tete)]))).
 test(implique_conjonction_ajoutee_negatif, [fail]) :-
     implique(requete(a, et([nom(v(x), ['DAVID']), nom(v(personne), ['DAVID'])])), requete(a, nom(v(x), ['DAVID']))).
+% DIS (v0.2) : « Peter the Martyr » est une épithète (a) ; « Peter, Martyr » sans déterminant n'établit rien
+phrase_dis(epithete, [mot(1, 'Peter', 'Peter', 'PROPN', [], 0, root, 0, 5),
+                      mot(2, the, the, 'DET', ['Definite'='Def', 'PronType'='Art'], 3, det, 6, 9),
+                      mot(3, 'Martyr', 'Martyr', 'PROPN', [], 1, appos, 10, 16)]).
+phrase_dis(virgule_nue, [mot(1, 'Peter', 'Peter', 'PROPN', [], 0, root, 0, 5), mot(2, ',', ',', 'PUNCT', [], 3, punct, 5, 6),
+                         mot(3, 'Martyr', 'Martyr', 'PROPN', [], 1, appos, 7, 13)]).
+dis_avant(requete(a, et([nom(v(e_1_1), ['PETER']), nom(v(e_1_3), ['MARTYR']), type(v(e_1_4), tete), meme(v(e_1_1), v(e_1_3)),
+                         distincts(v(e_1_1), v(e_1_3))]))).
+% la suffisante d'après : celle d'avant privée des conjoints donnés
+dis_apres(Otes, requete(a, et(Cs))) :- dis_avant(requete(a, et(Cs0))), exclude({Otes}/[C]>>memberchk(C, Otes), Cs0, Cs).
+dis_compare(Phrase, Otes) :-
+    phrase_dis(Phrase, Ms), dis_avant(A0), sans_identites_etablies([phrase(Ms)], A0, A), dis_apres(Otes, B), implique(B, A).
+
+test(dis_positif_la_distinction_levee_est_retiree_d_avant) :-
+    assertion(\+ ( dis_avant(A), dis_apres([distincts(v(e_1_1), v(e_1_3))], B), implique(B, A) )),   % témoin : sans retrait, refusé
+    assertion(dis_compare(epithete, [distincts(v(e_1_1), v(e_1_3))])).
+test(dis_negatif_un_autre_conjoint_perdu_fait_toujours_echouer,
+     [forall(member(Perdu, [type(v(e_1_4), tete), meme(v(e_1_1), v(e_1_3)), nom(v(e_1_3), ['MARTYR'])]))]) :-
+    assertion(\+ dis_compare(epithete, [distincts(v(e_1_1), v(e_1_3)), Perdu])).
+test(dis_limite_identite_non_etablie_rien_n_est_retire) :-
+    assertion(\+ dis_compare(virgule_nue, [distincts(v(e_1_1), v(e_1_3))])),
+    assertion(dis_compare(virgule_nue, [])).
 test(implique_liste_vide_limite, [fail]) :- implique(requete(a, nom(v(x), [])), requete(a, nom(v(x), ['DAVID']))).
 test(implique_alternatives_confondues_limite) :-
     implique(requete(a, nom(v(x), ['ABEL'])),
@@ -879,7 +918,7 @@ test(autres_invariants_73A237_en) :-
 
 violations_73A237(Vs) :-
     index_stanza(avant, P0), index_stanza(apres, P1),
-    lire_lignes(P0, L0), lire_lignes(P1, L1),
+    lire_lignes_avant(P0, L0), lire_lignes(P1, L1),
     findall(R, member(('73A237'-en)-R, L0), [R0]), findall(R, member(('73A237'-en)-R, L1), [R1]),
     % précondition : avant E-H, la ligne n'est pas compilee
     assertion(R0 = l(_, _, _, partielle, _)),
@@ -1161,7 +1200,7 @@ charger_apres :-
 :- begin_tests(heritage_noms_index_complet, [condition(apres_disponible), setup((charger, charger_apres))]).
 
 test(memes_lignes_et_invariants) :-
-    chemin_avant(P0), lire_lignes(P0, L0), apres_lu(L1),
+    chemin_avant(P0), lire_lignes_avant(P0, L0), apres_lu(L1),
     lignes_par_cle(L0, A0), lignes_par_cle(L1, A1),
     assoc_to_keys(A0, C0), assoc_to_keys(A1, C1), C0 == C1,
     findall(K-X,
@@ -1173,7 +1212,7 @@ test(memes_lignes_et_invariants) :-
 
 % CHAQUE ligne : la suffisante attendue par l'oracle ; hors héritage H1, suffisante et nécessaire inchangées
 test(suffisantes_conformes_a_l_oracle) :-
-    chemin_avant(P0), lire_lignes(P0, L0), apres_lu(L1),
+    chemin_avant(P0), lire_lignes_avant(P0, L0), apres_lu(L1),
     lignes_par_cle(L0, A0), lignes_par_cle(L1, A1),
     findall(K-X,
             ( gen_assoc(K, A0, V0), get_assoc(K, A1, V1), K = N-L, nth1(I, V0, R0), nth1(I, V1, R1),
@@ -1184,7 +1223,7 @@ test(suffisantes_conformes_a_l_oracle) :-
 
 % les limites connues : l'ensemble des lignes en défaut DANS L'INDEX DU CODE est exactement l'ensemble publié
 test(limite_pertes_du_meme_individu_exactement_publiees) :-
-    chemin_avant(P0), lire_lignes(P0, L0), apres_lu(L1), lignes_par_cle(L0, A0),
+    chemin_avant(P0), lire_lignes_avant(P0, L0), apres_lu(L1), lignes_par_cle(L0, A0),
     findall(K, ( member(K-R1, L1), get_assoc(K, A0, [R0|_]), perte_du_meme_individu(R0, R1) ), D0), sort(D0, D),
     cles_publiees(pertes_publiees, P), memes_ensembles(pertes_dans_l_index, D, P).
 
