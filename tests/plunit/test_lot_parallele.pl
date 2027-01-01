@@ -242,8 +242,10 @@ forme(C, F) :-
 
 lignes_essai([
     _{erreur: null, interruption: null, complet_diagnostic: true,
-      codes: [_{satisfaction: _{statut: "conditionnel"}, usage: _{classe: "a", raison: "r"}},
-              _{satisfaction: _{statut: "etabli"}, usage: _{classe: "a", raison: "r"}}],
+      codes: [_{satisfaction: _{statut: "conditionnel"}, usage: _{classe: "a", raison: "r"},
+                categorie: _{classe: "exploratoire_non_qualifie", raison: "r", strate: null}},      % 1.10 : un code écrit a sa catégorie
+              _{satisfaction: _{statut: "etabli"}, usage: _{classe: "a", raison: "r"},
+                categorie: _{classe: "etabli", raison: "r", strate: null}}],
       versions: _{langues: _{texte: "fr"}}, lecture: _{ancrage: "requis"}} - m(couts{lecture: 1.5, raisonnement: 3.0}, 4.0),
     _{erreur: null, interruption: _{cause: "delai"}, complet_diagnostic: false, codes: [],
       versions: _{langues: _{texte: "en"}}, lecture: _{ancrage: "par_construction"},
