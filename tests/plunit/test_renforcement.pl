@@ -38,6 +38,7 @@
 :- use_module(connaissances_essai, []).
 :- use_module(adaptation_04, [k04/3]).
 :- use_module(familles_d_essai, []).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -342,7 +343,8 @@ type_de_la_famille(g, scene).
 % poser une ligne de la famille Fa dans l'index
 poser_ligne(N, Fa, Su, Ne, St, Rs) :-
     type_de_la_famille(Fa, Ty), familles_d_essai:famille_de_l_index(Ty, Su, Famille),
-    assertz(requetes_index:requete_compilee(N, essai, Ty, Su, Ne, St, Rs, Famille)).
+    assertz(requetes_index:requete_compilee(N, essai, Ty, Su, Ne, St, Rs, Famille)),
+    libelle_d_essai(N, essai).
 % la politique du test : les signatures des lignes de la famille f (libellés « classe ») réellement posées, dans leur langue
 approuver_la_famille_f :-
     findall(E, ( requetes_index:requete_compilee(_, L, classe, Q, _, _, _, _), Q \== aucune,
