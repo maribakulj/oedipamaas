@@ -217,13 +217,19 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
   1. un déterminant qui porte un nombre (« un », « le », « ce » ; « les », « des », « ces ») ;
   2. sans un tel déterminant, et si la graphie de la tête est la même aux deux nombres : l'apposition à un nom propre non coordonné
      (« Sem, fils de Noé ») est un singulier ; à des noms coordonnés (« Sem et Cham, fils de Noé »), un pluriel ;
-  3. le trait `Number` de la tête ;
+  3. le trait `Number` de la tête, **si la graphie distingue les deux nombres** (« son », « sons ») ; pour une graphie invariable sans
+     déterminant ni apposition (« Fils de Noé. »), l'analyseur ne fait que deviner, et son trait ne décide pas ;
   4. sinon, le nombre est indécidable.
 - **Partitif.** Celui de P-5 (`quantification(_, partitif)`) : « l'un des fils de Noé », « one of Noah's sons », « two of the sons of Noah ». Le
   partitif l'emporte sur un pluriel. Un seul code dit ce qu'est un partitif, pour la branche et pour la jonction.
 - **Indécidable : rien ne change**, la jonction a lieu sous hypothèse. C'est une limite déclarée.
-- **Retrait pur.** La règle ne fait qu'empêcher l'assertion de nom relationnel. Aucun autre fait ne change, et aucune liste de noms
-  n'intervient.
+- **Graphie invariable.** En français, une tête dont la forme est égale au lemme et finit par « s », « x » ou « z ». L'anglais n'en a pas
+  parmi les noms relationnels. Deux déterminants en désaccord ne donnent aucun indice.
+- **La même lecture pour la branche.** Un trait `Number` contredit par le déterminant (« le fils » lu `Plur`) n'est pas exposé à la branche :
+  `nombre_grammatical` est alors absent, et le nombre est inconnu (P-5). Sans cela, la branche pourrait désigner le groupe là où la
+  jonction s'abstient.
+- **Retrait pur.** La règle ne fait qu'empêcher l'assertion de nom relationnel, et le fait `nombre_grammatical` contredit. Aucun autre fait
+  ne change, et aucune liste de noms n'intervient.
 - **Invariant I-P7 (nouveau).** Pour une notation relationnelle au pluriel, un texte dont la seule mention est au singulier ou
   partitive ne la désigne ni par la jonction ni par la branche.
 - **Limites déclarées.**
@@ -231,7 +237,7 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
     déjà ; en français, c'est un faux de plus que main.
   - Un numéral sans déterminant (« two sons of Noah », « deux fils de Noé ») ne décide pas : il reste un pluriel.
   - Le cas inverse (notation au singulier, tête au pluriel : « les fils de Filippo ») n'est pas traité.
-  - Une erreur de l'analyseur sur `Number`, sans déterminant, passe dans la règle.
+  - Sans déterminant ni apposition, « fils de Noé » reste joint même s'il s'agit d'un seul fils (« Sem est fils de Noé »).
 
 ## 8. Changements de statut après la fusion de l'héritage des noms (orchestrateur, 28/12, I-P3)
 
