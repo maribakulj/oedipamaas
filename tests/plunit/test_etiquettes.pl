@@ -1,4 +1,4 @@
-/*  L'étiquette d'appui : docs/ETIQUETTE_APPUI.md 1.1, option `etiquettes` de OEDIPAMAAS_SURETE. Tests écrits d'après la
+/*  L'étiquette d'appui : docs/ETIQUETTE_APPUI.md 1.2, option `etiquettes` de OEDIPAMAAS_SURETE. Tests écrits d'après la
     seule spécification, par un autre agent que l'implémenteur. Aucune valeur attendue ne vient d'une sortie du moteur.
     Phrases construites (donnees_portee/cas_etiquettes.pl).
 
@@ -12,12 +12,10 @@
       - l'étiquette d'un mot se lit sur ses témoins d'entité, de nom/4 et de propriété, de portée « represente », non niés ;
       - « regles » d'un code : les règles nommées y sont ; une règle D3 voisine peut s'y ajouter (un nom peut relever de
         plusieurs), mais pas D3-d quand D3-a ou D3-b s'appliquent (§ 3) ; la règle E s'ajoute à la règle D qu'elle
-        corrige (D2 sous E-sujet, D3-b ou D3-d sous E-pluriel) ;
+        corrige (D2 sous E-sujet, D3-b ou D3-d sous E-pluriel, D3-a ou D3-d sous E-sens) ; les doutes se cumulent ;
       - « les mêmes assertions » que D2 à D4 : est étiquetée l'assertion que l'option `discours` retire, et elle seule.
 
-    NON TESTÉ : un complément en « as » / « comme » dont le nom n'est de D2 ni par son groupe ni parce qu'il est désigné
-    (« depicted as a sculptor » avec un sujet commun : « un nom de D2 » se lit de deux façons) ; « montre le modèle comme
-    l'artiste » (l'analyseur rattache « comme l'artiste » au nom) ; un signe sous négation ; « X is not a painter »
+    NON TESTÉ : « montre le modèle comme l'artiste » (l'analyseur rattache « comme l'artiste » au nom) ; un signe sous négation ; « X is not a painter »
     (« mention » est accepté) ; le conflit en français (aucun mot trouvé) ;
     « une assertion niée n'a pas d'étiquette » : une assertion niée n'entre dans aucune preuve, elle ne se voit donc pas dans
     le JSON (seuls l'invariant « aucun témoin nié étiqueté » et l'accord avec `discours` la touchent).
@@ -297,7 +295,7 @@ etiquette_texte(oeuvre, "oeuvre").
 etiquette_texte(mention, "mention").
 etiquette_texte(indetermine, "indetermine").
 
-vocabulaire_des_regles(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sujet"]).
+vocabulaire_des_regles(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sens", "E-sujet"]).
 
 verifie_etiquete(Id, M, Etiquette) :-
     lot_du_doc(Id, Lot), lecture(Lot, [etiquettes], Id, R), portee_du_mot(Id, M, D, F),
@@ -436,8 +434,9 @@ test(s3, [forall(( indetermine(['D2', 'E-sujet'], Id, M), signe_du_cas(es3, Id) 
 test(s3_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es3, Id) ))]) :- verifie_etiquete(Id, M, mention).
 test(s4, [forall(( indetermine(['D2', 'E-sujet'], Id, M), signe_du_cas(es4, Id) ))]) :- verifie_etiquete(Id, M, indetermine).
 test(s4_voisin, [forall(( mention('D2', Id, M), signe_du_cas(es4, Id) ))]) :- verifie_etiquete(Id, M, mention).
-test(d3_non_touche, [forall(( member(Id, [es_d3_en, es4n_objet_en]), oeuvre(_, Id, M) ))]) :-
-    verifie_etiquete(Id, M, oeuvre).
+test(d3_non_touche, [forall(( member(Id, [es_d3_en, es4n_objet_en, es_d3_oeuvre_en, es4n_objet_oeuvre_en]),
+                             attente_du_mot(N, Id, M, E), N \== indetermine(['D2', 'E-sujet']) ))]) :-
+    verifie_etiquete(Id, M, E).
 % « le titre n'est ni analysé ni tenu pour une preuve » : à texte égal, avec et sans titre, mêmes codes et mêmes témoins
 test(titre_seul_change_l_etiquette) :-
     lecture(statique, [etiquettes], es4_accent_fr, res(_, _, C1, _, _)),
@@ -524,6 +523,7 @@ coherentes("oeuvre", Rs) :- forall(member(R, Rs), memberchk(R, ["D3-a", "D3-b", 
 coherentes("indetermine", Rs) :-
     (   memberchk("E-sujet", Rs), memberchk("D2", Rs)
     ;   memberchk("E-pluriel", Rs), ( memberchk("D3-b", Rs) -> true ; memberchk("D3-d", Rs) )
+    ;   memberchk("E-sens", Rs), ( memberchk("D3-a", Rs) -> true ; memberchk("D3-d", Rs) )
     ;   memberchk("D2", Rs), member(R, Rs), memberchk(R, ["D3-a", "D3-b", "D3-c", "D3-d", "D4"])
     ), !.
 
@@ -647,27 +647,34 @@ test(identique_a_l_octet) :-
 
 % --- § 4 : le lecteur sans l'option (arbres figés ; sans base) ; et avec elle, aucune assertion ne change ---------------
 
-lire_ref(Surete, Id, Lecture, Fs) :-
+% Les étiquettes sont demandées par l'option de lecture etiquettes(E) (interface : en-tête d'interpreter/8) : sans elle,
+% le lecteur n'en calcule aucune, et ni « aucune assertion ne change » ni « ressource absente » ne seraient éprouvés.
+lire_ref(Surete, Id, Lecture, Fs, E) :-
     ( Lecture == description -> A = par_construction ; A = requis ),
     arbre_fige(Id, La, T, Ps),
-    avec_surete(Surete, interpretation:interpreter(T, La, Lecture, 0, Ps, Fs, [ancrage(A), recit_rapporte(true)])).
+    avec_surete(Surete, interpretation:interpreter(T, La, Lecture, 0, Ps, Fs,
+                                                   [ancrage(A), recit_rapporte(true), etiquettes(E)])).
 
 :- begin_tests(etiquettes_lecteur_sans_option).
 test(references_presentes) :- aggregate_all(count, ref_lecteur(_, _, _), N), assertion(N >= 20).
 test(identique_a_la_reference, [forall(ref_lecteur(Id, L, Ref))]) :-
-    lire_ref([], Id, L, Fs), assertion(Id-L-Fs == Id-L-Ref).
+    lire_ref([], Id, L, Fs, E), assertion(Id-L-Fs == Id-L-Ref), assertion(Id-L-E == Id-L-[]).
 test(valeurs_voisines, [forall(( member(V, [etiquette, 'Etiquettes', etiquettes_]), ref_lecteur(Id, description, Ref) ))]) :-
-    lire_ref([V], Id, description, Fs), assertion(V-Id-Fs == V-Id-Ref).
+    lire_ref([V], Id, description, Fs, E), assertion(V-Id-Fs == V-Id-Ref), assertion(V-Id-E == V-Id-[]).
 :- end_tests(etiquettes_lecteur_sans_option).
 
 :- begin_tests(etiquettes_lecteur_avec_option, [condition(base_ou_saut)]).
 % toute assertion de la lecture sans l'option est là, inchangée (portées, polarités, modalités comprises)
 test(aucune_assertion_ne_change, [forall(ref_lecteur(Id, L, Ref))]) :-
-    lire_ref([etiquettes], Id, L, Fs),
+    lire_ref([etiquettes], Id, L, Fs, E), assertion(is_list(E)),
     exclude([A]>>memberchk(A, Fs), Ref, Manquantes), assertion(Id-L-Manquantes == Id-L-[]),
     forall(( member(K, [portee, polarite, modalite, enonciateur]), G =.. [K, _, _] ),
            ( aggregate_all(count, member(G, Fs), N1), aggregate_all(count, member(G, Ref), N0),
              assertion(Id-K-N1 == Id-K-N0) )).
+% le calcul des étiquettes a bien lieu sur ces arbres (sans quoi le test ci-dessus ne dirait rien)
+test(des_etiquettes_sont_calculees) :-
+    aggregate_all(count, ( ref_lecteur(Id, description, _), lire_ref([etiquettes], Id, description, _, E), E \== [] ), N),
+    assertion(N > 0).
 :- end_tests(etiquettes_lecteur_avec_option).
 
 % --- § 2 : les deux classes nouvelles ----------------------------------------------------------------------------------
@@ -751,7 +758,7 @@ test(sortie_avec_l_option_conforme,
     assertion(( Id \== aucun, memberchk(perimetre, Ks), memberchk(perimetre_appui, Ks) )),
     valider_sortie(J, Es), assertion(Id-Es == Id-[]).
 test(accepte, [forall(member(E-Rs, ["mention"-["D2"], "oeuvre"-["D3-a"],
-                                   "indetermine"-["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sujet"]]))]) :-
+                                   "indetermine"-["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sens", "E-sujet"]]))]) :-
     injecte(E, Rs, J), valider_sortie(J, Es), assertion(E-Es == E-[]).
 test(refuse, [forall(mutation(M))]) :-
     injecte("mention", ["D2"], J0), valider_sortie(J0, Es0), assertion(Es0 == []),
@@ -773,7 +780,7 @@ enfant_ressource(Mode, Id, Surete) :-
     ->  assertz(wordnet:s(100000001, 1, cup, n, 1, 0)), assertz(wordnet:lexfile(100000001, 'noun.artifact')),
         assertz(wordnet:hyp(100000001, 100000002))
     ;   true ),
-    (   catch(lire_ref(Surete, Id, description, _), error(F, _), true)
+    (   catch(lire_ref(Surete, Id, description, _, _), error(F, _), true)
     ->  ( nonvar(F) -> format("ERREUR ~q~n", [F]) ; format("SANS_ERREUR~n") )
     ;   format("ECHEC~n") ).
 
