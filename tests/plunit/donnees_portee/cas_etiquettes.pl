@@ -1,0 +1,407 @@
+/*  Les phrases de tests/plunit/test_etiquettes.pl et les attentes, tirées de la seule spécification
+    docs/ETIQUETTE_APPUI.md 1.0 (avec docs/DISCOURS_SUR_L_OEUVRE.md, § 2, pour les noms reconnus). Phrases construites.
+
+    doc(Id, Langue, Genre, Texte, Extras)     Extras : [titre(T)], [strict]
+    mention(Regle, Id, Mot), oeuvre(Regle, Id, Mot), indetermine(Regles, Id, Mot)
+                                              Mot, ou Mot-K pour la K-ième occurrence
+    sans_etiquette(Regle, Id, Mot)            le mot a un témoin « represente » et n'a pas d'étiquette
+    sans_temoin_etiquete(Regle, Id, Mot)      aucune étiquette sur le mot, sans exiger de témoin (portée autre que
+                                              « represente », ancrage requis)  */
+
+% =====================================================================================================================
+% § 2 : D2 -> mention
+% =====================================================================================================================
+doc(d2_des_en, en, description, "The artist holds a lion.", []).
+doc(d2_des_fr, fr, description, "L'artiste tient un lion.", []).
+doc(d2_pos_en, en, description, "His sculptor holds a rose.", []).
+doc(d2_pos_fr, fr, description, "Son sculpteur tient une rose.", []).
+doc(d2_app_en, en, description, "Tovan, a painter, holds a lion.", []).
+doc(d2_app_fr, fr, description, "Tovan, peintre, tient un lion.", []).
+doc(d2_comp_en, en, description, "The painter Tovan holds a rose.", []).
+doc(d2_comp_fr, fr, description, "Le peintre Delorme tient une rose.", []).
+doc(d2_attr_en, en, description, "Tovan is a sculptor.", []).
+doc(d2_attr_fr, fr, description, "Delorme est un sculpteur.", []).
+doc(d2_as_en, en, description, "Tovan works as a printmaker.", []).
+doc(d2_as_fr, fr, description, "Delorme travaille en tant que peintre.", []).
+doc(d2_prop_fr, fr, description, "Le célèbre artiste tient un lion.", []).
+doc(d2_plur_en, en, description, "The artists hold a lion.", []).
+doc(d2_plur_fr, fr, description, "Les artistes tiennent un lion.", []).
+
+mention('D2', d2_des_en, artist).          sans_etiquette('D2', d2_des_en, lion).
+mention('D2', d2_des_fr, artiste).         sans_etiquette('D2', d2_des_fr, lion).
+mention('D2', d2_pos_en, sculptor).        sans_etiquette('D2', d2_pos_en, rose).
+mention('D2', d2_pos_fr, sculpteur).       sans_etiquette('D2', d2_pos_fr, rose).
+mention('D2', d2_app_en, painter).         sans_etiquette('D2', d2_app_en, lion).
+mention('D2', d2_app_fr, peintre).         sans_etiquette('D2', d2_app_fr, lion).
+mention('D2', d2_comp_en, painter).        sans_etiquette('D2', d2_comp_en, rose).
+mention('D2', d2_comp_fr, peintre).        sans_etiquette('D2', d2_comp_fr, rose).
+mention('D2', d2_attr_en, sculptor).
+mention('D2', d2_attr_fr, sculpteur).
+mention('D2', d2_as_en, printmaker).
+mention('D2', d2_as_fr, peintre).
+mention('D2', d2_prop_fr, artiste).
+mention('D2', d2_prop_fr, 'célèbre').      % « les mêmes assertions (entité, nom/4, propriétés) »
+% limite : un pluriel reconnu par D2 reste une mention (E-pluriel ne vaut que pour D3-d seule)
+mention('D2', d2_plur_en, artists).
+mention('D2', d2_plur_fr, artistes).
+
+% voisins : un praticien que D2 ne reconnaît pas, ou ancré
+doc(d2n_chevalet_en, en, description, "A painter at his easel.", []).
+doc(d2n_chevalet_fr, fr, description, "Un peintre à son chevalet.", []).
+doc(d2n_paris_en, en, description, "A Paris painter holds a lion.", []).
+doc(d2n_venise_fr, fr, description, "Un peintre de Venise tient un lion.", []).
+doc(d2n_modele_en, en, description, "Anna paints her brother as a sculptor.", []).
+doc(d2n_modele_fr, fr, description, "Anna peint son frère en sculpteur.", []).
+doc(d2n_ancre_en, en, description, "This image depicts the performance artist Tovan.", []).
+doc(d2n_ancre_fr, fr, description, "La gravure représente le peintre Marc Delorme.", []).
+
+sans_etiquette('D2', d2n_chevalet_en, painter).
+sans_etiquette('D2', d2n_chevalet_fr, peintre).
+sans_etiquette('D2', d2n_paris_en, painter).
+sans_etiquette('D2', d2n_venise_fr, peintre).
+sans_etiquette('D2', d2n_modele_en, sculptor).
+sans_etiquette('D2', d2n_modele_fr, sculpteur).
+sans_etiquette('D2', d2n_ancre_en, artist).
+sans_etiquette('D2', d2n_ancre_fr, peintre).
+
+% =====================================================================================================================
+% § 2 : D3-a, D3-b, D3-c, D3-d au singulier -> oeuvre
+% =====================================================================================================================
+doc(d3a_en, en, description, "This cup is decorated with a lion.", []).
+doc(d3a_fr, fr, description, "Cette coupe est ornée d'un lion.", []).
+doc(d3an_indef_en, en, description, "A cup stands on a table. This cup holds a rose.", []).
+doc(d3an_indef_fr, fr, description, "Une coupe est sur une table. Cette coupe contient une rose.", []).
+doc(d3a_ancre_en, en, description, "The photograph shows this cup.", []).
+doc(d3a_ancre_fr, fr, description, "La photographie montre cette assiette.", []).
+
+oeuvre('D3-a', d3a_en, cup).       sans_etiquette('D3-a', d3a_en, lion).
+oeuvre('D3-a', d3a_fr, coupe).     sans_etiquette('D3-a', d3a_fr, lion).
+sans_etiquette('D3-a', d3an_indef_en, cup-1).  sans_etiquette('D3-a', d3an_indef_en, cup-2).
+sans_etiquette('D3-a', d3an_indef_fr, coupe-1).  sans_etiquette('D3-a', d3an_indef_fr, coupe-2).
+sans_etiquette('D3-a', d3a_ancre_en, cup).
+sans_etiquette('D3-a', d3a_ancre_fr, assiette).
+
+doc(d3b_en, en, description, "The sculpture stands in a garden.", []).
+doc(d3b_fr, fr, description, "La sculpture se dresse dans un jardin.", []).
+doc(d3b_her_en, en, description, "Her statues stand in a garden.", []).
+doc(d3b_ses_fr, fr, description, "Ses statues se dressent dans un jardin.", []).
+doc(d3b_each_en, en, description, "Each statue holds a rose.", []).
+doc(d3b_chaque_fr, fr, description, "Chaque statue tient une rose.", []).
+doc(d3bn_indef_en, en, description, "A sculpture stands in a garden.", []).
+doc(d3bn_indef_fr, fr, description, "Une sculpture se dresse dans un jardin.", []).
+doc(d3b_ancre_en, en, description, "The photograph shows the sculpture.", []).
+doc(d3b_ancre_fr, fr, description, "La photographie montre la sculpture.", []).
+
+oeuvre('D3-b', d3b_en, sculpture).       sans_etiquette('D3-b', d3b_en, garden).
+oeuvre('D3-b', d3b_fr, sculpture).       sans_etiquette('D3-b', d3b_fr, jardin).
+% limite : un pluriel reconnu par D3-b n'est pas « par D3-d seulement »
+oeuvre('D3-b', d3b_her_en, statues).
+oeuvre('D3-b', d3b_ses_fr, statues).
+oeuvre('D3-b', d3b_each_en, statue).     sans_etiquette('D3-b', d3b_each_en, rose).
+oeuvre('D3-b', d3b_chaque_fr, statue).   sans_etiquette('D3-b', d3b_chaque_fr, rose).
+sans_etiquette('D3-b', d3bn_indef_en, sculpture).
+sans_etiquette('D3-b', d3bn_indef_fr, sculpture).
+sans_etiquette('D3-b', d3b_ancre_en, sculpture).
+sans_etiquette('D3-b', d3b_ancre_fr, sculpture).
+
+doc(d3c_en, en, description, "This set of fan paintings shows a ship.", []).
+doc(d3c_fr, fr, description, "Cette série de gravures montre un navire.", []).
+doc(d3c_ancre_en, en, description, "The photograph shows this set of fan paintings.", []).
+doc(d3c_ancre_fr, fr, description, "La photographie montre cette série de gravures.", []).
+
+oeuvre('D3-a', d3c_en, set).
+oeuvre('D3-c', d3c_en, paintings).       % limite : pluriel reconnu par D3-c, non par D3-d seule
+oeuvre('D3-c', d3c_en, fan).
+sans_etiquette('D3-c', d3c_en, ship).
+oeuvre('D3-a', d3c_fr, 'série').
+oeuvre('D3-c', d3c_fr, gravures).
+sans_etiquette('D3-c', d3c_fr, navire).
+sans_etiquette('D3-c', d3c_ancre_en, paintings).
+sans_etiquette('D3-c', d3c_ancre_fr, gravures).
+
+doc(d3d_sous_en, en, description, "A dog is under the painting.", []).
+doc(d3d_sous_fr, fr, description, "Un chien est couché sous le tableau.", []).
+doc(d3d_photo_en, en, description, "In a photograph, a lion sleeps.", []).
+doc(d3d_fresque_fr, fr, description, "Dans une fresque, un lion est couché.", []).
+doc(d3d_admire_en, en, description, "A woman admires the statue.", []).
+doc(d3d_admire_fr, fr, description, "Une femme admire la statue.", []).
+doc(d3dn_foret_en, en, description, "In a forest, a lion sleeps.", []).
+doc(d3dn_foret_fr, fr, description, "Dans une forêt, un lion est couché.", []).
+doc(d3dn_brule_en, en, description, "A man burns the painting.", []).
+doc(d3dn_brule_fr, fr, description, "Un homme brûle le tableau.", []).
+
+oeuvre('D3-d', d3d_sous_en, painting).     sans_etiquette('D3-d', d3d_sous_en, dog).
+oeuvre('D3-d', d3d_sous_fr, tableau).      sans_etiquette('D3-d', d3d_sous_fr, chien).
+oeuvre('D3-d', d3d_photo_en, photograph).  sans_etiquette('D3-d', d3d_photo_en, lion).
+oeuvre('D3-d', d3d_fresque_fr, fresque).   sans_etiquette('D3-d', d3d_fresque_fr, lion).
+oeuvre('D3-d', d3d_admire_en, statue).     sans_etiquette('D3-d', d3d_admire_en, woman).
+oeuvre('D3-d', d3d_admire_fr, statue).     sans_etiquette('D3-d', d3d_admire_fr, femme).
+sans_etiquette('D3-d', d3dn_foret_en, forest).
+sans_etiquette('D3-d', d3dn_foret_fr, 'forêt').
+sans_etiquette('D3-d', d3dn_brule_en, painting).
+sans_etiquette('D3-d', d3dn_brule_fr, tableau).
+
+% =====================================================================================================================
+% § 2 : E-pluriel (un pluriel reconnu par D3-d seulement) ; voisins au singulier : les d3d_* ci-dessus
+% =====================================================================================================================
+doc(ep_sous_en, en, description, "A dog is under the paintings.", []).
+doc(ep_sous_fr, fr, description, "Un chien est couché sous les tableaux.", []).
+doc(ep_admire_en, en, description, "A woman admires the statues.", []).
+doc(ep_admire_fr, fr, description, "Une femme admire les statues.", []).
+doc(ep_photo_en, en, description, "In photographs, a lion sleeps.", []).
+
+indetermine(['D3-d', 'E-pluriel'], ep_sous_en, paintings).
+indetermine(['D3-d', 'E-pluriel'], ep_sous_fr, tableaux).
+indetermine(['D3-d', 'E-pluriel'], ep_admire_en, statues).
+indetermine(['D3-d', 'E-pluriel'], ep_admire_fr, statues).
+indetermine(['D3-d', 'E-pluriel'], ep_photo_en, photographs).
+sans_etiquette('E-pluriel', ep_sous_en, dog).
+sans_etiquette('E-pluriel', ep_photo_en, lion).
+
+% =====================================================================================================================
+% § 2 : D4 -> oeuvre ; D4 ne regarde pas l'ancre
+% =====================================================================================================================
+doc(d4_pencil_en, en, description, "Pencil on paper.", []).
+doc(d4_silk_en, en, description, "Silk and wool.", []).
+doc(d4_plume_fr, fr, description, "Plume et encre brune.", []).
+doc(d4_soie_fr, fr, description, "Soie et laine.", []).
+doc(d4_dessin_fr, fr, description, "Dessin d'un lion.", []).
+doc(d4_fond_en, en, description, "Silk and wool in the foreground.", []).
+doc(d4_fond_fr, fr, description, "Soie et laine au premier plan.", []).
+doc(d4n_phrase_en, en, description, "The pencil lies on the paper.", []).
+doc(d4n_phrase_fr, fr, description, "Le crayon roule sur le papier.", []).
+
+oeuvre('D4', d4_pencil_en, 'Pencil').
+% limite : une assertion de portée « oeuvre » (le support dans la lecture de base) ne reçoit pas d'étiquette
+sans_temoin_etiquete('D4', d4_pencil_en, paper).
+oeuvre('D4', d4_silk_en, 'Silk').      oeuvre('D4', d4_silk_en, wool).
+oeuvre('D4', d4_plume_fr, 'Plume').
+oeuvre('D4', d4_soie_fr, 'Soie').      oeuvre('D4', d4_soie_fr, laine).
+oeuvre('D4', d4_dessin_fr, 'Dessin').  sans_etiquette('D4', d4_dessin_fr, lion).
+oeuvre('D4', d4_fond_en, 'Silk').      oeuvre('D4', d4_fond_en, wool).
+oeuvre('D4', d4_fond_fr, 'Soie').      oeuvre('D4', d4_fond_fr, laine).
+sans_etiquette('D4', d4n_phrase_en, pencil).
+sans_etiquette('D4', d4n_phrase_fr, crayon).
+
+% =====================================================================================================================
+% § 2 : conflit (oeuvre et mention) -> indetermine. « sketcher » : un sens de dessinateur (D2) et un sens d'instrument
+% d'écriture (D4, matière ou outil). En français, aucun mot de ce genre n'a été trouvé dans WOLF.
+% =====================================================================================================================
+doc(conflit_en, en, description, "Silk, wool and her sketcher.", []).
+doc(conflitn_en, en, description, "Her sketcher holds a rose.", []).
+
+indetermine(['D2', 'D4'], conflit_en, sketcher).
+oeuvre('D4', conflit_en, 'Silk').
+oeuvre('D4', conflit_en, wool).
+mention('D2', conflitn_en, sketcher).
+
+% =====================================================================================================================
+% § 3 : un code appuyé par des preuves de plusieurs mots
+% =====================================================================================================================
+doc(s3_mixte_en, en, description, "The artist holds a lion. This sculpture stands in a garden.", []).
+doc(s3_mixte_fr, fr, description, "L'artiste tient un lion. Cette sculpture se dresse dans un jardin.", []).
+doc(s3_mention_en, en, description, "The artist holds a lion. The sculptor holds a rose.", []).
+doc(s3_mention_fr, fr, description, "L'artiste tient un lion. Le sculpteur tient une rose.", []).
+
+mention('D2', s3_mixte_en, artist).      oeuvre('D3-a', s3_mixte_en, sculpture).
+mention('D2', s3_mixte_fr, artiste).     oeuvre('D3-a', s3_mixte_fr, sculpture).
+mention('D2', s3_mention_en, artist).    mention('D2', s3_mention_en, sculptor).
+mention('D2', s3_mention_fr, artiste).   mention('D2', s3_mention_fr, sculpteur).
+
+% =====================================================================================================================
+% § 2 : E-sujet. S1 : un nom de la classe autoportrait
+% =====================================================================================================================
+doc(es1_obj_en, en, description, "The artist drew a self-portrait.", []).
+doc(es1_obj_fr, fr, description, "L'artiste dessine un autoportrait.", []).
+doc(es1_loin_en, en, description, "The artist holds a lion. A self-portrait is on the wall.", []).
+doc(es1_loin_fr, fr, description, "L'artiste tient un lion. Un autoportrait est accroché au mur.", []).
+doc(es1_plur_fr, fr, description, "Le peintre Delorme tient une rose. Des autoportraits sont accrochés au mur.", []).
+doc(es1_tout_en, en, description, "The sculptor holds a lion. The artist drew a self-portrait.", []).
+doc(es1n_paysage_en, en, description, "The artist holds a lion. A landscape is on the wall.", []).
+doc(es1n_paysage_fr, fr, description, "L'artiste tient un lion. Un paysage est accroché au mur.", []).
+doc(es1n_portrait_en, en, description, "The artist holds a lion. A portrait is on the wall.", []).
+doc(es1n_portrait_fr, fr, description, "L'artiste tient un lion. Un portrait est accroché au mur.", []).
+
+indetermine(['D2', 'E-sujet'], es1_obj_en, artist).
+indetermine(['D2', 'E-sujet'], es1_obj_fr, artiste).
+indetermine(['D2', 'E-sujet'], es1_loin_en, artist).
+indetermine(['D2', 'E-sujet'], es1_loin_fr, artiste).
+indetermine(['D2', 'E-sujet'], es1_plur_fr, peintre).
+indetermine(['D2', 'E-sujet'], es1_tout_en, sculptor).
+indetermine(['D2', 'E-sujet'], es1_tout_en, artist).
+mention('D2', es1n_paysage_en, artist).
+mention('D2', es1n_paysage_fr, artiste).
+mention('D2', es1n_portrait_en, artist).      % un « portrait » sans complément n'est ni S1 ni S2
+mention('D2', es1n_portrait_fr, artiste).
+
+% S2 : un « portrait » dont le complément est un nom de D2, ou partage un nom propre avec le groupe d'un nom de D2
+doc(es2_d2_en, en, description, "A portrait of the artist is on the wall. The painter Tovan holds a rose.", []).
+doc(es2_d2_fr, fr, description, "Un portrait de l'artiste est accroché au mur. Le peintre Delorme tient une rose.", []).
+doc(es2_poss_en, en, description, "Tovan's portrait is on the wall. The painter Tovan holds a rose.", []).
+doc(es2_nom_fr, fr, description, "Le portrait de Tovan est accroché au mur. Le peintre Tovan tient une rose.", []).
+doc(es2_flat_en, en, description, "Portrait of Elmer Tovan. Tovan, a painter, holds a rose.", []).
+doc(es2_accent_fr, fr, description, "Un portrait de Remy est accroché au mur. Le peintre Rémy tient une rose.", []).
+doc(es2_trois_en, en, description, "Portrait of Lee. The painter Lee holds a rose.", []).
+doc(es2n_deux_en, en, description, "Portrait of Wu. The painter Wu holds a rose.", []).
+doc(es2n_tiers_en, en, description, "Portrait of a lady. The painter Tovan holds a rose.", []).
+doc(es2n_tiers_fr, fr, description, "Portrait d'une dame. Le peintre Delorme tient une rose.", []).
+doc(es2n_autre_en, en, description, "Orsini's portrait is on the wall. The painter Tovan holds a rose.", []).
+doc(es2n_autre_fr, fr, description, "Le portrait d'Orsini est accroché au mur. Le peintre Delorme tient une rose.", []).
+doc(es2n_marchand_en, en, description, "A portrait of a merchant is on the wall. The artist holds a brush.", []).
+doc(es2n_marchand_fr, fr, description, "Un portrait d'un marchand est accroché au mur. L'artiste tient un pinceau.", []).
+
+indetermine(['D2', 'E-sujet'], es2_d2_en, painter).
+indetermine(['D2', 'E-sujet'], es2_d2_fr, peintre).
+indetermine(['D2', 'E-sujet'], es2_poss_en, painter).
+indetermine(['D2', 'E-sujet'], es2_nom_fr, peintre).
+indetermine(['D2', 'E-sujet'], es2_flat_en, painter).
+indetermine(['D2', 'E-sujet'], es2_accent_fr, peintre).
+indetermine(['D2', 'E-sujet'], es2_trois_en, painter).
+mention('D2', es2n_deux_en, painter).          % « les mots d'au moins trois lettres »
+mention('D2', es2n_tiers_en, painter).
+mention('D2', es2n_tiers_fr, peintre).
+mention('D2', es2n_autre_en, painter).
+mention('D2', es2n_autre_fr, peintre).
+mention('D2', es2n_marchand_en, artist).
+mention('D2', es2n_marchand_fr, artiste).
+
+% S3 : un nom de D2 objet d'un verbe de figuration, ou ce verbe a un objet réfléchi
+doc(es3_obj_en, en, description, "The face represents the artist.", []).
+doc(es3_obj_fr, fr, description, "Le visage représente l'artiste.", []).
+doc(es3_tout_en, en, description, "The statue depicts the sculptor. The painter Tovan holds a rose.", []).
+doc(es3_tout_fr, fr, description, "La statue représente le sculpteur. Le peintre Delorme tient une rose.", []).
+doc(es3_himself_en, en, description, "He represents himself. The artist holds a brush.", []).
+doc(es3_herself_en, en, description, "She depicts herself with a lyre. The artist holds a brush.", []).
+doc(es3_as_en, en, description, "He presents himself as a hunter. The artist holds a brush.", []).
+doc(es3_shows_en, en, description, "He shows himself. The artist holds a brush.", []).
+doc(es3_se_fr, fr, description, "Il se représente. L'artiste tient un pinceau.", []).
+doc(es3_montre_fr, fr, description, "Il se montre. L'artiste tient un pinceau.", []).
+doc(es3n_marchand_en, en, description, "The statue depicts a merchant. The artist holds a brush.", []).
+doc(es3n_marchand_fr, fr, description, "La statue représente un marchand. L'artiste tient un pinceau.", []).
+doc(es3n_chasseur_en, en, description, "He presents a hunter. The artist holds a brush.", []).
+doc(es3n_chasseur_fr, fr, description, "Il représente un chasseur. L'artiste tient un pinceau.", []).
+doc(es3n_lave_en, en, description, "He washes himself near a well. The artist holds a brush.", []).
+doc(es3n_lave_fr, fr, description, "Il se lave près d'un puits. L'artiste tient un pinceau.", []).
+doc(es3n_admire_en, en, description, "A woman admires the sculptor. The painter Tovan holds a rose.", []).
+doc(es3n_admire_fr, fr, description, "Une femme admire le sculpteur. Le peintre Delorme tient une rose.", []).
+
+indetermine(['D2', 'E-sujet'], es3_obj_en, artist).
+indetermine(['D2', 'E-sujet'], es3_obj_fr, artiste).
+indetermine(['D2', 'E-sujet'], es3_tout_en, painter).
+indetermine(['D2', 'E-sujet'], es3_tout_fr, peintre).
+indetermine(['D2', 'E-sujet'], es3_himself_en, artist).
+indetermine(['D2', 'E-sujet'], es3_herself_en, artist).
+indetermine(['D2', 'E-sujet'], es3_as_en, artist).
+indetermine(['D2', 'E-sujet'], es3_shows_en, artist).
+indetermine(['D2', 'E-sujet'], es3_se_fr, artiste).
+indetermine(['D2', 'E-sujet'], es3_montre_fr, artiste).
+mention('D2', es3n_marchand_en, artist).
+mention('D2', es3n_marchand_fr, artiste).
+mention('D2', es3n_chasseur_en, artist).
+mention('D2', es3n_chasseur_fr, artiste).
+mention('D2', es3n_lave_en, artist).
+mention('D2', es3n_lave_fr, artiste).
+mention('D2', es3n_admire_en, painter).
+mention('D2', es3n_admire_fr, peintre).
+
+% S4 : le titre déclaré contient un nom propre du groupe d'un nom de D2 ; sans casse ni accents, trois lettres au moins
+doc(es4_en, en, description, "Paul Signac, a painter, holds a rose.", [titre("Paul Signac")]).
+doc(es4_fr, fr, description, "Paul Signac, peintre, tient une rose.", [titre("Paul Signac")]).
+doc(es4_casse_en, en, description, "The painter Paul Signac holds a brush.", [titre("SIGNAC")]).
+doc(es4_accent_fr, fr, description, "Le peintre Édouard Vidal tient une rose.", [titre("EDOUARD VIDAL")]).
+doc(es4_accent2_fr, fr, description, "Le peintre Edouard Vidal tient une rose.", [titre("Édouard")]).
+doc(es4_dates_fr, fr, description, "Le peintre Édouard Vidal tient une rose.", [titre("Vidal, Édouard (1891-1950)")]).
+doc(es4_trois_en, en, description, "The painter Lee holds a rose.", [titre("Lee")]).
+doc(es4_attr_en, en, description, "Tovan is a sculptor.", [titre("Tovan")]).
+doc(es4_as_en, en, description, "Tovan works as a printmaker.", [titre("Tovan")]).
+doc(es4n_sans_fr, fr, description, "Le peintre Édouard Vidal tient une rose.", []).
+doc(es4n_autre_en, en, description, "Paul Signac, a painter, holds a rose.", [titre("Camille Roux")]).
+doc(es4n_autre_fr, fr, description, "Paul Signac, peintre, tient une rose.", [titre("Camille Roux")]).
+doc(es4n_generique_en, en, description, "The painter Tovan holds a rose.", [titre("The painter")]).
+doc(es4n_deux_en, en, description, "The painter Wu holds a rose.", [titre("Wu")]).
+doc(es4n_lieu_en, en, description, "The painter Tovan holds a rose near Signac.", [titre("Signac")]).
+doc(es4n_designe_en, en, description, "Tovan holds a lion. The artist holds a brush.", [titre("Tovan")]).
+doc(es4n_objet_en, en, description, "This cup is decorated with a lion.", [titre("Signac")]).
+
+indetermine(['D2', 'E-sujet'], es4_en, painter).
+indetermine(['D2', 'E-sujet'], es4_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_casse_en, painter).
+indetermine(['D2', 'E-sujet'], es4_accent_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_accent2_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_dates_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_trois_en, painter).
+indetermine(['D2', 'E-sujet'], es4_attr_en, sculptor).
+indetermine(['D2', 'E-sujet'], es4_as_en, printmaker).
+mention('D2', es4n_sans_fr, peintre).
+mention('D2', es4n_autre_en, painter).
+mention('D2', es4n_autre_fr, peintre).
+mention('D2', es4n_generique_en, painter).
+mention('D2', es4n_deux_en, painter).
+mention('D2', es4n_lieu_en, painter).          % « Signac » n'est pas du groupe
+mention('D2', es4n_designe_en, artist).        % « the artist », désigné, n'a pas de nom propre dans son groupe
+oeuvre('D3-a', es4n_objet_en, cup).
+
+% E-sujet ne change que D2
+doc(es_d3_en, en, description, "This cup is decorated with a lion. The artist drew a self-portrait.", []).
+oeuvre('D3-a', es_d3_en, cup).
+indetermine(['D2', 'E-sujet'], es_d3_en, artist).
+
+% =====================================================================================================================
+% § 2 : « quand l'ancrage est acquis par construction ; sans effet sinon »
+% =====================================================================================================================
+doc(ar_notice_fr, fr, notice, "Soie et laine au premier plan.", []).
+doc(ar_notice_en, en, notice, "Silk and wool in the foreground.", []).
+doc(ar_cartel_en, en, cartel, "Silk and wool in the foreground.", []).
+doc(ar_savant_fr, fr, savant, "Soie et laine au premier plan.", []).
+doc(ar_strict_en, en, inconnu, "Silk and wool in the foreground.", [strict]).
+doc(ar_notice_cup_en, en, notice, "This cup is decorated with a lion.", []).
+doc(ar_notice_art_en, en, notice, "The artist drew a self-portrait.", []).
+% positif voisin : genre inconnu non strict, lu comme une description
+doc(ar_inconnu_en, en, inconnu, "This cup is decorated with a lion.", []).
+
+sans_etiquette('ancrage', ar_notice_fr, 'Soie').
+sans_etiquette('ancrage', ar_notice_en, 'Silk').
+sans_etiquette('ancrage', ar_cartel_en, 'Silk').
+sans_etiquette('ancrage', ar_savant_fr, 'Soie').
+sans_etiquette('ancrage', ar_strict_en, 'Silk').
+sans_temoin_etiquete('ancrage', ar_notice_cup_en, cup).
+sans_temoin_etiquete('ancrage', ar_notice_art_en, artist).
+oeuvre('D3-a', ar_inconnu_en, cup).
+
+% =====================================================================================================================
+% Le générateur : des fragments (un fragment, une phrase), composés au hasard
+% =====================================================================================================================
+% praticien(Langue, Fragment, Mot, NomPropreDuGroupe ou aucun) : un nom de D2 non ancré
+praticien(en, "The artist holds a lion.", artist, aucun).
+praticien(en, "His sculptor holds a rose.", sculptor, aucun).
+praticien(en, "The painter Tovan holds a rose.", painter, "Tovan").
+praticien(en, "Tovan works as a printmaker.", printmaker, "Tovan").
+praticien(fr, "L'artiste tient un lion.", artiste, aucun).
+praticien(fr, "Son sculpteur tient une rose.", sculpteur, aucun).
+praticien(fr, "Le peintre Delorme tient une rose.", peintre, "Delorme").
+praticien(fr, "Delorme est un sculpteur.", sculpteur, "Delorme").
+% signe(Langue, Fragment, Signe)
+signe(en, "A self-portrait is on the wall.", s1).
+signe(en, "A portrait of the artist is on the wall.", s2).
+signe(en, "The face represents the artist.", s3).
+signe(en, "He represents himself.", s3).
+signe(fr, "Un autoportrait est accroché au mur.", s1).
+signe(fr, "Un portrait de l'artiste est accroché au mur.", s2).
+signe(fr, "Le visage représente l'artiste.", s3).
+signe(fr, "Il se représente.", s3).
+% voisin(Langue, Fragment) : le même genre de phrase, sans signe
+voisin(en, "A landscape is on the wall.").
+voisin(en, "A portrait of a merchant is on the wall.").
+voisin(en, "The statue depicts a merchant.").
+voisin(en, "He washes himself near a well.").
+voisin(fr, "Un paysage est accroché au mur.").
+voisin(fr, "Un portrait d'un marchand est accroché au mur.").
+voisin(fr, "La statue représente un marchand.").
+voisin(fr, "Il se lave près d'un puits.").
+% objet(Langue, Fragment, Mot, Etiquette) : un nom de D3 ; E-sujet ne le touche pas
+objet(en, "This cup is decorated with a lion.", cup, oeuvre).
+objet(en, "A dog is under the paintings.", paintings, indetermine).
+objet(en, "A woman admires the statue.", statue, oeuvre).
+objet(fr, "Cette coupe est ornée d'un lion.", coupe, oeuvre).
+objet(fr, "Un chien est couché sous les tableaux.", tableaux, indetermine).
+objet(fr, "Une femme admire la statue.", statue, oeuvre).
