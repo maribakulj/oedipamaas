@@ -10,6 +10,7 @@
 :- use_module('../../oedipamaas/socle/sortie_noyau', []).
 :- use_module(connaissances_essai, []).
 :- use_module(adaptation_04, [k04/3]).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 
 sig(F, S) :- signature(classe, requete(n, F), S).
 
@@ -30,6 +31,16 @@ test(une_variable_aucune_paire, [true(Ps == [])]) :-
     paires_libres(et([type(v(x), a), type(v(x), b)]), Ps).
 test(deux_roles_coargumentale, [true(Ps == [paire(v(x), v(y), coargumentale)])]) :-
     paires_libres(et([evenement(v(e), tuer), role(v(e), agent, v(x)), role(v(e), patient, v(y))]), Ps).
+% V5 : les rôles se lisent à meme près
+test(coargumentale_a_meme_pres, [true(Ps == [paire(v(x), v(y), coargumentale), paire(v(x1), v(y), coargumentale)])]) :-
+    paires_libres(et([evenement(v(e), tuer), role(v(e), agent, v(x1)), role(v(e), patient, v(y)), type(v(x), a),
+                      meme(v(x), v(x1))]), Ps).
+test(coargumentale_a_meme_pres_des_deux_cotes, [true(N-Natures == 4-[coargumentale])]) :-
+    paires_libres(et([evenement(v(e), tuer), role(v(e), agent, v(x1)), role(v(e), patient, v(y1)), type(v(x), a), type(v(y), b),
+                      meme(v(x), v(x1)), meme(v(y), v(y1))]), Ps),
+    length(Ps, N), findall(Nat, member(paire(_, _, Nat), Ps), Ns), sort(Ns, Natures).
+test(deux_evenements_paire_simple, [true(Ps == [paire(v(x), v(y), simple)])]) :-
+    paires_libres(et([evenement(v(e), tuer), evenement(v(f), fuir), role(v(e), agent, v(x)), role(v(f), agent, v(y))]), Ps).
 test(distincts_supprime_la_paire, [true(Ps == [])]) :-
     paires_libres(et([evenement(v(e), tuer), role(v(e), agent, v(x)), role(v(e), patient, v(y)), distincts(v(x), v(y))]), Ps).
 test(relation_paire_simple, [true(Ps == [paire(v(x), v(y), simple)])]) :-
@@ -111,7 +122,7 @@ test(le_regime_change_l_empreinte_et_est_ecrit, [true(Rs-N == ["classes_distinct
                    avec_politique([famille_justifiee(S, fr, Regime)], sortie_noyau:politique_du_noyau(P)),
                    P.familles = [F], R = F.regime_identite, I = P.identifiant ), L),
     findall(R, member(R-_, L), Rs), findall(I, member(_-I, L), Is), sort(Is, Us), length(Us, N).
-test(sans_strate_la_forme_de_la_politique, [true(Ks == [empreinte, familles, identifiant, strates])]) :-
+test(sans_strate_la_forme_de_la_politique, [true(Ks == [empreinte, familles, identifiant, strates, versions_attestees])]) :-
     sortie_noyau:politique_du_noyau(P), dict_pairs(P, _, Ps), findall(K, member(K-_, Ps), Ks0), msort(Ks0, Ks).
 
 :- end_tests(identite_politique).
@@ -125,15 +136,29 @@ graphe_de(Entites, G) :-
     append([[texte("homme"), doc(fr, inconnu)], Fs, Ps], G).
 
 coder_homme(Entites, Regime, Statut, Preuves) :-
+    avec_homme(Entites, Regime, [], [code('R', Statut, Preuves, _)], _, true).
+% avec_homme(+Entites, +Regime, +AutresLangues, -Resultat, -K, +But) : But s'exécute sous l'index et la politique d'essai ;
+% AutresLangues : les langues, autres que fr, où la notation a un libellé non formalisé
+:- meta_predicate avec_homme(+, +, +, -, -, 0).
+avec_homme(Entites, Regime, Autres, Resultat, K, But) :-
     F = et([type(v(x), homme), type(v(y), homme)]), sig(F, S),
     ( Regime == aucune -> Pol = [] ; Pol = [famille_justifiee(S, fr, Regime)] ),
     graphe_de(Entites, G), k04(connaissances_essai, [fr, en], K),
     setup_call_cleanup(
         ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
           assertz(requetes_index:requete_compilee('R', fr, classe, requete('R', F), aucune, compilee, [], classe/1/[[type]])),
+          libelle_d_essai('R', fr),
+          findall(Rf, ( member(L, Autres), assertz(iconclass:libelle('R', L, 'un autre texte'), Rf) ), Refs),
           codage:reindexer ),
-        avec_politique(Pol, codage:coder(fr, G, indexe, [k(K), normaliser(non)], [code('R', Statut, Preuves, _)])),
-        ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)), codage:reindexer )).
+        avec_politique(Pol, ( codage:coder(fr, G, indexe, [k(K), normaliser(non)], Resultat), But )),
+        ( maplist(erase, Refs), retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)), codage:reindexer )).
+
+% le JSON du code, par la traduction : toutes les preuves acceptées
+traduit(Entites, Regime, Autres, J) :-
+    avec_homme(Entites, Regime, Autres, R, K, traduire(K, R, J)).
+traduire(K, R, J) :-
+    findall(H-"accepte", ( member(code(_, _, Det, _), R), member(P, Det), variant_sha1(P, H) ), Vs),
+    sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Vs), R, kctx(K, "essai", "normal"), sortie([J], _, _, _)).
 
 un([e(e1, homme, p_1)]).
 deux([e(e1, homme, p_1), e(e2, homme, p_2)]).
@@ -149,5 +174,18 @@ test(classes_distinctes_sur_deux_entites, [true(S == etabli)]) :-
 test(les_preuves_sont_inchangees) :-
     un(E), coder_homme(E, aucune, _, P0), coder_homme(E, classes_distinctes, _, P1), assertion(P0 =@= P1),
     assertion(P0 \== []).
+
+% le régime d'identité et le plafond des versions sont deux conditions indépendantes : leurs causes se cumulent
+causes(1, un, classes_distinctes, [], "etablissable", ["coréférence"], ["version_non_etablie"]).
+causes(2, un, classes_distinctes, [de], "etablissable", ["coréférence", "version_non_etablie(de)"], []).
+causes(3, deux, classes_distinctes, [de], "etablissable", ["version_non_etablie(de)"], ["coréférence"]).
+causes(4, deux, classes_distinctes, [], "etabli", [], ["coréférence", "version_non_etablie"]).
+
+test(les_causes_se_cumulent, [forall(causes(_, Graphe, Regime, Autres, Statut, Dites, Tues))]) :-
+    call(Graphe, E), traduit(E, Regime, Autres, J),
+    get_dict(satisfaction, J, S), get_dict(exploitabilite, J, X), get_dict(raison, X, R),
+    assertion(S.statut == Statut),
+    forall(member(T, Dites), assertion(sub_string(R, _, _, _, T))),
+    forall(member(T, Tues), assertion(\+ sub_string(R, _, _, _, T))).
 
 :- end_tests(identite_statut).

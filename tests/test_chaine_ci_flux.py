@@ -249,7 +249,7 @@ DIFFERENCES_PERMISES_DOCUMENT = {"protocole", "qualification", "complet_diagnost
                                  "versions.politique", "codes[].usage.sans_lien_lexical",                            # politique et témoins : la 1.9
                                  "codes[].satisfaction.preuves[].temoins", "codes[].satisfaction.preuves[].type_preuve",
                                  "codes[].satisfaction.preuves[].sans_lien_lexical",
-                                 "codes[].categorie", "codes[].satisfaction.preuves[].identites"}                    # identité et catégories : la 1.10
+                                 "codes[].categorie", "codes[].satisfaction.preuves[].identites", "codes[].versions_libelle"}    # la 1.10
 DIFFERENCES_PERMISES_MANIFESTE = {"protocole", "incomplets_diagnostiques", "documents_sans_description",      # D0 (A1, C3) : la 1.4 ajoute le compteur
                                   "documents_par_ancrage", "versions.marqueurs_recit",                          # D0-b, D-r : la 1.5 ajoute le compteur par ancrage et la liste M
                                   "versions.k_rangs",                                                             # deux rangs : la 1.7

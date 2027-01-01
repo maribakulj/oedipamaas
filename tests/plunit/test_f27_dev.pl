@@ -22,6 +22,7 @@
 :- use_module(connaissances_gen, []).
 :- use_module(connaissances_essai).
 :- use_module(familles_d_essai, []).
+:- use_module(libelles_d_essai, [libelle_d_essai/2]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -487,5 +488,9 @@ installer_retards_et_mock :-
     wrap_predicate(satisfaction:satisfaire_lot(_, _, _, _, Rs), retards_requetes, W, oedipamaas:noter_retards(Rs, W)).
 retirer_retards_et_mock :- retirer_retards, retirer_mock.
 % les requêtes d'essai installées sont approuvées le temps du test : un code établi n'écrit alors aucune erreur de cohérence (I3)
-famille_f_justifiee :- retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes.
+% depuis la 1.10 (VER-26), la traduction lit les versions du libellé d'un code dont la famille est justifiée : chaque notation d'essai a
+% son libellé dans la langue de la traduction (fr), et l'absence de registre des défauts est déclarée (libelles_d_essai.pl)
+famille_f_justifiee :-
+    retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
+    libelle_d_essai(f27_e, fr), libelle_d_essai(f27_s, fr).
 retirer_famille_f :- retractall(codage:familles_justifiees(_)).

@@ -86,7 +86,8 @@ PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérific
 # La liste fermée de ce que la 1.3 ajoute à une ligne (§ 4), par niveau ; les autres changements sont des réécritures (protocole, qualification,
 # valeurs dérivées par la vue couplée), dites dans le docstring.
 VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10")
-CLES_AJOUTEES_PAR_LA_1_10 = {"document": ("versions.politique.strates",), "code": ("categorie",), "preuve": ("identites",),
+CLES_AJOUTEES_PAR_LA_1_10 = {"document": ("versions.politique.strates", "versions.politique.versions_attestees"),
+                             "code": ("categorie", "versions_libelle"), "preuve": ("identites",),
                              "manifeste": ("codes_par_categorie",)}
 CLASSES_DE_CATEGORIE = {"etabli", "conditionnel_qualifie", "exploratoire_non_qualifie", "hors_categorie"}
 CLES_AJOUTEES_PAR_LA_1_9 = {"document": ("versions.politique",), "code": ("usage.sans_lien_lexical",),
@@ -303,16 +304,18 @@ def _retirer_ajouts_1_9(ligne):
 
 
 def _retirer_politique_1_10(versions):
-    """La politique sans `strates` ni `regime_identite` des familles, obligatoires en 1.10 ; null (référence historique) laissé tel quel."""
+    """La politique sans `strates`, `versions_attestees` ni `regime_identite` des familles, obligatoires en 1.10 ; null (référence
+    historique) laissé tel quel."""
     _exiger(isinstance(versions, dict) and "politique" in versions, "versions.politique : champ obligatoire en 1.10")
     v = versions["politique"]
     if v is None:
         return versions
     _exiger(isinstance(v, dict) and isinstance(v.get("strates"), list) and isinstance(v.get("familles"), list)
+            and isinstance(v.get("versions_attestees"), list)
             and all(isinstance(f, dict) and "regime_identite" in f for f in v["familles"]),
-            f"versions.politique : strates et familles[].regime_identite obligatoires en 1.10, obtenu {v!r}")
+            f"versions.politique : strates, versions_attestees et familles[].regime_identite obligatoires en 1.10, obtenu {v!r}")
     familles = [{k: x for k, x in f.items() if k != "regime_identite"} for f in v["familles"]]
-    return {**versions, "politique": {**{k: x for k, x in v.items() if k != "strates"}, "familles": familles}}
+    return {**versions, "politique": {**{k: x for k, x in v.items() if k not in ("strates", "versions_attestees")}, "familles": familles}}
 
 
 def _retirer_identites(preuve, ou):
@@ -329,6 +332,9 @@ def _retirer_ajouts_1_10(ligne):
         _exiger(isinstance(cat, dict) and set(cat) == {"classe", "raison", "strate"} and cat["classe"] in CLASSES_DE_CATEGORIE,
                 f"codes[{i}].categorie : {{classe, raison, strate}} obligatoire en 1.10, obtenu {cat!r}")
         del c["categorie"]
+        _exiger("versions_libelle" in c and (c["versions_libelle"] is None or isinstance(c["versions_libelle"], list)),
+                f"codes[{i}].versions_libelle : null ou liste, obligatoire en 1.10")
+        del c["versions_libelle"]
         c["satisfaction"]["preuves"] = [_retirer_identites(p, f"codes[{i}].satisfaction.preuves[{j}]")
                                         for j, p in enumerate(c["satisfaction"]["preuves"])]
     diagnostic = ligne.get("diagnostic")

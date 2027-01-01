@@ -461,7 +461,7 @@ m_remplace(V, _, V).
 sans_champs_1_10(S0, S) :-
     get_dict(codes, S0, Cs0), maplist(sans_categorie_1_10, Cs0, Cs), S = S0.put(codes, Cs).
 sans_categorie_1_10(C0, C) :-
-    del_dict(categorie, C0, _, C1),
+    del_dict(categorie, C0, _, Ca), del_dict(versions_libelle, Ca, _, C1),
     get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(del_dict_identites, Ps0, Ps),
     C = C1.put(satisfaction, S0.put(preuves, Ps)).
 del_dict_identites(P0, P) :- del_dict(identites, P0, _, P).

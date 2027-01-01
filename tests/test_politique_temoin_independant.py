@@ -381,6 +381,7 @@ def sans_ajouts(codes):
     for c in codes:
         c["usage"].pop("sans_lien_lexical", None)
         c.pop("categorie", None)                      # la 1.10
+        c.pop("versions_libelle", None)               # la 1.10 (VER-26)
         for p in c["satisfaction"]["preuves"]:
             for k in ("temoins", "type_preuve", "sans_lien_lexical", "identites"):
                 p.pop(k, None)
@@ -549,6 +550,7 @@ def test_la_politique_ne_change_ni_statut_ni_preuves(sans, avec, docs):
         for c in codes:
             c["qualification"].pop("famille_justifiee")
             c["categorie"].pop("raison")          # 1.10 : la raison dit la première condition manquante, qui peut être la famille
+            c.pop("versions_libelle")             # 1.10 (VER-26) : nul sans famille justifiée, l'état des versions avec
         return codes
 
     for d in docs:

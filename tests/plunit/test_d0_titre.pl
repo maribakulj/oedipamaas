@@ -1058,7 +1058,7 @@ en_version(L14, "1.1", L) :-
 % est exigé présent avant d'être retiré
 sans_champs_1_10(L0, L) :- sur_codes(sans_categorie_1_10, L0, L).
 sans_categorie_1_10(C0, C) :-
-    get_dict(categorie, C0, _), del(categorie, C0, C1),
+    get_dict(categorie, C0, _), del(categorie, C0, Ca), get_dict(versions_libelle, Ca, _), del(versions_libelle, Ca, C1),
     get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_identites_1_10, Ps0, Ps),
     C = C1.put(satisfaction, S0.put(preuves, Ps)).
 preuve_sans_identites_1_10(P0, P) :- get_dict(identites, P0, _), del(identites, P0, P).
