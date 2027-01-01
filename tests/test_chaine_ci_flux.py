@@ -276,7 +276,7 @@ def test_b_la_sortie_ne_differe_de_sa_projection_que_par_la_liste_fermee(lots, n
         vues |= diff
         # D0 (A2, A1-3) : ces lots n'ont aucun titre ; declarations et figure n'y paraissent pas (leur apparition sur un document sans titre est un échec)
         assert "declarations" not in o and "figure" not in o, o["document"]
-        assert (o["protocole"], q["protocole"]) == ("1.10", "1.2")     # la commande écrit la 1.10
+        assert (o["protocole"], q["protocole"]) == ("1.11", "1.2")     # la commande écrit la 1.11
         if o["erreur"] is None:
             assert o["versions"]["k_rangs"] == "absents", o["document"]    # le K de la CI ne publie pas rang_relation/2
             assert o["versions"]["second_rang"] == "sans_objet", o["document"]    # ni de manifeste (adaptateur historique)
@@ -856,7 +856,7 @@ def test_e_lot_vide_un_fichier_vide_des_comptes_a_zero_et_le_code_0(base, tmp_pa
     assert (m["documents"], m["erreurs"], m["incomplets"], m["lignes_vides"], m["codes"]) == (0, 0, 0, 0, {})
     assert all(m["couts_ms"][ph] is None for ph in PHASES)               # aucune valeur mesurée : pas d'agrégat (null, que le validateur accepte)
     assert (recap["documents"], recap["erreurs"], recap["incomplets"]) == (0, 0, 0)
-    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.10"
+    assert m["raisonneur"] == "noyau-0.4" and m["protocole"] == "1.11"
 
 
 def test_e_lot_de_lignes_blanches_aucune_ligne_de_sortie_et_les_lignes_vides_comptees(base, tmp_path):

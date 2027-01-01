@@ -847,7 +847,7 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
 La 1.0 à la 1.8 restent valides, chacune avec sa forme. Aucun statut, classe, preuve, hypothèse ni exploitabilité ne change, et aucun code
 n'est retiré.
 
-(La commande écrit la 1.10, ci-dessous.)
+(La commande écrit la 1.11, ci-dessous.)
 
 **Additifs facultatifs, à partir de la 1.9 : de quoi parle l'appui** (`docs/ETIQUETTE_APPUI.md` 1.3 ; option `etiquettes` de `OEDIPAMAAS_SURETE`,
 désactivée par défaut ; le noyau seulement, quand l'ancrage est acquis par construction) :
@@ -866,7 +866,7 @@ Sans l'un de ces champs, le moteur n'a rien reconnu : l'appui n'est pas pour aut
 calcul des étiquettes compte dans le délai du document.
 
 **Protocole 1.10 : l'identité des entités et les trois catégories de codes (31/12 ; arbitrages de la propriétaire, Q-P1 à Q-P3).** La
-commande écrit `"protocole": "1.10"` sur toutes les lignes et dans le manifeste. À la forme de la 1.9 s'ajoutent, obligatoires :
+commande écrivait `"protocole": "1.10"` sur toutes les lignes et dans le manifeste (elle écrit la 1.11, ci-dessous). À la forme de la 1.9 s'ajoutent, obligatoires :
 
 - `versions.politique.familles[].regime_identite` : `"sans_objet"` (entrée `famille_justifiee(Signature, Langue)`, admise seulement si la
   signature n'a aucune paire libre), `"classes_distinctes"` ou `"coreference_comprise"` (entrée `famille_justifiee(Signature, Langue,
@@ -918,6 +918,14 @@ Le validateur contrôle en 1.10 les listes fermées, l'identité de la politique
 1.9 restent valides, chacune avec sa forme (les champs de la 1.10 y sont refusés). La fusion des deux passes accepte des passes 1.10
 et recalcule la catégorie d'après les champs fusionnés (un code de rang 2 est au mieux `exploratoire_non_qualifie`). Sans politique
 (listes vides, l'état de production), aucun statut, preuve, exploitabilité ni usage ne change : seuls ces champs s'ajoutent.
+
+**Protocole 1.11 : l'hypothèse de même sens (1/1/2027 ; `docs/HYPOTHESE_MEME_SENS.md`).** La commande écrit `"protocole": "1.11"`.
+À la forme de la 1.10 s'ajoute, obligatoire, par preuve (celles de `diagnostic.preuves_avant_interruption` comprises),
+`meme_sens_suppose` : un élément `{mot, langue, texte, libelle, enonce}` par témoin `mot_egal`, dans l'ordre de `temoins`, vide sans
+un tel témoin. Il dit, sans la prouver, que le mot a le même sens dans le texte et dans le libellé. Présentation seulement : ni
+`hypotheses`, ni `raisons_non_etablissement`, ni statut, catégorie, usage, rang, exploitabilité ou ordre ne change. Le validateur
+contrôle le champ (§ 3 de la spécification) et le refuse dans les versions 1.0 à 1.10, restées valides. La fusion des deux passes
+accepte des passes 1.11 et garde le champ de chaque preuve.
 
 ## 4. Les dépendances par catégorie
 

@@ -396,7 +396,7 @@ mauvaise_liste(Nom, Ns) :- member(Nom-Ns, [
     element_vide_parmi_d_autres-["", "Z1"] ]).
 
 :- begin_tests(vp_sortie, [cleanup(vider)]).
-test(numero_de_protocole_inchange) :- protocole:version_protocole(V), assertion(V == "1.10").
+test(numero_de_protocole_inchange) :- protocole:version_protocole(V), assertion(V == "1.11").
 test(champs_emis_de_l_attestation) :-
     ns_essai(Ns), politique_de(Ns, P), attestation_emise(P, A),
     dict_pairs(A, _, Ps), pairs_keys(Ps, Ks0), msort(Ks0, Ks),

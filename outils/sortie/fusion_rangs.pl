@@ -1,6 +1,6 @@
 :- encoding(utf8).
-/*  La fusion des deux passes, en protocole 1.8, 1.9 ou 1.10 (la 1.9 et la 1.10 sont la 1.8 et des champs que la fusion recopie ; en
-    1.10, la catégorie de chaque code est recalculée d'après ses champs fusionnés, categories:categorie_fusionnee/2 : un code de rang 2 est
+/*  La fusion des deux passes, en protocole 1.8, 1.9, 1.10 ou 1.11 (la 1.9 à la 1.11 sont la 1.8 et des champs que la fusion recopie,
+    dont preuves[].meme_sens_suppose ; depuis la 1.10, la catégorie de chaque code est recalculée d'après ses champs fusionnés, categories:categorie_fusionnee/2 : un code de rang 2 est
     au mieux « exploratoire_non_qualifie » ; les deux passes ont le même protocole, contrôlé avec leurs réglages) (docs/USAGES_SORTIE.md,
     § 3 bis). C'est le mode exploratoire : la passe 1 seule est
     le mode opérationnel, qui ne demande ni passe 2 ni fusion (versions.second_rang « non_calcule »). Le rang d'un code est établi par construction :
@@ -283,7 +283,7 @@ ligne(Passe, N, S, L) :-
     ),
     valider_sortie(L, Es),
     ( Es = [E|_] -> erreur(ligne_non_conforme(Passe, N, E)) ; true ),
-    (   get_dict(protocole, L, P), memberchk(P, ["1.8", "1.9", "1.10"]), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
+    (   get_dict(protocole, L, P), memberchk(P, ["1.8", "1.9", "1.10", "1.11"]), get_dict(raisonneur, L, "noyau-0.4"), get_dict(versions, L, V), is_dict(V)
     ->  true
     ;   erreur(ligne_hors_protocole_1_8_du_noyau(Passe, N))
     ),
@@ -482,9 +482,9 @@ fusionner_document(Rangs, I2, L1, L2, L, Sans) :-
     L1f = L0.put(versions, V.put(_{rangs: Rangs.put(necessaires_interrompues_rang_2, K), second_rang: Second})),
     recategoriser(L1f, L).
 
-% 1.10 : la catégorie de chaque code, d'après ses champs fusionnés (une ligne en erreur n'a pas de codes : inchangée)
+% 1.10 et 1.11 : la catégorie de chaque code, d'après ses champs fusionnés (une ligne en erreur n'a pas de codes : inchangée)
 recategoriser(L0, L) :-
-    (   L0.protocole == "1.10", get_dict(codes, L0, Cs0), is_list(Cs0)
+    (   memberchk(L0.protocole, ["1.10", "1.11"]), get_dict(codes, L0, Cs0), is_list(Cs0)
     ->  maplist(recategoriser_un_code, Cs0, Cs),
         L = L0.put(codes, Cs)
     ;   L = L0

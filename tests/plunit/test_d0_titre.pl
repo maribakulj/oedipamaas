@@ -1024,7 +1024,7 @@ test(des_ecritures_equivalentes_sans_titre_ont_la_meme_sortie_sans_champ_additif
               member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv), champ_de_la_variante(V, Champ),
               (   get_dict(erreur, Sv, E), E \== null -> Pb = erreur(Iv)
               ;   champs_additifs(Sv, Cs), Cs \== [] -> Pb = champ_additif(Iv, Cs)
-              ;   get_dict(protocole, Sv, P), P \== "1.10" -> Pb = protocole(Iv, P)
+              ;   get_dict(protocole, Sv, P), P \== "1.11" -> Pb = protocole(Iv, P)
               ;   sortie_sans_id(Sv, Ev), \+ sans_champ_du_temoin(Champ, Ev, _) -> Pb = champ_du_temoin(Iv, Champ)
               ;   sortie_sans_id(Sv, Ev), sans_champ_du_temoin(Champ, Ev, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
             Problemes),
@@ -1125,10 +1125,10 @@ mentionne(Es, Champ) :- member(erreur(Champ, _), Es), !.
 
 :- begin_tests(protocole_1_4, [condition(chaine_ou_saut(protocole_1_4))]).
 
-% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.10 (version écrite depuis l'identité des entités et les catégories)
-test(toute_ligne_porte_le_protocole_1_10) :-
+% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.11 (version écrite depuis l'hypothèse de même sens)
+test(toute_ligne_porte_le_protocole_1_11) :-
     lot_declaration(S1), lot_equivalence(S2), docs_differentiel(_), append(S1, S2, Toutes),
-    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.10", get_dict(document, S, Id) ), Pbs),
+    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.11", get_dict(document, S, Id) ), Pbs),
     rapporter(Pbs), assertion(Pbs == []),
     assertion(Toutes \== []).
 

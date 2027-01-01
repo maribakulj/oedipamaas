@@ -340,7 +340,7 @@ def test_usage_sans_lien_lexical(sans):
 def test_politique_vide_au_document_et_au_manifeste(sans):
     p = sans["manifeste"]["versions"]["politique"]
     assert p["identifiant"] == "aucune" and p["familles"] == [] and re.fullmatch(r"sha256:[0-9a-f]{64}", p["empreinte"]), p
-    assert all(o["protocole"] == "1.10" and o["versions"]["politique"] == p for o in sans["lignes"])
+    assert all(o["protocole"] == "1.11" and o["versions"]["politique"] == p for o in sans["lignes"])
     assert all(c["qualification"]["famille_justifiee"] is False for o in sans["lignes"] for c in o["codes"])
 
 

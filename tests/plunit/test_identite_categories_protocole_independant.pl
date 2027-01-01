@@ -309,7 +309,7 @@ categorie(Classe, Strate, _{classe: Classe, raison: "essai", strate: Strate}).
 test(versions_des_protocoles) :-
     lot(ref19, R19), forall(member(D, R19.lignes), assertion(D.protocole == "1.9")),
     forall(( member(L, [vide, qualifie, non_attestee, autres_versions, historique]), lot(L, R) ),
-           ( forall(member(D, R.lignes), assertion(D.protocole == "1.10")), assertion(R.manifeste.protocole == "1.10") )).
+           ( forall(member(D, R.lignes), assertion(D.protocole == "1.11")), assertion(R.manifeste.protocole == "1.11") )).
 test(toutes_les_lignes_et_les_manifestes_sont_valides, [forall(member(L, [vide, qualifie, non_attestee, autres_versions, historique, ref19]))]) :-
     lot(L, R), assertion(R.lignes \== []),
     forall(member(D, R.lignes), ( assertion(D.erreur == null), accepte(D) )),
