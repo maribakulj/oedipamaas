@@ -74,6 +74,18 @@ elif [ ! -f "$OEDIPAMAAS_MORPHOSEM_XLS" ]; then
 elif [ "$(sha256sum "$OEDIPAMAAS_MORPHOSEM_XLS" | cut -d' ' -f1)" != "$SHA_MORPHOSEM" ]; then
   MANQUES+=("$OEDIPAMAAS_MORPHOSEM_XLS : empreinte SHA-256 différente de celle du workflow ($SHA_MORPHOSEM)")
 fi
+# AAT et DBnary : l'empreinte doit être déclarée (outils/ci/empreintes_ressources.conf) ET le fichier doit la porter ; sinon échec explicite
+. "$RACINE/outils/ci/empreintes_ressources.conf"
+for couple in "aat/explicit.zip:SHA_AAT_EXPLICIT:$DONNEES/ressources/aat/explicit.zip" \
+  "dbnary/fr_dbnary_ontolex.ttl.bz2:SHA_DBNARY_FR_ONTOLEX:$DONNEES/ressources/dbnary/fr_dbnary_ontolex.ttl.bz2" \
+  "dbnary/fr_dbnary_enhancement.ttl.bz2:SHA_DBNARY_FR_ENHANCEMENT:$DONNEES/ressources/dbnary/fr_dbnary_enhancement.ttl.bz2" \
+  "dbnary/fr_dbnary_lime.ttl.bz2:SHA_DBNARY_FR_LIME:$DONNEES/ressources/dbnary/fr_dbnary_lime.ttl.bz2"; do
+  nom="${couple%%:*}"; reste="${couple#*:}"; var="${reste%%:*}"; fichier="${reste#*:}"
+  valeur="${!var:-}"
+  if [ -z "$valeur" ]; then MANQUES+=("$var non déclarée (outils/ci/empreintes_ressources.conf) pour $nom : échec explicite, pas de repli")
+  elif [ -f "$fichier" ] && [ "$(sha256sum "$fichier" | cut -d' ' -f1)" != "$valeur" ]; then MANQUES+=("$fichier : empreinte SHA-256 différente de $var")
+  fi
+done
 [ -x "$OEDIPAMAAS_UDPIPE" ] || MANQUES+=("$OEDIPAMAAS_UDPIPE (exécutable)")
 command -v swipl >/dev/null 2>&1 || MANQUES+=("swipl")
 python3 -c "import pytest, janus_swi" 2>/dev/null || MANQUES+=("python3 avec pytest et janus_swi")
