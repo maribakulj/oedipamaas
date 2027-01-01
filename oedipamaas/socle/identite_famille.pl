@@ -30,6 +30,7 @@
 :- module(identite_famille, [ paires_libres/2, paires_libres_de_signature/2, deux_evenements_dans_une_selection/1,
                               preuve_dans_le_regime/3, identites_de_preuve/3 ]).
 :- encoding(utf8).
+:- use_module(option_fermee).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(ordsets)).
@@ -154,7 +155,7 @@ composante(Meme, [X|Xs], Vus, C) :-
 % --- Les preuves --------------------------------------------------------------------------------------------------------------
 
 preuve_dans_le_regime(Regime, Formule, Preuve) :-
-    must_be(oneof([sans_objet, classes_distinctes, coreference_comprise]), Regime),
+    parmi([sans_objet, classes_distinctes, coreference_comprise], Regime),
     (   Regime == classes_distinctes
     ->  paires_libres(Formule, Paires),
         identites_de_preuve(Paires, Preuve, Is),
