@@ -47,7 +47,7 @@
 % --- les données ------------------------------------------------------------------------------------------------------
 
 :- dynamic dossier_etiq/1, doc/5, mention/3, oeuvre/3, indetermine/3, sans_etiquette/3, sans_temoin_etiquete/3,
-           praticien/4, signe/3, voisin/2, objet/4,
+           praticien/4, signe/3, voisin/2, objet/4, jamais_oeuvre/3, coref_entre_reconnus/3,
            arbre_fige/4, ref_lecteur/3, doc_fige/3, base_figee/1, empreinte_figee/2.
 
 charger_termes(F) :-
@@ -112,9 +112,7 @@ tirer_doc(La, Texte, Extras, Attentes, Signes, Titre) :-
     ( Titre == aucun -> Extras = [] ; Extras = [titre(Titre)] ),
     ( Signes == [] -> EtP = mention ; EtP = indetermine ),
     findall(Att, ( member(O-Fr, Places), attente_du_fragment(Fr, O, EtP, Att) ), Attentes).
-% E-coref l'emporte sur « mention » quels que soient les signes
-attente_du_fragment(Fr, O, EtP, Att) :-
-    ( Fr = p(T, _, _), coref_fragment(T) -> E = indetermine ; E = EtP ), attente(Fr, O, E, Att).
+attente_du_fragment(Fr, O, EtP, Att) :- attente(Fr, O, EtP, Att).
 
 titre_tire(aucun, _, _, aucun).
 titre_tire(autre, _, _, "Camille Roux").
@@ -345,7 +343,11 @@ regles_attendues(oeuvre('D3-a'), ["D3-a"], ["D3-a", "D3-b"]).
 regles_attendues(oeuvre('D3-b'), ["D3-b"], ["D3-b"]).
 regles_attendues(oeuvre('D3-c'), ["D3-c"], ["D3-c", "D3-d"]).
 regles_attendues(oeuvre('D3-d'), ["D3-d"], ["D3-d"]).
-regles_attendues(indetermine(Rs), Ss, Ss) :- maplist([A, S]>>atom_string(A, S), Rs, Ss).
+% admis(R) : la règle peut figurer, elle n'est pas exigée
+regles_attendues(indetermine(Rs), Obligatoires, Admises) :-
+    findall(S, ( member(A, Rs), atom(A), atom_string(A, S) ), Obligatoires),
+    findall(S, ( member(admis(A), Rs), atom_string(A, S) ), Plus),
+    append(Obligatoires, Plus, Admises).
 
 verifie_appui(Contexte, PA, Etiquette, Obligatoires, Admises) :-
     (   PA = pa(P)
@@ -420,8 +422,11 @@ test(le_generateur_porte_sur_des_mots_reconnus) :-
 :- end_tests(etiquettes_premisses).
 
 % E-coref : les attentes reposent sur des faits du lecteur (coref/2), non sur l'étiquetage. Le nom a, dans la même classe de
-% coréférence, une entité que « discours » ne retire pas (donc sans étiquette) si et seulement si l'attente cite E-coref.
+% coréférence, une entité qui n'est pas un nom propre et que « discours » ne retire pas (donc sans étiquette) si et seulement
+% si l'attente cite E-coref. La classe se suit à travers les noms propres. Les cas où les deux noms sont reconnus
+% (coref_entre_reconnus/3) ont leur propre prémisse.
 % Pour les documents composés : aucune « mention » attendue sur un nom qui a un tel partenaire.
+entite_du_mot(Fs, D, F, E) :- member(entite(E, _, P), Fs), memberchk(passage(P, D, F), Fs).
 lecture_en_processus(Surete, La, Ps, Texte, Fs) :-
     avec_surete(Surete, interpretation:interpreter(Texte, La, description, 0, Ps, Fs, [ancrage(par_construction), recit_rapporte(true)])).
 partenaire_sans_etiquette(La, Texte, D, F) :-
@@ -429,7 +434,8 @@ partenaire_sans_etiquette(La, Texte, D, F) :-
     lecture_en_processus([], La, Ps, Texte, F0), lecture_en_processus([discours], La, Ps, Texte, F1),
     findall(E, ( member(entite(E, _, _), F0), member(portee(E, represente), F0), \+ member(portee(E, represente), F1) ), Retirees),
     member(entite(E0, _, P0), F0), memberchk(passage(P0, D, F), F0), memberchk(E0, Retirees),
-    classe_de_coref(F0, [E0], Classe), member(E1, Classe), E1 \== E0, \+ memberchk(E1, Retirees), !.
+    classe_de_coref(F0, [E0], Classe), member(E1, Classe), E1 \== E0, \+ memberchk(E1, Retirees),
+    \+ memberchk(entite(E1, nom_propre, _), F0), !.
 classe_de_coref(Fs, Vus, Classe) :-
     findall(E2, ( member(E1, Vus), ( member(coref(E1, E2), Fs) ; member(coref(E2, E1), Fs) ), \+ memberchk(E2, Vus) ), N0),
     sort(N0, N),
@@ -441,7 +447,7 @@ attente_de_coref(Id, M, Avec) :-
 
 :- begin_tests(etiquettes_premisses_coref, [condition(( chaine_ou_saut, base_ou_saut ))]).
 test(coref, [forall(( attente_de_coref(Id, M, Avec), doc(Id, La, G, T, _), memberchk(G, [description, inconnu]),
-                      \+ sans_entite(Id, M) ))]) :-
+                      \+ sans_entite(Id, M), \+ coref_entre_reconnus(Id, _, _) ))]) :-
     portee_du_mot(Id, M, D, F),
     ( partenaire_sans_etiquette(La, T, D, F) -> Vu = oui ; Vu = non ),
     assertion(Id-M-Vu == Id-M-Avec).
@@ -450,6 +456,13 @@ sans_entite(d2_prop_fr, 'célèbre').
 test(composes, [forall(genere(_, Id, La, T, _, Atts, _, _))]) :-
     forall(( member(att(D, F, M, mention), Atts), partenaire_sans_etiquette(La, T, D, F) ),
            assertion(Id-M == Id-aucun_partenaire)).
+test(entre_reconnus, [forall(coref_entre_reconnus(Id, M1, M2))]) :-
+    doc(Id, La, _, T, _), portee_du_mot(Id, M1, D1, F1), portee_du_mot(Id, M2, D2, F2),
+    udpipe:analyser(T, La, Ps),
+    lecture_en_processus([], La, Ps, T, Fs0), lecture_en_processus([discours], La, Ps, T, Fs1),
+    assertion(( entite_du_mot(Fs0, D1, F1, E1), entite_du_mot(Fs0, D2, F2, E2),
+                classe_de_coref(Fs0, [E1], Classe), memberchk(E2, Classe),
+                \+ memberchk(portee(E1, represente), Fs1), \+ memberchk(portee(E2, represente), Fs1) )).
 :- end_tests(etiquettes_premisses_coref).
 
 % =====================================================================================================================
@@ -471,6 +484,12 @@ test(portee_oeuvre_sans_etiquette, [forall(sans_temoin_etiquete('D4', Id, M))]) 
 :- begin_tests(etiquettes_e_pluriel_conflit, [condition(chaine_ou_saut)]).
 test(indetermine, [forall(( indetermine(Rs, Id, M), \+ memberchk('E-sujet', Rs) ))]) :- verifie_etiquete(Id, M, indetermine).
 test(sans_etiquette, [forall(sans_etiquette('E-pluriel', Id, M))]) :- verifie_sans_etiquette(Id, M).
+% § 2 : un nom que la spécification dit douteux, mais que les règles de base peuvent ne pas reconnaître : aucun témoin du mot
+% ne dit autre chose que « indetermine » (ou rien)
+test(jamais_oeuvre, [forall(jamais_oeuvre(_, Id, M))]) :-
+    lot_du_doc(Id, Lot), lecture(Lot, [etiquettes], Id, R), portee_du_mot(Id, M, D, F),
+    findall(E, ( temoin(R, T), sur(D, F, T), T = t(_, _, _, _, _, _, E), E \== sans, E \== "indetermine" ), Es),
+    assertion(Id-M-Es == Id-M-[]).
 :- end_tests(etiquettes_e_pluriel_conflit).
 
 :- begin_tests(etiquettes_e_sujet, [condition(chaine_ou_saut)]).

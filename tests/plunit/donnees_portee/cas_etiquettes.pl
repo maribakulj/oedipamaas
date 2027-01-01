@@ -31,18 +31,17 @@ mention('D2', d2_des_en, artist).          sans_etiquette('D2', d2_des_en, lion)
 mention('D2', d2_des_fr, artiste).         sans_etiquette('D2', d2_des_fr, lion).
 mention('D2', d2_pos_en, sculptor).        sans_etiquette('D2', d2_pos_en, rose).
 mention('D2', d2_pos_fr, sculpteur).       sans_etiquette('D2', d2_pos_fr, rose).
-indetermine(['D2', 'E-coref'], d2_app_en, painter).  sans_etiquette('D2', d2_app_en, lion).
-indetermine(['D2', 'E-coref'], d2_app_fr, peintre).  sans_etiquette('D2', d2_app_fr, lion).
+mention('D2', d2_app_en, painter).  sans_etiquette('D2', d2_app_en, lion).
+mention('D2', d2_app_fr, peintre).  sans_etiquette('D2', d2_app_fr, lion).
 mention('D2', d2_comp_en, painter).        sans_etiquette('D2', d2_comp_en, rose).
-indetermine(['D2', 'E-coref'], d2_comp_fr, peintre).  sans_etiquette('D2', d2_comp_fr, rose).
-indetermine(['D2', 'E-coref'], d2_attr_en, sculptor).
-indetermine(['D2', 'E-coref'], d2_attr_fr, sculpteur).
+mention('D2', d2_comp_fr, peintre).  sans_etiquette('D2', d2_comp_fr, rose).
+mention('D2', d2_attr_en, sculptor).
+mention('D2', d2_attr_fr, sculpteur).
 mention('D2', d2_as_en, printmaker).
 mention('D2', d2_as_fr, peintre).
 mention('D2', d2_prop_fr, artiste).
 mention('D2', d2_prop_fr, 'célèbre').      % « les mêmes assertions (entité, nom/4, propriétés) »
-% (1.3) d2_app, d2_attr et d2_comp_fr : le nom propre est une autre entité que le lecteur pose la même, sans étiquette
-% (E-coref) ; les voisins sans nom propre (d2_des, d2_pos) et « The painter Tovan » (pas de coref) restent des mentions
+% (1.3) Un nom propre ne compte pas comme autre entité : d2_app, d2_attr et d2_comp restent des mentions.
 % limite : un pluriel reconnu par D2 reste une mention (E-pluriel ne vaut que pour D3-b ou D3-d)
 mention('D2', d2_plur_en, artists).
 mention('D2', d2_plur_fr, artistes).
@@ -277,7 +276,7 @@ indetermine(['D2', 'E-sujet'], es1_obj_en, artist).
 indetermine(['D2', 'E-sujet'], es1_obj_fr, artiste).
 indetermine(['D2', 'E-sujet'], es1_loin_en, artist).
 indetermine(['D2', 'E-sujet'], es1_loin_fr, artiste).
-indetermine(['D2', 'E-coref', 'E-sujet'], es1_plur_fr, peintre).
+indetermine(['D2', 'E-sujet'], es1_plur_fr, peintre).
 indetermine(['D2', 'E-sujet'], es1_tout_en, sculptor).
 indetermine(['D2', 'E-sujet'], es1_tout_en, artist).
 mention('D2', es1n_paysage_en, artist).
@@ -302,17 +301,17 @@ doc(es2n_marchand_en, en, description, "A portrait of a merchant is on the wall.
 doc(es2n_marchand_fr, fr, description, "Un portrait d'un marchand est accroché au mur. L'artiste tient un pinceau.", []).
 
 indetermine(['D2', 'E-sujet'], es2_d2_en, painter).
-indetermine(['D2', 'E-coref', 'E-sujet'], es2_d2_fr, peintre).
+indetermine(['D2', 'E-sujet'], es2_d2_fr, peintre).
 indetermine(['D2', 'E-sujet'], es2_poss_en, painter).
-indetermine(['D2', 'E-coref', 'E-sujet'], es2_nom_fr, peintre).
-indetermine(['D2', 'E-coref', 'E-sujet'], es2_flat_en, painter).
-indetermine(['D2', 'E-coref', 'E-sujet'], es2_accent_fr, peintre).
+indetermine(['D2', 'E-sujet'], es2_nom_fr, peintre).
+indetermine(['D2', 'E-sujet'], es2_flat_en, painter).
+indetermine(['D2', 'E-sujet'], es2_accent_fr, peintre).
 indetermine(['D2', 'E-sujet'], es2_trois_en, painter).
 mention('D2', es2n_deux_en, painter).          % « les mots d'au moins trois lettres »
 mention('D2', es2n_tiers_en, painter).
 mention('D2', es2n_tiers_fr, photographe).
 mention('D2', es2n_autre_en, painter).
-indetermine(['D2', 'E-coref'], es2n_autre_fr, peintre).
+mention('D2', es2n_autre_fr, peintre).
 mention('D2', es2n_marchand_en, artist).
 mention('D2', es2n_marchand_fr, artiste).
 
@@ -443,18 +442,18 @@ doc(es4n_lieu_en, en, description, "The painter Tovan holds a rose near Signac."
 doc(es4n_designe_en, en, description, "Tovan holds a lion. The artist holds a brush.", [titre("Tovan")]).
 doc(es4n_objet_en, en, description, "This cup is decorated with a lion.", [titre("Signac")]).
 
-indetermine(['D2', 'E-coref', 'E-sujet'], es4_en, painter).
-indetermine(['D2', 'E-coref', 'E-sujet'], es4_fr, peintre).
-indetermine(['D2', 'E-coref', 'E-sujet'], es4_casse_en, painter).
-indetermine(['D2', 'E-coref', 'E-sujet'], es4_accent_fr, peintre).
-indetermine(['D2', 'E-coref', 'E-sujet'], es4_accent2_fr, peintre).
-indetermine(['D2', 'E-coref', 'E-sujet'], es4_dates_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_en, painter).
+indetermine(['D2', 'E-sujet'], es4_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_casse_en, painter).
+indetermine(['D2', 'E-sujet'], es4_accent_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_accent2_fr, peintre).
+indetermine(['D2', 'E-sujet'], es4_dates_fr, peintre).
 indetermine(['D2', 'E-sujet'], es4_trois_en, painter).
-indetermine(['D2', 'E-coref', 'E-sujet'], es4_attr_en, sculptor).
+indetermine(['D2', 'E-sujet'], es4_attr_en, sculptor).
 indetermine(['D2', 'E-sujet'], es4_as_en, printmaker).
-indetermine(['D2', 'E-coref'], es4n_sans_fr, peintre).
-indetermine(['D2', 'E-coref'], es4n_autre_en, painter).
-indetermine(['D2', 'E-coref'], es4n_autre_fr, peintre).
+mention('D2', es4n_sans_fr, peintre).
+mention('D2', es4n_autre_en, painter).
+mention('D2', es4n_autre_fr, peintre).
 mention('D2', es4n_generique_en, painter).
 mention('D2', es4n_deux_en, painter).
 mention('D2', es4n_lieu_en, painter).          % « Signac » n'est pas du groupe
@@ -595,8 +594,8 @@ oeuvre('D3-a', es4n_objet_oeuvre_en, sculpture).
 % soie, cup, coupe, série ne sont ni l'un ni l'autre ; composition est une œuvre certaine qui ne nomme pas une œuvre ;
 % painting et tableau nomment une œuvre ; set aussi.
 % 1.3 : la liste des mots de l'objet ne suffit plus (state, title, état, titre, cadre, composition : douteux) ; work et
-% œuvre sont le nom même de l'œuvre, artwork a un lien certain. La 1.3 ne dit plus qu'un nom de D4 échappe à E-sens :
-% ese_d4_* suit son texte (D3-a le reconnaît aussi).
+% œuvre sont le nom même de l'œuvre, artwork a un lien certain. Un nom que D4 reconnaît aussi échappe à E-sens (ese_d4_*),
+% et à E-pluriel.
 % =====================================================================================================================
 doc(ese_period_en, en, description, "This period was difficult.", []).
 doc(ese_period_fr, fr, description, "Cette période fut difficile.", []).
@@ -641,13 +640,13 @@ indetermine(['D3-a', 'E-sens'], ese_compo_fr, composition).
 indetermine(['D3-d', 'E-sens'], ese_compo_d_en, composition).
 indetermine(['D3-d', 'E-sens'], ese_compo_d_fr, composition).
 
-% le même nom avec et sans fiche technique : la fiche n'ôte pas le doute du démonstratif
+% le même nom avec et sans fiche technique : la fiche ôte le doute du démonstratif
 doc(ese_d4_en, en, description, "Wool and this silk.", []).
 doc(ese_d4_fr, fr, description, "Laine et cette soie.", []).
 doc(ese_sans_d4_en, en, description, "This silk is on a table.", []).
 doc(ese_sans_d4_fr, fr, description, "Cette soie est sur une table.", []).
-indetermine(['D3-a', 'D4', 'E-sens'], ese_d4_en, silk).
-indetermine(['D3-a', 'D4', 'E-sens'], ese_d4_fr, soie).
+oeuvre('D4', ese_d4_en, silk).
+oeuvre('D4', ese_d4_fr, soie).
 indetermine(['D3-a', 'E-coref', 'E-sens'], ese_sans_d4_en, silk).      % attribut « on a table »
 indetermine(['D3-a', 'E-coref', 'E-sens'], ese_sans_d4_fr, soie).
 
@@ -690,7 +689,7 @@ oeuvre('D4', ec_with_en, pen).
 oeuvre('D4', ec_a_fr, 'Peinture').
 sans_temoin_etiquete('D4', ec_a_fr, plume).   % « à la plume » : déjà de portée « oeuvre » dans la lecture, sans étiquette
 oeuvre('D4', ec_by_en, pen).
-oeuvre('D4', ec_direct_en, pen).
+indetermine(['D4', 'E-complement'], ec_direct_en, pen).
 oeuvre('D4', ec_sur_fr, soie).
 oeuvre('D4', ec_on_en, silk).
 
@@ -774,6 +773,70 @@ sans_temoin_etiquete('ancrage', ar_notice_art_en, artist).
 indetermine(['D3-a', 'E-sens'], ar_inconnu_en, cup).
 
 % =====================================================================================================================
+% § 2 : E-coref, le nom propre ne compte pas, mais l'identité se suit à travers lui
+% =====================================================================================================================
+doc(d2_appthe_en, en, description, "Tovan, the painter, holds a lion.", []).
+doc(d2_appthe_fr, fr, description, "Delorme, le peintre, tient un lion.", []).
+mention('D2', d2_appthe_en, painter).        sans_etiquette('D2', d2_appthe_en, lion).
+mention('D2', d2_appthe_fr, peintre).        sans_etiquette('D2', d2_appthe_fr, lion).
+
+% L'homme au chapeau, le nom propre, le praticien. E-sujet est admis et non exigé : S6 dit « attribut » ou « apposé d'un nom
+% commun », et le praticien est ici apposé au nom propre, lui-même attribut. En français, « Paul Signac » et non « Delorme » :
+% UDPipe lit « Delorme » en adjectif après « est », et le lecteur ne pose alors aucune identité.
+doc(ek_np_en, en, description, "The man in the hat is Tovan, the painter.", []).
+doc(ek_np_fr, fr, description, "L'homme au chapeau est Paul Signac, le peintre.", []).
+indetermine(['D2', 'E-coref', admis('E-sujet')], ek_np_en, painter).
+indetermine(['D2', 'E-coref', admis('E-sujet')], ek_np_fr, peintre).
+
+% « De même si l'autre a une étiquette différente » : les deux noms sont reconnus. « cup » est douteux (E-sens), « statue »
+% ne l'est pas. Sur « cup », E-coref est admis : l'autre (« sculpture », oeuvre) diffère aussi.
+doc(ekd_en, en, description, "This sculpture is this cup.", []).
+doc(ekd_fr, fr, description, "Cette sculpture est cette coupe.", []).
+doc(ekm_en, en, description, "This sculpture is this statue.", []).
+doc(ekm_fr, fr, description, "Cette sculpture est cette statue.", []).
+indetermine(['D3-a', 'E-coref'], ekd_en, sculpture).
+indetermine(['D3-a', 'E-coref'], ekd_fr, sculpture).
+indetermine(['D3-a', 'E-sens', admis('E-coref')], ekd_en, cup).
+indetermine(['D3-a', 'E-sens', admis('E-coref')], ekd_fr, coupe).
+oeuvre('D3-a', ekm_en, sculpture).           oeuvre('D3-a', ekm_en, statue).
+oeuvre('D3-a', ekm_fr, sculpture).           oeuvre('D3-a', ekm_fr, statue).
+% coref_entre_reconnus(Doc, Mot1, Mot2) : le lecteur les pose la même entité, et « discours » retire les deux
+coref_entre_reconnus(ekd_en, sculpture, cup).
+coref_entre_reconnus(ekd_fr, sculpture, coupe).
+coref_entre_reconnus(ekm_en, sculpture, statue).
+coref_entre_reconnus(ekm_fr, sculpture, statue).
+
+% =====================================================================================================================
+% § 2 : E-complement, ce qui dépend du complément, et les composés
+% =====================================================================================================================
+doc(ec_dep_en, en, description, "Small engraving of a woman with a pen.", []).
+doc(ec_dep_fr, fr, description, "Gravure d'une femme avec un pinceau.", []).
+doc(ecn_dep_fr, fr, description, "Gravure avec un pinceau.", []).          % voisin anglais : ec_with_en
+indetermine(['D4', 'E-complement'], ec_dep_en, pen).          oeuvre('D4', ec_dep_en, engraving).
+indetermine(['D4', 'E-complement'], ec_dep_fr, pinceau).      oeuvre('D4', ec_dep_fr, 'Gravure').
+oeuvre('D4', ecn_dep_fr, pinceau).
+
+% composés reconnus par D4 sous un nom d'œuvre ; voisin : le composé est un nom d'œuvre
+doc(ec_silk_en, en, description, "Small silk drawing.", []).
+doc(ec_wood_en, en, description, "Black wood engraving.", []).
+doc(ecn_bronze_d4_en, en, description, "Small bronze sculpture.", []).
+indetermine(['D4', 'E-complement'], ec_silk_en, silk).
+indetermine(['D4', 'E-complement'], ec_wood_en, wood).
+oeuvre('D4', ecn_bronze_d4_en, bronze).      oeuvre('D4', ecn_bronze_d4_en, sculpture).
+
+% composé qui est un nom d'œuvre, mais dépend du complément (« this set of lion paintings » : d3c_en, ec_set_en)
+doc(ec_set_bronze_en, en, description, "This set of bronze sculptures.", []).
+indetermine(['D3-c', 'E-complement'], ec_set_bronze_en, bronze).
+indetermine(['D3-c', 'E-complement'], ec_set_bronze_en, sculptures).
+oeuvre('D3-a', ec_set_bronze_en, set).
+
+% « flower drawings » (exemple de la spécification) : D4 (DISCOURS_SUR_L_OEUVRE § 2) ne retient des compléments que la
+% matière ou l'outil, et « flower » n'en est pas. Sous les deux lectures, il n'est jamais « oeuvre ».
+doc(ec_flower_en, en, description, "Black flower drawings.", []).
+oeuvre('D4', ec_flower_en, drawings).
+jamais_oeuvre('E-complement', ec_flower_en, flower).
+
+% =====================================================================================================================
 % Le générateur : des fragments (un fragment, une phrase), composés au hasard
 % =====================================================================================================================
 % praticien(Langue, Fragment, Mot, NomPropreDuGroupe ou aucun) : un nom de D2 non ancré
@@ -814,9 +877,6 @@ voisin(fr, "Un portrait d'un marchand est accroché au mur.").
 voisin(fr, "La statue représente un marchand.").
 voisin(fr, "Il se lave près d'un puits.").
 voisin(fr, "Un dessin par l'artiste est accroché au mur.").
-% coref_fragment(Fragment) : le lecteur y pose le nom la même entité que son nom propre : E-coref, donc « indetermine »
-coref_fragment("Le peintre Delorme tient une rose.").
-coref_fragment("Delorme est un sculpteur.").
 % objet(Langue, Fragment, Mot, Etiquette) : un nom de D3 ; E-sujet ne le touche pas
 objet(en, "This cup is decorated with a lion.", cup, indetermine).
 objet(en, "A dog is under the paintings.", paintings, indetermine).
