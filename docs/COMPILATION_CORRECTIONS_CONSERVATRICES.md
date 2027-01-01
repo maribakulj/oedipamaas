@@ -1094,6 +1094,8 @@ d'atome pour cela : le mot du sujet est perdu, et la requête le dit (C3, FCR). 
 Limites :
 - le sujet du genre n'est pas représenté ;
 - `genre(represent)` ou `genre(representation)` seuls sont très généraux ;
+- des sœurs dont les suffisantes deviennent identiques reçoivent `collision_de_soeurs` (C8) : `25H` passe de `compilee` à `partielle` (point ouvert,
+  même fichier de mesure) ;
 - avec l'option, le filtre vaut aussi à l'intérieur d'un terme : un terme qui mêle un mot de genre et des mots du sujet ne garde que le mot de
   genre. C'est le cas quand le mot de genre est distribué depuis le contexte (« representation of the Trinity: hand, cross and dove » donne
   `genre(representation)` à chaque terme) : la suffisante est alors plus faible qu'avant et ne l'implique pas (4 lignes). Point ouvert :
