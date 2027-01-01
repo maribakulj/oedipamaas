@@ -22,5 +22,5 @@ export OEDIPAMAAS_BASE_REF_1912="$_d/base_ref_d0b"
 # dr_lecteur*, dr_compilation* et dr_commande* sont sautés ; de même, OEDIPAMAAS_BASE_CHEMIN pour test_politique_temoin_independant
 # (.pl et .py) et test_identite_categories_protocole_independant
 if [ -n "${OEDIPAMAAS_BASE:-}" ]; then export OEDIPAMAAS_BASE_DR="$OEDIPAMAAS_BASE" OEDIPAMAAS_BASE_CHEMIN="$OEDIPAMAAS_BASE"
-else echo "env_base_integrale.sh : OEDIPAMAAS_BASE n'est pas posée ; OEDIPAMAAS_BASE_DR et OEDIPAMAAS_BASE_CHEMIN ne le sont donc pas (groupes de commande sautés)" >&2; fi
+else echo "env_base_integrale.sh : OEDIPAMAAS_BASE n'est pas posée avant ce fichier ; OEDIPAMAAS_BASE_DR et OEDIPAMAAS_BASE_CHEMIN ne le sont donc pas (groupes de commande sautés, sauf base présente au chemin par défaut)" >&2; fi
 unset _d
