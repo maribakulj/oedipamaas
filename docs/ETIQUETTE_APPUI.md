@@ -28,12 +28,14 @@ indice ; une étiquette affirme, et doute donc plus volontiers.
 
 *Doutes sur `oeuvre` (D3, D4) :*
 - **E-pluriel.** Un nom au pluriel (`Number=Plur`) que seules D3-b ou D3-d reconnaissent : « les tableaux », « her sculptures », « in the photographs » peuvent être d'autres œuvres.
-  Le démonstratif (D3-a : « these prints ») et la fiche technique (D4) désignent bien l'œuvre décrite.
+  Le démonstratif (D3-a : « these prints ») et la fiche technique (D4) désignent bien l'œuvre décrite : un nom que D3-a ou D4
+  reconnaît aussi y échappe.
 - **E-sens.** Un nom reconnu par D3-a ou D3-d qui n'est pas un nom d'œuvre. Un **nom d'œuvre** nomme une œuvre (D3-b), ou a un lien lexical certain avec la création, la représentation ou l'art (X2), ou est le nom même de l'œuvre
   (classe lexicale `nom_de_l_oeuvre` : work, artwork, œuvre). La liste des mots de l'objet de X2 (state, title, frame, état, titre, cadre…) ne suffit pas. Douteux : « this period », « this way », « dans cet état », « ce titre de
-  noblesse », et « this cup », qu'on ne sait pas distinguer d'un objet montré.
+  noblesse », et « this cup », qu'on ne sait pas distinguer d'un objet montré. Un nom que D4 reconnaît aussi y échappe (« laine et cette soie »).
 - **E-complement.** Le complément d'un nom d'œuvre en « of », « de », « du », « des », dans une fiche (D4) comme après une désignation (D3-c), peut être le sujet de l'image : « dessin d'une plume », « this photograph of a
-  sculpture ». De même, un composé reconnu par D3-c qui n'est pas un nom d'œuvre ou qui dépend d'un tel complément (« this set of lion paintings »). « Dessin à la plume », « fusain sur papier », « this bronze sculpture » gardent `oeuvre`.
+  sculpture ». Le doute s'étend à ce qui dépend de ce complément (« gravure d'une femme avec un pinceau »). De même, un composé
+  reconnu par D3-c, ou par D4 sous un nom d'œuvre (« flower drawings »), qui n'est pas un nom d'œuvre ou qui dépend d'un tel complément (« this set of lion paintings »). « Dessin à la plume », « fusain sur papier », « this bronze sculpture » gardent `oeuvre`.
 - **E-reprise.** Un nom défini ou démonstratif dont le lemme est déjà apparu avec un déterminant indéfini : « a man looks at a painting. The painting shows a ship ».
 
 *Doutes sur `mention` (D2) :* le texte donne un signe qu'un praticien est figuré, et le doute, **E-sujet**, vaut alors pour tous les noms de D2 du texte. Un **nom de praticien** est un nom commun de la classe `praticien`, reconnu ou non par D2.
@@ -53,7 +55,9 @@ Le **groupe** d'un nom de D2 est formé des noms propres que D2 lui rattache (ap
 La comparaison se fait sur les formes, sans casse ni accents, pour les mots d'au moins trois lettres.
 
 - **E-coref.** Le noyau ne garde qu'un appui par atome et par référent. Si le lecteur pose que l'entité étiquetée et une autre entité sont la même (attribut, apposition, coréférence), et que l'autre n'a pas d'étiquette, l'autre pourrait
-  seule appuyer le code sans qu'aucune preuve le montre : `indetermine`.
+  seule appuyer le code sans qu'aucune preuve le montre : `indetermine`. De même si l'autre a une étiquette différente.
+  Un nom propre ne compte pas comme autre entité : « Tovan, the painter » et « le peintre Delorme » ne désignent qu'une fois le praticien. Mais l'identité se suit à travers lui
+  (« l'homme au chapeau est Delorme, le peintre »).
 - **Conflit.** Une assertion qui reçoit `oeuvre` et `mention` est `indetermine`.
 
 Aucune notation n'entre dans la règle : ni 48B, ni 48C. Aucune liste de mots pleins dans le moteur : les deux classes nouvelles sont des synsets racines de
@@ -91,7 +95,8 @@ Sur les 549 codes que D2 à D4 touchent dans la meilleure case des notices du 1/
 
 Ces notices ont servi à écrire la règle : rien de cela ne la qualifie.
 
-**Limites.** L'étiquette ne couvre que ce que D2 à D4 reconnaissent : la plupart des mentions (lieux, propriétaires, événements, comparaisons) restent sans étiquette. Un objet sujet de la
+**Limites.** L'article défini (D3-d) peut désigner une autre œuvre, ou une œuvre montrée, qu'un verbe ordinaire introduit (« the postcard mimics the sculpture », « captures both sides of the sculpture ») : rien ne le signale, et c'est
+la principale cause des étiquettes `oeuvre` fausses sur les textes de réglage. L'étiquette ne couvre que ce que D2 à D4 reconnaissent : la plupart des mentions (lieux, propriétaires, événements, comparaisons) restent sans étiquette. Un objet sujet de la
 phrase et montré par l'image (« the statue stands in a garden ») peut être étiqueté `oeuvre` à tort, de même qu'une autre œuvre au singulier (« the original painting is lost ») ou une énumération d'objets montrés
 (« gold and silver in a chest »). Sans aucun signe, « the artist sits » reste `mention` ; en français, « l'artiste se peint » aussi. **Mesure** : sur des notices neuves, critère et tailles préinscrits avant le tirage,
 langue par langue et étiquette par étiquette.
