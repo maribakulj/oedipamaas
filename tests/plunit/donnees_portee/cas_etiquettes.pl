@@ -1,5 +1,5 @@
 /*  Les phrases de tests/plunit/test_etiquettes.pl et les attentes, tirées de la seule spécification
-    docs/ETIQUETTE_APPUI.md 1.0 (avec docs/DISCOURS_SUR_L_OEUVRE.md, § 2, pour les noms reconnus). Phrases construites.
+    docs/ETIQUETTE_APPUI.md 1.1 (avec docs/DISCOURS_SUR_L_OEUVRE.md, § 2, pour les noms reconnus). Phrases construites.
 
     doc(Id, Langue, Genre, Texte, Extras)     Extras : [titre(T)], [strict]
     mention(Regle, Id, Mot), oeuvre(Regle, Id, Mot), indetermine(Regles, Id, Mot)
@@ -41,7 +41,7 @@ mention('D2', d2_as_en, printmaker).
 mention('D2', d2_as_fr, peintre).
 mention('D2', d2_prop_fr, artiste).
 mention('D2', d2_prop_fr, 'célèbre').      % « les mêmes assertions (entité, nom/4, propriétés) »
-% limite : un pluriel reconnu par D2 reste une mention (E-pluriel ne vaut que pour D3-d seule)
+% limite : un pluriel reconnu par D2 reste une mention (E-pluriel ne vaut que pour D3-b ou D3-d)
 mention('D2', d2_plur_en, artists).
 mention('D2', d2_plur_fr, artistes).
 
@@ -65,7 +65,7 @@ sans_etiquette('D2', d2n_ancre_en, artist).
 sans_etiquette('D2', d2n_ancre_fr, peintre).
 
 % =====================================================================================================================
-% § 2 : D3-a, D3-b, D3-c, D3-d au singulier -> oeuvre
+% § 2 : D3-a, D3-b, D3-c, D3-d -> oeuvre (au singulier ; les pluriels sont sous E-pluriel)
 % =====================================================================================================================
 doc(d3a_en, en, description, "This cup is decorated with a lion.", []).
 doc(d3a_fr, fr, description, "Cette coupe est ornée d'un lion.", []).
@@ -94,9 +94,9 @@ doc(d3b_ancre_fr, fr, description, "La photographie montre la sculpture.", []).
 
 oeuvre('D3-b', d3b_en, sculpture).       sans_etiquette('D3-b', d3b_en, garden).
 oeuvre('D3-b', d3b_fr, sculpture).       sans_etiquette('D3-b', d3b_fr, jardin).
-% limite : un pluriel reconnu par D3-b n'est pas « par D3-d seulement »
-oeuvre('D3-b', d3b_her_en, statues).
-oeuvre('D3-b', d3b_ses_fr, statues).
+% un pluriel que D3-b reconnaît (sans D3-a) : E-pluriel
+indetermine(['D3-b', 'E-pluriel'], d3b_her_en, statues).
+indetermine(['D3-b', 'E-pluriel'], d3b_ses_fr, statues).
 oeuvre('D3-b', d3b_each_en, statue).     sans_etiquette('D3-b', d3b_each_en, rose).
 oeuvre('D3-b', d3b_chaque_fr, statue).   sans_etiquette('D3-b', d3b_chaque_fr, rose).
 sans_etiquette('D3-b', d3bn_indef_en, sculpture).
@@ -110,7 +110,7 @@ doc(d3c_ancre_en, en, description, "The photograph shows this set of fan paintin
 doc(d3c_ancre_fr, fr, description, "La photographie montre cette série de gravures.", []).
 
 oeuvre('D3-a', d3c_en, set).
-oeuvre('D3-c', d3c_en, paintings).       % limite : pluriel reconnu par D3-c, non par D3-d seule
+oeuvre('D3-c', d3c_en, paintings).       % limite : un pluriel reconnu par D3-c reste « oeuvre »
 oeuvre('D3-c', d3c_en, fan).
 sans_etiquette('D3-c', d3c_en, ship).
 oeuvre('D3-a', d3c_fr, 'série').
@@ -142,7 +142,7 @@ sans_etiquette('D3-d', d3dn_brule_en, painting).
 sans_etiquette('D3-d', d3dn_brule_fr, tableau).
 
 % =====================================================================================================================
-% § 2 : E-pluriel (un pluriel reconnu par D3-d seulement) ; voisins au singulier : les d3d_* ci-dessus
+% § 2 : E-pluriel, un pluriel que seules D3-b ou D3-d reconnaissent ; voisins au singulier : les d3b_* et d3d_* ci-dessus
 % =====================================================================================================================
 doc(ep_sous_en, en, description, "A dog is under the paintings.", []).
 doc(ep_sous_fr, fr, description, "Un chien est couché sous les tableaux.", []).
@@ -157,6 +157,54 @@ indetermine(['D3-d', 'E-pluriel'], ep_admire_fr, statues).
 indetermine(['D3-d', 'E-pluriel'], ep_photo_en, photographs).
 sans_etiquette('E-pluriel', ep_sous_en, dog).
 sans_etiquette('E-pluriel', ep_photo_en, lion).
+
+% D3-d, les exemples de la spécification (« in the photographs »)
+doc(ep_les_photos_en, en, description, "In the photographs, a lion sleeps.", []).
+doc(ep_les_photos_fr, fr, description, "Dans les photographies, un lion est couché.", []).
+indetermine(['D3-d', 'E-pluriel'], ep_les_photos_en, photographs).
+indetermine(['D3-d', 'E-pluriel'], ep_les_photos_fr, photographies).
+
+% D3-b : le sujet défini (« les tableaux » ; voisins possédés d3b_her_en, d3b_ses_fr)
+doc(ep_sujet_en, en, description, "The sculptures stand in a garden.", []).
+doc(ep_sujet_fr, fr, description, "Les sculptures se dressent dans un jardin.", []).
+doc(ep_tableaux_en, en, description, "The paintings hang on a wall.", []).
+doc(ep_tableaux_fr, fr, description, "Les tableaux sont accrochés au mur.", []).
+indetermine(['D3-b', 'E-pluriel'], ep_sujet_en, sculptures).
+indetermine(['D3-b', 'E-pluriel'], ep_sujet_fr, sculptures).
+indetermine(['D3-b', 'E-pluriel'], ep_tableaux_en, paintings).
+indetermine(['D3-b', 'E-pluriel'], ep_tableaux_fr, tableaux).
+
+% D3-b et D3-d à la fois (sujet défini d'une figuration) : § 3, D3-d ne figure pas ; au singulier, « oeuvre » par D3-b
+doc(ep_figure_sing_en, en, description, "The engraving shows a lion.", []).
+doc(ep_figure_sing_fr, fr, description, "La gravure montre un lion.", []).
+doc(ep_figure_en, en, description, "The engravings show a lion.", []).
+doc(ep_figure_fr, fr, description, "Les gravures montrent un lion.", []).
+oeuvre('D3-b', ep_figure_sing_en, engraving).
+oeuvre('D3-b', ep_figure_sing_fr, gravure).
+indetermine(['D3-b', 'E-pluriel'], ep_figure_en, engravings).
+indetermine(['D3-b', 'E-pluriel'], ep_figure_fr, gravures).
+
+% l'autre côté : le démonstratif (D3-a) et la fiche technique (D4) au pluriel restent « oeuvre »
+doc(ep_dem_prints_en, en, description, "These prints show a lion.", []).
+doc(ep_dem_engr_en, en, description, "These engravings show a lion.", []).
+doc(ep_dem_grav_fr, fr, description, "Ces gravures montrent un lion.", []).
+doc(ep_dem_cups_en, en, description, "These cups are decorated with a lion.", []).
+doc(ep_dem_coupes_fr, fr, description, "Ces coupes sont ornées d'un lion.", []).
+oeuvre('D3-a', ep_dem_prints_en, prints).
+oeuvre('D3-a', ep_dem_engr_en, engravings).
+oeuvre('D3-a', ep_dem_grav_fr, gravures).
+oeuvre('D3-a', ep_dem_cups_en, cups).       sans_etiquette('E-pluriel', ep_dem_cups_en, lion).
+oeuvre('D3-a', ep_dem_coupes_fr, coupes).   sans_etiquette('E-pluriel', ep_dem_coupes_fr, lion).
+
+% (le pluriel n'est pas en tête de phrase : un pluriel à majuscule initiale n'appuie aucun code dans la base)
+doc(ep_d4_wools_en, en, description, "Silk and wools.", []).
+doc(ep_d4_laines_fr, fr, description, "Soie et laines.", []).
+doc(ep_d4_drawings_en, en, description, "Two drawings of a lion.", []).
+doc(ep_d4_dessins_fr, fr, description, "Deux dessins d'un lion.", []).
+oeuvre('D4', ep_d4_wools_en, wools).
+oeuvre('D4', ep_d4_laines_fr, laines).
+oeuvre('D4', ep_d4_drawings_en, drawings).  sans_etiquette('E-pluriel', ep_d4_drawings_en, lion).
+oeuvre('D4', ep_d4_dessins_fr, dessins).    sans_etiquette('E-pluriel', ep_d4_dessins_fr, lion).
 
 % =====================================================================================================================
 % § 2 : D4 -> oeuvre ; D4 ne regarde pas l'ancre
@@ -265,7 +313,8 @@ mention('D2', es2n_autre_fr, peintre).
 mention('D2', es2n_marchand_en, artist).
 mention('D2', es2n_marchand_fr, artiste).
 
-% S3 : un nom de D2 objet d'un verbe de figuration, ou ce verbe a un objet réfléchi
+% S3 : un nom de D2 objet d'un verbe de figuration, sujet de son passif ou complément en « as » / « comme » ; ou ce verbe,
+% ou « present » / « présenter », a un objet réfléchi
 doc(es3_obj_en, en, description, "The face represents the artist.", []).
 doc(es3_obj_fr, fr, description, "Le visage représente l'artiste.", []).
 doc(es3_tout_en, en, description, "The statue depicts the sculptor. The painter Tovan holds a rose.", []).
@@ -303,6 +352,52 @@ mention('D2', es3n_lave_en, artist).
 mention('D2', es3n_lave_fr, artiste).
 mention('D2', es3n_admire_en, painter).
 mention('D2', es3n_admire_fr, peintre).
+
+% sujet du passif ; voisin : le sujet du passif d'un autre verbe
+doc(es3_passif_en, en, description, "The sculptor is depicted with a dog. The painter Tovan holds a rose.", []).
+doc(es3_passif_fr, fr, description, "Le sculpteur est représenté avec un chien. Le peintre Delorme tient une rose.", []).
+doc(es3n_passif_en, en, description, "The sculptor is admired by a woman. The painter Tovan holds a rose.", []).
+doc(es3n_passif_fr, fr, description, "Le sculpteur est admiré par une femme. Le peintre Delorme tient une rose.", []).
+indetermine(['D2', 'E-sujet'], es3_passif_en, painter).
+indetermine(['D2', 'E-sujet'], es3_passif_fr, peintre).
+mention('D2', es3n_passif_en, painter).
+mention('D2', es3n_passif_fr, peintre).
+
+% complément en « as » / « comme » ; le nom est un praticien désigné (es3_art_*, es3_comme_actif_en) ou de D2 par son
+% groupe (es3_comme_* : « complément en as d'un verbe sans objet dont le sujet est un nom propre », DISCOURS § 2, ici au
+% passif ; le prérequis le_mot_est_reconnu dit si `discours` le tient pour tel : ne pas retirer ces cas pour le faire
+% passer). Voisin : le même complément d'un verbe qui ne figure pas.
+doc(es3_art_en, en, description, "The model is depicted as the artist. The painter Tovan holds a rose.", []).
+doc(es3_art_fr, fr, description, "Le modèle est représenté comme l'artiste. Le peintre Delorme tient une rose.", []).
+% rien n'est attendu sur « as the artist » lui-même : la spécification ne dit pas si la règle X2 désigne ce complément
+indetermine(['D2', 'E-sujet'], es3_art_en, painter).
+indetermine(['D2', 'E-sujet'], es3_art_fr, peintre).
+doc(es3_comme_en, en, description, "Tovan is depicted as a sculptor. The painter Lee holds a rose.", []).
+doc(es3_comme_fr, fr, description, "Tovan est représenté comme un sculpteur. Le peintre Delorme tient une rose.", []).
+doc(es3_comme_actif_en, en, description, "The picture shows the model as the artist. The painter Tovan holds a rose.", []).
+doc(es3n_comme_en, en, description, "Tovan works as a sculptor. The painter Lee holds a rose.", []).
+doc(es3n_comme_fr, fr, description, "Tovan travaille comme sculpteur. Le peintre Delorme tient une rose.", []).
+doc(es3n_comme_actif_en, en, description, "The picture shows the model as a hunter. The painter Tovan holds a rose.", []).
+indetermine(['D2', 'E-sujet'], es3_comme_en, sculptor).
+indetermine(['D2', 'E-sujet'], es3_comme_en, painter).
+indetermine(['D2', 'E-sujet'], es3_comme_fr, sculpteur).
+indetermine(['D2', 'E-sujet'], es3_comme_fr, peintre).
+indetermine(['D2', 'E-sujet'], es3_comme_actif_en, painter).
+mention('D2', es3n_comme_en, sculptor).
+mention('D2', es3n_comme_en, painter).
+mention('D2', es3n_comme_fr, sculpteur).
+mention('D2', es3n_comme_fr, peintre).
+mention('D2', es3n_comme_actif_en, painter).
+
+% « se présenter » ; voisin : « présenter » sans objet réfléchi, même avec un nom de D2 pour objet
+doc(es3_presenter_fr, fr, description, "Il se présente en chasseur. L'artiste tient un pinceau.", []).
+doc(es3n_presenter_fr, fr, description, "Il présente un chasseur. L'artiste tient un pinceau.", []).
+doc(es3n_presente_d2_en, en, description, "She presents the sculptor to a king. The painter Tovan holds a rose.", []).
+doc(es3n_presente_d2_fr, fr, description, "Elle présente le sculpteur à un roi. Le peintre Delorme tient une rose.", []).
+indetermine(['D2', 'E-sujet'], es3_presenter_fr, artiste).
+mention('D2', es3n_presenter_fr, artiste).
+mention('D2', es3n_presente_d2_en, painter).
+mention('D2', es3n_presente_d2_fr, peintre).
 
 % S4 : le titre déclaré contient un nom propre du groupe d'un nom de D2 ; sans casse ni accents, trois lettres au moins
 doc(es4_en, en, description, "Paul Signac, a painter, holds a rose.", [titre("Paul Signac")]).
@@ -402,6 +497,10 @@ voisin(fr, "Il se lave près d'un puits.").
 objet(en, "This cup is decorated with a lion.", cup, oeuvre).
 objet(en, "A dog is under the paintings.", paintings, indetermine).
 objet(en, "A woman admires the statue.", statue, oeuvre).
+objet(en, "The sculptures stand in a garden.", sculptures, indetermine).
+objet(en, "These prints show a lion.", prints, oeuvre).
 objet(fr, "Cette coupe est ornée d'un lion.", coupe, oeuvre).
 objet(fr, "Un chien est couché sous les tableaux.", tableaux, indetermine).
 objet(fr, "Une femme admire la statue.", statue, oeuvre).
+objet(fr, "Les sculptures se dressent dans un jardin.", sculptures, indetermine).
+objet(fr, "Ces gravures montrent un lion.", gravures, oeuvre).

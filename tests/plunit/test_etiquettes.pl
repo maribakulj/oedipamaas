@@ -1,4 +1,4 @@
-/*  L'étiquette d'appui : docs/ETIQUETTE_APPUI.md 1.0, option `etiquettes` de OEDIPAMAAS_SURETE. Tests écrits d'après la
+/*  L'étiquette d'appui : docs/ETIQUETTE_APPUI.md 1.1, option `etiquettes` de OEDIPAMAAS_SURETE. Tests écrits d'après la
     seule spécification, par un autre agent que l'implémenteur. Aucune valeur attendue ne vient d'une sortie du moteur.
     Phrases construites (donnees_portee/cas_etiquettes.pl).
 
@@ -11,12 +11,14 @@
     CE QUE LES TESTS LISENT DANS LA SPÉCIFICATION
       - l'étiquette d'un mot se lit sur ses témoins d'entité, de nom/4 et de propriété, de portée « represente », non niés ;
       - « regles » d'un code : les règles nommées y sont ; une règle D3 voisine peut s'y ajouter (un nom peut relever de
-        plusieurs) ; sous E-sujet et E-pluriel, la règle de base (D2, D3-d) reste en jeu ;
+        plusieurs), mais pas D3-d quand D3-a ou D3-b s'appliquent (§ 3) ; la règle E s'ajoute à la règle D qu'elle
+        corrige (D2 sous E-sujet, D3-b ou D3-d sous E-pluriel) ;
       - « les mêmes assertions » que D2 à D4 : est étiquetée l'assertion que l'option `discours` retire, et elle seule.
 
-    NON TESTÉ : le pluriel avec un démonstratif (« these paintings ») et le pluriel défini sujet (« les tableaux ») : le
-    § 2 les cite sous E-pluriel, mais D3-a ou D3-b les reconnaissent aussi, et la règle dit « par D3-d seulement » ;
-    « attribut d'un verbe de figuration » (S3) ; un signe sous négation ; le conflit en français (aucun mot trouvé) ;
+    NON TESTÉ : un complément en « as » / « comme » dont le nom n'est de D2 ni par son groupe ni parce qu'il est désigné
+    (« depicted as a sculptor » avec un sujet commun : « un nom de D2 » se lit de deux façons) ; « montre le modèle comme
+    l'artiste » (l'analyseur rattache « comme l'artiste » au nom) ; un signe sous négation ; « X is not a painter »
+    (« mention » est accepté) ; le conflit en français (aucun mot trouvé) ;
     « une assertion niée n'a pas d'étiquette » : une assertion niée n'entre dans aucune preuve, elle ne se voit donc pas dans
     le JSON (seuls l'invariant « aucun témoin nié étiqueté » et l'accord avec `discours` la touchent).
 
@@ -334,7 +336,11 @@ appui_du_code(res(_, _, Codes, _, _), N, PA) :- memberchk(c(N, PA, _), Codes).
 % regles_attendues(Nature, Obligatoires, Admises)
 regles_attendues(mention('D2'), ["D2"], ["D2"]).
 regles_attendues(oeuvre('D4'), ["D4"], ["D3-a", "D3-b", "D3-c", "D3-d", "D4"]).
-regles_attendues(oeuvre(R), [S], ["D3-a", "D3-b", "D3-c", "D3-d"]) :- R \== 'D4', atom_string(R, S).
+% § 3 : « D3-d ne figure que si D3-a et D3-b ne s'appliquent pas »
+regles_attendues(oeuvre('D3-a'), ["D3-a"], ["D3-a", "D3-b"]).
+regles_attendues(oeuvre('D3-b'), ["D3-b"], ["D3-b"]).
+regles_attendues(oeuvre('D3-c'), ["D3-c"], ["D3-c", "D3-d"]).
+regles_attendues(oeuvre('D3-d'), ["D3-d"], ["D3-d"]).
 regles_attendues(indetermine(Rs), Ss, Ss) :- maplist([A, S]>>atom_string(A, S), Rs, Ss).
 
 verifie_appui(Contexte, PA, Etiquette, Obligatoires, Admises) :-
@@ -353,13 +359,15 @@ attente_du_mot(N, Id, M, E) :-
 
 % Les mots qui, dans la base, n'appuient aucun code à eux seuls : le test d'un seul mot ne les concerne pas (la propriété
 % « célèbre » ; « Silk » et « Soie », dont chaque code a aussi une preuve sur l'autre matière ; les deux praticiens de
-% s3_mention et d'es1_tout_en, qui appuient les mêmes codes). Les codes à deux mots couvrent d4_silk_en et s3_mention.
+% s3_mention, d'es1_tout_en et des cas « comme », qui appuient les mêmes codes). Les codes à deux mots couvrent d4_silk_en et s3_mention.
 sans_code_propre(d2_prop_fr, 'célèbre').
 sans_code_propre(Id, 'Silk') :- memberchk(Id, [d4_silk_en, d4_fond_en, conflit_en]).
 sans_code_propre(Id, 'Soie') :- memberchk(Id, [d4_soie_fr, d4_fond_fr]).
 sans_code_propre(s3_mention_en, M) :- memberchk(M, [artist, sculptor]).
 sans_code_propre(s3_mention_fr, M) :- memberchk(M, [artiste, sculpteur]).
 sans_code_propre(es1_tout_en, M) :- memberchk(M, [artist, sculptor]).
+sans_code_propre(Id, sculptor) :- memberchk(Id, [es3_comme_en, es3n_comme_en]).
+sans_code_propre(Id, sculpteur) :- memberchk(Id, [es3_comme_fr, es3n_comme_fr]).
 mot_qui_appuie_seul(Id, M) :- \+ sans_code_propre(Id, M).
 
 % =====================================================================================================================
@@ -452,13 +460,13 @@ test(aucun_champ, [forall(( doc(Id, _, G, _, Ex), ( memberchk(G, [notice, cartel
 
 % cas_deux_mots(Nature, Id, Mot1, Mot2, Attendu)
 cas_deux_mots(toutes_oeuvre, d4_silk_en, 'Silk', wool, oeuvre-["D4"]-["D4", "D3-a", "D3-b", "D3-c", "D3-d"]).
-cas_deux_mots(toutes_oeuvre, d3c_en, set, paintings, oeuvre-["D3-a", "D3-c"]-["D3-a", "D3-b", "D3-c", "D3-d"]).
+cas_deux_mots(toutes_oeuvre, d3c_en, set, paintings, oeuvre-["D3-a", "D3-c"]-["D3-a", "D3-b", "D3-c"]).
 cas_deux_mots(toutes_mention, s3_mention_en, artist, sculptor, mention-["D2"]-["D2"]).
 cas_deux_mots(toutes_mention, s3_mention_fr, artiste, sculpteur, mention-["D2"]-["D2"]).
 cas_deux_mots(melees, s3_mixte_en, artist, sculpture,
-              indetermine-["D2", "D3-a"]-["D2", "D3-a", "D3-b", "D3-c", "D3-d"]).
+              indetermine-["D2", "D3-a"]-["D2", "D3-a", "D3-b"]).
 cas_deux_mots(melees, s3_mixte_fr, artiste, sculpture,
-              indetermine-["D2", "D3-a"]-["D2", "D3-a", "D3-b", "D3-c", "D3-d"]).
+              indetermine-["D2", "D3-a"]-["D2", "D3-a", "D3-b"]).
 cas_deux_mots(une_sans_etiquette, d2_des_en, artist, lion, aucune).
 cas_deux_mots(une_sans_etiquette, d2_des_fr, artiste, lion, aucune).
 cas_deux_mots(une_sans_etiquette, d3a_en, cup, lion, aucune).
@@ -515,7 +523,7 @@ coherentes("mention", ["D2"]).
 coherentes("oeuvre", Rs) :- forall(member(R, Rs), memberchk(R, ["D3-a", "D3-b", "D3-c", "D3-d", "D4"])).
 coherentes("indetermine", Rs) :-
     (   memberchk("E-sujet", Rs), memberchk("D2", Rs)
-    ;   memberchk("E-pluriel", Rs), memberchk("D3-d", Rs)
+    ;   memberchk("E-pluriel", Rs), ( memberchk("D3-b", Rs) -> true ; memberchk("D3-d", Rs) )
     ;   memberchk("D2", Rs), member(R, Rs), memberchk(R, ["D3-a", "D3-b", "D3-c", "D3-d", "D4"])
     ), !.
 
