@@ -213,3 +213,7 @@ l'auteur de tests indépendant qui a jugé `test_heritage_noms.pl` :
 Les deux changements sont acceptés. Aucune requête ne s'affaiblit : le passage à `partielle` retire une compilation
 complète, il n'ouvre rien. Une autre voie aurait rattaché l'héritage d'un ancêtre relationnel à la variable de la tête
 (« femme »). C'est une décision conceptuelle sur l'héritage, qui sort du lot ; elle n'est pas prise ici.
+
+**Recompté le 1er janvier, base entière, libellés lus par Stanza** (branche à 6396c40f contre `base_ref_3112t`, même contenu d'index que
+main 90faab63) : 81 394 lignes des deux côtés, 393 lignes différentes, dont 386 à branche relationnelle. Les deux lignes du tableau
+sont les seules dont le statut change. Aucun statut ne remonte.
