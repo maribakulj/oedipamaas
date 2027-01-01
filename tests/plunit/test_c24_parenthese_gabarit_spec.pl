@@ -472,7 +472,9 @@ liste_charge :-
                (   split_string(Li, "\t", "", [N0, L0, T0, P0]),
                    atom_string(N, N0), atom_string(L, L0), atom_string(T, T0),
                    split_string(P0, "|", " ", Ps0), exclude(==(""), Ps0, Ps1), sort(Ps1, Ps),
-                   assertz(memo_liste(r(N, L, T, Ps))) ))
+                   assertz(memo_liste(r(N, L, T, Ps))) )),
+        (   memo_liste(_) -> true
+        ;   format(user_error, "test_c24_parenthese_gabarit_spec : LISTE FIGEE VIDE (OEDIPAMAAS_C24_CANDIDATS) : ~w ; ce test ECHOUE~n", [P]), fail )
     ).
 liste_figee(N, L, T, Ps) :- liste_charge, memo_liste(r(N, L, T, Ps)).
 
