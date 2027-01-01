@@ -55,6 +55,10 @@
     Additifs facultatifs de même nature (docs/FIGURATION_ET_MENTION.md ; `--figuration`, désactivée par défaut) : `versions.reglages.figuration`
     (les règles, parmi f1 à f5, présentes seulement quand la commande a reçu l'option) et `lecture.figuration` (avec le diagnostic seulement : la
     liste des requalifications {assertion, regle, avant, apres} ; exige `versions.reglages.figuration`).
+    Additifs facultatifs de la 1.9 (docs/ETIQUETTE_APPUI.md ; `OEDIPAMAAS_SURETE=etiquettes`, désactivée par défaut) : par code, `perimetre_appui`
+    {etiquette, regles, version} ; par témoin, `perimetre`. Absents de tout ce qui n'a pas d'étiquette.
+    Additif facultatif de même nature (mots français sans sens ; OEDIPAMAAS_VARIANTES_FR=1, désactivée par défaut) :
+    `versions.reglages.variantes_fr` (vrai), présent seulement quand l'option est active.
 
     Ce que la 1.4 ajoute (F-37, A1 : le titre est une déclaration, hors du processus de figure ; version mineure, schéma toujours fermé) :
     par document, `declarations` {titre, titre_texte?} (la déclaration de titre, rendue telle quelle ; `titre_texte` : le texte de genre titre
@@ -802,7 +806,7 @@ versions_noyau(D, Ch, X, E) :-
 % les réglages : le délai, le budget et la garde sont toujours donnés ; la garde vaut 2 * delai_ms + 5000 (4e précision) ;
 % les autres réglages qui changent la sortie (E10) sont facultatifs
 c_reglages(Ch, R, E) :-
-    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration], E).
+    objet(Ch, R, [refonte, genre_par_defaut, surete, budget, delai_ms, garde_ms, delai_doux], [ancrage, sans_sens, sens_en, index_perime, experience, figuration, variantes_fr], E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, delai_doux, c_delai_doux, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, refonte, t_bool, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, genre_par_defaut, genre_ch, E).
@@ -824,6 +828,8 @@ c_reglages(Ch, R, E) :- enfant(Ch, R, index_perime, t_chaine, E).
 c_reglages(Ch, R, E) :- enfant(Ch, R, experience, t_vocabulaire_chaines(["passe_narratif"]), E).
 % figuration : présent seulement si la commande a reçu --figuration ; les règles demandées, sans doublon
 c_reglages(Ch, R, E) :- enfant(Ch, R, figuration, c_regles_figuration, E).
+% variantes_fr : présent seulement si OEDIPAMAAS_VARIANTES_FR=1 (le repli des variantes d'orthographe françaises, désactivé par défaut)
+c_reglages(Ch, R, E) :- enfant(Ch, R, variantes_fr, t_bool, E).
 c_regles_figuration(Ch, X, E) :-
     (   X == [] -> err(Ch, "liste non vide attendue", E)
     ;   t_liste_chaines_distinctes(Ch, X, E)
@@ -933,12 +939,13 @@ c_codes(D, Ch, X, E) :-
     ).
 
 un_code(D, Ch, C, E) :-
+    ( depuis_1_9(D) -> Perimetre = [perimetre_appui] ; Perimetre = [] ),
     (   depuis_1_10(D)
     ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
-                      raisons_non_etablissement, usage, complet_diagnostic, categorie, versions_libelle], [], E)
+                      raisons_non_etablissement, usage, complet_diagnostic, categorie, versions_libelle], Perimetre, E)
     ;   depuis_1_3(D)
     ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
-                      raisons_non_etablissement, usage, complet_diagnostic], [], E)
+                      raisons_non_etablissement, usage, complet_diagnostic], Perimetre, E)
     ;   depuis_1_2(D)
     ->  objet(Ch, C, [notation, satisfaction, compilation, qualification, exploitabilite, hypotheses, complet,
                       raisons_non_etablissement, usage], [], E)
@@ -957,6 +964,8 @@ un_code(D, Ch, C, E) :- enfant(Ch, C, hypotheses, t_liste(c_hypothese(D)), E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, complet, t_bool, E).
 un_code(D, Ch, C, E) :- depuis_1_3(D), enfant(Ch, C, complet_diagnostic, t_bool, E).
 un_code(_, Ch, C, E) :- enfant(Ch, C, raisons_non_etablissement, t_liste(c_raison), E).
+un_code(D, Ch, C, E) :- depuis_1_9(D), enfant(Ch, C, perimetre_appui, c_perimetre_appui, E).
+un_code(D, Ch, C, E) :- depuis_1_9(D), coherence_perimetre_du_code(D, Ch, C, E).
 un_code(D, Ch, C, E) :- coherence_code(D, Ch, C, E).
 
 c_satisfaction(D, Ch, S, E) :-
@@ -994,6 +1003,7 @@ c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, temoins, t_liste(c_temoin)
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, type_preuve, nul_ou(c_type_de_preuve), E).
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, sans_lien_lexical, t_bool, E).
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), coherence_temoins(Ch, P, E).
+c_preuve(D, Ch, P, E) :- depuis_1_9(D), perimetre_sans_option(D, Ch, P, E).
 c_preuve(D, Ch, P, E) :- depuis_1_10(D), enfant(Ch, P, identites, t_liste(c_identite), E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
@@ -1027,7 +1037,8 @@ types_d_appui(["mot_egal", "chemin_de_sens", "couverture", "designation", "alias
 types_d_appui_d_un_temoin(["contrainte"|Ts]) :- types_d_appui(Ts).
 c_type_de_preuve(Ch, X, E) :- types_d_appui(Ts), t_vocabulaire_chaines(["mixte"|Ts], Ch, X, E).
 c_temoin(Ch, X, E) :-
-    (   objet(Ch, X, [atome, referent, assertion, champ, debut, fin, mot, portee, type_appui, raison, raison_type], [], E)
+    (   objet(Ch, X, [atome, referent, assertion, champ, debut, fin, mot, portee, type_appui, raison, raison_type], [perimetre], E)
+    ;   enfant(Ch, X, perimetre, c_valeur_de_perimetre, E)
     ;   enfant(Ch, X, atome, t_chaine, E)
     ;   member(K, [referent, assertion, mot, raison, raison_type]), enfant(Ch, X, K, nul_ou(t_chaine), E)
     ;   enfant(Ch, X, champ, nul_ou(t_vocabulaire_chaines(["description", "texte"])), E)
@@ -1049,6 +1060,39 @@ coherence_temoin(Ch, X, E) :-
     ;   T == "contrainte", C \== null -> Motif = "une contrainte n'a pas de passage : décalages null"
     ),
     err(Ch, Motif, E).
+% additifs facultatifs de la 1.9 (docs/ETIQUETTE_APPUI.md ; OEDIPAMAAS_SURETE=etiquettes) : de quoi parle l'appui
+c_valeur_de_perimetre(Ch, X, E) :- t_vocabulaire_chaines(["oeuvre", "mention", "indetermine"], Ch, X, E).
+regles_de_perimetre(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-complement", "E-coref", "E-pluriel", "E-reprise", "E-sens",
+                     "E-sujet"]).
+c_perimetre_appui(Ch, X, E) :-
+    (   objet(Ch, X, [etiquette, regles, version], [], E)
+    ;   enfant(Ch, X, etiquette, c_valeur_de_perimetre, E)
+    ;   enfant(Ch, X, regles, c_regles_de_perimetre, E)
+    ;   enfant(Ch, X, version, t_vocabulaire_chaines(["1.3"]), E)
+    ).
+% les deux champs n'existent que sous l'option : versions.reglages.surete la dit
+reglage_etiquettes(D) :- noeud(D, versions, V), noeud(V, reglages, R), noeud(R, surete, S), is_list(S), memberchk("etiquettes", S).
+perimetre_sans_option(D, Ch, P, E) :-
+    \+ reglage_etiquettes(D),
+    noeud(P, temoins, Ts), is_list(Ts), nth1(I, Ts, T), noeud(T, perimetre, _),
+    sous(Ch, temoins, C0), sous(C0, I, C1), sous(C1, perimetre, C),
+    err(C, "temoins.perimetre sans etiquettes dans versions.reglages.surete", E).
+% l'étiquette d'un code : sous l'option ; oeuvre ou mention, aucun témoin étiqueté d'une preuve acceptée ne dit autre chose
+coherence_perimetre_du_code(D, Ch, C, E) :-
+    noeud(C, perimetre_appui, P),
+    (   \+ reglage_etiquettes(D) -> Msg = "perimetre_appui sans etiquettes dans versions.reglages.surete"
+    ;   noeud(P, etiquette, V), memberchk(V, ["oeuvre", "mention"]),
+        preuves_du(C, Ps), member(Pr, Ps), noeud(Pr, verificateur, "accepte"),
+        noeud(Pr, temoins, Ts), is_list(Ts), member(T, Ts), noeud(T, perimetre, Vt), Vt \== V
+    ->  Msg = "l'étiquette d'un code oeuvre ou mention est celle de tous ses témoins étiquetés"
+    ),
+    sous(Ch, perimetre_appui, Cp), err(Cp, Msg, E).
+c_regles_de_perimetre(Ch, X, E) :-
+    (   X == [] -> err(Ch, "liste non vide attendue", E)
+    ;   \+ is_list(X) -> err(Ch, "liste attendue", E)
+    ;   regles_de_perimetre(Vs), t_liste(t_vocabulaire_chaines(Vs), Ch, X, E)
+    ;   sort(X, Triee), Triee \== X, err(Ch, "liste triée sans doublon attendue", E)
+    ).
 c_portee_du_temoin(Ch, X, E) :-
     (   objet(Ch, X, [negation, modalite, citation, mention], [], E)
     ;   enfant(Ch, X, negation, nul_ou(t_bool), E)

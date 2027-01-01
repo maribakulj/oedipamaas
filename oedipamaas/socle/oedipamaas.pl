@@ -95,6 +95,7 @@
 :- use_module(coordination_classes, []).
 :- use_module(autochargement, [resoudre_autochargements/0]).     % après yall : empreinte_code le charge
 :- use_module(preference, [preparer_politique/3, texte_du_refus_d_en_tete/2, controler_registre/0]).
+:- use_module('../k/cles', [variantes_fr_actives/0]).
 
 
 version_moteur('1.0.0-j1').
@@ -297,8 +298,15 @@ usage(Texte) :-
   --aide, --version    cette aide ; les versions
   OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; discours et recit_passe
                        (docs/DISCOURS_SUR_L_OEUVRE.md : ce qu'une notice dit de l'œuvre sans le montrer est non_ancre) ne valent que sur le
-                       noyau, quand l'ancrage est acquis par construction ; identites et oeuvre_sujet
+                       noyau, quand l'ancrage est acquis par construction ; etiquettes (docs/ETIQUETTE_APPUI.md), de même : sans rien
+                       retirer, un code dit de quoi parle son appui (perimetre_appui : oeuvre, mention ou indetermine ; le témoin,
+                       perimetre) ; un code sans ce champ n'est pas pour autant appuyé par le contenu ; identites et oeuvre_sujet
                        (docs/PORTEE_NEGATION_MODALITE.md) ne valent que sur le noyau : avec historique-t1t2, elles sont sans effet
+  OEDIPAMAAS_VARIANTES_FR
+                       (environnement) 1 : un mot français qui n'a AUCUN sens dans un K compilé est cherché aussi sous ses
+                       variantes d'orthographe (« soeur » sous « sœur », « sécheresse » sous « sècheresse ») ; DÉSACTIVÉE par
+                       défaut ; toute autre valeur est une erreur. Sans effet avec --k historique et historique-t1t2.
+                       versions.reglages.variantes_fr la dit. Sans elle, la sortie ne change pas
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
 options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience,
@@ -488,6 +496,8 @@ executer(Opts, Code) :-
     ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
     ),
     ( get_dict(langue, Opts, L) -> true ; L = fr ),
+    % OEDIPAMAAS_VARIANTES_FR : lue ici, une fois, avant tout document ; une valeur inconnue est une erreur
+    ( variantes_fr_actives -> true ; true ),
     % le K du noyau, choisi et chargé d'abord : un K refusé (non chargeable, ou d'essai sans --k-essai) est une erreur d'usage
     % (code 2), avant tout document
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
@@ -1233,6 +1243,7 @@ versions_du_chemin(Ctx, Vs, V0) :-
 
 % tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (noyau : v2, la comparaison ; baseline : v1),
 % OEDIPAMAAS_SANS_SENS (sans la couche de sens, T1/T2), OEDIPAMAAS_SENS_EN (premier : un seul sens de WordNet, mesure),
+% OEDIPAMAAS_VARIANTES_FR (le repli des variantes d'orthographe françaises dans K ; champ présent seulement s'il est actif),
 % le genre par défaut, le budget, le délai et la garde dure
 reglages(Ctx, Reglages) :-
     R0 = _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B, delai_ms: D, garde_ms: Garde,
@@ -1262,7 +1273,9 @@ reglages(Ctx, Reglages) :-
     % l'expérience du lecteur (--experience), déclarée seulement quand elle est demandée (champ facultatif)
     (   experience_demandee(Ctx, Xp) -> atom_string(Xp, XpS), Reglages2 = Reglages1.put(experience, XpS) ; Reglages2 = Reglages1 ),
     % les règles de figuration (--figuration), de même
-    (   figuration_demandee(Ctx, Fg) -> maplist(atom_string, Fg, FgS), Reglages = Reglages2.put(figuration, FgS) ; Reglages = Reglages2 ).
+    (   figuration_demandee(Ctx, Fg) -> maplist(atom_string, Fg, FgS), Reglages3 = Reglages2.put(figuration, FgS) ; Reglages3 = Reglages2 ),
+    % les variantes d'orthographe françaises (OEDIPAMAAS_VARIANTES_FR=1), de même
+    (   variantes_fr_actives -> Reglages = Reglages3.put(variantes_fr, true) ; Reglages = Reglages3 ).
 
 % les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)
@@ -1274,10 +1287,10 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration, discours,
+                              ressources_designation, connaissances_commun, connaissances_en, connaissances_fr, figuration, discours, etiquettes,
                               signature_famille, versions_libelle, renforcement, alias_refutes,
                               identite_famille, categories, noms_relationnels, noms_joints, sujets]), Dx = Dir   % les trois derniers : lus par le lecteur (R-P)
-                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
+                 ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, etiquette_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
     atomic_list_concat(Cs, Tout), crypto_data_hash(Tout, H, [algorithm(sha256)]),
     directory_file_path(Base, 'requetes_index.pl', Rq),
@@ -1507,7 +1520,8 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         findall(H-V, verdict_preuve_moins(H, V), VerdictsMoins),                       % garde C_E : [] si K n'a aucun alias réfuté
         % la source des témoins (protocole 1.9) : le graphe que le noyau a lu (normalisation:enrichir/3, comme codage.pl) et le champ
         % du document d'où vient le texte analysé (texte_de_figure/2)
-        source_des_temoins(Doc, L, Fs, Source),
+        source_des_temoins(Doc, L, Fs, Source0),
+        source_etiquetee(Doc, Source0, Source),
         codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, Source,
                         Ctx.versions_des_strates, sortie(Js, Ecartes, SansSuff, Complet)),
         preuves_avant_interruption_json(K.module, Verdicts, Avant0, Source, Avant),
@@ -1528,6 +1542,14 @@ source_des_temoins(Doc, L, Fs, Source) :-
     ;   Source = sans_source
     ).
 
+% source_etiquetee(+Doc, +Source0, -Source) : sous l'option de sûreté etiquettes, la source porte les étiquettes de la lecture du document
+source_etiquetee(Doc, source(G, Champ, Brut), source(G, Champ, Brut, Etiquettes)) :-
+    interpretation:option_surete(etiquettes), !,
+    (   nb_current(etiquettes_de_l_appui, document(Id, Etiquettes0)), Id == Doc.id -> Etiquettes = Etiquettes0
+    ;   throw(error(lecture_sans_etiquettes(Doc.id), _))
+    ).
+source_etiquetee(_, Source, Source).
+
 % La lecture de la figure (D0-b, D-r) : le texte de figure du document, lu avec le genre effectif (genre_de_lecture/3), l'ancrage que ce genre et
 % le mode strict décident (interpretation:ancrage_du_genre/3), et le récit rapporté. C'est le seul endroit où le chemin du noyau appelle le
 % lecteur pour un document : calcul_noyau_/7 et assertions_de_figure/3 y passent tous deux. Échoue sans texte de figure.
@@ -1536,12 +1558,26 @@ lire_la_figure(Ctx, Doc, Phrases, Fs) :- lire_la_figure(Ctx, Doc, Phrases, Fs, _
 % MarqSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (lecture.marqueurs_sans_portee ; amendement 3 du 19/12)
 lire_la_figure(Ctx, Doc, Phrases, Fs, MarqSansPortee) :-
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
-    options_de_lecture(Ctx, Doc, G, Os),
+    options_de_lecture(Ctx, Doc, G, Os0),
+    options_des_etiquettes(Doc, Os0, Os),
     (   memberchk(figuration(_), Os)
     ->  interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, [figuration_trace(Trace)|Os], MarqSansPortee),
         nb_setval(trace_de_figuration, document(Doc.id, Trace))
     ;   interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os, MarqSansPortee)
+    ),
+    (   memberchk(etiquettes(Etiquettes), Os) -> nb_setval(etiquettes_de_l_appui, document(Doc.id, Etiquettes)) ; true ).
+
+% sous l'option de sûreté etiquettes (docs/ETIQUETTE_APPUI.md) : les étiquettes sortent par une variable, et le titre déclaré (S4) est
+% passé au lecteur, qui ne l'analyse pas ; sans elle, les options sont inchangées
+options_des_etiquettes(Doc, Os0, Os) :-
+    (   interpretation:option_surete(etiquettes)
+    ->  titres_declares(Doc, Titres),
+        Os = [etiquettes(_), titre_declare(Titres)|Os0]
+    ;   Os = Os0
     ).
+% la déclaration de titre, et le texte de genre titre qui en diffère (F-37) : des mots à comparer, jamais une preuve
+titres_declares(Doc, Titres) :-
+    findall(T, ( declaration_de_titre(Doc, T) ; declaration_titre_texte(Doc, T) ), Titres).
 
 % options_de_lecture(+Ctx, +Doc, -GenreEffectif, -Options) : le genre de lecture et les options du lecteur
 % L'ancrage requis est la v1 (amendement du 19/12) ; OEDIPAMAAS_ANCRAGE=v2 demande la v2 (mondes.pl), réglage de comparaison, déclaré dans

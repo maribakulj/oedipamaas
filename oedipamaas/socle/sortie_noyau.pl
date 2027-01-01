@@ -128,6 +128,7 @@
 :- use_module(protocole).
 :- use_module(renforcement, []).
 :- use_module(alias_refutes, []).
+:- use_module(etiquettes, [etiquette_du_code/2]).   % perimetre_appui (docs/ETIQUETTE_APPUI.md, § 3)
 :- use_module(identite_famille, [paires_libres/2, identites_de_preuve/3, preuve_dans_le_regime/3]).
 :- use_module(categories, [categorie_du_code/2, fidelite_des_versions/3, natures_de_la_preuve/4, strates_de_la_politique/1]).
 :- use_module(signature_famille, [signature/3]).
@@ -285,7 +286,11 @@ un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Cat, Code, J) :-
     usage_d_un_code(St, Exploitable, CodeComplet, ClasseCode, SansAppui, CompSt, Rang, UsageDuCode),
     usage_temoigne(Lu, PJs, ClasseCode, UsageDuCode, UsageJ),
     J1 = J0.put(satisfaction, Sat0.put(preuves, PJs)).put(usage, UsageJ),
-    avec_categorie(Cat, Langue, DocComplet, K, Kversion, Usage, Code, Ps, J1, J).
+    avec_categorie(Cat, Langue, DocComplet, K, Kversion, Usage, Code, Ps, J1, J2),
+    (   Lu = lu(_, _, _, _, _, [_|_]), CodeComplet == true, perimetre_du_code(Lu, Ps, PJs, Perimetre)
+    ->  J = J2.put(perimetre_appui, Perimetre)
+    ;   J = J2
+    ).
 
 % --- Les identités et la catégorie (protocole 1.10) --------------------------------------------------------------------------
 
@@ -998,8 +1003,11 @@ usage_sans_appui_lexical(Usage) :-
 % lecture retire). Une preuve qui ne correspond pas au graphe (empreinte, assertion absente ou multiple) est une erreur, jamais un
 % null. sans_source : un document sans texte de figure ; aucune preuve n'y est possible (une preuve est alors une erreur).
 lire_la_source(sans_source, sans_source) :- !.
-lire_la_source(source(G, Champ, Brut), lu(H, G, Champ, Texte, Avance)) :- !,
-    must_be(list, G), must_be(string, Champ), must_be(string, Brut),
+lire_la_source(source(G, Champ, Brut), Lu) :- !,
+    lire_la_source(source(G, Champ, Brut, []), Lu).
+% source/4 : de plus, les étiquettes d'appui du lecteur (option de sûreté etiquettes ; docs/ETIQUETTE_APPUI.md), hors du graphe
+lire_la_source(source(G, Champ, Brut, Etiquettes), lu(H, G, Champ, Texte, Avance, Etiquettes)) :- !,
+    must_be(list, G), must_be(string, Champ), must_be(string, Brut), must_be(list, Etiquettes),
     ( memberchk(texte(Texte), G) -> true ; existence_error(assertion, texte/1) ),
     decalage_du_champ(Brut, Texte, Avance),
     satisfaction:empreinte(G, H).
@@ -1027,29 +1035,51 @@ temoins(Lu, preuve(_, Vs, _, _, Js, _), Ts) :-
     controler_le_graphe(Lu, Vs),
     maplist(temoin(Lu, Vs), Js, Ts).
 controler_le_graphe(sans_source, Vs) :- !, domain_error(preuve_sans_texte_de_figure, Vs).
-controler_le_graphe(lu(H, _, _, _, _), Vs) :-
+controler_le_graphe(lu(H, _, _, _, _, _), Vs) :-
     (   Vs = [_, _, graphe(H1), _], H1 == H -> true ; domain_error(graphe_de_la_preuve, Vs) ).
 
-temoin(Lu, Vs, j(_, A, Appui), _{atome: As, referent: R, assertion: Fj, champ: Ch, debut: D, fin: F, mot: M, portee: Po,
-                                 type_appui: Ty, raison: Rn, raison_type: Rt}) :-
+temoin(Lu, Vs, j(_, A, Appui), Temoin) :-
     !,
+    Temoin0 = _{atome: As, referent: R, assertion: Fj, champ: Ch, debut: D, fin: F, mot: M, portee: Po,
+                type_appui: Ty, raison: Rn, raison_type: Rt},
     format(string(As), "~q", [A]),
     referent_de_l_appui(Appui, R),
     type_d_appui(Appui, Vs, A, Ty, Rt),
     assertion_de_l_appui(Lu, A, Appui, Support),
-    support_json(Lu, A, Appui, Support, Fj, Ch, D, F, M, Po, Rn).
+    support_json(Lu, A, Appui, Support, Fj, Ch, D, F, M, Po, Rn),
+    (   etiquette_de_l_appui(Lu, Support, V, _) -> atom_string(V, VS), Temoin = Temoin0.put(perimetre, VS) ; Temoin = Temoin0 ).
 temoin(_, _, J, _) :- domain_error(jugement_d_une_preuve, J).
+
+% l'étiquette de l'assertion d'un appui ; une contrainte n'en a pas, une assertion dérivée non plus (son identifiant est neuf)
+etiquette_de_l_appui(lu(_, _, _, _, _, Etiquettes), appui(_, Id), Valeur, Regles) :-
+    memberchk(etiquette(Id, Valeur, Regles), Etiquettes).
+
+% le champ perimetre_appui d'un code (§ 3), sur ses preuves que le vérificateur a acceptées ; échoue s'il n'en a pas, et si une
+% preuve n'a pas été vérifiée (code incomplet : on ne sait pas ce qu'elle dirait)
+perimetre_du_code(Lu, Ps, PJs, Champ) :-
+    \+ ( member(PJ, PJs), get_dict(verificateur, PJ, "non_verifie") ),
+    maplist(acceptee_ou_non(Lu), Ps, PJs, ParPreuve0),
+    exclude(==(ecartee), ParPreuve0, ParPreuve),
+    etiquette_du_code(ParPreuve, Champ).
+acceptee_ou_non(Lu, preuve(_, _, _, _, Js, _), PJ, Temoins) :-
+    (   get_dict(verificateur, PJ, "accepte")
+    ->  convlist(etiquette_du_jugement(Lu), Js, Temoins)
+    ;   Temoins = ecartee
+    ).
+etiquette_du_jugement(Lu, j(_, A, Appui), Valeur-Regles) :-
+    assertion_de_l_appui(Lu, A, Appui, Support),
+    etiquette_de_l_appui(Lu, Support, Valeur, Regles).
 
 referent_de_l_appui(appui(_, E, _, _), R) :- !, format(string(R), "~w", [E]).
 referent_de_l_appui(contrainte(_), null) :- !.
 referent_de_l_appui(A, _) :- domain_error(appui_du_noyau, A).
 
 % assertion_de_l_appui(+Lu, +Atome, +Appui, -Support) : appui(Fait, Id) | sans(Raison)
-assertion_de_l_appui(lu(_, G, _, _, _), A, appui(O, _, _, _), appui(Fait, Id)) :- !,
+assertion_de_l_appui(lu(_, G, _, _, _, _), A, appui(O, _, _, _), appui(Fait, Id)) :- !,
     findall(Fait0-Id0, fait_de_l_atome(A, O, G, Fait0, Id0), Fs0),
     sort(Fs0, Fs),
     ( Fs = [Fait-Id] -> true ; domain_error(assertion_unique_de_l_appui, A-O-Fs) ).
-assertion_de_l_appui(lu(_, G, _, _, _), A, contrainte(J), Support) :-
+assertion_de_l_appui(lu(_, G, _, _, _, _), A, contrainte(J), Support) :-
     support_de_contrainte(J, A, G, Support).
 
 % l'assertion que porte l'appui d'un atome, et son identifiant (celui qui porte la portée ; un rôle prend celle de son événement)
@@ -1074,7 +1104,7 @@ support_de_contrainte(hypothese, _, _, sans("contrainte supposée : aucune asser
 support_de_contrainte(J, _, _, _) :- domain_error(justification_de_contrainte, J).
 
 % le passage d'un appui est celui de l'appui (celui de l'événement pour un rôle) ; une contrainte n'en a pas
-support_json(lu(_, G, Champ, Texte, Avance), _, appui(_, _, P, _), appui(Fait, Id), Fj, Ch, D, F, M, Po, Rn) :- !,
+support_json(lu(_, G, Champ, Texte, Avance, _), _, appui(_, _, P, _), appui(Fait, Id), Fj, Ch, D, F, M, Po, Rn) :- !,
     format(string(Fj), "~q", [Fait]),
     portee_de(G, Id, Po),
     (   memberchk(passage(P, D0, F0), G)

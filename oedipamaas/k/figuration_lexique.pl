@@ -48,6 +48,8 @@ classe(contenant_ou_collection).
 classe(praticien).                     % docs/DISCOURS_SUR_L_OEUVRE.md, D2
 classe(oeuvre).                        % docs/DISCOURS_SUR_L_OEUVRE.md, D3-b et D4
 classe(matiere_ou_outil).              % docs/DISCOURS_SUR_L_OEUVRE.md, D4
+classe(portrait).                      % docs/ETIQUETTE_APPUI.md, S2
+classe(autoportrait).                  % docs/ETIQUETTE_APPUI.md, S1
 
 % --- support_ou_representation ----------------------------------------------------------------------------------------------
 % « a creation that is a visual or tangible rendering of someone or something » : la représentation elle-même
@@ -213,6 +215,11 @@ hors_fermeture(matiere_ou_outil, 103963982).               % playing card : « o
 
 % la danse est un art et un sujet : « Danse paysanne »
 hors_fermeture(oeuvre, 107020538).                         % dance : « an artistic form of nonverbal communication »
+
+% --- portrait, autoportrait (docs/ETIQUETTE_APPUI.md 1.0, § 2 ; lus par l'option de sûreté etiquettes) ----------------------
+% le portrait comme image d'une personne (non le portrait en mots, 107202391)
+racine_figuration(portrait, 103987079).                    % portrait, portrayal : « any likeness of a person, in any medium »
+racine_figuration(autoportrait, 104169935).                % self-portrait : « a portrait of yourself created by yourself »
 
 % --- Les supports nus -----------------------------------------------------------------------------------------------------------
 % Des racines de support_ou_representation qui ne sont pas des représentations : une feuille ou un cadre ne « disent » pas un sujet

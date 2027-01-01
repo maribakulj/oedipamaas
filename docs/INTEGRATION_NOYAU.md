@@ -849,6 +849,22 @@ n'est retiré.
 
 (La commande écrit la 1.10, ci-dessous.)
 
+**Additifs facultatifs, à partir de la 1.9 : de quoi parle l'appui** (`docs/ETIQUETTE_APPUI.md` 1.3 ; option `etiquettes` de `OEDIPAMAAS_SURETE`,
+désactivée par défaut ; le noyau seulement, quand l'ancrage est acquis par construction) :
+
+- par code, `perimetre_appui` : `{etiquette, regles, version}` ; `etiquette` : `oeuvre`, `mention` ou `indetermine` ; `regles` : la liste triée,
+  non vide, des règles en jeu parmi `D2`, `D3-a`, `D3-b`, `D3-c`, `D3-d`, `D4`, `E-complement`, `E-coref`, `E-pluriel`, `E-reprise`, `E-sens`,
+  `E-sujet` ; `version` : `"1.3"`. Il se lit sur les preuves acceptées ; il est absent du code sans étiquette et du code incomplet (preuves non
+  vérifiées, délai) ;
+- par témoin étiqueté, `perimetre` (une des trois valeurs).
+
+Le validateur refuse les deux champs quand `versions.reglages.surete` ne contient pas `etiquettes`, et une étiquette de code `oeuvre` ou
+`mention` dont un témoin étiqueté d'une preuve acceptée dit autre chose.
+
+Sans l'un de ces champs, le moteur n'a rien reconnu : l'appui n'est pas pour autant du contenu. Rien d'autre ne change que
+`versions.reglages.surete` : ni les assertions, ni les codes, ni leur ordre, leurs rangs, leurs statuts ou leurs preuves. Réserve : le
+calcul des étiquettes compte dans le délai du document.
+
 **Protocole 1.10 : l'identité des entités et les trois catégories de codes (31/12 ; arbitrages de la propriétaire, Q-P1 à Q-P3).** La
 commande écrit `"protocole": "1.10"` sur toutes les lignes et dans le manifeste. À la forme de la 1.9 s'ajoutent, obligatoires :
 
