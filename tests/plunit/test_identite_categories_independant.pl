@@ -1,19 +1,21 @@
 /*  Tests indépendants, d'après la seule spécification « Identité des entités et trois catégories de codes (protocole 1.10) », v0.1 du
-    31/12 (notée SPEC ; sections A, B et D). Du code testé, seuls l'interface (noms, arités, formes des termes et des champs) est reprise.
+    31/12 et ses amendements v0.2 (V1 à V9) du 1/1 (notée SPEC ; sections A, B et D), et docs/VERSIONS_LIBELLE.md pour la règle des
+    versions. Du code testé, seuls l'interface (noms, arités, formes des termes et des champs) est reprise. Le texte de la raison
+    cumulée suit ajouter_les_versions de sortie_noyau.pl (PR 176), à quoi V8 renvoie.
     Les cohérences du protocole (SPEC § C) et le bout en bout par la commande (cas D.9) sont dans
     test_identite_categories_protocole_independant.pl.
 
-    Sans donnée externe : K d'essai écrit à la main (k_identite_essai.pl), index de requêtes écrit ici, graphes écrits ici.
+    Sans donnée externe : K d'essai écrit à la main (k_identite_essai.pl), index de requêtes, édition des libellés et graphes écrits ici.
+    Le monde d'essai des versions : la notation N n'a de libellé qu'en fr (la version est seule : établie) ; une autre langue présente,
+    sans attestation, la bloque ; le registre des défauts est déclaré absent.
 
     GÉNÉRATEURS : graine fixée 3112, et graine variable par la variable d'environnement OEDIPAMAAS_GRAINE_IDENTITE (affichée).
 
     INTERFACES QUE LA SPEC NE NOMME PAS (dites ici, à vérifier contre l'implémentation ; chacune est isolée dans un seul prédicat) :
       - le calcul de la catégorie : aucun prédicat nommé ; les tests passent par codage:coder/5 puis sortie_noyau:codes_vers_json/6 et lisent
         le champ `categorie` du code traduit (evaluer/2) ;
-      - strates_qualifiees/1 : une clause par liste (comme codage:familles_justifiees/1) ou une clause par strate : détecté (forme_des_strates/1) ;
-      - les versions courantes que la catégorie compare à celles d'une strate : avec_versions_courantes/2 (voir là) ;
-      - le prédicat de faits de la fidélité : cherché parmi les prédicats dynamiques d'arité 3 de `categories` (faits_de_fidelite/1) ; les cas
-        positifs n'en dépendent pas (ils enveloppent categories:fidelite_des_versions/3, le « point d'entrée unique » de SPEC § B.1).  */
+      - les versions courantes que la catégorie compare à celles d'une strate (V7 en fixe la forme, pas la voie) :
+        avec_versions_courantes/2 (voir là).  */
 :- encoding(utf8).
 :- use_module(library(plunit)).
 :- use_module(library(yall)).
@@ -23,7 +25,7 @@
 :- use_module(library(random)).
 :- use_module(library(aggregate)).
 :- use_module(library(time)).
-:- use_module(library(prolog_wrap)).
+:- use_module(library(crypto)).
 :- use_module('../../oedipamaas/socle/requetes_iconclass', []).
 :- use_module('../../oedipamaas/socle/requetes', []).
 :- use_module('../../oedipamaas/socle/codage', []).
@@ -34,8 +36,16 @@
 :- use_module(k_identite_essai, []).
 
 :- dynamic requetes_index:requete_compilee/8.
-:- dynamic fidelite_essai/3.
+:- dynamic iconclass:libelle/3.
+:- dynamic fidelite:registre_absent_declare/0.
 :- dynamic forme_des_strates_vue/1.
+
+% l'édition d'essai : N (et M) en fr seulement ; de et it existent dans l'édition (par TEMOIN)
+installer_l_edition :-
+    retractall(iconclass:libelle(_, _, _)),
+    forall(member(N-L, ['N'-fr, 'M'-fr, 'TEMOIN'-de, 'TEMOIN'-it]), assertz(iconclass:libelle(N, L, "libellé d'essai"))),
+    ( fidelite:registre_absent_declare -> true ; assertz(fidelite:registre_absent_declare) ).
+:- initialization(installer_l_edition, now).
 
 % =============================================================================================================================
 % Outils communs
@@ -60,46 +70,44 @@ avec_clauses(Clauses, Goal) :-
 avec_politique(Listes, Goal) :-
     maplist([L, codage:familles_justifiees(L)]>>true, Listes, Cs), avec_clauses(Cs, Goal).
 
-% --- Les strates : la forme des clauses et de la mesure -------------------------------------------------------------------------
-% SPEC § B.3 : « :- dynamic strates_qualifiees/1. Entrée : strate(Id, LQ, Sig, Natures, Niveau, Mesure, Versions) ». Une clause par liste
-% ou par strate, et le type de Mesure (« identifiant non vide »), ne sont pas fixés : on retient la première forme que
-% politique_du_noyau/1 accepte et publie.
+% --- Les strates --------------------------------------------------------------------------------------------------------------
+% SPEC § B.3 et V9 : strates_qualifiees/1, une clause porte une liste. Le type de Mesure (« identifiant non vide ») n'est pas fixé :
+% atome, sinon chaîne, selon ce que politique_du_noyau/1 accepte et publie.
 versions_essai(versions("identite essai 1", "base-essai", "regles-essai")).
 
 forme_des_strates(F) :- forme_des_strates_vue(F), !.
 forme_des_strates(F) :-
     sig(type(v(x), chien), S), versions_essai(V),
-    (   member(F0, [f(liste, atome), f(unitaire, atome), f(liste, chaine), f(unitaire, chaine)]),
-        F0 = f(Cl, Me), mesure_de(Me, M),
-        clauses_des_strates(Cl, [strate(sonde, fr, S, [inventaire_mot_egal], 'A', M, V)], Cs),
-        catch(avec_clauses(Cs, sortie_noyau:politique_du_noyau(P)), _, fail),
+    (   member(F0, [atome, chaine]), mesure_de(F0, M),
+        catch(avec_clauses([categories:strates_qualifiees([strate(sonde, fr, S, [inventaire_mot_egal], 'A', M, V)])],
+                           sortie_noyau:politique_du_noyau(P)), _, fail),
         get_dict(strates, P, Ss), length(Ss, 1)
     ->  F = F0
-    ;   F = f(liste, atome)
+    ;   F = atome
     ),
     assertz(forme_des_strates_vue(F)).
 mesure_de(atome, mesure_essai).
 mesure_de(chaine, "mesure_essai").
-clauses_des_strates(liste, Ss, [categories:strates_qualifiees(Ss)]).
-clauses_des_strates(unitaire, Ss, Cs) :- maplist([S, categories:strates_qualifiees(S)]>>true, Ss, Cs).
 
 avec_strates([], Goal) :- !, once(Goal).
-avec_strates(Ss, Goal) :- forme_des_strates(f(Cl, _)), clauses_des_strates(Cl, Ss, Cs), avec_clauses(Cs, Goal).
+avec_strates(Ss, Goal) :- avec_clauses([categories:strates_qualifiees(Ss)], Goal).
 
 % strate(Id, Langue, Signature, Natures) avec les valeurs d'essai
-strate_essai(Id, L, Sig, Ns, strate(Id, L, Sig, Ns, 'A', M, V)) :- forme_des_strates(f(_, Me)), mesure_de(Me, M), versions_essai(V).
+strate_essai(Id, L, Sig, Ns, strate(Id, L, Sig, Ns, 'A', M, V)) :- forme_des_strates(F), mesure_de(F, M), versions_essai(V).
 
-% --- La fidélité des versions (SPEC § B.1) -------------------------------------------------------------------------------------
-envelopper_la_fidelite :-
-    (   current_predicate(categories:fidelite_des_versions/3) -> true
-    ;   existence_error(procedure, categories:fidelite_des_versions/3) ),
-    wrap_predicate(categories:fidelite_des_versions(N, L, E), essai_identite, Interne,
-                   ( user:fidelite_declaree(N, L, E0) -> E = E0 ; Interne )).
-fidelite_declaree(N, L, E) :- format(atom(AN), '~w', [N]), format(atom(AL), '~w', [L]), fidelite_essai(AN, AL, E).
-avec_fidelite([], Goal) :- !, once(Goal).
-avec_fidelite(Faits, Goal) :-
-    envelopper_la_fidelite,
-    maplist([N-L-E, user:fidelite_essai(N, L, E)]>>true, Faits, Cs), avec_clauses(Cs, Goal).
+% --- Les versions du libellé (V1 ; docs/VERSIONS_LIBELLE.md) ---------------------------------------------------------------------
+% avec_monde(+AutresLangues, +Entrees, +Lignes, +Goal) : N a aussi un libellé dans AutresLangues ; Entrees : la politique des versions
+% (versions_libelle:versions_attestees/1) ; Lignes : les langues où N a aussi une définition « compilee » (sur la requête F)
+avec_monde(Langues, Entrees, Lignes, F, Goal) :-
+    findall(iconclass:libelle('N', L, "texte"), member(L, Langues), C1),
+    ( Entrees == [] -> C2 = [] ; C2 = [versions_libelle:versions_attestees(Entrees)] ),
+    findall(requetes_index:requete_compilee('N', L, classe, requete('N', F), aucune, compilee, [], classe/1/[[type]]),
+            member(L, Lignes), C3),
+    append([C1, C2, C3], Cs),
+    avec_clauses(Cs, Goal).
+
+attestation(F, LQ, version_attestee(S, LQ, qualification(essai, '2027-01-01', 'docs/essai.md'))) :- sig(F, S).
+exclusion(N, L, version_exclue(N, L, source_essai)).
 
 % --- Les versions courantes (SPEC § B.3 : « si les versions courantes diffèrent de celles de la strate ») -----------------------
 % La SPEC ne dit pas comment la traduction d'un code les connaît. Si `categories` a un prédicat dynamique dont le nom contient
@@ -164,19 +172,14 @@ libre_dans(S, Evs, X, Y) :-
     classe_de(S, X, CX), \+ memberchk(Y, CX),
     classe_de(S, Y, CY), \+ distinctes_dans(S, CX, CY).
 
-% coargumentale, lecture littérale : « un même événement a X et Y pour rôles (role(E,_,X), role(E,_,Y)) »
-nature_litterale(S, X, Y, N) :-
-    ( member(role(E, _, X), S), member(role(E, _, Y), S) -> N = coargumentale ; N = simple ).
-% lecture « à coréférence près » (un des rôles est tenu par une variable identique à X ou à Y) : la SPEC ne la dit pas. Elle n'est admise
-% que comme variante de la nature, pour les seules paires où les deux lectures diffèrent (ambiguïté remontée dans le rapport)
-nature_par_classe(S, X, Y, N) :-
+% coargumentale (V5) : un même événement a pour rôles X' identique à X et Y' identique à Y dans la sélection
+nature(S, X, Y, N) :-
     classe_de(S, X, CX), classe_de(S, Y, CY),
     ( member(role(E, _, X1), S), memberchk(X1, CX), member(role(E, _, Y1), S), memberchk(Y1, CY) -> N = coargumentale ; N = simple ).
 
-:- meta_predicate oracle_paires(+, 4, -).
-oracle_paires(F, Lecture, Ps) :-
+oracle_paires(F, Ps) :-
     variables_d_evenement(F, Evs),
-    findall((X-Y)-N, ( selection(F, S), libre_dans(S, Evs, X, Y), call(Lecture, S, X, Y, N) ), L0),
+    findall((X-Y)-N, ( selection(F, S), libre_dans(S, Evs, X, Y), nature(S, X, Y, N) ), L0),
     sort(L0, L), group_pairs_by_key(L, G),
     maplist([(X-Y)-Ns, paire(X, Y, N)]>>( memberchk(coargumentale, Ns) -> N = coargumentale ; N = simple ), G, Ps0),
     msort(Ps0, Ps).
@@ -194,8 +197,8 @@ paires_impl(F, Ps) :-
     forall(member(paire(X, Y, N), Ps0), ( assertion(X @< Y), assertion(memberchk(N, [simple, coargumentale])) )),
     maplist(normaliser_paire, Ps0, Ps1), msort(Ps1, Ps).
 
-oracle_normalise(F, Lecture, Ps) :-
-    oracle_paires(F, Lecture, Ps0), maplist(normaliser_paire, Ps0, Ps1), msort(Ps1, Ps).
+oracle_normalise(F, Ps) :-
+    oracle_paires(F, Ps0), maplist(normaliser_paire, Ps0, Ps1), msort(Ps1, Ps).
 
 % --- Le générateur de formules bien formées ------------------------------------------------------------------------------------
 ref_gen(v(X)) :- random_member(X, [x, y, z, w]).
@@ -248,17 +251,16 @@ campagne_oracle(Graine, N) :-
     aggregate_all(count, member(r(ok, _, _), Rs), NOk),
     findall(F-D, member(r(faux(D), F, _), Rs), Faux),
     aggregate_all(count, member(r(_, _, vide), Rs), NV), aggregate_all(count, member(r(_, _, simple), Rs), NS),
-    aggregate_all(count, member(r(_, _, coarg), Rs), NC), aggregate_all(count, member(r(_, _, ambigu), Rs), NA),
-    format(user_error, "~N% oracle, graine ~w : ~d formules (~d sans paire, ~d simples, ~d avec coargumentale, ~d à lecture ambiguë)~n",
-           [Graine, N, NV, NS, NC, NA]),
+    aggregate_all(count, member(r(_, _, coarg), Rs), NC),
+    format(user_error, "~N% oracle, graine ~w : ~d formules (~d sans paire, ~d simples, ~d avec coargumentale)~n", [Graine, N, NV, NS, NC]),
     ( Faux = [F1-D1|_] -> length(Faux, K), format(user_error, "~N~d désaccord(s), graine ~w ; premier : ~q ~q~n", [K, Graine, F1, D1]) ; true ),
     assertion(Faux == []), assertion(NOk =:= N),
     assertion(NV > N // 20), assertion(NS > N // 10), assertion(NC > N // 20).      % la campagne n'est pas vide
 comparer_a_l_oracle(F, r(R, F, Genre)) :-
-    oracle_normalise(F, nature_litterale, PL), oracle_normalise(F, nature_par_classe, PC),
+    oracle_normalise(F, PO),
     paires_impl(F, PI),
-    ( ( PI == PL ; PI == PC ) -> R = ok ; R = faux(oracle(PL)-impl(PI)) ),
-    ( PL \== PC -> Genre = ambigu ; PL == [] -> Genre = vide ; memberchk(paire(_, _, coargumentale), PL) -> Genre = coarg ; Genre = simple ).
+    ( PI == PO -> R = ok ; R = faux(oracle(PO)-impl(PI)) ),
+    ( PO == [] -> Genre = vide ; memberchk(paire(_, _, coargumentale), PO) -> Genre = coarg ; Genre = simple ).
 
 % renommage des variables : la sortie est l'image renommée
 renommer_vars(M, v(N), v(N1)) :- !, memberchk(N-N1, M).
@@ -352,6 +354,12 @@ fixe(roles_dans_une_branche,
 fixe(distincts_dans_une_branche_seulement,
      et([role(v(e), agent, v(x)), role(v(e), patient, v(y)), ou([distincts(v(x), v(y)), genre(portrait)])]),
      [paire(x, y, coargumentale)]).
+fixe(coargumentales_a_meme_pres,                                                                                  % V5
+     et([role(v(e), agent, v(x)), role(v(e), patient, v(z)), type(v(y), homme), meme(v(z), v(y))]),
+     [paire(x, y, coargumentale), paire(x, z, coargumentale)]).
+fixe(coargumentales_par_les_deux_identites,                                                                      % V5, limite
+     et([type(v(x), homme), type(v(y), pomme), role(v(e), agent, v(z)), role(v(e), patient, v(w)), meme(v(x), v(z)), meme(v(y), v(w))]),
+     [paire(w, x, coargumentale), paire(w, z, coargumentale), paire(x, y, coargumentale), paire(y, z, coargumentale)]).
 fixe(meme_role_deux_fois,
      et([role(v(e), agent, v(x)), role(v(e), agent, v(y))]), [paire(x, y, coargumentale)]).
 fixe(evenements_sans_paire, et([evenement(v(e), tenir), evenement(v(f), tenir)]), []).
@@ -365,7 +373,7 @@ test(cas_fixes, [forall(fixe(Nom, F, Attendu))]) :-
     paires_impl(F, P), assertion(Nom-P == Nom-Attendu).
 % l'oracle lui-même est d'accord avec les cas écrits à la main (il marche seul)
 test(oracle_contre_les_cas_fixes, [forall(fixe(Nom, F, Attendu))]) :-
-    oracle_normalise(F, nature_litterale, P), assertion(Nom-P == Nom-Attendu).
+    oracle_normalise(F, P), assertion(Nom-P == Nom-Attendu).
 test(oracle_graine_fixee) :- campagne_oracle(3112, 2500).
 test(oracle_graine_variable) :- graine_variable(G), campagne_oracle(G, 2000).
 test(metamorphiques_graine_fixee) :- campagne_metamorphique(3112, 700).
@@ -458,15 +466,13 @@ campagne_admission(Graine, N) :-
     findall(G, ( between(1, N, _), formule_bien_formee(F), admission(F, Graine, G) ), Gs),
     forall(member(G, [vide, simple, coarg]), assertion(memberchk(G, Gs))).
 admission(F, Graine, Genre) :-
-    oracle_paires(F, nature_litterale, PL), oracle_paires(F, nature_par_classe, PC),
-    (   PL \== PC -> Genre = ambigu
-    ;   sig(F, S),
-        ( PL == [] -> Genre = vide ; memberchk(paire(_, _, coargumentale), PL) -> Genre = coarg ; Genre = simple ),
-        forall(member(Forme, [aucun, classes_distinctes, coreference_comprise]),
-               ( entree_de(Forme, S, E), attendu_admis(Genre, Forme, Att),
-                 avec_politique([[E]], catch(( codage:familles_de_la_politique(_) -> Obs = admise ; Obs = echec ),
-                                             error(domain_error(_, _), _), Obs = refusee)),
-                 exiger(Obs == Att, admission(Forme, Genre), Graine, F-S-Obs) )) ).
+    oracle_paires(F, PL), sig(F, S),
+    ( PL == [] -> Genre = vide ; memberchk(paire(_, _, coargumentale), PL) -> Genre = coarg ; Genre = simple ),
+    forall(member(Forme, [aucun, classes_distinctes, coreference_comprise]),
+           ( entree_de(Forme, S, E), attendu_admis(Genre, Forme, Att),
+             avec_politique([[E]], catch(( codage:familles_de_la_politique(_) -> Obs = admise ; Obs = echec ),
+                                         error(domain_error(_, _), _), Obs = refusee)),
+             exiger(Obs == Att, admission(Forme, Genre), Graine, F-S-Obs) )).
 entree_de(aucun, S, famille_justifiee(S, fr)) :- !.
 entree_de(R, S, famille_justifiee(S, fr, R)).
 attendu_admis(vide, aucun, admise) :- !.
@@ -527,7 +533,7 @@ oracle_dans_le_regime(coreference_comprise, _, _) :- !.
 oracle_dans_le_regime(classes_distinctes, F, preuve(_, _, _, Sigma, Js, _)) :-
     findall(A, ( member(j(_, A, J), Js), J \= contrainte(_) ), Atomes),
     variables_d_evenement(F, Evs), referents_de_selection(Atomes, Evs, Presents),
-    oracle_paires(F, nature_litterale, Ps),
+    oracle_paires(F, Ps),
     forall(( member(paire(X, Y, _), Ps), memberchk(X-Vx, Sigma), memberchk(Y-Vy, Sigma), memberchk(X, Presents), memberchk(Y, Presents) ),
            Vx \== Vy).
 
@@ -551,7 +557,7 @@ requete_types(F) :-
         Ou = [ou([et([type(v(U), W1)|R2]), type(v(U2), W2)])] ; Ou = [] ),
     append([As, Cs, Ou], Ms), F = et(Ms),
     requetes:bien_formee(requete(t, F), []),
-    oracle_paires(F, nature_litterale, Ps), Ps \== [], !.
+    oracle_paires(F, Ps), Ps \== [], !.
 
 % les mots des entités sont le plus souvent ceux de la requête, pour que la campagne atteigne des statuts établis
 graphe_au_hasard(F, Es, Extra, Classes) :-
@@ -578,7 +584,7 @@ solution(F, Es, Classes, S, Aff) :-
     forall(member(meme(X, Y), S), ( memberchk(X-C1, Aff), memberchk(Y-C2, Aff), C1 == C2 )),
     forall(member(distincts(X, Y), S), ( memberchk(X-C1, Aff), memberchk(Y-C2, Aff), C1 \== C2 )).
 solution_dans_le_regime(F, Es, Classes) :-
-    oracle_paires(F, nature_litterale, Ps),
+    oracle_paires(F, Ps),
     solution(F, Es, Classes, _, Aff),
     forall(( member(paire(X, Y, _), Ps), memberchk(X-C1, Aff), memberchk(Y-C2, Aff) ), C1 \== C2), !.
 
@@ -603,26 +609,26 @@ attendu_d1(coreference_comprise, g_lion_et_felin_coreferents, etabli).
 reg_reel(Nom, Es-Extra) :- call(Nom, Es, Extra).
 
 % la preuve JSON du code 'N', après traduction, sous la politique
-traduire(Es, Extra, F, St, Rs, Entrees, J) :- traduire(Es, Extra, F, St, Rs, Entrees, [], [], J).
-traduire(Es, Extra, F, CompSt, Rs, Entrees, Strates, Fid, J) :-
-    evaluer(c{q: F, es: Es, extra: Extra, comp: CompSt, raisons: Rs, politique: Entrees, strates: Strates, fidelite: Fid}, J).
+traduire(Es, Extra, F, CompSt, Rs, Entrees, J) :-
+    evaluer(c{q: F, es: Es, extra: Extra, comp: CompSt, raisons: Rs, politique: Entrees}, J).
 
 % evaluer(+Cas, -J) : le code 'N' traduit (un dict de la sortie). Clés facultatives et leurs défauts : voir defaut/1.
-defaut(c{comp: compilee, raisons: [], extra: [], politique: [], strates: [], fidelite: [], usage: "normal", kversion: defaut,
-         verdicts: "accepte", annexe: defaut, document: complet, statut_force: aucun}).
+defaut(c{comp: compilee, raisons: [], extra: [], politique: [], strates: [], autres_langues: [], entrees_versions: [],
+         lignes: [], usage: "normal", kversion: defaut, verdicts: "accepte", annexe: defaut, document: complet, statut_force: aucun}).
 evaluer(Cas0, J) :-
     defaut(D), C = D.put(Cas0),
     F = C.q,
     (   C.document == complet -> index_essai([e('N', F, C.comp, C.raisons)])
     ;   index_essai([e('N', F, C.comp, C.raisons), e('M', type(v(x), felin), compilee, [])]) ),
     graphe(C.es, C.extra, G, Texte),
-    avec_politique([C.politique], coder(G, Codes0)),
+    AL = C.autres_langues, EV = C.entrees_versions, LC = C.lignes,
+    avec_monde(AL, EV, LC, F, avec_politique([C.politique], coder(G, Codes0))),
     modifier_les_codes(C, Codes0, Codes),
     findall(H-V, ( member(code(_, _, Det, _), Codes), preuves_du_code(Det, Ps), member(P, Ps), variant_sha1(P, H), V = C.verdicts ), Verdicts),
     sortie_noyau:kctx_de(k_identite_essai, C.usage, KCtx0),
     ( C.kversion == defaut -> KCtx = KCtx0 ; KCtx0 = kctx(K, _, U), KCtx = kctx(K, C.kversion, U) ),
     versions_essai(versions(_, Base, Regles)), KCtx = kctx(_, Kv, _),
-    avec_politique([C.politique], avec_strates(C.strates, avec_fidelite(C.fidelite,
+    avec_monde(AL, EV, LC, F, avec_politique([C.politique], avec_strates(C.strates,
         avec_versions_courantes(versions(Kv, Base, Regles),
             sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Verdicts), Codes, KCtx, source(G, "texte", Texte),
                                          sortie(Js, _, _, _)))))),
@@ -694,7 +700,7 @@ test(variable_non_liee_ne_joue_pas) :-                                 % SPEC §
     statut(F, [e(e1, lion, p_1)]-[], [famille_justifiee(S, fr, classes_distinctes)], St, Ps),
     assertion(St == etabli), assertion(Ps \== []).
 % SPEC § A.1 et A.3 : la paire est libre dans Q (première branche) ; la preuve est de la seconde, qui identifie x et y : les deux
-% variables sont liées et présentes, leurs valeurs sont égales : hors du régime (lecture littérale ; voir le rapport)
+% variables sont liées et présentes, leurs valeurs sont égales : hors du régime (V4)
 test(paire_libre_ailleurs_identifiee_dans_la_branche_prouvee) :-
     F = ou([et([type(v(x), homme), type(v(y), pomme)]), et([type(v(x), lion), type(v(y), felin), meme(v(x), v(y))])]), sig(F, S),
     statut(F, [e(e1, lion, p_1)]-[], [famille_justifiee(S, fr, classes_distinctes)], St, _),
@@ -737,7 +743,7 @@ campagne_contre_exemples(Graine, N) :-
     assertion(NE > N // 20), assertion(NB > N // 20).                 % la campagne n'est pas vide
 cas_contre_exemple(Graine, StCd-F) :-
     requete_types(F), graphe_au_hasard(F, Es, Extra, Classes),
-    oracle_paires(F, nature_litterale, Paires),
+    oracle_paires(F, Paires),
     (   memberchk(paire(_, _, coargumentale), Paires) -> StCd = ignore
     ;   sig(F, S),
         statut(F, Es-Extra, [], St0, P0),
@@ -788,10 +794,43 @@ test(famille_dans_le_regime_avec_note_plafond_f28) :-                  % limite 
     traduire(Es, X, F, compilee, [renforcee(hyperonymie_vers_inclusion)], Pol, J),
     assertion(J.satisfaction.statut == "etablissable"),
     assertion(sub_string(J.exploitabilite.raison, _, _, _, "plafond F-28")).
-test(famille_hors_regime_avec_note_pas_d_erreur) :-                    % limite : les deux causes ; le texte n'est pas fixé
+% V8 : les causes se cumulent. Identité et renforcement : la raison d'identité, puis le suffixe « suffisante renforcée (R) »
+test(identite_et_renforcement) :-
     q_lion_felin(F), pol_libre(classes_distinctes, Pol), g_un_lion(Es, X),
-    traduire(Es, X, F, compilee, [renforcee(hyperonymie_vers_inclusion)], Pol, J),
-    assertion(J.satisfaction.statut == "etablissable"), assertion(string(J.exploitabilite.raison)).
+    traduire(Es, X, F, compilee, [renforcee(hyperonymie_vers_inclusion)], Pol, J), raison_identite(R),
+    assertion(J.satisfaction.statut == "etablissable"), assertion(sub_string(J.exploitabilite.raison, 0, _, _, R)),
+    assertion(sub_string(J.exploitabilite.raison, _, _, _, "suffisante renforcée (hyperonymie_vers_inclusion)")).
+
+% un cas évalué sous les langues en plus (les versions qui bloquent)
+cas_exploitabilite(Graphe, Regime, Rs, Langues, J) :-
+    q_lion_felin(F), ( Regime == aucune_famille -> Pol = [] ; pol_libre(Regime, Pol) ), call(Graphe, Es, X),
+    evaluer(c{q: F, es: Es, extra: X, raisons: Rs, politique: Pol, autres_langues: Langues}, J).
+raison_versions([de], "version_non_etablie(de)").
+raison_versions([de, it], "version_non_etablie(de), version_non_etablie(it)").
+a_la_raison_de_version(J) :- member(R, J.raisons_non_etablissement), get_dict(code, R, "version_non_etablie"), !.
+
+test(versions_seules, [forall(( raison_versions(Ls, V), member(Rg, [classes_distinctes, coreference_comprise]) ))]) :-
+    cas_exploitabilite(g_lion_et_felin, Rg, [], Ls, J), string_concat("etablissable : ", V, Att),
+    assertion(J.satisfaction.statut == "etablissable"), assertion(J.exploitabilite.raison == Att),
+    assertion(a_la_raison_de_version(J)).
+test(identite_et_versions, [forall(raison_versions(Ls, V))]) :-
+    cas_exploitabilite(g_un_lion, classes_distinctes, [], Ls, J), raison_identite(R),
+    atomics_to_string([R, " ; ", V], Att),
+    assertion(J.satisfaction.statut == "etablissable"), assertion(J.exploitabilite.exploitable == false),
+    assertion(J.exploitabilite.raison == Att), assertion(a_la_raison_de_version(J)).
+test(renforcement_et_versions) :-
+    cas_exploitabilite(g_lion_et_felin, classes_distinctes, [renforcee(hyperonymie_vers_inclusion)], [de], J),
+    assertion(J.exploitabilite.raison ==
+              "etablissable : suffisante renforcée (hyperonymie_vers_inclusion), plafond F-28 ; version_non_etablie(de)").
+test(identite_renforcement_et_versions) :-                             % limite : les trois causes
+    cas_exploitabilite(g_un_lion, classes_distinctes, [renforcee(hyperonymie_vers_inclusion)], [de], J), raison_identite(R),
+    assertion(sub_string(J.exploitabilite.raison, 0, _, _, R)),
+    assertion(sub_string(J.exploitabilite.raison, _, _, _, "suffisante renforcée (hyperonymie_vers_inclusion)")),
+    assertion(sub_string(J.exploitabilite.raison, _, _, 0, " ; version_non_etablie(de)")).
+test(famille_non_justifiee_les_versions_ne_sont_pas_dites) :-          % négatif
+    cas_exploitabilite(g_un_lion, aucune_famille, [], [de], J),
+    assertion(J.exploitabilite.raison == "etablissable : la famille de constructions n'est pas justifiée"),
+    assertion(\+ a_la_raison_de_version(J)).
 
 :- end_tests(a3_exploitabilite).
 
@@ -800,6 +839,17 @@ test(famille_hors_regime_avec_note_pas_d_erreur) :-                    % limite 
 % =============================================================================================================================
 
 politique(Entrees, P) :- avec_politique([Entrees], sortie_noyau:politique_du_noyau(P)).
+avec_versions(Listes, Goal) :-
+    maplist([L, versions_libelle:versions_attestees(L)]>>true, Listes, Cs), avec_clauses(Cs, Goal).
+% l'empreinte d'aujourd'hui (1.9) : « sha256: » de la liste des familles écrite par write_canonical/1
+empreinte_d_aujourd_hui(Es, H) :-
+    with_output_to(string(T), write_canonical(Es)), crypto_data_hash(T, X, [algorithm(sha256), encoding(utf8)]),
+    string_concat("sha256:", X, H).
+autre_entree_de_version(S, version_attestee(S, fr, qualification(q2, '2027-01-01', 'docs/essai.md'))).
+autre_entree_de_version(S, version_attestee(S, fr, qualification(q1, '2027-01-02', 'docs/essai.md'))).
+autre_entree_de_version(S, version_attestee(S, fr, qualification(q1, '2027-01-01', 'docs/autre.md'))).
+autre_entree_de_version(S, version_attestee(S, en, qualification(q1, '2027-01-01', 'docs/essai.md'))).
+autre_entree_de_version(_, version_exclue('N', de, src)).
 
 identites_attendues(Proof, Paires, Attendu) :-
     findall(_{variables: [SX, SY], nature: N, classes: Cl},
@@ -809,7 +859,7 @@ identites_attendues(Proof, Paires, Attendu) :-
             Attendu).
 
 controler_identites(J, F) :-
-    oracle_normalise(F, nature_litterale, Ps),
+    oracle_normalise(F, Ps),
     forall(member(P, J.satisfaction.preuves),
            ( identites_attendues(P, Ps, Att),
              assertion(get_dict(identites, P, _)),
@@ -832,8 +882,38 @@ test(changer_le_regime_change_l_identite) :-                           % I-3
     politique([famille_justifiee(S, fr, classes_distinctes)], P1), politique([famille_justifiee(S, fr, coreference_comprise)], P2),
     assertion(P1.identifiant \== P2.identifiant), assertion(P1.empreinte \== P2.empreinte),
     politique([famille_justifiee(S, fr, classes_distinctes)], P3), assertion(P3.identifiant-P3.empreinte == P1.identifiant-P1.empreinte).
-test(politique_vide) :-
-    politique([], P), assertion(P.familles == []), assertion(P.strates == []), assertion(P.identifiant == "aucune").
+test(politique_vide) :-                                                 % V2 : identifiant et empreinte d'aujourd'hui
+    politique([], P), assertion(P.familles == []), assertion(P.strates == []), assertion(P.versions_attestees == []),
+    empreinte_d_aujourd_hui([], H), assertion(P.identifiant == "aucune"), assertion(P.empreinte == H).
+test(sans_attestation_ni_strate_identite_d_aujourd_hui) :-             % V2
+    s_sans(S1), s_meme(S2), assertion(S1 \== S2), Es = [famille_justifiee(S1, fr), famille_justifiee(S2, fr)],
+    politique(Es, P), sort(Es, T), empreinte_d_aujourd_hui(T, H),
+    sub_string(H, 7, 12, _, C), string_concat("familles-", C, Id),
+    assertion(P.empreinte == H), assertion(P.identifiant == Id).
+test(l_empreinte_couvre_les_attestations) :-                            % V2, I-3
+    s_sans(S), politique([], P0), politique([famille_justifiee(S, fr)], F0),
+    A = version_attestee(S, fr, qualification(q1, '2027-01-01', 'docs/essai.md')),
+    avec_versions([[A]], politique([], P1)), avec_versions([[A]], politique([famille_justifiee(S, fr)], F1)),
+    assertion(P1.empreinte \== P0.empreinte), assertion(F1.empreinte \== F0.empreinte), assertion(length(P1.versions_attestees, 1)),
+    forall(autre_entree_de_version(S, B),
+           ( avec_versions([[B]], politique([], P2)), assertion(P2.empreinte \== P1.empreinte), assertion(P2.empreinte \== P0.empreinte) )),
+    avec_versions([[]], politique([], P3)),                              % limite : une clause à liste vide est la liste vide
+    assertion(P3.identifiant-P3.empreinte == P0.identifiant-P0.empreinte).
+test(les_entrees_publiees_triees) :-                                    % V2 : formes et ordre standard
+    s_sans(S), A = version_attestee(S, fr, qualification(q1, '2027-01-01', 'docs/essai.md')), E = version_exclue('N', de, src),
+    avec_versions([[E, A]], politique([], P1)), avec_versions([[A], [E]], politique([], P2)),
+    assertion(P1.empreinte == P2.empreinte), assertion(P1.versions_attestees =@= P2.versions_attestees),
+    P1.versions_attestees = [JA, JE],
+    dict_keys(JA, KA), assertion(KA == [langue, qualification, signature]),
+    Q = JA.qualification, dict_keys(Q, KQ), assertion(KQ == [date, id, reference]),
+    dict_keys(JE, KE), assertion(KE == [langue, notation, source]),
+    assertion(JA.signature == S), assertion(JA.langue == "fr"), assertion(JE.notation == "N"), assertion(JE.langue == "de").
+test(entree_de_version_mal_formee_erreur) :-                            % « jamais ignorée »
+    leve_domain_error(avec_versions([[n_importe_quoi]], politique([], _))).
+test(ordre_standard_des_familles) :-                                    % V6 : arité 2 avant arité 3, quel que soit le texte
+    s_libre(S1), s_sans(S2),
+    politique([famille_justifiee(S1, fr, classes_distinctes), famille_justifiee(S2, fr)], P),
+    findall(R, ( member(Fa, P.familles), R = Fa.regime_identite ), Rs), assertion(Rs == ["sans_objet", "classes_distinctes"]).
 test(les_strates_sont_publiees_et_couvertes_par_l_empreinte) :-        % SPEC § B.3
     s_sans(S), politique([], P0),
     strate_essai(s1, fr, S, [inventaire_mot_egal], St1), strate_essai(s2, fr, S, [designation], St2),
@@ -899,11 +979,9 @@ id_de(Ns, Id) :- atomic_list_concat([s|Ns], '_', Id).
 sept_strates(Sig, Ss) :-
     toutes_les_natures(Ls), maplist({Sig}/[Ns, S]>>( id_de(Ns, Id), strate_essai(Id, fr, Sig, Ns, S) ), Ls, Ss).
 
-fidelite_etablie(['N'-fr-etablie]).
-
-% le cas de base : tout est réuni pour la règle 2
-base(Nom, c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: [St], fidelite: Fid}) :-
-    fix(Nom, F, Es, X, Ns), Ns \== non_admise, sig(F, S), id_de(Ns, Id), strate_essai(Id, fr, S, Ns, St), fidelite_etablie(Fid).
+% le cas de base : tout est réuni pour la règle 2 (la version fr de N est seule : établie)
+base(Nom, c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: [St]}) :-
+    fix(Nom, F, Es, X, Ns), Ns \== non_admise, sig(F, S), id_de(Ns, Id), strate_essai(Id, fr, S, Ns, St).
 
 categorie(Cas, J, Classe) :- evaluer(Cas, J), assertion(get_dict(categorie, J, _)), Classe = J.categorie.classe.
 
@@ -917,7 +995,20 @@ controler_forme_categorie(J) :-
     ->  assertion(J.satisfaction.statut == "conditionnel"), assertion(string(J.categorie.strate)),
         assertion(J.exploitabilite.exploitable == false), assertion(J.usage.classe \== "certifie")
     ;   assertion(J.categorie.strate == null) ),
-    ( J.categorie.classe == "exploratoire_non_qualifie" -> assertion(( string(J.categorie.raison), J.categorie.raison \== "" )) ; true ).
+    ( J.categorie.classe == "exploratoire_non_qualifie" -> assertion(( string(J.categorie.raison), J.categorie.raison \== "" )) ; true ),
+    controler_forme_versions(J).
+% V3 : null si la famille du code n'est pas justifiée ; sinon la liste, triée par langue, des états
+controler_forme_versions(J) :-
+    assertion(get_dict(versions_libelle, J, _)),
+    V = J.versions_libelle,
+    (   J.qualification.famille_justifiee == true
+    ->  assertion(is_list(V)), maplist(langue_de_l_etat, V, Ls), assertion(Ls == ["de", "fr", "it"]), maplist(controler_un_etat, V)
+    ;   assertion(V == null) ).
+langue_de_l_etat(E, L) :- get_dict(langue, E, L).
+controler_un_etat(E) :-
+    dict_keys(E, Ks), assertion(Ks == [etat, langue, raison]),
+    get_dict(etat, E, Et), assertion(memberchk(Et, ["absente", "contredite", "non_formalisee", "formalisee"])),
+    get_dict(raison, E, R), assertion(( R == null ; string(R) )).
 
 % une condition manquante, seule : une modification du cas de base
 manque(statut_candidat, chien, _{statut_force: candidat}).
@@ -931,10 +1022,12 @@ manque(k_usage_tests, chien, _{usage: "tests"}).
 manque(masquage, chien, _{kversion: "identite essai 1 ; mode(attestees_seules)", strates: [S]}) :-
     sig(type(v(x), chien), Sg), strate_essai(s_inventaire_mot_egal, fr, Sg, [inventaire_mot_egal], S0),
     S0 = strate(I, L, G, N, Ni, M, versions(_, B, R)), S = strate(I, L, G, N, Ni, M, versions("identite essai 1 ; mode(attestees_seules)", B, R)).
-manque(fidelite_non_evaluee, chien, _{fidelite: []}).
-manque(fidelite_non_etablie, chien, _{fidelite: ['N'-fr-non_etablie("essai")]}).
-manque(fidelite_d_une_autre_langue, chien, _{fidelite: ['N'-en-etablie]}).
-manque(fidelite_d_une_autre_notation, chien, _{fidelite: ['AUTRE'-fr-etablie]}).
+manque(version_non_formalisee_en_plus, chien, _{autres_langues: [de]}).
+manque(version_formalisee_en_plus, chien, _{autres_langues: [de], lignes: [de]}).
+manque(attestation_d_une_autre_langue, chien, _{autres_langues: [de], entrees_versions: [E]}) :- attestation(type(v(x), chien), en, E).
+manque(attestation_d_une_autre_signature, chien, _{autres_langues: [de], entrees_versions: [E]}) :-
+    attestation(relation(v(x), de, v(y)), fr, E).
+manque(version_de_la_requete_contredite, chien, _{entrees_versions: [E]}) :- exclusion('N', fr, E).
 manque(strates_vides, chien, _{strates: []}).
 manque(strate_d_une_autre_signature, chien, _{strates: [St]}) :-
     sig(relation(v(x), de, v(y)), S), strate_essai(s1, fr, S, [inventaire_mot_egal], St).
@@ -968,25 +1061,31 @@ montage(faucon_pas_non_atteste, _, [connaissance_non_attestee]) :- !.
 montage(bat_lecture_a_supposer, _, [lecture_sens]) :- !.
 montage(chiot_inventaire_sur_inclusion, _, [inventaire_non_exhaustif]).
 
-test(fidelite_non_evaluee_par_defaut, [forall(member(N-L, ['25F23'-fr, '25F23'-en, 'N'-fr, 'n''importe quoi'-essai]))]) :-
-    categories:fidelite_des_versions(N, L, E), assertion(E == non_evaluee).
+% V1 : categories:fidelite_des_versions/3 n'a plus de faits à elle, elle lit codage:versions_bloquantes/3
+fidelite_de_chien(Pol, Langues, Entrees, E, B) :-
+    F = type(v(x), chien), index_essai([e('N', F, compilee, [])]),
+    avec_monde(Langues, Entrees, [], F, avec_politique([Pol],
+        ( categories:fidelite_des_versions('N', fr, E), ( Pol == [] -> B = sans_objet ; codage:versions_bloquantes('N', fr, B) ) ))).
+famille_chien([famille_justifiee(S, fr)]) :- sig(type(v(x), chien), S).
 
-faits_de_fidelite(Nom) :-
-    findall(N, ( predicate_property(categories:H, dynamic), functor(H, N, 3), N \== fidelite_des_versions,
-                 \+ sub_atom(N, _, _, _, version), \+ sub_atom(N, _, _, _, strate) ), Ns0), sort(Ns0, Ns),
-    ( Ns = [Nom] -> true ; predicate_property(categories:fidelite_des_versions(_, _, _), dynamic), Ns == [] -> Nom = fidelite_des_versions
-    ; format(user_error, "~Nprédicat des faits de fidélité non identifiable : ~q (à adapter : faits_de_fidelite/1)~n", [Ns]), fail ).
-
-etat_illisible(Faits) :-
-    faits_de_fidelite(Nom), maplist({Nom}/[E, categories:C]>>( C =.. [Nom, 'N', fr, E] ), Faits, Cs),
-    avec_clauses(Cs, catch(( categories:fidelite_des_versions('N', fr, E1) -> R = etat(E1) ; R = echec ), error(_, _), R = erreur)),
-    assertion(R == erreur).
-test(fidelite_etat_declare_est_lu, [forall(member(E, [etablie, non_etablie("raison")]))]) :-          % positif
-    faits_de_fidelite(Nom), C =.. [Nom, 'N', fr, E],
-    avec_clauses([categories:C], categories:fidelite_des_versions('N', fr, E1)), assertion(E1 == E).
-test(fidelite_etat_d_une_autre_forme, [forall(member(E, [oui, non_etablie, etablie(x), 1, _]))]) :- etat_illisible([E]).
-test(fidelite_deux_etats) :- etat_illisible([etablie, non_etablie("r")]).
-test(fidelite_deux_etats_identiques_ou_non, [nondet]) :- etat_illisible([etablie, non_evaluee]).
+test(fidelite_etablie_version_seule) :-
+    famille_chien(Pol), fidelite_de_chien(Pol, [], [], E, B), assertion(B == []), assertion(E == etablie).
+test(fidelite_etablie_par_attestation) :-
+    famille_chien(Pol), attestation(type(v(x), chien), fr, A), fidelite_de_chien(Pol, [de], [A], E, B),
+    assertion(B == []), assertion(E == etablie).
+test(fidelite_non_etablie_une_autre_version) :-
+    famille_chien(Pol), fidelite_de_chien(Pol, [de], [], E, B),
+    assertion(B = [de-non_formalisee(_)]), assertion(E == non_etablie(B)).
+test(fidelite_non_etablie_version_contredite_meme_attestee) :-          % limite
+    famille_chien(Pol), attestation(type(v(x), chien), fr, A), exclusion('N', fr, X),
+    fidelite_de_chien(Pol, [], [A, X], E, B),
+    assertion(B == [fr-contredite(source_essai)]), assertion(E == non_etablie(B)).
+test(fidelite_non_evaluee_sans_famille_justifiee, [forall(member(Ls, [[], [de]]))]) :-
+    fidelite_de_chien([], Ls, [], E, _), assertion(E == non_evaluee).
+test(plus_de_faits_de_fidelite) :-                                      % « fidelite_declaree/3 disparaît »
+    assertion(module_property(categories, file(_))),
+    assertion(\+ predicate_property(categories:fidelite_declaree(_, _, _), defined)),
+    assertion(\+ predicate_property(categories:fidelite_des_versions(_, _, _), dynamic)).
 
 test(regle_2_positive, [forall(member(Nom, [chien, aigle, georges]))]) :-
     base(Nom, C), categorie(C, J, Cl), controler_forme_categorie(J),
@@ -1001,14 +1100,14 @@ test(chaque_condition_manquante_seule, [forall(manque(Cond, Nom, Delta))]) :-
     assertion(Cl \== "etabli"),
     ( Cond == aucune_preuve_acceptee -> assertion(Cl == "hors_categorie") ; assertion(Cond-Cl == Cond-"exploratoire_non_qualifie") ).
 test(cloture_postulee) :-                                              % « sans clôture postulée »
-    F = et([type(v(x), ours), type(v(x), chien)]), sig(F, S), strate_essai(s1, fr, S, [inventaire_mot_egal], St), fidelite_etablie(Fid),
+    F = et([type(v(x), ours), type(v(x), chien)]), sig(F, S), strate_essai(s1, fr, S, [inventaire_mot_egal], St),
     categorie(c{q: F, es: [e(e1, ours, p_1), e(e2, chien, p_2)], extra: [coref(e1, e2)], politique: [famille_justifiee(S, fr)],
-                strates: [St], fidelite: Fid}, J, Cl),
+                strates: [St]}, J, Cl),
     assertion(J.qualification.postulats \== []), assertion(J.satisfaction.statut == "conditionnel"),
     assertion(Cl == "exploratoire_non_qualifie").
 test(rang_2) :-                                                        % « rang 1 » : le même cas qu'aigle, par une relation de rang 2
-    F = type(v(x), vautour), sig(F, S), strate_essai(s1, fr, S, [inventaire_mot_egal, lien_non_atteste_mot_partage], St), fidelite_etablie(Fid),
-    categorie(c{q: F, es: [e(e1, vautour, p_1)], politique: [famille_justifiee(S, fr)], strates: [St], fidelite: Fid}, J, Cl),
+    F = type(v(x), vautour), sig(F, S), strate_essai(s1, fr, S, [inventaire_mot_egal, lien_non_atteste_mot_partage], St),
+    categorie(c{q: F, es: [e(e1, vautour, p_1)], politique: [famille_justifiee(S, fr)], strates: [St]}, J, Cl),
     assertion(J.usage.rang == 2), controler_forme_categorie(J), assertion(Cl == "exploratoire_non_qualifie").
 test(versions_differentes, [forall(member(Quoi, [k, base, regles]))]) :-
     base(chien, C), categorie(C, _, Cl0), assertion(Cl0 == "conditionnel_qualifie"),
@@ -1016,24 +1115,45 @@ test(versions_differentes, [forall(member(Quoi, [k, base, regles]))]) :-
     categorie(C.put(strates, [strate(I, L, S, N, Ni, M, V)]), J, Cl),
     assertion(Cl == "exploratoire_non_qualifie"),
     assertion(sub_string(J.categorie.raison, _, _, _, "strate mesurée sur d'autres versions")).
-test(fidelite_seule_raison_dite, [forall(member(Fid, [[], ['N'-fr-non_etablie("essai")]]))]) :-
-    base(chien, C), categorie(C.put(fidelite, Fid), J, Cl), assertion(Cl == "exploratoire_non_qualifie"),
-    assertion(sub_string(J.categorie.raison, _, _, _, "fidélité des versions linguistiques non évaluée (VER-26)")).
+% V1 : « fidélité des versions linguistiques non établie (VER-26) : version_non_etablie(de), … »
+raison_fidelite(Ls, R) :-
+    maplist([L, T]>>format(string(T), "version_non_etablie(~w)", [L]), Ls, Ts), atomics_to_string(Ts, ", ", V),
+    string_concat("fidélité des versions linguistiques non établie (VER-26) : ", V, R).
+test(fidelite_seule_raison_dite, [forall(member(Ls, [[de], [de, it]]))]) :-
+    base(chien, C), categorie(C.put(autres_langues, Ls), J, Cl), controler_forme_categorie(J),
+    assertion(Cl == "exploratoire_non_qualifie"), raison_fidelite(Ls, R),
+    assertion(sub_string(J.categorie.raison, _, _, _, R)).
+test(fidelite_version_contredite_raison) :-
+    base(chien, C), exclusion('N', fr, E), categorie(C.put(entrees_versions, [E]), J, Cl),
+    assertion(Cl == "exploratoire_non_qualifie"), raison_fidelite([fr], R), assertion(sub_string(J.categorie.raison, _, _, _, R)).
+test(qualifie_par_attestation) :-                                       % positif : d'autres versions, la version fr attestée
+    base(chien, C), attestation(type(v(x), chien), fr, A),
+    categorie(C.put(_{autres_langues: [de, it], entrees_versions: [A]}), J, Cl), controler_forme_categorie(J),
+    assertion(Cl == "conditionnel_qualifie").
+test(exclusion_d_une_autre_notation_sans_effet) :-                      % limite
+    base(chien, C), exclusion('AUTRE', fr, E), categorie(C.put(entrees_versions, [E]), _, Cl),
+    assertion(Cl == "conditionnel_qualifie").
+% la famille manque d'abord : la fidélité n'est pas évaluée et n'est pas la raison ; une condition antérieure passe avant elle
+test(la_fidelite_n_est_pas_la_raison_quand_une_condition_manque_avant,
+     [forall(member(D, [_{politique: []}, _{usage: "tests"}, _{raisons: [renforcee(hyperonymie_vers_inclusion)]}, _{comp: partielle}]))]) :-
+    base(chien, C), categorie(C.put(D).put(autres_langues, [de]), J, Cl), assertion(Cl == "exploratoire_non_qualifie"),
+    assertion(\+ sub_string(J.categorie.raison, _, _, _, "fidélité")).
+
 test(non_admise_jamais_qualifiee, [forall(fix(Nom, F, Es, X, non_admise))]) :-        % les sept ensembles admis présents à la fois
-    sig(F, S), sept_strates(S, Ss), fidelite_etablie(Fid),
-    categorie(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: Ss, fidelite: Fid}, J, Cl),
+    sig(F, S), sept_strates(S, Ss),
+    categorie(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: Ss}, J, Cl),
     controler_forme_categorie(J), assertion(Nom-Cl == Nom-"exploratoire_non_qualifie").
 test(l_ensemble_exact_parmi_les_sept, [forall(( fix(Nom, F, Es, X, Ns), Ns \== non_admise ))]) :-
-    sig(F, S), sept_strates(S, Ss), fidelite_etablie(Fid),
-    categorie(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: Ss, fidelite: Fid}, J, Cl),
+    sig(F, S), sept_strates(S, Ss),
+    categorie(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], strates: Ss}, J, Cl),
     id_de(Ns, Id), atom_string(Id, SId),
     assertion(Nom-Cl-J.categorie.strate == Nom-"conditionnel_qualifie"-SId).
 
 % la MÊME preuve doit porter les natures de la strate, être acceptée et être dans le régime
 cas_mix(Regime, Verdicts, C) :-
-    F = et([type(v(x), chien), type(v(y), chien)]), sig(F, S), strate_essai(s1, fr, S, [inventaire_mot_egal], St), fidelite_etablie(Fid),
+    F = et([type(v(x), chien), type(v(y), chien)]), sig(F, S), strate_essai(s1, fr, S, [inventaire_mot_egal], St),
     C = c{q: F, es: [e(e1, chien, p_1), e(e2, chiot, p_2)], extra: [distinct(e1, e2)], politique: [famille_justifiee(S, fr, Regime)],
-          strates: [St], fidelite: Fid, verdicts: Verdicts}.
+          strates: [St], verdicts: Verdicts}.
 test(natures_et_regime_sur_la_meme_preuve) :-
     % (e1,e1) a les natures de la strate mais une seule classe ; les preuves à deux classes passent par « chiot » (inclusion : non admise)
     cas_mix(classes_distinctes, "accepte", C), categorie(C, J, Cl), controler_forme_categorie(J),
@@ -1043,39 +1163,43 @@ test(coreference_comprise_qualifie) :-                                  % positi
     assertion(Cl == "conditionnel_qualifie").
 
 test(regle_1_etabli) :-
-    s_sans(S), categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)], fidelite: ['N'-fr-etablie]}, J, Cl),
+    s_sans(S), categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)]}, J, Cl),
     controler_forme_categorie(J), assertion(J.usage.classe == "certifie"), assertion(Cl == "etabli"), assertion(J.categorie.strate == null).
-test(regle_1_bloquee_par_la_seule_fidelite, [forall(member(Fid, [[], ['N'-fr-non_etablie("essai")], ['N'-en-etablie]]))]) :-
-    s_sans(S), categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)], fidelite: Fid}, J, Cl),
-    controler_forme_categorie(J), assertion(J.usage.classe == "certifie"),            % les autres champs n'en dépendent pas
-    assertion(Cl == "exploratoire_non_qualifie"),
-    assertion(sub_string(J.categorie.raison, _, _, _, "fidélité des versions linguistiques non évaluée (VER-26)")).
+% V1 : des versions qui bloquent ôtent « etabli » au statut, donc « certifie » : la catégorie ne peut être 1
+test(regle_1_versions_bloquantes, [forall(member(Ls, [[de], [de, it]]))]) :-
+    s_sans(S), categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)], autres_langues: Ls}, J, Cl),
+    controler_forme_categorie(J), assertion(J.satisfaction.statut == "etablissable"), assertion(J.usage.classe \== "certifie"),
+    assertion(Cl == "exploratoire_non_qualifie").
+% V1 : « l'incohérence (certifié, versions bloquantes) est une erreur, jamais une catégorie » ; le statut etabli est ici injecté
+test(certifie_avec_versions_bloquantes_est_une_erreur) :-
+    s_sans(S),
+    catch(( evaluer(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)], autres_langues: [de],
+                      statut_force: etabli}, J) -> R = categorie(J.categorie) ; R = echec ), error(_, _), R = erreur),
+    assertion(R == erreur).
 test(regle_1_k_usage_tests) :-                                          % négatif : etabli mais pas certifie
-    s_sans(S), categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)], fidelite: ['N'-fr-etablie],
-                           usage: "tests"}, J, Cl),
+    s_sans(S), categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)], usage: "tests"}, J, Cl),
     controler_forme_categorie(J), assertion(J.satisfaction.statut == "etabli"), assertion(Cl == "exploratoire_non_qualifie").
 test(etablissable_est_exploratoire) :-                                   % règle 3
-    categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], fidelite: ['N'-fr-etablie]}, J, Cl),
+    categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)]}, J, Cl),
     controler_forme_categorie(J), assertion(J.satisfaction.statut == "etablissable"), assertion(Cl == "exploratoire_non_qualifie").
 test(rejete_est_hors_categorie) :-                                       % règle 4
-    categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], fidelite: ['N'-fr-etablie], statut_force: rejete_par_le_verificateur,
-                verdicts: "rejete"}, J, Cl),
+    categorie(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], statut_force: rejete_par_le_verificateur, verdicts: "rejete"}, J, Cl),
     controler_forme_categorie(J), assertion(Cl == "hors_categorie").
 
-% D.8 : politique et strates vides : jamais 1 ni 2, même avec la fidélité établie pour tout
+% D.8 : politique et strates vides : jamais 1 ni 2, même avec la version fr seule
 test(vides_jamais_1_ni_2, [forall(cas_vide(F, Es, X))]) :-
-    categorie(c{q: F, es: Es, extra: X, fidelite: ['N'-fr-etablie]}, J, Cl), controler_forme_categorie(J),
+    categorie(c{q: F, es: Es, extra: X}, J, Cl), controler_forme_categorie(J),
     assertion(memberchk(Cl, ["exploratoire_non_qualifie", "hors_categorie"])).
 cas_vide(F, Es, X) :- fix(_, F, Es, X, _).
 cas_vide(type(v(x), lion), [e(e1, lion, p_1)], []).
 cas_vide(et([type(v(x), lion), type(v(y), felin)]), [e(e1, lion, p_1), e(e2, felin, p_2)], [distinct(e1, e2)]).
 test(strates_vides_famille_justifiee_jamais_2, [forall(fix(_, F, Es, X, _))]) :-
-    sig(F, S), categorie(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)], fidelite: ['N'-fr-etablie]}, _, Cl),
+    sig(F, S), categorie(c{q: F, es: Es, extra: X, politique: [famille_justifiee(S, fr)]}, _, Cl),
     assertion(Cl \== "conditionnel_qualifie").
 
-% I-1 : la catégorie ne modifie aucun autre champ (les strates et la fidélité ne changent que `categorie`)
+% I-1 : la catégorie ne modifie aucun autre champ (les strates ne changent que `categorie`)
 test(aucun_autre_champ_modifie, [forall(( member(Nom, [chien, aigle, georges]) ))]) :-
-    base(Nom, C), evaluer(C, J1), evaluer(C.put(_{strates: [], fidelite: []}), J0),
+    base(Nom, C), evaluer(C, J1), evaluer(C.put(strates, []), J0),
     del_dict(categorie, J1, _, R1), del_dict(categorie, J0, _, R0), assertion(R1 =@= R0).
 
 % générateur : des conditions retirées au hasard, plusieurs à la fois ; l'attendu est la table des règles
@@ -1098,6 +1222,73 @@ test(generateur_conditions_graine_fixee) :- campagne_categories(3112, 80).
 test(generateur_conditions_graine_variable) :- graine_variable(G), campagne_categories(G, 80).
 
 :- end_tests(b_categories).
+
+% =============================================================================================================================
+% V1 et V3 : l'état des versions par code, le statut et la catégorie ; générateur d'éditions
+% =============================================================================================================================
+
+% le code N d'une requête sur un lion, famille justifiée, sous un monde de versions
+code_lion(Delta, J) :-
+    s_sans(S), evaluer(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], politique: [famille_justifiee(S, fr)]}.put(Delta), J).
+etats_du_code(J, Es) :- findall(L-E, ( member(V, J.versions_libelle), L = V.langue, E = V.etat ), Es).
+
+% par langue ajoutée (de, it) : absente | non_formalisee | formalisee | contredite ; fr : formalisee | contredite ; attestée ou non
+monde_au_hasard(m(De, It, Fr, Att)) :-
+    random_member(De, [absente, absente, non_formalisee, formalisee, contredite]),
+    random_member(It, [absente, absente, non_formalisee, formalisee, contredite]),
+    random_member(Fr, [formalisee, formalisee, formalisee, contredite]),
+    random_member(Att, [oui, non]).
+delta_du_monde(m(De, It, Fr, Att), _{autres_langues: Ls, lignes: Cs, entrees_versions: Es}) :-
+    findall(L, ( member(L-E, [de-De, it-It]), E \== absente ), Ls),
+    findall(L, member(L-formalisee, [de-De, it-It]), Cs),
+    findall(X, ( member(L-contredite, [de-De, it-It, fr-Fr]), exclusion('N', L, X) ), Xs),
+    ( Att == oui -> attestation(type(v(x), lion), fr, A), Es = [A|Xs] ; Es = Xs ).
+% docs/VERSIONS_LIBELLE.md § 1 : les versions bloquantes
+bloquantes_attendues(m(De, It, Fr, Att), Bs) :-
+    findall(L, ( member(L-E, [de-De, it-It]), E \== absente ), Autres),
+    (   Fr \== formalisee -> msort([fr|Autres], Bs)
+    ;   ( Att == oui ; Autres == [] ) -> Bs = []
+    ;   Bs = Autres ).
+
+controler_un_monde(Graine, M, Genre) :-
+    delta_du_monde(M, D), code_lion(D, J), bloquantes_attendues(M, Bs), M = m(De, It, Fr, _),
+    etats_du_code(J, Es), maplist([L-E, LS-ES]>>( atom_string(L, LS), atom_string(E, ES) ), [de-De, fr-Fr, it-It], Att),
+    exiger(Es == Att, etats_par_code, Graine, M-Es),
+    St = J.satisfaction.statut, Cl = J.categorie.classe, R = J.exploitabilite.raison,
+    (   Bs == []
+    ->  Genre = etablie, exiger(St-Cl == "etabli"-"etabli", statut_et_categorie, Graine, M-St-Cl)
+    ;   Genre = bloquee,
+        maplist([L, T]>>format(string(T), "version_non_etablie(~w)", [L]), Bs, Ts), atomics_to_string(Ts, ", ", V),
+        string_concat("etablissable : ", V, RA),
+        exiger(St-Cl-R == "etablissable"-"exploratoire_non_qualifie"-RA, statut_et_raison, Graine, M-St-Cl-R)
+    ).
+campagne_versions(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(G, ( between(1, N, _), monde_au_hasard(M), controler_un_monde(Graine, M, G) ), Gs),
+    length(Gs, NG), assertion(NG =:= N),
+    assertion(memberchk(etablie, Gs)), assertion(memberchk(bloquee, Gs)).
+
+:- begin_tests(v3_versions_par_code, [cleanup(vider_index)]).
+
+test(version_seule) :-
+    code_lion(_{}, J), controler_forme_versions(J), etats_du_code(J, E),
+    assertion(E == ["de"-"absente", "fr"-"formalisee", "it"-"absente"]).
+test(les_quatre_etats) :-
+    exclusion('N', it, X), code_lion(_{autres_langues: [de, it], entrees_versions: [X]}, J), controler_forme_versions(J),
+    etats_du_code(J, E), assertion(E == ["de"-"non_formalisee", "fr"-"formalisee", "it"-"contredite"]).
+test(famille_non_justifiee_null, [forall(member(Ls, [[], [de]]))]) :-  % négatif
+    evaluer(c{q: type(v(x), lion), es: [e(e1, lion, p_1)], autres_langues: Ls}, J), assertion(J.versions_libelle == null).
+test(code_conditionnel_famille_justifiee) :-                            % limite : tout code dont la famille est justifiée
+    sig(type(v(x), chien), S),
+    evaluer(c{q: type(v(x), chien), es: [e(e1, chien, p_1)], politique: [famille_justifiee(S, fr)]}, J),
+    assertion(J.satisfaction.statut == "conditionnel"), controler_forme_versions(J), assertion(is_list(J.versions_libelle)).
+test(code_etablissable_par_l_identite) :-
+    q_lion_felin(F), pol_libre(classes_distinctes, Pol), g_un_lion(Es, X),
+    evaluer(c{q: F, es: Es, extra: X, politique: Pol}, J), controler_forme_versions(J), assertion(is_list(J.versions_libelle)).
+test(generateur_versions_graine_fixee) :- campagne_versions(3112, 120).
+test(generateur_versions_graine_variable) :- graine_variable(G), campagne_versions(G, 120).
+
+:- end_tests(v3_versions_par_code).
 
 % --- B.3 : les entrées de strates ------------------------------------------------------------------------------------------------
 strate_valide(S) :- sig(type(v(x), chien), Sg), strate_essai(s1, fr, Sg, [inventaire_mot_egal], S).

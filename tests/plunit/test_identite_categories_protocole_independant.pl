@@ -1,22 +1,20 @@
 /*  Tests indépendants, d'après la seule spécification « Identité des entités et trois catégories de codes (protocole 1.10) », v0.1 du
-    31/12, § C (cohérences du protocole) et § D.9 (politique vide : la 1.10 privée des champs nouveaux est la 1.9), et le bout en bout
-    de § B par la commande (qui connaît les versions courantes). Les propriétés des § A et B sont dans
+    31/12 et ses amendements v0.2 (V1 à V9) : § C (cohérences du protocole), § D.9 (politique vide : la 1.10 privée des champs nouveaux
+    est la 1.9) et le bout en bout de § B par la commande (qui connaît les versions courantes). Les propriétés des § A et B sont dans
     test_identite_categories_independant.pl.
 
     Données (hors dépôt) : base du chemin, UDPipe et ses modèles. Absents, le groupe est SAUTÉ (condition fausse, signalée par plunit) :
         OEDIPAMAAS_BASE_CHEMIN   défaut /home/user/donnees/chemin_2612/base
         OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES
-        OEDIPAMAAS_REF_19        la révision de référence de la 1.9, défaut d0c569ab (lue par git archive)
-    Durée : cinq lancements de la commande (environ trois minutes). Si la préparation échoue, plunit ne montre pas la cause :
+        OEDIPAMAAS_REF_19        la révision de référence de la 1.9, défaut 89203f1f (main avec la PR 176 ; lue par git archive)
+    Durée : six lancements de la commande (environ quatre minutes). Si la préparation échoue, plunit ne montre pas la cause :
         swipl -g preparer -t halt test_identite_categories_protocole_independant.pl
 
     Les documents conformes viennent de la commande elle-même (et de la traduction pour les statuts que ces textes ne donnent pas) ;
     chaque refus est précédé du document intact accepté, et n'en diffère que par l'incohérence.
 
-    INTERFACES QUE LA SPEC NE NOMME PAS : le champ du manifeste qui compte les catégories (cherché : un objet aux quatre clés exactes) ; la
-    forme des clauses de strates_qualifiees/1 (détectée) ; la forme des empreintes d'une strate (« la base des requêtes » : la chaîne
-    versions.base, son empreinte « sha256:… » ou son hexadécimal : une strate de chaque, l'une doit s'appliquer) ; une valeur hors liste
-    de regime_identite est attendue signalée par un chemin qui nomme le champ (convention erreur(Chemin, Motif) du validateur), sans quoi
+    INTERFACE QUE LA SPEC NE NOMME PAS : le type de Mesure dans une strate (atome ou chaîne : détecté). Une valeur hors liste de
+    regime_identite est attendue signalée par un chemin qui nomme le champ (convention erreur(Chemin, Motif) du validateur), sans quoi
     le refus pourrait ne venir que de l'empreinte.  */
 :- encoding(utf8).
 :- use_module(library(plunit)).
@@ -38,7 +36,14 @@
 :- use_module(k_identite_essai, []).
 
 :- dynamic requetes_index:requete_compilee/8.
+:- dynamic iconclass:libelle/3.
+:- dynamic fidelite:registre_absent_declare/0.
 :- dynamic lot/2, travail/1.
+
+% l'édition d'essai de la traduction en mémoire (la commande, elle, lit la base) : N en fr seulement, de et it dans l'édition
+installer_l_edition :-
+    forall(member(N-L, ['N'-fr, 'TEMOIN'-de, 'TEMOIN'-it]), assertz(iconclass:libelle(N, L, "libellé d'essai"))),
+    ( fidelite:registre_absent_declare -> true ; assertz(fidelite:registre_absent_declare) ).
 :- dynamic dossier_des_tests/1.
 :- prolog_load_context(directory, D), asserta(dossier_des_tests(D)).
 
@@ -100,51 +105,43 @@ preparer_le_travail(T) :-
 % la référence 1.9 : le code de la révision d0c569ab, extrait dans un dossier à part
 extraire_la_reference(Cmd) :-
     travail(T), directory_file_path(T, ref, Ref), make_directory(Ref),
-    directory_file_path(T, 'ref.tar', Tar), racine(R), env_ou('OEDIPAMAAS_REF_19', d0c569ab, Rev),
+    directory_file_path(T, 'ref.tar', Tar), racine(R), env_ou('OEDIPAMAAS_REF_19', '89203f1f', Rev),
     executer(git, ['-C', R, archive, '-o', Tar, Rev, oedipamaas], R),
     executer(tar, ['-xf', Tar, '-C', Ref], T),
     directory_file_path(Ref, 'oedipamaas/socle/commande.pl', Cmd).
 
-% le pilote : la commande, après avoir posé la politique, les strates et la fidélité d'un fichier
+% le pilote : la commande, après avoir posé la politique, les strates (V9 : une clause porte une liste) et les versions d'un fichier
 pilote_source("
 :- initialization(principal, main).
-:- use_module(library(prolog_wrap)).
-:- dynamic fidelite_essai/3.
 principal :-
     current_prolog_flag(argv, [Racine, Conf|Argv]),
-    forall(member(M, [oedipamaas, codage, sortie_noyau, categories]),
+    forall(member(M, [oedipamaas, codage, sortie_noyau, categories, versions_libelle]),
            ( atomic_list_concat([Racine, '/oedipamaas/socle/', M], P), use_module(P, []) )),
     setup_call_cleanup(open(Conf, read, S, [encoding(utf8)]), ( read_term(S, T, []), poser(T) ), close(S)),
     oedipamaas:main(Argv).
-poser(conf(Familles, Strates, Fidelites)) :-
+poser(conf(Familles, Strates, Versions)) :-
     assertz(codage:familles_justifiees(Familles)),
     poser_les_strates(Strates),
-    forall(member(N-L-E, Fidelites), assertz(fidelite_essai(N, L, E))),
-    wrap_predicate(categories:fidelite_des_versions(N1, L1, E1), essai_identite, Interne,
-                   ( user:fidelite_declaree(N1, L1, E0) -> E1 = E0 ; Interne )).
-fidelite_declaree(N, L, E) :- format(atom(AN), '~w', [N]), format(atom(AL), '~w', [L]), fidelite_essai(AN, AL, E).
+    ( Versions == [] -> true ; assertz(versions_libelle:versions_attestees(Versions)) ).
 poser_les_strates([]) :- !.
 poser_les_strates(Ss) :-
     length(Ss, N),
-    (   member(Forme-Mesure, [liste-atome, unitaire-atome, liste-chaine, unitaire-chaine]),
-        maplist(mesurer(Mesure), Ss, Ss1), clauses(Forme, Ss1, Cs),
-        maplist([C, R]>>assertz(C, R), Cs, Refs),
+    (   member(Mesure, [atome, chaine]), maplist(mesurer(Mesure), Ss, Ss1),
+        assertz(categories:strates_qualifiees(Ss1), Ref),
         ( catch(sortie_noyau:politique_du_noyau(P), _, fail), get_dict(strates, P, L), length(L, N) -> true
-        ; maplist(erase, Refs), fail )
+        ; erase(Ref), fail )
     ->  true
     ;   domain_error(strates_acceptees_par_la_politique, Ss) ).
 mesurer(atome, S, S).
 mesurer(chaine, strate(I, L, G, Na, Ni, M, V), strate(I, L, G, Na, Ni, Ms, V)) :- atom_string(M, Ms).
-clauses(liste, Ss, [categories:strates_qualifiees(Ss)]).
-clauses(unitaire, Ss, Cs) :- maplist([S, categories:strates_qualifiees(S)]>>true, Ss, Cs).
 ").
 
-lancer_avec_politique(Nom, Familles, Strates, Fidelites) :-
+lancer_avec_politique(Nom, Familles, Strates, Versions) :-
     travail(T), directory_file_path(T, 'pilote.pl', P), atomic_list_concat([T, '/', Nom, '.conf'], C),
     pilote_source(Src),
     setup_call_cleanup(open(P, write, O, [encoding(utf8)]), write(O, Src), close(O)),
     setup_call_cleanup(open(C, write, O2, [encoding(utf8)]),
-                       write_term(O2, conf(Familles, Strates, Fidelites), [quoted(true), fullstop(true), nl(true)]), close(O2)),
+                       write_term(O2, conf(Familles, Strates, Versions), [quoted(true), fullstop(true), nl(true)]), close(O2)),
     racine(R),
     lancer(Nom, [P, R, C], []).
 
@@ -178,7 +175,8 @@ signatures(Couples, Sigs) :-
     split_string(Out, "\n", "", Ls0), exclude(==(""), Ls0, Ls),
     maplist([Li, X]>>( sub_string(Li, 0, _, 1, Corps), term_string(X, Corps) ), Ls, Sigs).
 
-% --- la préparation : cinq lancements -------------------------------------------------------------------------------------------
+% --- la préparation : six lancements -------------------------------------------------------------------------------------------
+% La première notation éligible reçoit une exclusion de sa version anglaise (contredite : bloquée même attestée).
 preparer :-
     retractall(lot(_, _)), retractall(travail(_)),
     preparer_le_travail(T), assertz(travail(T)),
@@ -188,28 +186,26 @@ preparer :-
     lancer(historique, [Cmd], ['--raisonneur', 'historique-t1t2']),
     eligibles(El),
     format(user_error, "~N% codes éligibles à une strate : ~q~n", [El]),
-    El = [NonEtablie, NonEvaluee, _|_],
+    El = [Exclue-_, _|_],
     maplist([N-L, A-L]>>format(atom(A), '~w', [N]), El, Couples0),
     maplist([A-L0, A-L]>>atom_string(L, L0), Couples0, Couples),
     signatures(Couples, Sigs),
     findall(S-L, member(_-L-S, Sigs), SL0), sort(SL0, SL),
     findall(famille_justifiee(S, L), member(S-L, SL), Familles),
     lot(vide, V), V.lignes = [D0|_], Vs = D0.versions,
-    atom_string(KA, Vs.k), atom_string(KA, K),
-    Base = Vs.base, sub_string(Base, B1, _, 0, Sha), sub_string(Sha, 0, _, _, "sha256:"), B1 >= 0, !,
-    string_concat("sha256:", Hex, Sha), Regles = Vs.regles,
-    Formes = [base_entiere-Base, requetes-Sha, requetes_hex-Hex],
-    findall(strate(Id, L, S, [inventaire_mot_egal], 'A', mesure_essai, versions(K, Bv, Regles)),
-            ( nth1(I, SL, S-L), member(F-Bv, Formes), format(atom(Id), 's~d_~w', [I, F]) ), Strates),
-    findall(N-L-E, ( member(N0-L0, El), format(atom(N), '~w', [N0]), atom_string(L, L0),
-                     ( N0-L0 == NonEtablie -> E = non_etablie("essai") ; N0-L0 \== NonEvaluee, E = etablie ) ), Fid),
-    lancer_avec_politique(qualifie, Familles, Strates, Fid),
+    atom_string(KA, Vs.k), atom_string(KA, K), Base = Vs.base, Regles = Vs.regles,       % V7 : les chaînes entières
+    findall(strate(Id, L, S, [inventaire_mot_egal], 'A', mesure_essai, versions(K, Base, Regles)),
+            ( nth1(I, SL, S-L), format(atom(Id), 's~d', [I]) ), Strates),
+    findall(version_attestee(S, L, qualification(essai, '2027-01-01', 'docs/essai.md')), member(S-L, SL), Attestations),
+    format(atom(ExclueA), '~w', [Exclue]),
+    Versions = [version_exclue(ExclueA, en, source_essai)|Attestations],
+    lancer_avec_politique(qualifie, Familles, Strates, Versions),
+    lancer_avec_politique(non_attestee, Familles, Strates, []),
     findall(strate(Id, L, S, [inventaire_mot_egal], 'A', mesure_essai, versions(Kw, Bw, Rw)),
-            ( nth1(I, SL, S-L), member(F-Bv, Formes),
-              member(Q-Kw-Bw-Rw, [k-"un autre K"-Bv-Regles, base-K-"une autre base"-Regles, regles-K-Bv-"d'autres règles"]),
-              format(atom(Id), 's~d_~w_~w', [I, F, Q]) ), Strates0),
-    sort(Strates0, StratesAutres),
-    lancer_avec_politique(autres_versions, Familles, StratesAutres, Fid).
+            ( nth1(I, SL, S-L),
+              member(Q-Kw-Bw-Rw, [k-"un autre K"-Base-Regles, base-K-"une autre base"-Regles, regles-K-Base-"d'autres règles"]),
+              format(atom(Id), 's~d_~w', [I, Q]) ), StratesAutres),
+    lancer_avec_politique(autres_versions, Familles, StratesAutres, Versions).
 
 nettoyer :- ( travail(T) -> delete_directory_and_contents(T) ; true ).
 
@@ -219,9 +215,10 @@ tous_les_codes(Lot, I, C) :- lot(Lot, R), member(D, R.lignes), I = D.document, i
 
 categories_possibles(["etabli", "conditionnel_qualifie", "exploratoire_non_qualifie", "hors_categorie"]).
 
+% V9 : le champ codes_par_categorie, les quatre clés toujours présentes
 compte_par_categorie(Man, Compte) :-
     categories_possibles(Cs), maplist([S, A]>>atom_string(A, S), Cs, As0), msort(As0, As),
-    findall(V, ( get_dict(_, Man, V), is_dict(V), dict_pairs(V, _, Ps), pairs_keys(Ps, Ks), msort(Ks, KsT), KsT == As ), [Compte]).
+    get_dict(codes_par_categorie, Man, Compte), dict_pairs(Compte, _, Ps), pairs_keys(Ps, Ks), msort(Ks, KsT), KsT == As.
 
 valide(D, Es) :- protocole:valider_sortie(D, Es).
 accepte(D) :- valide(D, Es), ( Es == [] -> true ; format(user_error, "~Nrefusé à tort : ~q~n", [Es]), fail ).
@@ -233,11 +230,11 @@ refuse(D) :- valide(D, Es), assertion(Es \== []).
 
 json_aller_retour(D0, D) :- with_output_to(string(S), json_write_dict(current_output, D0, [width(0)])), atom_json_dict(S, D1, []), sans_etiquettes(D1, D).
 
-% la forme des clauses de strates (liste ou unitaire) et de la mesure, comme dans le pilote
+% la politique du processus de test, avec ces familles et ces strates (Mesure : atome ou chaîne, comme dans le pilote)
 politique_avec_strates(Familles, Strates, P) :-
     length(Strates, N),
-    member(Forme-Mesure, [liste-atome, unitaire-atome, liste-chaine, unitaire-chaine]),
-    maplist(mesurer(Mesure), Strates, Ss), clauses_de_strates(Forme, Ss, Cs),
+    member(Mesure, [atome, chaine]), maplist(mesurer(Mesure), Strates, Ss),
+    ( Ss == [] -> Cs = [] ; Cs = [categories:strates_qualifiees(Ss)] ),
     catch(setup_call_cleanup(
               ( assertz(codage:familles_justifiees(Familles), R1), maplist([C, Ref]>>assertz(C, Ref), Cs, Refs) ),
               sortie_noyau:politique_du_noyau(P0),
@@ -246,9 +243,6 @@ politique_avec_strates(Familles, Strates, P) :-
     json_aller_retour(P0, P).
 mesurer(atome, S, S).
 mesurer(chaine, strate(I, L, G, Na, Ni, M, V), strate(I, L, G, Na, Ni, Ms, V)) :- atom_string(M, Ms).
-clauses_de_strates(_, [], []) :- !.
-clauses_de_strates(liste, Ss, [categories:strates_qualifiees(Ss)]).
-clauses_de_strates(unitaire, Ss, Cs) :- maplist([S, categories:strates_qualifiees(S)]>>true, Ss, Cs).
 
 graphe(Es, Extra, [texte(T), doc(fr, inconnu)|Fs], T) :-
     findall(W, member(e(_, W, _), Es), Ws), atomics_to_string(Ws, " ", T0), string_concat(T0, " et la suite du texte", T),
@@ -307,14 +301,14 @@ document_qualifie(D, I, C) :-
 categorie(Classe, Strate, _{classe: Classe, raison: "essai", strate: Strate}).
 
 % =============================================================================================================================
-:- begin_tests(identite_categories_commande, [condition(donnees_presentes), setup(preparer), cleanup(nettoyer)]).
+:- begin_tests(identite_categories_commande, [condition(donnees_presentes), setup(( installer_l_edition, preparer )), cleanup(nettoyer)]).
 
 % --- le montage -------------------------------------------------------------------------------------------------------------------
 test(versions_des_protocoles) :-
     lot(ref19, R19), forall(member(D, R19.lignes), assertion(D.protocole == "1.9")),
-    forall(( member(L, [vide, qualifie, autres_versions, historique]), lot(L, R) ),
+    forall(( member(L, [vide, qualifie, non_attestee, autres_versions, historique]), lot(L, R) ),
            ( forall(member(D, R.lignes), assertion(D.protocole == "1.10")), assertion(R.manifeste.protocole == "1.10") )).
-test(toutes_les_lignes_et_les_manifestes_sont_valides, [forall(member(L, [vide, qualifie, autres_versions, historique, ref19]))]) :-
+test(toutes_les_lignes_et_les_manifestes_sont_valides, [forall(member(L, [vide, qualifie, non_attestee, autres_versions, historique, ref19]))]) :-
     lot(L, R), assertion(R.lignes \== []),
     forall(member(D, R.lignes), ( assertion(D.erreur == null), accepte(D) )),
     protocole:valider_manifeste(R.manifeste, Es), assertion(L-Es == L-[]).
@@ -324,12 +318,22 @@ sans_nouveaux(D0, D) :-
     D1 = D0.put(protocole, "1.9"),
     D1.versions = V0,
     ( get_dict(reglages, V0, Rg0), del_dict(index_perime, Rg0, _, Rg) -> V1 = V0.put(reglages, Rg) ; V1 = V0 ),
-    ( del_dict(politique, V1, _, V2) -> true ; V2 = V1 ),
+    politique_sans_nouveaux(V1, V2),
     ( del_dict(regles, V2, _, V3) -> true ; V3 = V2 ),                  % l'empreinte des sources : le code a changé
     D2 = D1.put(versions, V3),
     ( get_dict(couts_ms, D2, _) -> D3 = D2.put(couts_ms, null) ; D3 = D2 ),
     ( get_dict(codes, D3, Cs0), is_list(Cs0) -> maplist(sans_nouveaux_code, Cs0, Cs), D = D3.put(codes, Cs) ; D = D3 ).
+% V2 : listes vides, l'identifiant et l'empreinte restent ceux d'aujourd'hui : ils sont COMPARÉS ; seuls les champs nouveaux sont ôtés
+politique_sans_nouveaux(V0, V) :-
+    (   get_dict(politique, V0, P0), is_dict(P0)
+    ->  ( del_dict(strates, P0, _, P1) -> true ; P1 = P0 ),
+        ( del_dict(versions_attestees, P1, _, P) -> true ; P = P1 ),
+        put_dict(politique, V0, P, V)
+    ;   V = V0 ).
 sans_nouveaux_code(C0, C) :-
+    sans_categorie_ni_identites(C0, C1),
+    ( del_dict(versions_libelle, C1, _, C) -> true ; C = C1 ).
+sans_categorie_ni_identites(C0, C) :-
     ( del_dict(categorie, C0, _, C1) -> true ; C1 = C0 ),
     C1.satisfaction = S0, maplist([P0, P]>>( del_dict(identites, P0, _, P) -> true ; P = P0 ), S0.preuves, Ps),
     C = C1.put(satisfaction, S0.put(preuves, Ps)).
@@ -343,21 +347,26 @@ memes_lignes(A, B) :-
 test(politique_vide_le_manifeste_prive_des_champs_nouveaux_est_celui_de_la_1_9) :-
     lot(vide, R), lot(ref19, R19), manifeste_sans_nouveaux(R.manifeste, M), manifeste_sans_nouveaux(R19.manifeste, M19),
     assertion(M =@= M19).
-% les temps, les empreintes de la sortie et des sources, l'identité de politique et le compte par catégorie (nouveau) sont ôtés
+% les temps, les empreintes de la sortie et des sources et le compte par catégorie (nouveau) sont ôtés
 manifeste_sans_nouveaux(M0, M) :-
     ( compte_par_categorie(M0, Cpt), cle_du_compte(M0, K), del_dict(K, M0, Cpt, M1) -> true ; M1 = M0 ),
     M2 = M1.put(_{protocole: "1.9", couts_ms: null, duree_s: null, sha256_sortie: null}),
     get_dict(versions, M2, V0),
-    ( del_dict(politique, V0, _, V1) -> true ; V1 = V0 ),
+    politique_sans_nouveaux(V0, V1),
     ( del_dict(regles, V1, _, V2) -> true ; V2 = V1 ),
     ( get_dict(reglages, V2, Rg0), del_dict(index_perime, Rg0, _, Rg) -> put_dict(reglages, V2, Rg, V3) ; V3 = V2 ),
     put_dict(versions, M2, V3, M).
 
 test(politique_vide_les_champs_nouveaux_sont_la) :-
     lot(vide, R),
-    forall(member(D, R.lignes), ( P = D.versions.politique, assertion(P.strates == []), assertion(P.familles == []) )),
+    forall(member(D, R.lignes),
+           ( P = D.versions.politique, assertion(P.strates == []), assertion(P.familles == []), assertion(P.versions_attestees == []),
+             assertion(P.identifiant == "aucune") )),
     forall(tous_les_codes(vide, _, C),
-           ( assertion(get_dict(categorie, C, _)), forall(member(P, C.satisfaction.preuves), assertion(get_dict(identites, P, _))) )).
+           ( assertion(get_dict(categorie, C, _)), assertion(get_dict(versions_libelle, C, null)),      % V3 : aucune famille justifiée
+             assertion(preuves_avec_identites(C)) )).
+% identites est un constat sur la preuve : présent (liste), quelle que soit la politique
+preuves_avec_identites(C) :- forall(member(P, C.satisfaction.preuves), ( get_dict(identites, P, I), is_list(I) )).
 test(politique_vide_jamais_1_ni_2) :-                                   % D.8 par la commande
     forall(tous_les_codes(vide, _, C),
            assertion(memberchk(C.categorie.classe, ["exploratoire_non_qualifie", "hors_categorie"]))),
@@ -365,25 +374,40 @@ test(politique_vide_jamais_1_ni_2) :-                                   % D.8 pa
                                         ; assertion(C.categorie.classe == "exploratoire_non_qualifie") )).
 
 % --- le manifeste compte les codes par catégorie (§ B) ----------------------------------------------------------------------------
-test(le_manifeste_compte_par_categorie, [forall(member(L, [vide, qualifie, autres_versions, historique]))]) :-
+test(le_manifeste_compte_par_categorie, [forall(member(L, [vide, qualifie, non_attestee, autres_versions, historique]))]) :-
     lot(L, R), compte_par_categorie(R.manifeste, Cpt), categories_possibles(Cs),
     forall(member(S, Cs),
            ( atom_string(A, S), findall(x, ( tous_les_codes(L, _, C), C.categorie.classe == S ), Xs), length(Xs, N),
              get_dict(A, Cpt, V), assertion(L-S-V == L-S-N) )).
 
-% --- § B de bout en bout -----------------------------------------------------------------------------------------------------------
-test(les_codes_eligibles_fidelite_etablie_sont_qualifies) :-
-    eligibles([_, _|Autres]), assertion(Autres \== []),
+% --- § B de bout en bout (V1 : la fidélité vient de la politique des versions) --------------------------------------------------------
+code_de_langue(Lot, L, N, C) :- tous_les_codes(Lot, I, C), C.notation == N, documents(Ds), atom_string(I, I1), member(I0-L-_, Ds), atom_string(I0, I1).
+raison_non_etablie("fidélité des versions linguistiques non établie (VER-26) : version_non_etablie(").
+etat_de(C, L, E) :- member(V, C.versions_libelle), get_dict(langue, V, L), get_dict(etat, V, E), !.
+autre_version_presente(C, LQ) :- member(V, C.versions_libelle), get_dict(langue, V, L), L \== LQ, get_dict(etat, V, E), E \== "absente", !.
+
+test(les_codes_eligibles_attestes_sont_qualifies) :-
+    eligibles([_|Autres]), assertion(Autres \== []),
     forall(( member(N-L, Autres), eligible(vide, N, L), code_de_langue(qualifie, L, N, C) ),
            ( assertion(N-C.categorie.classe == N-"conditionnel_qualifie"), assertion(string(C.categorie.strate)),
              assertion(C.satisfaction.statut == "conditionnel"), assertion(C.exploitabilite.exploitable == false),
-             assertion(C.usage.classe \== "certifie") )).
-code_de_langue(Lot, L, N, C) :- tous_les_codes(Lot, I, C), C.notation == N, documents(Ds), atom_string(I, I1), member(I0-L-_, Ds), atom_string(I0, I1).
-test(fidelite_non_etablie_ou_non_evaluee_bloque) :-
-    eligibles([E1, E2|_]),
-    forall(( member(N-L, [E1, E2]), code_de_langue(qualifie, L, N, C) ),
+             assertion(C.usage.classe \== "certifie"), assertion(etat_de(C, L, "formalisee")) )).
+test(version_contredite_bloque_meme_attestee) :-
+    eligibles([N-L|_]), raison_non_etablie(R),
+    forall(code_de_langue(qualifie, L, N, C),
+           ( assertion(C.categorie.classe == "exploratoire_non_qualifie"), assertion(etat_de(C, L, "contredite")),
+             assertion(sub_string(C.categorie.raison, _, _, _, R)),
+             assertion(sub_string(C.categorie.raison, _, _, _, "version_non_etablie(en)")) )).
+% sans attestation, un code n'est qualifié que si sa version est seule présente (docs/VERSIONS_LIBELLE.md § 1)
+test(sans_attestation_les_autres_versions_bloquent) :-
+    eligibles(Es), raison_non_etablie(R),
+    findall(N-C, ( member(N-L, Es), code_de_langue(non_attestee, L, N, C), autre_version_presente(C, L) ), Bloques),
+    assertion(Bloques \== []),                                         % contrôle : l'édition réelle a d'autres versions
+    forall(member(N-C, Bloques),
            ( assertion(N-C.categorie.classe == N-"exploratoire_non_qualifie"),
-             assertion(sub_string(C.categorie.raison, _, _, _, "fidélité des versions linguistiques non évaluée (VER-26)")) )).
+             assertion(sub_string(C.categorie.raison, _, _, _, R)) )),
+    forall(( member(N-L, Es), code_de_langue(non_attestee, L, N, C1), \+ autre_version_presente(C1, L) ),
+           assertion(N-C1.categorie.classe == N-"conditionnel_qualifie")).
 test(seuls_les_inventaires_sont_qualifies) :-                          % la seule strate porte sur inventaire_mot_egal
     forall(( tous_les_codes(qualifie, _, C), C.categorie.classe == "conditionnel_qualifie" ),
            ( assertion(C.compilation.statut == "compilee"), assertion(C.complet == true), assertion(preuve_d_inventaire(C)) )).
@@ -393,15 +417,39 @@ preuve_d_inventaire(C) :-
 hypothese_d_inventaire(H) :- get_dict(nature, H, "inventaire_non_exhaustif").
 test(strates_d_autres_versions_ne_s_appliquent_pas) :-
     forall(tous_les_codes(autres_versions, _, C), assertion(C.categorie.classe \== "conditionnel_qualifie")),
-    eligibles([_, _|Autres]),
+    eligibles([_|Autres]),
     forall(( member(N-L, Autres), code_de_langue(autres_versions, L, N, C1) ),
            assertion(sub_string(C1.categorie.raison, _, _, _, "strate mesurée sur d'autres versions"))).
+
+% --- V3 et V2 dans la sortie de la commande ----------------------------------------------------------------------------------------
+test(etats_des_versions_par_code, [forall(member(L, [qualifie, non_attestee, autres_versions]))]) :-
+    assertion(un_code_a_famille_justifiee(L)),
+    forall(tous_les_codes(L, _, C), controler_les_versions(C)).
+un_code_a_famille_justifiee(L) :- tous_les_codes(L, _, C), get_dict(qualification, C, Q), get_dict(famille_justifiee, Q, true), !.
+controler_les_versions(C) :-
+    get_dict(versions_libelle, C, V),
+    (   C.qualification.famille_justifiee == true
+    ->  assertion(is_list(V)), maplist([E, Lg]>>get_dict(langue, E, Lg), V, Ls), sort(Ls, Ts), assertion(Ls == Ts),
+        forall(member(E, V), assertion(etat_bien_forme(E)))
+    ;   assertion(V == null) ).
+etat_bien_forme(E) :-
+    dict_pairs(E, _, Ps), pairs_keys(Ps, [etat, langue, raison]),
+    get_dict(etat, E, Et), memberchk(Et, ["absente", "contredite", "non_formalisee", "formalisee"]),
+    get_dict(raison, E, R), ( R == null -> true ; string(R) ).
+test(versions_attestees_publiees_et_couvertes) :-
+    lot(qualifie, Q), lot(non_attestee, N), Q.lignes = [DQ|_], N.lignes = [DN|_],
+    PQ = DQ.versions.politique, PN = DN.versions.politique,
+    assertion(PN.versions_attestees == []), assertion(PQ.versions_attestees \== []), assertion(PQ.empreinte \== PN.empreinte),
+    assertion(( member(A, PQ.versions_attestees), get_dict(qualification, A, _) )),
+    assertion(( member(X, PQ.versions_attestees), get_dict(source, X, _) )).
+
 % I-1 : la politique, les strates et la fidélité ne changent aucun autre champ d'un code conditionnel (hors famille_justifiee)
 test(aucun_autre_champ_modifie_par_les_strates) :-
     forall(( tous_les_codes(vide, I, C0), C0.satisfaction.statut == "conditionnel", N = C0.notation, code_de(qualifie, I, N, C1) ),
            ( reduire(C0, R0), reduire(C1, R1), assertion(N-R1 =@= N-R0) )).
 reduire(C0, C) :-
-    del_dict(categorie, C0, _, C1), del_dict(famille_justifiee, C1.qualification, _, Q), C = C1.put(qualification, Q).
+    del_dict(categorie, C0, _, C1), del_dict(versions_libelle, C1, _, C2),
+    del_dict(famille_justifiee, C2.qualification, _, Q), C = C2.put(qualification, Q).
 test(familles_approuvees_dites_sans_objet_et_strates_publiees) :-
     lot(qualifie, R),
     forall(member(D, R.lignes),
@@ -493,6 +541,22 @@ test(c_identites_champ_absent, [forall(member(K, [variables, nature, classes]))]
 test(c_identites_absent_de_la_preuve) :-
     doc_a_paire(D0), accepte(D0), sup([codes, 0, satisfaction, preuves, 0, identites], D0, D), refuse(D).
 
+% --- V3 : l'état des versions par code (liste fermée, forme) -----------------------------------------------------------------------
+indice_de_code_a_versions(D, I) :- nth0(I, D.codes, C), is_list(C.versions_libelle), C.versions_libelle \== [], !.
+doc_qualifie_a_versions(D, I) :- document_qualifie(D, I, C), assertion(is_list(C.versions_libelle)).
+test(c_versions_libelle_mutees, [forall(member(Chemin-V, [[etat]-"plausible", [etat]-null, [raison]-1, [langue]-1, [extra]-"x"]))]) :-
+    doc_qualifie_a_versions(D0, I), accepte(D0),
+    append([codes, I, versions_libelle, 0], Chemin, Ch), maj(Ch, V, D0, D), refuse(D).
+test(c_versions_libelle_champ_absent, [forall(member(K, [langue, etat, raison]))]) :-
+    doc_qualifie_a_versions(D0, I), accepte(D0), sup([codes, I, versions_libelle, 0, K], D0, D), refuse(D).
+test(c_versions_libelle_absent_du_code) :-
+    doc_qualifie_a_versions(D0, I), accepte(D0), sup([codes, I, versions_libelle], D0, D), refuse(D).
+% --- V2 : les versions attestées de la politique, couvertes par l'empreinte -------------------------------------------------------
+test(c_versions_attestees_absentes) :-
+    document_qualifie(D0, _, _), accepte(D0), sup([versions, politique, versions_attestees], D0, D), refuse(D).
+test(c_versions_attestees_videes_sans_recalcul) :-
+    document_qualifie(D0, _, _), accepte(D0), maj([versions, politique, versions_attestees], [], D0, D), refuse(D).
+
 % --- les versions antérieures restent validables, sans les champs nouveaux --------------------------------------------------------
 test(c_une_1_9_reste_valide) :- lot(ref19, R), forall(member(D, R.lignes), accepte(D)), protocole:valider_manifeste(R.manifeste, E), assertion(E == []).
 test(c_une_1_9_avec_les_champs_nouveaux_est_refusee) :-
@@ -500,7 +564,9 @@ test(c_une_1_9_avec_les_champs_nouveaux_est_refusee) :-
     accepte(D0), categorie("exploratoire_non_qualifie", null, Cat),
     maj([codes, 0, categorie], Cat, D0, D1), refuse(D1),
     maj([codes, 0, satisfaction, preuves, 0, identites], [], D0, D2), refuse(D2),
-    maj([versions, politique, strates], [], D0, D3), refuse(D3).
+    maj([versions, politique, strates], [], D0, D3), refuse(D3),
+    maj([codes, 0, versions_libelle], null, D0, D4), refuse(D4),
+    maj([versions, politique, versions_attestees], [], D0, D5), refuse(D5).
 test(c_une_1_10_etiquetee_1_9_est_refusee) :-
     document_qualifie(D0, _, _), accepte(D0), maj([protocole], "1.9", D0, D), refuse(D).
 
