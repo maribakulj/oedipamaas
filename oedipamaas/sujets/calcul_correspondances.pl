@@ -93,7 +93,7 @@ calculer_correspondances(FichFigure, FichSujets, FichSortie) :-
                       documents_sans_sujets-SansSujets, documents_sans_figure-SansFigure,
                       figures_en_erreur-NErreur, figures_sans_code-NSansCode ]),
     atom_concat(FichSortie, '.manifeste.json', FM),
-    ecrire_fichier_atomique(FM, [Out]>>( ecrire_json(Out, Manifeste), nl(Out) )).
+    ecrire_fichier_atomique(FM, {Manifeste}/[Out]>>( ecrire_json(Out, Manifeste), nl(Out) )).
 
 ecrire_documents_de_correspondances(FigPs, Suj, Rels, O) :- foldl(ecrire_document(O, FigPs), Suj, [], Rels).
 
