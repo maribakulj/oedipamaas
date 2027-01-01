@@ -165,10 +165,11 @@ ecrire_empreinte_du_programme(Base, Produit, Extras, Params) :-
     racine_du_depot(Racine),
     fichiers_du_code(Racine, Extras, Fichiers),
     entrees_de_base(Base, Entrees0), atom_concat(Produit, '.pl', Propre),
-    exclude([N-_]>>( N == Propre ), Entrees0, Entrees),
+    exclude(entree_de_nom(Propre), Entrees0, Entrees),
     ecrire_empreinte_produit(Base, Produit, Racine, Fichiers, Entrees, Params),
     length(Fichiers, NF), length(Entrees, NE), fichier_du_produit(Base, Produit, Src), sha256_fichier(Src, Sha),
     format(user_error, "empreinte du code de ~w : ~d fichiers, ~d entrées de la base ; produit ~w~n", [Produit, NF, NE, Sha]).
+entree_de_nom(Nom, N-_) :- N == Nom.
 
 controler_produit(Base, Racine, Produit, Verdict) :-
     empty_assoc(H0),
