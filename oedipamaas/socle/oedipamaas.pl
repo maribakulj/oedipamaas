@@ -182,6 +182,10 @@ export_sans_clause(undefined_export(noms_joints_index, P)) :-
     memberchk(P, [nom_joint/1, nom_relationnel/1, nombre_relationnel/2]).
 
 controler_lexique(F) :-
+    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
+    ;   throw(error(existence_error(noms_joints, F),
+                    context(charger_noms_joints/1, 'lexique sans noms joints (R-J), fichier tronqué : swipl outils/base/reconstruire_chaine.pl BASE')))
+    ),
     (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
     ;   throw(error(existence_error(noms_relationnels, F),
                     context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
@@ -189,10 +193,6 @@ controler_lexique(F) :-
     (   predicate_property(noms_joints_index:nombre_relationnel(_, _), defined) -> true
     ;   throw(error(existence_error(nombres_des_noms_relationnels, F),
                     context(charger_noms_joints/1, 'lexique sans les nombres des noms relationnels (R-P, § 7.5), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
-    ),
-    (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
-    ;   throw(error(existence_error(noms_joints, F),
-                    context(charger_noms_joints/1, 'lexique sans noms joints (R-J), fichier tronqué : swipl outils/base/reconstruire_chaine.pl BASE')))
     ).
 
 % unload_file/1 retire les clauses, mais un prédicat déclaré dynamique (liste vide) reste défini : il est aboli
