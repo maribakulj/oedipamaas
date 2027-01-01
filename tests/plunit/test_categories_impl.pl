@@ -7,6 +7,10 @@
 :- use_module('../../oedipamaas/socle/categories').
 :- use_module('../../oedipamaas/socle/protocole', []).
 :- use_module('../../oedipamaas/socle/signature_famille', [signature/3]).
+:- use_module('../../oedipamaas/socle/codage', []).
+:- use_module('../../oedipamaas/socle/sortie_noyau', []).
+:- use_module(connaissances_essai, []).
+:- use_module(adaptation_04, [k04/3]).
 
 sig(S) :- signature(classe, requete(n, type(v(x), lion)), S).
 
@@ -185,3 +189,38 @@ test(identite_de_politique_avec_strate, [true(I1 \== I2)]) :-
     assertion(sub_string(I1, 0, _, _, "politique-")).
 
 :- end_tests(categories_protocole).
+
+% --- De bout en bout par la traduction (sortie_noyau.pl) : le branchement des faits sur la décision ------------------------------
+
+% une preuve réelle d'un code conditionnel, dont l'hypothèse est remplacée par une désignation supposée (le K d'essai n'en produit pas)
+code_traduit(VersionsCourantes, Categorie) :-
+    F = type(v(x), fruit),
+    G = [texte("homme pomme"), doc(fr, inconnu), entite(e2, pomme, p_2), polarite(e2, pos), modalite(e2, affirme),
+         portee(e2, represente), enonciateur(e2, auteur), passage(p_2, 6, 11)],
+    signature(classe, requete('H', F), Sig),
+    k04(connaissances_essai, [fr, en], K),
+    setup_call_cleanup(
+        ( retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+          assertz(requetes_index:requete_compilee('H', fr, classe, requete('H', F), aucune, compilee, [], classe/1/[[type]])),
+          codage:reindexer,
+          assertz(codage:familles_justifiees([famille_justifiee(Sig, fr)]), R1),
+          assertz(categories:fidelite_declaree('H', fr, etablie), R2),
+          assertz(categories:strates_qualifiees([strate(s_fruit, fr, Sig, [designation], 'B', m1, versions("k", "b", "r"))]), R3) ),
+        ( codage:coder(fr, G, indexe, [k(K), normaliser(non)], [code('H', conditionnel, [preuve(I, N, Rg, S, Js, _)], A)]),
+          P = preuve(I, N, Rg, S, Js, [hyp(lecture_sens, designation_supposee(e2, fruit, pomme))]),
+          variant_sha1(P, H),
+          sortie_noyau:codes_vers_json(fr, reglage(300000, 30000, [], [H-"accepte"]), [code('H', conditionnel, [P], A)],
+                                       kctx(K, "essai", "normal"), source(G, "texte", "homme pomme"), VersionsCourantes,
+                                       sortie([J], _, _, _)),
+          get_dict(categorie, J, Categorie) ),
+        ( erase(R1), erase(R2), erase(R3), retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
+          codage:reindexer )).
+
+:- begin_tests(categories_traduction).
+
+test(conditionnel_qualifie_de_bout_en_bout, [true(C-S == "conditionnel_qualifie"-"s_fruit")]) :-
+    code_traduit(versions("k", "b", "r"), Cat), get_dict(classe, Cat, C), get_dict(strate, Cat, S).
+test(autres_versions_courantes, [true(C-R == "exploratoire_non_qualifie"-"règle 2 : strate mesurée sur d'autres versions")]) :-
+    code_traduit(versions("k2", "b", "r"), Cat), get_dict(classe, Cat, C), get_dict(raison, Cat, R).
+
+:- end_tests(categories_traduction).
