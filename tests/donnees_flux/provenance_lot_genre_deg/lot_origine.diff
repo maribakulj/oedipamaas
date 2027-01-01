@@ -1,0 +1,301 @@
+diff --git a/oedipamaas/socle/bilan_mots.pl b/oedipamaas/socle/bilan_mots.pl
+index 32ab1f64..e2e96372 100644
+--- a/oedipamaas/socle/bilan_mots.pl
++++ b/oedipamaas/socle/bilan_mots.pl
+@@ -1,5 +1,5 @@
+ /*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
+-    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
++    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.9 du 01/01 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+ 
+     Le principe : un mot n'est dispensé de représentation que par SA FONCTION DANS L'ARBRE (étiquette, traits, relation de dépendance de
+     l'analyseur), jamais par sa forme ni par sa classe de cause (I2, I3). La liste des dispenses par la fonction est FERMÉE. Ce module ne
+@@ -56,6 +56,13 @@
+       reste(Classe)
+             negation, particule, complement_pronominal, adposition, mot(Etiquette)
+ 
++    LE DEGRÉ (v0.9, DEG) : une occurrence ADJ ou ADV avec Degree=Cmp ou Degree=Sup dont la forme (en minuscules) diffère du lemme
++    (« later » de late, « lower » de low) dit une comparaison que le positif n'implique pas. Elle n'est REPRÉSENTÉE que si, de plus, un
++    atome DE SON OCCURRENCE porte sa FORME : un nom, ou un terme dont les mots contiennent, à la suite, ceux de la forme (un composé
++    « lower berth » ou la forme elle-même). La variable, le lemme, une relation ou un lien ne suffisent pas : elle est alors nommée (un
++    membre d'une unité représentée par sa tête compris). La règle ne fait que retirer ; les dispenses ne changent pas, et une forme égale
++    au lemme (« further », « most ») n'est pas concernée. Aucune liste de mots.
++
+     L'OCCURRENCE (v0.4, v0.6) : un atome vient de l'occurrence d'un mot d'une phrase quand une de ses variables (e_P_I, v_P_I) est dans
+     cette phrase et que ce mot est l'occurrence de l'un de ses termes (type, nom, propriété, événement) :
+     * TERME COMPOSÉ (plusieurs morceaux : « two-wheeled », « coup de pied », un nom en plusieurs mots ; ou deux mots voisins écrits
+@@ -130,7 +137,9 @@ entree(Ctx, Occ, Cats, M-T, mot(P, I, F, Cat)) :-
+     Occ = occ(P, Ms, Positions, _), M = mot(I, F, _, _, _, _, _, _, _),
+     (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe)
+     ;   memberchk(T-CatU, Cats),
+-        (   I \== T, CatU = dispense(_), \+ herite_de_la_dispense(Ms, M) -> categorie_propre(Ctx, Occ, M, Cat) ; Cat = CatU )
++        (   I \== T, CatU = dispense(_), \+ herite_de_la_dispense(Ms, M) -> categorie_propre(Ctx, Occ, M, Cat)
++        ;   I \== T, CatU = represente(_), \+ forme_de_degre_portee(Ctx, Occ, M) -> classe_du_reste(Ms, M, Classe1), Cat = reste(Classe1)
++        ;   Cat = CatU )
+     ).
+ 
+ % v0.8.1, M1 : le membre auquel la dispense de la tête de son unité passe : d'une classe que le principe dispense déjà, et qui ne nie pas
+@@ -146,7 +155,7 @@ coordonnant(Ms, I, Ecart) :- J is I + Ecart, memberchk(mot(J, _, _, 'CCONJ', _,
+ categorie_propre(Ctx, Occ, M, Cat) :-
+     Occ = occ(_, Ms, _, _),
+     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
+-    ;   represente(Ctx, Occ, M, Comment) -> Cat = represente(Comment)
++    ;   represente(Ctx, Occ, M, Comment), forme_de_degre_portee(Ctx, Occ, M) -> Cat = represente(Comment)
+     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
+     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
+     ).
+@@ -167,7 +176,7 @@ tete_de(Ms, H, M) :- H > 0, M = mot(H, _, _, _, _, _, _, _, _), memberchk(M, Ms)
+ categorie_d_unite(Ctx, Occ, Paires, T, T-Cat) :-
+     Occ = occ(_, Ms, _, _), M = mot(T, _, _, _, _, _, _, _, _), memberchk(M, Ms),
+     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
+-    ;   unite_representee(Ctx, Occ, Paires, M, Comment) -> Cat = represente(Comment)
++    ;   unite_representee(Ctx, Occ, Paires, M, Comment), forme_de_degre_portee(Ctx, Occ, M) -> Cat = represente(Comment)
+     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
+     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
+     ).
+@@ -290,6 +299,24 @@ represente(Ctx, Occ, M, Comment) :-
+         requetes_iconclass:couvert_etendu(L, Ph, As, M, W) -> Comment = atome
+     ).
+ 
++% v0.9, DEG : vrai pour tout mot sauf une occurrence de degré synthétique dont aucun atome de son occurrence ne porte la FORME
++forme_de_degre_portee(Ctx, Occ, M) :-
++    Ctx = ctx(L, _, _, _),
++    (   degre_synthetique(L, M) -> forme_portee(Ctx, Occ, M) ; true ).
++
++degre_synthetique(L, M) :-
++    M = mot(_, F, _, C, Tr, _, _, _, _), memberchk(C, ['ADJ', 'ADV']),
++    ( memberchk('Degree'='Cmp', Tr) ; memberchk('Degree'='Sup', Tr) ), !,
++    downcase_atom(F, Fm), definitions:lemme(L, M, W), Fm \== W.
++
++% un terme d'un atome de l'occurrence (nom, type, propriété…, jamais le nom d'une relation ou d'un rôle) dont les mots contiennent, à la
++% suite, ceux de la forme (comparés comme tous les mots : mots_du_terme/2)
++forme_portee(Ctx, Occ, M) :-
++    M = mot(_, F, _, _, _, _, _, _, _), mots_du_terme(F, Forme), Forme \== [],
++    atomes_de_l_occurrence(Ctx, Occ, M, As),
++    member(A, As), terme_de(A, T), mots_du_terme(T, Ws),
++    append(_, Fin, Ws), append(Forme, _, Fin), !.
++
+ adposition(mot(_, _, _, C, _, _, D, _, _)) :-
+     ( C == 'ADP' ; base(D, case) ), D \== 'compound:prt', \+ base(D, mark), !.
+ 
+diff --git a/oedipamaas/socle/fidelite.pl b/oedipamaas/socle/fidelite.pl
+index 0a925503..0d9c0bbe 100644
+--- a/oedipamaas/socle/fidelite.pl
++++ b/oedipamaas/socle/fidelite.pl
+@@ -146,7 +146,7 @@
+                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
+     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
+ 
+-    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 ;
++    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.9 ;
+     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
+     l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
+     complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index 9eeafa9f..3fa224da 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -19,7 +19,9 @@
+       gabarit    une notation à nom construite sur un gabarit (25G3(PEAR-TREE) : « trees ») : le nom est la tête, le
+                  libellé du gabarit son genre ; en français, les mots de WOLF des sens anglais du nom
+       individu, recit   les noms (definitions.pl) ; les aspects (« ~ » et gabarits) en conjonction
+-      genre      genre(T), une alternative par tête
++      genre      genre(T), une alternative par mot de genre (les seuls mots de genre/1 et genre_mode/1, et les composés dont la
++                 tête est dans genre/1 ; en anglais, coupés aussi au trait d'union) ; le sujet du genre est perdu ; sans mot de genre,
++                 non_prise_en_charge (genre_sans_mot_de_genre)
+       attribut, concept, rubrique, « (...) », « (+…) »   non pris en charge à ce jalon (C8, C9)
+ 
+     Les corrections conservatrices C1 à C9 (chantier A ; fidelite.pl et docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md) ne font
+@@ -108,7 +110,10 @@
+     aucune chaîne conjonctive (coordination_non_analysee). Les conjoints d'une région de fréquence ou de facultatif ne sont
+     jamais exigés : leur segment est juxtaposé à la coordination, et la ligne est partielle (coordination_sous_frequence). Un
+     genre dont la définition a des unités hors de la partie propre (aspects, héritage, parenthèses) est entièrement hors
+-    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide.
++    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide. Pour un genre, une alternative d'un terme exigé n'est
++    dicible que si tous ses mots sont de genre : un terme sans alternative dicible rend sa conjonction indicible (sans
++    juxtaposition : non_prise_en_charge, genre_sans_mot_de_genre ; dans une juxtaposition, cette conjonction disparaît), jamais un
++    terme exigé abandonné seul.
+ */
+ :- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
+                                 corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
+@@ -245,7 +250,9 @@ compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons
+     ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs000), E, ( Rs000 = [exception(E)], F = aucune, Type = Type0 ))
+     ->  extraire_coordination(Rs000, Coordination, Rs00),
+         partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
+-        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = Rs0, Famille = Type-aucune
++        (   F == sans_mot_de_genre                              % G2 : ni invalide ni un échec : aucune requête
++        ->  Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons1 = [genre_sans_mot_de_genre], Famille = Type-aucune
++        ;   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = Rs0, Famille = Type-aucune
+         ;   S0 = requete(N, F), N0 = requete(N, Fn),
+             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
+             append([Es, Esn], Ef),
+@@ -364,15 +371,25 @@ compiler_(N, L, T, T, F, Fn, Rs) :- memberchk(T, [individu, recit]), !,
+     noms(N, L, Ks), Ks \== [],
+     aspects(N, L, Gs, Ra),
+     append([[nom(v(p), Ks)], Gs], Cs), et_ou_un(Cs, F), Fn = nom(v(p), Ks), Rs = Ra.
+-compiler_(N, L, genre, genre, F, F, Rs) :- !,
++% genre(W) dit ce qu'EST l'œuvre, le sujet du genre dit ce qu'elle MONTRE et le noyau n'a pas d'atome pour cela : seuls les mots de genre
++% (atome_de_genre/3, G1) sont dans la suffisante ; la nécessaire reste l'ancienne disjonction de tous les mots, plus faible (G3) ; sans aucun
++% mot de genre, pas de requête (G2 : F = sans_mot_de_genre, décidé par compiler_brute_/4)
++compiler_(N, L, genre, genre, F, Fn, Rs) :- !,
+     definitions:definition(N, L, def(_, Ex, _, _, _)),
+-    findall(genre(W), ( member(un_de(As), Ex), member(A, As), member(U, A), ( U = genre(W) ; U = mot(W) ) ), Gs0),
+-    sort(Gs0, Gs), Gs \== [], ou_ou_un(Gs, F),
+-    % C3 : seuls les mots de genre sont des prédicats sur l'œuvre ; tout autre mot plein (ou nom) est une condition de figuration
+-    % (le sujet du genre, « portraits of Christ ») que genre/1 n'exprime pas
+-    garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rc3),
+-    (   coordination_classes:coordination_classes_active -> coordination_de_genre(N, L, Ex, F, Coordination) ; Coordination = [] ),
+-    append(Rc3, Coordination, Rs).
++    findall(U, ( member(un_de(As), Ex), member(A, As), member(U, A) ), Us),
++    findall(Ga, ( member(U, Us), atome_de_genre(L, U, Ga) ), Gs0), sort(Gs0, Gs),
++    findall(genre(W), ( member(U, Us), ( U = genre(W) ; U = mot(W) ) ), Gn0), sort(Gn0, Gn),
++    (   Gs == [] -> F = sans_mot_de_genre, Fn = aucune, Rs = []
++    ;   ou_ou_un(Gs, Fs),
++        (   coordination_classes:coordination_classes_active -> coordination_de_genre(N, L, Ex, Fs, Coordination) ; Coordination = [] ),
++        (   Coordination == sans_mot_de_genre -> F = sans_mot_de_genre, Fn = aucune, Rs = []          % G5 : G2
++        ;   F = Fs, ou_ou_un(Gn, Fn),
++            % C3 (G4, critère inchangé, sans les composés) : tout autre mot plein (ou nom) est une condition de figuration (le sujet du
++            % genre, « portraits of Christ ») que genre/1 n'exprime pas
++            garde(c3, ( member(U, Us), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rc3),
++            append(Rc3, Coordination, Rs)
++        )
++    ).
+ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
+     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
+     graphe_requete(Fs, Ph, all, Cs0, Ra0),
+@@ -670,18 +687,23 @@ renommer_terme(Rn, v(N), V) :- !, ( memberchk(v(N)-V1, Rn) -> V = V1 ; V = v(N)
+ renommer_terme(Rn, T, T1) :- compound(T), !, T =.. [F|As], maplist(renommer_terme(Rn), As, As1), T1 =.. [F|As1].
+ renommer_terme(_, T, T).
+ 
+-% le genre : la suffisante d'union est « genre(M1) ou genre(M2)… » (la nécessaire) ; les termes d'une coordination sont
+-% exigés, comme les groupes de la définition (chaque alternative d'un terme avec tous ses mots de genre). Un genre dont la
+-% définition a des unités hors des termes (aspects, parenthèses, héritage) est entièrement hors domaine (A11)
++% le genre : la suffisante d'union est la disjonction des mots de genre (G1) ; les termes d'une coordination sont exigés, comme
++% les groupes de la définition (les seules alternatives dont tous les mots sont de genre). Un genre dont la définition a des
++% unités hors des termes (aspects, parenthèses, héritage) est entièrement hors domaine (A11). Marqueur : [] (rien à changer),
++% [coordination(appliquer(Suffisante, Raisons))], ou sans_mot_de_genre (G5 : G2)
+ coordination_de_genre(N, L, Ex, F, Marqueur) :-
+     (   definitions:genre_hors_domaine(N, L)
+     ->  Marqueur = []
+     ;   libelles_lus:partie(N, L, 1, _, _, _, Ph), definitions:mots(Ph, Ms),
+         definitions:analyser_coordination(L, Ms, Ms, Conjonction, Ra0),
+         suffisante_de_genre(Conjonction, N-L, Ex, F, Suffisante, Ra1),
+-        marqueur(Suffisante, Ra0, Ra1, Marqueur)
++        (   Suffisante == sans_mot_de_genre -> Marqueur = sans_mot_de_genre
++        ;   marqueur(Suffisante, Ra0, Ra1, Marqueur) )
+     ).
+ 
++% suffisante_de_genre(+Conjonction, +Ligne, +Exigences, +SuffisanteUnion, -Suffisante, -Raisons) : Suffisante, inchangee |
++% renforcee(Formule) | sans_mot_de_genre (G5). On ne laisse jamais tomber un terme exigé en gardant les autres : un terme sans
++% alternative dicible (ou sans lecture) rend sa conjonction indicible
+ suffisante_de_genre(aucune, _, _, _, inchangee, []).
+ suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
+     definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
+@@ -689,37 +711,75 @@ suffisante_de_genre(conjonction(Termes, _), N-L, Ex, F, Suffisante, Ra) :-
+     ;   throw(error(definition_incoherente(N-L, Ex), context(suffisante_de_genre/6, _)))
+     ),
+     length(Termes, Nt), length(Groupes, K),
+-    (   Groupes \== Union, maplist(genres_du_groupe, Groupes, Fss), \+ memberchk([], Fss)
++    maplist(genres_du_groupe(L), Groupes, Fss),
++    (   ( K < Nt ; memberchk([], Fss) )                  % un groupe exigé sans alternative dicible, ou un terme sans lecture
++    ->  Suffisante = sans_mot_de_genre, Ra = []
++    ;   Groupes \== Union
+     ->  maplist(ou_ou_un, Fss, Ts),
+         ( et(Ts) == F -> Suffisante = inchangee ; Suffisante = renforcee(et(Ts)) ),
+-        ( K < Nt -> Ra = [coordination_incomplete] ; Ra = [] )
++        Ra = []
+     ;   Suffisante = inchangee, Ra = [coordination_incomplete]
+     ).
+-% A16 : la disjonction des conjonctions des coordinations juxtaposées, et des segments juxtaposés qui ont des mots de genre
+-suffisante_de_genre(juxtaposition(_, _), N-L, Ex, F, Suffisante, Ra) :-
++% A16 : la disjonction des conjonctions des coordinations juxtaposées, et des segments juxtaposés qui ont des mots de genre (la même
++% règle d'alternative dicible) ; G5 : une conjonction dont un terme n'a pas d'alternative dicible disparaît de la disjonction (la coordination est alors
++% incomplète) ; s'il ne reste rien, G2
++suffisante_de_genre(juxtaposition(Juxtaposees0, Hors), N-L, Ex, F, Suffisante, Ra) :-
+     definitions:groupes_de_la_partie_propre(N, L, genre, Union, Groupes),
+     (   Groupes == Ex -> true
+     ;   throw(error(definition_incoherente(N-L, Ex), context(suffisante_de_genre/6, _)))
+     ),
+-    (   Groupes \== Union,
+-        definitions:termes_de_la_partie_propre(N, L, genre, Coordinations, Juxtaposees),
+-        maplist(maplist(genres_du_terme), Coordinations, Fsss),
+-        \+ ( member(Fss, Fsss), memberchk([], Fss) )
+-    ->  maplist(maplist(ou_ou_un), Fsss, Tss),
+-        maplist(et_ou_un, Tss, Conjonctions),
+-        genres_du_terme(Juxtaposees, Fj),
+-        append(Conjonctions, Fj, Alternatives),
+-        ou_ou_un(Alternatives, Fr),
++    libelles_lus:partie(N, L, 1, _, _, _, Ph),
++    definitions:alternatives_par_segment(genre, L, Ph, _, _, Paires),
++    maplist(termes_en_formules(L, Paires), Juxtaposees0, Fsss),
++    formules_des_segments(L, Paires, Hors, Fj),
++    disjonction_de_juxtaposition(Fsss, Fj, Alternatives, Perdue),
++    (   Alternatives == [] -> Suffisante = sans_mot_de_genre, Ra = []
++    ;   Perdue == false, Groupes == Union -> Suffisante = inchangee, Ra = [coordination_incomplete]
++    ;   ou_ou_un(Alternatives, Fr),
+         ( Fr == F -> Suffisante = inchangee ; Suffisante = renforcee(Fr) ),
+-        Ra = []
+-    ;   Suffisante = inchangee, Ra = [coordination_incomplete]
++        ( Perdue == true -> Ra = [coordination_incomplete] ; Ra = [] )
+     ).
+-genres_du_terme(Alts, Fs) :- genres_du_groupe(un_de(Alts), Fs).
+-% les alternatives d'un terme : chacune, la conjonction de ses mots de genre (celles qui n'en ont pas ne se disent pas)
+-genres_du_groupe(un_de(As), Fs) :-
+-    findall(F, ( member(A, As), findall(G, genre_d_alternatives([A], G), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),
++
++% termes_en_formules(+L, +Paires, +Termes, -Fss) : une coordination : la liste, terme par terme (liste de numéros de segments), des formules
++% de ses alternatives dicibles ([] : le terme n'en a pas)
++termes_en_formules(L, Paires, Termes, Fss) :- maplist(formules_des_segments(L, Paires), Termes, Fss).
++formules_des_segments(L, Paires, Segments, Fs) :-
++    findall(A, ( member(I, Segments), memberchk(I-A, Paires) ), Alts),
++    genres_du_groupe(L, un_de(Alts), Fs).
++
++% disjonction_de_juxtaposition(+Coordinations, +Hors, -Alternatives, -Perdue) : pur. Coordinations : pour chaque coordination, les
++% formules de ses termes ; Hors : les formules des segments hors des coordinations. Alternatives : la conjonction des coordinations
++% dont tous les termes ont une alternative dicible, puis Hors ; Perdue : true si une conjonction a disparu
++disjonction_de_juxtaposition(Coordinations, Hors, Alternatives, Perdue) :-
++    partition([Fss]>>memberchk([], Fss), Coordinations, Perdues, Gardees),
++    maplist([Fss, C]>>( maplist(ou_ou_un, Fss, Ts), et_ou_un(Ts, C) ), Gardees, Conjonctions),
++    append(Conjonctions, Hors, Alternatives),
++    ( Perdues == [] -> Perdue = false ; Perdue = true ).
++
++% les alternatives d'un groupe : chacune, la conjonction de ses mots de genre. Une alternative n'est dicible que si TOUS ses mots sont de
++% genre (G5 : sinon la conjonction des seuls mots de genre n'impliquerait plus l'ancienne) ; les noms propres ne sont pas des mots
++genres_du_groupe(L, un_de(As), Fs) :-
++    findall(F, ( member(A, As), \+ mot_hors_genre(L, A), findall(G, ( member(U, A), atome_de_genre(L, U, G) ), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),
+     sort(Fs0, Fs).
+-genre_d_alternatives(As, genre(W)) :- member(A, As), member(U, A), ( U = genre(W) ; U = mot(W) ).
++mot_hors_genre(L, A) :- member(U, A), U = mot(_), \+ atome_de_genre(L, U, _), !.
++
++% atome_de_genre(+Langue, +Unite, -Atome) : G1. L'atome genre(W) que l'unité d'une définition donne à la suffisante : genre(W) ;
++% mot(W), W dans genre/1 ou genre_mode/1 ; mot(W), W composé de plusieurs mots dont la tête est dans genre/1 (un composé endocentrique est
++% une sorte de sa tête : dernier mot en anglais, coupé aux blancs et au trait d'union, « self-portrait » ; premier en français, coupé aux
++% blancs seuls, la tête d'un mot à trait d'union n'y étant pas d'un côté fixe ; une tête de deux mots n'est pas reconnue : abstention).
++% Toute autre unité (mot, nom) n'en donne pas
++atome_de_genre(_, genre(W), genre(W)).
++atome_de_genre(L, mot(W), genre(W)) :- mot_de_genre(L, W).
++
++mot_de_genre(_, W) :- unite_de_genre(mot(W)), !.
++mot_de_genre(L, W) :-
++    tete_du_compose(L, W, T), libelles_iconclass:genre(T), !.
++
++% tete_du_compose(+Langue, +Mot, -Tete) : la tête d'un composé d'au moins deux mots (échoue pour un mot simple)
++tete_du_compose(en, W, T) :- !,
++    split_string(W, " -", "", Ps0), exclude(==(""), Ps0, Ps), Ps = [_, _|_], last(Ps, P), atom_string(T, P).
++tete_du_compose(fr, W, T) :- !, atomic_list_concat([T, _|_], ' ', W).
++tete_du_compose(L, _, _) :- domain_error(langue, L).
+ 
+ % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
+ % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/3, comme outils/requetes/compiler_tout.pl)
+diff --git a/outils/definitions/compiler_definitions.pl b/outils/definitions/compiler_definitions.pl
+index c1bb2f05..bab4ede3 100644
+--- a/outils/definitions/compiler_definitions.pl
++++ b/outils/definitions/compiler_definitions.pl
+@@ -95,7 +95,7 @@ refuser_les_examens_impossibles_sans_option(Statuts) :-
+         ->  true
+         ;   comptes_des_examens_impossibles(Statuts),
+             throw(error(examens_impossibles_sans_option(NI),
+-                        context(main/0, 'sans --coordination-classes, aucun examen impossible n''est connu : definitions_index.pl n''est pas ecrit')))
++                        context(main/0, 'sans --coordination-classes, le seul examen impossible connu est l''echec absorbe : definitions_index.pl n''est pas ecrit')))
+         )
+     ).
+ 

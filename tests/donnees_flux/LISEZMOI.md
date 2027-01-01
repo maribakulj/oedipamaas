@@ -1,7 +1,7 @@
 # Références de la commande en flux (tests/test_chaine_ci_flux.py, propriété (b))
 
 Sorties de la **version de référence** (commit `c5f8ca7`, avant le passage de la commande au flux, **fusionné avec `c6745e4`**, main,
-sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du seul changement de FCR, puis du seul changement de FCR v0.8, puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet, puis sa clôture hyperonymique, puis le seul changement de R-P § 7.5** : voir « Provenance ») de la commande publique
+sans le flux, **puis augmenté du seul changement de F-5 (a), puis du seul changement du lot 1 (L11s), puis du seul changement du lot 2 (C15 à C19), puis du seul changement du lot 3 (C20 et C21), puis du seul changement du lot 1 de la campagne B (D2), puis du seul changement de la lecture indépendante du lot (UDPipe `--immediate`), puis du seul changement de l'étape 0 de la V1 (la règle d'usage 2 exige une définition compilée), puis du seul changement de FCR, puis du seul changement de FCR v0.8, puis du portage déclaré des dépendances de la PR 132 (options du lecteur, R-J) et du seul changement de cette PR (R-P v3.4, désignation relationnelle), puis la clôture des extraits de la CI pour WOLF et WordNet, puis sa clôture hyperonymique, puis le seul changement de R-P § 7.5, puis le seul changement des mots de genre et du degré (DEG)** : voir « Provenance ») de la commande publique
 (`oedipamaas/socle/commande.pl`, réglages par défaut) sur les extraits redistribuables de la CI :
 
 | fichier | entrée | contenu |
@@ -570,6 +570,41 @@ récapitulatifs) sont réécrites à l'identique par les deux écrivains.
 `d56b430354e3a63a4460c0a6919f309f53efd012`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_nombre.json`).
+
+**Provenance, seizième étape : les mots de genre et le degré** (PR 185 ; `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 14 et, pour le
+degré, § 13.1). La sortie change légitimement : seule l'empreinte de l'index dans `versions.base` change dans les sorties. Les mots de genre avaient
+d'abord été produits en douzième étape sur la branche (commit `81330569`), avant que `main` n'ajoute les étapes 12 à 15 ; cette étape n'a jamais
+été sur `main`. Elle est **refaite** ici, avec le degré, depuis l'arbre « après » de la quinzième étape ; ses pièces sont gardées dans
+`provenance_lot_genre_deg/ancienne_douzieme/`.
+
+Même procédure : classes écrites et gelées AVANT toute production (`provenance_lot_genre_deg/CLASSES_LOT_GENRE_DEG.md`, sha256 `241392c9…` ; ce
+qui avait été vu avant de les écrire y est déclaré ; leur « `lot.diff`, quatre fichiers » est aujourd'hui `lot_origine.diff`) ; l'arbre « après » de la
+quinzième étape (`d56b4303…`, rejoué à l'identique), **augmenté du seul diff du lot** (`provenance_lot_genre_deg/lot_origine.diff` : `git diff
+f655d5ac a9d5905b -- oedipamaas outils`), appliqué en trois voies. La résolution est `provenance_lot_genre_deg/lot.diff` (trois fichiers) ; chaque
+écart avec le diff d'origine est listé ligne à ligne (`provenance_lot_genre_deg/controle_hunks.txt`) :
+
+| fichier | provenance et déclarations |
+|---|---|
+| `oedipamaas/socle/requetes_iconclass.pl` | le genre (G1 à G4, composés à trait d'union compris) ; la coordination des classes (donc G5), absente de cet arbre, n'est pas reprise |
+| `oedipamaas/socle/bilan_mots.pl` | la règle DEG sur le code v0.8 de l'arbre ; une ligne hors du lot (`Ms` lié dans la tête d'`entree/5`) |
+| `oedipamaas/socle/fidelite.pl` | la ligne de version de l'en-tête |
+| `outils/definitions/compiler_definitions.pl` | inchangé : le message modifié par le lot est celui de l'arrêt de la v0.7.1, absent de cet arbre |
+
+Contrôles : (1) l'arbre AVANT, avec sa base de la CI, reproduit les sept références de la quinzième étape **octet pour octet** ; (2) les trois
+fichiers résolus se chargent sans avertissement ; (3) les `libelles_lus.pl` des arbres avant et après sont identiques, `definitions_index.pl` aussi ;
+(4) écarts dans les classes : 0 hors classe ; (5) **recoupement** : `requetes_index.pl`, `definitions_index.pl` et `noms_joints_index.pl` de l'arbre
+`d3a055d0…` sont identiques à ceux de la base construite depuis le code fusionné ; `libelles_lus.pl` n'en diffère que par la déclaration de
+l'analyseur.
+
+Écarts : l'index passe de `9c9309d0…` à `45ac0701…`. **Dix lignes** de `requetes_index.pl` changent, toutes de type genre (`11P1`, `23K`, `25H1`,
+`25H2` et `48C14`, en anglais et en français) : la suffisante ne garde que les mots de genre, et des mots passent à `complement_non_represente` ;
+aucun statut ne change. Le degré ne change aucune ligne de ces extraits : leurs six libellés à trait `Degree` ont une forme égale au lemme. Dans les
+sorties, seul `versions.base` change (17 lignes et 2 manifestes) ; les récapitulatifs sont identiques.
+
+**Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_genre_deg.json` ; arbre résultant
+`d3a055d050449f7a2f7b40537cc954020ba76582`.
+
+Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_genre_deg.json`).
 
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`

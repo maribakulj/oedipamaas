@@ -44,8 +44,9 @@ GitHub n'est activé (question de coût à part), le contrôle se lance à la ma
    de référence avec `--udpipe`, qui est réservé à la base de la CI.
 3. Un échec nouveau sur la branche bloque la fusion. Les échecs déjà présents sur `main` ne bloquent pas, mais le
    compte rendu les cite. On ne compte que les lignes `**FAILED`, `ERROR:` et le code de retour de chaque fichier
-   (un avertissement `Test succeeded with choicepoint` n'est pas un échec). Avec les données d'acceptation, l'échec
-   connu de référence est `73A237` (invariant d'E-H, suivi par le fil des rôles), seul.
+   (un avertissement `Test succeeded with choicepoint` n'est pas un échec). Avec les données d'acceptation, il n'y a
+   plus d'échec connu de référence : celui de `73A237` (invariant d'E-H) est retiré depuis DEG (FCR v0.9), qui rend la
+   ligne `partielle` parce que son comparatif n'était représenté que par son lemme.
 4. Le compte rendu liste aussi les sauts (lignes `PLUNIT-SAUT`), et il est archivé sous `/mnt/project-files/`, avec
    ses sommes de contrôle.
 
