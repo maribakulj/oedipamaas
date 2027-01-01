@@ -18,6 +18,7 @@
 :- use_module(ksa_k).
 :- use_module(ksa_struct).
 :- use_module(ksa_harnais).
+:- use_module('../libelles_d_essai', [libelle_d_essai/2]).
 
 :- dynamic requetes_index:requete_compilee/8.
 
@@ -59,6 +60,7 @@ installer(Cas, LQ, F, sauve(Index, Familles)) :-
     retractall(requetes_index:requete_compilee(_, _, _, _, _, _, _, _)),
     familles_d_essai:famille_de_l_index(classe, F, Famille),
     assertz(requetes_index:requete_compilee(Cas, LQ, classe, requete(Cas, F), aucune, compilee, [], Famille)),
+    libelle_d_essai(Cas, LQ),
     retractall(codage:familles_justifiees(_)), familles_d_essai:approuver_les_requetes,
     codage:reindexer.
 retablir(sauve(Index, Familles)) :-
