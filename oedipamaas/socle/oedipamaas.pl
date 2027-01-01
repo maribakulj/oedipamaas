@@ -122,25 +122,48 @@ charger_ressources(Base) :-
 
 % le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
 % dans la base ; un lexique de la base sans les noms relationnels ou sans leurs nombres (§ 7.5), produit par un code
-% antérieur, est refusé. Absent, rien n'est mis à sa place : le lecteur lève son erreur au premier texte qui le demande
-% (interpretation:nom_joint_atteste/1) ; la commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md,
-% § 7). Un module noms_joints_index déjà présent (un test qui le fournit) est gardé.
+% antérieur, est refusé. Un lexique refusé, ou dont le chargement échoue (erreur levée, ou seulement écrite par
+% load_files/2 : syntaxe, directive), est oublié avant que l'erreur remonte : le même appel lève la même erreur, et un
+% lexique complet peut être chargé ensuite. Absent, rien n'est mis à sa place : le lecteur lève son erreur au premier texte
+% qui le demande (interpretation:nom_joint_atteste/1) ; la commande l'exige au chargement (exiger_noms_joints/1 ;
+% docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà présent (un test qui le fournit) est gardé.
 charger_noms_joints(Base) :-
     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
-        (   exists_file(F)
-        ->  load_files(F, [redefine_module(true)]),
-            (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
-            ;   throw(error(existence_error(noms_relationnels, F),
-                            context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
-            ),
-            (   predicate_property(noms_joints_index:nombre_relationnel(_, _), defined) -> true
-            ;   throw(error(existence_error(nombres_des_noms_relationnels, F),
-                            context(charger_noms_joints/1, 'lexique sans les nombres des noms relationnels (R-P, § 7.5), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
-            )
-        ;   true
-        )
+        (   exists_file(F) -> charger_lexique_de_la_base(F) ; true )
     ).
+
+charger_lexique_de_la_base(F) :-
+    absolute_file_name(F, Source),
+    setup_call_catcher_cleanup(true,
+                               ( charger_sans_erreur(Source), controler_lexique(F) ),
+                               Issue,
+                               ( Issue == exit -> true ; oublier_lexique(Source) )).
+
+% la première erreur que load_files/2 écrit sans la lever est levée à son tour
+:- thread_local erreur_de_chargement/1.
+charger_sans_erreur(Source) :-
+    retractall(erreur_de_chargement(_)),
+    setup_call_cleanup(
+        asserta((user:thread_message_hook(M, error, _) :- assertz(oedipamaas:erreur_de_chargement(M)), fail), Ref),
+        load_files(Source, [redefine_module(true)]),
+        erase(Ref)),
+    (   erreur_de_chargement(E) -> throw(E) ; true ).
+
+controler_lexique(F) :-
+    (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
+    ;   throw(error(existence_error(noms_relationnels, F),
+                    context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+    ),
+    (   predicate_property(noms_joints_index:nombre_relationnel(_, _), defined) -> true
+    ;   throw(error(existence_error(nombres_des_noms_relationnels, F),
+                    context(charger_noms_joints/1, 'lexique sans les nombres des noms relationnels (R-P, § 7.5), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+    ).
+
+% unload_file/1 retire les clauses, mais un prédicat déclaré dynamique (liste vide) reste défini : il est aboli
+oublier_lexique(Source) :-
+    unload_file(Source),
+    forall(member(P, [nom_joint/1, nom_relationnel/1, nombre_relationnel/2]), abolish(noms_joints_index:P)).
 
 % la commande : le lexique est demandé au chargement, avant tout document
 exiger_noms_joints(Base) :-
