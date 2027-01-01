@@ -647,27 +647,34 @@ test(identique_a_l_octet) :-
 
 % --- § 4 : le lecteur sans l'option (arbres figés ; sans base) ; et avec elle, aucune assertion ne change ---------------
 
-lire_ref(Surete, Id, Lecture, Fs) :-
+% Les étiquettes sont demandées par l'option de lecture etiquettes(E) (interface : en-tête d'interpreter/8) : sans elle,
+% le lecteur n'en calcule aucune, et ni « aucune assertion ne change » ni « ressource absente » ne seraient éprouvés.
+lire_ref(Surete, Id, Lecture, Fs, E) :-
     ( Lecture == description -> A = par_construction ; A = requis ),
     arbre_fige(Id, La, T, Ps),
-    avec_surete(Surete, interpretation:interpreter(T, La, Lecture, 0, Ps, Fs, [ancrage(A), recit_rapporte(true)])).
+    avec_surete(Surete, interpretation:interpreter(T, La, Lecture, 0, Ps, Fs,
+                                                   [ancrage(A), recit_rapporte(true), etiquettes(E)])).
 
 :- begin_tests(etiquettes_lecteur_sans_option).
 test(references_presentes) :- aggregate_all(count, ref_lecteur(_, _, _), N), assertion(N >= 20).
 test(identique_a_la_reference, [forall(ref_lecteur(Id, L, Ref))]) :-
-    lire_ref([], Id, L, Fs), assertion(Id-L-Fs == Id-L-Ref).
+    lire_ref([], Id, L, Fs, E), assertion(Id-L-Fs == Id-L-Ref), assertion(Id-L-E == Id-L-[]).
 test(valeurs_voisines, [forall(( member(V, [etiquette, 'Etiquettes', etiquettes_]), ref_lecteur(Id, description, Ref) ))]) :-
-    lire_ref([V], Id, description, Fs), assertion(V-Id-Fs == V-Id-Ref).
+    lire_ref([V], Id, description, Fs, E), assertion(V-Id-Fs == V-Id-Ref), assertion(V-Id-E == V-Id-[]).
 :- end_tests(etiquettes_lecteur_sans_option).
 
 :- begin_tests(etiquettes_lecteur_avec_option, [condition(base_ou_saut)]).
 % toute assertion de la lecture sans l'option est là, inchangée (portées, polarités, modalités comprises)
 test(aucune_assertion_ne_change, [forall(ref_lecteur(Id, L, Ref))]) :-
-    lire_ref([etiquettes], Id, L, Fs),
+    lire_ref([etiquettes], Id, L, Fs, E), assertion(is_list(E)),
     exclude([A]>>memberchk(A, Fs), Ref, Manquantes), assertion(Id-L-Manquantes == Id-L-[]),
     forall(( member(K, [portee, polarite, modalite, enonciateur]), G =.. [K, _, _] ),
            ( aggregate_all(count, member(G, Fs), N1), aggregate_all(count, member(G, Ref), N0),
              assertion(Id-K-N1 == Id-K-N0) )).
+% le calcul des étiquettes a bien lieu sur ces arbres (sans quoi le test ci-dessus ne dirait rien)
+test(des_etiquettes_sont_calculees) :-
+    aggregate_all(count, ( ref_lecteur(Id, description, _), lire_ref([etiquettes], Id, description, _, E), E \== [] ), N),
+    assertion(N > 0).
 :- end_tests(etiquettes_lecteur_avec_option).
 
 % --- § 2 : les deux classes nouvelles ----------------------------------------------------------------------------------
@@ -773,7 +780,7 @@ enfant_ressource(Mode, Id, Surete) :-
     ->  assertz(wordnet:s(100000001, 1, cup, n, 1, 0)), assertz(wordnet:lexfile(100000001, 'noun.artifact')),
         assertz(wordnet:hyp(100000001, 100000002))
     ;   true ),
-    (   catch(lire_ref(Surete, Id, description, _), error(F, _), true)
+    (   catch(lire_ref(Surete, Id, description, _, _), error(F, _), true)
     ->  ( nonvar(F) -> format("ERREUR ~q~n", [F]) ; format("SANS_ERREUR~n") )
     ;   format("ECHEC~n") ).
 
