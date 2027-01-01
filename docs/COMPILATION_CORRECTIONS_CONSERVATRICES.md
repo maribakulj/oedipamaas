@@ -1081,22 +1081,28 @@ raison, et écrivait chaque mot plein en `genre(W)`, en disjonction (une huile s
 d'atome pour cela : le mot du sujet est perdu, et la requête le dit (C3, FCR). Le noyau ne change pas.
 
 - **G1.** Une unité de la définition donne `genre(W)` à la suffisante si elle est `genre(W)`, ou `mot(W)` avec W dans `genre/1` ou `genre_mode/1`, ou
-  un composé de plusieurs mots (séparés par des blancs) dont la tête est dans `genre/1` : le dernier mot en anglais (« symbolic representation »),
-  le premier en français (« vue panoramique »). Un mot à trait d'union (« self-portrait ») est un seul mot : il n'est de genre que s'il est dans les listes.
+  un composé dont la tête est dans `genre/1` : le dernier mot en anglais, coupé aux blancs et au trait d'union (« symbolic representation »,
+  « self-portrait ») ; le premier en français, coupé aux blancs seuls (« vue panoramique » ; la tête d'un mot à trait d'union n'y est pas d'un côté
+  fixe). Une tête de deux mots (« nature morte fleurie ») n'est pas reconnue : abstention.
 - **G2.** Aucun mot de genre : suffisante et nécessaire `aucune`, `non_prise_en_charge`, raison `genre_sans_mot_de_genre`. Ni `invalide` ni un échec.
 - **G3.** La nécessaire reste l'ancienne disjonction de tous les mots, plus faible, quand une suffisante existe : la restreindre pourrait créer des
   réfutations.
 - **G4.** La raison C3 garde son critère (sans les composés) : aucune ligne ne gagne `compilee`.
-- **G5** (option `--coordination-classes`). Le même filtre vaut dans chaque terme. Un terme exigé sans mot de genre, ou sans lecture, rend sa
-  conjonction indicible : sans juxtaposition, G2 ; dans une juxtaposition, la conjonction disparaît de la disjonction (raison
-  `coordination_incomplete`), et G2 s'il ne reste rien. Un terme exigé n'est jamais abandonné seul.
+- **G5** (option `--coordination-classes`). Une alternative d'un terme exigé n'est dicible que si **tous** ses mots sont de genre (sans quoi la
+  conjonction des seuls mots de genre n'impliquerait plus l'ancienne ; les noms propres ne sont pas des mots). Un terme sans alternative dicible,
+  ou sans lecture, rend sa conjonction indicible : sans juxtaposition, G2 ; dans une juxtaposition, la conjonction disparaît de la disjonction (raison
+  `coordination_incomplete`), et G2 s'il ne reste rien. Les segments juxtaposés hors des coordinations suivent la même règle. Un terme exigé n'est
+  jamais abandonné seul.
 
 Limites :
 - le sujet du genre n'est pas représenté ;
 - `genre(represent)` ou `genre(representation)` seuls sont très généraux ;
-- des sœurs dont les suffisantes deviennent identiques reçoivent `collision_de_soeurs` (C8) : `25H` passe de `compilee` à `partielle` (point ouvert,
-  même fichier de mesure) ;
-- avec l'option, le filtre vaut aussi à l'intérieur d'un terme : un terme qui mêle un mot de genre et des mots du sujet ne garde que le mot de
-  genre. C'est le cas quand le mot de genre est distribué depuis le contexte (« representation of the Trinity: hand, cross and dove » donne
-  `genre(representation)` à chaque terme) : la suffisante est alors plus faible qu'avant et ne l'implique pas (4 lignes). Point ouvert :
-  `docs/mesures/GENRE_OEUVRE_3112.md`.
+- **`25H` (en et fr) passe de `compilee` à `partielle` : c'est une perte réelle.** Son libellé (« landscapes ») est fidèle, mais `25K` (« landscapes in
+  non-temperate zone »), dont le sujet est perdu, a désormais la même suffisante, et C8 marque les deux sœurs (`collision_de_soeurs`). Le critère C-3
+  de la spécification n'est pas tenu pour cette notation ; C8 n'est pas du lot. Accepté parce que le changement ne fait que retirer ;
+- avec l'option, quand le mot de genre est distribué depuis le contexte (« representation of the Trinity: hand, cross and dove »), aucune alternative
+  n'est dicible et la ligne n'est pas prise en charge (`11B22`, `11B23`, `73C74`, `73C75` en) ;
+- avec l'option, une ligne dont l'autre langue n'a plus de suffisante ne porte plus `divergence_des_langues` (C9 compare deux suffisantes) : son
+  statut reste `partielle`.
+
+Mesure : `docs/mesures/GENRE_OEUVRE_3112.md`.

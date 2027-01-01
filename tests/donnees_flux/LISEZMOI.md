@@ -409,6 +409,9 @@ récapitulatifs sont identiques.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_genre.json`).
 
+**Genre v0.2** (trait d'union en anglais ; avec l'option, alternative dicible seulement si tous ses mots sont de genre) : les références ne changent
+pas, l'index des requêtes de la base de la CI étant le même à l'octet (`0712d15c…`). L'arbre de la douzième étape reste celui de la v0.1.
+
 **Neutralisation** (la seule) : ce que deux exécutions de la même version ne reproduisent pas. Les coûts mesurés (`couts_ms` de chaque ligne,
 `couts_ms`, `duree_s` et `sha256_sortie` du manifeste, `chargement_ms` et `ms_par_document` du récapitulatif) et `versions.regles`
 (l'empreinte SHA-256 des sources du noyau, dont `oedipamaas.pl` : elle change avec tout changement de ce fichier). Tout le reste (codes,
