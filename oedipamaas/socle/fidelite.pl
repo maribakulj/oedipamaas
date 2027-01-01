@@ -146,7 +146,7 @@
                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
 
-    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 ;
+    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.9 ;
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
     l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
     complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
@@ -197,6 +197,10 @@
 :- use_module(libelles_iconclass, []).
 :- use_module(arbre, []).
 :- use_module(interpretation, []).          % lieu_case/1, instrument_case/1 (lot 3 : C20, C21)
+:- use_module(library(aggregate)).
+:- use_module(library(filesex)).
+:- use_module(library(error)).
+:- use_module(library(occurs)).
 :- use_module(bilan_mots, []).              % FCR : le bilan des mots du libellé
 :- use_module(renforcement, []).            % FCR, D5 : relancer_si_hors_registre/1 (R3 bis)
 
@@ -813,7 +817,8 @@ cle_importee(N, L, F, KsD) :-
     cles_nom(F, K), memberchk(K, KsD), \+ memberchk(K, Propres), !.
 
 % cles_propres(+N, +L, -Ks) : les noms que definitions:conditions/7 (individu, récit) tire de la langue L seule : nom de la notation, noms du
-% premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K).
+% premier segment du libellé (sans les compléments de nom de relation, R-C), variantes, mots clés de la langue L (sauf ceux d'un groupe, R-K),
+% sans le possesseur d'un nom relationnel (R-P), avec les formes relationnelles de la langue L (R-P3).
 % (Même lecture : le code de conditions/7 sans autre_langue/3, par les mêmes prédicats de definitions.pl.)
 cles_propres(N, L, Ks) :-
     b_setval(definitions_langue, L),
@@ -824,7 +829,10 @@ cles_propres(N, L, Ks) :-
     definitions:sans_complements_de_relation(N, L, Kn, Ws1, [], Ks01, Ks0),                % D2, R-C (et D-c) : comme conditions/7
     findall(K, ( member(variante(V), Ms), definitions:variante_propre(L, V), raisonnement:normaliser_nom(V, K) ), Vs),
     definitions:mots_cles_de_la_langue(N, L, Kn, Kc),                                        % D2, R-K : comme conditions/7
-    append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks).
+    append([Kn, Ks0, Vs, Kc], Ks1), sort(Ks1, Ks2),
+    definitions:sans_possesseur(N, Kn, Ks2, Ks3),                                            % R-P : comme conditions/7
+    definitions:formes_de_la_personne(N, L, Kn, Fs),                                         % R-P3 : comme conditions/7
+    append(Ks3, Fs, Ks4), sort(Ks4, Ks).
 
 % --- Lot 2 : C15 à C19, les pertes démontrées que C1 à C14 laissent passer --------------------------------------------------------
 %

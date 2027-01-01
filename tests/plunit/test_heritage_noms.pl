@@ -54,7 +54,7 @@
     nouvelles, sans quoi le détecteur, qui juge des listes exactes, les perdrait.
 
     BASE. E-H s'accepte sur ses données d'origine (décision G3 de l'orchestrateur, 31/12, tri des tests sautés) : une base
-    d'AVANT E-H lue par UDPipe (base_ref_2712b), désignée par OEDIPAMAAS_HERITAGE_BASE ; à défaut, OEDIPAMAAS_BASE (si elle est
+    d'AVANT E-H lue par UDPipe, avec R-P (docs/TESTS_BASE_INTEGRALE.md), désignée par OEDIPAMAAS_HERITAGE_BASE ; à défaut, OEDIPAMAAS_BASE (si elle est
     d'avant E-H ; sinon l'index d'avant est refusé). Les tables ci-dessous sont écrites sur la lecture UDPipe et ne sont pas
     réécrites pour Stanza. L'index d'avant
     est BASE/requetes_index.pl, ou le fichier de OEDIPAMAAS_HERITAGE_AVANT quand la base a été reconstruite avec le nouveau
@@ -63,12 +63,13 @@
     l'index d'avant d'un autre état de la ressource est refusé (charger_avant). Sans base : groupes SAUTÉS, avec un
     avertissement. Avec une base donnée, une donnée absente ou refusée fait échouer le test nommé
     heritage_noms_donnees:donnees_d_acceptation_presentes_et_chargees (les groupes sur la base réelle ne sont alors pas joués).
-    INVARIANT SOUS STANZA (groupe heritage_noms_invariant_stanza) : « aucune ligne ne gagne compilee » est en défaut sous la lecture
-    Stanza pour 73A237 en ; échec ATTENDU et NOMMÉ (décision G3 ; la spécification ne s'amende que sur un principe général vérifié).
-    Même contrôle que memes_lignes_et_invariants (violation/4), sur cette seule ligne : avant = l'index Stanza sans E-H
-    (OEDIPAMAAS_HERITAGE_AVANT_STANZA), après = requetes_index.pl de la base intégrale OEDIPAMAAS_BASE. L'échec attendu est fixé à
-    sa violation, gagne_compilee(partielle) : le test nommé ne juge qu'elle ; toute autre violation de la ligne fait échouer
-    autres_invariants_73A237_en, qui n'est pas attendu.
+    INVARIANT SOUS STANZA (groupe heritage_noms_invariant_stanza) : « aucune ligne ne gagne compilee », sous la lecture Stanza, pour
+    73A237 en. Même contrôle que memes_lignes_et_invariants (violation/4), sur cette seule ligne : avant = l'index Stanza sans E-H
+    (OEDIPAMAAS_HERITAGE_AVANT_STANZA), après = requetes_index.pl de la base intégrale OEDIPAMAAS_BASE. Le test nommé juge
+    gagne_compilee seule, autres_invariants_73A237_en les autres violations : les deux doivent tenir.
+    MARQUE « échec attendu » RETIRÉE (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.9, DEG) : la violation gagne_compilee(partielle) tenait à ce
+    que « later » n'était porté que par son lemme « late » ; un principe général (et non une exception à la ligne) rend la ligne
+    `partielle`. L'échec d'une base compilée sans DEG est désormais un résultat comme un autre.
     OEDIPAMAAS_INDEX_APRES (requetes_index.pl reconstruit avec le nouveau code) active le contrôle sur
     l'index complet ; sans elle il est sauté, avec un avertissement.
     GÉNÉRATIF. Graine 20261226, ou OEDIPAMAAS_GRAINE_HERITAGE ; taille 150, ou OEDIPAMAAS_TAILLE_HERITAGE (par strate) ;
@@ -856,13 +857,13 @@ test(donnees_d_acceptation_presentes_et_chargees) :-
     ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION MANQUANTE (OEDIPAMAAS_HERITAGE_BASE, a defaut OEDIPAMAAS_BASE ; OEDIPAMAAS_HERITAGE_AVANT) : ~q~n", [Ms]), fail ),
     etat_du_chargement(E),
     (   E == ok -> true
-    ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION REFUSEE : il faut la base d'avant E-H (OEDIPAMAAS_HERITAGE_BASE, base_ref_2712b) ; chargement : ~q~n", [E]), fail ).
+    ;   format(user_error, "test_heritage_noms : DONNEE D'ACCEPTATION REFUSEE : il faut la base d'avant E-H (OEDIPAMAAS_HERITAGE_BASE, docs/TESTS_BASE_INTEGRALE.md) ; chargement : ~q~n", [E]), fail ).
 :- end_tests(heritage_noms_donnees).
 :- endif.
 
 :- if(base_demandee).
 :- begin_tests(heritage_noms_invariant_stanza).
-% ÉCHEC ATTENDU (gagne_compilee(partielle)) et lui seul
+% plus d'échec attendu (v0.9, DEG : « later » porté par son seul lemme rend la ligne `partielle`)
 test(aucune_ligne_ne_gagne_compilee_73A237_en) :-
     violations_73A237(Vs),
     findall(gagne_compilee(S), member(gagne_compilee(S), Vs), Gs),

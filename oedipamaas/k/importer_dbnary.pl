@@ -80,7 +80,7 @@ importer_dbnary(Cfg, Cles, Interm, Termes) :-
     directory_file_path(Dossier, FOnto, POnto),
     directory_file_path(Dossier, FEnh, PEnh),
     directory_file_path(Dossier, FLime, PLime),
-    maplist([N, P]>>directory_file_path(Interm, N, P),
+    maplist({Interm}/[N, P]>>directory_file_path(Interm, N, P),
             ['dbnary_ent.brut', 'dbnary_trad.brut', 'dbnary_enh.brut', 'dbnary_lien.brut',
              'dbnary_ent.trie', 'dbnary_trad.trie', 'dbnary_enh.trie', 'dbnary_lien.trie'],
             [IEnt, ITrad, IEnh, ILien, TEnt, TTrad, TEnh, TLien]),

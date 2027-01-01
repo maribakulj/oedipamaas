@@ -695,9 +695,9 @@ code_sans_preuve(N, Rang, C) :-
 
 :- begin_tests(rangs_validateur).
 
-test(la_commande_ecrit_la_1_9) :- version_protocole(V), assertion(V == "1.9").
+test(la_commande_ecrit_la_1_10) :- version_protocole(V), assertion(V == "1.10").
 test(versions_acceptees) :-
-    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]).
+    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
 
 % témoin : la forme 1.6 des mêmes codes (sans rang) est toujours acceptée
 test(temoin_1_6_sans_rang,
@@ -2521,7 +2521,7 @@ test(g4_generatif) :-
 
 % --- G5 ---------------------------------------------------------------------------------------------------------------
 test(g5_versions_k_recalculees_acceptees, [forall(member(M-U, [complet-normal, attestees_seules-essai]))]) :-
-    base_r7(1, A), base_r7(2, B), maplist({M, U}/[T0, T]>>( selectchk(mode(_), T0, mode(M), T1), selectchk(usage(_), T1, usage(U), T) ), [A, B], [T1, T2]),
+    base_r7(1, A), base_r7(2, B), maplist({M, U}/[T0, T]>>( selectchk(mode(_), T0, mode(M), Tm), selectchk(usage(_), Tm, usage(U), T) ), [A, B], [T1, T2]),
     accepte_r7(T1, T2).
 
 % témoin : la chaîne recalculée des manifestes toy est celle de k_de_passe/2 quand l'empreinte et le nom sont les mêmes

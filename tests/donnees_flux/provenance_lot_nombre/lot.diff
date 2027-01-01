@@ -1,0 +1,412 @@
+diff --git a/oedipamaas/socle/designation_relationnelle.pl b/oedipamaas/socle/designation_relationnelle.pl
+index 5e9d19a2..68adfa47 100644
+--- a/oedipamaas/socle/designation_relationnelle.pl
++++ b/oedipamaas/socle/designation_relationnelle.pl
+@@ -22,14 +22,14 @@
+ :- module(designation_relationnelle, [ corriger_designation_relationnelle/2,  % +Compilations, -Compilations
+                                        ajouter_branches/4,            % +N, +Langue, +Formule, -Formule
+                                        deverbal/2,                    % +Langue, +Lemme
+-                                       nombre_de_la_tete/2            % +TeteDeKn, -singulier|pluriel
++                                       nombre_de_la_tete/2            % +TeteDeKn, -singulier|pluriel (P-5 ; noms_relationnels.pl)
+                                      ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+ :- use_module(library(error)).
+ :- use_module(noms_relationnels, [nom_de_la_notation/2, relationnel/4, relation_de_forme/4, lemmes_de_r/2, contient_r/2,
+-                                  mot_de_synset_de_r/3, lemmes_nom/2]).
++                                  mot_de_synset_de_r/3, lemmes_nom/2, nombre_de_la_tete/2]).
+ :- use_module(ressources_designation).
+ :- use_module(requetes, [bien_formee/2]).
+ :- use_module(definitions, []).
+@@ -108,11 +108,6 @@ r_est_un_mot(Kn, Tete) :-
+     ;   append(Avant0, [Lien|_], Ws), lien_de_la_notation(Lien), exclude(article_de_la_notation, Avant0, Avant), Avant == [Tete]
+     ), !.
+ 
+-% le nombre de la notation (P-5) : celui de la tête de R dans Kn, par le lemme et la forme de WordNet
+-nombre_de_la_tete(Tete, Nb) :-
+-    must_be(atom, Tete), downcase_atom(Tete, W),
+-    (   lemmes_nom(W, Ls), member(L, Ls), L \== W, wordnet:s(_, _, L, n, _, _) -> Nb = pluriel ; Nb = singulier ).
+-
+ % les têtes de R dans la langue de la requête : en anglais les lemmes de la tête de Kn ; en français les mots WOLF des mêmes
+ % synsets qui sont la tête d'une forme relationnelle française de Ks (au singulier ou au pluriel)
+ tetes_de_la_langue(en, Tetes, _, Tetes).
+diff --git a/oedipamaas/socle/interpretation.pl b/oedipamaas/socle/interpretation.pl
+index a574a309..8bd9ef89 100644
+--- a/oedipamaas/socle/interpretation.pl
++++ b/oedipamaas/socle/interpretation.pl
+@@ -114,6 +114,7 @@ interpreter(Texte, Langue, Genre, FinTitre, Phrases, Faits, Options) :-
+     b_setval(interpretation_langue, Langue),
+     b_setval(interpretation_options, Options),
+     b_setval(interpretation_texte, Texte),
++    b_setval(interpretation_phrases, Phrases),   % § 7.5 : le lemme de l'analyseur, que jetons/2 réécrit pour certains mots
+     jetons(Phrases, Ts),
+     jonctions_du_lexique(Ts, Jonctions),     % R-J (noms joints par une particule), calculées une fois, avant les entités
+     b_setval(interpretation_jonctions, Jonctions),
+@@ -453,6 +454,7 @@ coref_atteint(Fs, Vus, Tous) :-
+ % sans nom_relationnel/1, n'a pas de nom relationnel. Une suite qui est une clé mais sans position de jeton est une
+ % erreur, comme pour R-J (graphie_de_surface/2). Une tête que la lecture ne range pas parmi les référents ne reçoit rien.
+ % Un nom joint ne coupe pas un nom propre plus long du texte (§ 7.2, I-P6 : possesseur_complet/3).
++% Le nom d'un groupe ne va ni à un membre ni à une partie (§ 7.5, I-P7 : une_partie_du_groupe/3).
+ noms_relationnels_du_texte(Ts, Ents, Fs) :-
+     (   option_de_lecture(noms_relationnels(true)),
+         predicate_property(noms_joints_index:nom_relationnel(_), defined)
+@@ -482,6 +484,7 @@ nom_relationnel_du_texte(Ts, Ents, Bords, nom(A, E, relationnel(Ns), passage_nom
+     jeton_de_tete(Ns, Tete, Sens, H),
+     once(entite_du_jeton(Ts, Ents, H, E)),
+     \+ deja_nomme(Texte, Ents, E, K),
++    \+ une_partie_du_groupe(Ts, K, H),
+     atom_concat(n_, E, A).
+ 
+ % les suites Ns de la même phrase qui commencent à T1, de Max jetons au plus
+@@ -639,6 +642,79 @@ meme_nom(t(S, I1, _, _, _, _, H1, R1, _, _), t(S, I2, _, _, _, _, H2, R2, _, _))
+     ;   H1 == H2, B1 == flat, B2 == flat
+     ).
+ 
++% --- Le nombre de la tête et le partitif (§ 7.5) ----------------------------------------------------------------------
++%
++% Un nom pluriel dénote un groupe : la forme qui ne vient que de notations au pluriel n'est pas jointe quand la tête du
++% texte est prise dans un partitif (celui de P-5, tete_partitive/2 : il l'emporte sur un pluriel) ou est au singulier.
++une_partie_du_groupe(Ts, K, H) :-
++    nom_au_seul_pluriel(K),
++    (   tete_partitive(Ts, H) -> true
++    ;   nombre_dans_le_texte(Ts, H, singulier)
++    ).
++
++% La clé a le seul fait pluriel (le lexique : un fait par nombre attesté ; un nom au singulier ou indécidable parmi ses
++% sources la soustrait à la règle). La commande refuse un lexique de base sans nombre_relationnel/2
++% (oedipamaas:charger_noms_joints/1) ; un lexique posé en mémoire par un test, sans ce prédicat, n'atteste aucun nombre :
++% aucune de ses clés n'est au pluriel.
++nom_au_seul_pluriel(K) :-
++    predicate_property(noms_joints_index:nombre_relationnel(_, _), defined),
++    once(noms_joints_index:nombre_relationnel(K, pluriel)),
++    \+ ( noms_joints_index:nombre_relationnel(K, N), N \== pluriel ).
++
++% le nombre de la tête H, par le premier indice qui décide : un déterminant qui porte un nombre ; sinon, pour une graphie la
++% même aux deux nombres, l'apposition à un nom propre, et elle seule (l'analyseur ne ferait que deviner : son trait Number
++% ne décide pas) ; pour une graphie qui distingue les nombres, le trait Number. Sinon indécidable : échec
++nombre_dans_le_texte(Ts, H, N) :-
++    (   nombre_du_determinant(Ts, H, N0) -> N = N0
++    ;   graphie_invariable(H) -> nombre_par_l_apposition(Ts, H, N0), N = N0
++    ;   trait(H, 'Number', V), nombre_du_trait(V, N)
++    ).
++nombre_du_trait('Sing', singulier).
++nombre_du_trait('Plur', pluriel).
++
++% les déterminants de la tête qui portent un nombre, et le même (des déterminants en désaccord ne décident pas)
++nombre_du_determinant(Ts, t(S, I, _, _, _, _, _, _, _, _), N) :-
++    findall(N0, ( enfant(Ts, S, I, det, D), trait(D, 'Number', V), nombre_du_trait(V, N0) ), Ns0),
++    sort(Ns0, [N]).
++
++% « fils » : la forme écrite est le lemme que l'analyseur donne (le singulier) et finit comme un invariable de la langue.
++% Le lemme de l'analyseur, et non celui du jeton : jetons/2 remplace celui d'un nom propre, ou d'un nom commun à majuscule
++% en tête de phrase, par la forme écrite (« Filles » y deviendrait un invariable). La forme du jeton peut avoir perdu un
++% point final (sans_point/3) : c'est elle qui est comparée
++graphie_invariable(t(S, I, Fo, _, _, _, _, _, _, _)) :-
++    b_getval(interpretation_langue, Langue),
++    b_getval(interpretation_phrases, Phrases),
++    nth1(S, Phrases, phrase(Ms)),
++    memberchk(mot(I, _, Lemme, _, _, _, _, _, _), Ms),
++    downcase_atom(Fo, F), downcase_atom(Lemme, F),
++    ressources_designation:finale_invariable(Langue, Fin), atom_concat(_, Fin, F), !.
++
++% la tête apposée à un nom propre (« Sem, fils de Noé ») : non coordonné, un singulier ; à des noms propres coordonnés
++% (« Sem et Cham, fils de Noé »), un pluriel. Un nom coordonné à autre chose qu'un nom propre ne décide pas
++nombre_par_l_apposition(Ts, H, N) :-
++    once(nom_appose(Ts, H, P)),
++    coordonnes_du_nom(Ts, H, P, Cs),
++    (   Cs == [] -> N = singulier
++    ;   member(C, Cs), propre(C) -> N = pluriel
++    ).
++% P, le nom propre que la tête complète en apposition, ou qui la complète
++nom_appose(Ts, t(S, I, _, _, _, _, G, R, _, _), P) :-
++    (   rel_de_base(R, appos), jeton(Ts, S, G, P)
++    ;   enfant(Ts, S, I, appos, P)
++    ),
++    propre(P).
++% les termes coordonnés à P, du même côté de la tête que lui (« Sem, fils de Noé, et sa femme » : Sem n'est pas
++% coordonné avant son apposition)
++coordonnes_du_nom(Ts, t(_, IH, _, _, _, _, _, _, _, _), P, Cs) :-
++    P = t(S, IP, _, _, _, _, G, R, _, _),
++    (   rel_de_base(R, conj), jeton(Ts, S, G, Premier) -> true ; Premier = P ),
++    Premier = t(S, IPremier, _, _, _, _, _, _, _, _),
++    findall(C,
++            ( ( C = Premier ; enfant(Ts, S, IPremier, conj, C) ),
++              C = t(_, IC, _, _, _, _, _, _, _, _), IC =\= IP,
++              ( IC < IH, IP < IH -> true ; IC > IH, IP > IH ) ),
++            Cs).
++
+ % le référent porte déjà ce nom (R-J, ou une grappe de la grammaire)
+ deja_nomme(Texte, Ents, E, K) :-
+     member(ent(E, _, Ns, _, _), Ents), Ns \== [],
+@@ -649,7 +725,8 @@ deja_nomme(Texte, Ents, E, K) :-
+ %
+ % Des faits EN PLUS, seulement avec l'option designation_relationnelle(true) (le chemin du noyau), sur les entités que le lecteur
+ % met en relation par un complément de nom (relation/5). E1 est la tête (celle qui porte le complément), E2 le complément :
+-%     nombre_grammatical(E1, singulier|pluriel)   le trait Number de la tête (P-5) ; absent : aucun fait (nombre inconnu)
++%     nombre_grammatical(E1, singulier|pluriel)   le trait Number de la tête (P-5) ; absent, ou contredit par le déterminant de
++%                                                 la tête (§ 7.5 de R-P) : aucun fait (nombre inconnu)
+ %     determination(E1, defini|genitif)           un déterminant défini, ou un génitif possesseur (« Noah's sons »)
+ %     quantification(E1, numeral|partitif)        un numéral (nummod) sur la tête, ou la tête complément (of, de, d') d'un
+ %                                                 numéral, pronom, déterminant, adjectif ou adverbe (« two of », « some of »)
+@@ -699,8 +776,10 @@ trait_de_designation(_, Ents, _, nom_sans_titre(A, Nom)) :-
+            nom_du_texte(Texte, nom(_, _, texte_de(Reste), passage_nom(Reste)), nom(_, _, Nom, _)) )),
+     atom_concat(n_, E, A).
+ 
+-trait_de_la_tete(_, T, E, nombre_grammatical(E, N)) :-
+-    (   trait(T, 'Number', 'Plur') -> N = pluriel ; trait(T, 'Number', 'Sing') -> N = singulier ).
++trait_de_la_tete(Ts, T, E, nombre_grammatical(E, N)) :-
++    (   trait(T, 'Number', 'Plur') -> N = pluriel ; trait(T, 'Number', 'Sing') -> N = singulier ),
++    % § 7.5 : la même lecture que la jonction ; un trait que le déterminant contredit n'est pas exposé à la branche
++    \+ ( nombre_du_determinant(Ts, T, D), D \== N ).
+ trait_de_la_tete(Ts, T, E, determination(E, defini)) :-
+     T = t(S, I, _, _, _, _, _, _, _, _),
+     once(( enfant(Ts, S, I, det, D), trait(D, 'Definite', 'Def') )).
+@@ -712,12 +791,17 @@ trait_de_la_tete(Ts, T, E, quantification(E, numeral)) :-
+     T = t(S, I, _, _, _, _, _, _, _, _),
+     once(enfant(Ts, S, I, nummod, _)).
+ trait_de_la_tete(Ts, T, E, quantification(E, partitif)) :-
+-    T = t(S, I, _, _, _, _, H, R, _, _), rel_de_base(R, nmod),
+-    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), ressources_designation:marque_partitive(_, LC) )),
+-    once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
++    tete_partitive(Ts, T).
+ trait_de_la_tete(Ts, T, E, modifieur_non_subsectif(E)) :-
+     once(modifie_non_subsectif(Ts, T)).
+ 
++% LE partitif (P-5 ; § 7.5 de R-P : le même pour la branche et pour la jonction) : la tête est complément (of, de, d')
++% d'un numéral, pronom, déterminant, adjectif ou adverbe (« two of », « l'un des »)
++tete_partitive(Ts, t(S, I, _, _, _, _, H, R, _, _)) :-
++    rel_de_base(R, nmod),
++    once(( enfant(Ts, S, I, case, C), C = t(_, _, _, LC, _, _, _, _, _, _), ressources_designation:marque_partitive(_, LC) )),
++    once(( jeton(Ts, S, H, G), G = t(_, _, _, _, CG, _, _, _, _, _), memberchk(CG, ['NUM', 'PRON', 'DET', 'ADJ', 'ADV']) )).
++
+ modifie_non_subsectif(Ts, t(S, I, Fo, L, _, _, _, _, _, _)) :-
+     b_getval(interpretation_langue, Langue),
+     (   member(N, [Fo, L]), ressources_designation:mot_non_subsectif(nom, Langue, N)       % « ex-wife » (§ 14)
+diff --git a/oedipamaas/socle/noms_joints.pl b/oedipamaas/socle/noms_joints.pl
+index de5ece14..f1468974 100644
+--- a/oedipamaas/socle/noms_joints.pl
++++ b/oedipamaas/socle/noms_joints.pl
+@@ -26,23 +26,33 @@
+ 
+     Demande en plus, pour les formes relationnelles : ressources chargées (WOLF, la traduction de la relation).
+ 
+-    Écrit BASE/noms_joints_index.pl : le module noms_joints_index, nom_joint(Cle) et nom_relationnel(Cle), triés, sans
+-    doublon. Un lexique vide (un Iconclass sans nom à particule) est une donnée valide ; seul un lexique absent est une
+-    erreur (au lecteur).  */
++    Le NOMBRE d'une forme relationnelle (§ 7.5) est celui de la tête de R dans le nom Kn de la notation qui la produit
++    (noms_relationnels:nombre_de_la_tete/2, comme en P-5). Il est écrit à côté, nombre_relationnel(Cle, Nombre), Nombre =
++    singulier | pluriel, un fait par couple attesté : une forme qui vient d'un nom au singulier et d'un nom au pluriel a
++    les deux. La valeur indecidable est admise à l'écriture pour un nom au nombre indécidable, qui ne se tairait pas ; la
++    règle de P-5 décide toujours, aucun n'est donc produit. Le lecteur ne borne la jonction que pour une clé qui a le seul
++    fait pluriel (interpretation.pl).
++
++    Écrit BASE/noms_joints_index.pl : le module noms_joints_index, nom_joint(Cle), nom_relationnel(Cle) et
++    nombre_relationnel(Cle, Nombre), triés, sans doublon. Un lexique vide (un Iconclass sans nom à particule) est une
++    donnée valide ; seul un lexique absent est une erreur (au lecteur).  */
+ :- module(noms_joints, [ cles_des_noms_joints/1,      % -Cles (triées, sans doublon)
+                          cles_des_noms_relationnels/1,   % -Cles (triées, sans doublon)
++                         nombres_des_noms_relationnels/1,   % -Cle-Nombre (triés, sans doublon ; § 7.5)
+                          cle_d_individu_du_code/1,   % +U (capitales) : le nom d'une notation d'individu (aussi pour le lecteur, § 7.3)
+                          cle_a_particule/1,           % +Cle
+                          ecrire_noms_joints/2,        % +Fichier, +Cles (sans forme relationnelle)
+-                         ecrire_noms_joints/3         % +Fichier, +Cles, +ClesRelationnelles
++                         ecrire_noms_joints/3,        % +Fichier, +Cles, +ClesRelationnelles (aucun nombre attesté)
++                         ecrire_noms_joints/4         % +Fichier, +Cles, +ClesRelationnelles, +Cle-Nombre de chacune
+                        ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
++:- use_module(library(pairs)).
+ :- use_module(library(error)).
+ :- use_module(noms_propres, [normaliser_nom/2, tete_mot_cle/2, particule_de_nom_joint/1, role_titre_de_saint/1]).
+ :- use_module(notation).
+ :- use_module(libelles_iconclass, []).
+-:- use_module(noms_relationnels, [nom_de_la_notation/2, formes_du_nom/4]).
++:- use_module(noms_relationnels, [nom_de_la_notation/2, formes_du_nom/4, nombre_de_la_tete/2]).
+ 
+ cles_des_noms_joints(Cles) :-
+     findall(N, notation_d_individu(N), Ns),
+@@ -76,11 +86,23 @@ cle_de_mot_cle(N, K) :-
+ % Un nom est retenu dès qu'un individu ou un récit le porte ; ses formes viennent de toutes les notations qui le portent
+ % (formes partagées, § 7.1), comme dans les listes (definitions.pl).
+ cles_des_noms_relationnels(Cles) :-
++    nombres_des_noms_relationnels(Paires),
++    pairs_keys(Paires, Ks),
++    sort(Ks, Cles).
++
++% chaque forme avec le nombre de chacun des noms qui la produisent (§ 7.5)
++nombres_des_noms_relationnels(Paires) :-
+     findall(Kn, ( iconclass:n(N), nom_de_la_notation(N, [Kn]), notation_relationnelle(N, Kn) ), Kns0),
+     sort(Kns0, Kns),
+-    findall(K, ( member(Kn, Kns), formes_du_nom(Kn, cle_d_individu_du_code, En, Fr), ( member(K, En) ; member(K, Fr) ) ),
+-            Ks),
+-    sort(Ks, Cles).
++    findall(K-Nb, ( member(Kn, Kns), nombre_du_nom(Kn, Nb),
++                    formes_du_nom(Kn, cle_d_individu_du_code, En, Fr), ( member(K, En) ; member(K, Fr) ) ),
++            Ps),
++    sort(Ps, Paires).
++
++% Kn est relationnel (notation_relationnelle/2) : sa tête existe
++nombre_du_nom(Kn, Nb) :-
++    noms_relationnels:relationnel(Kn, noms_joints:cle_d_individu_du_code, _, Tete),
++    nombre_de_la_tete(Tete, Nb).
+ 
+ % un individu ou un récit à nom relationnel (le nom d'abord : le typage du gabarit coûte davantage)
+ notation_relationnelle(N, Kn) :-
+@@ -112,13 +134,29 @@ elision_collee(Mot) :-
+ 
+ ecrire_noms_joints(Fichier, Cles) :- ecrire_noms_joints(Fichier, Cles, []).
+ 
++% sans nombre attesté : nombre_relationnel/2 est défini et vide, aucune clé n'est soumise à la règle du § 7.5
+ ecrire_noms_joints(Fichier, Cles, Relationnelles) :-
++    ecrire_lexique(Fichier, Cles, Relationnelles, []).
++
++% le lexique d'une base : chaque forme relationnelle a au moins un nombre, et aucun nombre n'est sans forme
++ecrire_noms_joints(Fichier, Cles, Relationnelles, Nombres) :-
++    must_be(list(atom), Relationnelles), must_be(list(pair), Nombres),
++    forall(member(_-Nb, Nombres), must_be(oneof([singulier, pluriel, indecidable]), Nb)),
++    pairs_keys(Nombres, Ks0), sort(Ks0, Ks), sort(Relationnelles, Rs),
++    (   Ks == Rs -> true ; domain_error(nombres_des_noms_relationnels, Nombres) ),
++    ecrire_lexique(Fichier, Cles, Relationnelles, Nombres).
++
++ecrire_lexique(Fichier, Cles, Relationnelles, Nombres) :-
+     must_be(atom, Fichier), must_be(list(atom), Cles), must_be(list(atom), Relationnelles),
+     setup_call_cleanup(open(Fichier, write, S, [encoding(utf8)]),
+-        ( format(S, ":- module(noms_joints_index, [nom_joint/1, nom_relationnel/1]).~n:- encoding(utf8).~n", []),
++        ( format(S, ":- module(noms_joints_index, [nom_joint/1, nom_relationnel/1, nombre_relationnel/2]).~n:- encoding(utf8).~n", []),
+           ecrire_cles(S, nom_joint, Cles),
+-          ecrire_cles(S, nom_relationnel, Relationnelles) ),
++          ecrire_cles(S, nom_relationnel, Relationnelles),
++          ecrire_nombres(S, Nombres) ),
+         close(S)).
+ ecrire_cles(S, P, Cles) :-
+     (   Cles == [] -> format(S, ":- dynamic ~w/1.~n", [P]) ; true ),     % vide : défini, et non absent
+     forall(member(K, Cles), format(S, "~w(~q).~n", [P, K])).
++ecrire_nombres(S, Nombres) :-
++    (   Nombres == [] -> format(S, ":- dynamic nombre_relationnel/2.~n", []) ; true ),
++    forall(member(K-Nb, Nombres), format(S, "nombre_relationnel(~q, ~q).~n", [K, Nb])).
+diff --git a/oedipamaas/socle/noms_relationnels.pl b/oedipamaas/socle/noms_relationnels.pl
+index 27574016..dfe7a3f0 100644
+--- a/oedipamaas/socle/noms_relationnels.pl
++++ b/oedipamaas/socle/noms_relationnels.pl
+@@ -23,6 +23,7 @@
+                                formes_propres/5,         % +N, +Kn, :Individu, -En, -Fr
+                                formes_du_nom/4,          % +Kn, :Individu, -En, -Fr
+                                tete_de_forme/3,          % +Cle, -Tete, -Sens (genitif | lien)
++                               nombre_de_la_tete/2,      % +TeteDeKn, -singulier|pluriel (P-5 ; lexique et branche)
+                                lemmes_de_r/2,            % +Tete, -Rs
+                                contient_r/2,             % +Rs, +Cle
+                              relation_de_forme/4,      % +Cle, :Individu, -X, -Tete
+@@ -121,6 +122,13 @@ nom_commun(Mot, Individu) :-
+     wordnet:s(_, _, L, n, _, _),
+     upcase_atom(L, U), \+ call(Individu, U), !.
+ 
++% le nombre de la notation (P-5 ; docs/CAMPAGNE_B_RP.md, § 7.5) : celui de la tête de R dans Kn, par le lemme et la forme de
++% WordNet (SONS a un lemme nom distinct de sa forme : pluriel ; SON : singulier). Partagé par la branche
++% (designation_relationnelle.pl) et par le lexique (noms_joints.pl)
++nombre_de_la_tete(Tete, Nb) :-
++    must_be(atom, Tete), downcase_atom(Tete, W),
++    (   lemmes_nom(W, Ls), member(L, Ls), L \== W, wordnet:s(_, _, L, n, _, _) -> Nb = pluriel ; Nb = singulier ).
++
+ % --- La traduction de R : même synset nominal de WordNet (anglais) ou de WOLF (français) ----------------------------
+ 
+ % les lemmes nominaux de la tête de R (« DAUGHTERS » : daughter ; « CHILDREN » : child)
+diff --git a/oedipamaas/socle/oedipamaas.pl b/oedipamaas/socle/oedipamaas.pl
+index 593083a4..f78cbc5a 100644
+--- a/oedipamaas/socle/oedipamaas.pl
++++ b/oedipamaas/socle/oedipamaas.pl
+@@ -97,10 +97,10 @@ charger_ressources(Base) :-
+     charger_noms_joints(Base).
+ 
+ % le lexique des noms joints par une particule (R-J, interpretation.pl) et des noms relationnels (R-P3) : chargé s'il est
+-% dans la base ; un lexique de la base sans les noms relationnels (produit par un code antérieur) est refusé. Absent, rien n'est
+-% mis à sa place : le lecteur lève son erreur au premier texte qui le demande (interpretation:nom_joint_atteste/1) ; la
+-% commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md, § 7). Un module noms_joints_index déjà
+-% présent (un test qui le fournit) est gardé.
++% dans la base ; un lexique de la base sans les noms relationnels ou sans leurs nombres (§ 7.5), produit par un code
++% antérieur, est refusé. Absent, rien n'est mis à sa place : le lecteur lève son erreur au premier texte qui le demande
++% (interpretation:nom_joint_atteste/1) ; la commande l'exige au chargement (exiger_noms_joints/1 ; docs/CAMPAGNE_B_D1C.md,
++% § 7). Un module noms_joints_index déjà présent (un test qui le fournit) est gardé.
+ charger_noms_joints(Base) :-
+     (   predicate_property(noms_joints_index:nom_joint(_), defined) -> true
+     ;   directory_file_path(Base, 'noms_joints_index.pl', F),
+@@ -109,6 +109,10 @@ charger_noms_joints(Base) :-
+             (   predicate_property(noms_joints_index:nom_relationnel(_), defined) -> true
+             ;   throw(error(existence_error(noms_relationnels, F),
+                             context(charger_noms_joints/1, 'lexique sans noms relationnels (R-P3), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
++            ),
++            (   predicate_property(noms_joints_index:nombre_relationnel(_, _), defined) -> true
++            ;   throw(error(existence_error(nombres_des_noms_relationnels, F),
++                            context(charger_noms_joints/1, 'lexique sans les nombres des noms relationnels (R-P, § 7.5), produit par un code antérieur : swipl outils/base/reconstruire_chaine.pl BASE')))
+             )
+         ;   true
+         )
+diff --git a/oedipamaas/socle/ressources_designation.pl b/oedipamaas/socle/ressources_designation.pl
+index 4e5bfca5..6d2d7875 100644
+--- a/oedipamaas/socle/ressources_designation.pl
++++ b/oedipamaas/socle/ressources_designation.pl
+@@ -18,6 +18,8 @@
+     article_de_la_notation(A)  les articles (en, fr) qu'on met à part dans un libellé de notation, en majuscules.
+     lien_de_la_notation(M)     les mots qui lient R à X dans un libellé de la forme « R OF X », en majuscules.
+     marque_partitive(L, M)     les marques du complément d'une quantité (« two of », « deux des … de »), en minuscules.
++    finale_invariable(L, F)    les finales d'un singulier dont le pluriel s'écrit de même (« fils », « époux », « nez » ;
++                               R-P, § 7.5). L'anglais n'en a pas : ses noms invariables ne se reconnaissent pas à la forme.
+     racine_titre(S)            les synsets WordNet 3.0 (identifiant avec le préfixe de catégorie 1) sous lesquels un sens
+                                est un titre de personne (P-4) : souverain, aristocrate, dignitaire, chef religieux (« religious
+                                leader » et « spiritual leader »), prophète (deux sens). La classe `saint` n'est pas ici :
+@@ -28,7 +30,7 @@
+ */
+ :- module(ressources_designation, [ marque_relation/2, suffixe_agentif/2, modifieur_non_subsectif/2, prefixe_non_subsectif/2,
+                                     mot_non_subsectif/3, article_de_la_notation/1, lien_de_la_notation/1, marque_partitive/2,
+-                                    racine_titre/1, racine_personne/1 ]).
++                                    finale_invariable/2, racine_titre/1, racine_personne/1 ]).
+ :- encoding(utf8).
+ :- use_module(library(error)).
+ 
+@@ -78,6 +80,10 @@ marque_partitive(fr, de).
+ marque_partitive(fr, 'd\'').
+ marque_partitive(fr, 'd’').
+ 
++finale_invariable(fr, s).
++finale_invariable(fr, x).
++finale_invariable(fr, z).
++
+ racine_titre(110628644).        % sovereign, monarch
+ racine_titre(109807754).        % aristocrat
+ racine_titre(110748620).        % dignitary
+diff --git a/outils/noms_joints/construire_noms_joints.pl b/outils/noms_joints/construire_noms_joints.pl
+index 3f95466c..82bf9c70 100644
+--- a/outils/noms_joints/construire_noms_joints.pl
++++ b/outils/noms_joints/construire_noms_joints.pl
+@@ -9,6 +9,8 @@
+ :- use_module(socle(empreinte_code)).
+ :- use_module(socle(noms_joints)).
+ :- use_module(library(error)).
++:- use_module(library(pairs)).
++:- use_module(library(aggregate)).
+ 
+ main(Argv) :-
+     (   Argv = [Base0] -> true
+@@ -20,9 +22,20 @@ main(Argv) :-
+     use_module(socle(morphologie)),              % après WordNet : son index se construit à la demande
+     morphologie:indexer,
+     cles_des_noms_joints(Cles),
+-    cles_des_noms_relationnels(Relationnelles),
++    nombres_des_noms_relationnels(Nombres),
++    pairs_keys(Nombres, Ks), sort(Ks, Relationnelles),
+     length(Cles, N), length(Relationnelles, NR),
+     directory_file_path(Base, 'noms_joints_index.pl', Sortie),
+-    ecrire_noms_joints(Sortie, Cles, Relationnelles),
++    ecrire_noms_joints(Sortie, Cles, Relationnelles, Nombres),
+     format(user_error, "~d noms joints, ~d noms relationnels~n", [N, NR]),
++    compter_les_nombres(Nombres),
+     ecrire_empreinte_du_programme(Base, noms_joints_index, [], []).
++
++% § 7.5 : les formes relationnelles par leurs nombres attestés (seul le pluriel borne la jonction)
++compter_les_nombres(Paires) :-
++    group_pairs_by_key(Paires, Groupes),                % Paires est trié : les nombres d'une clé se suivent
++    forall(member(Ns, [[singulier], [pluriel], [pluriel, singulier]]),
++           ( aggregate_all(count, member(_-Ns, Groupes), C),
++             format(user_error, "  nombres ~w : ~d~n", [Ns, C]) )),
++    aggregate_all(count, ( member(_-Ns1, Groupes), memberchk(indecidable, Ns1) ), I),
++    format(user_error, "  au nombre indécidable : ~d~n", [I]).

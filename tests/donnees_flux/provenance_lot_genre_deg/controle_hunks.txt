@@ -1,0 +1,127 @@
+# Écarts entre le diff du lot (lot_origine.diff : git diff f655d5ac a9d5905b -- oedipamaas outils) et sa résolution (lot.diff) sur l'arbre de la quinzième étape
+# (d56b4303). Application en trois voies (git apply --3way) : conflits sur les quatre fichiers, l'arbre portant la résolution de FCR v0.8.
+# requetes_iconclass.pl : le genre (G1 à G4) seul ; la coordination des classes (donc G5), absente de cet arbre, n'est pas reprise. La résolution
+# reprend celle de l'ancienne douzième étape (ancienne_douzieme/), fusionnée à trois voies avec la quinzième étape, et les changements du genre
+# v0.2 hors coordination (en-tête ; atome_de_genre/3, mot_de_genre/2, tete_du_compose/3, copiés de la tête).
+# bilan_mots.pl : la règle DEG, sur le code v0.8 de l'arbre (la v0.8.1 n'y est pas) : la clause d'entree/5 garde la forme de la v0.8 et reçoit la
+# branche DEG des membres d'unité ; une ligne hors du lot : Ms est lié dans la tête d'entree/5 (la branche DEG le lit). La ligne de version de
+# l'en-tête est celle du lot (v0.9).
+# fidelite.pl : la ligne de version de l'en-tête.
+# compiler_definitions.pl : le message modifié est celui de l'arrêt de la v0.7.1, absent de cet arbre : rien à appliquer, fichier inchangé.
+== oedipamaas/socle/bilan_mots.pl : lot 35 lignes, appliquées 32 ; lignes du lot non reprises 3 ; lignes hors du lot 5
+  non reprise : -    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+  non reprise : -        (   I \== T, CatU = dispense(_), \+ herite_de_la_dispense(Ms, M) -> categorie_propre(Ctx, Occ, M, Cat) ; Cat = CatU )
+  non reprise : +        (   I \== T, CatU = dispense(_), \+ herite_de_la_dispense(Ms, M) -> categorie_propre(Ctx, Occ, M, Cat)
+  hors du lot : -    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+  hors du lot : -    Occ = occ(P, _, Positions, _), M = mot(I, F, _, _, _, _, _, _, _),
+  hors du lot : +    Occ = occ(P, Ms, Positions, _), M = mot(I, F, _, _, _, _, _, _, _),
+  hors du lot : -        (   I \== T, dispensee_par_sa_fonction(CatU), membre_juge_seul(M) -> categorie_propre(Ctx, Occ, M, Cat) ; Cat = CatU )
+  hors du lot : +        (   I \== T, dispensee_par_sa_fonction(CatU), membre_juge_seul(M) -> categorie_propre(Ctx, Occ, M, Cat)
+== oedipamaas/socle/fidelite.pl : lot 2 lignes, appliquées 1 ; lignes du lot non reprises 1 ; lignes hors du lot 1
+  non reprise : -    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 ;
+  hors du lot : -    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8 ;
+== oedipamaas/socle/requetes_iconclass.pl : lot 130 lignes, appliquées 37 ; lignes du lot non reprises 93 ; lignes hors du lot 8
+  non reprise : -    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide.
+  non reprise : +    domaine. Rien ne s'applique à une ligne non_prise_en_charge ou invalide. Pour un genre, une alternative d'un terme exigé n'est
+  non reprise : +    dicible que si tous ses mots sont de genre : un terme sans alternative dicible rend sa conjonction indicible (sans
+  non reprise : +    juxtaposition : non_prise_en_charge, genre_sans_mot_de_genre ; dans une juxtaposition, cette conjonction disparaît), jamais un
+  non reprise : +    terme exigé abandonné seul.
+  non reprise : -        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = Rs0, Famille = Type-aucune
+  non reprise : +        ->  Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons1 = [genre_sans_mot_de_genre], Famille = Type-aucune
+  non reprise : +        ;   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons1 = Rs0, Famille = Type-aucune
+  non reprise : -    garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rc3),
+  non reprise : -    (   coordination_classes:coordination_classes_active -> coordination_de_genre(N, L, Ex, F, Coordination) ; Coordination = [] ),
+  non reprise : -    append(Rc3, Coordination, Rs).
+  non reprise : +    ;   ou_ou_un(Gs, Fs),
+  non reprise : +        (   coordination_classes:coordination_classes_active -> coordination_de_genre(N, L, Ex, Fs, Coordination) ; Coordination = [] ),
+  non reprise : +        (   Coordination == sans_mot_de_genre -> F = sans_mot_de_genre, Fn = aucune, Rs = []          % G5 : G2
+  non reprise : +        ;   F = Fs, ou_ou_un(Gn, Fn),
+  non reprise : +            % C3 (G4, critère inchangé, sans les composés) : tout autre mot plein (ou nom) est une condition de figuration (le sujet du
+  non reprise : +            % genre, « portraits of Christ ») que genre/1 n'exprime pas
+  non reprise : +            garde(c3, ( member(U, Us), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rc3),
+  non reprise : +            append(Rc3, Coordination, Rs)
+  non reprise : +        )
+  non reprise : -% le genre : la suffisante d'union est « genre(M1) ou genre(M2)… » (la nécessaire) ; les termes d'une coordination sont
+  non reprise : -% exigés, comme les groupes de la définition (chaque alternative d'un terme avec tous ses mots de genre). Un genre dont la
+  non reprise : -% définition a des unités hors des termes (aspects, parenthèses, héritage) est entièrement hors domaine (A11)
+  non reprise : +% le genre : la suffisante d'union est la disjonction des mots de genre (G1) ; les termes d'une coordination sont exigés, comme
+  non reprise : +% les groupes de la définition (les seules alternatives dont tous les mots sont de genre). Un genre dont la définition a des
+  non reprise : +% unités hors des termes (aspects, parenthèses, héritage) est entièrement hors domaine (A11). Marqueur : [] (rien à changer),
+  non reprise : +% [coordination(appliquer(Suffisante, Raisons))], ou sans_mot_de_genre (G5 : G2)
+  non reprise : -        marqueur(Suffisante, Ra0, Ra1, Marqueur)
+  non reprise : +        (   Suffisante == sans_mot_de_genre -> Marqueur = sans_mot_de_genre
+  non reprise : +        ;   marqueur(Suffisante, Ra0, Ra1, Marqueur) )
+  non reprise : +% suffisante_de_genre(+Conjonction, +Ligne, +Exigences, +SuffisanteUnion, -Suffisante, -Raisons) : Suffisante, inchangee |
+  non reprise : +% renforcee(Formule) | sans_mot_de_genre (G5). On ne laisse jamais tomber un terme exigé en gardant les autres : un terme sans
+  non reprise : +% alternative dicible (ou sans lecture) rend sa conjonction indicible
+  non reprise : -    (   Groupes \== Union, maplist(genres_du_groupe, Groupes, Fss), \+ memberchk([], Fss)
+  non reprise : +    maplist(genres_du_groupe(L), Groupes, Fss),
+  non reprise : +    (   ( K < Nt ; memberchk([], Fss) )                  % un groupe exigé sans alternative dicible, ou un terme sans lecture
+  non reprise : +    ->  Suffisante = sans_mot_de_genre, Ra = []
+  non reprise : +    ;   Groupes \== Union
+  non reprise : -        ( K < Nt -> Ra = [coordination_incomplete] ; Ra = [] )
+  non reprise : +        Ra = []
+  non reprise : -% A16 : la disjonction des conjonctions des coordinations juxtaposées, et des segments juxtaposés qui ont des mots de genre
+  non reprise : -suffisante_de_genre(juxtaposition(_, _), N-L, Ex, F, Suffisante, Ra) :-
+  non reprise : +% A16 : la disjonction des conjonctions des coordinations juxtaposées, et des segments juxtaposés qui ont des mots de genre (la même
+  non reprise : +% règle d'alternative dicible) ; G5 : une conjonction dont un terme n'a pas d'alternative dicible disparaît de la disjonction (la coordination est alors
+  non reprise : +% incomplète) ; s'il ne reste rien, G2
+  non reprise : +suffisante_de_genre(juxtaposition(Juxtaposees0, Hors), N-L, Ex, F, Suffisante, Ra) :-
+  non reprise : -    (   Groupes \== Union,
+  non reprise : -        definitions:termes_de_la_partie_propre(N, L, genre, Coordinations, Juxtaposees),
+  non reprise : -        maplist(maplist(genres_du_terme), Coordinations, Fsss),
+  non reprise : -        \+ ( member(Fss, Fsss), memberchk([], Fss) )
+  non reprise : -    ->  maplist(maplist(ou_ou_un), Fsss, Tss),
+  non reprise : -        maplist(et_ou_un, Tss, Conjonctions),
+  non reprise : -        genres_du_terme(Juxtaposees, Fj),
+  non reprise : -        append(Conjonctions, Fj, Alternatives),
+  non reprise : -        ou_ou_un(Alternatives, Fr),
+  non reprise : +    libelles_lus:partie(N, L, 1, _, _, _, Ph),
+  non reprise : +    definitions:alternatives_par_segment(genre, L, Ph, _, _, Paires),
+  non reprise : +    maplist(termes_en_formules(L, Paires), Juxtaposees0, Fsss),
+  non reprise : +    formules_des_segments(L, Paires, Hors, Fj),
+  non reprise : +    disjonction_de_juxtaposition(Fsss, Fj, Alternatives, Perdue),
+  non reprise : +    (   Alternatives == [] -> Suffisante = sans_mot_de_genre, Ra = []
+  non reprise : +    ;   Perdue == false, Groupes == Union -> Suffisante = inchangee, Ra = [coordination_incomplete]
+  non reprise : +    ;   ou_ou_un(Alternatives, Fr),
+  non reprise : -        Ra = []
+  non reprise : -    ;   Suffisante = inchangee, Ra = [coordination_incomplete]
+  non reprise : +        ( Perdue == true -> Ra = [coordination_incomplete] ; Ra = [] )
+  non reprise : -genres_du_terme(Alts, Fs) :- genres_du_groupe(un_de(Alts), Fs).
+  non reprise : -% les alternatives d'un terme : chacune, la conjonction de ses mots de genre (celles qui n'en ont pas ne se disent pas)
+  non reprise : -genres_du_groupe(un_de(As), Fs) :-
+  non reprise : -    findall(F, ( member(A, As), findall(G, genre_d_alternatives([A], G), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),
+  non reprise : +
+  non reprise : +% termes_en_formules(+L, +Paires, +Termes, -Fss) : une coordination : la liste, terme par terme (liste de numéros de segments), des formules
+  non reprise : +% de ses alternatives dicibles ([] : le terme n'en a pas)
+  non reprise : +termes_en_formules(L, Paires, Termes, Fss) :- maplist(formules_des_segments(L, Paires), Termes, Fss).
+  non reprise : +formules_des_segments(L, Paires, Segments, Fs) :-
+  non reprise : +    findall(A, ( member(I, Segments), memberchk(I-A, Paires) ), Alts),
+  non reprise : +    genres_du_groupe(L, un_de(Alts), Fs).
+  non reprise : +
+  non reprise : +% disjonction_de_juxtaposition(+Coordinations, +Hors, -Alternatives, -Perdue) : pur. Coordinations : pour chaque coordination, les
+  non reprise : +% formules de ses termes ; Hors : les formules des segments hors des coordinations. Alternatives : la conjonction des coordinations
+  non reprise : +% dont tous les termes ont une alternative dicible, puis Hors ; Perdue : true si une conjonction a disparu
+  non reprise : +disjonction_de_juxtaposition(Coordinations, Hors, Alternatives, Perdue) :-
+  non reprise : +    partition([Fss]>>memberchk([], Fss), Coordinations, Perdues, Gardees),
+  non reprise : +    maplist([Fss, C]>>( maplist(ou_ou_un, Fss, Ts), et_ou_un(Ts, C) ), Gardees, Conjonctions),
+  non reprise : +    append(Conjonctions, Hors, Alternatives),
+  non reprise : +    ( Perdues == [] -> Perdue = false ; Perdue = true ).
+  non reprise : +
+  non reprise : +% les alternatives d'un groupe : chacune, la conjonction de ses mots de genre. Une alternative n'est dicible que si TOUS ses mots sont de
+  non reprise : +% genre (G5 : sinon la conjonction des seuls mots de genre n'impliquerait plus l'ancienne) ; les noms propres ne sont pas des mots
+  non reprise : +genres_du_groupe(L, un_de(As), Fs) :-
+  non reprise : +    findall(F, ( member(A, As), \+ mot_hors_genre(L, A), findall(G, ( member(U, A), atome_de_genre(L, U, G) ), Gs0), sort(Gs0, Gs), Gs \== [], et_ou_un(Gs, F) ), Fs0),
+  non reprise : -genre_d_alternatives(As, genre(W)) :- member(A, As), member(U, A), ( U = genre(W) ; U = mot(W) ).
+  non reprise : +mot_hors_genre(L, A) :- member(U, A), U = mot(_), \+ atome_de_genre(L, U, _), !.
+  hors du lot : -        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
+  hors du lot : +        ->  Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [genre_sans_mot_de_genre], Famille = Type-aucune
+  hors du lot : +        ;   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
+  hors du lot : -    garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs).
+  hors du lot : +    ;   ou_ou_un(Gs, F), ou_ou_un(Gn, Fn),
+  hors du lot : +        % C3 (G4, critère inchangé, sans les composés) : tout autre mot plein (ou nom) est une condition de figuration (le sujet du
+  hors du lot : +        % genre, « portraits of Christ ») que genre/1 n'exprime pas
+  hors du lot : +        garde(c3, ( member(U, Us), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs)
+== outils/definitions/compiler_definitions.pl : lot 2 lignes, appliquées 0 ; lignes du lot non reprises 2 ; lignes hors du lot 0
+  non reprise : -                        context(main/0, 'sans --coordination-classes, aucun examen impossible n''est connu : definitions_index.pl n''est pas ecrit')))
+  non reprise : +                        context(main/0, 'sans --coordination-classes, le seul examen impossible connu est l''echec absorbe : definitions_index.pl n''est pas ecrit')))

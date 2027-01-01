@@ -170,6 +170,10 @@ requete_aleatoire(F) :-
 
 melanger(et(Fs), et(Gs)) :- !, maplist(melanger, Fs, Hs), random_permutation(Hs, Gs).
 melanger(ou(Fs), ou(Gs)) :- !, maplist(melanger, Fs, Hs), random_permutation(Hs, Gs).
+% § 16.1 : dans une branche, l'ordre de Tetes (un ensemble) et des marques (un « ou ») ne compte pas ; les trois atomes, eux, sont à
+% des places fixes (type, marque, nom du possesseur). Ks reste écrit comme dans l'atome nom : son image vient de remplacer_mots.
+melanger(relationnelle(P, r(Nb, T, Ts, Ks), X, [A, D, N]), relationnelle(P, r(Nb, T, Us, Ks), X, [A, E, N])) :- !,
+    random_permutation(Ts, Us), melanger(D, E).
 melanger(A, A).
 
 renommer(F, G) :-
@@ -178,9 +182,16 @@ renommer(F, G) :-
 
 % remplacer_mots(+F, -G) : d'autres mots, à partition d'égalité des emplacements gardée (v0.3) : chaque mot distinct devient un mot neuf
 % distinct, chaque ensemble de variantes un ensemble neuf distinct (la longueur change aussi) ; les mots de relation restent.
+% §§ 16.1 et 17.3 : la partition porte aussi sur la branche relationnelle(P, r(Nombre, Tete, Tetes, Ks), X, Atomes) : ses atomes, Tete,
+% chaque élément de Tetes (un emplacement de mot : même image que Tete et que tout atome type, propriete, evenement ou genre qui porte ce
+% mot) et Ks (un seul emplacement de nom, l'ensemble de ses variantes, partagé avec l'atome nom de la notation). Nombre, les marques et
+% les variables restent. Les mots d'un en-tête sont des atomes : pas de concept entier.
+% Un élément de Tetes (mot(W)) n'est jamais confondu avec un ensemble de clés (noms(S)), même de graphie identique : les deux reçoivent
+% des images indépendantes. L'image d'un mot est un atome, celle d'un nom une liste.
 remplacer_mots(F, G) :-
     findall(C, contenu_de(F, C), Cs0), sort(Cs0, Cs),
-    random_permutation([chien, cheval, 'saint georges', 'épée', 1000, w, v1, w1, w2], Reserve),
+    random_permutation([chien, cheval, 'saint georges', 'épée', 1000, w, v1, w1, w2], Reserve0),
+    ( a_une_branche(F) -> exclude(integer, Reserve0, Reserve) ; Reserve = Reserve0 ),
     foldl(mot_neuf, Cs, Paires, Reserve-1, _),
     remplacer(Paires, F, G).
 contenu_de(F, C) :- sub_term(A, F), nonvar(A), mot_ou_nom(A, C).
@@ -189,6 +200,10 @@ mot_ou_nom(propriete(_, W), mot(W)).
 mot_ou_nom(evenement(_, W), mot(W)).
 mot_ou_nom(genre(W), mot(W)).
 mot_ou_nom(nom(_, Ks), noms(S)) :- sort(Ks, S).
+mot_ou_nom(relationnelle(_, r(_, T, _, _), _, _), mot(T)).
+mot_ou_nom(relationnelle(_, r(_, _, Ts, _), _, _), mot(W)) :- member(W, Ts).
+mot_ou_nom(relationnelle(_, r(_, _, _, Ks), _, _), noms(S)) :- sort(Ks, S).
+a_une_branche(F) :- once(( sub_term(B, F), nonvar(B), B = relationnelle(_, _, _, _) )).
 % une clé est un atome ; chaque ensemble neuf a un élément propre (cle_I), qui le distingue des autres
 mot_neuf(mot(W), mot(W)-N, R0-I, R-J) :- !, J is I + 1, ( R0 = [N|R] -> true ; R = R0, atom_concat(neuf, I, N) ).
 mot_neuf(noms(S), noms(S)-[Propre|Autres], R-I, R-J) :-
@@ -201,6 +216,9 @@ remplacer(P, propriete(X, W), propriete(X, N)) :- !, memberchk(mot(W)-N, P).
 remplacer(P, evenement(X, W), evenement(X, N)) :- !, memberchk(mot(W)-N, P).
 remplacer(P, genre(W), genre(N)) :- !, memberchk(mot(W)-N, P).
 remplacer(P, nom(X, Ks), nom(X, N)) :- !, sort(Ks, S), memberchk(noms(S)-N, P).
+remplacer(P, relationnelle(Q, r(Nb, T, Ts, Ks), X, As), relationnelle(Q, r(Nb, U, Us, Ls), X, Bs)) :- !,
+    memberchk(mot(T)-U, P), maplist({P}/[W, N]>>memberchk(mot(W)-N, P), Ts, Us),
+    sort(Ks, S), memberchk(noms(S)-Ls, P), maplist(remplacer(P), As, Bs).
 remplacer(_, A, A).
 
 % changer une seule occurrence d'une variable (le partage change, à l'alpha-équivalence près ou non : l'oracle décide)
@@ -434,6 +452,135 @@ test(signature_calculable, [forall(ordre(Nom, Ms, Par))]) :-
 
 :- end_tests(signature_chargement).
 
+% --- Le témoin lui-même sur la branche relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, §§ 2, 16.1 et 17.3) -----------------
+% Ces tests portent sur l'instrument (remplacer_mots, melanger, renommer), pas sur le moteur : sans eux, un renommage qui s'arrête à
+% la branche passerait inaperçu sur une base sans branche.
+
+% le contre-exemple : la notation par ses clés, ou par la branche dont l'en-tête reprend les mêmes clés
+contre_exemple(ou([nom(v(p), Ks), relationnelle(v(p), r(pluriel, martyr, [martyr], Ks), v(dr_x1),
+                        [type(v(p), martyr), relation(v(p), of, v(dr_x1)), nom(v(dr_x1), ['MOROCCO'])])])) :-
+    Ks = ['MARTYRS OF MOROCCO', 'FRANCISCAN MARTYRS'].
+
+% les emplacements de mot d'une requête, dans l'ordre de lecture, écrits d'après §§ 16.1 et 17.3 : un mot seul, ou un ensemble de variantes
+places(et(Fs), Ps) :- !, places_de(Fs, Ps).
+places(ou(Fs), Ps) :- !, places_de(Fs, Ps).
+% § 17.3 : Tetes se lit élément par élément, chaque élément est un emplacement de mot ; Ks est un emplacement de nom
+places(relationnelle(_, r(_, T, Ts, Ks), _, As), [mot(T)|Ps]) :- !,
+    findall(mot(W), member(W, Ts), P1), sort(Ks, S), places_de(As, P2), append([P1, [noms(S)], P2], Ps).
+places(type(_, W), [mot(W)]) :- !.
+places(propriete(_, W), [mot(W)]) :- !.
+places(evenement(_, W), [mot(W)]) :- !.
+places(genre(W), [mot(W)]) :- !.
+places(nom(_, Ks), [noms(S)]) :- !, sort(Ks, S).
+places(_, []).
+places_de(Fs, Ps) :- maplist(places, Fs, Ls), append(Ls, Ps).
+
+% la partition d'égalité : pour chaque place, le rang de la première place de même contenu
+partition(F, Is) :- places(F, Ps), maplist({Ps}/[P, I]>>once(nth1(I, Ps, P)), Ps, Is).
+
+% ce qui doit rester : la formule, ses mots effacés (les marques, Nombre et les variables restent)
+ossature(et(Fs), et(Gs)) :- !, maplist(ossature, Fs, Gs).
+ossature(ou(Fs), ou(Gs)) :- !, maplist(ossature, Fs, Gs).
+ossature(relationnelle(P, r(Nb, _, Ts, _), X, As), relationnelle(P, r(Nb, m, Us, m), X, Bs)) :- !,
+    maplist([_, m]>>true, Ts, Us), maplist(ossature, As, Bs).
+ossature(type(X, _), type(X, m)) :- !.
+ossature(propriete(X, _), propriete(X, m)) :- !.
+ossature(evenement(X, _), evenement(X, m)) :- !.
+ossature(genre(_), genre(m)) :- !.
+ossature(nom(X, _), nom(X, m)) :- !.
+ossature(A, A).
+
+% le contrôle complet d'un renommage : partition gardée, aucun contenu d'origine laissé, ossature intacte, requête bien formée
+renommage_conforme(F, G) :-
+    partition(F, I), partition(G, J), places(F, Ps), places(G, Qs),
+    assertion(I == J), assertion(ossature_egale(F, G)),
+    assertion(\+ ( member(P, Ps), memberchk(P, Qs) )),
+    assertion(requetes:bien_formee(requete(g, G), [])).
+ossature_egale(F, G) :- ossature(F, A), ossature(G, B), A =@= B.
+
+% requêtes à branche tirées au hasard : mots et clés pris dans de petits ensembles, pour que les partages soient fréquents ; des clés
+% de même graphie qu'un lemme (§ 17.3 : jamais égales à un élément de Tetes)
+lemme(W) :- random_member(W, [martyr, son, daughter, lion]).
+cles(Ks) :- random_member(Ks, [['NOAH'], ['LOT'], ['NOAH\'S SONS', 'SONS OF NOAH'], ['ADAM', 'ADAMO'], [son], [martyr, son]]).
+branche_alea(X, relationnelle(v(p), r(Nb, T, Ts, Ks), v(X), [type(v(p), T), D, nom(v(X), KsX)])) :-
+    random_member(Nb, [singulier, pluriel]), lemme(T), cles(Ks), cles(KsX),
+    random_between(1, 3, N), length(Ts, N), maplist(lemme, Ts),
+    (   maybe(0.5) -> random_member(M, [of, '\'s', de]), D = relation(v(p), M, v(X))
+    ;   D = ou([relation(v(p), of, v(X)), relation(v(p), '\'s', v(X))]) ).
+requete_a_branche(ou(Ds)) :-
+    branche_alea(dr_x1, B), B = relationnelle(_, r(_, _, _, Ks), _, _),
+    ( maybe(0.3) -> branche_alea(dr_x2, B2), Bs = [B, B2] ; Bs = [B] ),
+    ( maybe(0.7) -> N = nom(v(p), Ks) ; cles(K2), N = nom(v(p), K2) ),
+    lemme(W), ( maybe(0.5) -> Autre = [type(v(p), W)] ; Autre = [] ),
+    append([[N], Autre, Bs], Ds).
+
+campagne_temoin(Graine, N) :-
+    set_random(seed(Graine)),
+    forall(between(1, N, _),
+           ( requete_a_branche(F), assertion(requetes:bien_formee(requete(g, F), [])),
+             melanger(F, F1), renommer(F1, F2), remplacer_mots(F2, G),
+             % melanger change l'ordre des membres : le contrôle compare la requête avant et après le seul renommage des mots
+             ( partition(F2, I), partition(G, I) -> true ; format(user_error, "~Ntémoin, graine ~w : ~q ~q~n", [Graine, F2, G]) ),
+             renommage_conforme(F2, G) )).
+
+:- begin_tests(temoin_branche).
+
+test(contre_exemple_partage_de_ks_garde_et_mots_changes) :-
+    contre_exemple(F),
+    forall(between(0, 200, Graine),
+           ( set_random(seed(Graine)), remplacer_mots(F, G),
+             G = ou([nom(v(p), Ks1), relationnelle(v(p), r(pluriel, T, Tetes, Ks2), v(dr_x1),
+                                                  [type(v(p), T2), relation(v(p), M, v(dr_x1)), nom(v(dr_x1), KsX)])]),
+             assertion(Ks1 == Ks2), assertion(T == T2), assertion(Tetes == [T]), assertion(M == of),
+             assertion(T \== martyr), assertion(KsX \== ['MOROCCO']),
+             renommage_conforme(F, G) )).
+% négatif : un renommage qui s'arrête à la branche (le défaut corrigé : le nom extérieur renommé seul) ne garde pas la partition, et
+% le contrôle le voit ; ce qui était distinct (clés du possesseur, clés de la notation) reste distinct
+test(un_renommage_arrete_a_la_branche_est_vu) :-
+    contre_exemple(F), F = ou([nom(V, _), B]),
+    G = ou([nom(V, [cle_neuve]), B]),
+    partition(F, I), partition(G, J), assertion(I \== J).
+test(les_contenus_distincts_restent_distincts) :-
+    contre_exemple(F),
+    forall(between(0, 50, Graine),
+           ( set_random(seed(Graine)), remplacer_mots(F, G),
+             G = ou([nom(_, Ks), relationnelle(_, _, _, [_, _, nom(_, KsX)])]),
+             sort(Ks, S), sort(KsX, SX), assertion(S \== SX) )).
+% limites : plusieurs lemmes dans Tetes (ensemble), deux marques, un mot de l'en-tête repris au dehors, deux branches ; l'en-tête ne
+% reçoit jamais le concept entier de la réserve
+test(limites_tetes_multiples_marques_mot_partage_dehors) :-
+    F = ou([nom(v(p), ['NOAH\'S SONS']), type(v(p), child),
+            relationnelle(v(p), r(singulier, fils, [son, child], ['NOAH\'S SONS']), v(dr_x1),
+                          [type(v(p), fils), ou([relation(v(p), de, v(dr_x1)), relation(v(p), d, v(dr_x1))]),
+                           nom(v(dr_x1), ['NOAH'])])]),
+    forall(between(0, 300, Graine),
+           ( set_random(seed(Graine)), melanger(F, F1), renommer(F1, F2), remplacer_mots(F2, G),
+             renommage_conforme(F2, G),
+             assertion(\+ ( sub_term(X, G), integer(X) )),
+             assertion(( sub_term(R, G), nonvar(R), R = relation(_, de, _) )),
+             assertion(( sub_term(R2, G), nonvar(R2), R2 = relation(_, d, _) )) )).
+% § 17.3 : un élément de Tetes et des clés de même graphie sont deux emplacements de sortes différentes. Positif : l'élément garde
+% l'image de Tete et du mot du dehors. Négatif : il ne reçoit pas l'image des clés. Limite : les clés égalent Tetes comme ensemble.
+test(un_element_de_tetes_n_est_pas_un_ensemble_de_cles) :-
+    Ks = [son, child],
+    F = ou([nom(v(p), Ks), type(v(p), child),
+            relationnelle(v(p), r(pluriel, son, [son, child], Ks), v(dr_x1),
+                          [type(v(p), son), relation(v(p), of, v(dr_x1)), nom(v(dr_x1), [son])])]),
+    forall(between(0, 100, Graine),
+           ( set_random(seed(Graine)), remplacer_mots(F, G),
+             renommage_conforme(F, G),
+             G = ou([nom(_, Cles), type(_, Dehors), relationnelle(_, r(_, T, [E1, E2], Cles2), _, [type(_, T2), _, nom(_, KsX)])]),
+             assertion(( E1 == T, T2 == T, E2 == Dehors, E1 \== E2 )),
+             assertion(( is_list(Cles), Cles2 == Cles )), assertion(( is_list(KsX), KsX \== Cles )),
+             assertion(( atom(E1), atom(E2) )),
+             % négatif : un renommage qui donnerait à Tetes l'image des clés romprait la partition, et le contrôle le verrait
+             G = ou([N1, N2, relationnelle(P, r(Nb, T, _, Cles2), X, As)]),
+             partition(F, I), partition(ou([N1, N2, relationnelle(P, r(Nb, T, Cles, Cles2), X, As)]), J), assertion(I \== J) )).
+test(generateur_temoin_branche_graine_fixee) :- campagne_temoin(2612, 500).
+test(generateur_temoin_branche_graine_variable) :- graine_variable(G), campagne_temoin(G, 500).
+
+:- end_tests(temoin_branche).
+
 % --- Sur les requêtes réellement compilées (sauté sans base) --------------------------------------------------------------------
 
 base_chemin(B) :-
@@ -473,7 +620,8 @@ test(invariance_sur_un_echantillon_de_suffisantes) :-
 % ==============================================================================================================================
 :- begin_tests(politique_identite).          % SPEC § 2 ; I-3 ; I-6
 
-sigs(L) :- findall(S, ( exemple(_, F), sig(F, S) ), L).
+% 1.10 : l'entrée d'arité 2 n'est admise que pour une signature sans paire libre ; les exemples qui en ont une sont écartés de ces listes
+sigs(L) :- findall(S, ( exemple(_, F), sig(F, S), identite_famille:paires_libres_de_signature(S, []) ), L).
 
 test(la_liste_est_vide_sur_la_branche) :- codage:familles_de_la_politique(E), assertion(E == []).
 test(liste_vide_identifiant_aucune) :-
@@ -506,7 +654,8 @@ test(chaque_famille_dit_signature_langue_empreinte) :-
     politique([[famille_justifiee(S2, fr), famille_justifiee(S1, en)]], P),
     assertion(length(P.familles, 2)),
     findall(S-L, ( member(F, P.familles), dict_pairs(F, _, Ps), pairs_keys(Ps, Ks),
-                   assertion(Ks == [empreinte, langue, signature]),
+                   assertion(Ks == [empreinte, langue, regime_identite, signature]),      % 1.10 : le régime s'ajoute
+                   assertion(F.regime_identite == "sans_objet"),
                    S = F.signature, L = F.langue, empreintes_du_couple(S, L, Hs), assertion(memberchk(F.empreinte, Hs)) ), SLs),
     msort(SLs, Obs), msort([S1-"en", S2-"fr"], Att), assertion(Obs == Att).
 % SPEC v0.2 : deux approbations de même signature et de langues différentes ont deux empreintes
@@ -966,6 +1115,7 @@ test(moteur_sur_les_paires_fixes, [forall(paire_fixe(Nom, F1, F2, Att))]) :-
 
 :- end_tests(revue_ce_signature).
 
+% 1.10 : ces signatures ont une paire libre (deux variables) ; l'approbation est celle qui admet toutes les preuves (coreference_comprise)
 :- begin_tests(revue_ce_approbation, [cleanup(vider_index)]).
 
 % positif : l'approbation justifie sa propre requête ; négatif : pas l'autre, dans les deux sens
@@ -973,23 +1123,23 @@ test(ce1_approuver_l_une_ne_justifie_pas_l_autre, [forall(member(W1-W2, [homme-f
     deux_types(W1, W1, Pareils), deux_types(W1, W2, Autres),
     forall(member(Approuvee-Autre, [Pareils-Autres, Autres-Pareils]),
            ( sig(Approuvee, S),
-             avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(Approuvee)), assertion(\+ justifiee_fr(Autre)) )) )).
+             avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], ( assertion(justifiee_fr(Approuvee)), assertion(\+ justifiee_fr(Autre)) )) )).
 test(ce1_au_codage_homme_femme_approuvee, [setup(index_ce1)]) :-
     coder_ce1(R0), assertion(R0 == ['HF'-etablissable, 'HH'-etablissable]),
     deux_types(homme, femme, F), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]], coder_ce1(R)), assertion(R == ['HF'-etabli, 'HH'-etablissable]).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], coder_ce1(R)), assertion(R == ['HF'-etabli, 'HH'-etablissable]).
 test(ce1_au_codage_homme_homme_approuvee, [setup(index_ce1)]) :-
     deux_types(homme, homme, F), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]], coder_ce1(R)), assertion(R == ['HF'-etablissable, 'HH'-etabli]).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], coder_ce1(R)), assertion(R == ['HF'-etablissable, 'HH'-etabli]).
 test(ce1_limite_la_partition_approuvee_vaut_pour_d_autres_mots) :-
     deux_types(homme, femme, F), sig(F, S), deux_types(lion, agneau, G), deux_types(lion, lion, H),
-    avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(G)), assertion(\+ justifiee_fr(H)) )).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], ( assertion(justifiee_fr(G)), assertion(\+ justifiee_fr(H)) )).
 test(ce2_approuver_une_relation_ne_justifie_pas_l_autre, [forall(member(R-R2, [de-tient, tient-de]))]) :-
     de_(R, F), de_(R2, G), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(F)), assertion(\+ justifiee_fr(G)) )).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], ( assertion(justifiee_fr(F)), assertion(\+ justifiee_fr(G)) )).
 test(ce2_limite_meme_relation_autres_mots_justifiee) :-
     de_(de, F), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]],
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]],
                    justifiee_fr(et([type(v(a), lion), type(v(b), ange), relation(v(a), de, v(b))]))).
 
 :- end_tests(revue_ce_approbation).

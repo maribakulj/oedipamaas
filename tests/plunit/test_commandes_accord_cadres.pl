@@ -362,7 +362,7 @@ test(roles_dans_classe) :-
 % l'import recopie en entier les deux licences en tête du fichier produit (R3), sur un monde miniature
 test(licences_recopiees) :-
     tmp_file(mini, D), make_directory(D),
-    maplist([Sd]>>(directory_file_path(D, Sd, P), make_directory(P)), [dict, prolog, vn, sortie]),
+    maplist({D}/[Sd]>>(directory_file_path(D, Sd, P), make_directory(P)), [dict, prolog, vn, sortie]),
     ecrire(D, 'dict/verb.Framestext', "1 Something ----s\n"),
     ecrire(D, 'dict/index.sense', "admire%2:37:00:: 01777210 1 0\n"),
     ecrire(D, 'LICENSE', "WordNet Release 3.0\nTHIS SOFTWARE AND DATABASE IS PROVIDED \"AS IS\" AND PRINCETON\n"),

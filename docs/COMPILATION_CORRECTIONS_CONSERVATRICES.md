@@ -870,9 +870,9 @@ le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests
 vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
 raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
 
-## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.8.1 du 31/12)
+## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.9 du 01/01)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (v0.7 et v0.7.1 pour D5 ; v0.8 et v0.8.1 pour M1, M2, M5 et les limites). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (v0.7 et v0.7.1 pour D5 ; v0.8 et v0.8.1 pour M1, M2, M5 et les limites ; v0.9 pour le degré, DEG). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
@@ -941,6 +941,14 @@ Tout autre mot non représenté est nommé, sans égard à sa forme : possessifs
 
 Un mot est représenté s'il porte la variable d'une entité ou d'un événement, ou si un atome **de son occurrence** le porte (la couverture de C2), y compris
 dans une référence coupée. Le nom d'une relation ou d'un rôle ne porte aucun mot.
+
+**Le degré (v0.9, DEG).** Une occurrence `ADJ` ou `ADV` avec `Degree=Cmp` ou `Degree=Sup`, dont la forme en minuscules diffère du lemme
+(« later » de `late`, « lower » de `low`), dit une relation à un autre terme ou à un ensemble. Le positif ne l'implique pas et n'en est pas une lecture
+(« later » n'implique pas « late »). Elle n'est représentée que si un atome de son occurrence porte sa **forme** : un nom, ou un terme dont les mots
+contiennent, à la suite, ceux de la forme (composé du lexique « lower berth », ou la forme elle-même). La variable, le lemme, une relation ou un lien ne
+suffisent pas : l'occurrence est alors dans le reste, donc nommée par `complement_non_represente`. La condition s'ajoute aux voies de représentation,
+elle n'en crée aucune : la règle ne fait que retirer. Elle vaut aussi pour un membre d'une unité représentée par sa tête. Les dispenses par la fonction
+et par la position ne changent pas. Une forme égale au lemme (« further », « most ») n'est pas concernée. Aucune liste de mots.
 
 **L'occurrence.** Un atome vient de l'occurrence d'un mot quand une de ses variables est dans la phrase du mot et que ce mot est l'occurrence de l'un de ses
 termes (type, nom, propriété, événement) :
@@ -1041,6 +1049,11 @@ introduit (`case`) ou par le lien (`mark`).
 - `definitions:segment_exemple/1`, que le compilateur et C2 emploient, prend encore « ex » ou « example » sans ponctuation pour une marque d'exemple : le
   corriger changerait des suffisantes, hors de FCR. Il ne reconnaît pas « e.g » suivi d'un point séparé, ni « p.ex » d'un seul jeton (découpages
   d'UDPipe) : ces marques et leurs exemples restent nommés.
+
+- **Degré (v0.9).** La règle lit le trait `Degree` et le lemme de l'analyseur : un comparatif analytique (« more open », « plus bas »), lu en deux mots,
+  et un comparatif que l'analyseur rend sans trait ou avec un lemme égal à la forme ne sont pas concernés. Aucune occurrence en français dans
+  `base_ref_3112t` (Stanza). Les atomes gardent le positif (`propriete(life, late)`) : la suffisante d'une ligne devenue `partielle` n'est pas corrigée.
+  Les types `individu`, `recit` et `gabarit` restent hors champ. Mesure : `docs/mesures/FCR_DEGRE_0101.md`.
 
 ### 13.3 Mesures (v0.6, index entiers ; « avant » = `main` b7818347 sans FCR)
 

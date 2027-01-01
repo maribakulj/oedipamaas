@@ -1,5 +1,5 @@
 /*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
-    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.9 du 01/01 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
 
     Le principe : un mot n'est dispensé de représentation que par SA FONCTION DANS L'ARBRE (étiquette, traits, relation de dépendance de
     l'analyseur), jamais par sa forme ni par sa classe de cause (I2, I3). La liste des dispenses par la fonction est FERMÉE. Ce module ne
@@ -55,6 +55,13 @@
                        plusieurs mots)
       reste(Classe)
             negation, particule, complement_pronominal, adposition, mot(Etiquette)
+
+    LE DEGRÉ (v0.9, DEG) : une occurrence ADJ ou ADV avec Degree=Cmp ou Degree=Sup dont la forme (en minuscules) diffère du lemme
+    (« later » de late, « lower » de low) dit une comparaison que le positif n'implique pas. Elle n'est REPRÉSENTÉE que si, de plus, un
+    atome DE SON OCCURRENCE porte sa FORME : un nom, ou un terme dont les mots contiennent, à la suite, ceux de la forme (un composé
+    « lower berth » ou la forme elle-même). La variable, le lemme, une relation ou un lien ne suffisent pas : elle est alors nommée (un
+    membre d'une unité représentée par sa tête compris). La règle ne fait que retirer ; les dispenses ne changent pas, et une forme égale
+    au lemme (« further », « most ») n'est pas concernée. Aucune liste de mots.
 
     L'OCCURRENCE (v0.4, v0.6) : un atome vient de l'occurrence d'un mot d'une phrase quand une de ses variables (e_P_I, v_P_I) est dans
     cette phrase et que ce mot est l'occurrence de l'un de ses termes (type, nom, propriété, événement) :
@@ -130,7 +137,9 @@ entree(Ctx, Occ, Cats, M-T, mot(P, I, F, Cat)) :-
     Occ = occ(P, Ms, Positions, _), M = mot(I, F, _, _, _, _, _, _, _),
     (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe)
     ;   memberchk(T-CatU, Cats),
-        (   I \== T, CatU = dispense(_), \+ herite_de_la_dispense(Ms, M) -> categorie_propre(Ctx, Occ, M, Cat) ; Cat = CatU )
+        (   I \== T, CatU = dispense(_), \+ herite_de_la_dispense(Ms, M) -> categorie_propre(Ctx, Occ, M, Cat)
+        ;   I \== T, CatU = represente(_), \+ forme_de_degre_portee(Ctx, Occ, M) -> classe_du_reste(Ms, M, Classe1), Cat = reste(Classe1)
+        ;   Cat = CatU )
     ).
 
 % v0.8.1, M1 : le membre auquel la dispense de la tête de son unité passe : d'une classe que le principe dispense déjà, et qui ne nie pas
@@ -146,7 +155,7 @@ coordonnant(Ms, I, Ecart) :- J is I + Ecart, memberchk(mot(J, _, _, 'CCONJ', _, 
 categorie_propre(Ctx, Occ, M, Cat) :-
     Occ = occ(_, Ms, _, _),
     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
-    ;   represente(Ctx, Occ, M, Comment) -> Cat = represente(Comment)
+    ;   represente(Ctx, Occ, M, Comment), forme_de_degre_portee(Ctx, Occ, M) -> Cat = represente(Comment)
     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
     ).
@@ -200,7 +209,7 @@ tete_de(Ms, H, M) :- H > 0, M = mot(H, _, _, _, _, _, _, _, _), memberchk(M, Ms)
 categorie_d_unite(Ctx, Occ, Paires, T, T-Cat) :-
     Occ = occ(_, Ms, _, _), M = mot(T, _, _, _, _, _, _, _, _), memberchk(M, Ms),
     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
-    ;   unite_representee(Ctx, Occ, Paires, M, Comment) -> Cat = represente(Comment)
+    ;   unite_representee(Ctx, Occ, Paires, M, Comment), forme_de_degre_portee(Ctx, Occ, M) -> Cat = represente(Comment)
     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
     ).
@@ -322,6 +331,24 @@ represente(Ctx, Occ, M, Comment) :-
     ;   definitions:lemme(L, M, W), atomes_de_l_occurrence(Ctx, Occ, M, As),
         requetes_iconclass:couvert_etendu(L, Ph, As, M, W) -> Comment = atome
     ).
+
+% v0.9, DEG : vrai pour tout mot sauf une occurrence de degré synthétique dont aucun atome de son occurrence ne porte la FORME
+forme_de_degre_portee(Ctx, Occ, M) :-
+    Ctx = ctx(L, _, _, _),
+    (   degre_synthetique(L, M) -> forme_portee(Ctx, Occ, M) ; true ).
+
+degre_synthetique(L, M) :-
+    M = mot(_, F, _, C, Tr, _, _, _, _), memberchk(C, ['ADJ', 'ADV']),
+    ( memberchk('Degree'='Cmp', Tr) ; memberchk('Degree'='Sup', Tr) ), !,
+    downcase_atom(F, Fm), definitions:lemme(L, M, W), Fm \== W.
+
+% un terme d'un atome de l'occurrence (nom, type, propriété…, jamais le nom d'une relation ou d'un rôle) dont les mots contiennent, à la
+% suite, ceux de la forme (comparés comme tous les mots : mots_du_terme/2)
+forme_portee(Ctx, Occ, M) :-
+    M = mot(_, F, _, _, _, _, _, _, _), mots_du_terme(F, Forme), Forme \== [],
+    atomes_de_l_occurrence(Ctx, Occ, M, As),
+    member(A, As), terme_de(A, T), mots_du_terme(T, Ws),
+    append(_, Fin, Ws), append(Forme, _, Fin), !.
 
 adposition(mot(_, _, _, C, _, _, D, _, _)) :-
     ( C == 'ADP' ; base(D, case) ), D \== 'compound:prt', \+ base(D, mark), !.

@@ -1,0 +1,174 @@
+diff --git a/oedipamaas/socle/bilan_mots.pl b/oedipamaas/socle/bilan_mots.pl
+index e5ff481d..e9d275c0 100644
+--- a/oedipamaas/socle/bilan_mots.pl
++++ b/oedipamaas/socle/bilan_mots.pl
+@@ -1,5 +1,5 @@
+ /*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
+-    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
++    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.9 du 01/01 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+ 
+     Le principe : un mot n'est dispensé de représentation que par SA FONCTION DANS L'ARBRE (étiquette, traits, relation de dépendance de
+     l'analyseur), jamais par sa forme ni par sa classe de cause (I2, I3). La liste des dispenses par la fonction est FERMÉE. Ce module ne
+@@ -54,6 +54,13 @@
+       reste(Classe)
+             negation, particule, complement_pronominal, adposition, mot(Etiquette)
+ 
++    LE DEGRÉ (v0.9, DEG) : une occurrence ADJ ou ADV avec Degree=Cmp ou Degree=Sup dont la forme (en minuscules) diffère du lemme
++    (« later » de late, « lower » de low) dit une comparaison que le positif n'implique pas. Elle n'est REPRÉSENTÉE que si, de plus, un
++    atome DE SON OCCURRENCE porte sa FORME : un nom, ou un terme dont les mots contiennent, à la suite, ceux de la forme (un composé
++    « lower berth » ou la forme elle-même). La variable, le lemme, une relation ou un lien ne suffisent pas : elle est alors nommée (un
++    membre d'une unité représentée par sa tête compris). La règle ne fait que retirer ; les dispenses ne changent pas, et une forme égale
++    au lemme (« further », « most ») n'est pas concernée. Aucune liste de mots.
++
+     L'OCCURRENCE (v0.4, v0.6) : un atome vient de l'occurrence d'un mot d'une phrase quand une de ses variables (e_P_I, v_P_I) est dans
+     cette phrase et que ce mot est l'occurrence de l'un de ses termes (type, nom, propriété, événement) :
+     * TERME COMPOSÉ (plusieurs morceaux : « two-wheeled », « coup de pied », un nom en plusieurs mots ; ou deux mots voisins écrits
+@@ -123,10 +130,12 @@ bilan_de_la_phrase(Ctx, P, Ms, Entrees) :-
+     maplist(entree(Ctx, Occ, Cats), Paires, Entrees).
+ 
+ entree(Ctx, Occ, Cats, M-T, mot(P, I, F, Cat)) :-
+-    Occ = occ(P, _, Positions, _), M = mot(I, F, _, _, _, _, _, _, _),
++    Occ = occ(P, Ms, Positions, _), M = mot(I, F, _, _, _, _, _, _, _),
+     (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe)
+     ;   memberchk(T-CatU, Cats),
+-        (   I \== T, dispensee_par_sa_fonction(CatU), membre_juge_seul(M) -> categorie_propre(Ctx, Occ, M, Cat) ; Cat = CatU )
++        (   I \== T, dispensee_par_sa_fonction(CatU), membre_juge_seul(M) -> categorie_propre(Ctx, Occ, M, Cat)
++        ;   I \== T, CatU = represente(_), \+ forme_de_degre_portee(Ctx, Occ, M) -> classe_du_reste(Ms, M, Classe1), Cat = reste(Classe1)
++        ;   Cat = CatU )
+     ).
+ 
+ % v0.8, M1 : la tête d'une unité dispensée par sa fonction (la fréquence, D1, est un choix de la spécification, pas une fonction)
+@@ -141,7 +150,7 @@ membre_plein(C) :- memberchk(C, ['NOUN', 'PROPN', 'VERB', 'ADJ', 'NUM', 'ADV']).
+ categorie_propre(Ctx, Occ, M, Cat) :-
+     Occ = occ(_, Ms, _, _),
+     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
+-    ;   represente(Ctx, Occ, M, Comment) -> Cat = represente(Comment)
++    ;   represente(Ctx, Occ, M, Comment), forme_de_degre_portee(Ctx, Occ, M) -> Cat = represente(Comment)
+     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
+     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
+     ).
+@@ -162,7 +171,7 @@ tete_de(Ms, H, M) :- H > 0, M = mot(H, _, _, _, _, _, _, _, _), memberchk(M, Ms)
+ categorie_d_unite(Ctx, Occ, Paires, T, T-Cat) :-
+     Occ = occ(_, Ms, _, _), M = mot(T, _, _, _, _, _, _, _, _), memberchk(M, Ms),
+     (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
+-    ;   unite_representee(Ctx, Occ, Paires, M, Comment) -> Cat = represente(Comment)
++    ;   unite_representee(Ctx, Occ, Paires, M, Comment), forme_de_degre_portee(Ctx, Occ, M) -> Cat = represente(Comment)
+     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
+     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
+     ).
+@@ -285,6 +294,24 @@ represente(Ctx, Occ, M, Comment) :-
+         requetes_iconclass:couvert_etendu(L, Ph, As, M, W) -> Comment = atome
+     ).
+ 
++% v0.9, DEG : vrai pour tout mot sauf une occurrence de degré synthétique dont aucun atome de son occurrence ne porte la FORME
++forme_de_degre_portee(Ctx, Occ, M) :-
++    Ctx = ctx(L, _, _, _),
++    (   degre_synthetique(L, M) -> forme_portee(Ctx, Occ, M) ; true ).
++
++degre_synthetique(L, M) :-
++    M = mot(_, F, _, C, Tr, _, _, _, _), memberchk(C, ['ADJ', 'ADV']),
++    ( memberchk('Degree'='Cmp', Tr) ; memberchk('Degree'='Sup', Tr) ), !,
++    downcase_atom(F, Fm), definitions:lemme(L, M, W), Fm \== W.
++
++% un terme d'un atome de l'occurrence (nom, type, propriété…, jamais le nom d'une relation ou d'un rôle) dont les mots contiennent, à la
++% suite, ceux de la forme (comparés comme tous les mots : mots_du_terme/2)
++forme_portee(Ctx, Occ, M) :-
++    M = mot(_, F, _, _, _, _, _, _, _), mots_du_terme(F, Forme), Forme \== [],
++    atomes_de_l_occurrence(Ctx, Occ, M, As),
++    member(A, As), terme_de(A, T), mots_du_terme(T, Ws),
++    append(_, Fin, Ws), append(Forme, _, Fin), !.
++
+ adposition(mot(_, _, _, C, _, _, D, _, _)) :-
+     ( C == 'ADP' ; base(D, case) ), D \== 'compound:prt', \+ base(D, mark), !.
+ 
+diff --git a/oedipamaas/socle/fidelite.pl b/oedipamaas/socle/fidelite.pl
+index d9ca5c7e..5e989696 100644
+--- a/oedipamaas/socle/fidelite.pl
++++ b/oedipamaas/socle/fidelite.pl
+@@ -132,7 +132,7 @@
+                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
+     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
+ 
+-    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8 ;
++    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.9 ;
+     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
+     l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
+     complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index 1ead3ae3..98f1af02 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -18,7 +18,9 @@
+       gabarit    une notation à nom construite sur un gabarit (25G3(PEAR-TREE) : « trees ») : le nom est la tête, le
+                  libellé du gabarit son genre ; en français, les mots de WOLF des sens anglais du nom
+       individu, recit   les noms (definitions.pl) ; les aspects (« ~ » et gabarits) en conjonction
+-      genre      genre(T), une alternative par tête
++      genre      genre(T), une alternative par mot de genre (les seuls mots de genre/1 et genre_mode/1, et les composés dont la
++                 tête est dans genre/1 ; en anglais, coupés aussi au trait d'union) ; le sujet du genre est perdu ; sans mot de genre,
++                 non_prise_en_charge (genre_sans_mot_de_genre)
+       attribut, concept, rubrique, « (...) », « (+…) »   non pris en charge à ce jalon (C8, C9)
+ 
+     Les corrections conservatrices C1 à C9 (chantier A ; fidelite.pl et docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md) ne font
+@@ -128,7 +130,9 @@ compiler_brute_(N, L, Levees, compilation(N, L, Type, Suff, Nec, Statut, Raisons
+     ->  Type = Type0, Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [R], Famille = Type0-aucune
+     ;   catch(compiler_(N, L, Type0, Type, F, Fn, Rs00), E, ( Rs00 = [exception(E)], F = aucune, Type = Type0 ))
+     ->  partition(est_nouvelle, Rs00, Nv0, Rs0),             % les raisons des corrections conservatrices
+-        (   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
++        (   F == sans_mot_de_genre                              % G2 : ni invalide ni un échec : aucune requête
++        ->  Suff = aucune, Nec = aucune, Statut = non_prise_en_charge, Raisons = [genre_sans_mot_de_genre], Famille = Type-aucune
++        ;   F == aucune -> Suff = aucune, Nec = aucune, Statut = invalide, Raisons = Rs0, Famille = Type-aucune
+         ;   S0 = requete(N, F), N0 = requete(N, Fn),
+             requetes:bien_formee(S0, Es), requetes:bien_formee(N0, Esn),
+             append([Es, Esn], Ef),
+@@ -220,13 +224,20 @@ compiler_(N, L, T, T, F, Fn, Rs) :- memberchk(T, [individu, recit]), !,
+     noms(N, L, Ks), Ks \== [],
+     aspects(N, L, Gs, Ra),
+     append([[nom(v(p), Ks)], Gs], Cs), et_ou_un(Cs, F), Fn = nom(v(p), Ks), Rs = Ra.
+-compiler_(N, L, genre, genre, F, F, Rs) :- !,
++% genre(W) dit ce qu'EST l'œuvre, le sujet du genre dit ce qu'elle MONTRE et le noyau n'a pas d'atome pour cela : seuls les mots de genre
++% (atome_de_genre/3, G1) sont dans la suffisante ; la nécessaire reste l'ancienne disjonction de tous les mots, plus faible (G3) ; sans aucun
++% mot de genre, pas de requête (G2 : F = sans_mot_de_genre, décidé par compiler_brute_/4)
++compiler_(N, L, genre, genre, F, Fn, Rs) :- !,
+     definitions:definition(N, L, def(_, Ex, _, _, _)),
+-    findall(genre(W), ( member(un_de(As), Ex), member(A, As), member(U, A), ( U = genre(W) ; U = mot(W) ) ), Gs0),
+-    sort(Gs0, Gs), Gs \== [], ou_ou_un(Gs, F),
+-    % C3 : seuls les mots de genre sont des prédicats sur l'œuvre ; tout autre mot plein (ou nom) est une condition de figuration
+-    % (le sujet du genre, « portraits of Christ ») que genre/1 n'exprime pas
+-    garde(c3, ( member(un_de(As), Ex), member(A, As), member(U, A), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs).
++    findall(U, ( member(un_de(As), Ex), member(A, As), member(U, A) ), Us),
++    findall(Ga, ( member(U, Us), atome_de_genre(L, U, Ga) ), Gs0), sort(Gs0, Gs),
++    findall(genre(W), ( member(U, Us), ( U = genre(W) ; U = mot(W) ) ), Gn0), sort(Gn0, Gn),
++    (   Gs == [] -> F = sans_mot_de_genre, Fn = aucune, Rs = []
++    ;   ou_ou_un(Gs, F), ou_ou_un(Gn, Fn),
++        % C3 (G4, critère inchangé, sans les composés) : tout autre mot plein (ou nom) est une condition de figuration (le sujet du
++        % genre, « portraits of Christ ») que genre/1 n'exprime pas
++        garde(c3, ( member(U, Us), \+ unite_de_genre(U) ), sujet_du_genre_non_representable, Rs)
++    ).
+ compiler_(N, L, scene, scene, F, Fn, Rs) :- !,
+     partie(N, L, Net, Ph), graphe(N, L, Net, Ph, Fs),
+     graphe_requete(Fs, Ph, all, Cs0, Ra0),
+@@ -261,6 +272,24 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
+     garde(c5, fidelite:contexte_coupe(L, Ws0, SsTous), contexte_coupe, Rc5),
+     append([Rs0, Rs1, Rg, Rp, Rs3, Rs4, Rc1, Rc5, Rv], Rs2), sort(Rs2, Rs).
+ 
++% atome_de_genre(+Langue, +Unite, -Atome) : G1. L'atome genre(W) que l'unité d'une définition donne à la suffisante : genre(W) ;
++% mot(W), W dans genre/1 ou genre_mode/1 ; mot(W), W composé de plusieurs mots dont la tête est dans genre/1 (un composé endocentrique est
++% une sorte de sa tête : dernier mot en anglais, coupé aux blancs et au trait d'union, « self-portrait » ; premier en français, coupé aux
++% blancs seuls, la tête d'un mot à trait d'union n'y étant pas d'un côté fixe ; une tête de deux mots n'est pas reconnue : abstention).
++% Toute autre unité (mot, nom) n'en donne pas
++atome_de_genre(_, genre(W), genre(W)).
++atome_de_genre(L, mot(W), genre(W)) :- mot_de_genre(L, W).
++
++mot_de_genre(_, W) :- unite_de_genre(mot(W)), !.
++mot_de_genre(L, W) :-
++    tete_du_compose(L, W, T), libelles_iconclass:genre(T), !.
++
++% tete_du_compose(+Langue, +Mot, -Tete) : la tête d'un composé d'au moins deux mots (échoue pour un mot simple)
++tete_du_compose(en, W, T) :- !,
++    split_string(W, " -", "", Ps0), exclude(==(""), Ps0, Ps), Ps = [_, _|_], last(Ps, P), atom_string(T, P).
++tete_du_compose(fr, W, T) :- !, atomic_list_concat([T, _|_], ' ', W).
++tete_du_compose(L, _, _) :- domain_error(langue, L).
++
+ % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
+ % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/3, comme outils/requetes/compiler_tout.pl)
+ % R5 (§ 6.3) : la même garde que compiler/3, et aucun échec silencieux : la notation demandée est toujours compilée par compiler/3

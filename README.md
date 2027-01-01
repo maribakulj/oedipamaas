@@ -33,8 +33,8 @@ empreintes déclarées, sinon le K est refusé (INV-R2). **Limite : les graines.
 graines précis (`graines.pl`, empreinte `483720be…`, 61 598 graines), tiré d'une base du 07/12. Ce fichier n'est pas dans
 le dépôt. `outils/k/graines_iconclass.pl` lancé sur une base actuelle en donne un autre (65 460 graines), que la
 validation refuse. Le K de production ne se reconstruit donc qu'avec ce fichier archivé, conservé dans les archives du
-projet. Sans lui, il n'est pas reconstructible depuis une base actuelle. Pour l'AAT, la configuration du dépôt déclare `explicit.zip`, que le Getty ne sert plus. Le K de production a été
-construit avec une extraction du Getty du 17/12 (`explicit_getty202612.zip`), elle aussi archivée par le projet. Le
+projet. Sans lui, il n'est pas reconstructible depuis une base actuelle. Pour l'AAT, les configurations de production du dépôt déclarent l'extraction SPARQL du Getty du 17/12
+(`explicit_getty202612.zip`, CC0), avec laquelle le K de production a été construit, archivée par le projet. Le
 `k.pl` inscrit l'empreinte de la configuration lue. Changer un chemin change donc ses octets : seules les configurations
 archivées avec le K de production le redonnent à l'identique. Puis :
 
@@ -147,7 +147,7 @@ oedipamaas-historique-0-2 expliquer base/ descriptions/exemple.json '11H(JEROME)
 
 ## Sources et licences
 
-Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (ODC-By 1.0), Wikidata (CC0), SWI-Prolog (BSD-2). Les liens morphosémantiques de WordNet (Princeton), compilés dans
+Iconclass (CC0), WordNet 3.0 (licence de Princeton), WOLF (CeCILL-C), DBnary (CC BY-SA 4.0), AAT (selon la distribution : ODC-By 1.0 pour les téléchargements LOD comme `explicit.zip` et l'extrait de la CI ; CC0 pour l'API et le point SPARQL `data.getty.edu/vocab`, d'où viennent les K de production depuis le 17/12 ; dans les deux cas, attribution : « Contains information from the Art & Architecture Thesaurus (AAT), Getty », avec la date de consultation ; voir [docs/LICENCE_AAT.md](docs/LICENCE_AAT.md)), Wikidata (CC0), SWI-Prolog (BSD-2). Les liens morphosémantiques de WordNet (Princeton), compilés dans
 la base, ont une licence non vérifiée : ils ne sont pas redistribués ([docs/INSTALLATION.md](docs/INSTALLATION.md)). Les modèles d'UDPipe, nécessaires
 au moteur, sont sous CC BY-NC-SA 4.0, une licence non commerciale. Pour la baseline 0.2, des modèles de phrases sous licence Apache-2.0 ou MIT.
 
@@ -155,3 +155,7 @@ Le dépôt est sous licence MIT, **sauf `tests/donnees_ci/`** : ces petits extra
 AAT) servent à tester la chaîne complète dans la CI et gardent chacun leur licence propre (CC0, licence de Princeton, CeCILL-C,
 CC BY-SA 4.0, ODC-By 1.0), dite dans `tests/donnees_ci/LICENCES.md` et dans le dossier de chacun. Les modèles d'UDPipe
 (CC BY-NC-SA 4.0) ne sont pas dans le dépôt : la CI les télécharge depuis leur source officielle.
+
+**Code tiers** : `oedipamaas/socle/json_fixe.pl` reprend une partie de `library(json)` de SWI-Prolog 11.0.3, sous licence BSD-2
+(Copyright (c) University of Amsterdam et al.) ; la notice complète est en tête de ce fichier et doit accompagner toute
+distribution, y compris compilée.

@@ -15,7 +15,7 @@
                     preuve_json/2            % +Dict, -Atome JSON
                   ]).
 
-:- use_module(library(json)).
+:- use_module(json_fixe).
 :- use_module(recherche).
 :- use_module(specialisation).
 
@@ -45,4 +45,4 @@ preuve_specialisation(Depart, N,
     sort(Ws, Mots).
 
 preuve_json(Dict, Atome) :-
-    with_output_to(atom(Atome), json_write_dict(current_output, Dict, [width(0)])).
+    with_output_to(atom(Atome), json_fixe_ecrire(current_output, Dict, [width(0)])).

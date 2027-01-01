@@ -376,8 +376,8 @@ test(statut_de_compilation_inconnu_refuse_en_1_6, [forall(member(CS, ["inconnue"
     [C0] = D0.codes, C = C0.put(compilation/statut, CS), D = D0.put(codes, [C]),
     valider_sortie(D, Es), assertion(Es \== []), assertion(erreur_sur_le_code(Es)).
 
-test(la_commande_ecrit_la_1_9) :-                             % SPEC A4 ; la 1.9 (politique et témoins)
-    version_protocole(V), assertion(V == "1.9").
+test(la_commande_ecrit_la_1_10) :-                            % SPEC A4 ; la 1.10 (identité et catégories)
+    version_protocole(V), assertion(V == "1.10").
 
 test(entree_acceptee_de_1_0_a_1_6, [forall(member(V, ["1.0", "1.5", "1.6"]))]) :-
     lire_entree(_{protocole: V, id: "a", texte: "Un lion."}, R, inconnu), assertion(R = ok(_)).
