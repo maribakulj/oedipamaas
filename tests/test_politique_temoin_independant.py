@@ -334,13 +334,13 @@ def test_usage_sans_lien_lexical(sans):
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# § 2 : la politique dans la sortie (liste vide), le protocole 1.9
+# § 2 : la politique dans la sortie (liste vide), le protocole écrit (1.10)
 # ----------------------------------------------------------------------------------------------------------------------
 
 def test_politique_vide_au_document_et_au_manifeste(sans):
     p = sans["manifeste"]["versions"]["politique"]
     assert p["identifiant"] == "aucune" and p["familles"] == [] and re.fullmatch(r"sha256:[0-9a-f]{64}", p["empreinte"]), p
-    assert all(o["protocole"] == "1.9" and o["versions"]["politique"] == p for o in sans["lignes"])
+    assert all(o["protocole"] == "1.10" and o["versions"]["politique"] == p for o in sans["lignes"])
     assert all(c["qualification"]["famille_justifiee"] is False for o in sans["lignes"] for c in o["codes"])
 
 
@@ -380,8 +380,9 @@ def sans_ajouts(codes):
     codes = copy.deepcopy(codes)
     for c in codes:
         c["usage"].pop("sans_lien_lexical", None)
+        c.pop("categorie", None)                      # la 1.10
         for p in c["satisfaction"]["preuves"]:
-            for k in ("temoins", "type_preuve", "sans_lien_lexical"):
+            for k in ("temoins", "type_preuve", "sans_lien_lexical", "identites"):
                 p.pop(k, None)
     return codes
 
@@ -440,7 +441,30 @@ def test_saint_georges_meme_signature_en_fr_et_en_en(signatures):
 
 
 @pytest.fixture(scope="module")
-def approuvees(sans, signatures, docs):
+def paires(dossier, signatures):
+    """1.10 : {signature: "aucune" | "simple" | "coargumentale"}, d'après ses paires libres : l'entrée d'arité 2 n'est admise que sans
+    paire libre ; une paire simple demande un régime ; une paire coargumentale n'est approuvable sous aucun."""
+    toutes = sorted({s for par_langue in signatures.values() for s in par_langue.values()})
+    fichier = dossier / "sigs_paires.jsonl"
+    ecrire_jsonl(fichier, [{"s": s} for s in toutes])
+    sortie = prolog(dossier, "paires", f"""
+:- use_module('{SOCLE}/codage', []).
+:- use_module('{SOCLE}/identite_famille').
+:- use_module(library(json)).
+:- initialization(main, main).
+main([F]) :- set_stream(user_output, encoding(utf8)), open(F, read, S, [encoding(utf8)]),
+    repeat, read_line_to_string(S, L), ( L == end_of_file -> ! ; atom_json_dict(L, D, []), atom_string(A, D.s), atom_string(A, Sig),
+        paires_libres_de_signature(Sig, Ps),
+        ( Ps == [] -> P = aucune ; memberchk(paire(_, _, coargumentale), Ps) -> P = coargumentale ; P = simple ),
+        json_write_dict(user_output, _{{s: Sig, p: P}}, [width(0)]), nl, fail ).
+""", fichier)
+    res = {x["s"]: x["p"] for x in (json.loads(l) for l in sortie.split("\n") if l.strip())}
+    assert set(res) == set(toutes)
+    return res
+
+
+@pytest.fixture(scope="module")
+def approuvees(sans, signatures, paires, docs):
     """Des signatures anglaises approuvées en anglais seulement : une « centrale », identique en français pour un code rendu dans
     les deux langues (cas central d'I-4), celle de saint Georges (nom propre, v0.2) et la moitié des autres (graine 2612) ; le
     reste n'est pas approuvé (autre schéma). La première est aussi approuvée dans la langue d'essai « essai » (voir avec)."""
@@ -450,15 +474,18 @@ def approuvees(sans, signatures, docs):
     assert communs, "aucun code rendu dans les deux langues avec la même signature"
     centrale = signatures["48C514" if "48C514" in communs else communs[0]]["en"]
     georges = signatures["11H(GEORGE)"]["en"]
-    autres = sorted({s["en"] for s in signatures.values() if "en" in s} - {centrale, georges})
+    assert paires[centrale] != "coargumentale" and paires[georges] != "coargumentale", (centrale, georges)
+    autres = sorted({s["en"] for s in signatures.values() if "en" in s and paires[s["en"]] != "coargumentale"} - {centrale, georges})
     assert len(autres) >= 2
     return list(dict.fromkeys([centrale, georges])) + random.Random(2612).sample(autres, len(autres) // 2)
 
 
 @pytest.fixture(scope="module")
-def avec(dossier, docs, approuvees):
+def avec(dossier, docs, approuvees, paires):
     entrees = [(s, "en") for s in approuvees] + [(approuvees[0], "essai")]       # v0.2 : tout atome de langue
-    terme = "[" + ", ".join(f"famille_justifiee({json.dumps(s)}, {lg})" for s, lg in entrees) + "]"
+    # 1.10 : sans paire libre, l'arité 2 ; avec des paires simples, le régime qui admet toutes les preuves
+    terme = "[" + ", ".join(f"famille_justifiee({json.dumps(s)}, {lg})" if paires[s] == "aucune"
+                            else f"famille_justifiee({json.dumps(s)}, {lg}, coreference_comprise)" for s, lg in entrees) + "]"
     r = commande(dossier, "avec", docs, politique=terme)
     r["par_id"] = {o["document"]: o for o in r["lignes"]}
     return r
@@ -521,6 +548,7 @@ def test_la_politique_ne_change_ni_statut_ni_preuves(sans, avec, docs):
         codes = copy.deepcopy(codes)
         for c in codes:
             c["qualification"].pop("famille_justifiee")
+            c["categorie"].pop("raison")          # 1.10 : la raison dit la première condition manquante, qui peut être la famille
         return codes
 
     for d in docs:

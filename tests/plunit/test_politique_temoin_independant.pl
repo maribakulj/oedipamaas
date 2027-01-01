@@ -472,7 +472,8 @@ test(invariance_sur_un_echantillon_de_suffisantes) :-
 % ==============================================================================================================================
 :- begin_tests(politique_identite).          % SPEC § 2 ; I-3 ; I-6
 
-sigs(L) :- findall(S, ( exemple(_, F), sig(F, S) ), L).
+% 1.10 : l'entrée d'arité 2 n'est admise que pour une signature sans paire libre ; les exemples qui en ont une sont écartés de ces listes
+sigs(L) :- findall(S, ( exemple(_, F), sig(F, S), identite_famille:paires_libres_de_signature(S, []) ), L).
 
 test(la_liste_est_vide_sur_la_branche) :- codage:familles_de_la_politique(E), assertion(E == []).
 test(liste_vide_identifiant_aucune) :-
@@ -505,7 +506,8 @@ test(chaque_famille_dit_signature_langue_empreinte) :-
     politique([[famille_justifiee(S2, fr), famille_justifiee(S1, en)]], P),
     assertion(length(P.familles, 2)),
     findall(S-L, ( member(F, P.familles), dict_pairs(F, _, Ps), pairs_keys(Ps, Ks),
-                   assertion(Ks == [empreinte, langue, signature]),
+                   assertion(Ks == [empreinte, langue, regime_identite, signature]),      % 1.10 : le régime s'ajoute
+                   assertion(F.regime_identite == "sans_objet"),
                    S = F.signature, L = F.langue, empreintes_du_couple(S, L, Hs), assertion(memberchk(F.empreinte, Hs)) ), SLs),
     msort(SLs, Obs), msort([S1-"en", S2-"fr"], Att), assertion(Obs == Att).
 % SPEC v0.2 : deux approbations de même signature et de langues différentes ont deux empreintes
@@ -962,6 +964,7 @@ test(moteur_sur_les_paires_fixes, [forall(paire_fixe(Nom, F1, F2, Att))]) :-
 
 :- end_tests(revue_ce_signature).
 
+% 1.10 : ces signatures ont une paire libre (deux variables) ; l'approbation est celle qui admet toutes les preuves (coreference_comprise)
 :- begin_tests(revue_ce_approbation, [cleanup(vider_index)]).
 
 % positif : l'approbation justifie sa propre requête ; négatif : pas l'autre, dans les deux sens
@@ -969,23 +972,23 @@ test(ce1_approuver_l_une_ne_justifie_pas_l_autre, [forall(member(W1-W2, [homme-f
     deux_types(W1, W1, Pareils), deux_types(W1, W2, Autres),
     forall(member(Approuvee-Autre, [Pareils-Autres, Autres-Pareils]),
            ( sig(Approuvee, S),
-             avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(Approuvee)), assertion(\+ justifiee_fr(Autre)) )) )).
+             avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], ( assertion(justifiee_fr(Approuvee)), assertion(\+ justifiee_fr(Autre)) )) )).
 test(ce1_au_codage_homme_femme_approuvee, [setup(index_ce1)]) :-
     coder_ce1(R0), assertion(R0 == ['HF'-etablissable, 'HH'-etablissable]),
     deux_types(homme, femme, F), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]], coder_ce1(R)), assertion(R == ['HF'-etabli, 'HH'-etablissable]).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], coder_ce1(R)), assertion(R == ['HF'-etabli, 'HH'-etablissable]).
 test(ce1_au_codage_homme_homme_approuvee, [setup(index_ce1)]) :-
     deux_types(homme, homme, F), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]], coder_ce1(R)), assertion(R == ['HF'-etablissable, 'HH'-etabli]).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], coder_ce1(R)), assertion(R == ['HF'-etablissable, 'HH'-etabli]).
 test(ce1_limite_la_partition_approuvee_vaut_pour_d_autres_mots) :-
     deux_types(homme, femme, F), sig(F, S), deux_types(lion, agneau, G), deux_types(lion, lion, H),
-    avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(G)), assertion(\+ justifiee_fr(H)) )).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], ( assertion(justifiee_fr(G)), assertion(\+ justifiee_fr(H)) )).
 test(ce2_approuver_une_relation_ne_justifie_pas_l_autre, [forall(member(R-R2, [de-tient, tient-de]))]) :-
     de_(R, F), de_(R2, G), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]], ( assertion(justifiee_fr(F)), assertion(\+ justifiee_fr(G)) )).
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]], ( assertion(justifiee_fr(F)), assertion(\+ justifiee_fr(G)) )).
 test(ce2_limite_meme_relation_autres_mots_justifiee) :-
     de_(de, F), sig(F, S),
-    avec_politique([[famille_justifiee(S, fr)]],
+    avec_politique([[famille_justifiee(S, fr, coreference_comprise)]],
                    justifiee_fr(et([type(v(a), lion), type(v(b), ange), relation(v(a), de, v(b))]))).
 
 :- end_tests(revue_ce_approbation).

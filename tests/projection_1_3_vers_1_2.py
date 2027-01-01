@@ -1,4 +1,4 @@
-"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), à la 1.5 (D0-b, D-r), à la 1.6 (étape 0 de la V1), à la 1.7 (deux rangs), à la 1.8 (les deux modes) et à la 1.9 (politique d'approbation et témoins), pour comparer la sortie à des références ÉCRITES EN 1.2.
+"""Projection 1.3 -> 1.2 de la sortie de la commande (F-27), étendue à la 1.4 (F-37, amendement A1), à la 1.5 (D0-b, D-r), à la 1.6 (étape 0 de la V1), à la 1.7 (deux rangs), à la 1.8 (les deux modes), à la 1.9 (politique d'approbation et témoins) et à la 1.10 (identité des entités et catégories), pour comparer la sortie à des références ÉCRITES EN 1.2.
 
 LA 1.9 (la politique d'approbation et les témoins, 26/12). La commande écrit le protocole 1.9 : la 1.8 plus `versions.politique` (lignes et manifeste),
 par preuve `temoins`, `type_preuve`, `sans_lien_lexical` (aussi dans les preuves de `diagnostic.preuves_avant_interruption`) et par code
@@ -85,7 +85,10 @@ PHRASE_QUALIFICATION_1_3 = ("; complet est décisionnel (suffisantes et vérific
 
 # La liste fermée de ce que la 1.3 ajoute à une ligne (§ 4), par niveau ; les autres changements sont des réécritures (protocole, qualification,
 # valeurs dérivées par la vue couplée), dites dans le docstring.
-VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9")
+VERSIONS_PROJETABLES = ("1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10")
+CLES_AJOUTEES_PAR_LA_1_10 = {"document": ("versions.politique.strates",), "code": ("categorie",), "preuve": ("identites",),
+                             "manifeste": ("codes_par_categorie",)}
+CLASSES_DE_CATEGORIE = {"etabli", "conditionnel_qualifie", "exploratoire_non_qualifie", "hors_categorie"}
 CLES_AJOUTEES_PAR_LA_1_9 = {"document": ("versions.politique",), "code": ("usage.sans_lien_lexical",),
                             "preuve": ("temoins", "type_preuve", "sans_lien_lexical"), "manifeste": ("versions.politique",)}
 CLES_POLITIQUE = {"identifiant", "empreinte", "familles"}
@@ -299,10 +302,48 @@ def _retirer_ajouts_1_9(ligne):
     return ligne
 
 
+def _retirer_politique_1_10(versions):
+    """La politique sans `strates` ni `regime_identite` des familles, obligatoires en 1.10 ; null (référence historique) laissé tel quel."""
+    _exiger(isinstance(versions, dict) and "politique" in versions, "versions.politique : champ obligatoire en 1.10")
+    v = versions["politique"]
+    if v is None:
+        return versions
+    _exiger(isinstance(v, dict) and isinstance(v.get("strates"), list) and isinstance(v.get("familles"), list)
+            and all(isinstance(f, dict) and "regime_identite" in f for f in v["familles"]),
+            f"versions.politique : strates et familles[].regime_identite obligatoires en 1.10, obtenu {v!r}")
+    familles = [{k: x for k, x in f.items() if k != "regime_identite"} for f in v["familles"]]
+    return {**versions, "politique": {**{k: x for k, x in v.items() if k != "strates"}, "familles": familles}}
+
+
+def _retirer_identites(preuve, ou):
+    _exiger(isinstance(preuve, dict) and isinstance(preuve.get("identites"), list), f"{ou}.identites : liste obligatoire en 1.10")
+    return {k: x for k, x in preuve.items() if k != "identites"}
+
+
+def _retirer_ajouts_1_10(ligne):
+    """Vérifie les champs ajoutés par la 1.10 (présence et forme), puis rend la ligne sans eux (copie)."""
+    ligne = copy.deepcopy(ligne)
+    ligne["versions"] = _retirer_politique_1_10(ligne.get("versions"))
+    for i, c in enumerate(ligne.get("codes") or []):
+        cat = c.get("categorie")
+        _exiger(isinstance(cat, dict) and set(cat) == {"classe", "raison", "strate"} and cat["classe"] in CLASSES_DE_CATEGORIE,
+                f"codes[{i}].categorie : {{classe, raison, strate}} obligatoire en 1.10, obtenu {cat!r}")
+        del c["categorie"]
+        c["satisfaction"]["preuves"] = [_retirer_identites(p, f"codes[{i}].satisfaction.preuves[{j}]")
+                                        for j, p in enumerate(c["satisfaction"]["preuves"])]
+    diagnostic = ligne.get("diagnostic")
+    if isinstance(diagnostic, dict):
+        for e in diagnostic.get("preuves_avant_interruption") or []:
+            e["preuves"] = [_retirer_identites(p, "diagnostic.preuves_avant_interruption") for p in e["preuves"]]
+    return ligne
+
+
 def projeter_ligne(ligne, *, vue_couplee=False):
-    """La ligne de sortie 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 ou 1.9 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
+    """La ligne de sortie 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9 ou 1.10 (dict, tel que relu) -> la ligne 1.2 (nouveau dict ; l'argument n'est pas modifié). Voir le docstring du module."""
     _exiger(isinstance(ligne, dict) and ligne.get("protocole") in VERSIONS_PROJETABLES,
             f"protocole : {VERSIONS_PROJETABLES} attendu, obtenu {ligne.get('protocole') if isinstance(ligne, dict) else ligne!r}")
+    if ligne["protocole"] == "1.10":
+        ligne = {**_retirer_ajouts_1_10(ligne), "protocole": "1.9"}                                      # la 1.10 = la 1.9 + identité et catégories
     if ligne["protocole"] == "1.9":
         ligne = {**_retirer_ajouts_1_9(ligne), "protocole": "1.8"}                                       # la 1.9 = la 1.8 + politique et témoins
     if ligne["protocole"] == "1.8":
@@ -356,10 +397,17 @@ def projeter_ligne(ligne, *, vue_couplee=False):
 
 
 def projeter_manifeste(m, *, vue_couplee=False):
-    """Le manifeste 1.3, 1.4, 1.5, 1.6, 1.7, 1.8 ou 1.9 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
+    """Le manifeste 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9 ou 1.10 (dict) -> le manifeste 1.2 : protocole "1.2", sans `incomplets_diagnostiques` (ni, en 1.4, `documents_sans_description`),
     `incomplets` couplé (somme)."""
     _exiger(isinstance(m, dict) and m.get("protocole") in VERSIONS_PROJETABLES,
             f"manifeste : protocole {VERSIONS_PROJETABLES} attendu, obtenu {m.get('protocole') if isinstance(m, dict) else m!r}")
+    if m["protocole"] == "1.10":
+        comptes = m.get("codes_par_categorie")
+        _exiger(isinstance(comptes, dict) and set(comptes) == CLASSES_DE_CATEGORIE
+                and all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in comptes.values()),
+                f"manifeste : codes_par_categorie : les quatre classes (entiers >= 0) attendues, obtenu {comptes!r}")
+        m = {**{k: x for k, x in m.items() if k != "codes_par_categorie"}, "protocole": "1.9",
+             "versions": _retirer_politique_1_10(m.get("versions"))}
     if m["protocole"] == "1.9":
         m = {**m, "protocole": "1.8", "versions": _retirer_politique(m.get("versions"))}
     if m["protocole"] == "1.8":

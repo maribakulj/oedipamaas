@@ -165,7 +165,7 @@ id_doc(Id, Nom, IdDoc) :- format(atom(IdDoc), "~w_~w", [Id, Nom]).
 
 :- begin_tests(d0b_protocole).
 
-test(p_version) :- protocole:version_protocole(V), assertion(V == "1.9").
+test(p_version) :- protocole:version_protocole(V), assertion(V == "1.10").
 
 % A2 amendé : la liste des champs documentés couvre la version en vigueur, et chaque entrée est bien écrite dans le document qu'elle cite
 test(a2_champs_documentes_a_jour) :-
@@ -244,10 +244,10 @@ test(a1_lecture_ecrite) :-
     (   Pbs == [] -> true ; forall(member(P, Pbs), format(user_error, "  écart : ~p~n", [P])) ),
     assertion(Pbs == []).
 
-test(a1_protocole_1_9) :-
+test(a1_protocole_1_10) :-
     a1_lot(Sorties-M),
-    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.9" ))),
-    assertion(( get_dict(protocole, M, MP), MP == "1.9" )).
+    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.10" ))),
+    assertion(( get_dict(protocole, M, MP), MP == "1.10" )).
 
 % A2 : le chemin historique : mêmes empreintes, aucun champ ni sous-champ hors de ceux que documente le protocole en vigueur (A2-D0b)
 test(a2_chemin_historique_inchange) :-
@@ -420,7 +420,7 @@ test(a5_ligne_1_5_valide) :-
     forall(member(S, Sorties),
            (   protocole:valider_sortie(S, Es), get_dict(document, S, Id),
                (   Es == [] -> true ; format(user_error, "  écart : ~w : ~p~n", [Id, Es]), fail ) )),
-    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.9" ))),
+    forall(member(S, Sorties), assertion(( get_dict(protocole, S, P), P == "1.10" ))),
     forall(member(S, Sorties), assertion(get_dict(lecture, S, _))).
 
 % une ligne avec texte de figure sans `lecture` est refusée, et l'erreur nomme `lecture`
@@ -457,6 +457,15 @@ m_en_trop(L, L1) :- L1 = L.put(autre_cle, "x").
 m_sans(K, L, L1) :- del_dict(K, L, _, L1).
 m_remplace(V, _, V).
 
+% la 1.10 ajoute, par code, categorie et, par preuve, identites (versions.politique est retiré en entier avec les champs 1.9)
+sans_champs_1_10(S0, S) :-
+    get_dict(codes, S0, Cs0), maplist(sans_categorie_1_10, Cs0, Cs), S = S0.put(codes, Cs).
+sans_categorie_1_10(C0, C) :-
+    del_dict(categorie, C0, _, C1),
+    get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(del_dict_identites, Ps0, Ps),
+    C = C1.put(satisfaction, S0.put(preuves, Ps)).
+del_dict_identites(P0, P) :- del_dict(identites, P0, _, P).
+
 % la ligne écrite (1.8) sans ce que la 1.7 et la 1.8 ajoutent : usage.rang, rang des preuves, versions.k_rangs, versions.second_rang
 % la 1.9 ajoute versions.politique, usage.sans_lien_lexical et, par preuve, temoins, type_preuve et sans_lien_lexical
 sans_champs_1_9(S0, S) :-
@@ -481,7 +490,7 @@ preuve_sans_rang_1_7(P0, P) :- del_dict(rang, P0, R, P), assertion(R == 1).
 
 % les versions antérieures restent valides : la même ligne, étiquetée 1.4 et sans `lecture`
 test(a5_accepte_1_4_sans_lecture) :-
-    ligne_1_5(S19), sans_champs_1_9(S19, S17), sans_champs_1_7(S17, S), del_dict(lecture, S, _, S0), S1 = S0.put(protocole, "1.4"),
+    ligne_1_5(S110), sans_champs_1_10(S110, S19), sans_champs_1_9(S19, S17), sans_champs_1_7(S17, S), del_dict(lecture, S, _, S0), S1 = S0.put(protocole, "1.4"),
     protocole:valider_sortie(S1, Es),
     (   Es == [] -> true ; format(user_error, "  écart : ~p~n", [Es]) ),
     assertion(Es == []).
