@@ -202,7 +202,7 @@ test(a_l_execution_le_canal_ne_charge_que_le_canal) :-
     assertion(St == exit(0)), assertion(E == ""),
     split_string(T, "\n", "", Ls), maplist([L, A]>>atom_string(A, L), Ls, Charges),
     assertion(( member(C, Charges), dans(Canal, C) )),
-    include([C]>>( dans(O, C), \+ dans(Canal, C) ), Charges, Intrus), assertion(Intrus == []).
+    include({O, Canal}/[C]>>( dans(O, C), \+ dans(Canal, C) ), Charges, Intrus), assertion(Intrus == []).
 
 % négatif : un import, un import vide, un fichier sans module, un include (dans les deux sens et depuis k/configs), un consult dans un corps
 % de clause (par le texte) sont tous vus

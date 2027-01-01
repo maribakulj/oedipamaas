@@ -447,8 +447,8 @@ test(c7_limites_de_la_periode, forall(member(O, [16777215, 16777216, 16777217]))
 
 % C7, négatif : un octet de plus après la période change le condensat (jamais celui d'un préfixe)
 test(c7_un_octet_de_plus_change_le_condensat) :-
-    sur_un_fichier(16777216, [F1, _]>>dans_un_fil(hacher_sous_charge(F1, 50, 0), R1)),
-    sur_un_fichier(16777217, [F2, _]>>dans_un_fil(hacher_sous_charge(F2, 50, 0), R2)),
+    sur_un_fichier(16777216, {R1}/[F1, _]>>dans_un_fil(hacher_sous_charge(F1, 50, 0), R1)),
+    sur_un_fichier(16777217, {R2}/[F2, _]>>dans_un_fil(hacher_sous_charge(F2, 50, 0), R2)),
     assertion(R1 = condensat(_)), assertion(R2 = condensat(_)), assertion(R1 \== R2).
 
 % C2, C7, propriété : tailles, déchets et vivant tirés (graine)

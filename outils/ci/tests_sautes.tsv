@@ -3,6 +3,7 @@ test_analyse_corrigee_base.pl	libelles	configure	OEDIPAMAAS_BASE (wordnet.qlf, l
 test_analyse_corrigee_spec.pl	spec_statut_base	base_disponible	OEDIPAMAAS_BASE (wordnet.qlf, iconclass.qlf, libelles_lus.qlf|libelles_lus.pl)
 test_autochargement_chaine_ci.pl	autochargement_chaine_ci	chaine_ou_saut	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE + OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_autochargement_chaine_ci.pl	journal_des_temoins:echeances_tirees_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
+test_autochargement_chaine_ci_rp.pl	autochargement_sous_delai	chaine_ou_saut	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE + OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_autochargement_imports_paresseux.pl	forme_de_declaration_inconnue:formes_tirees_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
 test_autochargement_imports_paresseux.pl	garde_de_toute_interrogation:pannes_tirees_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
 test_autochargement_imports_paresseux.pl	imports_paresseux:graphes_tires_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
@@ -116,6 +117,17 @@ test_defauts_ressource.pl	c14_compiler_tout	base_disponible	OEDIPAMAAS_BASE (ico
 test_defauts_ressource.pl	c14_index_complet	index_complet_disponible	OEDIPAMAAS_INDEX_C14 + OEDIPAMAAS_INDEX_SANS_C14 + OEDIPAMAAS_REGISTRE (défaut /home/user/donnees/registre_ressources/registre.jsonl)
 test_defauts_ressource.pl	c14_lecteur_reel	registre_reel(_)	OEDIPAMAAS_REGISTRE (défaut /home/user/donnees/registre_ressources/registre.jsonl)
 test_defauts_ressource_dev.pl	c14_cles_importees	base_disponible_dev	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, defauts_ressource.pl)
+test_designation_relationnelle_impl.pl	dr_base	base_presente	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE
+test_designation_relationnelle_spec.pl	dr_commande_designees	prerequis_commande	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_designation_relationnelle_spec.pl	dr_commande_non_designees	prerequis_commande	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_designation_relationnelle_spec.pl	dr_commande_sans_debordement	prerequis_commande	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_designation_relationnelle_spec.pl	dr_compilation	base_presente	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl
+test_designation_relationnelle_spec.pl	dr_compilation_noyau	base_presente	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl
+test_designation_relationnelle_spec.pl	dr_lecteur_contrat	base_presente	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl
+test_designation_relationnelle_spec.pl	dr_lecteur_noyau	base_presente	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl
+test_designation_relationnelle_spec.pl	dr_lecteur_personne	base_presente	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl
+test_designation_relationnelle_spec.pl	dr_lecteur_personne_generateur	sources_presentes	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl + OEDIPAMAAS_WN_PROLOG (défaut /home/user/donnees/prolog) avec wn_s.pl + OEDIPAMAAS_WOLF
+test_designation_relationnelle_spec.pl	dr_lecteur_traits	base_presente	OEDIPAMAAS_BASE_DR (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5) avec requetes_index.pl
 test_discours.pl	discours_chemin_du_noyau	chaine_ou_saut	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_discours.pl	discours_d1_recit	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
 test_discours.pl	discours_d2_praticien	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
@@ -126,6 +138,7 @@ test_discours.pl	discours_invariants	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, re
 test_discours.pl	discours_options_seules	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
 test_discours.pl	discours_reunion	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
 test_discours.pl	discours_titres	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_dr_oracle_tete_wordnet.pl	dr_tete_personne_integrale	disponibles	OEDIPAMAAS_WN_PROLOG (défaut /home/user/donnees/prolog) avec wn_s.pl + OEDIPAMAAS_WOLF (défaut /home/user/donnees/ressources/omw/omw-1.4/fra/wn-data-fra.tab)
 test_e2_passe_narratif.pl	e2_commande	groupe_voulu(e2_commande)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_e2_passe_narratif.pl	e2_validateur_b2	groupe_voulu(e2_validateur_b2)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_fcr_spec.pl	fcr_adverbes	base_donnee	OEDIPAMAAS_BASE
@@ -224,6 +237,7 @@ test_option_coordination_chaine_ci.pl	chaine_ci_option_defaut	chaine_voulue	hors
 test_option_coordination_chaine_ci.pl	chaine_ci_produits_sans_option	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
 test_option_coordination_chaine_ci.pl	chaine_ci_sans_avec_sans	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
 test_option_coordination_chaine_ci.pl	chaine_ci_sans_option	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_ordre_designation_fcr.pl	ordre_designation_base	base_ou_saut	OEDIPAMAAS_BASE (requetes_index.pl, requetes_index.code.empreinte) + index compilé avec la désignation relationnelle
 test_paires.pl	paires	udpipe_configure	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_politique_temoin_independant.pl	signature_requetes_compilees	base_chemin(_)	OEDIPAMAAS_BASE_CHEMIN (défaut /home/user/donnees/chemin_2612/base) avec requetes_index.pl
 test_portee_codes.pl	portee_codes_historique	prerequis_historique	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
@@ -264,7 +278,25 @@ test_requete_fermee_substitution.pl	rfss_revue_genre	rfss_udpipe	OEDIPAMAAS_UDPI
 test_requete_fermee_substitution.pl	rfss_revue_restriction_sans_effet	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_requete_fermee_substitution.pl	rfss_revue_sortie_partielle	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_requete_fermee_substitution.pl	rfss_sens	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_rp_impl.pl	rp_base	base_donnee	OEDIPAMAAS_BASE
+test_rp_nombre_spec.pl	rp_nombre_acces_public	prerequis_acces	OEDIPAMAAS_BASE (noms_joints_index.pl, definitions_index.pl, requetes_index.pl, wordnet.qlf) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_rp_nombre_spec.pl	rp_nombre_commande	prerequis_commande	OEDIPAMAAS_BASE (noms_joints_index.pl, definitions_index.pl, requetes_index.pl, wordnet.qlf) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_rp_v3_spec.pl	rp_v32_nom_complet	base_donnee	OEDIPAMAAS_BASE
+test_rp_v3_spec.pl	rp_v32_pertes_declarees	base_donnee	OEDIPAMAAS_BASE
+test_rp_v3_spec.pl	rp_v3_a_decider_relation	deux_bases	OEDIPAMAAS_BASE + OEDIPAMAAS_BASE_AVANT (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/avant)
+test_rp_v3_spec.pl	rp_v3_bout_en_bout	base_donnee	OEDIPAMAAS_BASE
+test_rp_v3_spec.pl	rp_v3_bout_en_bout_faux	base_donnee	OEDIPAMAAS_BASE
+test_rp_v3_spec.pl	rp_v3_generateur	base_donnee	OEDIPAMAAS_BASE
+test_rp_v3_spec.pl	rp_v3_invariants	deux_bases	OEDIPAMAAS_BASE + OEDIPAMAAS_BASE_AVANT (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/avant)
+test_rp_v3_spec.pl	rp_v3_lexique	deux_bases	OEDIPAMAAS_BASE + OEDIPAMAAS_BASE_AVANT (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/avant)
+test_rp_v3_spec.pl	rp_v3_limites	base_donnee	OEDIPAMAAS_BASE
+test_rp_v3_spec.pl	rp_v3_listes	deux_bases	OEDIPAMAAS_BASE + OEDIPAMAAS_BASE_AVANT (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/avant)
+test_rp_v3_spec.pl	rp_v3_partage	deux_bases	OEDIPAMAAS_BASE + OEDIPAMAAS_BASE_AVANT (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/avant)
+test_rp_v3_spec.pl	rp_v3_preconditions	deux_bases	OEDIPAMAAS_BASE + OEDIPAMAAS_BASE_AVANT (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/avant)
+test_rp_v3_spec.pl	rp_v3_sans_determinant	base_donnee	OEDIPAMAAS_BASE
+test_rp_v3_spec.pl	rp_v3_sans_x	deux_bases	OEDIPAMAAS_BASE + OEDIPAMAAS_BASE_AVANT (défaut /home/user/donnees/campagne_b_1912/lot_rp/bases/avant)
 test_separation_couches.pl	couche_n:le_prototype_n_ne_contient_aucun_code	exists_directory(_)	le prototype narratif, hors dépôt (docs/TESTS_BASE_INTEGRALE.md)
+test_signature_politique_impl.pl	signature_index	index_present	OEDIPAMAAS_BASE (requetes_index.pl)
 test_sujets_acceptation.pl	s1_processus_separe:x0_sortie_de_figure_identique_canal_lance_ou_non	figure_executable	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_sujets_impl.pl	construction_reelle	exists_directory('/home/user/donnees/iconclass-data')	/home/user/donnees/iconclass-data
 test_sujets_impl.pl	decisions_7ter:d11_la_liste_integree_egale_la_liste_fermee_du_manifeste_v2	exists_file('/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json')	/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json

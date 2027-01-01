@@ -42,6 +42,10 @@ chaine_ci([fichier('OEDIPAMAAS_CI_BASE'), fichier('OEDIPAMAAS_UDPIPE'), fichier(
 commande_base([base('requetes_index.pl'), fichier('OEDIPAMAAS_UDPIPE'), fichier('OEDIPAMAAS_MODELES')]).
 lecteur_base([var('OEDIPAMAAS_BASE'), fichier('OEDIPAMAAS_UDPIPE'), fichier('OEDIPAMAAS_MODELES')]).
 
+base_integrale_rp([base('noms_joints_index.pl'), base('definitions_index.pl'), base('requetes_index.pl'), base('wordnet.qlf')]).
+base_dr(defaut('OEDIPAMAAS_BASE_DR', '/home/user/donnees/campagne_b_1912/lot_rp/bases/apres_dr5', 'requetes_index.pl')).
+wordnet_prolog(defaut('OEDIPAMAAS_WN_PROLOG', '/home/user/donnees/prolog', 'wn_s.pl')).
+
 % --- raisons « hors contrôle » ---------------------------------------------------------------------------------------
 graine(hors('graine variable, tirée seulement si elle est donnée')).
 extraits(hors('chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale')).
@@ -59,6 +63,9 @@ developper(J, Es) :- jeu(J, Es), !.
 developper(E, [E]).
 
 jeu(udpipe, Es) :- udpipe(Es).
+jeu(base_integrale_rp, Es) :- base_integrale_rp(Es).
+jeu(base_dr, [E]) :- base_dr(E).
+jeu(wordnet_prolog, [E]) :- wordnet_prolog(E).
 jeu(base_std, Es) :- base_std(Es).
 jeu(base_pl, Es) :- base_pl(Es).
 jeu(base_index, Es) :- base_index(Es).
@@ -72,6 +79,7 @@ r('test_analyse_corrigee_base.pl', configure, donnees, [base('wordnet.qlf'), bas
 r('test_analyse_corrigee_spec.pl', base_disponible, donnees, [base('wordnet.qlf'), base('iconclass.qlf'), base('libelles_lus.qlf', 'libelles_lus.pl')]).
 r('test_autochargement_chaine_ci.pl', getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _), graine, [var('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT')]).
 r('test_autochargement_chaine_ci.pl', chaine_ou_saut, extraits, [var('OEDIPAMAAS_CI_CHAINE'), chaine_ci]).
+r('test_autochargement_chaine_ci_rp.pl', chaine_ou_saut, extraits, [var('OEDIPAMAAS_CI_CHAINE'), chaine_ci]).
 r('test_autochargement_imports_paresseux.pl', getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _), graine, [var('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT')]).
 r('test_autochargement_resolution.pl', getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _), graine, [var('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT')]).
 r('test_bout_en_bout.pl', configure, donnees, [lecteur_base]).
@@ -110,8 +118,14 @@ r('test_defauts_ressource.pl', index_complet_disponible, donnees,
 r('test_defauts_ressource.pl', registre_reel(_), donnees, [registre]).
 r('test_defauts_ressource_dev.pl', base_disponible_dev, donnees,
   [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('defauts_ressource.pl')]).
+r('test_designation_relationnelle_impl.pl', base_presente, donnees, [base('requetes_index.pl'), fichier('OEDIPAMAAS_UDPIPE')]).
+r('test_designation_relationnelle_spec.pl', base_presente, donnees, [base_dr]).
+r('test_designation_relationnelle_spec.pl', prerequis_commande, donnees, [base_dr, udpipe]).
+r('test_designation_relationnelle_spec.pl', sources_presentes, donnees, [base_dr, wordnet_prolog, fichier('OEDIPAMAAS_WOLF')]).
 r('test_discours.pl', base_la(_), donnees, [base('wordnet.qlf'), base('ressources.qlf')]).
 r('test_discours.pl', chaine_ou_saut, donnees, [base('wordnet.qlf'), base('ressources.qlf'), udpipe]).
+r('test_dr_oracle_tete_wordnet.pl', disponibles, donnees,
+  [wordnet_prolog, defaut('OEDIPAMAAS_WOLF', '/home/user/donnees/ressources/omw/omw-1.4/fra/wn-data-fra.tab', '')]).
 r('test_e2_passe_narratif.pl', groupe_voulu(_), donnees, [chaine_ci]).
 r('test_fcr_spec.pl', base_donnee, donnees, [var('OEDIPAMAAS_BASE')]).
 r('test_fcr_spec.pl', definitions_donnees, donnees,
@@ -161,6 +175,8 @@ r('test_optim_conformite.pl', base_disponible, donnees, [base('requetes_index.pl
 r('test_option_coordination.pl', base_disponible, donnees,
   [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('libelles_lus.pl')]).
 r('test_option_coordination_chaine_ci.pl', chaine_voulue, extraits, [var('OEDIPAMAAS_CI_CHAINE')]).
+r('test_ordre_designation_fcr.pl', base_ou_saut, donnees,
+  [base('requetes_index.pl'), base('requetes_index.code.empreinte'), autre('index compilé avec la désignation relationnelle')]).
 r('test_paires.pl', udpipe_configure, donnees, [udpipe]).
 r('test_politique_temoin_independant.pl', base_chemin(_), donnees,
   [defaut('OEDIPAMAAS_BASE_CHEMIN', '/home/user/donnees/chemin_2612/base', 'requetes_index.pl')]).
@@ -183,6 +199,13 @@ r('test_rangs_spec.pl', donnees_reelles_presentes, donnees,
 r('test_renforcement_base.pl', base_disponible, donnees, [base_std]).
 r('test_renforcement_base.pl', outil_disponible, donnees, [base_std]).
 r('test_renforcement_limites_spec.pl', outil_disponible, donnees, [base_std]).
+r('test_rp_impl.pl', base_donnee, donnees, [var('OEDIPAMAAS_BASE')]).
+r('test_rp_nombre_spec.pl', prerequis_acces, donnees, [base_integrale_rp, udpipe]).
+r('test_rp_nombre_spec.pl', prerequis_commande, donnees, [base_integrale_rp, udpipe]).
+r('test_rp_v3_spec.pl', base_donnee, donnees, [var('OEDIPAMAAS_BASE')]).
+r('test_rp_v3_spec.pl', deux_bases, donnees,
+  [var('OEDIPAMAAS_BASE'), defaut('OEDIPAMAAS_BASE_AVANT', '/home/user/donnees/campagne_b_1912/lot_rp/bases/avant', '')]).
+r('test_signature_politique_impl.pl', index_present, donnees, [base('requetes_index.pl')]).
 r('test_requete_fermee.pl', udpipe_present, donnees, [udpipe]).
 r('test_requete_fermee_spec.pl', rfs_udpipe, donnees, [udpipe]).
 r('test_requete_fermee_substitution.pl', rfss_udpipe, donnees, [udpipe]).
@@ -201,6 +224,7 @@ r('test_verificateur_p2.pl', donnees_reelles(_, _), donnees, [fichier('OEDIPAMAA
 r('test_verificateur_p2_conformite.pl', reelles_reglees, donnees,
   [var('OEDIPAMAAS_P2_BASE'), var('OEDIPAMAAS_P2_K'), var('OEDIPAMAAS_P2_ENTREE')]).
 
+r('test_autochargement_chaine_ci_rp.pl', getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _), graine, [var('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT')]).
 r('test_d0_titre.pl', getenv('OEDIPAMAAS_GRAINE_D0', _), graine, [var('OEDIPAMAAS_GRAINE_D0')]).
 r('test_f27_decouplage.pl', main_disponible, donnees, [autre('le commit de référence de main dans l\'historique git (clone complet)')]).
 r('test_garde_parallele_chaine_ci.pl', getenv('OEDIPAMAAS_GRAINE_GARDE', _), graine, [var('OEDIPAMAAS_GRAINE_GARDE')]).

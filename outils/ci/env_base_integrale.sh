@@ -13,8 +13,8 @@ export OEDIPAMAAS_C24_CANDIDATS="$_d/tri_3112/idx/C24_reconstruite.tsv"
 export OEDIPAMAAS_INDEX_AVANT_LOT3="$_d/tri_3112/idx/base_227b0e48/requetes_index.pl"
 export OEDIPAMAAS_INDEX_APRES_LOT3="$_d/tri_3112/idx/base_d883734b/requetes_index.pl"
 export OEDIPAMAAS_MESURE_LOT3="$_d/lot3_mesure"
-# Héritage des noms (test_heritage_noms) : base d'avant E-H (UDPipe) ; index Stanza sans E-H (invariant 73A237)
-export OEDIPAMAAS_HERITAGE_BASE="$_d/base_ref_2712b"
+# Héritage des noms (test_heritage_noms) : base d'avant E-H (UDPipe), avec les listes de noms de R-P ; index Stanza sans E-H (invariant 73A237)
+export OEDIPAMAAS_HERITAGE_BASE="$_d/base_rp_avant_eh"
 export OEDIPAMAAS_HERITAGE_AVANT_STANZA="$_d/tri_3112/idx/base_sansEH/requetes_index.pl"
 # D0-b A1 et D-r R3 (test_d0b_genres, test_d_r_recit) : la base des références 1.4 (19/12)
 export OEDIPAMAAS_BASE_REF_1912="$_d/base_ref_d0b"
@@ -25,8 +25,13 @@ export OEDIPAMAAS_K="$_d/k_production_p1/passe1"
 export OEDIPAMAAS_REGISTRE="$_d/registre_ressources/registre.jsonl"
 # Témoin indépendant de la politique (test_politique_temoin_independant) : la base du chemin complet (base_ref_2612d, copie)
 export OEDIPAMAAS_BASE_CHEMIN="$_d/base_ref_2612d"
+# WordNet 3.0 Prolog et WOLF intégraux (désignation relationnelle) ; une valeur déjà posée est gardée
+: "${OEDIPAMAAS_WOLF:=$_d/wolf/wn-data-fra.tab}"
+: "${OEDIPAMAAS_WN_PROLOG:=$_d/wnprolog/prolog}"
+export OEDIPAMAAS_WOLF OEDIPAMAAS_WN_PROLOG
 # La base contrôlée elle-même, sous ses deux autres noms : OEDIPAMAAS_CI_BASE (groupes de commande de test_d0_titre,
-# test_d0b_dr_impl, test_e2_passe_narratif, comme la seconde passe de nuit.yml) et OEDIPAMAAS_BASE_DR (désignation relationnelle)
+# test_d0b_dr_impl, test_e2_passe_narratif, comme la seconde passe de nuit.yml) et OEDIPAMAAS_BASE_DR (désignation
+# relationnelle : sans elle, ses groupes dr_lecteur*, dr_compilation* et dr_commande* sont sautés)
 if [ -n "${OEDIPAMAAS_BASE:-}" ]; then
   export OEDIPAMAAS_CI_BASE="$OEDIPAMAAS_BASE" OEDIPAMAAS_BASE_DR="$OEDIPAMAAS_BASE"
 else

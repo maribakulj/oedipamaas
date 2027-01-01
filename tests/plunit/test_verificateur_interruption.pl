@@ -191,7 +191,7 @@ limites_internes_alea(CasBase, Module, Nb, Vs) :-
     cas_interne(CasBase, Module, Cas), cout_interne(Cas, Cout), tries_vivants(Avant),
     Max is Cout+200, Bas is max(1, Cout-100),
     findall(L, ( between(1, Nb, _), ( random_between(1, Max, L) ; random_between(Bas, Max, L) ) ), Ls),
-    foldl([L, V0, V1]>>une_limite_interne(Cas, Avant, L, _, V0, V1), Ls, Vs, []).
+    foldl({Cas, Avant}/[L, V0, V1]>>une_limite_interne(Cas, Avant, L, _, V0, V1), Ls, Vs, []).
 
 % --- le balayage au pas de 1 -----------------------------------------------------------------------------------------
 

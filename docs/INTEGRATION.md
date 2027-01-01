@@ -22,7 +22,7 @@ en plus de la revue de code, une revue ciblée par l'auditeur sémantique.
 
 En CI, une partie des fichiers plunit, ou de leurs groupes et tests, est sautée. La liste est
 `outils/ci/tests_sautes.tsv` : elle est régénérée du journal du job `tests` de `main` à partir de toutes les lignes
-`PLUNIT-SAUT` (279 sauts dans 67 fichiers au 1/1/2027, commit `25a21ca8` ; commande : `docs/TESTS_BASE_INTEGRALE.md`). Elle
+`PLUNIT-SAUT` (311 sauts dans 76 fichiers au 1/1/2027, commit `32736e12` ; commande : `docs/TESTS_BASE_INTEGRALE.md`). Elle
 n'est pas tenue à la main. Un contrôle omis dans le corps d'un test réussi, ou un groupe déclaré seulement avec une base
 (`:- if`), n'y figure pas.
 

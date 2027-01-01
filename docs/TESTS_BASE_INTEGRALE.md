@@ -16,12 +16,13 @@ Avec une base, une donnée absente fait échouer un test qui la nomme. Seul l'h�
 | `OEDIPAMAAS_C24_CANDIDATS` | liste figée reconstruite (`422be3c8…`) | C24 |
 | `OEDIPAMAAS_INDEX_AVANT_LOT3`, `…_APRES_LOT3` | index des codes `227b0e48` (`13647723…`) et `d883734b` (`8cde07e3…`) | lot 3 |
 | `OEDIPAMAAS_MESURE_LOT3` | `lot3_mesures/prepositions_lieu/` de l'étude | lot 3 |
-| `OEDIPAMAAS_HERITAGE_BASE` | base d'avant E-H, libellés lus par UDPipe (`base_ref_2712b`) | héritage |
+| `OEDIPAMAAS_HERITAGE_BASE` | base d'avant E-H, libellés lus par UDPipe, avec les listes de noms de R-P (`base_rp_avant_eh` ; `base_ref_2712b`, sans R-P, est refusée depuis la PR #132) | héritage |
 | `OEDIPAMAAS_HERITAGE_AVANT_STANZA` | index Stanza sans E-H (`de956bc9…`) | héritage, 73A237 |
 | `OEDIPAMAAS_BASE_REF_1912` | base des références 1.4 (`donnees_1912/base` complétée) | D0-b A1, D-r R3 |
 | `OEDIPAMAAS_K_PRODUCTION`, `OEDIPAMAAS_K` | K de production, passe 1 (`k_production_2612`) | portée par les codes, mesure des étapes, lot parallèle |
 | `OEDIPAMAAS_REGISTRE` | registre des défauts 1.1.0 (`registre_ressources_110`) | C14 |
 | `OEDIPAMAAS_BASE_CHEMIN` | copie de `base_ref_2612d` | témoin indépendant de la politique |
+| `OEDIPAMAAS_WOLF`, `OEDIPAMAAS_WN_PROLOG` | WOLF (`donnees_1912`) et WordNet Prolog (`conservation_integration_2412`) | désignation relationnelle |
 | `OEDIPAMAAS_CI_BASE`, `OEDIPAMAAS_BASE_DR` | la base contrôlée (`OEDIPAMAAS_BASE`, posée avant) | D0, D0-b, E-2 ; désignation relationnelle |
 
 INV-NEC (`test_inv_nec_base.pl`) ne demande que la base.
@@ -59,7 +60,7 @@ sans base et ceux qui demandent une capacité du système (`regr_s9`, lancement 
 `OEDIPAMAAS_INDEX_AVANT`, `…_INDEX_APRES`, `…_INDEX_C14`, `…_INDEX_SANS_C14`, `…_INDEX_AVANT_LOT1`, `…_INDEX_APRES_LOT1`,
 `…_INDEX_AVANT_LOT2`, `…_INDEX_APRES_LOT2`, `…_INDEX_AVANT_F5A`, `…_INDEX_AVANT_FCR`/`_APRES_FCR`,
 `…_DEFINITIONS_AVANT_FCR`/`_APRES_FCR`, `…_LISTE_LOT3`, `…_CODE_ORIGINE`. Différentiels : `…_APPELS_VERIF`, `…_K_COMPILE`, `…_P2_BASE`, `…_P2_K`,
-`…_P2_ENTREE`. Les K de `test_rangs_spec` (`essai/k1`, `k2` de `modes_2612` : liens vers des dossiers non archivés) et les
+`…_P2_ENTREE`. La base « avant » de R-P (`OEDIPAMAAS_BASE_AVANT`, `test_rp_v3_spec`). Les K de `test_rangs_spec` (`essai/k1`, `k2` de `modes_2612` : liens vers des dossiers non archivés) et les
 K verticaux de `test_k_verticale` et `test_commande_04`. `verdicts.tsv` du lot 2. Sur la branche `donnees/banc-graphes`
 seulement : `retenus_conditions.tsv` (`OEDIPAMAAS_RETENUS_LOT2`), les listes `LOT1_candidats_*.tsv`
 (`OEDIPAMAAS_LOT1_BORNES`, `triage_1512/`) et `etudes_2012/chantier_r/n_prototype/`. Enfin
@@ -77,7 +78,8 @@ cp -r /mnt/project-files/canal_sujets_lots_2212/wikidata_iconclass_2012 /home/us
 
 - `/mnt/project-files/tests_base_integrale/tri_3112/` : index reconstruits et liste C24 (`donnees_tri_3112.tar.xz`,
   `SHA256SUMS` ; provenance dans `TRI.md`, décisions dans `DECISIONS_TRI.md`) ;
-- `/mnt/project-files/donnees_1912/base/` et `/mnt/project-files/base_ref_2712b/base/` ;
+- `/mnt/project-files/donnees_1912/base/` et `/mnt/project-files/campagne_b_rp/base_dr_e7e1e44d/apres/`, avec le lexique des noms joints
+  de `/mnt/project-files/tests_base_integrale/heritage_rp/` (provenance dans son `LISEZMOI.md`) ;
 - la mesure du lot 3 : branche `origin/donnees/banc-graphes`.
 
 Depuis la racine du dépôt, `BI` étant la base intégrale contrôlée :
@@ -85,30 +87,34 @@ Depuis la racine du dépôt, `BI` étant la base intégrale contrôlée :
 ```bash
 D=/home/user/donnees/tests_base_integrale ; A=/mnt/project-files/tests_base_integrale/tri_3112
 (cd $A && sha256sum -c SHA256SUMS)
-mkdir -p $D/tri_3112 $D/lot3_mesure $D/base_ref_2712b $D/base_ref_d0b
+mkdir -p $D/tri_3112 $D/lot3_mesure $D/base_rp_avant_eh $D/base_ref_d0b
 tar -xJf $A/donnees_tri_3112.tar.xz -C $D/tri_3112
 git archive origin/donnees/banc-graphes campagnes/etudes/compilation_A_1412/lot3_mesures/prepositions_lieu \
   | tar -x -C $D/lot3_mesure --strip-components=5
 (cd $D/lot3_mesure && sha256sum -c --quiet SHA256SUMS.txt)
-cp /mnt/project-files/base_ref_2712b/base/* $D/base_ref_2712b/
+cp -L /mnt/project-files/campagne_b_rp/base_dr_e7e1e44d/apres/* $D/base_rp_avant_eh/
+cp /mnt/project-files/tests_base_integrale/heritage_rp/noms_joints_index.pl $D/base_rp_avant_eh/
 cp /mnt/project-files/donnees_1912/base/* $D/base_ref_d0b/
 for f in "$BI"/*; do [ -e $D/base_ref_d0b/${f##*/} ] || cp "$f" $D/base_ref_d0b/; done   # iconclass, wordnet, etc.
 mkdir -p $D/k_production_p1 $D/base_ref_2612d
 cat /mnt/project-files/k_production_2612/passe1.tar.xz.part* | tar -xJf - -C $D/k_production_p1
 tar -xJf /mnt/project-files/registre_ressources_110/registre_ressources_1_1_0.tar.xz -C $D
 cp /mnt/project-files/base_ref_2612d/base/* $D/base_ref_2612d/
+mkdir -p $D/wolf $D/wnprolog
+cp /mnt/project-files/donnees_1912/ressources/omw/omw-1.4/fra/wn-data-fra.tab $D/wolf/
+tar -xJf /mnt/project-files/conservation_integration_2412/sources_publiques.tar.xz -C $D/wnprolog prolog
 ```
 
 ## Lancement
 
 `OEDIPAMAAS_UDPIPE` et `OEDIPAMAAS_MODELES` posées comme d'ordinaire ; `OEDIPAMAAS_INDEX_PERIME=accepter` seulement si la
 base intégrale est d'un code antérieur. Pour le contrôle avant fusion, ajouter `export OEDIPAMAAS_EXIGER_DONNEES=1` et
-jouer les fichiers de `outils/ci/tests_sautes.tsv` au lieu des six ci-dessous.
+jouer les fichiers de `outils/ci/tests_sautes.tsv` au lieu des sept ci-dessous.
 
 ```bash
-. outils/ci/env_base_integrale.sh ; export OEDIPAMAAS_BASE=$BI
+export OEDIPAMAAS_BASE=$BI ; . outils/ci/env_base_integrale.sh
 cd tests/plunit
-for f in c24_parenthese_gabarit_spec lot3_detecteurs_spec heritage_noms d0b_genres d_r_recit inv_nec_base; do
+for f in designation_relationnelle_spec c24_parenthese_gabarit_spec lot3_detecteurs_spec heritage_noms d0b_genres d_r_recit inv_nec_base; do
   swipl -g "use_module('../plunit_sauts.pl')" -g installer_plunit_sauts -g run_tests -t halt test_$f.pl || echo "ECHEC $f"
 done
 ```
@@ -128,7 +134,7 @@ Le groupe `heritage_noms_index_complet` compare l'index d'avant à un index cons
 donnée figée, il se refait à chaque contrôle. Sans `OEDIPAMAAS_INDEX_APRES`, le groupe est sauté et le dit.
 
 ```bash
-cp -r $D/base_ref_2712b /tmp/eh_apres ; rm /tmp/eh_apres/requetes_index.*
+cp -r $D/base_rp_avant_eh /tmp/eh_apres ; rm /tmp/eh_apres/requetes_index.*
 swipl outils/base/reconstruire_chaine.pl /tmp/eh_apres --depuis=requetes_index --udpipe --base-ci
 export OEDIPAMAAS_INDEX_APRES=/tmp/eh_apres/requetes_index.pl
 ```
