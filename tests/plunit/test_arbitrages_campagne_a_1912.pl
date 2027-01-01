@@ -435,7 +435,7 @@ test(le_mode_du_module_l_emporte_sur_la_version) :-
 % le mode du K de production est `complet` : un K `complet` n'est pas touché (le K de test du harnais déclare maintenant mode/1)
 test(le_k_du_harnais_declare_son_mode, [forall(member(Mode, [complet, attestees_seules]))]) :-
     instance_du_cas(ca_02, Mode, I), get_dict(marques, I, M),
-    ksa_k_temporaire(mode_a1912, Mode, M, [], [K]>>( assertion(K:mode(Mode)) )).
+    ksa_k_temporaire(mode_a1912, Mode, M, [], {Mode}/[K]>>( assertion(K:mode(Mode)) )).
 
 code_ex(Cas, Mode, Ex, Raison) :-
     instance_du_cas(Cas, Mode, I), executer_instance(I, [], [J], _),
