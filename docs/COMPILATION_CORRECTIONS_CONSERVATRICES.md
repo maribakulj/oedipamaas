@@ -1106,3 +1106,36 @@ Limites :
   statut reste `partielle`.
 
 Mesure : `docs/mesures/GENRE_OEUVRE_3112.md`.
+
+## 15. FDEF : la fidélité propre d'une définition (01/01)
+
+FCR (§ 13) juge la requête : un mot qu'elle perd interdit `compilee`. FDEF juge la **définition** elle-même, sans lire la requête : une
+définition `compilee` dit tout ce que le libellé exige, avec sa structure. Module `socle/fidelite_definitions.pl`, appelé par
+`compiler_definitions.pl` après FCR ; il ne fait que retirer (`compilee` devient au plus `partielle`), et ses raisons s'ajoutent après les
+précédentes. `definition/3`, `sens/5` et `requetes_index.pl` ne changent pas.
+
+- **La trace.** `definitions.pl` rend chaque unité avec les occurrences des mots qui la font (`definition_tracee/4`) ; `definition/3` en est la
+  projection. La trace doit rendre exactement la définition examinée, sinon l'examen est impossible.
+- **Les mots.** Chaque mot des parties lues est dispensé (les règles de `bilan_mots.pl`, par `bilan_par_couverture/5` ; en plus, dans un aspect,
+  les mots du gabarit de la personne, et la lettre doublée), porté, marque de lien, ou dans le reste (`mot_non_porte`). Un comparatif ou un
+  superlatif dont la forme diffère du lemme n'est porté que par sa forme.
+- **La polarité.** Une unité exigée dont le lecteur nie l'occurrence (« man without shadow ») : `unite_niee_exigee`.
+- **Les liens.** Un arc de l'arbre entre deux mots portés qui n'est ni interne à une unité, ni écrit par une contrainte, et le lien de chaque
+  groupe qui ne vient pas de la partie propre (aspect, personne héritée, parenthèse) : `lien_non_porte`.
+- **Les critères des requêtes**, appelés sans la requête : union non reconnue (`coordination_non_resolue`, C1), contexte avant « : » non
+  impliqué (C5), exclusion et résiduel (C6). Une parenthèse exigée dont des mots ne donnent pas d'unité : `parenthese_non_examinee`.
+- **Examen impossible** (trace différente, lecture absente, exception, échec) : `detecteur_en_erreur(fdef, E)` ou `detecteur_en_echec(fdef)`,
+  compté et imprimé ; les erreurs de ressource, l'abandon et l'arrêt sont relancés.
+
+L'index écrit pour chaque définition `fidelite(N, L, Lexique, Structure)`, chaque facette valant `complet`, `perte(Raisons)`,
+`hors_champ(Motif)` ou `impossible(Raison)` ; `statut/4` garde sa forme. Pour un individu ou un récit, la partie propre est
+`hors_champ(biographie)` ; ses aspects, parenthèses et exclusions sont examinés.
+
+Limites :
+- la polarité est celle du lecteur, avec ses erreurs ;
+- une parenthèse n'a pas d'arbre : ses liens et le degré de ses mots ne sont pas jugés ;
+- un lien écrit par une contrainte compte pour la définition, que la projection le vérifie ou non ;
+- les noms d'un individu, le choix des sens et la portée d'une épithète sur une coordination ne sont pas examinés ;
+- un complément n'est reconnu comme écrit par `complement(r, …)` que si une seule unité de l'alternative est hors du complément.
+
+Mesure : `docs/mesures/FDEF_0101.md`.
