@@ -596,7 +596,8 @@ atomes_de(A, [A]).
 
 % un dépendant d'un terme à deux conjoints dans le même segment est rattaché au premier
 un_conjoint_par_dependant([], []).
-un_conjoint_par_dependant([D-C|DCs], [D-C|R]) :- exclude([X]>>( X = D0-_, D0 == D ), DCs, DCs1), un_conjoint_par_dependant(DCs1, R).
+un_conjoint_par_dependant([D-C|DCs], [D-C|R]) :- exclude(du_dependant(D), DCs, DCs1), un_conjoint_par_dependant(DCs1, R).
+du_dependant(D, D0-_) :- D0 == D.
 
 % le rattachement de chaque dépendant D au conjoint C, dans la première phrase (un libellé n'en a qu'une)
 rattacher(DCs, [phrase(Ms)|Ph], [phrase(Ms1)|Ph]) :- maplist(rattache(DCs), Ms, Ms1).
@@ -1150,7 +1151,8 @@ heritage(N, L, Cs0, Cs, Ct) :-
 % variantes_declarees(+K, +Declarees, +Ks, -Vs) : Vs, les clés de Ks (dans l'ordre de Ks) qui désignent le même individu
 % que K : K, et, si K est dans la liste déclarée d'un individu, les autres clés de cette liste
 variantes_declarees(K, Declarees, Ks, Vs) :-
-    (   memberchk(K, Declarees) -> include([K1]>>memberchk(K1, Declarees), Ks, Vs) ; Vs = [K] ).
+    (   memberchk(K, Declarees) -> include(cle_declaree(Declarees), Ks, Vs) ; Vs = [K] ).
+cle_declaree(Declarees, K) :- memberchk(K, Declarees).
 
 % la personne d'une notation ancêtre : un individu, un récit « (story of) X », ou un libellé « story of X »,
 % « histoire de X » sans parenthèses (« story of Elijah (Elias) » : le même récit, que la typologie range en classe)
