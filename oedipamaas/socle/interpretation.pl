@@ -2249,12 +2249,12 @@ pn_present_en_it(Ts, P, P) :-
     ( sub_atom(L, _, 2, 0, ir) -> true ; sub_atom(L, _, 3, 0, ire) ),
     \+ ( enfant(Ts, S, I, A), A = t(_, _, _, _, _, _, _, RA, _, _), rel_de_base(RA, aux) ).
 
-% (3) en anglais, un nom commun singulier sans déterminant n'est pas le sujet d'une phrase au passé : la forme en « -ed », la même au passé et au
+% (3) en anglais, un nom commun sans déterminant ne suffit pas à établir une phrase au passé : la forme en « -ed », la même au passé et au
 % participe, est un participe de titre (« Nude seated on a bed », « Woman dressed in white »).
 pn_participe_de_titre(Ts, P, P) :-
     option_de_portee(discours), b_getval(interpretation_langue, en),
     P = t(S, I, Fo, _, _, _, _, _, _, _), downcase_atom(Fo, F), sub_atom(F, _, 2, 0, ed),
-    enfant(Ts, S, I, nsubj, N), N = t(_, IN, FN, _, CN, _, _, _, _, _), trait(N, 'Number', 'Sing'),
+    enfant(Ts, S, I, nsubj, N), N = t(_, IN, FN, _, CN, _, _, _, _, _), trait(N, 'Number', Nb), memberchk(Nb, ['Sing', 'Plur']),
     (   CN == 'NOUN' -> true                                  % en tête de titre, l'analyseur lit un nom propre (« Nude », « Woman »)
     ;   CN == 'PROPN', IN =:= 1, downcase_atom(FN, FB), once(sens_nominal(en, FB, _)),
         \+ enfant(Ts, S, IN, flat, _), \+ enfant(Ts, S, IN, compound, _) ),

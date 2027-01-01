@@ -37,9 +37,10 @@ trois corrections de grammaire, qui valent sous `discours` seulement. Une assert
   `auxiliaire_etre` du lexique de lecture) ou les pronominaux. « Elle est accompagnée d'un enfant » est un passif présent ;
 - une forme en `-it` d'un infinitif en `-ir` ou `-ire` (« écrit », et « guérit » que l'analyseur ramène à « guérire »), à la troisième personne du singulier et sans auxiliaire, analysée au passé simple, est aussi un présent
   (« il bénit », « elle saisit »). Elle n'est pas tenue pour passée. « Partit » et « ouvrit » en bénéficient à tort : on retire moins ;
-- en anglais, un nom commun singulier sans déterminant n'est pas le sujet d'une phrase au passé : la forme en `-ed` qui le suit est un
-  participe de titre (« Nude seated on a bed », « Woman dressed in white »). Un premier mot lu comme nom propre, seul, vaut
-  nom commun s'il en est un dans la ressource. « Interest renewed » et « Rose painted » en bénéficient à tort.
+- en anglais, un nom commun sans déterminant ne suffit pas à établir une phrase au passé : la forme en `-ed` qui le suit est un
+  participe de titre (« Nude seated on a bed », « Woman dressed in white », « Peasants gathered around a fire »). Un premier mot lu comme nom propre, seul, vaut
+  nom commun s'il en est un dans la ressource. « Interest renewed » et « Artists worked »
+  en bénéficient à tort : on retire moins.
 
 **D2, le praticien nommé.** Un nom dont un sens est de la classe `praticien` (racines : painter, sculptor, photographer,
 printmaker, engraver, draftsman, illustrator, plus le synset artist lui-même, sans ses hyponymes) est retiré :
@@ -58,10 +59,10 @@ her brother as a sculptor ».
 - D3-b : s'il **nomme une œuvre** : il est de la classe `oeuvre` (`support_ou_representation`, plus les racines art, printmaking) et n'a
   aucun sens de personne ni de lieu (`noun.person`, `noun.location` : la Vierge, le nu, le paysage disent le sujet) ; et s'il est sujet défini
   ou possédé (« the sculpture », « her sculptures ») ou précédé de « each » / « chaque » ;
-- D3-c : si `T` relève de D3-a ou D3-b, ses compléments (`nmod` sans préposition de lieu, `compound`) qui sont eux-mêmes de la classe
-  `oeuvre`, et leurs `compound` (« this set of fan paintings ») ;
+- D3-c : si `T` relève de D3-a ou D3-b, ses compléments (`nmod` sans préposition de lieu, `compound`) qui nomment eux-mêmes une
+  œuvre, et leurs `compound` (« this set of fan paintings ») ;
 - D3-d : s'il est l'œuvre désignée de la règle X2 (`designe/2`, hors objet d'une action de figure), quand le lien avec l'œuvre est établi
-  (`l_oeuvre_certaine/1`, ou il nomme une œuvre) : un sens seulement possible de création y rangerait les fruits, la colonne et le livre ; ou le
+  (`l_oeuvre_certaine/1`, ou il nomme une œuvre et n'est pas l'objet d'un verbe : « une femme ouvre la fenêtre ») : un sens seulement possible de création y rangerait les fruits, la colonne et le livre ; ou le
   sujet d'une figuration de X2 (« une affiche montre… »), s'il nomme une œuvre ou a un sens d'écrit (`noun.communication`) ; ou le contenant de la
   scène de X2 (« dans une photographie, … »). Ils sont écrits ici `non_ancre`.
 
@@ -98,12 +99,14 @@ Pertes connues, trouvées en revue et gardées :
   d'un saint (« Saint Luc, peintre ») ; « tiroir » et « drawer » ont un sens de dessinateur ;
 - un objet montré avec un démonstratif ou une statue sujet peut être dans l'image (« this church overlooks the river », « the statue stands in a
   garden ») ;
+- « la feuille flotte sur l'eau » : « feuille » est un mot de l'objet dans X2 ;
+- en anglais, un titre au participe dont le sujet est un nom propre (« John the Baptist seated in the wilderness »), que l'analyseur lit au passé ;
 - en anglais, « put » et « lay » présents sont lus comme passés ;
 - avec l'expérience `passe_narratif`, les corrections de D1 valent aussi pour elle : elle retire alors moins qu'elle seule.
 
-Estimation sur les 480 codes de développement jugés, au niveau de la lecture, avec un prototype hors dépôt : en anglais, 19 % à
-29 % de justes, 91 codes non justes retirés et 4 justes perdus sur 46 ; en français, 31 % à 36 %, 44 non justes
-retirés et 6 justes perdus sur 75, avant les corrections de D1. Ce chiffre a servi à écrire les règles : il ne prouve rien.
+Sur les 480 codes de développement jugés (jugements par modèle), au niveau de la lecture et avec le code de cette version : en anglais,
+19 % à 28 % de justes (44 sur 155), 83 codes non justes retirés et 2 justes perdus sur 46 ; en français, 31 % à 36 % (72 sur 199), 38 non justes
+retirés et 3 justes perdus sur 75. Ces notices ont servi à écrire les règles : le chiffre ne prouve rien.
 
 Restent hors de portée, et le sont dit : les vérités générales (« teabowls are important tools »), les comparaisons (« recalls
 Song pieces »), les inscriptions recopiées, les sens étrangers au texte (53 et 65 des codes jugés, la première cause en français).

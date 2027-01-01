@@ -164,7 +164,7 @@ complement_d_oeuvre(Ts, La, t(S, I, _, _, _, _, _, _, _, _), X) :-
     interpretation:enfant(Ts, S, I, Rel, C), memberchk(Rel, [nmod, compound]),
     candidat_objet(C), C = t(_, IC, _, _, _, _, _, _, _, _),
     \+ ( Rel == nmod, preposition_de_lieu(Ts, S, IC) ),
-    mots_lus(C, Ms), dans_la_classe(La, Ms, oeuvre),
+    mots_lus(C, Ms), nomme_une_oeuvre(La, Ms),
     ( X = C ; interpretation:enfant(Ts, S, IC, compound, X), candidat_objet(X) ).
 
 preposition_de_lieu(Ts, S, I) :-
@@ -185,7 +185,9 @@ d3_d(Ts, La, T) :-
 
 % le lien doit être établi : un sens seulement possible de création fait du livre, de la colonne et des fruits des « œuvres » dans X2
 oeuvre_designee(Ts, La, T) :-
-    (   interpretation:l_oeuvre_certaine(T) -> true ; mots_lus(T, Ms), nomme_une_oeuvre(La, Ms) ),
+    (   interpretation:l_oeuvre_certaine(T) -> true ; 
+        T = t(_, _, _, _, _, _, _, R, _, _), \+ interpretation:rel_de_base(R, obj),       % « une femme ouvre la fenêtre »
+        mots_lus(T, Ms), nomme_une_oeuvre(La, Ms) ),
     interpretation:designe(Ts, T),
     \+ interpretation:objet_d_une_action_de_figure(Ts, T).
 
