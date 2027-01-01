@@ -6,7 +6,8 @@
     Données (hors dépôt) : base du chemin, UDPipe et ses modèles. Absents, le groupe est SAUTÉ (condition fausse, signalée par plunit) :
         OEDIPAMAAS_BASE_CHEMIN   défaut /home/user/donnees/chemin_2612/base
         OEDIPAMAAS_UDPIPE, OEDIPAMAAS_MODELES
-        OEDIPAMAAS_REF_19        la révision de référence de la 1.9, défaut 89203f1f (main avec la PR 176 ; lue par git archive)
+        OEDIPAMAAS_REF_19        la révision de référence de la 1.9, défaut e4958d1b : la dernière 1.9 de main (PR 132
+                                 comprise), celle que la 1.10 reprend ; une 1.9 d'avant la PR 132 ne lit pas les mêmes faits (A1-D0b (iv)). Lue par git archive
     Durée : six lancements de la commande (environ quatre minutes). Si la préparation échoue, plunit ne montre pas la cause :
         swipl -g preparer -t halt test_identite_categories_protocole_independant.pl
 
@@ -105,7 +106,7 @@ preparer_le_travail(T) :-
 % la référence 1.9 : le code de la révision d0c569ab, extrait dans un dossier à part
 extraire_la_reference(Cmd) :-
     travail(T), directory_file_path(T, ref, Ref), make_directory(Ref),
-    directory_file_path(T, 'ref.tar', Tar), racine(R), env_ou('OEDIPAMAAS_REF_19', '89203f1f', Rev),
+    directory_file_path(T, 'ref.tar', Tar), racine(R), env_ou('OEDIPAMAAS_REF_19', 'e4958d1b', Rev),
     executer(git, ['-C', R, archive, '-o', Tar, Rev, oedipamaas], R),
     executer(tar, ['-xf', Tar, '-C', Ref], T),
     directory_file_path(Ref, 'oedipamaas/socle/commande.pl', Cmd).

@@ -137,6 +137,11 @@ test(inventaire_mot_egal, [true(Ns == [inventaire_mot_egal])]) :-
 test(inventaire_hors_mot_egal, [true(Ns == [non_admise(inventaire_non_exhaustif)])]) :-
     nature([hyp(inventaire_non_exhaustif, inventaire(a))], direct, Ns).
 test(designation, [true(Ns == [designation])]) :- nature([hyp(x, designation_supposee(a, b, c))], direct, Ns).
+% les deux hypothèses de la branche relationnelle (PR 132) ne sont pas la désignation admise : aucune strate ne les couvre
+test(designation_relationnelle, [true(Ns == [non_admise(designation)])]) :-
+    nature([hyp(designation, designation_relationnelle_supposee(o1, fils, o2, ['CHAM']))], direct, Ns).
+test(negation_autre_designation, [true(Ns == [non_admise(designation)])]) :-
+    nature([hyp(designation, negation_autre_designation(nom(homme, ['CHAM'])))], direct, Ns).
 test(lien_partage, [true(Ns == [lien_non_atteste_mot_partage])]) :-
     nature([hyp(connaissance_non_attestee, connaissance(sens(fr, n, lion, c), a, b))], mot_egal_type, Ns).
 test(lien_non_partage, [true(Ns == [non_admise(connaissance_non_attestee)])]) :-
