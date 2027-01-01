@@ -1,0 +1,280 @@
+fichier	groupe	condition	leve_par
+test_analyse_corrigee_base.pl	libelles	configure	OEDIPAMAAS_BASE (wordnet.qlf, libelles_lus.qlf)
+test_analyse_corrigee_spec.pl	spec_statut_base	base_disponible	OEDIPAMAAS_BASE (wordnet.qlf, iconclass.qlf, libelles_lus.qlf|libelles_lus.pl)
+test_autochargement_chaine_ci.pl	autochargement_chaine_ci	chaine_ou_saut	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE + OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_autochargement_chaine_ci.pl	journal_des_temoins:echeances_tirees_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
+test_autochargement_imports_paresseux.pl	forme_de_declaration_inconnue:formes_tirees_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
+test_autochargement_imports_paresseux.pl	garde_de_toute_interrogation:pannes_tirees_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
+test_autochargement_imports_paresseux.pl	imports_paresseux:graphes_tires_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
+test_autochargement_resolution.pl	autochargements_sous_delai:suites_tirees_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
+test_autochargement_resolution.pl	resolution_des_autochargements:modules_tires_graine_variable	getenv('OEDIPAMAAS_GRAINE_AUTOCHARGEMENT', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_AUTOCHARGEMENT
+test_bout_en_bout.pl	bout_en_bout	configure	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_c24_parenthese_gabarit_spec.pl	c24_bout_en_bout	base_donnee(c24_bout_en_bout)	OEDIPAMAAS_BASE
+test_c24_parenthese_gabarit_spec.pl	c24_liste_figee	base_donnee(c24_liste_figee)	OEDIPAMAAS_BASE
+test_c24_parenthese_gabarit_spec.pl	c24_synthetiques_en	base_donnee(c24_synthetiques_en)	OEDIPAMAAS_BASE
+test_commande_04.pl	k_d_essai_refuse	k_d_essai_disponible	/home/user/donnees/k/verticale_04_attestees ou /home/user/donnees/k/verticale_04_complet
+test_commande_04.pl	qlf_base_reelle	base_reelle(_)	OEDIPAMAAS_BASE (requetes_index.pl)
+test_compilation_fidelite.pl	apres_revue	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	apres_revue_63	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	apres_revue_63_synthetique	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	apres_revue_bruit	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	apres_revue_t_fin	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	apres_revue_t_statut	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	apres_revue_temoins	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	bruit	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	c8_c9_monotones	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	ce11_collision	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	ce22_necessaire	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	index_monotone	index_apres_disponible	OEDIPAMAAS_INDEX_APRES
+test_compilation_fidelite.pl	invariant_des_corrections	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	invariant_echantillon	base_disponible, index_ancien_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl) + OEDIPAMAAS_INDEX_AVANT
+test_compilation_fidelite.pl	r2_trait_d_union_synthetique	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	r5_hors_compiler	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	r5_pas_de_repli_silencieux	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	raisons_nommees	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	rappel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	t_fin	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	t_fin_ce21	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	t_statut	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_compilation_fidelite.pl	temoins	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_conllu.pl	udpipe	udpipe_configure	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_coord_classes_spec.pl	coord_11l61	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_abstention	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_balayage	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_comitatif	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_comitatif_metamorphique	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_comitatif_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_definition	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_determinisme	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_disjonction	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_distribution	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_distribution_reelle	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_forme	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_frequence	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_gabarit_de_genre	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_genre	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_hors_termes	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_inchanges	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_incomplete	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_juxtaposition	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_limites	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_metamorphique	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_noms	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_non_analysee	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_partage	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_plafond	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_reference	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_registre_compile	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_requete	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_retire	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_sous_frequence	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_synthetique	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_terme_disjonctif	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_coord_classes_spec.pl	coord_typage	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl) + OEDIPAMAAS_BASE_AVANT (défaut OEDIPAMAAS_BASE) avec definitions_index.pl
+test_d0_titre.pl	commande_a1	chaine_ou_saut(commande_a1)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	equivalence_figure	chaine_ou_saut(equivalence_figure)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	espions_lecture_et_assertions	chaine_ou_saut(espions_lecture_et_assertions)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	genre_de_lecture	chaine_ou_saut(genre_de_lecture)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	genre_par_defaut_et_ligne_de_commande	chaine_ou_saut(genre_par_defaut_et_ligne_de_commande)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	manifeste_sans_description	chaine_ou_saut(manifeste_sans_description)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	protocole_1_4	chaine_ou_saut(protocole_1_4)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	sans_titre_differentiel	chaine_ou_saut(sans_titre_differentiel)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	sans_titre_inchange	acceptation_voulue	hors contrôle (test d'acceptation d'un lot, à sortie figée, lancé sur demande) : OEDIPAMAAS_D0_ACCEPTATION + OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	sous_delai	chaine_ou_saut(sous_delai)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0_titre.pl	titre_declaration	chaine_ou_saut(titre_declaration)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_dr_impl.pl	d0b_commande	groupe_voulu(d0b_commande)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_dr_impl.pl	d0b_contre_exemples_e2e	groupe_voulu(d0b_contre_exemples_e2e)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_genres.pl	d0b_a1_a2	commande_ou_saut	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_genres.pl	d0b_a3_codes	commande_ou_saut	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_genres.pl	d0b_a3_lecteur	lecteur_ou_saut	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_genres.pl	d0b_a4_commande	commande_ou_saut	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_genres.pl	d0b_a4_lecteur	lecteur_ou_saut	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d0b_genres.pl	d0b_a5	commande_ou_saut	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d1c_noms_joints_spec.pl	d1c_generatif:graine_variable	getenv('OEDIPAMAAS_GRAINE_D1C', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_D1C
+test_d1c_noms_joints_spec.pl	d1c_lexique_base	base_la	OEDIPAMAAS_BASE (iconclass.qlf)
+test_d1c_noms_joints_spec.pl	d1c_lexique_construction	base_la	OEDIPAMAAS_BASE (iconclass.qlf)
+test_d1c_noms_joints_spec.pl	d1c_udpipe	udpipe_la	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_apostrophe:texte_et_cle_croises	base_la	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf)
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_base	base_la	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf)
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_commande	commande_possible	OEDIPAMAAS_BASE (noms_joints_index.pl, requetes_index.pl, iconclass.qlf) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_generatif_lecture:graine_variable	graine_env(_)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_D1C
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_generatif_lexique	base_la	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf)
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_individus	base_la	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf)
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_limites:d_droit_udpipe_joint	udpipe_la	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_limites:d_typographique_udpipe_non_joint	udpipe_la	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_limites:homonyme_laic_udpipe	udpipe_la	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_vide_absent:iconclass_sans_aucune_notation_a_nom	base_la	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf)
+test_d1c_noms_joints_spec_v2.pl	d1c_v2_vide_absent:iconclass_sans_nom_a_particule_ecrit_et_lu	base_la	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf)
+test_d_r_recit.pl	d_r_r1	lecteur_ou_saut	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d_r_recit.pl	d_r_r2	lecteur_ou_saut	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d_r_recit.pl	d_r_r2_codes	commande_ou_saut	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d_r_recit.pl	d_r_r3	lecteur_ou_saut	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_d_r_recit.pl	d_r_r3_commande	commande_ou_saut	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_debut_de_texte.pl	debut_de_texte	condition_debut	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_defauts_ressource.pl	c14_base_registre	base_et_registre	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl) + OEDIPAMAAS_REGISTRE (défaut /home/user/donnees/registre_ressources/registre.jsonl)
+test_defauts_ressource.pl	c14_compiler_tout	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_defauts_ressource.pl	c14_index_complet	index_complet_disponible	OEDIPAMAAS_INDEX_C14 + OEDIPAMAAS_INDEX_SANS_C14 + OEDIPAMAAS_REGISTRE (défaut /home/user/donnees/registre_ressources/registre.jsonl)
+test_defauts_ressource.pl	c14_lecteur_reel	registre_reel(_)	OEDIPAMAAS_REGISTRE (défaut /home/user/donnees/registre_ressources/registre.jsonl)
+test_defauts_ressource_dev.pl	c14_cles_importees	base_disponible_dev	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, defauts_ressource.pl)
+test_discours.pl	discours_chemin_du_noyau	chaine_ou_saut	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_discours.pl	discours_d1_recit	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_d2_praticien	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_d3_objet	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_d4_fiche	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_generateur	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_invariants	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_options_seules	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_reunion	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_discours.pl	discours_titres	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_e2_passe_narratif.pl	e2_commande	groupe_voulu(e2_commande)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_e2_passe_narratif.pl	e2_validateur_b2	groupe_voulu(e2_validateur_b2)	OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_fcr_spec.pl	fcr_adverbes	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_cas_reel	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_commandes	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_dispenses	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_forme	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_generateur	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_index	index_donnes	OEDIPAMAAS_BASE + OEDIPAMAAS_INDEX_AVANT_FCR ou OEDIPAMAAS_INDEX_APRES_FCR
+test_fcr_spec.pl	fcr_index_definitions	definitions_donnees	OEDIPAMAAS_BASE + OEDIPAMAAS_DEFINITIONS_AVANT_FCR ou OEDIPAMAAS_DEFINITIONS_APRES_FCR
+test_fcr_spec.pl	fcr_invariants	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_nombres	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_particules	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_pronoms	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_relations	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_v02	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_v03	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_v04_article	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_v04_exemples	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_v04_mark	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_v04_occurrence	base_donnee	OEDIPAMAAS_BASE
+test_fcr_spec.pl	fcr_v05	base_donnee	OEDIPAMAAS_BASE
+test_garde_document.pl	garde_document:lots_tires_graine_variable	getenv('OEDIPAMAAS_GRAINE_GARDE', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_GARDE
+test_garde_document.pl	garde_document_amendement_2:termes_tires_graine_variable	getenv('OEDIPAMAAS_GRAINE_GARDE', _)	hors contrôle (graine variable, tirée seulement si elle est donnée) : OEDIPAMAAS_GRAINE_GARDE
+test_garde_parallele_chaine_ci.pl	garde_parallele_chaine_ci	chaine_ou_saut	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE + OEDIPAMAAS_CI_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_heritage_noms.pl	heritage_noms_index_complet	apres_disponible	hors contrôle (index complet de l'héritage, facultatif (docs/TESTS_BASE_INTEGRALE.md)) : OEDIPAMAAS_INDEX_APRES
+test_heritage_noms.pl	heritage_noms_reel	base_disponible	OEDIPAMAAS_HERITAGE_BASE (défaut OEDIPAMAAS_BASE) avec requetes_index.pl
+test_index_fraicheur.pl	commande_reelle	base_reelle(_), udpipe_configure	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_index_fraicheur.pl	compilation_reelle	base_reelle(_)	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_inv_nec_base.pl	c1_ce22	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_inv_nec_base.pl	c2_mots_facultatifs	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_inv_nec_base.pl	c3_graphes_a_la_main	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_inv_nec_chaine_ci.pl	chaine_ci	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_k_iconclass.pl	k_iconclass_config_livree:l_empreinte_declaree_est_celle_du_fichier_de_graines_livre	graines_livrees_a_controler	/home/user/donnees/k/iconclass_04/graines/graines.pl
+test_k_verticale.pl	k_verticale_attestees	unite_a_executer	K verticaux à jour (verticale_04_attestees et verticale_04_complet sous $OEDIPAMAAS_K_VERTICALE_DIR, défaut /home/user/donnees/k)
+test_k_verticale.pl	k_verticale_complet	unite_a_executer	K verticaux à jour (verticale_04_attestees et verticale_04_complet sous $OEDIPAMAAS_K_VERTICALE_DIR, défaut /home/user/donnees/k)
+test_lecture_independante.pl	lecture_independante	condition_lecture	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_lot1_noms_chaine_ci.pl	chaine_ci	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_lot1_noms_chaine_ci.pl	chaine_ci_v4	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_lot1_recuperation_impl.pl	cas_f1_inactif	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_lot1_recuperation_impl.pl	cas_l11	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_lot1_recuperation_impl.pl	collision_b4	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_lot1_recuperation_impl.pl	compiler_tout_limite	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_lot1_recuperation_impl.pl	index_avant	comparaison_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl, requetes_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT1
+test_lot1_recuperation_spec.pl	lot1_avant_apres_reduit	avant_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT1
+test_lot1_recuperation_spec.pl	lot1_ensemble_synthetique	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot1_recuperation_spec.pl	lot1_generateurs	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot1_recuperation_spec.pl	lot1_index_complet	base_disponible, deux_index_disponibles	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT1 + OEDIPAMAAS_INDEX_APRES_LOT1
+test_lot1_recuperation_spec.pl	lot1_spec_f1_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot1_recuperation_spec.pl	lot1_spec_l11s_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot1_recuperation_spec.pl	lot1_tm1_marque_main_hors_f1a	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot1_recuperation_spec.pl	lot1_tm_synthetiques	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot2_detecteurs_impl.pl	c15_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	c16_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	c17_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	c18_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	c19_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	compiler_avec_voisins	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	index_avant	comparaison_disponible	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT2
+test_lot2_detecteurs_impl.pl	lecture_corrigee	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	mecanisme_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	positions:la_variable_porte_le_mot_de_l_entite	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	positions:mots_attendus	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_impl.pl	positions:toute_variable_est_un_mot	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot2_detecteurs_spec.pl	lot2_avant_apres_reduit	avant_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT2 + OEDIPAMAAS_RETENUS_LOT2 (défaut /home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/motifs_masques/jugement/retenus_conditions.tsv) + verdicts.tsv dans le même dossier
+test_lot2_detecteurs_spec.pl	lot2_c1_et_stabilite	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot2_detecteurs_spec.pl	lot2_generateurs	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot2_detecteurs_spec.pl	lot2_index_complet	deux_index_disponibles	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT2 + OEDIPAMAAS_INDEX_APRES_LOT2 + OEDIPAMAAS_RETENUS_LOT2 (défaut /home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/motifs_masques/jugement/retenus_conditions.tsv) + verdicts.tsv dans le même dossier
+test_lot2_detecteurs_spec.pl	lot2_oracle_diagnostic	avant_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT2 + OEDIPAMAAS_RETENUS_LOT2 (défaut /home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/motifs_masques/jugement/retenus_conditions.tsv) + verdicts.tsv dans le même dossier
+test_lot2_detecteurs_spec.pl	lot2_spec_reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot2_detecteurs_spec.pl	lot2_spec_reel_tsv	base_et_tsv	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl) + OEDIPAMAAS_RETENUS_LOT2 (défaut /home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/motifs_masques/jugement/retenus_conditions.tsv) + verdicts.tsv dans le même dossier
+test_lot2_detecteurs_spec.pl	lot2_synthetiques	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl, definitions_index.pl)
+test_lot3_detecteurs_impl.pl	index_avant	comparaison_disponible	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_INDEX_AVANT_LOT3
+test_lot3_detecteurs_impl.pl	reel	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, requetes_index.pl)
+test_lot3_detecteurs_spec.pl	lot3_c20_synthetiques	base_donnee(lot3_c20_synthetiques)	OEDIPAMAAS_BASE
+test_lot3_detecteurs_spec.pl	lot3_c21_synthetiques	base_donnee(lot3_c21_synthetiques)	OEDIPAMAAS_BASE
+test_lot3_detecteurs_spec.pl	lot3_generateurs	base_donnee(lot3_generateurs)	OEDIPAMAAS_BASE
+test_lot3_detecteurs_spec.pl	lot3_gerondif_reel	base_donnee(lot3_gerondif_reel)	OEDIPAMAAS_BASE
+test_lot3_detecteurs_spec.pl	lot3_index_complet	base_donnee(lot3_index_complet)	OEDIPAMAAS_BASE
+test_lot3_detecteurs_spec.pl	lot3_invariants	base_donnee(lot3_invariants)	OEDIPAMAAS_BASE
+test_lot3_detecteurs_spec.pl	lot3_lignes_reelles	base_donnee(lot3_lignes_reelles)	OEDIPAMAAS_BASE
+test_lot_parallele.pl	lot_parallele_base	avec_base	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_mesure_etapes.pl	non_interference	configure	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_K + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_mesure_etapes.pl	non_interference_interruptions	configure	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_K + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_necessaire_separee.pl	avenant_d4_compilation	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_necessaire_separee.pl	cas_de_reference	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_necessaire_separee.pl	index_entier	sondage_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl, requetes_index.pl) + OEDIPAMAAS_INDEX_AVANT_F5A
+test_necessaire_separee.pl	tm1_suffisante	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_noms_joints_impl.pl	noms_joints_construction	base_la	OEDIPAMAAS_BASE (wordnet.qlf)
+test_optim_conformite.pl	p1_index_reel	base_disponible	OEDIPAMAAS_BASE (requetes_index.pl)
+test_optim_conformite.pl	p6_base_reelle	base_disponible	OEDIPAMAAS_BASE (requetes_index.pl)
+test_option_coordination.pl	option_sur_la_base	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.pl)
+test_option_coordination_chaine_ci.pl	chaine_ci_commande_option	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_option_coordination_chaine_ci.pl	chaine_ci_libelles_reels	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_option_coordination_chaine_ci.pl	chaine_ci_option_defaut	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_option_coordination_chaine_ci.pl	chaine_ci_produits_sans_option	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_option_coordination_chaine_ci.pl	chaine_ci_sans_avec_sans	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_option_coordination_chaine_ci.pl	chaine_ci_sans_option	chaine_voulue	hors contrôle (chaîne sur extraits : jouée par tests.yml (chaine-complete-sur-extraits), pas sur la base intégrale) : OEDIPAMAAS_CI_CHAINE
+test_paires.pl	paires	udpipe_configure	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_politique_temoin_independant.pl	signature_requetes_compilees	base_chemin(_)	OEDIPAMAAS_BASE_CHEMIN (défaut /home/user/donnees/chemin_2612/base) avec requetes_index.pl
+test_portee_codes.pl	portee_codes_historique	prerequis_historique	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_portee_codes.pl	portee_codes_identite	prerequis	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_K_PRODUCTION + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_portee_codes.pl	portee_codes_non_regression	memes_donnees	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_K_PRODUCTION + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES + k.pl et requetes_index.pl aux sommes de référence du fichier de tests
+test_portee_codes.pl	portee_codes_oeuvre	prerequis	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_K_PRODUCTION + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_portee_codes.pl	portee_codes_proprietes	prerequis	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_K_PRODUCTION + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_portee_codes.pl	portee_codes_versions	prerequis	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_K_PRODUCTION + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_portee_oeuvre_base.pl	portee_oeuvre_base	base_la(_)	OEDIPAMAAS_BASE (wordnet.qlf, ressources.qlf)
+test_preference_regressions.pl	regr_s9:s9_qlf_etranger_irremplacable_jamais_servi_ni_certifie	capacite_s9	hors contrôle (capacité du système : rendre un fichier irremplaçable) : droits du système de fichiers
+test_protocole.pl	entree_fautive	configure	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_protocole.pl	sortie_noyau_1_1	configure_base	OEDIPAMAAS_BASE
+test_protocole.pl	sortie_noyau_rejete	configure_base	OEDIPAMAAS_BASE
+test_rangs_modes.pl	modes_commande	commande_possible	OEDIPAMAAS_BASE_MODES (défaut OEDIPAMAAS_BASE) avec requetes_index.pl + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_rangs_spec.pl	rangs_revision_7_reel	donnees_reelles_presentes	OEDIPAMAAS_DONNEES_RANGS (défaut /home/user/donnees/modes_2612/essai) avec k1/manifeste.pl + OEDIPAMAAS_DONNEES_RANGS (défaut /home/user/donnees/modes_2612/essai) avec k2/manifeste.pl + OEDIPAMAAS_DONNEES_RANGS (défaut /home/user/donnees/modes_2612/essai) avec commande1/s.jsonl + OEDIPAMAAS_DONNEES_RANGS (défaut /home/user/donnees/modes_2612/essai) avec commande2/s.jsonl
+test_renforcement_base.pl	q2_echantillon	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_renforcement_base.pl	q2_kilian	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_renforcement_base.pl	r1_emission	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_renforcement_base.pl	r7_compiler_tout	outil_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_renforcement_limites_spec.pl	l2_outils:compiler_tout_affiche_les_deux_parts_par_langue_avec_le_total_registre_vide	outil_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)
+test_requete_fermee.pl	requete_fermee_sorties	udpipe_present	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_spec.pl	requete_fermee_spec_delai	rfs_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_spec.pl	requete_fermee_spec_erreurs	rfs_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_spec.pl	requete_fermee_spec_manifeste	rfs_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_spec.pl	requete_fermee_spec_sorties	rfs_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_a3_graphe_non_evalue	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_a3_k_protege:hors_du_k_accepte	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_allers_retours	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_amendement2	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_champs_et_manifeste	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_graphes	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_non_regression	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_priorites	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_requetes	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_revue_base_protegee:hors_de_la_base_accepte	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_revue_fin_du_texte:end_of_file_dans_le_terme_admis	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_revue_genre	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_revue_restriction_sans_effet	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_revue_sortie_partielle	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_requete_fermee_substitution.pl	rfss_sens	rfss_udpipe	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_separation_couches.pl	couche_n:le_prototype_n_ne_contient_aucun_code	exists_directory(_)	le prototype narratif, hors dépôt (docs/TESTS_BASE_INTEGRALE.md)
+test_sujets_acceptation.pl	s1_processus_separe:x0_sortie_de_figure_identique_canal_lance_ou_non	figure_executable	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_sujets_impl.pl	construction_reelle	exists_directory('/home/user/donnees/iconclass-data')	/home/user/donnees/iconclass-data
+test_sujets_impl.pl	decisions_7ter:d11_la_liste_integree_egale_la_liste_fermee_du_manifeste_v2	exists_file('/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json')	/home/user/donnees/ressources/wikidata_iconclass_2012/MANIFESTE_v2_2026-12-20.json
+test_typage_adaptateur.pl	typage_cle_a_plusieurs_parties:parenthese_sur_la_cle_abstention	udpipe_disponible	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_typage_adaptateur.pl	typage_graphe_complet:parenthese_anglaise_casse_l_arete	udpipe_disponible	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_typage_adaptateur.pl	typage_graphe_complet:parenthese_francaise_casse_l_arete	udpipe_disponible	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_typage_adaptateur.pl	typage_graphe_complet:parenthese_sur_la_cle	udpipe_disponible	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_typage_adaptateur.pl	typage_suspension_referent:verbe_entre_parentheses	udpipe_disponible	OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_usages.pl	commande_usages	configure	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_usages.pl	traduction_des_usages	configure_base	OEDIPAMAAS_BASE
+test_usages_spec.pl	omis_de_bout_en_bout	configure_u	OEDIPAMAAS_BASE + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_verificateur_p2.pl	verificateur_p2_documents_reels	donnees_reelles(_, _)	OEDIPAMAAS_APPELS_VERIF + OEDIPAMAAS_K_COMPILE
+test_verificateur_p2_conformite.pl	reelles	reelles_reglees	OEDIPAMAAS_P2_BASE + OEDIPAMAAS_P2_K + OEDIPAMAAS_P2_ENTREE
