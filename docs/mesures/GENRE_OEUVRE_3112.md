@@ -71,4 +71,5 @@ v0.2) et les 10 lignes « self-portrait » ci-dessus.
   l'ancienne suffisante de genre ; les 10 de plus en v0.2 portent tous sur `11B22` et `11B23` (en), passées en G2 par G5.
 - Les autres fichiers plunit avec base n'ont été joués qu'en v0.1 (7 en échec, identiques avant et après).
 
-Aucun test n'a été désactivé ni modifié.
+L'implémenteur n'a désactivé ni modifié aucun test. Après la fusion de la branche du testeur, dont les attendus suivent la v0.2 (un motif par test) :
+`test_genre_oeuvre` réussit entièrement, sans base et sur `base_ref_3112t` ; `test_fcr_spec`, `test_fcr_v08` et `test_coord_classes_spec` réussissent sans base.
