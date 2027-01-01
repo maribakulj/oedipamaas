@@ -495,8 +495,10 @@ exige('25G4', en, [type(v(z), plant), type(v(z), herb)]).
 exige('25G4', fr, [type(v(z), plante), type(v(z), herbe)]).
 exige('11T', en, [type(v(z), hell), type(v(z), purgatory)]).
 exige('11T', fr, [type(v(z), enfer), nom(v(z), ['PURGATOIRE'])]).
-exige('11B22', en, [genre(hand), genre(cross), genre(dove)]).
-exige('11B23', en, [genre(hand), genre(chalice), genre(dove)]).
+% SPEC_GENRE G1 : « hand », « cross », « chalice », « dove » ne sont pas des mots de genre ; chaque terme de la liste reprend
+% « representation » (la tête avant les deux-points), seul mot de genre que la suffisante peut exiger.
+exige('11B22', en, [genre(representation)]).
+exige('11B23', en, [genre(representation)]).
 
 % paire(Notation, Langue, X, Y) : deux mots simples, sans lien ni propriété ; lignes compilee avant le changement
 paire('43C743', en, child, art).
@@ -548,13 +550,47 @@ test(la_necessaire_equivaut_a_l_ancienne, [forall(exige(N, L, _))]) :-
     avant(N, L, _, Ne0, _, _), suffisante(N, L, _, Ne, _, _),
     (   Ne0 = requete(_, _) -> assertion(Ne = requete(_, _)), assertion(equivalentes(L, Ne, Ne0))
     ;   assertion(Ne == aucune) ).
+% SPEC_GENRE G1 : pour les lignes de genre (23M11, 43A343, 48C30, 48C90111), la suffisante de l'avant est restreinte aux mots de genre.
 test(sans_coordination_conjonctive_sans_note_ni_changement, [forall(inchange_cas(N, L, _))]) :-
     avant(N, L, S0, Ne0, St0, _), suffisante(N, L, S, Ne, St, Rs),
-    assertion(S-Ne =@= S0-Ne0), assertion(St == St0), nombre_de_notes(Rs, K), assertion(K == 0).
+    assertion(attendue_sous_g1(L, q(S0, Ne0, St0, libre), q(S, Ne, St, Rs))), nombre_de_notes(Rs, K), assertion(K == 0).
 test(une_disjonction_reste_etablie_par_un_seul_terme) :-
     suffisante('31A5349', en, S, _, _, _), assertion(etablie(en, S, [moustache])).
 
 :- end_tests(coord_requete).
+
+% ================================================================================================================================
+% SPEC_GENRE (v0.1) G1 à G3 : dans la suffisante d'un genre, seuls les mots de genre restent (genre/1 ou genre_mode/1, ou composé dont
+% la tête, dernier mot en anglais et premier en français, est dans genre/1) ; la nécessaire est inchangée, ou aucune par G2. Les tests qui
+% comparaient la ligne d'un genre à « l'avant » comparent à l'avant ainsi restreint. Listes recopiées de la spécification (genre/1, genre_mode/1).
+% ================================================================================================================================
+
+genre_1_spec([landscape, seascape, portrait, view, veduta, cityscape, townscape, panorama, representation, 'still-life', depiction,
+              paysage, marine, vue, 'représentation', 'nature morte', portraiture]).
+mot_de_genre_spec(_, W) :- genre_1_spec(G), memberchk(W, G), !.
+mot_de_genre_spec(_, W) :- memberchk(W, [portray, depict, represent, portraiturer, 'représenter', figurer]), !.
+mot_de_genre_spec(L, W) :-
+    atomic_list_concat(Ms, ' ', W), Ms = [_, _|_], ( L == en -> last(Ms, T) ; Ms = [T|_] ), genre_1_spec(G), memberchk(T, G).
+
+% sous_g1(+L, +Suffisante0, -Suffisante) : une disjonction de genres est restreinte (aucune si rien ne reste) ; le reste est inchangé
+sous_g1(L, requete(N, F0), S) :-
+    ( F0 = ou(As) -> true ; As = [F0] ), forall(member(A, As), A = genre(_)), !,
+    include({L}/[genre(W)]>>mot_de_genre_spec(L, W), As, Gs),
+    (   Gs == [] -> S = aucune ; Gs = [G] -> S = requete(N, G) ; S = requete(N, ou(Gs)) ).
+sous_g1(_, S, S).
+
+% la ligne attendue d'après « l'avant » : nécessaire et statut inchangés, ou G2
+attendue_sous_g1(L, q(S0, Ne0, St0, Rs0), q(S, Ne, St, Rs)) :-
+    sous_g1(L, S0, S1),
+    (   S1 == aucune, S0 \== aucune
+    ->  S == aucune, Ne == aucune, St == non_prise_en_charge, memberchk(genre_sans_mot_de_genre, Rs)
+    ;   S-Ne =@= S1-Ne0, St == St0, ( Rs0 == libre -> true ; Rs =@= Rs0 ) ).
+
+% lecture_inchangee/1, la suffisante d'un genre restreinte (G1)
+lecture_inchangee_sous_g1(N-L) :-
+    valeurs(N, L, S0-Ne0-_-_-D0, S-Ne-_-Rs-D),
+    (   D =@= D0, sous_g1(L, S0, S1), S-Ne =@= S1-Ne0, nombre_de_notes(Rs, 0) -> true
+    ;   format(user_error, "coord_comitatif : lecture de main perdue ~w ~w~n    ~q~n    ~q~n", [N, L, D0-S0, D-S]), fail ).
 
 % ================================================================================================================================
 % R6 : pour un genre, nécessaire et suffisante sont deux termes distincts
@@ -575,9 +611,10 @@ test(la_suffisante_implique_la_necessaire, [forall(genre_coord(N, L, _))]) :-
     suffisante(N, L, S, Ne, _, _), incluse_essai(L, S, Ne, R), assertion(R == oui).
 test(un_terme_seul_ne_donne_pas_la_suffisante, [forall(genre_coord(N, L, A))]) :-
     suffisante(N, L, S, _, _, _), incluse_essai(L, requete(ref, A), S, R), assertion(R = non(_)).
+% SPEC_GENRE G1 et G3 : « cyclorama » n'est pas un mot de genre ; la coordination ne change rien d'autre
 test(un_genre_juxtapose_ne_change_pas) :-                        % limite : « panorama, cyclorama »
     forall(member(L, [en, fr]),
-           ( avant('43A343', L, S0, Ne0, _, _), suffisante('43A343', L, S, Ne, _, _), assertion(S-Ne =@= S0-Ne0) )).
+           ( avant('43A343', L, S0, Ne0, _, _), suffisante('43A343', L, S, Ne, _, _), sous_g1(L, S0, S1), assertion(S-Ne =@= S1-Ne0) )).
 
 :- end_tests(coord_genre).
 
@@ -1097,11 +1134,13 @@ classe_d_inclusion(L, Q1, Q2, C) :- incluse_essai(L, Q1, Q2, R), functor(R, C, _
 test(le_genre_a_gabarit_est_inchange, [forall(member(N-L, ['48C30'-en, '48C30'-fr, '48C90111'-en, '48C90111'-fr]))]) :-
     lire_avant([N]), controle_inchange(N, L),
     avant(N, L, S0, Ne0, St0, Rs0), suffisante(N, L, S, Ne, St, Rs),
-    assertion(S-Ne =@= S0-Ne0), assertion(St == St0), assertion(Rs =@= Rs0), nombre_de_notes(Rs, K), assertion(K == 0).
+    assertion(attendue_sous_g1(L, q(S0, Ne0, St0, Rs0), q(S, Ne, St, Rs))), nombre_de_notes(Rs, K), assertion(K == 0).
+% SPEC_GENRE G1 : un aspect qui n'est pas un mot de genre (arts, apply, art, appliquer, heroic poetry) n'est plus dans la suffisante, et ne
+% suffit plus ; un aspect qui en est un vaut ce qu'il valait.
 test(l_aspect_vaut_ce_qu_il_valait, [forall(aspect_de(N, L, A))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
     classe_d_inclusion(L, requete(ref, A), S0, C0), classe_d_inclusion(L, requete(ref, A), S, C),
-    assertion(C == C0).
+    (   A = genre(W), mot_de_genre_spec(L, W) -> assertion(C == C0) ; assertion(C == non) ).
 
 :- end_tests(coord_gabarit_de_genre).
 
@@ -1120,6 +1159,12 @@ ligne_inchangee(N-L) :-
     avant_def(N, L, D0), definition_de(N, L, D),
     avant(N, L, S0, Ne0, St0, Rs0), suffisante(N, L, S, Ne, St, Rs),
     (   D =@= D0, q(S, Ne, St, Rs) =@= q(S0, Ne0, St0, Rs0), nombre_de_notes(Rs, 0) -> true
+    ;   format(user_error, "coord_hors_termes : ~w ~w : avant ~q~n  après ~q~n", [N, L, q(D0, S0, Ne0, St0, Rs0), q(D, S, Ne, St, Rs)]), fail ).
+
+ligne_inchangee_sous_g1(N-L) :-
+    avant_def(N, L, D0), definition_de(N, L, D),
+    avant(N, L, S0, Ne0, St0, Rs0), suffisante(N, L, S, Ne, St, Rs),
+    (   D =@= D0, attendue_sous_g1(L, q(S0, Ne0, St0, Rs0), q(S, Ne, St, Rs)), nombre_de_notes(Rs, 0) -> true
     ;   format(user_error, "coord_hors_termes : ~w ~w : avant ~q~n  après ~q~n", [N, L, q(D0, S0, Ne0, St0, Rs0), q(D, S, Ne, St, Rs)]), fail ).
 
 % hors_termes(+Source, +Langue, +W1, +W2, +A, -Hote, -Parties) : « W1 and W2 » et une unité A hors des termes
@@ -1176,7 +1221,8 @@ test(temoin_les_mots_de_genre_ne_forment_aucun_mot_compose) :-
 test(les_genres_reels_hors_termes_sont_inchanges) :-
     lignes_hors_termes(Ls), length(Ls, K), format(user_error, "coord_hors_termes : ~d lignes~n", [K]),
     assertion(K >= 50), assertion(memberchk('48C30'-en, Ls)), assertion(memberchk('11B21'-en, Ls)),     % aspects et parenthèses
-    exclude(ligne_inchangee, Ls, Faux), assertion(Faux == []).
+    % SPEC_GENRE G1 à G3 : la définition est inchangée, la suffisante est restreinte aux mots de genre (la nécessaire inchangée, ou G2)
+    exclude(ligne_inchangee_sous_g1, Ls, Faux), assertion(Faux == []).
 test(n9_genre_a_aspect_inchange) :-
     controle_hors_termes([h(aspect, en, landscape, seascape, portrait), h(aspect, fr, paysage, marine, vue)]).
 test(genre_a_parenthese_inchange) :-
@@ -1585,9 +1631,17 @@ test(la_definition_reelle_a_une_alternative_par_groupe, [forall(unites_reelles(N
     findall(U, ( member(un_de(As), Reste), member(A, As), member(U, A) ), Extras),          % les parenthèses, inchangées
     controle_definition_juxtaposee(E, Groupes, Mots, Extras),
     assertion(def(T1, C1, K1, M1) =@= def(T, C, K, M)).
+% SPEC_GENRE G1 et G5 : 11B22 et 11B23 sont des genres dont les termes ne sont pas des mots de genre. En anglais chaque terme reprend
+% « representation » : la suffisante n'exige que lui ; en français « croix », « calice » sont des termes sans mot de genre : G2.
 test(les_listes_reelles_a_un_coordinateur_exigent_les_trois_termes, [forall(un_seul_reel(N, L, Termes))]) :-
-    lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, St, _),
-    controle_trois_exiges(N, L, Termes, S0, S, St).
+    lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, Ne, St, Rs),
+    (   memberchk(N, ['11B22', '11B23'])
+    ->  (   L == en
+        ->  assertion(St == partielle), assertion(S = requete(N, _)),
+            assertion(implique_formule(L, N, genre(representation), S)),
+            assertion(incluse_essai(L, S, requete(N, genre(representation)), oui))
+        ;   assertion(S-Ne-St == aucune-aucune-non_prise_en_charge), assertion(memberchk(genre_sans_mot_de_genre, Rs)) )
+    ;   controle_trois_exiges(N, L, Termes, S0, S, St) ).
 
 % --- montages ---------------------------------------------------------------------------------------------------------------------
 test(chaque_rattachement_de_deux_groupes, [forall(( member(L, [en, fr]), rattachement(F) ))]) :-
@@ -2114,7 +2168,8 @@ test(les_lignes_hors_de_la_regle_a_separateur_gardent_la_lecture_de_main) :-
     lignes_comitatives(Ps),
     findall(N-L, ( member(N-L, Ps), abstention_attendue_sur(N, L), once(hors_de_l_abstention(N, L, M)), M \== genre_hors_termes ), Hors),
     assertion(memberchk('95A(PHRIXUS)31'-en, Hors)),
-    exclude(lecture_inchangee, Hors, Faux), assertion(Faux == []).
+    % SPEC_GENRE G1 : la suffisante d'un genre hors de la règle (11U1 en) est restreinte aux mots de genre
+    exclude(lecture_inchangee_sous_g1, Hors, Faux), assertion(Faux == []).
 test(les_lignes_hors_de_la_regle_sans_separateur_suivent_les_autres_regles) :-
     lignes_comitatives(Ps),
     findall(N-L, ( member(N-L, Ps), \+ abstention_attendue_sur(N, L), hors_de_l_abstention(N, L, et_ou) ), EtOu),
