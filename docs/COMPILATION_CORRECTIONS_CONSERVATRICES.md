@@ -870,9 +870,9 @@ le registre, elle garde la raison de C24 et reçoit en plus celle de C14. `tests
 vérifie ligne à ligne, avec l'ancien et le nouveau compte. La règle « une compilation déjà partielle est inchangée,
 raisons comprises » des lots 2 et 3 vaut pour le statut : les raisons d'un détecteur postérieur s'ajoutent.
 
-## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.6 du 31/12)
+## 13. FCR : un mot du libellé non représenté interdit `compilee` (30/12, v0.8.1 du 31/12)
 
-Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (et v0.7, v0.7.1 pour D5). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
+Spécification : `SPEC_COMPLEMENT_NON_REPRESENTE.md`, v0.6 (v0.7 et v0.7.1 pour D5 ; v0.8 et v0.8.1 pour M1, M2, M5 et les limites). Code : `oedipamaas/socle/bilan_mots.pl` (le bilan), `fidelite:corriger_complements/2` (la raison).
 
 ### 13.1 Règle
 
@@ -885,6 +885,10 @@ suffisante : coordination, puis FCR, puis le contrôle R3. Les comptes de FCR se
 
 La raison FCR ne retire aucune raison. Elle ne retire une note `recuperee(_)` que lorsqu'elle retire le statut `compilee` (lot 1 : la note n'est portée
 que par une ligne `compilee`) ; un tel retrait se liste à chaque mesure.
+
+**Comparaison I1 entre deux versions du détecteur** (v0.8.1). FCR écrit une seule raison par ligne, qui porte tout le reste. Pour un même détecteur,
+l'ancienne liste de `Mots` doit être une sous-suite de la nouvelle : des mots ajoutés à une raison existante ne sont pas un écart, un mot retiré en est
+un. Un outil qui exige que les anciennes raisons soient un préfixe des nouvelles compte à tort ces lignes comme des écarts.
 
 Le bilan ne dépend pas des autres raisons de la ligne. Un mot du reste qu'une autre raison nomme aussi (`non_couvert`, `metalangage`) est dans `Mots`
 comme les autres ; un mot dispensé ou représenté n'y est pas, même si une autre raison le nomme.
@@ -900,16 +904,20 @@ définition `compilee` devient `partielle` avec la raison `detecteur_en_erreur(f
 retirées ; une définition `partielle` reçoit la raison à la fin. `Examen = requete_en_erreur(E)` (échec : `requete_en_echec`) ;
 `compiler_definitions.pl` compte ces définitions à part et les imprime une à une. Laisser la définition inchangée garderait un `compilee` que FCR n'a
 pas pu vérifier. Une note `renforcee(R)` hors registre n'est pas dans ce cas : elle est relancée (`renforcement:relancer_si_hors_registre/1`, R3 bis) et
-arrête la commande, comme dans `compiler_tout.pl`. Le cas où `compiler/3` réussit sans rendre la requête `compilee` ne change pas
-(`requete_non_compilee`, rien n'est ajouté). Cas connu : avec l'option de la coordination des classes, `compiler/3` lève `coordination_mal_formee` sur
+arrête la commande, comme dans `compiler_tout.pl`. Quand `compiler/3` rend la requête `invalide` avec la raison `exception(E)` ou `echec` (exception ou
+échec absorbés dans `compiler_/7` ; v0.8, M5), l'examen est impossible de la même manière : une définition `compilee` devient `partielle` avec
+`detecteur_en_erreur(fcr, E)` (resp. `detecteur_en_echec(fcr)`), une `partielle` reçoit la raison. Les autres requêtes non compilées restent
+`requete_non_compilee(Statut)`, sans raison. Cas connu : avec l'option de la coordination des classes, `compiler/3` lève `coordination_mal_formee` sur
 `43C7123` fr (défaut de la règle, non corrigé : `docs/mesures/COORDINATION_DE_CLASSE_2612.md`).
 
 Précisions de la v0.7.1 :
 - `error(resource_error(_), _)` (mémoire, pile) levée par `compiler/3` est toujours relancée dans D5, comme abort et halt : c'est l'environnement, pas la
   ligne.
-- Sans l'option de la coordination des classes, aucun examen impossible n'est connu : s'il en survient au moins un, `compiler_definitions.pl` imprime les
-  lignes concernées et s'arrête en erreur, sans écrire `definitions_index.pl` ni son empreinte. Avec l'option, ils sont comptés et imprimés, et l'index
-  est écrit.
+- Sans l'option de la coordination des classes, aucun examen impossible « inconnu » n'est attendu : `compiler/3` qui lève ou échoue, ou, depuis la
+  v0.8.1, une requête `invalide` avec `exception(E)` (exception absorbée dans `compiler_/7`, traitée comme une exception levée). S'il en survient au
+  moins un, `compiler_definitions.pl` imprime les lignes concernées et s'arrête en erreur, sans écrire `definitions_index.pl` ni son empreinte. Avec
+  l'option, ils sont comptés et imprimés, et l'index est écrit. Une requête `invalide` avec `echec` est le seul examen impossible connu (M5) : il est
+  compté et imprimé, et n'arrête jamais la commande. `fidelite:corriger_statut_de_definition/8` rend l'origine de chaque examen impossible.
 - Déterminisme : les raisons sont écrites dans `definitions_index.pl` et `requetes_index.pl` après `copy_term` et
   `numbervars(…, 0, _, [singletons(true)])` (`compiler_definitions.pl`, `compiler_tout.pl`). La variable libre du contexte d'une exception s'écrit `_` ;
   une ligne sans variable ne change pas d'un octet.
@@ -953,8 +961,15 @@ Une **adposition** n'est représentée que par une relation ou par un composé :
 - en `case` seulement, par la relation qu'elle introduit : une relation de même préposition vers la variable de son complément (un génitif porté par
   `relation(_, '\'', _)` en est une), un rôle de ce complément, ou une identité. Un « de » `det` ou un « à » `advmod` n'est pas couvert par le rôle de
   son gouverneur ;
+- **le complément à SON gouverneur** (v0.8, M2 ; resserrement de la revue v0.3, § 4.3) : l'atome doit relier le complément à son gouverneur dans
+  l'arbre. Un rôle doit partir du référent du gouverneur vers le complément, une relation de même préposition doit partir de ce référent vers la
+  variable du complément, une identité doit lier les deux (dans un sens ou l'autre). Le gouverneur d'un conjoint est celui du premier conjoint ; un
+  complément racine n'a pas de gouverneur. Un rôle d'un autre événement, ou une relation depuis un autre mot, ne couvrent pas. **Le référent du
+  gouverneur** est la variable du mot gouverneur. Quand ce mot n'en a pas en propre (v0.8.1), c'est la variable de l'atome qui représente cette
+  occurrence (un `nom`, ou un type composé ; « John of God » : le référent de « God » est celui du nom), à condition que cet atome soit unique ; sinon
+  la lecture stricte s'applique, et l'adposition est nommée ;
 - par un terme de l'occurrence du complément qui porte à la fois l'adposition et son complément ; quand la phrase épelle ce terme, les deux mots sont
-  dans la même suite (le « d' » de « d'un coup de pied » n'est pas le « de » de `coup de pied`).
+  dans la même suite (le « d' » de « d'un coup de pied » n'est pas le « de » de `coup de pied`) ; cette voie ne change pas avec M2.
 
 Un **`mark`** non dispensé dont le prédicat est sous `advcl` ou `acl` (un conjoint prend la fonction du premier), et toute locution en `mark` non
 dispensée, ne sont représentés que si un atome relie le prédicat subordonné à son gouverneur : une relation ou un rôle entre leurs deux variables, ou une
@@ -963,8 +978,21 @@ Un `mark` rattaché à un autre mot (`nmod`, `obj`, `obl`…) est représenté p
 propre atome.
 
 Une **unité** (`fixed`, `flat`, `goeswith`) prend la catégorie de sa tête : elle est représentée si sa tête l'est, et tous ses mots sont nommés si elle est
-dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `case` ou `mark`) n'est représentée que par la relation qu'elle introduit
-(`case`) ou par le lien (`mark`).
+dans le reste. **Exception (v0.8, M1 ; v0.8.1)** : quand la tête est dispensée, par sa fonction ou comme adverbe de fréquence (D1), un membre n'hérite
+de la dispense que s'il est d'une classe que le principe dispense déjà, et s'il ne porte pas `Polarity=Neg` :
+
+| Membre qui hérite | Critère |
+|---|---|
+| article, relatif | PRON ou DET avec `PronType=Art` (sans `Poss=Yes`) ou `PronType=Rel` |
+| ponctuation | PUNCT ; SYM « / » entre deux coordonnants (les deux mots voisins sont `CCONJ` : « et/ou ») |
+| adposition, conjonction | ADP, CCONJ, SCONJ |
+| auxiliaire, particule | AUX ; PART non négative |
+
+Tout autre membre (`NOUN`, `PROPN`, `VERB`, `ADJ`, `NUM`, `ADV`, un PRON ou un DET d'une autre sorte, `X`, `INTJ`, un autre `SYM`, un membre nié) est
+jugé seul : dispensé par sa propre fonction, représenté par sa propre occurrence, ou nommé (« as well as » : `well` ; « aussi bien que » : `bien`). La
+règle vaut aussi pour les membres `goeswith`. Un `compound` (ou un mot composé) n'est pas une unité de ce paragraphe : chacun de ses mots est déjà jugé
+par sa propre fonction. Une **locution** (unité `fixed` ou `flat` dont la tête est en `case` ou `mark`) n'est représentée que par la relation qu'elle
+introduit (`case`) ou par le lien (`mark`).
 
 ### 13.2 Limites
 
@@ -973,9 +1001,22 @@ dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `
 - **Définitions non examinées (D5)** : une définition `compilee` dont la requête de `compiler/3` n'est pas `compilee` n'est pas examinée : 49 718
   sous Stanza et 47 950 sous UDPipe (détail au § 13.3). `projection.pl` les lit. Un bilan propre à la définition, sur les termes de `def/5`, est un travail à
   reprendre : c'est une décision de conception (la notion de « représenté » n'y est pas définie).
-- **Exception ou échec absorbé dans `compiler_/7` (DN-1, non tranchée)** : la requête est alors `invalide` (`[exception(E)]` ou `[echec]`), `compiler/3`
-  réussit, et D5 la traite comme `requete_non_compilee(invalide)` : la définition n'est pas touchée (303 définitions `compilee` dans `base_ref_3112s`).
-  La traiter comme un examen impossible changerait `main` : à décider à la suite de la PR 172.
+- **Erreur de ressource absorbée** : `compiler_brute_/4` absorbe aussi une `resource_error` levée dans `compiler_/7`. La requête est `invalide` avec
+  `exception(E)` : sans l'option de la coordination des classes, la commande des définitions s'arrête (v0.8.1) ; avec l'option, D5 rend
+  `detecteur_en_erreur(fcr, E)` sans la relancer. Aucune ligne `exception(` dans les bases de référence. Hors de ce lot (v0.8.1) : `fidelite:
+  detecter_lot2/6` et `necessaire_separee` absorbent aussi une `resource_error` (en `detecteur_en_erreur` pour le premier, en anomalie puis échec pour
+  le second) ; la relance de la v0.7.1 ne les couvre pas, et le contenu d'un index peut alors dépendre de la machine.
+- **`case` d'un complément racine** (v0.8, M2) : sans gouverneur, il n'est couvert que par un composé, même quand la suffisante le relie à un dépendant
+  du complément (« man [est] on horse », le complément étant le prédicat).
+- **Gouverneur et identités** (v0.8, M2) : seul le référent du gouverneur compte ; une variable que `meme` lie à la sienne n'est pas la sienne. Quand
+  plusieurs atomes représentent un gouverneur sans variable, la lecture reste stricte.
+- **Partitif lu comme `case`** (v0.8.1) : quand l'analyseur rattache le « de » partitif de « des » ou de « de la » en `case` d'une racine (73C74221 et
+  71T35 fr, UDPipe), il est nommé à tort. L'erreur est sûre (retrait).
+- **Relation portée par le sujet** (v0.8.1) : quand le gouverneur est un verbe et que la suffisante met la relation sur son sujet (« man sitting on
+  horse », `relation(man, on, horse)`), « on » est nommé.
+- **`projection.pl` et les ancêtres** (v0.8, M3) : `projeter/3` ne donne comme `etabli` que la notation établie la plus précise d'une branche. Quand une
+  définition descendante perd `compilee`, un ancêtre déjà impliqué peut donc apparaître `etabli` en propre. Ce n'est pas une affirmation nouvelle, et ce
+  comportement est commun à tous les détecteurs qui touchent `definitions_index.pl` ; il n'est pas corrigé.
 - **Mot représenté par sa seule variable** : la variable d'une entité ou d'un événement suffit, même quand aucun atome ne porte la forme ni le lemme du
   mot (mots étrangers d'un nom ; « St. » lu par UDPipe, que l'atome `st` porte sans son point ; un « l' » pris pour un nom propre). Ces mots sont comptés
   représentés.
@@ -1002,6 +1043,9 @@ dans le reste. Une **locution** (unité `fixed` ou `flat` dont la tête est en `
   d'UDPipe) : ces marques et leurs exemples restent nommés.
 
 ### 13.3 Mesures (v0.6, index entiers ; « avant » = `main` b7818347 sans FCR)
+
+Les mesures de la v0.8 et de la v0.8.1 (M1, M2, M5 ; « avant » = `main` avec FCR v0.7.1) sont dans `docs/mesures/FCR_SUITE_3112.md`. Les tableaux ci-dessous restent ceux
+de la v0.6.
 
 Bases : `base_ref_3012s` (Stanza), `base_ref_2712b` (UDPipe). Comparaison ligne à ligne : aucun écart à I1 (seul `compilee` → `partielle` ; type,
 formules, famille et autres raisons inchangés), aucune note `recuperee` retirée, aucun détecteur en échec.
