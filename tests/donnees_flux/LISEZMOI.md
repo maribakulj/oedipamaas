@@ -400,7 +400,8 @@ d'intégration, verdict non bloquant, qui a reproduit la référence depuis un a
 `revues_2612/pr132_ref_flux/`). Main ayant ajouté FCR, elle a été refaite en onzième depuis l'arbre « après » de la dixième étape
 (`de1891f8…`), puis relue et reproduite à l'octet par la revue du 1er janvier (pièces du projet, `revues_0101/pr132/REVUE_OPUS.md`).
 Main ayant ajouté FCR v0.8, elle est **refaite** en douzième depuis l'arbre « après » de la onzième étape (`978c1c7d…`,
-`arbre_apres_lot_fcr_v08.json`, rejoué à l'identique). **Cette reprise (étapes 12 à 15) n'est pas relue.**
+`arbre_apres_lot_fcr_v08.json`, rejoué à l'identique). Cette reprise (étapes 12 à 15) a été relue et rejouée à l'identique
+par le fil d'intégration (1er janvier, sept fichiers identiques à l'octet).
 
 0. **Contrôle 0** : l'arbre `978c1c7d…`, avec sa base de la CI, reproduit les sept références de la onzième étape **octet pour octet**.
 1. **Portage des seules dépendances**, sans le lot : (a) D0-b, la seule transmission des options du lecteur (`interpreter/7`,
@@ -478,7 +479,7 @@ d'avant FCR v0.8 : ajouter un). Tous les écarts y entrent :
 **Limite de la clôture.** Les synsets ajoutés n'ont que leur mot de tête : ni hyperonymes, ni `lexfile`. 50 d'entre eux descendent de
 `person.n.01` dans WordNet 3.0 et 379 n'ont pas de ligne dans `dict/data.noun` : dans la base de la CI, le test « nom de personne »
 ne les voit pas comme des personnes. La base de la CI ne vaut pas la base intégrale sur ce point. (Limite de cet état ; levée à la
-treizième étape.)
+quatorzième étape.)
 
 **Provenance, quatorzième étape : la clôture hyperonymique** (PR 132 ; `docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md`, § 12.1,
 précision du 28/12). Chaque synset ajouté à la treizième étape apporte sa chaîne d'hyperonymes (`wn_hyp.pl` seul) jusqu'aux

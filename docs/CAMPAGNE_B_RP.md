@@ -215,29 +215,44 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
   Ces formes sont comptées et déclarées.
 - **Nombre de la tête dans le texte**, par le premier indice qui décide :
   1. un déterminant qui porte un nombre (« un », « le », « ce » ; « les », « des », « ces ») ;
-  2. sans un tel déterminant, et si la graphie de la tête est la même aux deux nombres : l'apposition à un nom propre non coordonné
-     (« Sem, fils de Noé ») est un singulier ; à des noms coordonnés (« Sem et Cham, fils de Noé »), un pluriel ;
-  3. le trait `Number` de la tête, **si la graphie distingue les deux nombres** (« son », « sons ») ; pour une graphie invariable sans
-     déterminant ni apposition (« Fils de Noé. »), l'analyseur ne fait que deviner, et son trait ne décide pas ;
-  4. sinon, le nombre est indécidable.
+  2. sans un tel déterminant, et si la graphie de la tête est la même aux deux nombres : l'apposition à un nom singulier non
+     coordonné, propre (« Sem, fils de Noé ») ou commun (« Un jeune homme, fils de Noé », « Le patriarche Sem, fils de Noé »), est
+     un singulier ; à des noms propres coordonnés (« Sem et Cham, fils de Noé »), ou à un nom commun pluriel, un pluriel. Le
+     nombre d'un nom commun se lit par les indices 1, 3 et 4 ; s'il est indécidable, l'apposition ne décide pas. Pour une graphie
+     invariable sans déterminant ni apposition (« Fils de Noé. »), l'analyseur ne fait que deviner, et son trait ne décide pas ;
+  3. si la graphie distingue les deux nombres (« son », « sons »), la **forme écrite** : une forme différente d'un mot dont elle est
+     le pluriel, selon la morphologie du noyau et sans égard à la casse, est un pluriel (« Orion's Daughters », « THE SONS OF
+     NOAH »), même si l'analyseur y lit un nom propre au singulier ;
+  4. pour cette même graphie, si la forme n'est le pluriel d'aucun mot connu, le trait `Number` ;
+  5. sinon, le nombre est indécidable.
 - **Partitif.** Celui de P-5 (`quantification(_, partitif)`) : « l'un des fils de Noé », « one of Noah's sons », « two of the sons of Noah ». Le
   partitif l'emporte sur un pluriel. Un seul code dit ce qu'est un partitif, pour la branche et pour la jonction.
 - **Indécidable : rien ne change**, la jonction a lieu sous hypothèse. C'est une limite déclarée.
 - **Graphie invariable.** En français, une tête dont la forme est égale au lemme et finit par « s », « x » ou « z ». L'anglais n'en a pas
   parmi les noms relationnels. Deux déterminants en désaccord ne donnent aucun indice.
-- **La même lecture pour la branche.** Un trait `Number` contredit par le déterminant (« le fils » lu `Plur`) n'est pas exposé à la branche :
-  `nombre_grammatical` est alors absent, et le nombre est inconnu (P-5). Sans cela, la branche pourrait désigner le groupe là où la
-  jonction s'abstient.
-- **Retrait pur.** La règle ne fait qu'empêcher l'assertion de nom relationnel, et le fait `nombre_grammatical` contredit. Aucun autre fait
-  ne change, et aucune liste de noms n'intervient.
-- **Invariant I-P7 (nouveau).** Pour une notation relationnelle au pluriel, un texte dont la seule mention est au singulier ou
-  partitive ne la désigne ni par la jonction ni par la branche.
+- **La même lecture pour la branche.** `nombre_grammatical` suit la forme écrite (indice 3) quand elle décide, et le trait `Number` sinon.
+  Si le déterminant contredit cette valeur (« le fils » lu `Plur`), le fait est absent et le nombre est inconnu (P-5). Sans cela, la
+  branche pourrait désigner le groupe là où la jonction s'abstient, ou l'inverse.
+- **Portée.** La règle ne fait qu'empêcher l'assertion de nom relationnel, et retirer ou corriger le fait `nombre_grammatical`. Aucun
+  autre fait ne change, et aucune liste de noms n'intervient. L'identifiant de l'assertion de nom restante peut changer, donc aussi
+  l'empreinte du graphe.
+- **Invariant I-P7 (nouveau).** Pour une notation relationnelle au pluriel, un texte dont la seule mention est au singulier **selon les
+  indices 1 à 4**, ou dans un partitif au sens de P-5, ne la désigne ni par la jonction ni par la branche.
 - **Limites déclarées.**
   - La coordination des possesseurs (« les fils de Noé et de Lot ») désigne encore par la jonction. En anglais, main le faisait
     déjà ; en français, c'est un faux de plus que main.
   - Un numéral sans déterminant (« two sons of Noah », « deux fils de Noé ») ne décide pas : il reste un pluriel.
   - Le cas inverse (notation au singulier, tête au pluriel : « les fils de Filippo ») n'est pas traité.
   - Sans déterminant ni apposition, « fils de Noé » reste joint même s'il s'agit d'un seul fils (« Sem est fils de Noé »).
+  - Un partitif dont la tête est un nom (« L'aîné des fils de Noé », « The eldest of Noah's sons », « Half of the sons of Noah ») n'est
+    pas un partitif de P-5 : le groupe reste proposé.
+  - À l'inverse, le tout pris pour une partie (« All of Noah's sons », « Both of Noah's sons ») est un partitif de P-5 : le groupe n'est
+    plus proposé, alors que main le proposait.
+  - L'apposition suit l'analyseur : rattachée à un autre nom (« Statue de Sem et de Japhet, fils de Noé », rattachée à « Statue »), elle
+    donne le nombre de ce nom.
+
+*Amendé le 1er janvier, après la contre-revue (J1, J2) : l'indice 3 (la forme écrite), l'apposition à un nom commun, la borne de I-P7 et
+les trois dernières limites.*
 
 ## 8. Changements de statut après la fusion de l'héritage des noms (orchestrateur, 28/12, I-P3)
 
