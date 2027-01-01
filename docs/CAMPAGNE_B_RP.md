@@ -254,6 +254,9 @@ désignation relationnelle), et la propriétaire l'a confirmé le 31/12 (§ 17.1
   - À l'inverse, le tout pris pour une partie (« All of Noah's sons », « Both of Noah's sons ») est un partitif de P-5 : le groupe n'est
     plus proposé, alors que main le proposait.
   - En français, un pluriel que l'analyseur lit au singulier (« FILLES DE X », lemme « fille ») n'est pas joint.
+  - En tête de phrase, un nom commun pluriel (« Hommes, fils de Noé ») garde sa forme comme lemme à la lecture : P-6 n'y reconnaît pas une
+    personne, et l'apposition ne décide pas. Le groupe reste proposé, comme pour un pluriel ; seul `nombre_grammatical` peut rester celui
+    du trait.
   - L'apposition suit l'analyseur : rattachée à un nom de chose (« Statue de Cham, fils de Noé », rattachée à « Statue »), elle ne décide
     pas, et le groupe reste proposé.
 
