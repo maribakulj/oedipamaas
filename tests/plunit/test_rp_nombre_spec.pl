@@ -9,11 +9,21 @@
     Nombre), Nombre = singulier | pluriel (| indecidable), un fait par couple attesté. La règle s'applique à une clé qui n'a
     que pluriel.
 
+    AMENDEMENT DU 1er JANVIER (après la contre-revue, J1 et J2) : la forme écrite prime sur le trait Number (indice 3),
+    apposition à un nom commun (indice 2), « La même lecture pour la branche », I-P7 borné aux indices 1 à 4, limites. Les
+    attentes anciennes que ce texte remplace sont corrigées sur place, avec la phrase qui les remplace.
+    PRÉCISÉ ENSUITE : « Cet indice ne vaut que dans la langue dont le noyau a la morphologie, l'anglais » (indice 3) ;
+    « s'il est indécidable, ou si ce nom commun est coordonné, l'apposition ne décide pas » ; « Si le déterminant ou
+    l'apposition (indices 1 et 2) contredit cette valeur […], le fait est absent » ; « En français, un pluriel que
+    l'analyseur lit au singulier (« FILLES DE X ») n'est pas joint. »
+
     COUCHES
-      rp_nombre_lecteur, _limites, _retrait, _branche, _graphie, _generateur : le lecteur sur des analyses CoNLL-U écrites ici (forme
-        des analyses UDPipe : déterminants, apposition, mots composés « des », « du »), lues par conllu.pl ; SANS base. Le
-        lexique est posé par le test ; WordNet et WOLF, que seuls les traits de la branche consultent, sont remplacés par des
-        faits inertes s'ils ne sont pas chargés.
+      rp_nombre_lecteur, _limites, _retrait, _branche, _graphie, _generateur, _forme, _forme_generateur, _apposition,
+      _limites_declarees : le lecteur sur des analyses CoNLL-U écrites ici (forme des analyses UDPipe : déterminants,
+        apposition, mots composés « des », « du », titres lus en noms propres), lues par conllu.pl ; SANS base. Le lexique
+        est posé par le test. La « morphologie du noyau » (morphologie.pl) lit les noms et les exceptions de WordNet : si
+        WordNet n'est pas chargé, le test pose les seuls noms de ses textes, tels que WordNet 3.0 les donne, puis réindexe ;
+        les autres prédicats de WordNet et de WOLF sont remplacés par des faits inertes.
       rp_nombre_lexique : le constructeur outils/noms_joints/construire_noms_joints.pl sur un petit Iconclass d'essai.
       rp_nombre_commande : de bout en bout par commande.pl, avec une base intégrale construite avec le code testé
         (OEDIPAMAAS_BASE), UDPipe (OEDIPAMAAS_UDPIPE) et ses modèles (OEDIPAMAAS_MODELES) ; sauté avec message sinon.
@@ -81,6 +91,33 @@ poser_ressources_inertes :-
              (   predicate_property(M:G, defined) -> true
              ;   assertz(M:F, Ref), assertz(inerte_pose(Ref)) ) )).
 retirer_ressources_inertes :- forall(retract(inerte_pose(Ref)), erase(Ref)).
+
+% La morphologie du noyau sans base : les noms des textes de ce fichier, comme dans WordNet 3.0 (noms : son, daughter…,
+% « fils » la monnaie, « fille » ; exceptions nominales : children, wives, men). « femme » et « homme » n'y sont pas.
+nom_wn_essai(son).      nom_wn_essai(daughter). nom_wn_essai(wife).   nom_wn_essai(child).  nom_wn_essai(man).
+nom_wn_essai(men).      nom_wn_essai(princess). nom_wn_essai(martyr). nom_wn_essai(fils).   nom_wn_essai(fille).
+nom_wn_essai(wood).     nom_wn_essai(half).     nom_wn_essai(eldest).
+exception_wn_essai(children, child). exception_wn_essai(wives, wife). exception_wn_essai(men, man).
+
+:- dynamic morphologie_posee/1.
+% avec le WordNet réel (prédicats statiques), rien n'est ajouté : il connaît déjà ces mots
+poser_morphologie :-
+    forall(member(F/N, [s/6, exc/3]),
+           ( functor(H, F, N), ( predicate_property(wordnet:H, defined) -> true ; dynamic(wordnet:F/N) ) )),
+    (   predicate_property(wordnet:s(_, _, _, _, _, _), dynamic)
+    ->  findall(N, nom_wn_essai(N), Noms),
+        forall(( nth1(K, Noms, W), \+ wordnet:s(_, _, W, n, _, _), Id is 109000000 + K ),
+               ( assertz(wordnet:s(Id, 1, W, n, 1, 0), Ref), assertz(morphologie_posee(Ref)) )),
+        forall(( exception_wn_essai(Fo, L), \+ wordnet:exc(n, Fo, L) ),
+               ( assertz(wordnet:exc(n, Fo, L), Ref2), assertz(morphologie_posee(Ref2)) ))
+    ;   true ),
+    % la « morphologie du noyau » (§ 7.5, indice 3) : chargée ici, une fois WordNet posé (elle s'indexe au chargement)
+    racine(R), directory_file_path(R, 'oedipamaas/socle/morphologie.pl', M), use_module(M, []),
+    morphologie:indexer.
+retirer_morphologie :- forall(retract(morphologie_posee(Ref)), erase(Ref)), morphologie:indexer.
+
+poser_ressources :- poser_ressources_inertes, poser_morphologie.
+retirer_ressources :- retirer_lexique, retirer_morphologie, retirer_ressources_inertes.
 
 % ================================================================================================================================
 % Les analyses CoNLL-U : des mots m(Id, Forme, Lemme, Categorie, Traits, IdTete, Relation), dans l'ordre du texte ; mw(Surface,
@@ -384,7 +421,7 @@ test(mot_compose_lu) :-
 
 % ================================================================================================================================
 % § 7.5, la règle : positif (pluriel : la jonction a lieu), négatif (singulier, partitif : elle n'a pas lieu), limites
-:- begin_tests(rp_nombre_lecteur, [cleanup(retirer_lexique)]).
+:- begin_tests(rp_nombre_lecteur, [setup(poser_ressources), cleanup(retirer_ressources)]).
 test(singulier_ou_partitif_ne_joint_pas, [forall(sg_ou_partitif(Id, C))]) :-
     assertion(Id \== x), non_joint(C, [pluriel]).
 % jumeau, non-vacuité : le même texte est joint quand la clé n'est pas soumise à la règle
@@ -417,7 +454,7 @@ test(nombre_par_cle) :-
 
 % ================================================================================================================================
 % § 7.5, « Nombre de la notation » et limites déclarées : la règle ne s'applique qu'à une clé qui n'a que pluriel
-:- begin_tests(rp_nombre_limites, [cleanup(retirer_lexique)]).
+:- begin_tests(rp_nombre_limites, [setup(poser_ressources), cleanup(retirer_ressources)]).
 test(notation_au_singulier_jointe, [forall(notation_singuliere(Id, C))]) :-
     assertion(Id \== x), joint(C, [singulier]).
 test(cle_aux_deux_nombres_jointe, [forall(sg_ou_partitif(Id, C))]) :-
@@ -446,7 +483,7 @@ du_nom(T, As, _, _) :- compound(T), arg(1, T, A), memberchk(A, As).
 cite(T, X) :- T == X, !.
 cite(T, X) :- compound(T), T =.. [_|As], member(A, As), cite(A, X), !.
 
-:- begin_tests(rp_nombre_retrait, [cleanup(retirer_lexique)]).
+:- begin_tests(rp_nombre_retrait, [setup(poser_ressources), cleanup(retirer_ressources)]).
 test(seul_le_nom_relationnel_est_retire, [forall(sg_ou_partitif(Id, C))]) :-
     cle_du_cas(C, K),
     lu_avec([pluriel, singulier], C, F0, _), lu_avec([pluriel], C, F1, T),
@@ -487,14 +524,26 @@ branche_admise(Fs, E) :-
     memberchk(nombre_grammatical(E, pluriel), Fs), memberchk(determination(E, _), Fs),
     \+ memberchk(quantification(E, partitif), Fs).
 
-% trait_expose(+Cas, -T) : le nombre_grammatical attendu sur la tête. Absent sans trait Number, et quand le déterminant qui porte
-% un nombre le contredit (§ 7.5, « La même lecture pour la branche ») ; sinon le trait est exposé (P-5). Avec des déterminants en
-% désaccord, la spécification ne dit pas ce qui est exposé : non jugé (non_juge).
+% trait_expose(+Cas, -T) : le nombre_grammatical attendu sur la tête. Remplace l'attente ancienne (« le trait Number seul »)
+% par la phrase du § 7.5 précisé : « `nombre_grammatical` suit la forme écrite (indice 3) quand elle décide, et le trait
+% `Number` sinon. Si le déterminant ou l'apposition (indices 1 et 2) contredit cette valeur (« le fils » lu `Plur`), le
+% fait est absent et le nombre est inconnu (P-5). » Avec des déterminants en désaccord, la spécification ne dit pas ce qui
+% est exposé : non jugé (non_juge).
 trait_expose(C, T) :-
     (   determinants_en_desaccord(C) -> T = non_juge
-    ;   trait_du_cas(C, Trait), nombre_du_trait(Trait, N), N \== indecidable,
-        \+ ( determinant_de_la_tete(C, D), nombre_du_determinant(D, N2), N2 \== N ) -> T = N
+    ;   valeur_du_nombre(C, N), N \== indecidable,
+        \+ ( nombre_par_indices_1_et_2(C, N2), N2 \== N ) -> T = N
     ;   T = absent ).
+% indice 1, le déterminant ; sinon indice 2, l'apposition (graphie invariable : « fils » seulement)
+nombre_par_indices_1_et_2(C, N) :-
+    (   determinant_de_la_tete(C, D), nombre_du_determinant(D, N0) -> N = N0
+    ;   C = fr(Appos, aucun, _, _, _), nombre_de_l_apposition(Appos, N) ).
+nombre_de_l_apposition(sem, singulier).
+nombre_de_l_apposition(sem_et_cham, pluriel).
+% la forme écrite quand elle décide (« sons » est le pluriel de « son » ; « fils » est invariable, « son » n'est le pluriel
+% de rien), le trait Number sinon
+valeur_du_nombre(en(_, _, _, _, sons, _, _), pluriel) :- !.
+valeur_du_nombre(C, N) :- trait_du_cas(C, Trait), nombre_du_trait(Trait, N).
 trait_du_cas(fr(_, _, _, T, _), T).
 trait_du_cas(en(_, _, _, _, _, T, _), T).
 determinant_de_la_tete(fr(_, P, D0, _, _), D) :- ( P == aucun -> D = D0 ; D = les ).     % « des » = de les
@@ -510,7 +559,14 @@ contredit(du_fils_lu_pluriel, fr(aucun, aucun, du, plur, noe)).
 contredit(les_fils_lu_singulier, fr(aucun, aucun, les, sing, noe)).
 contredit(ces_fils_lu_singulier, fr(aucun, aucun, ces, sing, noe)).
 contredit(this_son_lu_pluriel, en(aucun, aucun, of, this, son, plur, noah)).
-contredit(these_sons_lu_singulier, en(aucun, aucun, of, these, sons, sing, noah)).
+% « these sons » lu Sing n'est plus une contradiction : « `nombre_grammatical` suit la forme écrite (indice 3) quand elle
+% décide » ; la forme « sons » décide pluriel, que « these » ne contredit pas (le cas passe dans non_contredit). En
+% revanche « this sons » : la forme dit pluriel, le déterminant la contredit, quel que soit le trait
+contredit(this_sons_lu_singulier, en(aucun, aucun, of, this, sons, sing, noah)).
+contredit(this_sons_lu_pluriel, en(aucun, aucun, of, this, sons, plur, noah)).
+% l'apposition contredit le trait (« Si le déterminant ou l'apposition (indices 1 et 2) contredit cette valeur […] »)
+contredit(sem_fils_lu_pluriel, fr(sem, aucun, aucun, plur, noe)).
+contredit(sem_et_cham_fils_lu_singulier, fr(sem_et_cham, aucun, aucun, sing, noe)).
 % sans contradiction : le fait reste exposé
 non_contredit(le_fils, fr(aucun, aucun, le, sing, noe), singulier).
 non_contredit(les_fils, fr(aucun, aucun, les, plur, noe), pluriel).
@@ -520,13 +576,20 @@ non_contredit(this_son, en(aucun, aucun, of, this, son, sing, noah), singulier).
 non_contredit(these_sons, en(aucun, aucun, of, these, sons, plur, noah), pluriel).
 non_contredit(the_son, en(aucun, aucun, of, the, son, sing, noah), singulier).
 non_contredit(the_sons, en(aucun, aucun, of, the, sons, plur, noah), pluriel).
+% la forme écrite prime sur le trait (§ 7.5, indice 3)
+non_contredit(these_sons_lu_singulier, en(aucun, aucun, of, these, sons, sing, noah), pluriel).
+non_contredit(the_sons_lu_singulier, en(aucun, aucun, of, the, sons, sing, noah), pluriel).
+non_contredit(noahs_sons_lu_singulier, en(aucun, aucun, genitif, aucun, sons, sing, noah), pluriel).
+non_contredit(noahs_sons_sans_number, en(aucun, aucun, genitif, aucun, sons, sans, noah), pluriel).
+non_contredit(sem_fils_lu_singulier, fr(sem, aucun, aucun, sing, noe), singulier).
+non_contredit(sem_et_cham_fils_lu_pluriel, fr(sem_et_cham, aucun, aucun, plur, noe), pluriel).
 
 nombres_exposes(Fs, E, Ns) :- findall(N, member(nombre_grammatical(E, N), Fs), Ns).
 
 est_partitif(fr(_, P, _, _, _)) :- P \== aucun.
 est_partitif(en(_, P, _, _, _, _, _)) :- P \== aucun.
 
-:- begin_tests(rp_nombre_branche, [setup(poser_ressources_inertes), cleanup((retirer_lexique, retirer_ressources_inertes))]).
+:- begin_tests(rp_nombre_branche, [setup(poser_ressources), cleanup(retirer_ressources)]).
 test(ni_jonction_ni_branche, [forall(sg_ou_partitif(Id, C))]) :-
     assertion(Id \== x), lu_branche(C, Fs, T), cle_du_cas(C, K),
     noms_de_la_cle(Fs, K, Ids), ( Ids == [] -> true ; format(user_error, "« ~w » : jonction~n", [T]), fail ),
@@ -576,10 +639,17 @@ invariable(fr, Forme, Lemme) :- downcase_atom(Forme, Lemme), sub_atom(Lemme, _, 
 liste_det(aucun, []).          liste_det(sg, [sing]).          liste_det(pl, [plur]).
 liste_det(sg_pl, [sing, plur]). liste_det(pl_sg, [plur, sing]).
 
+% En anglais, la forme écrite précède le trait Number. Remplace, pour « Sons » seulement, l'attente ancienne (« déterminant,
+% puis Number si la graphie distingue ») par la phrase du § 7.5, indice 3 : « une forme différente d'un mot dont elle est le
+% pluriel […] est un pluriel […], même si l'analyseur y lit un nom propre au singulier. Cet indice ne vaut que dans la
+% langue dont le noyau a la morphologie, l'anglais ». En français (« Filles »), le trait Number, comme avant : « chercher
+% « filles » dans un dictionnaire anglais ne dirait rien du français » (« fille » est pourtant un nom de WordNet).
 graphie_attendue(L, Fo, Le, Dets, Number, N) :-
     (   Dets = [D] -> nombre_du_trait(D, N)
     ;   invariable(L, Fo, Le) -> N = indecidable
+    ;   L == en, forme_au_pluriel(Fo, Le) -> N = pluriel
     ;   nombre_du_trait(Number, N) ).
+forme_au_pluriel(Fo, Le) :- downcase_atom(Fo, F), downcase_atom(Le, L), atom_concat(L, s, F).
 
 items_tete(L, Fo, Le, DetS, DetP, Dets, Number, Texte, Items) :-
     traits_nombre(Number, Tr),
@@ -605,7 +675,7 @@ lire_tete(L, Items, Texte, Nombres, Cle, Options, Fs) :-
 cas_graphie(L, Fo, Le, Cle, DetS, DetP, IdDet, Dets, Number) :-
     tete(L, Fo, Le, Cle, DetS, DetP), liste_det(IdDet, Dets), member(Number, [sing, plur, sans]).
 
-:- begin_tests(rp_nombre_graphie, [cleanup(retirer_lexique)]).
+:- begin_tests(rp_nombre_graphie, [setup(poser_ressources), cleanup(retirer_ressources)]).
 test(graphie_et_nombre, [forall(cas_graphie(L, Fo, Le, Cle, DetS, DetP, IdDet, Dets, Number))]) :-
     assertion(IdDet \== x),
     items_tete(L, Fo, Le, DetS, DetP, Dets, Number, Texte, Items), options_jonction(O),
@@ -633,14 +703,15 @@ nombre_du_trait(sing, singulier). nombre_du_trait(plur, pluriel). nombre_du_trai
 
 % nombre_dans_le_texte(+Cas, -N) : premier indice qui décide. En français, toutes les têtes sont « fils » (graphie invariable) :
 % déterminant ; apposition ; Number ne décide pas ; sinon indécidable. En anglais la graphie distingue les nombres : déterminant ;
-% Number ; sinon indécidable.
+% forme écrite (§ 7.5 amendé, indice 3 : « une forme différente d'un mot dont elle est le pluriel […] est un pluriel », donc
+% « sons » même lu sans Number) ; Number ; sinon indécidable.
 nombre_dans_le_texte(fr(Appos, _, Det, _, _), N) :-
     (   nombre_du_determinant(Det, N0) -> N = N0
     ;   Appos == sem -> N = singulier
     ;   Appos == sem_et_cham -> N = pluriel
     ;   N = indecidable ).
-nombre_dans_le_texte(en(_, _, _, Det, _, Number, _), N) :-
-    ( nombre_du_determinant(Det, N0) -> N = N0 ; nombre_du_trait(Number, N) ).
+nombre_dans_le_texte(en(_, _, _, Det, Forme, Number, _), N) :-
+    ( nombre_du_determinant(Det, N0) -> N = N0 ; Forme == sons -> N = pluriel ; nombre_du_trait(Number, N) ).
 
 joint_attendu(Nombres, C) :-
     (   Nombres \== [pluriel] -> true
@@ -731,7 +802,7 @@ graine_variable(G) :-
 
 nombre_de_cas(N) :- ( getenv('OEDIPAMAAS_CAS_NOMBRE', A), atom_number(A, N) -> true ; N = 400 ).
 
-:- begin_tests(rp_nombre_generateur, [setup(poser_ressources_inertes), cleanup((retirer_lexique, retirer_ressources_inertes))]).
+:- begin_tests(rp_nombre_generateur, [setup(poser_ressources), cleanup(retirer_ressources)]).
 test(graine_fixee) :- nombre_de_cas(N), campagne(1101, N).
 test(graine_variable) :- graine_variable(G), nombre_de_cas(N), campagne(G, N).
 test(branche_graine_fixee) :- nombre_de_cas(N), campagne_branche(1101, N).
@@ -743,6 +814,514 @@ test(le_tirage_couvre_les_deux_attendus) :-
     aggregate_all(count, member(joint, Rs), J), aggregate_all(count, member(non_joint, Rs), NJ),
     assertion(J > 40), assertion(NJ > 40).
 :- end_tests(rp_nombre_generateur).
+
+% ================================================================================================================================
+% § 7.5 amendé, indice 3 : LA FORME ÉCRITE contre le trait Number (titres, casses). Les analyses suivent UDPipe (EWT, GSD),
+% qui lit « THE SONS OF NOAH » en « SONS/son NOUN Number=Sing » et « Orion's Daughters » en « Daughters PROPN Number=Sing »,
+% lemme égal à la forme.
+% ================================================================================================================================
+%   tcas(Langue, Casse, Det, Construction, Etiquette, Forme, Number)
+%     Casse : courante | titre | capitales ; Det : aucun | the | this | these | une | la | les ; Construction : of | genitif | de ;
+%     Etiquette : noun (lemme du dictionnaire) | propn (lemme = forme écrite) ; Forme : la tête, en minuscules ;
+%     Number : sing | plur | sans. Le possesseur est Noah (Noé).
+%   mot_titre(Langue, Singulier, Pluriel)
+mot_titre(en, son, sons).            mot_titre(en, daughter, daughters).   mot_titre(en, wife, wives).
+mot_titre(en, child, children).      mot_titre(en, man, men).              mot_titre(en, princess, princesses).
+mot_titre(fr, fille, filles).        mot_titre(fr, fils, fils).
+
+majuscules(capitales, M, U) :- !, upcase_atom(M, U).
+majuscules(_, M, M).
+initiale(M, U) :- sub_atom(M, 0, 1, A, C), sub_atom(M, 1, A, 0, R), upcase_atom(C, C1), atom_concat(C1, R, U).
+% la tête : capitale initiale en casse de titre, ou en tête de phrase
+casse_tete(capitales, _, M, U) :- !, upcase_atom(M, U).
+casse_tete(titre, _, M, U) :- !, initiale(M, U).
+casse_tete(courante, Premiere, M, U) :- ( Premiere == true -> initiale(M, U) ; U = M ).
+casse_det(capitales, M, U) :- !, upcase_atom(M, U).
+casse_det(_, M, U) :- initiale(M, U).
+
+det_titre(the, the, 'Definite=Def|PronType=Art').
+det_titre(this, this, 'Number=Sing|PronType=Dem').
+det_titre(these, this, 'Number=Plur|PronType=Dem').
+det_titre(la, le, 'Definite=Def|Number=Sing|PronType=Art').
+det_titre(les, le, 'Definite=Def|Number=Plur|PronType=Art').
+det_titre(une, un, 'Definite=Ind|Number=Sing|PronType=Art').
+
+lemme_titre(propn, _, _, F, F).
+lemme_titre(noun, L, Forme, _, Lemme) :- once(( mot_titre(L, Lemme, Forme) ; Lemme = Forme )).
+
+items_titre(tcas(L, Casse, Det, Constr, Etiq, Forme, Number), Texte, Items) :-
+    traits_nombre(Number, Tr),
+    ( Etiq == noun -> Cat = 'NOUN' ; Cat = 'PROPN' ),
+    ( Det == aucun, Constr \== genitif -> Premiere = true ; Premiere = false ),
+    casse_tete(Casse, Premiere, Forme, Tete), lemme_titre(Etiq, L, Forme, Tete, Lemme),
+    (   Det == aucun -> DetMs = []
+    ;   det_titre(Det, DL, DTr), casse_det(Casse, Det, DF), DetMs = [m(det, DF, DL, 'DET', DTr, h, det)] ),
+    H = m(h, Tete, Lemme, Cat, Tr, 0, root),
+    (   Constr == genitif
+    ->  majuscules(Casse, 'Noah', X), majuscules(Casse, '\'s', G),
+        append(DetMs, [m(x, X, 'Noah', 'PROPN', 'Number=Sing', h, 'nmod:poss'), m(g, G, '\'s', 'PART', '_', x, case), H], Ms0)
+    ;   Constr == of
+    ->  majuscules(Casse, of, Of), majuscules(Casse, 'Noah', X),
+        append(DetMs, [H, m(o, Of, of, 'ADP', '_', x, case), m(x, X, 'Noah', 'PROPN', 'Number=Sing', h, nmod)], Ms0)
+    ;   majuscules(Casse, de, De), majuscules(Casse, 'Noé', X),
+        append(DetMs, [H, m(o, De, de, 'ADP', '_', x, case), m(x, X, 'Noé', 'PROPN', '_', h, nmod)], Ms0)
+    ),
+    append(Ms0, [m(point, '.', '.', 'PUNCT', '_', h, punct)], Items),
+    surfaces(Items, Ss), coller_titre(Ss, Texte).
+coller_titre([S|Ss], T) :- foldl(coller_titre_un, Ss, S, T).
+coller_titre_un(S, A0, A) :-
+    ( memberchk(S, ['.', '\'s', '\'S']) -> atom_concat(A0, S, A) ; atomic_list_concat([A0, S], ' ', A) ).
+
+cle_titre(tcas(_, _, _, Constr, _, Forme, _), K) :-
+    upcase_atom(Forme, F),
+    (   Constr == genitif -> atomic_list_concat(['NOAH\'S ', F], K)
+    ;   Constr == of -> atomic_list_concat([F, ' OF NOAH'], K)
+    ;   atomic_list_concat([F, ' DE NOE'], K) ).
+langue_titre(tcas(L, _, _, _, _, _, _), L).
+
+% lire_cas(+Langue, +Texte, +Items, +Cle, +Nombres, +Options, -Faits) : Nombres = sans_cle : lexique vide
+lire_cas(L, Texte, Items, K, Nombres, Options, Fs) :-
+    ( Nombres == sans_cle -> poser_lexique([]) ; poser_lexique([K-Nombres]) ),
+    conllu_de(Texte, Items, Conllu), conllu_phrases(Conllu, Phrases), atom_string(Texte, T),
+    once(interpretation:interpreter(T, L, description, 0, Phrases, Fs, Options)).
+
+noms_lus(L, Texte, Items, K, Nombres, Ids) :-
+    options_jonction(O), lire_cas(L, Texte, Items, K, Nombres, O, Fs), noms_de_la_cle(Fs, K, Ids).
+
+% verifier_jonction(+Langue, +Texte, +Items, +Cle, +Attendu) : Attendu = joint | non_joint, avec la clé au pluriel seul.
+% Non-vacuité des deux côtés : sans la clé le texte ne porte pas ce nom ; avec la clé aux deux nombres il le porte une fois.
+verifier_jonction(L, Texte, Items, K, Attendu) :-
+    noms_lus(L, Texte, Items, K, sans_cle, I0), noms_lus(L, Texte, Items, K, [pluriel, singulier], I1),
+    noms_lus(L, Texte, Items, K, [pluriel], I2),
+    (   I0 == [] -> true ; format(user_error, "« ~w » : ~w présent sans la clé (cas vide)~n", [Texte, K]), fail ),
+    (   I1 = [_] -> true ; format(user_error, "« ~w » : ~w non joint même sans la règle (~q)~n", [Texte, K, I1]), fail ),
+    length(I2, N2), ( Attendu == joint -> N = 1 ; N = 0 ),
+    (   N2 == N -> true ; format(user_error, "« ~w » : ~w, ~w attendu, ~w nom(s)~n", [Texte, K, Attendu, N2]), fail ).
+
+verifier_titre(C, Attendu) :-
+    items_titre(C, Texte, Items), cle_titre(C, K), langue_titre(C, L),
+    ( verifier_jonction(L, Texte, Items, K, Attendu) -> true ; format(user_error, "  cas ~q~n", [C]), fail ).
+
+% --- les cas écrits ------------------------------------------------------------------------------------------------------------
+% pluriel par la forme écrite : jonction, quoi que dise Number
+titre_pluriel(the_sons_of_noah_capitales_noun, tcas(en, capitales, the, of, noun, sons, sing)).      % « THE SONS OF NOAH. »
+titre_pluriel(the_sons_of_noah_capitales_propn, tcas(en, capitales, the, of, propn, sons, sing)).
+titre_pluriel(noahs_daughters_capitales, tcas(en, capitales, aucun, genitif, propn, daughters, sing)).
+titre_pluriel(noahs_daughters_titre, tcas(en, titre, aucun, genitif, propn, daughters, sing)).       % « Noah's Daughters. »
+titre_pluriel(the_sons_of_noah_titre, tcas(en, titre, the, of, propn, sons, sing)).                  % « The Sons of Noah. »
+titre_pluriel(sons_of_noah_titre_sans_det, tcas(en, titre, aucun, of, propn, sons, sing)).
+titre_pluriel(wives_irregulier, tcas(en, titre, aucun, genitif, propn, wives, sing)).                % exception de WordNet
+titre_pluriel(wives_of_noah_capitales, tcas(en, capitales, the, of, propn, wives, sing)).
+titre_pluriel(children_irregulier, tcas(en, capitales, the, of, noun, children, sing)).             % « THE CHILDREN OF NOAH. »
+titre_pluriel(men_irregulier_aussi_lemme, tcas(en, titre, the, of, propn, men, sing)).              % « men » : pluriel de man
+titre_pluriel(princesses_es, tcas(en, titre, aucun, genitif, propn, princesses, sing)).
+titre_pluriel(sons_courante_lu_singulier, tcas(en, courante, the, of, noun, sons, sing)).
+titre_pluriel(sons_sans_number, tcas(en, titre, aucun, genitif, propn, sons, sans)).
+titre_pluriel(fr_les_filles, tcas(fr, courante, les, de, noun, filles, plur)).                       % « Les filles de Noé. »
+titre_pluriel(fr_les_filles_lu_singulier, tcas(fr, courante, les, de, noun, filles, sing)).
+titre_pluriel(fr_filles_de_capitales, tcas(fr, capitales, aucun, de, noun, filles, plur)).          % « FILLES DE NOÉ. »
+titre_pluriel(fr_filles_de_capitales_sans_number, tcas(fr, capitales, aucun, de, propn, filles, sans)).
+titre_pluriel(fr_les_filles_capitales, tcas(fr, capitales, les, de, propn, filles, sing)).
+% « filles » lu au singulier : limite déclarée, voir rp_nombre_limites_declarees. Lu en nom propre au singulier, lemme égal
+% à la forme (« FILLES »), la « graphie invariable » (« forme égale au lemme et finit par « s » ») le laisserait
+% indécidable, donc joint, contre cette limite : ce cas n'est pas jugé pour la jonction.
+% le déterminant prime sur la forme
+titre_pluriel(these_son_det_prime, tcas(en, titre, these, of, propn, son, sing)).                    % « These Son of Noah. »
+titre_pluriel(les_fille_det_prime, tcas(fr, courante, les, de, noun, fille, sing)).
+% indice 4 : « son » n'est le pluriel d'aucun mot, Number décide
+titre_pluriel(noahs_son_lu_pluriel, tcas(en, titre, aucun, genitif, propn, son, plur)).
+
+% vrais singuliers et faux pluriels : pas de jonction
+titre_singulier(noahs_son, tcas(en, titre, aucun, genitif, propn, son, sing)).                       % « Noah's Son. »
+titre_singulier(the_son_of_noah_capitales, tcas(en, capitales, the, of, noun, son, sing)).           % « THE SON OF NOAH. »
+titre_singulier(the_son_of_noah_capitales_propn, tcas(en, capitales, the, of, propn, son, sing)).
+titre_singulier(noahs_daughter_capitales, tcas(en, capitales, aucun, genitif, noun, daughter, sing)).
+titre_singulier(noahs_wife, tcas(en, titre, aucun, genitif, propn, wife, sing)).
+titre_singulier(noahs_child, tcas(en, titre, aucun, genitif, propn, child, sing)).
+titre_singulier(noahs_man, tcas(en, titre, aucun, genitif, propn, man, sing)).
+titre_singulier(noahs_princess_faux_pluriel, tcas(en, titre, aucun, genitif, propn, princess, sing)).
+titre_singulier(princess_of_noah_capitales, tcas(en, capitales, the, of, propn, princess, sing)).
+titre_singulier(fr_la_fille, tcas(fr, courante, la, de, noun, fille, sing)).
+titre_singulier(fr_fille_de_capitales, tcas(fr, capitales, aucun, de, propn, fille, sing)).
+% le déterminant prime sur la forme
+titre_singulier(this_sons_det_prime, tcas(en, titre, this, of, propn, sons, plur)).                  % « This Sons of Noah. »
+titre_singulier(this_daughters_det_prime, tcas(en, capitales, this, of, propn, daughters, sing)).
+titre_singulier(une_filles_det_prime, tcas(fr, courante, une, de, noun, filles, plur)).
+
+% rien ne décide : ni déterminant porteur d'un nombre, ni forme plurielle, ni Number (« Indécidable : rien ne change »)
+titre_indecidable(noahs_son_sans_number, tcas(en, titre, aucun, genitif, propn, son, sans)).
+titre_indecidable(the_princess_sans_number, tcas(en, titre, the, of, propn, princess, sans)).
+
+titre_ecrit(Id, C) :- titre_pluriel(Id, C) ; titre_singulier(Id, C) ; titre_indecidable(Id, C).
+
+% --- l'oracle, d'après la seule spécification ----------------------------------------------------------------------------------
+% nombre_du_det_titre : « the » et « aucun » ne portent pas de nombre
+nombre_du_det_titre(this, singulier). nombre_du_det_titre(these, pluriel).
+nombre_du_det_titre(la, singulier).   nombre_du_det_titre(les, pluriel).   nombre_du_det_titre(une, singulier).
+% « Cet indice ne vaut que dans la langue dont le noyau a la morphologie, l'anglais »
+forme_plurielle(en, F) :- mot_titre(en, S, F), S \== F.
+graphie_invariable_titre(tcas(fr, _, _, _, Etiq, F, _)) :-
+    ( F == fils -> true ; Etiq == propn, sub_atom(F, _, 1, 0, s) ).      % « forme égale au lemme » et finit par s
+% le nombre de la tête, par le premier indice qui décide (sans apposition). « filles » en nom propre au singulier, sans
+% déterminant : invariable par la forme, limite « non joint » par la phrase des limites : non_juge
+nombre_titre(C, N) :-
+    C = tcas(L, _, Det, _, _, F, Number),
+    (   nombre_du_det_titre(Det, N0) -> N = N0
+    ;   F == filles, graphie_invariable_titre(C), Number == sing -> N = non_juge
+    ;   graphie_invariable_titre(C) -> N = indecidable
+    ;   forme_plurielle(L, F) -> N = pluriel
+    ;   nombre_du_trait(Number, N) ).
+jonction_attendue(C, Nombres, A) :-
+    (   Nombres \== [pluriel] -> A = joint
+    ;   nombre_titre(C, singulier) -> A = non_joint
+    ;   nombre_titre(C, non_juge) -> A = non_juge
+    ;   A = joint ).
+% nombre_grammatical : « suit la forme écrite (indice 3) quand elle décide, et le trait Number sinon » (en français, le
+% trait) ; contredit par le déterminant : absent
+grammatical_attendu(C, A) :-
+    C = tcas(L, _, Det, _, _, F, Number),
+    (   ( forme_plurielle(L, F) -> V = pluriel ; nombre_du_trait(Number, V) ),
+        V \== indecidable, \+ ( nombre_du_det_titre(Det, D), D \== V )
+    ->  A = [V]
+    ;   A = [] ).
+% la branche demande en plus une détermination : article défini ou génitif
+determine(tcas(_, _, Det, Constr, _, _, _)) :- ( memberchk(Det, [the, la, les]) -> true ; Constr == genitif ).
+
+% la tête de la relation (le titre n'en a qu'une) et ce que la branche en voit
+branche_du_titre(C, Fs) :-
+    items_titre(C, Texte, Items), cle_titre(C, K), langue_titre(C, L), options_branche(O),
+    lire_cas(L, Texte, Items, K, [pluriel], O, Fs).
+
+% verifier_branche(+Cas) : nombre_grammatical cohérent ; I-P7 : où la jonction s'abstient pour un singulier, la branche
+% n'admet pas la tête ; et à l'inverse, une tête déterminée dont la valeur lue est pluriel est admise par la branche comme
+% jointe par la jonction
+verifier_branche(C) :-
+    items_titre(C, Texte, _), branche_du_titre(C, Fs),
+    (   member(relation(_, E, _, _, _), Fs) -> true ; format(user_error, "« ~w » : aucune relation~n", [Texte]), fail ),
+    nombres_exposes(Fs, E, Ns), grammatical_attendu(C, A),
+    (   Ns == A -> true
+    ;   format(user_error, "« ~w » ~q : nombre_grammatical ~q, attendu ~q~n", [Texte, C, Ns, A]), fail ),
+    jonction_attendue(C, [pluriel], J),
+    (   J == non_joint, branche_admise(Fs, E)
+    ->  format(user_error, "« ~w » ~q : la branche admet une tête que la jonction écarte (I-P7)~n", [Texte, C]), fail
+    ;   true ),
+    (   A == [pluriel], determine(C), J == joint, \+ branche_admise(Fs, E)
+    ->  format(user_error, "« ~w » ~q : la branche n'admet pas un pluriel déterminé~n", [Texte, C]), fail
+    ;   true ).
+
+:- begin_tests(rp_nombre_forme, [setup(poser_ressources), cleanup(retirer_ressources)]).
+test(textes, [forall(member(C-T, [ tcas(en, capitales, the, of, noun, sons, sing)-'THE SONS OF NOAH.',
+                                   tcas(en, capitales, aucun, genitif, propn, daughters, sing)-'NOAH\'S DAUGHTERS.',
+                                   tcas(en, titre, aucun, genitif, propn, sons, sing)-'Noah\'s Sons.',
+                                   tcas(en, titre, the, of, propn, sons, sing)-'The Sons of Noah.',
+                                   tcas(en, courante, aucun, of, noun, sons, plur)-'Sons of Noah.',
+                                   tcas(fr, capitales, aucun, de, propn, filles, sing)-'FILLES DE NOÉ.' ]))]) :-
+    items_titre(C, Texte, _), assertion(Texte == T).
+% la table écrite et l'oracle disent la même chose (l'un contrôle l'autre)
+test(table_et_oracle_d_accord, [forall(titre_ecrit(Id, C))]) :-
+    assertion(Id \== x), jonction_attendue(C, [pluriel], J),
+    ( titre_singulier(Id, _) -> assertion(J == non_joint) ; assertion(J == joint) ).
+test(forme_plurielle_jointe, [forall(titre_pluriel(Id, C))]) :-
+    assertion(Id \== x), verifier_titre(C, joint).
+test(singulier_non_joint, [forall(titre_singulier(Id, C))]) :-
+    assertion(Id \== x), verifier_titre(C, non_joint).
+test(indecidable_joint, [forall(titre_indecidable(Id, C))]) :-
+    assertion(Id \== x), verifier_titre(C, joint).
+test(branche_meme_lecture, [forall(titre_ecrit(Id, C))]) :-
+    assertion(Id \== x), verifier_branche(C).
+% « Noah's Sons Mock Their Father. » : l'analyse d'UDPipe, toute en noms propres composés, où « Sons » n'est pas la tête ;
+% jumeau au singulier
+test(titre_en_phrase, [forall(member(Fo-A, ['Sons'-joint, 'Son'-non_joint]))]) :-
+    atomic_list_concat(['Noah\'s ', Fo, ' Mock Their Father.'], Texte), upcase_atom(Fo, U),
+    atomic_list_concat(['NOAH\'S ', U], K),
+    Items = [ m(x, 'Noah', 'Noah', 'PROPN', 'Number=Sing', f, 'nmod:poss'), m(g, '\'s', '\'s', 'PART', '_', x, case),
+              m(h, Fo, Fo, 'PROPN', 'Number=Sing', mk, compound), m(mk, 'Mock', 'Mock', 'PROPN', 'Number=Sing', f, compound),
+              m(th, 'Their', they, 'PROPN', 'Number=Sing', f, compound), m(f, 'Father', 'Father', 'PROPN', 'Number=Sing', 0, root),
+              m(p, '.', '.', 'PUNCT', '_', f, punct) ],
+    verifier_jonction(en, Texte, Items, K, A).
+:- end_tests(rp_nombre_forme).
+
+% ================================================================================================================================
+% Générateur : casse x déterminant x construction x forme x étiquette x Number (x nombres de la clé)
+% ================================================================================================================================
+tirer_titre(C) :- ( maybe(0.75) -> tirer_titre_en(C) ; tirer_titre_fr(C) ).
+tirer_titre_en(tcas(en, Casse, Det, Constr, Etiq, Forme, Number)) :-
+    un_des([courante, titre, capitales], Casse),
+    un_des([of, of, genitif], Constr),
+    ( Constr == genitif -> Det = aucun ; un_des([aucun, the, the, this, these], Det) ),
+    % un nom propre ne se lit ainsi que dans un titre ou en capitales
+    ( Casse == courante -> Etiq = noun ; un_des([noun, propn, propn], Etiq) ),
+    findall(S-P, mot_titre(en, S, P), Paires), un_des(Paires, Sg-Pl), un_des([Sg, Pl], Forme),
+    un_des([sing, plur, sans], Number).
+tirer_titre_fr(tcas(fr, Casse, Det, de, Etiq, Forme, Number)) :-
+    un_des([courante, titre, capitales], Casse),
+    un_des([aucun, la, les, une], Det),
+    ( Casse == courante -> Etiq = noun ; un_des([noun, propn], Etiq) ),
+    un_des([fille, filles, fils], Forme),
+    un_des([sing, plur, sans], Number).
+
+un_titre(I, Graine) :-
+    tirer_titre(C),
+    un_des([[pluriel], [pluriel], [pluriel], [singulier], [pluriel, singulier], [indecidable]], Ns),
+    items_titre(C, Texte, Items), cle_titre(C, K), langue_titre(C, L),
+    jonction_attendue(C, Ns, A),
+    noms_lus(L, Texte, Items, K, sans_cle, I0), noms_lus(L, Texte, Items, K, Ns, Lus),
+    (   I0 == [] -> true ; format(user_error, "graine ~w cas ~w : « ~w » porte ~w sans la clé~n", [Graine, I, Texte, K]), fail ),
+    (   A == non_juge -> true
+    ;   A == joint, Lus = [_] -> true
+    ;   A == non_joint, Lus == [] -> true
+    ;   format(user_error, "graine ~w cas ~w : « ~w » ~q ~q : ~w attendu, noms ~q~n", [Graine, I, Texte, C, Ns, A, Lus]), fail ).
+
+campagne_titres(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(I, ( between(1, N, I), \+ un_titre(I, Graine) ), Echecs), length(Echecs, NE),
+    format(user_error, "generateur rp_nombre (forme) : graine ~w, ~w cas, ~w echecs~n", [Graine, N, NE]),
+    assertion(NE == 0).
+campagne_titres_branche(Graine, N) :-
+    set_random(seed(Graine)),
+    findall(I, ( between(1, N, I), tirer_titre(C), \+ verifier_branche(C) ), Echecs), length(Echecs, NE),
+    format(user_error, "generateur rp_nombre (forme, branche) : graine ~w, ~w cas, ~w echecs~n", [Graine, N, NE]),
+    assertion(NE == 0).
+
+:- begin_tests(rp_nombre_forme_generateur, [setup(poser_ressources), cleanup(retirer_ressources)]).
+test(graine_fixee) :- nombre_de_cas(N), campagne_titres(1101, N).
+test(graine_variable) :- graine_variable(G), nombre_de_cas(N), campagne_titres(G, N).
+test(branche_graine_fixee) :- nombre_de_cas(N), campagne_titres_branche(1101, N).
+test(branche_graine_variable) :- graine_variable(G), nombre_de_cas(N), campagne_titres_branche(G, N).
+test(le_tirage_couvre_les_deux_attendus) :-
+    set_random(seed(1101)),
+    findall(A, ( between(1, 200, _), tirer_titre(C), jonction_attendue(C, [pluriel], A) ), As),
+    aggregate_all(count, member(joint, As), J), aggregate_all(count, member(non_joint, As), NJ),
+    assertion(J > 40), assertion(NJ > 30).
+:- end_tests(rp_nombre_forme_generateur).
+
+% ================================================================================================================================
+% § 7.5 amendé, indice 2 : l'apposition à un nom COMMUN (analyses GSD : « fils » appos du nom commun). « Le nombre d'un nom
+% commun se lit par les indices 1, 3 et 4 ; s'il est indécidable, l'apposition ne décide pas. »
+% ================================================================================================================================
+det_appo(un, 'Un', un, 'Definite=Ind|Number=Sing|PronType=Art').
+det_appo(le, 'Le', le, 'Definite=Def|Number=Sing|PronType=Art').
+det_appo(cet, 'Cet', ce, 'Number=Sing|PronType=Dem').
+det_appo(les, 'Les', le, 'Definite=Def|Number=Plur|PronType=Art').
+det_appo(des, 'Des', un, 'Definite=Ind|Number=Plur|PronType=Art').
+det_appo(une, 'Une', un, 'Definite=Ind|Number=Sing|PronType=Art').
+
+% appose(+DetNom, +Nom, +Number, +DetFils, +NumberFils, -Texte, -Items) : « [Det] Nom, [det] fils de Noé. » ; un nom sans
+% déterminant porte la majuscule de début de phrase
+appose(DetNom, Nom, Number, DetFils, NumberFils, Texte, Items) :-
+    traits_nombre(Number, Tr), traits_nombre(NumberFils, TrF),
+    ( mot_appo(Nom, Lemme) -> true ; Lemme = Nom ),
+    (   DetNom == aucun -> initiale(Nom, FoNom), D1 = []
+    ;   FoNom = Nom, det_appo(DetNom, F0, L1, T1), elision(F0, Nom, F1), D1 = [m(d1, F1, L1, 'DET', T1, c, det)] ),
+    (   DetFils == aucun -> D2 = []
+    ;   det_appo(DetFils, F2, L2, T2), downcase_atom(F2, F2m), D2 = [m(d2, F2m, L2, 'DET', T2, h, det)] ),
+    append([D1, [m(c, FoNom, Lemme, 'NOUN', Tr, 0, root), m(v, ',', ',', 'PUNCT', '_', h, punct)], D2,
+            [m(h, fils, fils, 'NOUN', TrF, c, appos), m(de, de, de, 'ADP', '_', x, case),
+             m(x, 'Noé', 'Noé', 'PROPN', '_', h, nmod), m(p, '.', '.', 'PUNCT', '_', c, punct)]], Items),
+    surfaces(Items, Ss), coller_appo(Ss, Texte).
+mot_appo(hommes, homme).  mot_appo('héros', 'héros').
+elision('Le', homme, 'L\'') :- !.
+elision(D, _, D).
+coller_appo([S|Ss], T) :- foldl([X, A0, A]>>( ( memberchk(X, [',', '.']) ; sub_atom(A0, _, _, 0, '\'') ) -> atom_concat(A0, X, A)
+                                             ; atomic_list_concat([A0, X], ' ', A) ), Ss, S, T).
+
+% le nombre du nom commun apposé (indices 1, 3, 4) : en français l'indice 3 ne vaut pas, Number décide (« hommes » lu Sing
+% est un singulier). « héros » est invariable : sans déterminant, indécidable quel que soit Number
+nombre_du_nom_commun(Det, Nom, Number, N) :-
+    (   det_appo(Det, _, _, T), sub_atom(T, _, _, _, 'Number=Sing') -> N = singulier
+    ;   det_appo(Det, _, _, _) -> N = pluriel
+    ;   Nom == 'héros' -> N = indecidable
+    ;   nombre_du_trait(Number, N) ).
+% le nombre de la tête « fils » : son déterminant d'abord, puis l'apposition
+nombre_de_fils(DetNom, Nom, Number, DetFils, N) :-
+    (   DetFils \== aucun -> nombre_du_nom_commun(DetFils, fils, sans, N)
+    ;   nombre_du_nom_commun(DetNom, Nom, Number, N) ).
+
+cas_appose(DetNom, Nom, Number, DetFils) :-
+    member(Nom-Dets, [ homme-[aucun, un, le, cet], hommes-[aucun, les, des], 'héros'-[aucun, un, le, les],
+                       patriarche-[aucun, le, un] ]),
+    member(DetNom, Dets), member(Number, [sing, plur, sans]),
+    member(DetFils, [aucun, le, un, les]).
+
+% les textes de la revue, écrits avec leur analyse. « Le patriarche Sem » : UDPipe rattache « Sem » et « fils » à
+% « patriarche » ; une autre analyse rattache « fils » à « Sem »
+texte_appose(jeune_homme, 'Un jeune homme, fils de Noé, porte du bois.', singulier,
+    [ m(d, 'Un', un, 'DET', 'Definite=Ind|Number=Sing|PronType=Art', c, det), m(a, jeune, jeune, 'ADJ', 'Number=Sing', c, amod),
+      m(c, homme, homme, 'NOUN', 'Number=Sing', vb, nsubj), m(v1, ',', ',', 'PUNCT', '_', h, punct),
+      m(h, fils, fils, 'NOUN', 'Number=Sing', c, appos)|S ]) :- suite_porte(vb, 'Number=Sing', porte, S).
+texte_appose(jeune_homme_fils_lu_pluriel, 'Un jeune homme, fils de Noé, porte du bois.', singulier,
+    [ m(d, 'Un', un, 'DET', 'Definite=Ind|Number=Sing|PronType=Art', c, det), m(a, jeune, jeune, 'ADJ', 'Number=Sing', c, amod),
+      m(c, homme, homme, 'NOUN', 'Number=Sing', vb, nsubj), m(v1, ',', ',', 'PUNCT', '_', h, punct),
+      m(h, fils, fils, 'NOUN', 'Number=Plur', c, appos)|S ]) :- suite_porte(vb, 'Number=Sing', porte, S).
+texte_appose(patriarche_sem, 'Le patriarche Sem, fils de Noé, porte du bois.', singulier,
+    [ m(d, 'Le', le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', c, det),
+      m(c, patriarche, patriarche, 'NOUN', 'Number=Sing', vb, nsubj), m(s, 'Sem', 'Sem', 'PROPN', '_', c, appos),
+      m(v1, ',', ',', 'PUNCT', '_', h, punct), m(h, fils, fils, 'NOUN', 'Number=Sing', c, appos)|S ]) :-
+    suite_porte(vb, 'Number=Sing', porte, S).
+texte_appose(patriarche_sem_rattache_a_sem, 'Le patriarche Sem, fils de Noé, porte du bois.', singulier,
+    [ m(d, 'Le', le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', c, det),
+      m(c, patriarche, patriarche, 'NOUN', 'Number=Sing', vb, nsubj), m(s, 'Sem', 'Sem', 'PROPN', '_', c, appos),
+      m(v1, ',', ',', 'PUNCT', '_', h, punct), m(h, fils, fils, 'NOUN', 'Number=Sing', s, appos)|S ]) :-
+    suite_porte(vb, 'Number=Sing', porte, S).
+texte_appose(deux_hommes, 'Deux hommes, fils de Noé, portent du bois.', pluriel,
+    [ m(d, 'Deux', deux, 'NUM', '_', c, nummod), m(c, hommes, homme, 'NOUN', 'Number=Plur', vb, nsubj),
+      m(v1, ',', ',', 'PUNCT', '_', h, punct), m(h, fils, fils, 'NOUN', 'Number=Sing', c, appos)|S ]) :-
+    suite_porte(vb, 'Number=Plur', portent, S).
+texte_appose(des_hommes, 'Des hommes, fils de Noé, portent du bois.', pluriel,
+    [ mw('Des', [m(dc, de, de, 'ADP', '_', c, case), m(d, les, le, 'DET', 'Definite=Def|Number=Plur|PronType=Art', c, det)]),
+      m(c, hommes, homme, 'NOUN', 'Number=Plur', vb, 'obl:mod'), m(v1, ',', ',', 'PUNCT', '_', h, punct),
+      m(h, fils, fils, 'NOUN', 'Number=Sing', c, appos)|S ]) :- suite_porte(vb, 'Number=Plur', portent, S).
+% limite déclarée : « L'apposition suit l'analyseur : rattachée à un autre nom (…), elle donne le nombre de ce nom. »
+texte_appose(limite_statue, 'Statue de Sem et de Japhet, fils de Noé.', singulier,
+    [ m(c, 'Statue', statue, 'NOUN', 'Number=Sing', 0, root), m(d1, de, de, 'ADP', '_', s, case),
+      m(s, 'Sem', 'Sem', 'PROPN', '_', c, nmod), m(cc, et, et, 'CCONJ', '_', j, cc), m(d2, de, de, 'ADP', '_', j, case),
+      m(j, 'Japhet', 'Japhet', 'PROPN', '_', s, conj), m(v1, ',', ',', 'PUNCT', '_', h, punct),
+      m(h, fils, fils, 'NOUN', 'Number=Sing', c, appos), m(de, de, de, 'ADP', '_', x, case),
+      m(x, 'Noé', 'Noé', 'PROPN', '_', h, nmod), m(p, '.', '.', 'PUNCT', '_', c, punct) ]).
+suite_porte(Vb, TrV, Forme,
+    [ m(de, de, de, 'ADP', '_', x, case), m(x, 'Noé', 'Noé', 'PROPN', '_', h, nmod), m(v2, ',', ',', 'PUNCT', '_', h, punct),
+      m(Vb, Forme, porter, 'VERB', TrV, 0, root),
+      mw(du, [m(dec, de, de, 'ADP', '_', b, case), m(det, le, le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', b, det)]),
+      m(b, bois, bois, 'NOUN', 'Number=Sing', Vb, 'obl:arg'), m(p, '.', '.', 'PUNCT', '_', Vb, punct) ]).
+
+% --- un nom commun coordonné : « s'il est indécidable, ou si ce nom commun est coordonné, l'apposition ne décide pas » ------
+%   coordonnes(Id, Texte, Premier, Second, Cible) : « Premier et Second, [det] fils de Noé. », « fils » apposé à Cible
+groupe_coordonne(homme_et_femme, 'Un homme et une femme, fils de Noé.', un-homme-homme, une-femme-femme, c).
+groupe_coordonne(homme_et_femme_rattache_au_second, 'Un homme et une femme, fils de Noé.', un-homme-homme, une-femme-femme, j).
+groupe_coordonne(patriarche_et_homme, 'Le patriarche et un homme, fils de Noé.', le-patriarche-patriarche, un-homme-homme, c).
+groupe_coordonne(hommes_et_femmes, 'Des hommes et des femmes, fils de Noé.', des-hommes-homme, des-femmes-femme, c).
+
+nom_commun_coordonne(D-N-L, Id, Dep, Rel, [m(IdDet, F, LD, 'DET', TD, Id, det), m(Id, N, L, 'NOUN', Tr, Dep, Rel)]) :-
+    atom_concat(det_, Id, IdDet), det_appo(D, F0, LD, TD), ( Rel == root -> F = F0 ; downcase_atom(F0, F) ),
+    ( D == des -> Tr = 'Number=Plur' ; Tr = 'Number=Sing' ).
+
+texte_coordonne(Id, DetFils, NumberFils, Texte, Items) :-
+    groupe_coordonne(Id, T0, P, S, Cible),
+    nom_commun_coordonne(P, c, 0, root, [D1, N1]), nom_commun_coordonne(S, j, c, conj, [D2, N2]),
+    traits_nombre(NumberFils, TrF),
+    (   DetFils == aucun -> DF = [], Texte = T0
+    ;   det_appo(DetFils, F0, L, T), downcase_atom(F0, F), DF = [m(df, F, L, 'DET', T, h, det)],
+        atomic_list_concat([Avant, Apres], ', ', T0), atomic_list_concat([Avant, ', ', F, ' ', Apres], Texte) ),
+    append([[D1, N1, m(cc, et, et, 'CCONJ', '_', j, cc), D2, N2, m(v, ',', ',', 'PUNCT', '_', h, punct)], DF,
+            [m(h, fils, fils, 'NOUN', TrF, Cible, appos), m(de, de, de, 'ADP', '_', x, case),
+             m(x, 'Noé', 'Noé', 'PROPN', '_', h, nmod), m(p, '.', '.', 'PUNCT', '_', c, punct)]], Items).
+cas_coordonne(Id, DetFils, NumberFils) :-
+    groupe_coordonne(Id, _, _, _, _), member(DetFils, [aucun, le, les]), member(NumberFils, [sing, plur, sans]).
+
+% --- nombre_grammatical de la tête « fils » ------------------------------------------------------------------------------------
+% la tête de la relation qui porte Noé
+fils_et_ses_nombres(Texte, Items, Fs, E, Ns) :-
+    options_branche(O), lire_cas(fr, Texte, Items, 'FILS DE NOE', [pluriel], O, Fs),
+    (   member(nom(_, X, 'Noé', _), Fs), member(relation(_, E, _, X, _), Fs) -> true
+    ;   format(user_error, "« ~w » : pas de relation vers Noé~n", [Texte]), fail ),
+    nombres_exposes(Fs, E, Ns).
+% N, ce que disent les indices 1 et 2 ; NumberFils, le trait de « fils » : « Si le déterminant ou l'apposition (indices 1 et
+% 2) contredit cette valeur […], le fait est absent »
+verifier_grammatical(Texte, Items, N, NumberFils) :-
+    nombre_du_trait(NumberFils, V),
+    ( ( V == indecidable ; N \== indecidable, N \== V ) -> A = [] ; A = [V] ),
+    fils_et_ses_nombres(Texte, Items, _, _, Ns),
+    (   Ns == A -> true
+    ;   format(user_error, "« ~w » fils lu ~w : nombre_grammatical ~q, attendu ~q~n", [Texte, NumberFils, Ns, A]), fail ).
+% le trait de « fils » dans un texte écrit
+trait_de_fils(Items, N) :-
+    member(m(_, fils, fils, 'NOUN', Tr, _, _), Items), !, ( Tr == 'Number=Plur' -> N = plur ; Tr == '_' -> N = sans ; N = sing ).
+
+% la branche sur la tête « fils » (repérée par sa position) : jamais admise là où la tête est au singulier
+fils_non_admis(Texte, Items) :-
+    options_branche(O), lire_cas(fr, Texte, Items, 'FILS DE NOE', [pluriel], O, Fs),
+    sub_atom(Texte, D, _, _, fils), !,
+    \+ ( member(entite(E, _, P), Fs), memberchk(passage(P, D, _), Fs), branche_admise(Fs, E) ).
+
+jonction_de(singulier, non_joint). jonction_de(pluriel, joint). jonction_de(indecidable, joint).
+
+:- begin_tests(rp_nombre_apposition, [setup(poser_ressources), cleanup(retirer_ressources)]).
+test(textes_de_la_revue, [forall(texte_appose(Id, Texte, N, Items))]) :-
+    assertion(Id \== x), jonction_de(N, A), verifier_jonction(fr, Texte, Items, 'FILS DE NOE', A).
+test(textes_de_la_revue_I_P7, [forall(texte_appose(Id, Texte, singulier, Items))]) :-
+    assertion(Id \== x), assertion(fils_non_admis(Texte, Items)).
+% produit complet : nom commun x déterminant x Number x déterminant de « fils » (qui prime sur l'apposition)
+test(produit_nom_commun, [forall(cas_appose(DetNom, Nom, Number, DetFils))]) :-
+    appose(DetNom, Nom, Number, DetFils, sing, Texte, Items),
+    nombre_de_fils(DetNom, Nom, Number, DetFils, N), jonction_de(N, A),
+    (   verifier_jonction(fr, Texte, Items, 'FILS DE NOE', A) -> true
+    ;   format(user_error, "  apposition ~q~n", [DetNom-Nom-Number-DetFils]), fail ),
+    ( N == singulier -> assertion(fils_non_admis(Texte, Items)) ; true ).
+test(produit_nombre_grammatical, [forall(( cas_appose(DetNom, Nom, Number, DetFils), member(NF, [sing, plur, sans]) ))]) :-
+    appose(DetNom, Nom, Number, DetFils, NF, Texte, Items), nombre_de_fils(DetNom, Nom, Number, DetFils, N),
+    (   verifier_grammatical(Texte, Items, N, NF) -> true
+    ;   format(user_error, "  apposition ~q~n", [DetNom-Nom-Number-DetFils]), fail ).
+test(textes_de_la_revue_nombre_grammatical, [forall(texte_appose(Id, Texte, N, Items))]) :-
+    assertion(Id \== x), trait_de_fils(Items, NF), assertion(verifier_grammatical(Texte, Items, N, NF)).
+% nom commun coordonné : l'apposition ne décide pas ; le déterminant de « fils » décide seul
+test(nom_commun_coordonne, [forall(cas_coordonne(Id, DetFils, NF))]) :-
+    texte_coordonne(Id, DetFils, NF, Texte, Items),
+    ( DetFils == le -> N = singulier ; DetFils == les -> N = pluriel ; N = indecidable ), jonction_de(N, A),
+    (   verifier_jonction(fr, Texte, Items, 'FILS DE NOE', A) -> true
+    ;   format(user_error, "  coordonnés ~q~n", [Id-DetFils-NF]), fail ),
+    assertion(verifier_grammatical(Texte, Items, N, NF)).
+test(le_produit_couvre_les_trois_valeurs) :-
+    findall(N, ( cas_appose(A, B, C, D), nombre_de_fils(A, B, C, D, N) ), Ns0), sort(Ns0, Ns),
+    assertion(Ns == [indecidable, pluriel, singulier]).
+:- end_tests(rp_nombre_apposition).
+
+% ================================================================================================================================
+% § 7.5, limites déclarées, figées comme telles (analyses d'UDPipe) : un partitif dont la tête est un nom n'est pas un
+% partitif de P-5 (« le groupe reste proposé ») ; « All of », « Both of » en sont un (« le groupe n'est plus proposé »)
+% ================================================================================================================================
+limite_fr('L\'aîné des fils de Noé porte du bois.', 'FILS DE NOE', fils,
+    [ m(d, 'L\'', le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', a, det), m(a, 'aîné', 'aîné', 'NOUN', 'Number=Sing', vb, nsubj),
+      mw(des, [m(dc, de, de, 'ADP', '_', h, case), m(dl, les, le, 'DET', 'Definite=Def|Number=Plur|PronType=Art', h, det)]),
+      m(h, fils, fils, 'NOUN', 'Number=Plur', a, nmod), m(de, de, de, 'ADP', '_', x, case),
+      m(x, 'Noé', 'Noé', 'PROPN', '_', h, nmod), m(vb, porte, porter, 'VERB', 'Number=Sing', 0, root),
+      mw(du, [m(dec, de, de, 'ADP', '_', b, case), m(det, le, le, 'DET', 'Definite=Def|Number=Sing|PronType=Art', b, det)]),
+      m(b, bois, bois, 'NOUN', 'Number=Sing', vb, 'obl:arg'), m(p, '.', '.', 'PUNCT', '_', vb, punct) ]).
+% « Q of Noah's sons V wood. » : Q, son étiquette et ses traits
+items_of_genitif(Det, Q, LQ, CatQ, TrQ, Verbe,
+    Items) :-
+    append(Det, [ m(q, Q, LQ, CatQ, TrQ, vb, nsubj), m(o, of, of, 'ADP', '_', h, case),
+                  m(x, 'Noah', 'Noah', 'PROPN', 'Number=Sing', h, 'nmod:poss'), m(g, '\'s', '\'s', 'PART', '_', x, case),
+                  m(h, sons, son, 'NOUN', 'Number=Plur', q, nmod), m(vb, Verbe, carry, 'VERB', '_', 0, root),
+                  m(w, wood, wood, 'NOUN', 'Number=Sing', vb, obj), m(p, '.', '.', 'PUNCT', '_', vb, punct) ], Items).
+
+limite_propose(aine, fr, T, K, Tete, I) :- limite_fr(T, K, Tete, I).
+limite_propose(eldest, en, 'The eldest of Noah\'s sons carries wood.', 'NOAH\'S SONS', sons, I) :-
+    items_of_genitif([m(d, 'The', the, 'DET', 'Definite=Def|PronType=Art', q, det)], eldest, eldest, 'NOUN', 'Number=Sing',
+                     carries, I).
+limite_propose(half, en, 'Half of the sons of Noah carry wood.', 'SONS OF NOAH', sons,
+    [ m(q, 'Half', half, 'NOUN', 'Number=Sing', vb, nsubj), m(o, of, of, 'ADP', '_', h, case),
+      m(d, the, the, 'DET', 'Definite=Def|PronType=Art', h, det), m(h, sons, son, 'NOUN', 'Number=Plur', q, nmod),
+      m(o2, of, of, 'ADP', '_', x, case), m(x, 'Noah', 'Noah', 'PROPN', 'Number=Sing', h, nmod),
+      m(vb, carry, carry, 'VERB', 'VerbForm=Inf', 0, root), m(w, wood, wood, 'NOUN', 'Number=Sing', vb, obj),
+      m(p, '.', '.', 'PUNCT', '_', vb, punct) ]).
+limite_retiree(Q, en, T, 'NOAH\'S SONS', sons, I) :-
+    member(Q-LQ, ['All'-all, 'Both'-both]),
+    atomic_list_concat([Q, ' of Noah\'s sons carry wood.'], T),
+    items_of_genitif([], Q, LQ, 'DET', '_', carry, I).
+
+% la branche sur la tête : admise ou non
+tete_admise(L, Texte, Items, K, Tete) :-
+    options_branche(O), lire_cas(L, Texte, Items, K, [pluriel], O, Fs),
+    sub_atom(Texte, D, _, _, Tete), !,
+    member(entite(E, _, P), Fs), memberchk(passage(P, D, _), Fs), !,
+    branche_admise(Fs, E).
+
+% « En français, un pluriel que l'analyseur lit au singulier (« FILLES DE X ») n'est pas joint. » « fille » est un nom de
+% WordNet : une morphologie anglaise appliquée au français joindrait
+limite_francaise(filles_capitales, tcas(fr, capitales, aucun, de, noun, filles, sing)).
+limite_francaise(filles_courante, tcas(fr, courante, aucun, de, noun, filles, sing)).
+
+:- begin_tests(rp_nombre_limites_declarees, [setup(poser_ressources), cleanup(retirer_ressources)]).
+test(pluriel_francais_lu_singulier_non_joint, [forall(limite_francaise(Id, C))]) :-
+    assertion(Id \== x), verifier_titre(C, non_joint), assertion(verifier_branche(C)).
+% jumeau : le même texte lu au pluriel est joint
+test(pluriel_francais_lu_pluriel_joint, [forall(limite_francaise(Id, tcas(L, Ca, D, Co, E, F, _)))]) :-
+    assertion(Id \== x), verifier_titre(tcas(L, Ca, D, Co, E, F, plur), joint).
+test(partitif_a_tete_nominale_toujours_propose, [forall(limite_propose(Id, L, T, K, Tete, Items))]) :-
+    assertion(Id \== x), verifier_jonction(L, T, Items, K, joint), assertion(tete_admise(L, T, Items, K, Tete)).
+test(tout_pris_pour_une_partie, [forall(limite_retiree(Id, L, T, K, Tete, Items))]) :-
+    assertion(Id \== x), verifier_jonction(L, T, Items, K, non_joint), assertion(\+ tete_admise(L, T, Items, K, Tete)).
+:- end_tests(rp_nombre_limites_declarees).
 
 % ================================================================================================================================
 % § 7.5 « Nombre de la notation » : le lexique construit par outils/noms_joints/construire_noms_joints.pl
@@ -908,6 +1487,22 @@ texte_i1(j4, en, "The sons of Noah carry wood.", present(N, ['SONS OF NOAH'])) :
 texte_i1(j5, fr, "Le fils de Filippe porte du bois.", present(N, ['FILS DE FILIPPE'])) :- filippo(N).     % notation au singulier
 texte_i1(j6, fr, "Fils de Noé.", present(N, ['FILS DE NOE'])) :- noah(N).                % graphie invariable sans indice : joint
 
+% La contre-revue (J1 : la forme écrite contre le trait Number des titres ; J2 : l'apposition à un nom commun). Les cinq
+% textes de J1, tels quels, et les deux premiers de J2.
+orion('95B(ORION\'S DAUGHTERS)').
+texte_contre_revue(j1a, en, "Orion's Daughters", present(N, ['ORION\'S DAUGHTERS'])) :- orion(N).
+texte_contre_revue(j1b, en, "The Sacrifice of Orion's Daughters", present(N, ['ORION\'S DAUGHTERS'])) :- orion(N).
+texte_contre_revue(j1c, en, "Noah's Sons Mock Their Father", present(N, ['NOAH\'S SONS'])) :- noah(N).
+texte_contre_revue(j1d, en, "Noah's Sons Covering Their Father", present(N, ['NOAH\'S SONS'])) :- noah(N).
+texte_contre_revue(j1e, en, "THE SONS OF NOAH", present(N, ['SONS OF NOAH'])) :- noah(N).
+% deux titres de plus, hors J1 (capitales au génitif, casse de titre du complément « of »)
+texte_contre_revue(t_a, en, "ORION'S DAUGHTERS.", present(N, ['ORION\'S DAUGHTERS'])) :- orion(N).
+texte_contre_revue(t_b, en, "The Sons of Noah.", present(N, ['SONS OF NOAH'])) :- noah(N).
+texte_contre_revue(j2a, fr, "Un jeune homme, fils de Noé, porte du bois.", absent(N)) :- noah(N).
+texte_contre_revue(j2b, fr, "Le patriarche Sem, fils de Noé, porte du bois.", absent(N)) :- noah(N).
+
+texte_commande(Id, L, T, A) :- texte_i1(Id, L, T, A) ; texte_contre_revue(Id, L, T, A).
+
 :- dynamic sortie_commande/2.
 lancer_commande :-
     retractall(sortie_commande(_, _)),
@@ -915,7 +1510,7 @@ lancer_commande :-
     tmp_file(rp_nombre, D), make_directory(D),
     directory_file_path(D, 'entree.jsonl', E), directory_file_path(D, 'sortie.jsonl', S),
     setup_call_cleanup(open(E, write, Out, [encoding(utf8)]),
-        forall(texte_i1(Id, L, T, _),
+        forall(texte_commande(Id, L, T, _),
                ( json_write_dict(Out, _{id: Id, texte: T, langue: L}, [width(0)]), nl(Out) )),
         close(Out)),
     process_create(path(swipl), [C, '--base', B, '--entree', E, '--sortie', S, '--delai-ms', '120000'],
@@ -961,9 +1556,12 @@ juger(Doc, T, present(N, Formes)) :-
     ;   format(user_error, "« ~w » : ~w sans désignation par ~q~n", [T, N, Formes]), fail ).
 
 :- begin_tests(rp_nombre_commande, [condition(prerequis_commande), setup(lancer_commande), cleanup(retractall(sortie_commande(_, _)))]).
-test(tableau_i1, [forall(texte_i1(Id, _, T, Attendu))]) :-
+test(tableau_i1, [forall(texte_i1(Id, _, T, Attendu))]) :- juger_la_sortie(Id, T, Attendu).
+test(contre_revue, [forall(texte_contre_revue(Id, _, T, Attendu))]) :- juger_la_sortie(Id, T, Attendu).
+:- end_tests(rp_nombre_commande).
+
+juger_la_sortie(Id, T, Attendu) :-
     (   sortie_commande(Id, Doc) -> true ; format(user_error, "« ~w » : aucune sortie~n", [T]), fail ),
     % un document incomplet ou en erreur ne prouve ni présence ni absence
     get_dict(complet, Doc, Complet), get_dict(erreur, Doc, Erreur), assertion(Complet == true), assertion(Erreur == null),
     juger(Doc, T, Attendu).
-:- end_tests(rp_nombre_commande).
