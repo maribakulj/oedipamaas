@@ -275,6 +275,25 @@ test(a1_admis_limite) :-
     ramene(P0.put(rang, 1), P1), assertion(P1.rang == 1),
     code_essai("partielle", "exploratoire", "règle 3 : statut etabli, au moins une preuve acceptée", Q0), ramene(Q0, Q),
     assertion(Q.usage.classe == "exploratoire").
+% négatif, condition par condition : un code partiel auquel manque UNE des conditions de la règle 2 n'est pas restitué (code rendu tel quel, hors champs 1.7 à 1.9)
+hors_condition(incomplet, P0, P0.put(complet, false)).
+hors_condition(exploitable, P0, P0.put(exploitabilite/exploitable, true)).
+hors_condition(statut_etablissable, P0, P) :-
+    R = "règle 3 : statut etablissable, au moins une preuve acceptée ; pas appui_lexical_direct : définition partielle (compilation partielle)",
+    P = P0.put(satisfaction/statut, "etablissable").put(usage/raison, R).
+hors_condition(appui_direct, P0, P0.put(usage/appui_lexical, "direct")).
+hors_condition(classe_hors_usage, P0, P0.put(usage/classe, "hors_usage")).
+inchange(C0) :-
+    ramene(C0, C),
+    assertion(C.usage.classe == C0.usage.classe), assertion(C.usage.raison == C0.usage.raison).
+test(a1_admis_negatif_condition_par_condition,
+     [forall(member(Cas, [incomplet, exploitable, statut_etablissable, appui_direct, classe_hors_usage]))]) :-
+    raison_retrogradee(R3), code_essai("partielle", "exploratoire", R3, P0),
+    hors_condition(Cas, P0, P), inchange(P).
+% négatif, seconde moitié : « définition compilée » n'est retirée ni d'un code partiel, ni d'une autre classe
+test(a1_admis_negatif_definition_compilee,
+     [forall(member(St-Classe, ["partielle"-"appui_lexical_direct", "non_prise_en_charge"-"appui_lexical_direct", "compilee"-"exploratoire"]))]) :-
+    raison_1_6(R16), code_essai(St, Classe, R16, C0), inchange(C0).
 % témoin sur les lignes réelles : un changement hors liste fait sortir `codes` en écart (la comparaison n'est pas vide)
 test(a1_temoin_sur_la_sortie) :-
     a1_lot_ref(Sorties), donnees('a1_noyau.attendu_e0935dc.pl', A), aide_r:lire_attendu_fichier(A, Attendu),
