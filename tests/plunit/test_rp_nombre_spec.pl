@@ -29,6 +29,7 @@
         WordNet n'est pas chargé, le test pose les seuls noms de ses textes, tels que WordNet 3.0 les donne, puis réindexe ;
         les autres prédicats de WordNet et de WOLF sont remplacés par des faits inertes.
       rp_nombre_lexique : le constructeur outils/noms_joints/construire_noms_joints.pl sur un petit Iconclass d'essai.
+      rp_nombre_acces_public : oedipamaas:assertions_de_figure/3 dans un processus neuf (même base, UDPipe et modèles).
       rp_nombre_commande : de bout en bout par commande.pl, avec une base intégrale construite avec le code testé
         (OEDIPAMAAS_BASE), UDPipe (OEDIPAMAAS_UDPIPE) et ses modèles (OEDIPAMAAS_MODELES) ; sauté avec message sinon.
 
@@ -1719,3 +1720,81 @@ juger_la_sortie(Id, T, Attendu) :-
     % un document incomplet ou en erreur ne prouve ni présence ni absence
     get_dict(complet, Doc, Complet), get_dict(erreur, Doc, Erreur), assertion(Complet == true), assertion(Erreur == null),
     juger(Doc, T, Attendu).
+
+% ================================================================================================================================
+% L'accès public oedipamaas:assertions_de_figure/3 dans un processus neuf : un texte que le § 7.5 examine (« Noah's sons. »,
+% en casse de titre et en capitales ; « Les fils de Noé. ») se lit sans autre chargement préalable, avec les mêmes assertions
+% qu'après charger_base/1. Un processus enfant par état de chargement, et un par texte pour l'état neuf (une première lecture
+% ne prépare pas la suivante). Base intégrale, UDPipe et modèles comme pour la commande ; sauté avec message sinon.
+% ================================================================================================================================
+%   texte_acces(Id, Langue, Texte, Cle, Attendu) : Attendu = joint | non_joint (§ 7.5, forme plurielle ou déterminant)
+texte_acces(en_courant,  en, "Noah's sons.",     'NOAH\'S SONS', joint).
+texte_acces(en_titre,    en, "Noah's Sons.",     'NOAH\'S SONS', joint).
+texte_acces(en_capitales, en, "NOAH'S SONS.",    'NOAH\'S SONS', joint).
+texte_acces(fr_pluriel,  fr, "Les fils de Noé.", 'FILS DE NOE',  joint).
+texte_acces(fr_singulier, fr, "Un fils de Noé.", 'FILS DE NOE',  non_joint).        % jumeau : la règle s'abstient
+
+prerequis_acces :-
+    (   base_integrale(_),
+        getenv('OEDIPAMAAS_UDPIPE', U), U \== '', access_file(U, execute),
+        getenv('OEDIPAMAAS_MODELES', M), exists_directory(M)
+    ->  true
+    ;   format(user_error, "rp_nombre_acces_public : SAUTÉ (base intégrale OEDIPAMAAS_BASE, OEDIPAMAAS_UDPIPE ou OEDIPAMAAS_MODELES absent)~n", []),
+        fail ).
+
+% le programme de l'enfant : il ne charge que le module public, puis, dans l'état « charge », charger_base/1
+programme_enfant("
+:- encoding(utf8).
+:- initialization(enfant, main).     % (le module public exporte main/1 : autre nom)
+enfant :-
+    current_prolog_flag(argv, Args), lists:append(_, [Module, Base, Etat, Demande, Sortie], Args), !,
+    unsetenv('OEDIPAMAAS_SURETE'),          % ces options feraient charger les ressources : l'état neuf ne le serait plus
+    use_module(Module),
+    ( Etat == charge -> oedipamaas:charger_base(Base) ; true ),
+    setup_call_cleanup(open(Demande, read, E, [encoding(utf8)]), read_term(E, Docs, []), close(E)),
+    setup_call_cleanup(open(Sortie, write, S, [encoding(utf8)]), forall(member(Id-L-T, Docs), lire_un(Base, Id, L, T, S)), close(S)).
+lire_un(Base, Id, L, T, S) :-
+    catch(( oedipamaas:assertions_de_figure(Base, _{id: \"x\", texte: T, langue: L}, Fs) -> R = assertions(Fs) ; R = echec ),
+          Erreur, R = erreur(Erreur)),
+    write_canonical(S, Id-R), format(S, \" .~n\", []), flush_output(S).
+").
+
+% lancer_enfant(+Etat, +Ids, -Resultats) : Id-assertions(Fs) | Id-echec | Id-erreur(E), par la sortie de l'enfant
+lancer_enfant(Etat, Ids, Resultats) :-
+    base_integrale(B), racine(R), directory_file_path(R, 'oedipamaas/socle/oedipamaas.pl', Module),
+    tmp_file(rp_acces, D), make_directory(D),
+    directory_file_path(D, 'enfant.pl', P), directory_file_path(D, 'demande.pl', Dem), directory_file_path(D, 'sortie.pl', Sor),
+    programme_enfant(Code), ecrire_fichier(P, Code),
+    findall(Id-LS-T, ( member(Id, Ids), texte_acces(Id, L, T, _, _), atom_string(L, LS) ), Docs),
+    setup_call_cleanup(open(Dem, write, Out, [encoding(utf8)]), ( write_canonical(Out, Docs), format(Out, " .~n", []) ), close(Out)),
+    process_create(path(swipl), [P, '--', Module, B, Etat, Dem, Sor],      % sans « -- », swipl chargerait le module lui-même
+                   [stdout(null), stderr(pipe(Err)), environment(['LANG'='C.UTF-8', 'LC_ALL'='C.UTF-8']), process(Pid)]),
+    set_stream(Err, encoding(utf8)), read_string(Err, _, Msg), close(Err),
+    process_wait(Pid, Statut),
+    ( Statut == exit(0) -> true ; format(user_error, "enfant ~w ~w : ~w~n~w~n", [Etat, Ids, Statut, Msg]) ),
+    ( exists_file(Sor) -> lire_termes(Sor, Resultats) ; Resultats = [] ),
+    delete_directory_and_contents(D).
+
+:- dynamic lecture_acces/3.     % lecture_acces(Etat, Id, Resultat)
+lancer_acces :-
+    retractall(lecture_acces(_, _, _)),
+    findall(Id, texte_acces(Id, _, _, _, _), Ids),
+    lancer_enfant(charge, Ids, Rc), forall(member(Id-R, Rc), assertz(lecture_acces(charge, Id, R))),
+    forall(member(I, Ids), ( lancer_enfant(neuf, [I], Rn), forall(member(I-R1, Rn), assertz(lecture_acces(neuf, I, R1))) )).
+
+lecture_reussie(Etat, Id, T, Fs) :-
+    (   lecture_acces(Etat, Id, R) -> true ; format(user_error, "~w « ~w » : aucun résultat~n", [Etat, T]), fail ),
+    (   R = assertions(Fs) -> true ; format(user_error, "~w « ~w » : ~q~n", [Etat, T, R]), fail ).
+
+:- begin_tests(rp_nombre_acces_public, [condition(prerequis_acces), setup(lancer_acces), cleanup(retractall(lecture_acces(_, _, _)))]).
+% la référence n'est pas vide : après charger_base/1, la jonction a lieu ou s'abstient comme le § 7.5 le dit
+test(apres_charger_base, [forall(texte_acces(Id, _, T, K, Attendu))]) :-
+    assertion(Id \== x), lecture_reussie(charge, Id, T, Fs), noms_de_la_cle(Fs, K, Ids),
+    ( Attendu == joint -> assertion(Ids = [_]) ; assertion(Ids == []) ).
+test(processus_neuf_memes_assertions, [forall(texte_acces(Id, _, T, _, _))]) :-
+    assertion(Id \== x), lecture_reussie(neuf, Id, T, Neuf), lecture_reussie(charge, Id, T, Charge),
+    msort(Neuf, N), msort(Charge, C),
+    (   N =@= C -> true
+    ;   subtract(C, N, Manque), subtract(N, C, EnTrop),
+        format(user_error, "« ~w » : manque ~q~nen trop ~q~n", [T, Manque, EnTrop]), fail ).
+:- end_tests(rp_nombre_acces_public).
