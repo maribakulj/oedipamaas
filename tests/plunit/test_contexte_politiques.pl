@@ -203,12 +203,26 @@ verifier(Paires) :-
     classer(Paires, G),
     pairs_keys(Paires, Ids0), msort(Ids0, Ids), append(G, Plat), msort(Plat, Ids),
     random_permutation(Paires, P2), classer(P2, G),
-    % ordre faible total : les clés strictement croissantes d'un groupe au suivant, égales dans un groupe
-    maplist([Gr, K]>>( Gr = [X|_], memberchk(X-K, Paires), forall(member(Y, Gr), memberchk(Y-K, Paires)) ), G, Ks),
+    ordre_des_groupes(Paires, G).
+% ordre faible total : les clés strictement croissantes d'un groupe au suivant, égales dans un groupe
+ordre_des_groupes(Paires, G) :-
+    maplist({Paires}/[Gr, K]>>( Gr = [X|_], memberchk(X-K, Paires), forall(member(Y, Gr), memberchk(Y-K, Paires)) ), G, Ks),
     strictement_croissantes(Ks).
 strictement_croissantes([]).
 strictement_croissantes([_]).
 strictement_croissantes([A, B|T]) :- A @< B, strictement_croissantes([B|T]).
+
+% le contrôle d'ordre n'est pas vide : il accepte des groupes ordonnés et refuse un ordre inversé ou des clés mêlées
+test(ordre_des_groupes_accepte_des_groupes_ordonnes) :-
+    ordre_des_groupes([a-1, b-2, c-1], [[a, c], [b]]).
+test(ordre_des_groupes_refuse_un_ordre_inverse, [fail]) :-
+    ordre_des_groupes([a-1, b-2], [[b], [a]]).
+test(ordre_des_groupes_refuse_des_cles_differentes_dans_un_groupe, [fail]) :-
+    ordre_des_groupes([a-1, b-2], [[a, b]]).
+test(ordre_des_groupes_refuse_deux_groupes_de_meme_cle, [fail]) :-
+    ordre_des_groupes([a-1, b-1], [[a], [b]]).
+test(ordre_des_groupes_sans_groupe) :-
+    ordre_des_groupes([], []).
 
 test(lesk_et_domaines_sur_300_cas) :-
     set_random(seed(20261224)),

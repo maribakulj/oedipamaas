@@ -513,7 +513,7 @@ reste(Fs, ET, EP, R) :-
     msort(R0, R).
 
 renommer(F, A, B, G) :- F == A, !, G = B.
-renommer(F, A, B, G) :- compound(F), !, F =.. [N|As], maplist([X, Y]>>renommer(X, A, B, Y), As, Bs), G =.. [N|Bs].
+renommer(F, A, B, G) :- compound(F), !, F =.. [N|As], maplist({A, B}/[X, Y]>>renommer(X, A, B, Y), As, Bs), G =.. [N|Bs].
 renommer(F, _, _, F).
 
 % des phrases plus riches : rôles, propriété, autre relation, alternative
@@ -532,6 +532,17 @@ riche(en, ["JOSEPH OF ARIMATHAEA"],
 riche(fr, ["JOSEPH D'ARIMATHIE"], J) :- joseph_fr(J).
 
 :- begin_tests(d1c_i_j2, [cleanup(retirer_lexique)]).
+
+% le comparateur renomme T en P à toute profondeur (« les autres faits : ceux d'avant, T remplacé par P ») : sans ce contrôle,
+% une lambda qui perd A et B laisse les faits inchangés
+test(renommer_descend_dans_les_sous_termes, [true(G == r(ep, g(ep, [ep-x, y])))]) :-
+    renommer(r(et, g(et, [et-x, y])), et, ep, G).
+
+test(renommer_ne_renomme_que_le_terme_vise, [true(G == r(eta, "et", g(x)))]) :-
+    renommer(r(eta, "et", g(x)), et, ep, G).
+
+test(renommer_un_terme_egal_au_vise, [true(G == ep)]) :-
+    renommer(et, et, ep, G).
 
 test(seule_la_fusion_change, [forall(riche(L, K, J))]) :-
     lire_avec(L, J, [], F0), lire_avec(L, J, K, F1),
