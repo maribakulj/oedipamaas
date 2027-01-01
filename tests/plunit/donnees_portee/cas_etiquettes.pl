@@ -837,6 +837,62 @@ oeuvre('D4', ec_flower_en, drawings).
 jamais_oeuvre('E-complement', ec_flower_en, flower).
 
 % =====================================================================================================================
+% § 2 : E-coref, un titre compte (« saint Luc est peintre »). Voisin : le même nom propre sans titre
+% =====================================================================================================================
+% E-sujet est admis et non exigé : S6 vise l'attribut d'un sujet nom commun, et « saint » peut être lu ainsi.
+doc(ek_saint_en, en, description, "Saint Luke is a painter.", []).
+doc(ek_saint_fr, fr, description, "Saint Luc est peintre.", []).
+doc(ekn_saint_en, en, description, "Luke is a painter.", []).
+doc(ekn_saint_fr, fr, description, "Luc est peintre.", []).
+indetermine(['D2', 'E-coref', admis('E-sujet')], ek_saint_en, painter).   sans_etiquette('D2', ek_saint_en, 'Saint').
+indetermine(['D2', 'E-coref', admis('E-sujet')], ek_saint_fr, peintre).   sans_etiquette('D2', ek_saint_fr, 'Saint').
+mention('D2', ekn_saint_en, painter).
+mention('D2', ekn_saint_fr, peintre).
+
+% =====================================================================================================================
+% § 2 : les mots des classes et les noms d'œuvre se cherchent aussi par le singulier (S1, S2). Voisins : un autre mot, un
+% autre complément
+% =====================================================================================================================
+doc(es1_auto_plur_en, en, description, "Self-portraits. The artist holds a lion.", []).
+doc(es1_auto_plur_fr, fr, description, "Autoportraits. L'artiste tient un lion.", []).
+doc(es1n_paysages_en, en, description, "Landscapes. The artist holds a lion.", []).
+doc(es1n_paysages_fr, fr, description, "Paysages. L'artiste tient un lion.", []).
+indetermine(['D2', 'E-sujet'], es1_auto_plur_en, artist).
+indetermine(['D2', 'E-sujet'], es1_auto_plur_fr, artiste).
+mention('D2', es1n_paysages_en, artist).
+mention('D2', es1n_paysages_fr, artiste).
+
+% « Bronzes » : UDPipe en garde le pluriel au lemme
+doc(es2_sing_en, en, description, "Photographs of the artist. His painter holds a rose.", []).
+doc(es2_sing_fr, fr, description, "Dessins de l'artiste. Son peintre tient une rose.", []).
+doc(es2_bronzes_fr, fr, description, "Bronzes de l'artiste. Son peintre tient une rose.", []).
+doc(es2n_sing_en, en, description, "Photographs of a merchant. His painter holds a rose.", []).
+doc(es2n_sing_fr, fr, description, "Dessins d'un marchand. Son peintre tient une rose.", []).
+doc(es2n_bronzes_fr, fr, description, "Bronzes d'un marchand. Son peintre tient une rose.", []).
+indetermine(['D2', 'E-sujet'], es2_sing_en, painter).         indetermine(['D2', 'E-sujet'], es2_sing_en, artist).
+indetermine(['D2', 'E-sujet'], es2_sing_fr, peintre).         indetermine(['D2', 'E-sujet'], es2_sing_fr, artiste).
+indetermine(['D2', 'E-sujet'], es2_bronzes_fr, peintre).      indetermine(['D2', 'E-sujet'], es2_bronzes_fr, artiste).
+mention('D2', es2n_sing_en, painter).
+mention('D2', es2n_sing_fr, peintre).
+mention('D2', es2n_bronzes_fr, peintre).
+
+% =====================================================================================================================
+% § 2 : E-reprise après un numéral. Voisins : le numéral porte sur un autre lemme
+% =====================================================================================================================
+doc(er_num_en, en, description, "Two paintings are on a wall. The paintings show a ship.", []).
+doc(er_num_fr, fr, description, "Deux tableaux sont accrochés au mur. Les tableaux montrent un navire.", []).
+doc(er_num1_en, en, description, "One painting is on a wall. The painting shows a ship.", []).
+doc(ern_num_en, en, description, "Two drawings are on a wall. The paintings show a ship.", []).
+doc(ern_num_fr, fr, description, "Deux dessins sont accrochés au mur. Les tableaux montrent un navire.", []).
+doc(ern_num1_en, en, description, "One drawing is on a wall. The painting shows a ship.", []).
+indetermine(['D3-b', 'E-pluriel', 'E-reprise'], er_num_en, paintings-2).
+indetermine(['D3-b', 'E-pluriel', 'E-reprise'], er_num_fr, tableaux-2).
+indetermine(['D3-b', 'E-reprise'], er_num1_en, painting-2).
+indetermine(['D3-b', 'E-pluriel'], ern_num_en, paintings).
+indetermine(['D3-b', 'E-pluriel'], ern_num_fr, tableaux).
+oeuvre('D3-b', ern_num1_en, painting).
+
+% =====================================================================================================================
 % Le générateur : des fragments (un fragment, une phrase), composés au hasard
 % =====================================================================================================================
 % praticien(Langue, Fragment, Mot, NomPropreDuGroupe ou aucun) : un nom de D2 non ancré

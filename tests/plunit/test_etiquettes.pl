@@ -384,6 +384,13 @@ sans_code_propre(es5_reprise_fr, peintre-2).
 sans_code_propre(es5_assis_fr, photographe).
 sans_code_propre(Id, sculptor) :- memberchk(Id, [es3_comme_en, es3n_comme_en]).
 sans_code_propre(Id, sculpteur) :- memberchk(Id, [es3_comme_fr, es3n_comme_fr]).
+% « artist » à côté de « His painter » : les deux praticiens appuient les mêmes codes ; après un numéral, la seconde
+% occurrence porte les codes de la première
+sans_code_propre(es2_sing_en, artist).
+sans_code_propre(Id, artiste) :- memberchk(Id, [es2_sing_fr, es2_bronzes_fr]).
+sans_code_propre(er_num_en, paintings-2).
+sans_code_propre(er_num_fr, tableaux-2).
+sans_code_propre(er_num1_en, painting-2).
 mot_qui_appuie_seul(Id, M) :- \+ sans_code_propre(Id, M).
 
 % =====================================================================================================================
@@ -423,7 +430,8 @@ test(le_generateur_porte_sur_des_mots_reconnus) :-
 
 % E-coref : les attentes reposent sur des faits du lecteur (coref/2), non sur l'étiquetage. Le nom a, dans la même classe de
 % coréférence, une entité qui n'est pas un nom propre et que « discours » ne retire pas (donc sans étiquette) si et seulement
-% si l'attente cite E-coref. La classe se suit à travers les noms propres. Les cas où les deux noms sont reconnus
+% si l'attente cite E-coref. La classe se suit à travers les noms propres (un nom propre à titre, « saint Luc », est pour le
+% lecteur un nom commun : il compte). Les cas où les deux noms sont reconnus
 % (coref_entre_reconnus/3) ont leur propre prémisse.
 % Pour les documents composés : aucune « mention » attendue sur un nom qui a un tel partenaire.
 entite_du_mot(Fs, D, F, E) :- member(entite(E, _, P), Fs), memberchk(passage(P, D, F), Fs).
