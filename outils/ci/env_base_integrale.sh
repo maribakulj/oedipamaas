@@ -17,4 +17,8 @@ export OEDIPAMAAS_HERITAGE_BASE="$_d/base_ref_2712b"
 export OEDIPAMAAS_HERITAGE_AVANT_STANZA="$_d/tri_3112/idx/base_sansEH/requetes_index.pl"
 # D0-b A1 et D-r R3 (test_d0b_genres, test_d_r_recit) : la base des références 1.4 (19/12)
 export OEDIPAMAAS_BASE_REF_1912="$_d/base_ref_d0b"
+# Protocole 1.10 et politique du témoin (test_identite_categories_protocole_independant, test_politique_temoin_independant .pl et .py) :
+# la base intégrale contrôlée elle-même. Sans cette variable, et sans base au chemin par défaut, leurs groupes de commande sont sautés.
+if [ -n "${OEDIPAMAAS_BASE:-}" ]; then export OEDIPAMAAS_BASE_CHEMIN="$OEDIPAMAAS_BASE"
+else echo "env_base_integrale.sh : OEDIPAMAAS_BASE n'est pas posée avant ce fichier ; OEDIPAMAAS_BASE_CHEMIN non posée, groupes de commande sautés" >&2; fi
 unset _d
