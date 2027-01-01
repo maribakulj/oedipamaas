@@ -1,4 +1,4 @@
-/*  De quoi parle l'appui d'un code (docs/ETIQUETTE_APPUI.md 1.1) : option de sûreté `etiquettes` de OEDIPAMAAS_SURETE, désactivée
+/*  De quoi parle l'appui d'un code (docs/ETIQUETTE_APPUI.md 1.2) : option de sûreté `etiquettes` de OEDIPAMAAS_SURETE, désactivée
     par défaut. Rien n'est retiré et aucune assertion n'est écrite : les étiquettes sortent à part, aucun composant du raisonnement
     ne les lit.
 
@@ -38,7 +38,7 @@ etiqueter_les_appuis(Ts, Ents, Fr, Fs, Titres, Etiquettes) :-
     findall(T, discours:fiche_technique(Ts, La, T), Fiches0),
     sort(Fiches0, Fiches),
     findall(A-V, ( member(T-R, Designes), assertion_posee(Ents, Fs, T, A), sans_ancre(Fr, A),
-                   valeur_de_l_objet(Designes, Fiches, T, R, V) ), D3),
+                   valeur_de_l_objet(La, Designes, Fiches, T, R, V) ), D3),
     findall(A-(oeuvre-['D4']), ( member(T, Fiches), assertion_posee(Ents, Fs, T, A) ), D4),
     append([D2, D3, D4], Paires0),
     sort(Paires0, Paires),
@@ -73,13 +73,23 @@ nom_designe(Ts, La, X, Regle) :-
     ;   discours:d3_d(Ts, La, T), X = T, Regle = 'D3-d'
     ).
 
+% D3 donne oeuvre, sauf ce que E-pluriel et E-sens rendent douteux ; un nom que D4 reconnaît aussi y échappe
+valeur_de_l_objet(La, Designes, Fiches, T, Regle, Valeur-[Regle|Doutes]) :-
+    (   memberchk(T, Fiches) -> Doutes = []
+    ;   findall(E, doute(E, La, Designes, T, Regle), Doutes)
+    ),
+    ( Doutes == [] -> Valeur = oeuvre ; Valeur = indetermine ).
+
 % E-pluriel : un nom au pluriel que seules D3-b ou D3-d reconnaissent
-valeur_de_l_objet(Designes, Fiches, T, Regle, indetermine-[Regle, 'E-pluriel']) :-
+doute('E-pluriel', _, Designes, T, Regle) :-
     memberchk(Regle, ['D3-b', 'D3-d']),
     interpretation:trait(T, 'Number', 'Plur'),
-    \+ memberchk(T, Fiches),
-    \+ ( member(T-R, Designes), \+ memberchk(R, ['D3-b', 'D3-d']) ), !.
-valeur_de_l_objet(_, _, _, R, oeuvre-[R]).
+    \+ ( member(T-R, Designes), \+ memberchk(R, ['D3-b', 'D3-d']) ).
+% E-sens : un nom qui a un sens d'artefact ou d'écrit sans nommer une œuvre (D3-b et D3-c l'exigent déjà)
+doute('E-sens', La, _, T, Regle) :-
+    memberchk(Regle, ['D3-a', 'D3-d']),
+    \+ interpretation:l_oeuvre_certaine(T),
+    \+ ( discours:mots_lus(T, Ms), discours:nomme_une_oeuvre(La, Ms) ).
 
 % Conflit : oeuvre et mention sur une même assertion font indetermine
 etiquette_de_l_assertion(A-Paires, etiquette(A, Valeur, Regles)) :-

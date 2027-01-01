@@ -848,7 +848,7 @@ n'est retiré.
 désactivée par défaut ; le noyau seulement, quand l'ancrage est acquis par construction) :
 
 - par code, `perimetre_appui` : `{etiquette, regles, version}` ; `etiquette` : `oeuvre`, `mention` ou `indetermine` ; `regles` : la liste triée,
-  non vide, des règles en jeu parmi `D2`, `D3-a`, `D3-b`, `D3-c`, `D3-d`, `D4`, `E-pluriel`, `E-sujet` ; `version` : `"1.0"`. Il se lit sur les
+  non vide, des règles en jeu parmi `D2`, `D3-a`, `D3-b`, `D3-c`, `D3-d`, `D4`, `E-pluriel`, `E-sens`, `E-sujet` ; `version` : `"1.0"`. Il se lit sur les
   preuves acceptées et il est absent du code sans étiquette ;
 - par témoin étiqueté, `perimetre` (une des trois valeurs).
 

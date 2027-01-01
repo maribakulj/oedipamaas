@@ -904,7 +904,7 @@ coherence_temoin(Ch, X, E) :-
     err(Ch, Motif, E).
 % additifs facultatifs de la 1.9 (docs/ETIQUETTE_APPUI.md ; OEDIPAMAAS_SURETE=etiquettes) : de quoi parle l'appui
 c_valeur_de_perimetre(Ch, X, E) :- t_vocabulaire_chaines(["oeuvre", "mention", "indetermine"], Ch, X, E).
-regles_de_perimetre(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sujet"]).
+regles_de_perimetre(["D2", "D3-a", "D3-b", "D3-c", "D3-d", "D4", "E-pluriel", "E-sens", "E-sujet"]).
 c_perimetre_appui(Ch, X, E) :-
     (   objet(Ch, X, [etiquette, regles, version], [], E)
     ;   enfant(Ch, X, etiquette, c_valeur_de_perimetre, E)
