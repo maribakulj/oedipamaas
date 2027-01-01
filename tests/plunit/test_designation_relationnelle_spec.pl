@@ -198,12 +198,15 @@ faits_tete(fr_pl_def, E, [nombre_grammatical(E, pluriel), determination(E, defin
 faits_tete(fr_sg_def, E, [nombre_grammatical(E, singulier), determination(E, defini)]).     % le fils de Noé
 faits_tete(fr_sans_det, _, []).                                                             % fils de Noé : nombre inconnu
 
-% WordNet et WOLF du lecteur, tels que la base les compile
+% WordNet et WOLF du lecteur, tels que la base les compile ; puis la morphologie du noyau, que le lecteur demande en anglais
+% (docs/CAMPAGNE_B_RP.md, §§ 7.3 et 7.5), chargée et indexée après WordNet
 :- dynamic ressources_chargees/0.
 charger_ressources_dr :- ressources_chargees, !.
 charger_ressources_dr :-
     base_dr(B),
     forall(member(F, ['wordnet.qlf', 'ressources.qlf']), ( directory_file_path(B, F, P), load_files(P, [if(not_loaded)]) )),
+    dossier_du_test(D), directory_file_path(D, '../../oedipamaas/socle/morphologie.pl', Morpho0),
+    absolute_file_name(Morpho0, Morpho), use_module(Morpho, []), morphologie:indexer,
     assertz(ressources_chargees).
 
 % le lecteur sur une analyse écrite à la main (positions : formes séparées par une espace), environnement sans option
@@ -1345,7 +1348,7 @@ mots_de(fr, Ms) :- findall(W, ( ref_wolf(W, _), mot_simple(W), \+ ref_majuscule(
 
 % moitié de personnes, moitié d'autres : les deux réponses sont jouées
 tirer(L, N, Tires) :-
-    mots_de(L, Ms), partition([W]>>personne_spec(L, W, personne), Ms, Ps, Ns),
+    mots_de(L, Ms), partition({L}/[W]>>personne_spec(L, W, personne), Ms, Ps, Ns),
     K is N // 2, random_permutation(Ps, Ps1), random_permutation(Ns, Ns1),
     premiers(K, Ps1, A), premiers(K, Ns1, B), append(A, B, Tires).
 premiers(K, L0, L) :- length(L, K), append(L, _, L0), !.
@@ -1615,10 +1618,15 @@ test(sons_of_noah_and_lot) :- non_designee(and_lot, beloved_sons, '11I62(NOAH\'S
 test(two_of_noahs_sons) :- non_designee(two_of, beloved_sons, '11I62(NOAH\'S SONS)', "NOAH").
 test(three_sons_of_noah_indefini) :- non_designee(three_sons_of, three_sons, '11I62(NOAH\'S SONS)', "NOAH").
 % § 9 : la jonction de R-P v3 est rétablie et garde ses limites déclarées : elle désigne encore, comme hypothèse, la
-% coordination, le partitif et « adoptive son » (sans aucune preuve par la branche : voir les tests ci-dessus)
+% coordination et « adoptive son » (sans aucune preuve par la branche : voir les tests ci-dessus).
+% Le partitif n'en est plus (docs/CAMPAGNE_B_RP.md, § 7.5, 1er janvier) : « la jonction n'a pas lieu si la tête, dans le
+% texte, est au singulier ou prise dans un **partitif** » ; I-P7 : un tel texte « ne la désigne ni par la jonction ni par
+% la branche ». « Two of Noah's sons » : aucune désignation de la notation, sur un document complet.
 test(la_jonction_garde_ses_limites) :-
-    findall(P, ( member(Id-N, [and_lot-'11I62(NOAH\'S SONS)', two_of-'11I62(NOAH\'S SONS)', adoptive-'82A(FILIPPO\'S SON)']),
-                 pb_jonction(Id, N, P) ), Pbs),
+    findall(P, ( member(Id-N, [and_lot-'11I62(NOAH\'S SONS)', adoptive-'82A(FILIPPO\'S SON)']),
+                 pb_jonction(Id, N, P) ), Pbs1),
+    ecarts_sans_designation(two_of, '11I62(NOAH\'S SONS)', Pbs2),
+    append(Pbs1, Pbs2, Pbs),
     conclure(jonction_limites, Pbs).
 pb_jonction(Id, N, sans_jonction(Id, N)) :-
     doc(Id, D),
