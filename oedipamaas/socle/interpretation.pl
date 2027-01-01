@@ -841,38 +841,46 @@ nombre_du_determinant(Ts, t(S, I, _, _, _, _, _, _, _, _), N) :-
     findall(N0, ( enfant(Ts, S, I, det, D), trait(D, 'Number', V), nombre_du_trait(V, N0) ), Ns0),
     sort(Ns0, [N]).
 
-% « fils » : la forme écrite est le lemme que l'analyseur donne (le singulier) et finit comme un invariable de la langue.
-% Le lemme de l'analyseur, et non celui du jeton : jetons/2 remplace celui d'un nom propre, ou d'un nom commun à majuscule
-% en tête de phrase, par la forme écrite (« Filles » y deviendrait un invariable). La forme du jeton peut avoir perdu un
-% point final (sans_point/3) : c'est elle qui est comparée
+% « fils » : la forme écrite est le lemme que l'analyseur donne (le singulier), finit comme un invariable de la langue et
+% ce lemme est un nom connu de WOLF (un synset nominal ; WOLF absent : erreur). « Martyrs » ou « Poèmes » lus noms propres
+% ont leur forme pour lemme, qui n'est pas un nom connu. Le lemme de l'analyseur, et non celui du jeton : jetons/2 remplace
+% celui d'un nom propre, ou d'un nom commun à majuscule en tête de phrase, par la forme écrite (« Filles » y deviendrait un
+% invariable). La forme du jeton peut avoir perdu un point final (sans_point/3) : c'est elle qui est comparée
 graphie_invariable(t(S, I, Fo, _, _, _, _, _, _, _)) :-
     b_getval(interpretation_langue, Langue),
     b_getval(interpretation_phrases, Phrases),
     nth1(S, Phrases, phrase(Ms)),
     memberchk(mot(I, _, Lemme, _, _, _, _, _, _), Ms),
     downcase_atom(Fo, F), downcase_atom(Lemme, F),
-    ressources_designation:finale_invariable(Langue, Fin), atom_concat(_, Fin, F), !.
+    ressources_designation:finale_invariable(Langue, Fin), atom_concat(_, Fin, F), !,
+    once(synset_du_mot(Langue, F, _)).
 
 % l'apposition de la tête à un nom propre (« Sem, fils de Noé ») : non coordonné, un singulier ; à des noms propres
-% coordonnés (« Sem et Cham, fils de Noé »), un pluriel. Sans nom propre, à un nom commun (« Un jeune homme, fils de
-% Noé »), dont le nombre se lit par les indices 1, 3 et 4 ; indécidable, aucune décision. Un nom propre coordonné à autre
-% chose qu'un nom propre, ou un nom commun coordonné, ne décide pas
+% coordonnés (« Sem et Cham, fils de Noé »), un pluriel. Sans nom propre, à un nom commun de personne (« Un jeune homme,
+% fils de Noé » ; le nom de personne de P-6, ni « détail » ni « Dessin »), dont le nombre se lit par les indices 1, 3 et 4 ;
+% indécidable, aucune décision. Un nom propre coordonné à autre chose qu'un nom propre, ou un nom commun coordonné, ne
+% décide pas
 nombre_par_l_apposition(Ts, H, N) :-
     (   once(nom_appose(Ts, H, 'PROPN', P))
     ->  coordonnes_du_nom(Ts, H, P, Cs),
         (   Cs == [] -> N = singulier
         ;   member(C, Cs), propre(C) -> N = pluriel
         )
-    ;   once(nom_appose(Ts, H, 'NOUN', P)),
+    ;   once(( nom_appose(Ts, H, 'NOUN', P), nom_de_personne(P) )),
         coordonnes_du_nom(Ts, H, P, []),
         nombre_hors_apposition(Ts, P, N)
     ).
-% P, le nom de la catégorie Cat (PROPN ou NOUN) que la tête complète en apposition, ou qui la complète
+% P, le nom de la catégorie Cat (PROPN ou NOUN) que la tête complète en apposition, ou qui la complète ; un deux-points
+% entre les deux (« Dessin : fils de Noé ») : ce n'est pas une apposition
 nom_appose(Ts, t(S, I, _, _, _, _, G, R, _, _), Cat, P) :-
     (   rel_de_base(R, appos), jeton(Ts, S, G, P)
     ;   enfant(Ts, S, I, appos, P)
     ),
-    P = t(_, _, _, _, Cat, _, _, _, _, _).
+    P = t(_, IP, _, _, Cat, _, _, _, _, _),
+    \+ deux_points_entre(Ts, S, I, IP).
+deux_points_entre(Ts, S, I, J) :-
+    Debut is min(I, J), Fin is max(I, J),
+    member(t(S, K, ':', _, _, _, _, _, _, _), Ts), K > Debut, K < Fin, !.
 % les termes coordonnés à P, du même côté de la tête que lui (« Sem, fils de Noé, et sa femme » : Sem n'est pas
 % coordonné avant son apposition)
 coordonnes_du_nom(Ts, t(_, IH, _, _, _, _, _, _, _, _), P, Cs) :-
