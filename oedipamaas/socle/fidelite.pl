@@ -146,7 +146,7 @@
                                               d'un role(E, _, X) dont la tête H (ou E) précède X, sans relation ni role de H (ou E) à Y : l'adversaire se rattache au complément et non à la tête.
     Une exception ou un échec d'un détecteur donne detecteur_en_erreur(c15..c19, E) ou detecteur_en_echec(c15..c19) : la ligne est partielle, jamais un repli silencieux.
 
-    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.4 ;
+    FCR -- un mot du libellé non représenté interdit compilee (SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 ;
     docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13). bilan_mots.pl range chaque mot de la lecture de la partie 1 : dispensé (par sa fonction dans
     l'arbre, jamais par sa forme), représenté par la suffisante FINALE, ou dans le reste. Un reste non vide donne la raison
     complement_non_represente(Mots) : la ligne est au plus partielle (et de même la définition de definitions_index :
@@ -182,7 +182,7 @@
                       relation_generalisee_lieu_sur/3, relation_generalisee_instrument_sur/3,
                       detecteurs_lot3/1, interrupteur_detecteur/2, atomes_sans_preposition/2,
                       parenthese_gabarit_non_lue/4,
-                      corriger_complements/2, raisons_fcr/5, corriger_statut_de_definition/7 ]).
+                      corriger_complements/2, raisons_fcr/5, corriger_statut_de_definition/7, corriger_statut_de_definition/8 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -1246,29 +1246,49 @@ avec_raisons_fcr(Rn, partielle, Rs, partielle, Rs1) :- append(Rs, Rn, Rs1).
 %   examinee                     le bilan a été fait sur la suffisante de la requête compilee ;
 %   hors_champ(Motif)            gabarit (D2), individu ou recit (biographie) : inchangée ;
 %   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée ;
-%   requete_en_erreur(E)         compiler/3 a levé l'exception E (ex. : coordination_mal_formee, avec l'option de la coordination des classes) :
+%   requete_en_erreur(E)         compiler/3 a levé l'exception E (ex. : coordination_mal_formee, avec l'option de la coordination des classes), ou
+%                                compiler/3 rend la requête invalide avec la raison exception(E) (v0.8, M5 : exception absorbée dans compiler_/7) :
 %                                l'examen est impossible, la définition n'est pas tenue pour vérifiée : raison detecteur_en_erreur(fcr, E) ;
-%   requete_en_echec             compiler/3 a échoué : de même, raison detecteur_en_echec(fcr).
+%   requete_en_echec             compiler/3 a échoué, ou rend la requête invalide avec la raison echec (M5) : de même, raison
+%                                detecteur_en_echec(fcr).
 % Dans ces deux derniers cas (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7), comme pour tout détecteur en erreur ou en échec (avec_raisons_fcr/5) : une compilee
 % devient partielle (les notes recuperee(_) sont retirées), une partielle reçoit la raison à la fin. compiler_definitions.pl les compte et les imprime à
 % part. Une exception que renforcement:relancer_si_hors_registre/1 relance (R3 bis : une note renforcee(R) hors registre) est relancée : elle arrête la
 % commande. De même error(resource_error(_), _) (v0.7.1 : mémoire, pile) : c'est l'environnement, pas la ligne (relancer_si_ressource/1).
 corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
+    corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen, _).
+
+% corriger_statut_de_definition(..., -Origine) : d'où vient un examen impossible, pour que compiler_definitions.pl distingue l'examen impossible
+% qui arrête la commande sans l'option de la coordination (v0.7.1) de celui qui ne l'arrête pas.
+%   levee_par_compiler    compiler/3 a levé une exception ou a échoué : arrêt sans l'option ;
+%   absorbee_par_compiler compiler/3 a rendu la requête invalide avec exception(E) ou echec (M5) : une exception absorbée (Examen =
+%                         requete_en_erreur(E)) arrête comme une exception levée (v0.8.1), un echec absorbé (requete_en_echec) n'arrête rien ;
+%   aucune                l'examen n'est pas impossible.
+corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen, Origine) :-
     memberchk(St0, [compilee, partielle]), !,
-    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)), E,
+    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
               ( relancer_si_ressource(E), renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) ))   % hors registre et ressource = arrêt
     ->  (   nonvar(Erreur)
-        ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception),
+        ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception), Origine = levee_par_compiler,
             avec_raisons_fcr([detecteur_en_erreur(fcr, Exception)], St0, Rs0, St, Rs)
         ;   Sq == compilee
-        ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+        ->  Origine = aucune,
+            (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
             corriger_complements([compilation(N, L, T, S, Ne, St0, Rs0, Fa)], [compilation(_, _, _, _, _, St, Rs, _)])
-        ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+        ;   impossibilite_absorbee(Sq, Rq, Examen, Raison)
+        ->  Origine = absorbee_par_compiler,
+            avec_raisons_fcr([Raison], St0, Rs0, St, Rs)
+        ;   Origine = aucune, Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
         )
-    ;   Examen = requete_en_echec,
+    ;   Examen = requete_en_echec, Origine = levee_par_compiler,
         avec_raisons_fcr([detecteur_en_echec(fcr)], St0, Rs0, St, Rs)
     ).
-corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande).
+corriger_statut_de_definition(_, _, St, Rs, St, Rs, non_demande, aucune).
+
+% impossibilite_absorbee(+Statut, +Raisons, -Examen, -Raison) : v0.8, M5 : une exception ou un échec absorbés dans compiler_/7 (compiler_brute_/4) :
+% la requête est invalide avec la raison exception(E) ou echec
+impossibilite_absorbee(invalide, Rq, requete_en_erreur(E), detecteur_en_erreur(fcr, E)) :- memberchk(exception(E), Rq), !.
+impossibilite_absorbee(invalide, Rq, requete_en_echec, detecteur_en_echec(fcr)) :- memberchk(echec, Rq).
 
 % relancer_si_ressource(+E) : relance E si c'est error(resource_error(_), _) ; réussit sinon (abort et halt, eux, repassent d'eux-mêmes après catch/3)
 relancer_si_ressource(E) :- ( subsumes_term(error(resource_error(_), _), E) -> throw(E) ; true ).

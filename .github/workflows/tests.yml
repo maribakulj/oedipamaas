@@ -103,6 +103,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$UDPIPE_COMMIT"
           (cd src && make -j"$(nproc)" exe)
           cp src/udpipe /home/runner/udpipe-ci/udpipe
+      - name: "Empreinte du binaire UDPipe (journal, non bloquant : construction non reproductible, aucune valeur déclarée)"
+        run: sha256sum /home/runner/udpipe-ci/udpipe | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Modèles d'UDPipe (téléchargés depuis LINDAT, empreinte contrôlée ; jamais redistribués)
         run: |
           set -euo pipefail
@@ -194,6 +196,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$UDPIPE_COMMIT"
           (cd src && make -j"$(nproc)" exe)
           cp src/udpipe /home/runner/udpipe-ci/udpipe
+      - name: "Empreinte du binaire UDPipe (journal, non bloquant : construction non reproductible, aucune valeur déclarée)"
+        run: sha256sum /home/runner/udpipe-ci/udpipe | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Modèles d'UDPipe (téléchargés depuis LINDAT, empreinte contrôlée ; jamais redistribués)
         env:
           OEDIPAMAAS_UDPIPE: /home/runner/udpipe-ci/udpipe

@@ -1,0 +1,72 @@
+== oedipamaas/socle/bilan_mots.pl : lot 80 lignes, appliquées 80 ; lignes du lot non reprises 0 ; lignes hors du lot 0
+== oedipamaas/socle/fidelite.pl : lot 39 lignes, appliquées 34 ; lignes du lot non reprises 20 ; lignes hors du lot 15
+  non reprise : -%   requete_en_erreur(E)         compiler/3 a levé l'exception E (ex. : coordination_mal_formee, avec l'option de la coordination des classes) :
+  non reprise : +%   requete_en_erreur(E)         compiler/3 a levé l'exception E (ex. : coordination_mal_formee, avec l'option de la coordination des classes), ou
+  non reprise : +%                                compiler/3 rend la requête invalide avec la raison exception(E) (v0.8, M5 : exception absorbée dans compiler_/7) :
+  non reprise : -%   requete_en_echec             compiler/3 a échoué : de même, raison detecteur_en_echec(fcr).
+  non reprise : +%   requete_en_echec             compiler/3 a échoué, ou rend la requête invalide avec la raison echec (M5) : de même, raison
+  non reprise : +%                                detecteur_en_echec(fcr).
+  non reprise : -    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)), E,
+  non reprise : +    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
+  non reprise : -        ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception),
+  non reprise : +        ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception), Origine = levee_par_compiler,
+  non reprise : -        ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+  non reprise : +        ->  Origine = aucune,
+  non reprise : +            (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+  non reprise : -        ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+  non reprise : +        ;   impossibilite_absorbee(Sq, Rq, Examen, Raison)
+  non reprise : +        ->  Origine = absorbee_par_compiler,
+  non reprise : +            avec_raisons_fcr([Raison], St0, Rs0, St, Rs)
+  non reprise : +        ;   Origine = aucune, Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+  non reprise : -    ;   Examen = requete_en_echec,
+  non reprise : +    ;   Examen = requete_en_echec, Origine = levee_par_compiler,
+  hors du lot : -%   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée.
+  hors du lot : +%   requete_non_compilee(Statut) la requête n'est pas compilee : inchangée ;
+  hors du lot : +%   requete_en_erreur(E)         compiler/3 rend la requête invalide avec la raison exception(E) (v0.8, M5 : exception absorbée dans compiler_/7) :
+  hors du lot : +%                                l'examen est impossible, la définition n'est pas tenue pour vérifiée : raison detecteur_en_erreur(fcr, E) ;
+  hors du lot : +%   requete_en_echec             compiler/3 rend la requête invalide avec la raison echec (M5) : de même, raison detecteur_en_echec(fcr).
+  hors du lot : -    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, _, Fa)),
+  hors du lot : +    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)),
+  hors du lot : -    ->  (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+  hors du lot : +    ->  Origine = aucune,
+  hors du lot : +        (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
+  hors du lot : -    ;   Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+  hors du lot : +    ;   impossibilite_absorbee(Sq, Rq, Examen, Raison)
+  hors du lot : +    ->  Origine = absorbee_par_compiler,
+  hors du lot : +        avec_raisons_fcr([Raison], St0, Rs0, St, Rs)
+  hors du lot : +    ;   Origine = aucune, Examen = requete_non_compilee(Sq), St = St0, Rs = Rs0
+== oedipamaas/socle/requetes_iconclass.pl : lot 5 lignes, appliquées 5 ; lignes du lot non reprises 0 ; lignes hors du lot 0
+== outils/definitions/compiler_definitions.pl : lot 36 lignes, appliquées 19 ; lignes du lot non reprises 25 ; lignes hors du lot 8
+  non reprise : -                                               mot, ou ne peut pas être examinée (compiler/3 lève ou échoue), la définition reçoit la raison ; compilee devient
+  non reprise : -                                               partielle, une partielle le reste) ; une notation sans définition : non_prise_en_charge
+  non reprise : +                                               mot, ou ne peut pas être examinée (compiler/3 lève ou échoue, ou rend la requête invalide avec exception(E) ou
+  non reprise : +                                               echec), la définition reçoit la raison ; compilee devient partielle, une partielle le reste) ; une notation sans
+  non reprise : +                                               définition : non_prise_en_charge
+  non reprise : -    et les comptes par type et par statut sur la sortie d'erreur. Sans --coordination-classes, un examen impossible de FCR (compiler/3 lève ou échoue)
+  non reprise : -    arrête la commande en erreur avant toute écriture (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1).
+  non reprise : +    et les comptes par type et par statut sur la sortie d'erreur. Sans --coordination-classes, un examen impossible « inconnu » de FCR (compiler/3 lève
+  non reprise : +    ou échoue) arrête la commande en erreur avant toute écriture (SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.7.1). L'examen impossible que la v0.8 (M5)
+  non reprise : +    déclare (requête invalide avec exception(E) ou echec) n'arrête rien : il est compté et imprimé.
+  non reprise : -% refuser_les_examens_impossibles_sans_option(+Statuts) : sans --coordination-classes, aucun examen impossible n'est connu (SPEC v0.7.1) : s'il en survient
+  non reprise : +% refuser_les_examens_impossibles_sans_option(+Statuts) : sans --coordination-classes, aucun examen impossible « inconnu » n'est attendu (SPEC v0.7.1 ;
+  non reprise : +% v0.8, M5 : celui d'une requête invalide avec exception(E) ou echec est connu et n'arrête rien) : s'il en survient
+  non reprise : -    ;   aggregate_all(count, ( member(l(_, _, _, _, _, _, Examen), Statuts), examen_impossible(Examen) ), NI),
+  non reprise : +    ;   aggregate_all(count, member(l(_, _, _, _, _, _, _, levee_par_compiler), Statuts), NI),
+  non reprise : -examen_impossible(requete_en_erreur(_)).
+  non reprise : -examen_impossible(requete_en_echec).
+  non reprise : -    findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
+  non reprise : +    findall(Part, ( member(l(_, _, _, partielle, Rs, compilee, _, _), Statuts), renforcement:part_compilee(Rs, Part) ), Perdues),
+  non reprise : -    findall(St0-E, ( member(l(_, _, _, _, _, St0, E), Statuts), E \== non_demande, E \= requete_en_erreur(_), E \== requete_en_echec ), Es0), msort(Es0, Es), clumped(Es, Cl),
+  non reprise : +    findall(St0-E, ( member(l(_, _, _, _, _, St0, E, _), Statuts), E \== non_demande, E \= requete_en_erreur(_), E \== requete_en_echec ), Es0), msort(Es0, Es), clumped(Es, Cl),
+  non reprise : -    findall(e(N, L, St0, St, E), member(l(N, L, _, St, _, St0, requete_en_erreur(E)), Statuts), Erreurs),
+  non reprise : -    findall(e(N, L, St0, St, echec), member(l(N, L, _, St, _, St0, requete_en_echec), Statuts), Echecs),
+  non reprise : +    findall(e(N, L, St0, St, E), member(l(N, L, _, St, _, St0, requete_en_erreur(E), _), Statuts), Erreurs),
+  non reprise : +    findall(e(N, L, St0, St, echec), member(l(N, L, _, St, _, St0, requete_en_echec, _), Statuts), Echecs),
+  hors du lot : -                                               mot, la définition reçoit la raison ; compilee devient partielle, une partielle le reste) ; une notation
+  hors du lot : -                                               sans définition : non_prise_en_charge
+  hors du lot : +                                               mot, ou rend la requête invalide avec exception(E) ou echec (v0.8, M5), la définition reçoit la raison ;
+  hors du lot : +                                               compilee devient partielle, une partielle le reste) ; une notation sans définition : non_prise_en_charge
+  hors du lot : -    aggregate_all(count, member(l(_, _, _, partielle, _, compilee, _), Statuts), NP),
+  hors du lot : -    findall(St0-E, ( member(l(_, _, _, _, _, St0, E), Statuts), E \== non_demande ), Es0), msort(Es0, Es), clumped(Es, Cl),
+  hors du lot : +    aggregate_all(count, member(l(_, _, _, partielle, _, compilee, _, _), Statuts), NP),
+  hors du lot : +    findall(St0-E, ( member(l(_, _, _, _, _, St0, E, _), Statuts), E \== non_demande ), Es0), msort(Es0, Es), clumped(Es, Cl),

@@ -1,5 +1,5 @@
 /*  Le bilan des mots d'un libellé : chaque mot de la lecture est DISPENSÉ de représentation, REPRÉSENTÉ par la suffisante, ou dans le
-    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.6 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
+    RESTE (FCR ; SPEC_COMPLEMENT_NON_REPRESENTE.md v0.8.1 du 31/12 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 13).
 
     Le principe : un mot n'est dispensé de représentation que par SA FONCTION DANS L'ARBRE (étiquette, traits, relation de dépendance de
     l'analyseur), jamais par sa forme ni par sa classe de cause (I2, I3). La liste des dispenses par la fonction est FERMÉE. Ce module ne
@@ -40,9 +40,13 @@
             variable   le mot porte la variable d'une entité ou d'un événement de la suffisante (e_P_I, v_P_I)
             atome      un atome DE SON OCCURRENCE porte le mot (requetes_iconclass:couvert_etendu/5, la couverture de C2) ; le nom d'une
                        relation ou d'un rôle (« de », « agent ») ne porte jamais aucun mot
-            relation   une adposition en case : la relation qu'elle introduit est dans la suffisante (une relation de même préposition
-                       vers la variable de son complément, un rôle de ce complément, ou une identité). Aucune autre adposition n'est
-                       couverte par un rôle de son gouverneur
+            relation   une adposition en case : la relation qu'elle introduit est dans la suffisante, c'est-à-dire un atome qui relie son
+                       complément à SON gouverneur (v0.8, M2) : un rôle du référent du gouverneur vers la variable du complément, une relation de même
+                       préposition depuis ce référent, ou une identité entre les deux. Le référent du gouverneur est la variable du mot gouverneur ;
+                       quand ce mot n'en a pas en propre (v0.8.1), c'est la variable de l'atome qui représente cette occurrence (un nom, ou un type
+                       composé), si cet atome est unique ; sinon la lecture reste stricte. Le gouverneur d'un conjoint est celui du premier conjoint ;
+                       un complément racine n'en a pas. Ni un rôle d'un autre événement, ni une relation depuis un autre mot, ne couvrent. Aucune
+                       autre adposition n'est couverte par un rôle de son gouverneur
             lien       un mark non dispensé : un atome relie le mot qui le gouverne (le prédicat subordonné) à son gouverneur dans
                        l'arbre (relation ou rôle entre leurs deux variables, ou propriete du gouverneur qui porte ce mot). Jamais
                        par une identité meme, un rôle sans ce lien, ou un nom. Sous advcl ou acl, et pour une locution en mark,
@@ -68,7 +72,11 @@
     occurrence ; genre(W), sans variable, vaut pour la première occurrence du mot et pour elle seule.
 
     Une unité (dépendants fixed, flat, goeswith d'une tête) est d'un seul tenant : elle prend la catégorie de sa tête (représentée si sa
-    TÊTE l'est), et tous ses mots sont nommés si elle est dans le reste. Une locution (unité fixed ou flat dont la tête est en case ou
+    TÊTE l'est), et tous ses mots sont nommés si elle est dans le reste. Exception (v0.8, M1 ; v0.8.1) : quand la tête est dispensée (par
+    sa fonction, ou comme adverbe de fréquence, D1), la dispense ne passe qu'aux membres d'une classe que le principe dispense déjà :
+    article (PronType=Art), relatif (PronType=Rel), PUNCT, ADP, CCONJ, SCONJ, AUX, PART, et le SYM « / » entre deux coordonnants (CCONJ) ;
+    jamais à un membre qui nie (Polarity=Neg). Tout autre membre (plein, PRON ou DET d'une autre sorte, X, INTJ, autre SYM) est jugé seul
+    (dispensé par sa propre fonction, représenté par sa propre occurrence, ou nommé). Une locution (unité fixed ou flat dont la tête est en case ou
     mark) n'est représentée que par la relation qu'elle introduit (case) ou par le lien (mark). Les dispenses positionnelles se lisent
     mot par mot.
 
@@ -100,8 +108,12 @@ reste_non_represente(L, Type, Ph, Atomes, Mots) :-
 
 bilan_des_mots(L, Type, Ph, Atomes, Bilan) :-
     must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph), must_be(list, Atomes),
-    b_setval(definitions_langue, L),                                % la langue du lemme (definitions:lemme/3)
-    findall(Entrees, ( nth1(P, Ph, phrase(Ms)), bilan_de_la_phrase(ctx(L, Type, Ph, Atomes), P, Ms, Entrees) ), Parts),
+    % la langue du lemme (definitions:lemme/3) est posée par b_setval DANS le findall : son retour arrière, comme une exception, défait
+    % l'affectation, et la valeur précédente (ou son absence) est rétablie dans tous les cas (v0.8, M4)
+    findall(B, ( b_setval(definitions_langue, L), bilan_des_phrases(ctx(L, Type, Ph, Atomes), Ph, B) ), [Bilan]).
+
+bilan_des_phrases(Ctx, Ph, Bilan) :-
+    findall(Entrees, ( nth1(P, Ph, phrase(Ms)), bilan_de_la_phrase(Ctx, P, Ms, Entrees) ), Parts),
     append(Parts, Bilan).
 
 bilan_de_la_phrase(Ctx, P, Ms, Entrees) :-
@@ -110,12 +122,34 @@ bilan_de_la_phrase(Ctx, P, Ms, Entrees) :-
     lexique_de_la_phrase(Ctx, Ms, Lex),
     maplist(avec_tete_d_unite(Ms), Ms, Paires),
     findall(T, member(_-T, Paires), Ts0), sort(Ts0, Tetes),
-    maplist(categorie_d_unite(Ctx, occ(P, Ms, Positions, Lex), Paires), Tetes, Cats),
-    maplist(entree(P, Positions, Cats), Paires, Entrees).
+    Occ = occ(P, Ms, Positions, Lex),
+    maplist(categorie_d_unite(Ctx, Occ, Paires), Tetes, Cats),
+    maplist(entree(Ctx, Occ, Cats), Paires, Entrees).
 
-entree(P, Positions, Cats, M-T, mot(P, I, F, Cat)) :-
-    M = mot(I, F, _, _, _, _, _, _, _),
-    (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe) ; memberchk(T-Cat, Cats) ).
+entree(Ctx, Occ, Cats, M-T, mot(P, I, F, Cat)) :-
+    Occ = occ(P, Ms, Positions, _), M = mot(I, F, _, _, _, _, _, _, _),
+    (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe)
+    ;   memberchk(T-CatU, Cats),
+        (   I \== T, CatU = dispense(_), \+ herite_de_la_dispense(Ms, M) -> categorie_propre(Ctx, Occ, M, Cat) ; Cat = CatU )
+    ).
+
+% v0.8.1, M1 : le membre auquel la dispense de la tête de son unité passe : d'une classe que le principe dispense déjà, et qui ne nie pas
+herite_de_la_dispense(Ms, mot(I, F, _, C, Tr, _, _, _, _)) :-
+    \+ memberchk('Polarity'='Neg', Tr),
+    (   memberchk(C, ['PUNCT', 'ADP', 'CCONJ', 'SCONJ', 'AUX', 'PART']) -> true
+    ;   memberchk(C, ['PRON', 'DET']) -> ( article(Tr) -> true ; memberchk('PronType'='Rel', Tr) )
+    ;   C == 'SYM', F == '/', coordonnant(Ms, I, -1), coordonnant(Ms, I, 1)
+    ).
+coordonnant(Ms, I, Ecart) :- J is I + Ecart, memberchk(mot(J, _, _, 'CCONJ', _, _, _, _, _), Ms).
+
+% la catégorie du membre par lui-même : sa fonction, sa représentation (celle de son occurrence), sinon le reste
+categorie_propre(Ctx, Occ, M, Cat) :-
+    Occ = occ(_, Ms, _, _),
+    (   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
+    ;   represente(Ctx, Occ, M, Comment) -> Cat = represente(Comment)
+    ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
+    ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
+    ).
 
 % --- les unités (fixed, flat, goeswith) -------------------------------------------------------------------------------
 
@@ -161,9 +195,14 @@ mark_subordonnant(Ms, Paires, M) :-
     ).
 
 % le mot qui porte la fonction du prédicat en H : H lui-même, ou le premier conjoint de la coordination dont H fait partie
-predicat_gouverne(Ms, H, P) :-
+% (le gouverneur d'un complément conjoint se lit de même : v0.8, M2). Un cycle de conj est une erreur, comme dans ancetres/4
+predicat_gouverne(Ms, H, P) :- length(Ms, N), predicat_gouverne(Ms, N, H, P).
+predicat_gouverne(Ms, N, H, P) :-
     tete_de(Ms, H, M), M = mot(_, _, _, _, _, H1, D, _, _),
-    ( base(D, conj) -> predicat_gouverne(Ms, H1, P) ; P = M ).
+    (   \+ base(D, conj) -> P = M
+    ;   N > 0 -> N1 is N - 1, predicat_gouverne(Ms, N1, H1, P)
+    ;   throw(error(domain_error(arbre_de_dependance, Ms), context(bilan_mots:predicat_gouverne/3, 'un cycle de conj')))
+    ).
 
 % une tête en case ou mark qui a un membre fixed ou flat (« en tant que », « alors que », « according to »)
 locution_prepositive(Ms, Paires, mot(T, _, _, _, _, _, D, _, _)) :-
@@ -263,18 +302,43 @@ adposition_representee(Ctx, Occ, M, Comment) :-
     Ctx = ctx(L, _, _, Atomes), Occ = occ(P, Ms, _, _),
     M = mot(_, _, _, _, _, H, D, _, _), tete_de(Ms, H, Co),
     formes(L, M, Wm),
-    (   base(D, case), relation_introduite(Atomes, P, H, Wm) -> Comment = relation
+    (   base(D, case), predicat_gouverne(Ms, H, mot(_, _, _, _, _, G, _, _, _)), G > 0,
+        referent_du_gouverneur(Ctx, Occ, G, Referent), relation_introduite(Atomes, P, Referent, H, Wm)
+    ->  Comment = relation
     ;   atomes_de_l_occurrence(Ctx, Occ, Co, As), compose_commun(L, Occ, As, M, Co) -> Comment = compose
     ).
 
-relation_introduite(Atomes, P, H, Formes) :-
+% le référent du gouverneur (au mot G) : la variable du mot (position(G)) ; quand le mot n'en a pas en propre (v0.8.1), la variable de l'atome
+% qui représente cette occurrence (variable(V)), si cet atome est unique ; sinon la lecture stricte (aucune variable au mot : rien n'est couvert)
+referent_du_gouverneur(Ctx, Occ, G, Referent) :-
+    Ctx = ctx(_, _, _, Atomes), Occ = occ(P, Ms, _, _),
+    (   \+ variable_du_mot(Atomes, P, G), tete_de(Ms, G, M), variable_de_l_atome_representant(Ctx, Occ, M, V)
+    ->  Referent = variable(V)
+    ;   Referent = position(G)
+    ).
+variable_de_l_atome_representant(Ctx, Occ, M, V) :-
+    Ctx = ctx(L, _, Ph, _), Occ = occ(_, _, _, lex(_, Suites)),
+    definitions:lemme(L, M, W), atomes_de_l_occurrence(Ctx, Occ, M, As),
+    include(atome_representant(L, Ph, M, W, Suites), As, Representants0), sort(Representants0, [A]),
+    arg(1, A, v(V)).
+% un nom, ou un type composé (un terme que la phrase épelle en plusieurs mots), qui porte le mot (la couverture de represente/4)
+atome_representant(L, Ph, M, W, Suites, A) :-
+    (   A = nom(v(_), _) -> true ; A = type(v(_), K), atom(K), get_assoc(K, Suites, SK), SK \== [] ),
+    requetes_iconclass:couvert_etendu(L, Ph, [A], M, W).
+
+% la relation qu'une adposition en case introduit (v0.8, M2) : un atome qui relie le complément (au mot H) à SON gouverneur :
+% un rôle du référent du gouverneur vers le complément, une relation de même préposition depuis ce référent vers le complément, ou une
+% identité entre les deux (dans les deux sens)
+relation_introduite(Atomes, P, Referent, H, Formes) :-
     member(A, Atomes),
-    (   A = relation(_, R, v(V)), atom(R), downcase_atom(R, Rm), memberchk(Rm, Formes)
-    ;   A = role(_, _, v(V))
-    ;   A = meme(v(V), _)
-    ;   A = meme(_, v(V))
+    (   A = relation(v(X), R, v(Y)), atom(R), downcase_atom(R, Rm), memberchk(Rm, Formes)
+    ;   A = role(v(X), _, v(Y))
+    ;   A = meme(v(X), v(Y))
+    ;   A = meme(v(Y), v(X))
     ),
-    fidelite:position_de_variable(V, P, H), !.
+    fidelite:position_de_variable(Y, P, H), au_referent(Referent, P, X), !.
+au_referent(position(G), P, X) :- fidelite:position_de_variable(X, P, G).
+au_referent(variable(V), _, X) :- X == V.
 
 % le lien qu'un mark introduit (v0.4, option (c)) : un atome relie le prédicat subordonné (la tête H du mark) à son gouverneur G (la tête de H ;
 % pour un conjoint, celle du premier conjoint) :

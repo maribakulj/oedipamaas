@@ -31,6 +31,10 @@
     SAUTÉS, chacun avec un message sur la sortie d'erreur (comme la CI, qui n'a pas la base) ; lot3_listes_du_lecteur et lot3_remplace ne demandent rien et tournent.
     Avec OEDIPAMAAS_BASE donnée, rien n'est sauté : une ressource, libelles_lus.pl ou un index manquant, ou un index d'après périmé, fait ÉCHOUER le test.
 
+    DONNÉES D'ACCEPTATION ARCHIVÉES (décision G2 de l'orchestrateur, 31/12, tri des tests sautés ; docs/TESTS_BASE_INTEGRALE.md) : les index d'avant et d'après
+    reconstruits par le code de l'époque (227b0e48, après le lot 2 ; d883734b, après le lot 3). L'index d'après archivé est plus ancien qu'un arbre extrait plus tard : la
+    garde « index périmé » l'admet à sa SEULE somme sha256 (index_archive/1, liste fermée) ; tout autre index plus ancien que le code reste refusé.
+
     VARIABLES D'ENVIRONNEMENT : OEDIPAMAAS_BASE (sans défaut : dossier avec wordnet.qlf, ressources.qlf, libelles_lus.pl ; absente = groupes sautés) ;
     OEDIPAMAAS_INDEX_AVANT_LOT3 (index après lot 2 ; défaut /home/user/scratch/prolog-engineer_lot2/base_apres/requetes_index.pl) ;
     OEDIPAMAAS_INDEX_APRES_LOT3 (index reconstruit ; défaut /home/user/scratch/prolog-engineer_lot3/base_apres/requetes_index.pl) ;
@@ -52,6 +56,8 @@
 :- use_module(library(random)).
 :- use_module(library(readutil)).
 :- use_module(library(aggregate)).
+:- use_module(library(crypto)).
+:- use_module(library(process)).
 
 :- dynamic libelles_lus:partie/7.
 :- dynamic dossier_des_tests/1.
@@ -142,13 +148,24 @@ index_chemin(apres, P) :- env_ou('OEDIPAMAAS_INDEX_APRES_LOT3', '/home/user/scra
 exiger_index(Nom) :-
     index_chemin(Nom, P),
     (   \+ exists_file(P)
-    ->  format(user_error, "test_lot3_detecteurs_spec : EN ATTENTE DE L'INDEX (~w) : ~w n'existe pas ; ce test ne peut pas se prononcer et ECHOUE~n", [Nom, P]), fail
+    ->  variable_index(Nom, Var),
+        format(user_error, "test_lot3_detecteurs_spec : EN ATTENTE DE L'INDEX (~w, variable ~w) : ~w n'existe pas ; ce test ne peut pas se prononcer et ECHOUE~n", [Nom, Var, P]), fail
     ;   Nom == apres, index_perime(P, Code)
     ->  format(user_error, "test_lot3_detecteurs_spec : EN ATTENTE DE L'INDEX (apres) : ~w est plus ancien que ~w : l'index n'a pas ete reconstruit avec ce code ; ce test ECHOUE~n", [P, Code]), fail
     ;   true
     ).
 index_perime(P, Code) :-
-    module_property(fidelite, file(Code)), time_file(P, TI), time_file(Code, TC), TI < TC.
+    module_property(fidelite, file(Code)), time_file(P, TI), time_file(Code, TC), TI < TC,
+    \+ index_archive_fichier(P).
+variable_index(avant, 'OEDIPAMAAS_INDEX_AVANT_LOT3').
+variable_index(apres, 'OEDIPAMAAS_INDEX_APRES_LOT3').
+% l'index d'après archivé (code d883734b sur les libellés de donnees_1912 ; /mnt/project-files/tests_base_integrale/)
+:- dynamic index_archive/1.         % dynamique pour le seul témoin de la garde, qui y ajoute puis retire la somme d'un fichier d'essai
+index_archive('8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc').
+:- dynamic somme_memo/2.
+index_archive_fichier(P) :-
+    ( somme_memo(P, H) -> true ; crypto_file_hash(P, H, [algorithm(sha256), encoding(octet)]), assertz(somme_memo(P, H)) ),
+    index_archive(H).
 
 mesure_dir(D) :- env_ou('OEDIPAMAAS_MESURE_LOT3', '/home/user/donnees/etudes/compilation_A_1412/lot3_mesures/prepositions_lieu', D).
 
@@ -364,6 +381,8 @@ orc_raisons(Ts, F, Rs) :-
 liste_charge :-
     (   memo_liste(_) -> true
     ;   mesure_dir(D), atomic_list_concat([D, '/lignes_compilee_lieu_instrument.tsv'], P),
+        (   exists_file(P) -> true
+        ;   format(user_error, "test_lot3_detecteurs_spec : EN ATTENTE DE LA MESURE (variable OEDIPAMAAS_MESURE_LOT3) : ~w n'existe pas ; ce test ECHOUE~n", [P]), fail ),
         read_file_to_string(P, Str, [encoding(utf8)]), split_string(Str, "\n", "", [_|Ls]),
         findall(r(N, L, Role, Ps),
                 ( member(Li, Ls), split_string(Li, "\t", "", [N0, L0, R0, P0|_]), N0 \== "",
@@ -854,6 +873,33 @@ raisons_apres(Apres, Rows) :-
     sort(Rows0, Rows).
 
 :- begin_tests(lot3_index_complet, [condition(base_donnee(lot3_index_complet)), setup(charger_lectures)]).
+
+% La garde « index périmé » et son exception à la somme. PORTÉE de ces témoins : ils établissent le mécanisme (seul un contenu dont la somme est listée échappe à la
+% garde ; le même nom et la même taille ne suffisent pas) et que la liste est la seule somme archivée. Ils ne lisent ni l'archive ni l'index désigné par la variable, et
+% passent donc aussi avec un index reconstruit. Que l'index archivé réel soit admis se voit aux neuf tests qui l'exigent (exiger_index(apres)) sur un arbre extrait après lui.
+% Les dates d'essai (2000) sont posées par le test : il ne dépend d'aucune date de l'environnement.
+fichier_d_essai(Contenu, F) :-
+    tmp_file(garde, D), make_directory(D), directory_file_path(D, 'requetes_index.pl', F),
+    setup_call_cleanup(open(F, write, S, [encoding(utf8)]), write(S, Contenu), close(S)),
+    process_create(path(touch), ['-d', '2000-01-01', file(F)], []).
+% positif et négatif : la somme listée admet son fichier ; un fichier de même nom et de même taille, différent d'un octet, reste périmé
+test(garde_index_perime_admet_la_seule_somme_listee) :-
+    fichier_d_essai("requete_compilee(a).\n", A), fichier_d_essai("requete_compilee(b).\n", B),
+    assertion(index_perime(A, _)),                                  % sans être listé, A est refusé
+    crypto_file_hash(A, H, [algorithm(sha256), encoding(octet)]),
+    setup_call_cleanup(assertz(user:index_archive(H), Ref),          % user: sinon un prédicat local au groupe masquerait la liste
+                       ( retractall(user:somme_memo(A, _)),
+                         assertion(\+ index_perime(A, _)),
+                         assertion(index_perime(B, _)) ),
+                       erase(Ref)),
+    assertion(index_perime(A, _)).
+% limite : un fichier vide ancien est refusé
+test(garde_index_perime_un_fichier_vide_est_refuse) :-
+    fichier_d_essai("", F), assertion(index_perime(F, _)).
+% la liste est fermée : la seule somme de l'index d'après archivé (code d883734b)
+test(garde_index_perime_liste_fermee) :-
+    findall(H, user:index_archive(H), Hs),
+    assertion(Hs == ['8cde07e3dfbe5c545d6d954e99832749b8c4a1ff308edffcaa1e5e8c8bbc48dc']).
 
 % § 4 : « compilee 11 048 -> 10 725 (-323 : 258 avec lieu, 71 avec instrument, 6 avec les deux) si C21 est activé ; sinon 11 048 - 258 = 10 790 »
 test(comptes_compilee_avant_apres) :-
