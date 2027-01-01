@@ -226,7 +226,9 @@ usage(Texte) :-
   --aide, --version    cette aide ; les versions
   OEDIPAMAAS_SURETE    (environnement) les options de sûreté du lecteur, DÉSACTIVÉES par défaut ; discours et recit_passe
                        (docs/DISCOURS_SUR_L_OEUVRE.md : ce qu'une notice dit de l'œuvre sans le montrer est non_ancre) ne valent que sur le
-                       noyau, quand l'ancrage est acquis par construction ; identites et oeuvre_sujet
+                       noyau, quand l'ancrage est acquis par construction ; etiquettes (docs/ETIQUETTE_APPUI.md), de même : sans rien
+                       retirer, un code dit de quoi parle son appui (perimetre_appui : oeuvre, mention ou indetermine ; le témoin,
+                       perimetre) ; un code sans ce champ n'est pas pour autant appuyé par le contenu ; identites et oeuvre_sujet
                        (docs/PORTEE_NEGATION_MODALITE.md) ne valent que sur le noyau : avec historique-t1t2, elles sont sans effet
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
@@ -1191,7 +1193,7 @@ regles_noyau(Base, _{regles: Regles, requetes: Req}) :-
     file_directory_name(Dir, Racine), directory_file_path(Racine, k, DirK),
     findall(C, ( ( member(X, [assertions, conllu, interpretation, noms_propres, udpipe, mondes, oedipamaas, protocole,
                               sortie_noyau, codage, satisfaction, verificateur, requetes, normalisation, marqueurs_recit,
-                              connaissances_commun, connaissances_en, connaissances_fr, figuration, discours, signature_famille,
+                              connaissances_commun, connaissances_en, connaissances_fr, figuration, discours, etiquettes, signature_famille,
                               versions_libelle, renforcement, alias_refutes]), Dx = Dir
                  ; member(X, [adaptateur_historique, connaissances_k, figuration_lexique, lecture_lexique]), Dx = DirK ),
                  atom_concat(X, '.pl', Fx), directory_file_path(Dx, Fx, Px), read_file_to_string(Px, C, []) ), Cs),
@@ -1421,7 +1423,8 @@ calcul_noyau_(Ctx, Doc, Phrases, Budget, Delai, _, Res) :-
         findall(H-V, verdict_preuve_moins(H, V), VerdictsMoins),                       % garde C_E : [] si K n'a aucun alias réfuté
         % la source des témoins (protocole 1.9) : le graphe que le noyau a lu (normalisation:enrichir/3, comme codage.pl) et le champ
         % du document d'où vient le texte analysé (texte_de_figure/2)
-        source_des_temoins(Doc, L, Fs, Source),
+        source_des_temoins(Doc, L, Fs, Source0),
+        source_etiquetee(Doc, Source0, Source),
         codes_vers_json(L, reglage(Budget, Delai, EnRetard, Verdicts, VerdictsMoins), Codes, KCtx, Source,
                         sortie(Js, Ecartes, SansSuff, Complet)),
         preuves_avant_interruption_json(K.module, Verdicts, Avant0, Source, Avant),
@@ -1442,6 +1445,14 @@ source_des_temoins(Doc, L, Fs, Source) :-
     ;   Source = sans_source
     ).
 
+% source_etiquetee(+Doc, +Source0, -Source) : sous l'option de sûreté etiquettes, la source porte les étiquettes de la lecture du document
+source_etiquetee(Doc, source(G, Champ, Brut), source(G, Champ, Brut, Etiquettes)) :-
+    interpretation:option_surete(etiquettes), !,
+    (   nb_current(etiquettes_de_l_appui, document(Id, Etiquettes0)), Id == Doc.id -> Etiquettes = Etiquettes0
+    ;   throw(error(lecture_sans_etiquettes(Doc.id), _))
+    ).
+source_etiquetee(_, Source, Source).
+
 % La lecture de la figure (D0-b, D-r) : le texte de figure du document, lu avec le genre effectif (genre_de_lecture/3), l'ancrage que ce genre et
 % le mode strict décident (interpretation:ancrage_du_genre/3), et le récit rapporté. C'est le seul endroit où le chemin du noyau appelle le
 % lecteur pour un document : calcul_noyau_/7 et assertions_de_figure/3 y passent tous deux. Échoue sans texte de figure.
@@ -1450,12 +1461,26 @@ lire_la_figure(Ctx, Doc, Phrases, Fs) :- lire_la_figure(Ctx, Doc, Phrases, Fs, _
 % MarqSansPortee : le nombre d'occurrences d'un marqueur de la liste M qui n'ont ouvert aucune portée (lecture.marqueurs_sans_portee ; amendement 3 du 19/12)
 lire_la_figure(Ctx, Doc, Phrases, Fs, MarqSansPortee) :-
     texte_de_figure(Doc, Texte), get_dict(langue, Doc, L),
-    options_de_lecture(Ctx, Doc, G, Os),
+    options_de_lecture(Ctx, Doc, G, Os0),
+    options_des_etiquettes(Doc, Os0, Os),
     (   memberchk(figuration(_), Os)
     ->  interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, [figuration_trace(Trace)|Os], MarqSansPortee),
         nb_setval(trace_de_figuration, document(Doc.id, Trace))
     ;   interpretation:interpreter(Texte, L, G, 0, Phrases, Fs, Os, MarqSansPortee)
+    ),
+    (   memberchk(etiquettes(Etiquettes), Os) -> nb_setval(etiquettes_de_l_appui, document(Doc.id, Etiquettes)) ; true ).
+
+% sous l'option de sûreté etiquettes (docs/ETIQUETTE_APPUI.md) : les étiquettes sortent par une variable, et le titre déclaré (S4) est
+% passé au lecteur, qui ne l'analyse pas ; sans elle, les options sont inchangées
+options_des_etiquettes(Doc, Os0, Os) :-
+    (   interpretation:option_surete(etiquettes)
+    ->  titres_declares(Doc, Titres),
+        Os = [etiquettes(_), titre_declare(Titres)|Os0]
+    ;   Os = Os0
     ).
+% la déclaration de titre, et le texte de genre titre qui en diffère (F-37) : des mots à comparer, jamais une preuve
+titres_declares(Doc, Titres) :-
+    findall(T, ( declaration_de_titre(Doc, T) ; declaration_titre_texte(Doc, T) ), Titres).
 
 % options_de_lecture(+Ctx, +Doc, -GenreEffectif, -Options) : le genre de lecture et les options du lecteur
 % L'ancrage requis est la v1 (amendement du 19/12) ; OEDIPAMAAS_ANCRAGE=v2 demande la v2 (mondes.pl), réglage de comparaison, déclaré dans
@@ -1539,7 +1564,8 @@ assertions_de_figure(Base, Doc0, Fs) :-
     (   getenv('OEDIPAMAAS_SURETE', V), V \== '' -> charger_ressources(BaseA) ; charger_noms_joints(BaseA) ),   % le lecteur lit le lexique (R-J)
     % oeuvre_sujet et discours interrogent WOLF pour le français (docs/PORTEE_NEGATION_MODALITE.md, III ; docs/DISCOURS_SUR_L_OEUVRE.md) :
     % charger_ressources ne le charge pas. Un wolf/2 déclaré sans aucune clause n'est pas un WOLF chargé
-    (   ( interpretation:option_surete(oeuvre_sujet) ; interpretation:option_surete(discours) ; interpretation:option_surete(recit_passe) ),
+    (   ( interpretation:option_surete(oeuvre_sujet) ; interpretation:option_surete(discours) ; interpretation:option_surete(recit_passe)
+        ; interpretation:option_surete(etiquettes) ),
         \+ ( predicate_property(ressources:wolf(_, _), number_of_clauses(N)), N > 0 )
     ->  directory_file_path(BaseA, 'ressources.qlf', Wolf), load_files(Wolf, [redefine_module(true)])
     ;   true

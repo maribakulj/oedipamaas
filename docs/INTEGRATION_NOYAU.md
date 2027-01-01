@@ -844,6 +844,17 @@ commande écrit `"protocole": "1.9"` sur toutes les lignes et dans le manifeste.
 La 1.0 à la 1.8 restent valides, chacune avec sa forme. Aucun statut, classe, preuve, hypothèse ni exploitabilité ne change, et aucun code
 n'est retiré.
 
+**Additifs facultatifs de la 1.9 : de quoi parle l'appui** (`docs/ETIQUETTE_APPUI.md` 1.0 ; option `etiquettes` de `OEDIPAMAAS_SURETE`,
+désactivée par défaut ; le noyau seulement, quand l'ancrage est acquis par construction) :
+
+- par code, `perimetre_appui` : `{etiquette, regles, version}` ; `etiquette` : `oeuvre`, `mention` ou `indetermine` ; `regles` : la liste triée,
+  non vide, des règles en jeu parmi `D2`, `D3-a`, `D3-b`, `D3-c`, `D3-d`, `D4`, `E-pluriel`, `E-sujet` ; `version` : `"1.0"`. Il se lit sur les
+  preuves acceptées et il est absent du code sans étiquette ;
+- par témoin étiqueté, `perimetre` (une des trois valeurs).
+
+Sans l'un de ces champs, le moteur n'a rien reconnu : l'appui n'est pas pour autant du contenu. Rien d'autre ne change que
+`versions.reglages.surete` : ni les assertions, ni les codes, ni leur ordre, leurs rangs, leurs statuts ou leurs preuves.
+
 ## 4. Les dépendances par catégorie
 
 | catégorie | dépendances | qui en a besoin |
