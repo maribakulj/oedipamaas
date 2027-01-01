@@ -103,7 +103,6 @@ controler(Racine, Admises, Donnes, Liste, Code) :-
     maplist(alertes_du_fichier, Fichiers, ParFichier, Comptes),
     append(ParFichier, Alertes),
     sum_list(Comptes, Lambdas),
-    (   Mode == depot, Lambdas =:= 0 -> throw(error(existence_error(lambdas_du_depot, Racine), _)) ; true ),
     maplist(portee(Alertes), Entrees, Portees),
     partition(admise_(Portees), Alertes, Admis, Hors),
     (   Liste == true -> maplist(ecrire_admise(Portees), Admis) ; true ),
