@@ -67,9 +67,9 @@ for f in designation_relationnelle_spec c24_parenthese_gabarit_spec lot3_detecte
 done
 ```
 
-**Un échec attendu** : `heritage_noms_invariant_stanza:aucune_ligne_ne_gagne_compilee_73A237_en`, avec la seule violation
-`gagne_compilee(partielle)` (invariant « aucune ligne ne gagne `compilee` » de l'héritage des noms, en défaut sous la
-lecture Stanza). Tout autre échec est un résultat, `autres_invariants_73A237_en` compris.
+**Aucun échec attendu.** `heritage_noms_invariant_stanza:aucune_ligne_ne_gagne_compilee_73A237_en` était annoncé ici en
+échec ; l'annonce est retirée depuis DEG (FCR v0.9) : le comparatif de cette ligne n'est plus tenu pour représenté par son
+seul lemme, la ligne est `partielle` et l'invariant « aucune ligne ne gagne `compilee` » tient. Tout échec est un résultat.
 
 Héritage, code de retour : une donnée d'acceptation absente ou refusée fait échouer le test nommé
 `heritage_noms_donnees:donnees_d_acceptation_presentes_et_chargees` et `swipl` sort avec le code 1 (et non le code 2

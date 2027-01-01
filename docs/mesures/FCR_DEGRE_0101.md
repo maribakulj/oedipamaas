@@ -68,3 +68,28 @@ fichiers qui diffèrent ont aussi été joués sur la PR 185. SWI-Prolog 11.0.3 
 ## Fichiers
 
 Archive : `/mnt/project-files/revues_0101/pr185_degre/` (index des trois bases, comparaisons, listes des statuts changés, journaux).
+
+## Après la fusion de `main` (`8128dc04`, PR 132)
+
+Les mesures ci-dessus sont celles de la branche avant la fusion et restent telles quelles. Aucune nouvelle base entière n'a été construite.
+
+- **Références du flux** : refaites en seizième étape, mots de genre et degré ensemble (`tests/donnees_flux/LISEZMOI.md`). L'index de la base de la
+  CI passe de `9c9309d0…` à `45ac0701…` : dix lignes, toutes de genre ; le degré n'y change rien. La phrase plus haut (« les références du flux ne
+  sont pas refaites ») vaut pour le degré seul, contre la PR 185.
+- **Disjonction avec la PR 132** : nos lignes changées (`main` → DEG : 435 lignes de requêtes, 14 définitions) n'ont aucune ligne ni aucune notation
+  commune avec celles de la PR 132 (393 lignes de requêtes, 329 définitions). Celles-ci sont reconstituées en comparant l'index `main` `f655d5ac` de
+  notre archive à celui de `campagne_b_rp/base_finale_0101/base/` (la remise `remise_0101b/statuts/` n'en donne que des exemples) : on retrouve ses
+  393 lignes et ses deux changements de statut. Aucune recompilation n'était donc demandée. Limite : la composition des deux changements sur
+  l'ensemble des lignes n'est pas mesurée, faute de base entière du code fusionné.
+- **Tests sur le code fusionné** (`25dbaf78`) :
+  - chaîne de la CI sur extraits : 89 réussis, 0 échec ;
+  - sans base : `test_fcr_degre` 14 (+53 sous-tests), `test_genre_oeuvre` 16 (+103), `test_fcr_spec` 43 (+55), `test_fcr_v08` 51 (+140),
+    `test_coord_classes_spec` 5 ; tous passent, les groupes sur base et sur index sont sautés et annoncés ;
+  - `test_fcr_degre` sur base : 21 (+61), aucun saut, sur la base de la PR 132 (`base_finale_0101/base/`) avec les index d'avant et d'après DEG de
+    notre archive (antérieurs à la fusion). `base_ref_3112t` ne convient plus : antérieure aux noms relationnels, le code fusionné la refuse.
+  - suite `pytest` sans base, une fois (toutes les variables `OEDIPAMAAS_*` effacées, `OEDIPAMAAS_K_SAUTER=1`) : 2347 réussis, 217 sautés,
+    **1 échec**, `test_defauts_ressource` (`c14_lecteur_reel`) : le registre local du conteneur est en 1.0.1 (139 entrées au lieu de 157). Avec le
+    registre 1.1.0 de `origin/donnees/banc-graphes`, ce groupe passe ; le fichier a alors aussi joué `c14_base_registre` (une base était posée dans
+    l'environnement, `/home/user/donnees/base`), qui échoue comme déjà relevé sur `main` (41 au lieu de 40 : `94S21` fr).
+- **`73A237`** : son annonce comme échec attendu est retirée de `docs/TESTS_BASE_INTEGRALE.md` et de `docs/INTEGRATION.md`. La ligne n'est pas de
+  celles que la PR 132 change.
