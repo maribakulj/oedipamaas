@@ -14,8 +14,8 @@
     INTERFACES QUE LA SPEC NE NOMME PAS (dites ici, à vérifier contre l'implémentation ; chacune est isolée dans un seul prédicat) :
       - le calcul de la catégorie : aucun prédicat nommé ; les tests passent par codage:coder/5 puis sortie_noyau:codes_vers_json/6 et lisent
         le champ `categorie` du code traduit (evaluer/2) ;
-      - les versions courantes que la catégorie compare à celles d'une strate (V7 en fixe la forme, pas la voie) :
-        avec_versions_courantes/2 (voir là).  */
+      - les versions courantes que la catégorie compare à celles d'une strate (V7) : l'avant-dernier argument de
+        sortie_noyau:codes_vers_json/7.  */
 :- encoding(utf8).
 :- use_module(library(plunit)).
 :- use_module(library(yall)).
@@ -108,16 +108,6 @@ avec_monde(Langues, Entrees, Lignes, F, Goal) :-
 
 attestation(F, LQ, version_attestee(S, LQ, qualification(essai, '2027-01-01', 'docs/essai.md'))) :- sig(F, S).
 exclusion(N, L, version_exclue(N, L, source_essai)).
-
-% --- Les versions courantes (SPEC § B.3 : « si les versions courantes diffèrent de celles de la strate ») -----------------------
-% La SPEC ne dit pas comment la traduction d'un code les connaît. Si `categories` a un prédicat dynamique dont le nom contient
-% « version » (arité 1 : versions(K, Base, Regles) ; arité 3 : K, Base, Regles), on y pose les versions d'essai. Sinon rien : ADAPTER ICI.
-avec_versions_courantes(versions(K, B, R), Goal) :-
-    (   predicate_property(categories:H, dynamic), functor(H, Nom, Ar), sub_atom(Nom, _, _, _, version),
-        \+ sub_atom(Nom, _, _, _, fidelite), \+ sub_atom(Nom, 0, _, _, '$'), Nom \== strates_qualifiees, ( Ar =:= 1 ; Ar =:= 3 )
-    ->  ( Ar =:= 1 -> C =.. [Nom, versions(K, B, R)] ; C =.. [Nom, K, B, R] ),
-        avec_clauses([categories:C], Goal)
-    ;   once(Goal) ).
 
 % =============================================================================================================================
 % A.1 : les paires libres. Oracle de force brute écrit d'après SPEC § A.1
@@ -629,9 +619,8 @@ evaluer(Cas0, J) :-
     ( C.kversion == defaut -> KCtx = KCtx0 ; KCtx0 = kctx(K, _, U), KCtx = kctx(K, C.kversion, U) ),
     versions_essai(versions(_, Base, Regles)), KCtx = kctx(_, Kv, _),
     avec_monde(AL, EV, LC, F, avec_politique([C.politique], avec_strates(C.strates,
-        avec_versions_courantes(versions(Kv, Base, Regles),
-            sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Verdicts), Codes, KCtx, source(G, "texte", Texte),
-                                         sortie(Js, _, _, _)))))),
+        sortie_noyau:codes_vers_json(fr, reglage(100000, 30000, [], Verdicts), Codes, KCtx, source(G, "texte", Texte),
+                                     versions(Kv, Base, Regles), sortie(Js, _, _, _))))),
     ( member(J, Js), J.notation == "N" -> true ; format(user_error, "~Naucun code N : ~q~n", [Codes]), fail ).
 
 modifier_les_codes(C, Codes0, Codes) :-
@@ -1080,8 +1069,9 @@ test(fidelite_non_etablie_version_contredite_meme_attestee) :-          % limite
     famille_chien(Pol), attestation(type(v(x), chien), fr, A), exclusion('N', fr, X),
     fidelite_de_chien(Pol, [], [A, X], E, B),
     assertion(B == [fr-contredite(source_essai)]), assertion(E == non_etablie(B)).
-test(fidelite_non_evaluee_sans_famille_justifiee, [forall(member(Ls, [[], [de]]))]) :-
-    fidelite_de_chien([], Ls, [], E, _), assertion(E == non_evaluee).
+% sans famille justifiée la fidélité n'est pas calculée : la demander est une erreur d'appel ; le code dit « non_evaluee » par la famille
+test(fidelite_non_calculee_sans_famille_justifiee, [forall(member(Ls, [[], [de]])), throws(error(erreur_interne(_), _))]) :-
+    fidelite_de_chien([], Ls, [], _, _).
 test(plus_de_faits_de_fidelite) :-                                      % « fidelite_declaree/3 disparaît »
     assertion(module_property(categories, file(_))),
     assertion(\+ predicate_property(categories:fidelite_declaree(_, _, _), defined)),
