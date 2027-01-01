@@ -125,6 +125,8 @@ LEVABLES = [
      "base_donnee(_) :- fail.\n", []),
     ("test_etiquettes.pl", "etiquettes_d2", "chaine_ou_saut", "chaine_ou_saut :- fail.\n",
      ["requetes_index.pl", "OEDIPAMAAS_UDPIPE", "OEDIPAMAAS_MODELES"]),
+    ("test_etiquettes.pl", "etiquettes_sortie_figee", "reference_applicable", "reference_applicable :- fail.\n",
+     ["requetes_index.pl", "OEDIPAMAAS_UDPIPE", "OEDIPAMAAS_MODELES"]),
 ]
 
 
@@ -213,8 +215,6 @@ HORS = {
                               "synthese_disponible :- fail.\n"),
     "capacite_regr_s9": ("test_preference_regressions.pl", "regr_s9", "capacite_s9", "capacite_s9 :- fail.\n"),
     "capacite_swipl": ("test_necessaire_separee.pl", "l", "en_ligne_swipl", "en_ligne_swipl :- fail.\n"),
-    "reference_figee_revolue": ("test_etiquettes.pl", "etiquettes_sortie_figee", "reference_applicable",
-                                "reference_applicable :- fail.\n"),
 }
 
 

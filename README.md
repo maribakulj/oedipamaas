@@ -33,8 +33,8 @@ empreintes déclarées, sinon le K est refusé (INV-R2). **Limite : les graines.
 graines précis (`graines.pl`, empreinte `483720be…`, 61 598 graines), tiré d'une base du 07/12. Ce fichier n'est pas dans
 le dépôt. `outils/k/graines_iconclass.pl` lancé sur une base actuelle en donne un autre (65 460 graines), que la
 validation refuse. Le K de production ne se reconstruit donc qu'avec ce fichier archivé, conservé dans les archives du
-projet. Sans lui, il n'est pas reconstructible depuis une base actuelle. Pour l'AAT, la configuration du dépôt déclare `explicit.zip`, que le Getty ne sert plus. Le K de production a été
-construit avec une extraction du Getty du 17/12 (`explicit_getty202612.zip`), elle aussi archivée par le projet. Le
+projet. Sans lui, il n'est pas reconstructible depuis une base actuelle. Pour l'AAT, les configurations de production du dépôt déclarent l'extraction SPARQL du Getty du 17/12
+(`explicit_getty202612.zip`, CC0), avec laquelle le K de production a été construit, archivée par le projet. Le
 `k.pl` inscrit l'empreinte de la configuration lue. Changer un chemin change donc ses octets : seules les configurations
 archivées avec le K de production le redonnent à l'identique. Puis :
 
