@@ -36,7 +36,8 @@
     L'index des rangs (§ 7.7) : BASE/rangs_sens.pl, produit à part de la chaîne des requêtes (outils/preference/
     construire_rangs.pl). Il contient rang_sens(Langue, Cat, Mot, Noeud, Rang, Base) et l'en-tête index_rangs/5. Mot est
     une clé de recherche de K (cles.pl : la même fonction que celle de K) ; la recherche applique à W les mêmes clés que K
-    (cles_du_lemme/2 : celles de connaissances_k:cles_du_mot/2) et retient le plus petit rang.  */
+    (cles_du_lemme/2 : celles de connaissances_k:cles_du_mot/2 ; avec OEDIPAMAAS_VARIANTES_FR=1 et un K compilé chargé,
+    connaissances_k:cles_de_recherche/4, le repli des variantes d'orthographe compris) et retient le plus petit rang.  */
 :- module(preference, [ politique/3,
                         politique_connue/1,
                         preparer_politique/3,
@@ -56,7 +57,7 @@
 :- use_module(library(readutil)).
 :- use_module(library(yall)).
 :- use_module(empreinte_code).
-:- use_module('../k/cles', [cles_du_lemme/2]).
+:- use_module('../k/cles', [cles_du_lemme/2, variantes_fr_actives/0]).
 
 :- multifile politique/3, cle_candidat/4.
 :- dynamic politique/3, cle_candidat/4.
@@ -124,8 +125,16 @@ categorie_de_l_atome(Atome, _) :- domain_error(atome_lexical, Atome).
 % le rang d'un sens témoin : le plus petit rang de l'index sous l'une des clés de W. Échoue : le sens n'a pas de rang.
 rang_du_sens(LT, Cat, W, S0, R) :-
     must_be(atom, W),
-    cles_du_lemme(W, Cles),
+    cles_du_rang(LT, Cat, W, Cles),
     aggregate_all(min(R0), ( member(Cle, Cles), rangs_sens:rang_sens(LT, Cat, Cle, S0, R0, _) ), R).
+
+% les clés sous lesquelles K lit les sens de W : le repli des variantes françaises (option) est celui de K, jamais le nôtre
+cles_du_rang(LT, Cat, W, Cles) :-
+    (   LT == fr, variantes_fr_actives,
+        current_predicate(connaissances_k:cles_de_recherche/4), connaissances_k:dossier_charge(_)
+    ->  connaissances_k:cles_de_recherche(LT, Cat, W, Cles)
+    ;   cles_du_lemme(W, Cles)
+    ).
 
 index_prepare_ou_erreur(Nom) :-
     (   index_pret(Nom, _) -> true

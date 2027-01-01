@@ -95,6 +95,7 @@
 :- use_module(coordination_classes, []).
 :- use_module(autochargement, [resoudre_autochargements/0]).     % après yall : empreinte_code le charge
 :- use_module(preference, [preparer_politique/3, texte_du_refus_d_en_tete/2, controler_registre/0]).
+:- use_module('../k/cles', [variantes_fr_actives/0]).
 
 
 version_moteur('1.0.0-j1').
@@ -301,6 +302,11 @@ usage(Texte) :-
                        retirer, un code dit de quoi parle son appui (perimetre_appui : oeuvre, mention ou indetermine ; le témoin,
                        perimetre) ; un code sans ce champ n'est pas pour autant appuyé par le contenu ; identites et oeuvre_sujet
                        (docs/PORTEE_NEGATION_MODALITE.md) ne valent que sur le noyau : avec historique-t1t2, elles sont sans effet
+  OEDIPAMAAS_VARIANTES_FR
+                       (environnement) 1 : un mot français qui n'a AUCUN sens dans un K compilé est cherché aussi sous ses
+                       variantes d'orthographe (« soeur » sous « sœur », « sécheresse » sous « sècheresse ») ; DÉSACTIVÉE par
+                       défaut ; toute autre valeur est une erreur. Sans effet avec --k historique et historique-t1t2.
+                       versions.reglages.variantes_fr la dit. Sans elle, la sortie ne change pas
   code de sortie : 0 ; 1 si un document est en erreur_interne ou sortie_non_conforme ; 2 pour une erreur d'usage\n".
 
 options_avec_valeur([base, entree, sortie, texte, langue, genre, raisonneur, budget, 'delai-ms', stanza, k, 'k-convention', preference, experience,
@@ -490,6 +496,8 @@ executer(Opts, Code) :-
     ; echec_d_usage("--texte, ou --entree et --sortie, est requis", [])
     ),
     ( get_dict(langue, Opts, L) -> true ; L = fr ),
+    % OEDIPAMAAS_VARIANTES_FR : lue ici, une fois, avant tout document ; une valeur inconnue est une erreur
+    ( variantes_fr_actives -> true ; true ),
     % le K du noyau, choisi et chargé d'abord : un K refusé (non chargeable, ou d'essai sans --k-essai) est une erreur d'usage
     % (code 2), avant tout document
     ( Raisonneur == noyau -> choisir_k(Opts, KInfo) ; KInfo = aucun ),
@@ -1235,6 +1243,7 @@ versions_du_chemin(Ctx, Vs, V0) :-
 
 % tout réglage qui change la sortie (E10) : OEDIPAMAAS_REFONTE, OEDIPAMAAS_SURETE, OEDIPAMAAS_ANCRAGE (noyau : v2, la comparaison ; baseline : v1),
 % OEDIPAMAAS_SANS_SENS (sans la couche de sens, T1/T2), OEDIPAMAAS_SENS_EN (premier : un seul sens de WordNet, mesure),
+% OEDIPAMAAS_VARIANTES_FR (le repli des variantes d'orthographe françaises dans K ; champ présent seulement s'il est actif),
 % le genre par défaut, le budget, le délai et la garde dure
 reglages(Ctx, Reglages) :-
     R0 = _{refonte: Refonte, genre_par_defaut: G, surete: Surete, budget: B, delai_ms: D, garde_ms: Garde,
@@ -1264,7 +1273,9 @@ reglages(Ctx, Reglages) :-
     % l'expérience du lecteur (--experience), déclarée seulement quand elle est demandée (champ facultatif)
     (   experience_demandee(Ctx, Xp) -> atom_string(Xp, XpS), Reglages2 = Reglages1.put(experience, XpS) ; Reglages2 = Reglages1 ),
     % les règles de figuration (--figuration), de même
-    (   figuration_demandee(Ctx, Fg) -> maplist(atom_string, Fg, FgS), Reglages = Reglages2.put(figuration, FgS) ; Reglages = Reglages2 ).
+    (   figuration_demandee(Ctx, Fg) -> maplist(atom_string, Fg, FgS), Reglages3 = Reglages2.put(figuration, FgS) ; Reglages3 = Reglages2 ),
+    % les variantes d'orthographe françaises (OEDIPAMAAS_VARIANTES_FR=1), de même
+    (   variantes_fr_actives -> Reglages = Reglages3.put(variantes_fr, true) ; Reglages = Reglages3 ).
 
 % les règles du chemin du noyau : l'empreinte des sources du lecteur, du noyau, du vérificateur et de la commande, et celle
 % de l'index des requêtes compilées de la base (qui n'a pas de manifeste)

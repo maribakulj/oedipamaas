@@ -6,10 +6,21 @@
     cle_vote : la cle_recherche.
 
     Le pliage complet n'est pas la mise en minuscules simple : « İ » (U+0130) se plie en « i » suivi de U+0307.
-    La forme d'origine n'est jamais remplacée : ces clés ne servent qu'à trouver et à compter.  */
-:- module(k_cles, [ cle_recherche/2, cle_vote/2, cle_de_l_entree/2, cles_du_lemme/2, forme_suspecte/2, blanc/1, version_cles/1 ]).
+    La forme d'origine n'est jamais remplacée : ces clés ne servent qu'à trouver et à compter.
+
+    LES VARIANTES D'ORTHOGRAPHE FRANÇAISES (variantes_fr/2) ne changent PAS la clé stockée : aucun K n'est à reconstruire.
+    Comme « _ » et « - » sont déjà lus comme des espaces, la RECHERCHE d'un mot français qui n'a aucun sens essaie aussi ses
+    variantes, sous l'option OEDIPAMAAS_VARIANTES_FR=1, DÉSACTIVÉE par défaut (variantes_fr_actives/0 ; le repli est dans
+    connaissances_k:cles_de_recherche/4).  */
+:- module(k_cles, [ cle_recherche/2, cle_vote/2, cle_de_l_entree/2, cles_du_lemme/2, forme_suspecte/2, blanc/1, version_cles/1,
+                    variantes_fr/2, variantes_fr_actives/0, oublier_option_variantes_fr/0 ]).
 :- use_module(library(unicode)).
 :- use_module(library(lists)).
+:- use_module(library(apply)).
+:- use_module(library(error)).
+:- use_module('../socle/option_fermee').
+
+:- dynamic option_variantes_fr_lue/1.
 
 version_cles('cle_recherche 0.1 : NFC, pliage de casse complet, NFC, espaces blancs réduits à U+0020').
 
@@ -47,6 +58,73 @@ cles_du_lemme(W, Cles) :-
     atomic_list_concat(Qs, '-', W), atomic_list_concat(Qs, ' ', W3),
     findall(K, ( member(X, [W2, W3]), X \== W, cle_recherche(X, K) ), Ks),
     sort([K1|Ks], Cles).
+
+%!  variantes_fr_actives
+%   L'option OEDIPAMAAS_VARIANTES_FR, lue UNE FOIS par processus : « 1 » l'active ; absente ou vide, elle est désactivée ;
+%   toute autre valeur est une erreur (type_error(oneof(['1']), Valeur)).
+variantes_fr_actives :-
+    (   option_variantes_fr_lue(E) -> true
+    ;   (   getenv('OEDIPAMAAS_VARIANTES_FR', V), V \== ''
+        ->  parmi(['1'], V), E = active
+        ;   E = inactive
+        ),
+        assertz(option_variantes_fr_lue(E))
+    ),
+    E == active.
+
+% pour les tests qui changent l'environnement en cours de processus : l'option sera relue
+oublier_option_variantes_fr :- retractall(option_variantes_fr_lue(_)).
+
+%!  variantes_fr(+Cle, -Variantes)
+%   Les variantes d'orthographe françaises d'une clé de recherche : liste triée, sans doublon, sans la clé. Deux règles, jamais
+%   combinées entre elles :
+%     V1, la ligature : toutes les suites « oe » écrites « œ », ou toutes les « œ » écrites « oe » ; de même « ae » et « æ » ;
+%     V2, les rectifications de 1990 : UN « é » écrit « è », ou un « è » écrit « é », devant une consonne ou un groupe (bl br ch
+%         cl cr dr fl fr gl gn gr pl pr qu gu tr vr th ph) suivi d'un « e » muet, c'est-à-dire un « e » en fin de mot, devant un
+%         « s » final, devant une consonne simple et une voyelle, ou devant « ss » et une voyelle.
+%   Aucun autre accent, aucun retrait de diacritique, jamais « ê ».
+variantes_fr(Cle, Variantes) :-
+    must_be(atom, Cle),
+    findall(V, variante_fr(Cle, V), Vs0),
+    sort(Vs0, Vs1),
+    exclude(==(Cle), Vs1, Variantes).
+
+variante_fr(Cle, V) :-
+    member(De-Vers, [oe-'œ', 'œ'-oe, ae-'æ', 'æ'-ae]),
+    sub_atom(Cle, _, _, _, De),
+    atomic_list_concat(Parties, De, Cle), atomic_list_concat(Parties, Vers, V).
+variante_fr(Cle, V) :-
+    atom_codes(Cle, Cs),
+    append(Avant, [C|Apres], Cs),
+    accent_echange(C, D),
+    devant_e_muet(Apres),
+    append(Avant, [D|Apres], Vs),
+    atom_codes(V, Vs).
+
+accent_echange(0'é, 0'è).
+accent_echange(0'è, 0'é).
+
+% la suite de la clé après le « é » ou le « è » : consonne ou groupe, puis « e » muet
+devant_e_muet(Cs) :-
+    consonne_ou_groupe(Cs, [0'e|Suite]),
+    e_muet_suivi_de(Suite), !.
+
+consonne_ou_groupe([C|R], R) :- consonne(C).
+consonne_ou_groupe([A, B|R], R) :- groupe(A, B).
+groupe(A, B) :-
+    member(G, [bl, br, ch, cl, cr, dr, fl, fr, gl, gn, gr, pl, pr, qu, gu, tr, vr, th, ph]),
+    atom_codes(G, [A, B]).
+
+e_muet_suivi_de(S) :- fin_de_mot(S).
+e_muet_suivi_de([0's|S]) :- fin_de_mot(S).
+e_muet_suivi_de([C, V|_]) :- consonne(C), voyelle(V).
+e_muet_suivi_de([0's, 0's, V|_]) :- voyelle(V).
+
+fin_de_mot([]).
+fin_de_mot([C|_]) :- \+ code_type(C, alpha).
+
+consonne(C) :- memberchk(C, `bcçdfghjklmnpqrstvwxz`).
+voyelle(V) :- memberchk(V, `aàâäeéèêëiîïoôöuùûüyÿœæ`).
 
 reduire_blancs([], []).
 reduire_blancs([C|T], [0' |R]) :- blanc(C), !, sauter_blancs(T, T1), reduire_blancs(T1, R).

@@ -146,7 +146,7 @@
 :- use_module(library(time)).
 :- use_module(library(gensym)).
 :- use_module('../noyau/choix_k').
-:- use_module('../../oedipamaas/k/cles', [cle_recherche/2, cles_du_lemme/2]).       % les clés sous lesquelles K cherche un mot
+:- use_module('../../oedipamaas/k/cles', [cle_recherche/2, cles_du_lemme/2, variantes_fr_actives/0]).  % les clés sous lesquelles K cherche un mot
 :- encoding(utf8).
 
 version_outil("requete_fermee 1.1").
@@ -518,12 +518,18 @@ controler_formes(Id, Demandes, Restrictions) :-
 
 % une autre graphie de W (mêmes clés dans K) que le noyau demande et qu'aucune ligne ne restreint échapperait à la restriction
 forme_non_filtree(Demandes, Restrictions, L, C, W, V) :-
-    member(d(L, C, V), Demandes), V \== W, memes_cles(V, W), \+ memberchk(r(L, C, V, _, _), Restrictions), !.
+    member(d(L, C, V), Demandes), V \== W, memes_cles(L, C, V, W), \+ memberchk(r(L, C, V, _, _), Restrictions), !.
 % un mot que le noyau ne demande pas : canonique
 forme_non_filtree(Demandes, _, L, C, W, F) :-
     \+ memberchk(d(L, C, W), Demandes), forme_canonique(W, F), F \== W.
 
-memes_cles(A, B) :- cles_du_lemme(A, As), cles_du_lemme(B, Bs), ord_intersect(As, Bs).
+memes_cles(L, C, A, B) :- cles_lues(L, C, A, As), cles_lues(L, C, B, Bs), ord_intersect(As, Bs).
+% avec OEDIPAMAAS_VARIANTES_FR=1, « soeur » se lit sous la clé de « sœur » : les clés sont celles que K lit
+cles_lues(L, C, W, Cles) :-
+    (   variantes_fr_actives, current_predicate(connaissances_k:cles_de_recherche/4), connaissances_k:dossier_charge(_)
+    ->  connaissances_k:cles_de_recherche(L, C, W, Cles)
+    ;   cles_du_lemme(W, Cles)
+    ).
 
 % la clé de recherche de K, « _ » lu comme une espace, sans blanc au bord
 forme_canonique(W, F) :-
@@ -924,7 +930,7 @@ compter(Xs, D) :- msort(Xs, Ys), clumped(Ys, Ps), dict_pairs(D, c, Ps).
 
 reglages(Delai, _{delai_par_texte_s: Delai, budget_noyau: B, noyau: Vn, environnement: Env, index_perime: Perime}) :-
     satisfaction:budget(B), satisfaction:version_noyau(Vn0), atom_string(Vn0, Vn),
-    findall(Nom-V, ( member(Nom, ['OEDIPAMAAS_ANALYSEUR', 'OEDIPAMAAS_ANCRAGE', 'OEDIPAMAAS_REFONTE', 'OEDIPAMAAS_SURETE',
+    findall(Nom-V, ( member(Nom, ['OEDIPAMAAS_ANALYSEUR', 'OEDIPAMAAS_ANCRAGE', 'OEDIPAMAAS_REFONTE', 'OEDIPAMAAS_SURETE', 'OEDIPAMAAS_VARIANTES_FR',
                                   'OEDIPAMAAS_SENS_EN', 'OEDIPAMAAS_SANS_SENS', 'OEDIPAMAAS_INDEX_PERIME']),
                      getenv(Nom, V) ), Ps),
     dict_pairs(Env, env, Ps),

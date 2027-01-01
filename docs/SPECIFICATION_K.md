@@ -250,6 +250,25 @@ des **clés**, chacune pour un usage, et n'efface aucune distinction sémantique
 - **La v1 du pilote divergeait** entre Python et Prolog sur « İ » : la mise en minuscules simple n'est pas le pliage
   complet. Le pliage complet est donc exigé, et un test le vérifie.
 
+### 4 bis. Variantes d'orthographe françaises (1er janvier 2027 ; option, non qualifiée)
+
+Sous `OEDIPAMAAS_VARIANTES_FR=1`, désactivée par défaut, un mot français qui n'a **aucun** sens dans K est aussi cherché sous ses
+variantes : la ligature (« soeur » sous « sœur ») et l'alternance é/è des rectifications de 1990 (« sécheresse » sous « sècheresse »).
+Les clés stockées ne changent pas. C'est un repli, jamais une addition : un mot qui a un sens n'acquiert rien, le fondement du lien
+reste celui de la relation trouvée, et un inventaire trouvé ainsi n'est jamais complet.
+
+- Mesure de développement : 17 mots gagnés sur 13 948 couples (catégorie, mot), aucun rapprochement faux relevé. Le volume de
+  propositions monte nettement pour ces mots (« soeur » : 14 codes, puis 51) ; leur justesse n'est pas mesurée.
+- **À décider avant toute activation avec un K qui déclare des inventaires complets** (aucun aujourd'hui) : texte « sœur », requête
+  « soeur », lien attesté et mot du texte exhaustif donnent `etablie` au lieu d'`inconnue`, sans hypothèse. Soit on admet que les deux
+  graphies sont le même mot, soit on exige une hypothèse « variante ».
+- Une faute de saisie peut tomber sur un autre mot (« géne » pour « gêne », lu « gène »). « grèle » (26D2) est une faute du libellé et
+  « maelström » (25H23141) n'a pas de règle : ils restent sans sens.
+
+À part, et sans option, la compilation des libellés rend son lemme à un nom français au singulier coupé d'une lettre (« stratus » lu
+« stratu ») : 23 libellés, 12 mots, tous relus (`analyse_corrigee.pl`, S3). Le trait Number=Sing de l'analyseur n'étant pas sûr, la liste
+des mots changés se relit à chaque nouvelle base.
+
 ## 5. Les versions et le manifeste
 
 - **La spécification** a une version, ici 0.2. Toute implémentation la cite. La règle du statut effectif (§ 3.3) et le

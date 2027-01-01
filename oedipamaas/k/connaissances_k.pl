@@ -49,7 +49,7 @@
                              charger/1, dossier_charge/1,
                              qualification/6, statut_effectif/3, hierarchie_documentaire/2, distinction_individus/5,
                              cle_ambigue/2, cle_ambigue/3, mot_retenu/5, mode/1, usage/1, manifeste/1,
-                             provenance_de_inclusion/4, rang_relation/2
+                             provenance_de_inclusion/4, rang_relation/2, cles_de_recherche/4
                            ]).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -281,13 +281,37 @@ ensure :-
     ;   throw(error(existence_error(connaissances_k, 'aucun K charge : charger/1 ou OEDIPAMAAS_K_DOSSIER'), _))
     ).
 
+% --- le repli des variantes d'orthographe françaises (k_cles:variantes_fr/2) -------------------------------------------------
+%!  cles_de_recherche(+Langue, +Categorie, +Mot, -Cles)
+%   Les clés sous lesquelles les sens de Mot se lisent, pour sens/4, retenu/3 et fondement(sens(…)) : les clés du mot
+%   (cles_du_mot/2), sauf si TOUTES ces conditions tiennent : la langue est le français ; l'option OEDIPAMAAS_VARIANTES_FR est
+%   active ; aucune clé du mot n'a de sens dans cette langue et cette catégorie (un sens visible ou ouvert, un sens retenu, ni un
+%   inventaire déclaré complet) ; au moins une variante existe. Les clés sont alors les variantes. C'est un repli, jamais une
+%   addition : un mot qui a un sens n'acquiert rien. exhaustif/1 ne lit PAS les variantes : un sens trouvé par le repli n'est
+%   jamais un inventaire complet.
+%   La trace : le fondement d'un lien trouvé est celui de la relation de K (un lien non attesté le reste) ; sa provenance cite la
+%   relation (rel:…), dont le fait lexicalisation_k porte la clé trouvée (« sœur » pour le mot « soeur ») ; un sens ouvert la
+%   porte dans son identifiant.
+cles_de_recherche(L, Cat, W, Cles) :-
+    ensure, cles_du_mot(W, C0),
+    (   L == fr, variantes_fr_actives, \+ cle_connue(Cat, C0), variantes_des_cles(C0, Vs), Vs \== []
+    ->  Cles = Vs
+    ;   Cles = C0
+    ).
+cle_connue(Cat, Cles) :-
+    member(Cle, Cles),
+    ( n_sens(fr, Cat, Cle, _) ; n_retenu(fr, Cat, Cle, _, _) ; n_exh(fr, Cat, Cle) ), !.
+variantes_des_cles(Cles, Vs) :-
+    findall(V, ( member(Cle, Cles), variantes_fr(Cle, Vs1), member(V, Vs1) ), Vs0),
+    sort(Vs0, Vs2), ord_subtract(Vs2, Cles, Vs).
+
 % --- l'interface du noyau (docs/NOYAU_0_4.md, § 1.1) ---------------------------------------------------------------------
 % sens/4 ne rend jamais le mot lui-même ; un (langue, catégorie, clé) retenu ne garde que ses sens certains (point 10 ; les autres ne sont pas
 % compilés : mot_retenu/5 les nomme)
 sens(L, Cat, W, S) :-
     atom(W), ensure,
     langue_categorie(L, Cat),
-    cles_du_mot(W, Cles),
+    cles_de_recherche(L, Cat, W, Cles),
     findall(N, ( member(Cle, Cles), n_sens(L, Cat, Cle, N) ), Ns0), sort(Ns0, Ns),
     member(S, Ns).
 
@@ -299,8 +323,7 @@ retenu(L, Cat, W) :-
     (   nonvar(L), nonvar(Cat) -> true
     ;   findall(L0-C0, n_retenu(L0, C0, _, _, _), Ps0), sort(Ps0, Ps), member(L-Cat, Ps)
     ),
-    cles_du_mot(W, Cles),
-    \+ \+ ( member(Cle, Cles), n_retenu(L, Cat, Cle, _, _) ).
+    \+ \+ ( cles_de_recherche(L, Cat, W, Cles), member(Cle, Cles), n_retenu(L, Cat, Cle, _, _) ).
 
 % lexique_partiel(L) : dans la langue L, un mot sans sens/4 peut avoir des sens dans des ressources hors du périmètre de K (point 13) ; compilé pour chaque
 % langue de K quand sa configuration déclare un périmètre restreint (lexique_partiel_k/1), sinon aucune clause : vide
@@ -326,7 +349,7 @@ exhaustif(designe(L, C)) :- ensure, n_exhd(L, C).
 
 %!  fondement(+Fait, -Fondement)  exactement une solution pour un fait visible ; échoue sinon
 fondement(sens(L, Cat, W, N), F) :- !,
-    ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
+    ensure, atom(W), langue_categorie(L, Cat), cles_de_recherche(L, Cat, W, Cles),
     findall(F1, ( member(Cle, Cles), n_fond(sens(L, Cat, Cle, N), F1) ), Fs0), sort(Fs0, Fs), fusion_fondements(Fs, F).
 fondement(exhaustif(sens(L, Cat, W)), F) :- !,
     ensure, atom(W), langue_categorie(L, Cat), cles_du_mot(W, Cles),
