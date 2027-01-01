@@ -1,8 +1,12 @@
 /*  TESTS DE SPÉCIFICATION de la fidélité propre d'une définition (FDEF). Rôle : ingénieur de tests.
 
-    SPÉCIFICATION. SPEC_FIDELITE_DEFINITIONS.md (v0.1 du 31/12, § 13 « v0.2 » du 01/01, qui prévaut), SHA-256 de la version lue :
-    e312c72849e4cb3b11433637303ec13cd9d8fba7c74b179f5d15a51705cc5cd0 (/home/user/donnees/etudes/fidelite_definitions_3112/). Sections couvertes : FDEF-0 à FDEF-7, I1 à I8, § 10, § 11 points 1 et 2,
-    § 13 (D1 (a), D2 (a), D3 (a), D4 (a), D5 bis, DEG). La règle DEG vient de SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.9.
+    SPÉCIFICATION. SPEC_FIDELITE_DEFINITIONS.md (v0.1 du 31/12, § 13 « v0.2 » et § 14 « v0.3 » du 01/01, qui prévalent dans cet ordre
+    inverse), SHA-256 de la version lue : 48f5e90ef726142f1abf965e4ee4e6f3b9b7844a46a6490cd743305e0496cfa8
+    (/home/user/donnees/etudes/fidelite_definitions_3112/). Sections couvertes : FDEF-0 à FDEF-10, I1 à I8, § 10, § 11 points 1 et 2,
+    § 13 (D1 (a), D2 (a), D3 (a), D4 (a), D5 bis, DEG), § 14. La règle DEG vient de SPEC_COMPLEMENT_NON_REPRESENTE.md, v0.9.
+
+    ATTENDUS CHANGÉS PAR LA v0.3 : « individu, recit : la partie propre est hors_champ(biographie) » (§ 6) ne protège plus aucun statut
+    (FDEF-8) : les attendus hors_champ(biographie) sont remplacés.
 
     ATTENDUS. Établis d'après la spécification, sur des analyses écrites à la main (ou, pour le § 10, sur la lecture des libellés de la base,
     qui est une entrée) ; jamais d'après les sorties du code testé. Le code n'a été lu que pour ses noms, signatures et formats.
@@ -22,7 +26,13 @@
       - « attributes of » en tête d'un libellé d'attribut (arbitrage : aucune règle ne le dispense, il reste nommé ; abstention, limite
         écrite) : la facette lexicale des attributs n'est pas jugée ici ;
       - r « identifiable » quand plusieurs compléments portent sur la tête : ni exigé ni refusé par le générateur ;
-      - la place relative des raisons lexicales et de structure dans statut/4 ; le protocole de Couverture de bilan_par_couverture/5.
+      - la place relative des raisons lexicales et de structure dans statut/4 ; le protocole de Couverture de bilan_par_couverture/5 ;
+      - la facette de notice_non_examinee et de nom_d_un_autre_referent (l'une ou l'autre acceptée), la facette de structure d'un
+        individu ou d'un récit (réduit au nom ou non) ;
+      - FDEF-10 « même traitement » quand le mot anglais est exigé par la définition et le mot français écarté (another / un autre) : le
+        test exige la symétrie des pertes, sans dire lequel des deux traitements ;
+      - FDEF-9 quand chaque membre d'une coordination a sa propre unité, les deux exigées (« unit un autre référent qu'elle » : aucun
+        attendu), et un ordinal de règne (HENRY IV pour « Henry ») : épithète ou autre référent, la spécification ne le dit pas.
 
     MONTAGE. Sans OEDIPAMAAS_BASE, la commande tourne dans un processus à part avec des doublures déclarées : base non chargée, WordNet vide,
     morphologie sans lemme, type de libellé et ancêtres donnés par le montage, sens des mots vides, et la requête de D5 remplacée (non prise
@@ -65,7 +75,7 @@
 :- dynamic fd_dossier/1, fd_type/2, fd_ancetre/2, fd_gabarit/2, fd_statut_force/3, fd_injection/2, fd_injection_texte/2,
            fd_mode_requete/1, fd_doublure_posee/1, fd_resultat/2, fd_base_resultat/2, fd_index/4.
 :- dynamic libelles_lus:partie/7.
-:- discontiguous montage/4.
+:- discontiguous montage/4, fd_ancetre_de_montage/2.
 :- prolog_load_context(directory, D), asserta(fd_dossier(D)).
 
 % le module de FDEF, s'il existe (sur le code d'avant le lot, il manque : les tests le disent)
@@ -323,6 +333,48 @@ montage(cle, 'F9FD(+1)', classe, [En]) :- oiseau_mort(En).
 montage(invalide, 'F9FD_invalide', classe, [En]) :- oiseau_mort(En).
 montage(deja_partielle, 'F9FD_dejap', classe, [En]) :- oiseau_mort(En).
 montage(deja_partielle_complete, 'F9FD_dejac', classe, [En]) :- n(bird, 0, root, B), propre(en, [B], En).
+% --- § 14, FDEF-8 : notice d'un individu ou d'un récit (phrases inventées) -------------------------------------------------------
+montage(notice_article, 'F9FDM(ENEAS)', individu, [En]) :- art(the, 2, T), pn('Eneas', 0, root, E), ponct('.', 2, P), propre(en, [T, E, P], En).
+montage(notice_sous_individu, 'F9FDE(ENEAS)1', individu, [En]) :-
+    pn('Eneas', 0, root, E), w(fleeing, flee, 'VERB', ['VerbForm'='Ger'], 1, acl) = F, pn('Troy', 2, obj, Tr), propre(en, [E, F, Tr], En).
+fd_ancetre_de_montage('F9FDE(ENEAS)1', 'F9FDE(ENEAS)').
+montage(notice_aspect_seul, 'F9FDN(JOHN)', individu, [En, As]) :-
+    pn('John', 0, root, J), propre(en, [J], En),
+    n(death, 0, root, D), w(each, each, 'DET', ['PronType'='Tot'], 1, det) = Ea, aspect(en, 2, [D, Ea], As).
+% --- § 14, FDEF-9 : le nom d'un autre référent ---------------------------------------------------------------------------------------
+couple(En, Fa, Conj, Fb) :- pn(Fa, 0, root, A), cc(Conj, 3, C), pn(Fb, 1, conj, B), propre(en, [A, C, B], En).
+montage(membre_seul, 'F9FDC(ORPHEUS & EURYDICE)', individu, [En]) :- pn('Orpheus', 0, root, O), propre(en, [O], En).
+montage(membre_et_esperluette, 'F9FDC(CASTOR & POLLUX)', individu, [En]) :- couple(En, 'Castor', and, 'Pollux').
+montage(membre_and, 'F9FDC(FAUNUS AND FAUNA)', individu, [En]) :- couple(En, 'Faunus', and, 'Fauna').
+montage(membre_et, 'F9FDC(BAUCIS ET PHILEMON)', individu, [En]) :- couple(En, 'Baucis', and, 'Philemon').
+montage(membre_recit, 'F9FDR(PYRAMUS & THISBE)', recit, [En]) :- pn('Thisbe', 0, root, T), propre(en, [T], En).
+montage(groupe_numeral, 'F9FDN(HORATII, THREE)', individu, [En]) :-
+    w(three, three, 'NUM', ['NumType'='Card'], 2, nummod) = Tr, pn('Horatii', 0, root, H), propre(en, [Tr, H], En).
+montage(possesseur, 'F9FDP(NIOBE\'S DAUGHTERS)', recit, [En]) :-
+    n(daughters, daughter, 0, root, D), ad(of, 3, O), pn('Niobe', 1, nmod, Ni), propre(en, [D, O, Ni], En).
+montage(epithete_omise, 'F9FDE(CATO THE YOUNGER)', individu, [En]) :- pn('Cato', 0, root, C), propre(en, [C], En).
+montage(titre_omis, 'F9FDE(KING ARTHUR)', individu, [En]) :- pn('Arthur', 0, root, A), propre(en, [A], En).
+% « and » à l'intérieur d'un mot n'est pas une coordination
+montage(lettres_and, 'F9FDE(ALEXANDER THE GREAT)', individu, [En]) :- pn('Alexander', 0, root, A), propre(en, [A], En).
+% --- § 14, FDEF-10 : « other » comme « autre » ---------------------------------------------------------------------------------------
+montage(altere_adj, 'F9FD_alt1', classe, [En, Fr]) :-
+    n(woman, 0, root, W), ad(with, 4, Wi), aj(other, 4, O), n(child, 1, nmod, C), propre(en, [W, Wi, O, C], En),
+    n(femme, 0, root, F), ad(avec, 4, Av), aj(autre, 4, Au), n(enfant, 1, nmod, E), propre(fr, [F, Av, Au, E], Fr).
+montage(altere_det, 'F9FD_alt2', classe, [En, Fr]) :-
+    n(man, 0, root, M), ad(with, 4, Wi), w(another, another, 'DET', ['PronType'='Ind'], 4, det) = An, n(dog, 1, nmod, D),
+    propre(en, [M, Wi, An, D], En),
+    n(homme, 0, root, H), ad(avec, 5, Av), art(un, 5, Un), w(autre, autre, 'ADJ', [], 5, amod) = Au, n(chien, 1, nmod, Ch),
+    propre(fr, [H, Av, Un, Au, Ch], Fr).
+montage(altere_article, 'F9FD_alt5', classe, [En, Fr]) :-
+    art(the, 3, T), aj(other, 3, O), n(dogs, dog, 0, root, D), propre(en, [T, O, D], En),
+    art(les, 3, L), aj(autres, 3, Au), n(chiens, chien, 0, root, C), propre(fr, [L, Au, C], Fr).
+montage(altere_absent, 'F9FD_alt3', classe, [En, Fr]) :-
+    n(woman, 0, root, W), ad(with, 3, Wi), n(child, 1, nmod, C), propre(en, [W, Wi, C], En),
+    n(femme, 0, root, F), ad(avec, 3, Av), n(enfant, 1, nmod, E), propre(fr, [F, Av, E], Fr).
+montage(altere_en_tete, 'F9FD_alt4', classe, [En, Fr, As, AsFr]) :-
+    n(animals, animal, 0, root, An), propre(en, [An], En), n(animaux, animal, 0, root, Ax), propre(fr, [Ax], Fr),
+    aj(other, 2, O), n(dogs, dog, 0, root, D), aspect(en, 2, [O, D], As),
+    aj(autres, 2, Au), n(chiens, chien, 0, root, Ch), aspect(fr, 2, [Au, Ch], AsFr).
 fd_statut_de_montage('F9FD_invalide', invalide, [alternative_vide]).
 fd_statut_de_montage('F9FD_dejap', partielle, [x_avant, y_avant]).
 fd_statut_de_montage('F9FD_dejac', partielle, [x_avant, y_avant]).
@@ -551,6 +603,26 @@ verifie_(parenthese(Fs), _, _, Lx, _) :-
     forall(member(F, Fs), memberchk(F, Ms)).
 verifie_(pas_parenthese, _, _, Lx, Sx) :- Lx \== absente, raisons(Lx, Sx, Rs), \+ memberchk(parenthese_non_examinee(_), Rs).
 verifie_(raisons_du_statut(Rs0), _, Rs, _, _) :- Rs =@= Rs0.
+% § 14
+verifie_(notice(Presents, Absents), _, Rs, Lx, Sx) :-
+    formes_de_notice(Rs, Lx, Sx, Ms), Ms \== [],
+    forall(member(P, Presents), ( forme(P, A), memberchk(A, Ms) )),
+    forall(member(Q, Absents), ( forme(Q, B), \+ memberchk(B, Ms) )).
+verifie_(pas_notice, _, Rs, Lx, Sx) :- Lx \== absente, formes_de_notice(Rs, Lx, Sx, []).
+verifie_(nom_autre(Membres, Cle), _, Rs, Lx, Sx) :-
+    autres_referents(Rs, Lx, Sx, Paires), sans_casse(Cle, C), member(K-C, Paires),
+    member(M, Membres), sans_casse(M, K), !.
+verifie_(pas_nom_autre, _, Rs, Lx, Sx) :- Lx \== absente, autres_referents(Rs, Lx, Sx, []).
+
+toutes_les_raisons(Rs, Lx, Sx, Toutes) :- raisons(Lx, Sx, Fs), append(Rs, Fs, Toutes).
+formes_de_notice(Rs, Lx, Sx, Ms) :-
+    toutes_les_raisons(Rs, Lx, Sx, T),
+    findall(A, ( member(R, T), nonvar(R), R = notice_non_examinee(F0), member(M, F0), forme(M, A) ), Ms0), sort(Ms0, Ms).
+autres_referents(Rs, Lx, Sx, Paires) :-
+    toutes_les_raisons(Rs, Lx, Sx, T),
+    findall(K-C, ( member(R, T), nonvar(R), R = nom_d_un_autre_referent(K0, C0), sans_casse(K0, K), sans_casse(C0, C) ), P0),
+    sort(P0, Paires).
+sans_casse(X, A) :- forme(X, A0), sans_accents(A0, A).
 
 % attendu(Id, Langue, Items)
 attendu(cm1, en, [statut(partielle), lex_perdus([against, each, other]), lex_non([hands]), str(complet)]).
@@ -619,9 +691,38 @@ attendu(contexte, en, [statut(partielle), lex_exact([tools])]).
 attendu(contexte_absent, en, [statut(compilee), lex(complet), pas_raison(contexte_coupe)]).
 % limite : sans mot plein avant « : », C5 ne s'applique pas ; l'article et la ponctuation restent dispensés (FDEF-1, point 1)
 attendu(contexte_sans_mot_plein, en, [lex_non([hammer, the, ':']), pas_raison(contexte_coupe)]).
-attendu(individu, en, [statut(compilee), lex(hors_champ(biographie)), str(hors_champ(biographie))]).
-attendu(recit, en, [statut(compilee), lex(hors_champ(biographie)), str(hors_champ(biographie))]).
-attendu(individu_avec_aspect, en, [statut(partielle), lex_non([bishop, john]), lien_de_l_unite(separe, death)]).
+% § 14, FDEF-8 (v0.1 : compilee, hors_champ(biographie)) : « bishop » reste dans la notice, la fidélité n'est pas établie
+attendu(individu, en, [statut(partielle), notice([bishop], [john, the, ',']), lex_non([bishop])]).
+attendu(recit, en, [statut(partielle), notice([bishop], [john, the, ',']), lex_non([bishop])]).
+% la partie propre réduite au nom reste complet (bilan des mots : facette lexicale ; la facette de structure n'est pas jugée)
+attendu(individu, fr, [statut(compilee), lex(complet), pas_notice]).
+attendu(recit, fr, [statut(compilee), lex(complet), pas_notice]).
+attendu(eneas, en, [statut(compilee), lex(complet), pas_notice]).
+attendu(notice_article, en, [statut(compilee), lex(complet), pas_notice]).
+% subdivision d'un individu
+attendu(notice_sous_individu, en, [statut(partielle), notice([fleeing, troy], [eneas]), lex_non([fleeing, troy])]).
+% FDEF-8 ne vaut que pour la partie propre : le reste d'un aspect garde mot_non_porte
+attendu(notice_aspect_seul, en, [statut(partielle), lex_perdus([each]), pas_notice]).
+attendu(individu_avec_aspect, en, [statut(partielle), notice([bishop], [john, death]), lex_non([bishop, john]),
+                                   lien_de_l_unite(separe, death)]).
+% § 14, FDEF-9
+attendu(membre_seul, en, [statut(partielle), nom_autre(['ORPHEUS'], 'ORPHEUS & EURYDICE')]).
+attendu(membre_et_esperluette, en, [statut(partielle), nom_autre(['CASTOR', 'POLLUX'], 'CASTOR & POLLUX')]).
+attendu(membre_and, en, [statut(partielle), nom_autre(['FAUNUS', 'FAUNA'], 'FAUNUS AND FAUNA')]).
+attendu(membre_et, en, [statut(partielle), nom_autre(['BAUCIS', 'PHILEMON'], 'BAUCIS ET PHILEMON')]).
+attendu(membre_recit, en, [statut(partielle), nom_autre(['THISBE'], 'PYRAMUS & THISBE')]).
+attendu(groupe_numeral, en, [statut(partielle), nom_autre(['HORATII'], 'HORATII, THREE')]).
+attendu(possesseur, en, [statut(partielle), nom_autre(['NIOBE'], 'NIOBE\'S DAUGHTERS')]).
+attendu(epithete_omise, en, [statut(compilee), lex(complet), pas_nom_autre]).
+attendu(titre_omis, en, [statut(compilee), lex(complet), pas_nom_autre]).
+attendu(lettres_and, en, [statut(compilee), lex(complet), pas_nom_autre]).
+% § 14, FDEF-10 : même traitement dans les deux langues
+attendu(altere_adj, en, [statut(partielle), lex_exact([other])]).
+attendu(altere_adj, fr, [statut(partielle), lex_exact([autre])]).
+attendu(altere_absent, en, [statut(compilee), lex(complet), str(complet)]).
+attendu(altere_absent, fr, [statut(compilee), lex(complet), str(complet)]).
+attendu(altere_en_tete, en, [lex(complet)]).
+attendu(altere_en_tete, fr, [lex(complet)]).
 attendu(individu_avec_exclusion, en, [statut(partielle), raison(lex, exclusion_non_representee)]).
 attendu(genre_avec_sujet, en, [statut(partielle), lex(complet), lien(portrait, woman)]).
 attendu(genre_seul, en, [statut(compilee), lex(complet), str(complet)]).
@@ -936,6 +1037,103 @@ test(oracle_du_bilan_et_des_liens, [forall((graines(Gs), member(G, Gs)))]) :- ge
 :- end_tests(fdef_generateur).
 
 % ================================================================================================================================
+% § 14, FDEF-9 : préconditions des montages (la définition, qui ne change pas, admet bien le nom court) ; ne dépend pas de FDEF
+% ================================================================================================================================
+
+montage_admet('F9FDC(ORPHEUS & EURYDICE)', 'orpheus').
+montage_admet('F9FDC(CASTOR & POLLUX)', 'castor').
+montage_admet('F9FDC(FAUNUS AND FAUNA)', 'faunus').
+montage_admet('F9FDC(BAUCIS ET PHILEMON)', 'baucis').
+montage_admet('F9FDR(PYRAMUS & THISBE)', 'thisbe').
+montage_admet('F9FDN(HORATII, THREE)', 'horatii').
+montage_admet('F9FDP(NIOBE\'S DAUGHTERS)', 'niobe').
+montage_admet('F9FDE(CATO THE YOUNGER)', 'cato').
+montage_admet('F9FDE(KING ARTHUR)', 'arthur').
+montage_admet('F9FDE(ALEXANDER THE GREAT)', 'alexander').
+
+:- begin_tests(fdef9_montages, [setup(preparer_en_processus), cleanup(nettoyer_en_processus)]).
+
+test(la_definition_admet_le_nom_court, [forall(montage_admet(N, K))]) :-
+    (   definitions:definition(N, en, def(_, Ex, _, _, _)) -> true ; Ex = aucune ),
+    (   is_list(Ex), member(un_de(As), Ex), member(Al, As), member(U, Al), U = nom(_), nom_d_unite(U, K) -> true
+    ;   format(user_error, "~n  ~w : ~w n'est pas admis : ~q~n", [N, K, Ex]), fail ).
+
+:- end_tests(fdef9_montages).
+
+% ================================================================================================================================
+% § 14, FDEF-10 : « other » comme « autre » : sur deux phrases parallèles, le mot anglais est perdu si et seulement si le français l'est
+% ================================================================================================================================
+% alterite(Montage, MotAnglais, MotFrancais) : milieu de phrase (adjectif, déterminant), après un article, en tête d'aspect
+alterite(altere_adj, other, autre).
+alterite(altere_det, another, autre).
+alterite(altere_article, other, autres).
+alterite(altere_en_tete, other, autres).
+
+perdu(Termes, N, L, Mot, P) :-
+    ligne(Termes, N, L, ligne(_, _, Lx, _)), Lx \== absente, mots_perdus(Lx, Ms), ( memberchk(Mot, Ms) -> P = oui ; P = non ).
+
+:- begin_tests(fdef10_alterite).
+
+test(meme_traitement_en_et_fr, [forall(alterite(Id, En, Fr))]) :-
+    montage(Id, N, _, _), !,
+    resultat(R), index_ecrit(R, Termes),
+    perdu(Termes, N, en, En, Pe), perdu(Termes, N, fr, Fr, Pf),
+    (   Pe == Pf -> true
+    ;   ( definition_ecrite(Termes, N, en, De) -> true ; De = aucune ), ( definition_ecrite(Termes, N, fr, Df) -> true ; Df = aucune ),
+        format(user_error, "~n  ~w : « ~w » perdu en : ~w ; « ~w » perdu fr : ~w~n    ~q~n    ~q~n", [Id, En, Pe, Fr, Pf, De, Df]), fail ).
+
+:- end_tests(fdef10_alterite).
+
+% ================================================================================================================================
+% § 14, FDEF-8 : notices tirées au hasard ; l'attendu vient de la construction
+% ================================================================================================================================
+% piece(Nom, I, J, Jetons, Contenus) : jetons rattachés au nom (position 1), à partir de la position I ; J, la position suivante
+piece(apposition(N), I, J, [w(',', ',', 'PUNCT', [], H, punct), w(the, the, 'DET', ['PronType'='Art'], H, det),
+                             w(N, N, 'NOUN', ['Number'='Sing'], 1, appos)], [N]) :- H is I + 2, J is I + 3.
+piece(appose_nu(N), I, J, [w(',', ',', 'PUNCT', [], H, punct), w(N, N, 'NOUN', ['Number'='Sing'], 1, appos)], [N]) :- H is I + 1, J is I + 2.
+piece(verbe, I, J, [w(preaching, preach, 'VERB', ['VerbForm'='Ger'], 1, acl)], [preaching]) :- J is I + 1.
+piece(adjectif, I, J, [w(holy, holy, 'ADJ', [], 1, amod)], [holy]) :- J is I + 1.
+piece(point, I, J, [w('.', '.', 'PUNCT', [], 1, punct)], []) :- J is I + 1.
+pieces([apposition(bishop), apposition(hermit), appose_nu(prophet), verbe, adjectif, point]).
+
+assembler([], _, [], []).
+assembler([P|Ps], I, Ws, Cs) :- piece(P, I, J, W, C), !, append(W, Ws1, Ws), append(C, Cs1, Cs), assembler(Ps, J, Ws1, Cs1).
+
+notices_generees(G, K, Lignes, Attendus) :-
+    set_random(seed(G)), pieces(Toutes),
+    findall(l(N, T, [p(en, 1, propre, [], [w('John', 'John', 'PROPN', [], 0, root)|Ws])])-(N-Cs),
+            ( between(1, K, I), format(atom(N), "F9FDN~w_~w(JOHN)", [G, I]),
+              random_member(T, [individu, recit]), random_between(0, 2, Nb),
+              random_permutation(Toutes, Perm), length(Choix, Nb), append(Choix, _, Perm),
+              assembler(Choix, 2, Ws, Cs) ), Ps),
+    pairs_keys_values(Ps, Lignes, Attendus).
+
+notice_conforme(Termes, N-Contenus) :-
+    ligne(Termes, N, en, L),
+    (   Contenus == []
+    ->  Items = [statut(compilee), lex(complet), pas_notice]
+    ;   Items = [statut(partielle), notice(Contenus, ['John', the, ',']), lex_non(Contenus)] ),
+    exclude(tenu(L), Items, []).
+
+:- begin_tests(fdef8_generateur).
+
+test(le_generateur_n_est_pas_vide) :-
+    notices_generees(20261231, 40, _, As), include([_-C]>>(C == []), As, Vides), length(Vides, V),
+    assertion(V > 5), assertion(V < 30).
+test(un_reste_dans_la_notice_retire_compilee, [forall((graines(Gs), member(G, Gs)))]) :-
+    format(user_error, "graine (fdef8, notices) : ~w~n", [G]),
+    notices_generees(G, 40, Lignes, Attendus),
+    commande(Lignes, [], R), index_ecrit(R, Termes),
+    exclude(notice_conforme(Termes), Attendus, Fautes),
+    (   Fautes == [] -> true
+    ;   length(Fautes, NF), Fautes = [N1-C1|_], memberchk(l(N1, _, [p(_, _, _, _, Ws)]), Lignes),
+        findall(F, member(w(F, _, _, _, _, _), Ws), Texte),
+        ( ligne(Termes, N1, en, L1) -> true ; L1 = aucune ),
+        format(user_error, "~n  graine ~w : ~d notices en ecart ; premiere « ~w » restes ~w : ~q~n", [G, NF, Texte, C1, L1]), fail ).
+
+:- end_tests(fdef8_generateur).
+
+% ================================================================================================================================
 % I4, I7 : la requête n'entre pas dans FDEF ; deux constructions identiques
 % ================================================================================================================================
 
@@ -1104,7 +1302,8 @@ cas_10('33A71', en, [inchangee, lex(complet), str(complet)]).
 cas_10('41A345', fr, [inchangee, lex(complet), str(complet)]).
 cas_10('11U', en, [inchangee, lex(complet), str(complet)]).
 cas_10('46C2237', en, [inchangee, lex(complet), str(complet)]).
-cas_10('11H(ELOI)', en, [inchangee, lex(hors_champ(biographie)), str(hors_champ(biographie))]).
+% § 14, FDEF-8 (v0.1 : inchangée, hors_champ(biographie)) : « the blacksmith and goldsmith Eloi , bishop of Noyon; » n'est pas réduit au nom
+cas_10('11H(ELOI)', en, [raisons_d_avant_gardees, statut(partielle), notice_eloi]).
 cas_10('31A2811', en, [statut(partielle), niee([shadow])]).
 cas_10('31A2811', fr, [statut(partielle), niee([ombre])]).
 cas_10('11F23', en, [statut(partielle), niee(['christ-child']), un_lien_non_porte]).
@@ -1132,6 +1331,8 @@ verifie_base(lien_separe_pre(P), ligne(_, _, _, Sx), _) :- !,
 verifie_base(niee(Us), ligne(_, _, Lx, Sx), _) :- !,
     raisons(Lx, Sx, Rs), findall(A, ( member(unite_niee_exigee(U0), Rs), member(U, U0), nom_d_unite(U, A) ), As),
     forall(member(U1, Us), memberchk(U1, As)).
+verifie_base(notice_eloi, ligne(_, Rs, Lx, Sx), _) :- !,
+    verifie_(notice([blacksmith, goldsmith, noyon], [eloi, the, and]), _, Rs, Lx, Sx).
 verifie_base(Item, Ligne, _) :- verifie(Item, Ligne).
 
 notations_10(Ns) :- findall(N, cas_10(N, _, _), Ns0), sort(Ns0, Ns).
