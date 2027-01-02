@@ -94,7 +94,7 @@
     types gabarit (D2), individu et recit (la biographie est facultative par la grammaire d'Iconclass, FONDEMENTS § 3) sont hors champ
     (type_hors_champ/1) ; l'occurrence d'un atome se déduit des positions de ses variables, de l'arbre et du texte, non d'une provenance écrite
     par le compilateur ; un mot qui porte la variable d'une entité est représenté même si aucun atome n'en porte la forme.  */
-:- module(bilan_mots, [ bilan_des_mots/5, reste_non_represente/5, type_hors_champ/2 ]).
+:- module(bilan_mots, [ bilan_des_mots/5, reste_non_represente/5, type_hors_champ/2, bilan_par_couverture/5 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -158,6 +158,50 @@ categorie_propre(Ctx, Occ, M, Cat) :-
     ;   represente(Ctx, Occ, M, Comment), forme_de_degre_portee(Ctx, Occ, M) -> Cat = represente(Comment)
     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
+    ).
+
+% bilan_par_couverture(+Langue, +Type, +Phrases, :Couverture, -Bilan) : le même bilan, la représentation étant jugée par l'appelant (FDEF,
+% socle/fidelite_definitions.pl) : les dispenses (de position, de fonction, de fréquence, avec l'héritage M1 des unités) et la classe du
+% reste sont celles de ce module ; il n'y a ni suffisante ni héritage de la représentation par unité. call(Couverture, P, Mots, Positions,
+% Mot, Categorie) réussit si l'occurrence Mot de la phrase P est portée, marque de lien, ou suit une dispense : Categorie est alors donnée.
+% FDEF-10 (SPEC_FIDELITE_DEFINITIONS.md, § 14) : ici seulement, et dans la partie propre (Type autre que aspect), un mot d'altérité
+% (necessaire_separee:autre/2, les deux langues réunies) n'est dispensé ni comme métalangage en tête ni par sa fonction : « other » comme
+% « autre ». En tête d'un aspect il reste du métalangage (il renvoie aux notations sœurs, comme « specific aspects »). bilan_des_mots/5 ne
+% change pas.
+:- meta_predicate bilan_par_couverture(+, +, +, 5, -).
+bilan_par_couverture(L, Type, Ph, Couverture, Bilan) :-
+    must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph),
+    findall(B, ( b_setval(definitions_langue, L), phrases_par_couverture(ctx(L, Type, Ph, []), Ph, Couverture, B) ), [Bilan]).
+
+phrases_par_couverture(Ctx, Ph, Couverture, Bilan) :-
+    findall(P-Ms, nth1(P, Ph, phrase(Ms)), Phrases), same_length(Ph, Phrases),
+    maplist(phrase_par_couverture(Ctx, Couverture), Phrases, Parts),
+    append(Parts, Bilan).
+phrase_par_couverture(Ctx, Couverture, P-Ms, Entrees) :-
+    Ctx = ctx(_, Type, _, _),
+    dispenses_positionnelles(Type, P, Ms, Positions0),
+    (   Type == aspect -> Positions = Positions0 ; exclude(alterite_en_tete(Ms), Positions0, Positions) ),
+    maplist(avec_tete_d_unite(Ms), Ms, Paires),
+    maplist(entree_par_couverture(Ctx, Couverture, P, Ms, Positions), Paires, Entrees).
+entree_par_couverture(Ctx, Couverture, P, Ms, Positions, M-T, mot(P, I, F, Cat)) :-
+    Ctx = ctx(_, Type, _, _),
+    M = mot(I, F, _, _, _, _, _, _, _),
+    (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe)
+    ;   \+ ( Type \== aspect, alterite(F) ), fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
+    ;   I \== T, tete_dispensee(Ctx, Couverture, P, Ms, Positions, T, Classe), herite_de_la_dispense(Ms, M) -> Cat = dispense(Classe)
+    ;   call(Couverture, P, Ms, Positions, M, Cat0) -> Cat = Cat0
+    ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
+    ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
+    ).
+% un mot d'altérité (« other », « autre ») : le métalangage en tête ne le dispense pas
+alterite(F) :-
+    downcase_atom(F, W),
+    once(( necessaire_separee:autre(_, Formes), memberchk(W, Formes) )).
+alterite_en_tete(Ms, I-metalangage_en_tete) :- memberchk(mot(I, F, _, _, _, _, _, _, _), Ms), alterite(F).
+tete_dispensee(Ctx, Couverture, P, Ms, Positions, T, Classe) :-
+    tete_de(Ms, T, M),
+    (   fonction_dispensee(Ms, M, Classe) -> true
+    ;   \+ call(Couverture, P, Ms, Positions, M, _), adverbe_de_frequence(Ctx, M), Classe = frequence
     ).
 
 % --- les unités (fixed, flat, goeswith) -------------------------------------------------------------------------------

@@ -24,6 +24,12 @@
     énumérations, noms à majuscule) et non le lecteur des textes, qui n'est pas fait pour eux (même langage, pas même
     analyseur : FONDEMENTS § 3.1) ; celle des scènes passe par le lecteur des textes, et sa justesse se mesure.
 
+    definition_tracee(+N, +Langue, -Def, -Trace)
+        la même construction (FDEF-0) : Trace, liste de u(Groupe, Alternative, Unite, Origine), dit d'où vient chaque unité de
+        Def ; Origine : les occurrences o(Partie, Phrase, Rang) qui l'ont créée (le titre qui précède un nom porté compris),
+        ou heritee, biographie, parenthese(I) (I : le rang de la parenthèse facultatif parmi celles de la partie propre).
+        definition/3 est la projection de cette trace : une seule construction.
+
     definition(+N, +Langue, -Def)
         Def = def(Type, Conditions, Marques)
         Conditions, termes :
@@ -41,7 +47,7 @@
         hors de la partie propre (aspects, héritage, parenthèses) garde l'union.
         Marques : celles du prétraitement (libelles_iconclass:pretraiter/3) de la partie propre.
 */
-:- module(definitions, [ definition/3, type_libelle/2, exigences_en_union/4 ]).
+:- module(definitions, [ definition/3, type_libelle/2, exigences_en_union/4, definition_tracee/4 ]).
 :- encoding(utf8).
 :- use_module(arbre).
 :- use_module(library(pcre)).
@@ -80,18 +86,28 @@ aspect_type(N, R, T) :-
 %                  prédicat sur l'œuvre)
 %     Compatible   des mots qui ne doivent pas être contredits (la biographie d'un individu)
 %     Contraintes  les conditions structurées de la lecture (conditions/7 : rôles d'une scène, porteur d'un attribut)
-definition(N, L, def(Type, Exige, Compatible, Contraintes, Ms)) :-
+definition(N, L, Def) :- definition_tracee(N, L, Def, _).
+
+definition_tracee(N, L, def(Type, Exige, Compatible, Contraintes, Ms), Trace) :-
     b_setval(definitions_langue, L),
     type_libelle(N, Type),
     libelles_lus:partie(N, L, 1, _, Net, Ms, Ph), !,
     ( conditions(Type, N, L, Net, Ph, Ms, Cs0) -> true ; Cs0 = [] ),
-    exigences_propres(Type, L, Ph, Cs0, Ms, E00),
+    exigences_propres(Type, L, Net, Ph, Cs0, Ms, E00),
     exigences_hors_partie_propre(Type, N, L, Ms, Autres),
     coordonner_exigences(Type, L, Ph, Autres, E00, E0),
-    append(E0, Autres, Exige),
-    Exige \== [],
+    append(E0, Autres, Groupes),
+    Groupes \== [],
+    sans_traces(Groupes, Exige),
+    trace_des_groupes(Groupes, Trace),
     findall(W, member(compatible(_, W), Cs0), Compatible),
     exclude(non_structurel, Cs0, Contraintes).
+
+% La construction porte les origines : un groupe un_de([Alternative…]), une alternative : une liste d'Unite-Origine
+sans_traces(Gs, Es) :- maplist(groupe_sans_traces, Gs, Es).
+groupe_sans_traces(un_de(As0), un_de(As)) :- maplist(pairs_keys, As0, As).
+trace_des_groupes(Gs, Trace) :-
+    findall(u(G, A, U, O), ( nth1(G, Gs, un_de(As)), nth1(A, As, Al), member(U-O, Al) ), Trace).
 
 % (la tête, les noms et les propriétés du référent principal r sont déjà dans Exige ; ceux des autres référents, un
 % complément « with a child », un porteur « of Cupid », restent : la projection en vérifie la structure)
@@ -103,7 +119,7 @@ non_structurel(C) :- C =.. [F, r|_], memberchk(F, [tete, nom, propriete]).
 exigences_hors_partie_propre(Type, N, L, Marques, Groupes) :-
     exigences_d_aspects(N, L, E1),
     heritage(Type, N, L, Hs),
-    findall(un_de([[nom(Ks)]]), member(personne(Ks), Hs), E2),
+    findall(un_de([[nom(Ks)-heritee]]), member(personne(Ks), Hs), E2),
     exigences_de_parentheses(L, Marques, E3),
     append([E1, E2, E3], Groupes).
 
@@ -118,49 +134,61 @@ genre_hors_domaine(N, L) :-
 % toute la distinction de la notation (« (female) » d'une lettre doublée, « (doctrine on) ») : elle est exigée (sûr
 % d'abord ; quand elle n'est qu'un détail, « (high) hill », la définition n'est que trop forte). Ses mots pleins, tous.
 exigences_de_parentheses(L, Ms, Gs) :-
-    findall(un_de([Us]), ( member(facultatif(C), Ms), mots_de_parenthese(L, C, Us), Us \== [] ), Gs).
+    findall(C, member(facultatif(C), Ms), Cs),
+    findall(un_de([UOs]), ( nth1(K, Cs, C), mots_de_parenthese(L, C, Us), Us \== [],
+                            findall(U-parenthese(K), member(U, Us), UOs) ), Gs).
 mots_de_parenthese(L, C, Us) :-
-    split_string(C, " ,;:/", " ,;:/.()'", Ps), exclude(==(""), Ps, Ps1),
-    findall(mot(W), ( member(P0, Ps1), atom_string(P, P0), \+ mot_ferme(P), alphabetique(P), \+ metalangage(P),
-                      downcase_atom(P, Pm), lemme_simple(L, Pm, W) ), Us0), list_to_set(Us0, Us).
+    jetons_de_parenthese(C, Ps),
+    findall(mot(W), ( member(P, Ps), jeton_lu(P), downcase_atom(P, Pm), lemme_simple(L, Pm, W) ), Us0), list_to_set(Us0, Us).
+% les jetons d'une parenthèse ; jeton_lu/1 : celui qui donne une unité (les autres ne peuvent pas être jugés : FDEF-5)
+jetons_de_parenthese(C, Ps) :-
+    split_string(C, " ,;:/", " ,;:/.()'", Ps0), exclude(==(""), Ps0, Ps1), maplist([S, P]>>atom_string(P, S), Ps1, Ps).
+jeton_lu(P) :- \+ mot_ferme(P), alphabetique(P), \+ metalangage(P).
 lemme_simple(en, P, W) :- ( lemmes_nom(P, [W|_]) -> true ; W = P ), !.
 lemme_simple(_, P, P).
 
 % --- Ce que la partie propre exige, par type -------------------------------------------------------------------------
 
-exigences_propres(rubrique, _, _, _, _, []).
-exigences_propres(individu, _, _, Cs, _, [un_de([[nom(a_remplir)]])]) :- memberchk(nom(_, a_remplir), Cs), !.
-exigences_propres(Type, _, _, Cs, _, [un_de([[nom(Ks)]])]) :-
+exigences_propres(rubrique, _, _, _, _, _, []).
+exigences_propres(individu, _, _, _, Cs, _, [un_de([[nom(a_remplir)-biographie]])]) :- memberchk(nom(_, a_remplir), Cs), !.
+exigences_propres(Type, _, _, _, Cs, _, [un_de([[nom(Ks)-biographie]])]) :-
     memberchk(Type, [individu, recit]), !, memberchk(nom(_, Ks), Cs), Ks \== a_remplir.
-exigences_propres(concept, L, Ph, Cs, _, [un_de(Alts)]) :- !,
+exigences_propres(concept, L, Net, Ph, Cs, _, [un_de(Alts)]) :- !,
     ( memberchk(concept(Tetes), Cs) -> true ; Tetes = [] ),
-    findall([nom([K])], member(nom(_, [K]), Cs), Ts),
-    mots(Ph, Ws), segments(Ws, Ss),
-    findall(A, ( member(S, Ss), \+ cite(S), unites(L, S, A), A \== [] ), As0),
-    ( As0 == [] -> findall([mot(T)], member(T, Tetes), As1) ; As1 = As0 ),
+    mots(Ph, Ws),
+    titres_cites(Net, Ph, Titres), findall([nom([K])-Os], member(K-Os, Titres), Ts),
+    segments(Ws, Ss),
+    findall(A, ( member(S, Ss), \+ cite(S), unites_tracees(L, 1, S, A), A \== [] ), As0),
+    (   As0 == [] -> tetes_de_concept(L, Ws, Paires), maplist(unite_de_la_tete(Paires), Tetes, As1) ; As1 = As0 ),
     append(As1, Ts, Alts), Alts \== [].
-exigences_propres(attribut, L, Ph, Cs, _, [un_de(Alts)|Porteur]) :- !,
+exigences_propres(attribut, L, _, Ph, Cs, _, [un_de(Alts)|Porteur]) :- !,
     mots(Ph, Ws), defini(Ws, D), segments_complets(L, D, Ss),
-    findall(A, ( member(S, Ss), unites(L, S, A), A \== [] ), Alts), Alts \== [],
-    (   memberchk(nom(p, Ks), Cs) -> Porteur = [un_de([[nom(Ks)]])]
-    ;   memberchk(tete(p, Ws2), Cs) -> findall([mot(W)], member(W, Ws2), Ap), Porteur = [un_de(Ap)]
+    findall(A, ( member(S, Ss), unites_tracees(L, 1, S, A), A \== [] ), Alts), Alts \== [],
+    (   memberchk(nom(p, Ks), Cs) -> porteur_d_attribut(Ws, [nom(p, Ks)-Os], _), Porteur = [un_de([[nom(Ks)-Os]])]
+    ;   memberchk(tete(p, Ws2), Cs) -> porteur_d_attribut(Ws, [tete(p, Ws2)-Os], _),
+        findall([mot(W)-Os], member(W, Ws2), Ap), Porteur = [un_de(Ap)]
     ;   Porteur = []
     ).
-exigences_propres(Type, L, Ph, _, _, Groupes) :-          % classe, genre, scène
-    alternatives_par_segment(Type, L, Ph, _, _, Paires),
+exigences_propres(Type, L, _, Ph, _, _, Groupes) :-          % classe, genre, scène
+    alternatives_tracees(Type, L, Ph, _, _, Paires),
     pairs_values(Paires, As),
     As \== [],
     (   Type == scene -> findall(un_de([A]), member(A, As), Groupes)      % une scène : tout ensemble
     ;   Groupes = [un_de(As)]                                              % une classe, un genre : l'une des têtes
     ).
 
+unite_de_la_tete(Paires, T, [mot(T)-Os]) :- findall(O, member(T-O, Paires), Os0), sort(Os0, Os), Os \== [].
+
 % alternatives_par_segment(+Type, +L, +Ph, -Mots, -Definis, -Paires) : Mots, tous les mots de la phrase lue ; Definis, ceux
 % que le libellé définit (pour une classe : après le dernier « : ») ; Paires, I-Alternative pour chaque segment I (au
 % numéro des segments de Definis) qui a des unités
 alternatives_par_segment(Type, L, Ph, Ws0, Ws, Paires) :-
+    alternatives_tracees(Type, L, Ph, Ws0, Ws, Tracees),
+    findall(I-A, ( member(I-A0, Tracees), pairs_keys(A0, A) ), Paires).
+alternatives_tracees(Type, L, Ph, Ws0, Ws, Paires) :-
     mots(Ph, Ws0), ( Type == classe -> defini(Ws0, Ws) ; Ws = Ws0 ),
     ( Type == scene -> segments(Ws, Ss) ; segments_complets(L, Ws, Ss) ),
-    findall(I-A, ( nth1(I, Ss, S), unites(L, S, A0), genres(Type, A0, A), A \== [] ), Paires).
+    findall(I-A, ( nth1(I, Ss, S), unites_tracees(L, 1, S, A0), genres(Type, A0, A), A \== [] ), Paires).
 
 % --- La coordination des classes (docs/preuves/COORDINATION_DE_CLASSE.md) --------------------------------------------
 
@@ -184,7 +212,7 @@ coordonner_exigences(_, _, _, _, Exigences, Exigences).
 % par coordination (une seule, sauf juxtaposition de coordinations) de termes, chacun la liste non vide de ses alternatives ;
 % Juxtaposees, les alternatives des segments hors des coordinations. Échoue sans coordination à exiger
 termes_coordonnes(Type, L, Ph, Groupes, Juxtaposees) :-
-    alternatives_par_segment(Type, L, Ph, Ms, Ws, Paires),
+    alternatives_tracees(Type, L, Ph, Ms, Ws, Paires),
     analyser_coordination(L, Ms, Ws, Conjonction, _),
     coordinations(Conjonction, Coordinations, Hors), !,
     findall(G, ( member(Termes, Coordinations),
@@ -202,9 +230,11 @@ choisir_un_terme([Groupe|Groupes], Alts) :- member(A, Groupe), choisir_un_terme(
 termes_de_la_partie_propre(N, L, Type, Groupes, Juxtaposees) :-
     b_setval(definitions_langue, L),
     (   libelles_lus:partie(N, L, 1, _, _, _, Ph) -> true ; existence_error(analyse_du_libelle, N-L) ),
-    (   termes_coordonnes(Type, L, Ph, Groupes, Juxtaposees) -> true
+    (   termes_coordonnes(Type, L, Ph, Groupes0, Juxtaposees0) -> true
     ;   throw(error(definition_incoherente(N-L, sans_coordination), context(definitions:termes_de_la_partie_propre/5, _)))
-    ).
+    ),
+    maplist([G0, G]>>maplist(pairs_keys, G0, G), Groupes0, Groupes),
+    maplist(pairs_keys, Juxtaposees0, Juxtaposees).
 
 alternatives_des_segments(Is, Paires, Alts) :- findall(A, ( member(I, Is), memberchk(I-A, Paires) ), Alts).
 
@@ -213,9 +243,11 @@ alternatives_des_segments(Is, Paires, Alts) :- findall(A, ( member(I, Is), membe
 % règle A11, qui dépend des autres groupes de la définition, n'est pas appliquée ici : genre_hors_domaine/2)
 groupes_de_la_partie_propre(N, L, Type, Union, Coordonnes) :-
     b_setval(definitions_langue, L),
-    (   libelles_lus:partie(N, L, 1, _, _, Ms, Ph) -> true ; existence_error(analyse_du_libelle, N-L) ),
-    exigences_propres(Type, L, Ph, [], Ms, Union),
-    coordonner_exigences(Type, L, Ph, [], Union, Coordonnes).
+    (   libelles_lus:partie(N, L, 1, _, Net, Ms, Ph) -> true ; existence_error(analyse_du_libelle, N-L) ),
+    exigences_propres(Type, L, Net, Ph, [], Ms, Union0),
+    coordonner_exigences(Type, L, Ph, [], Union0, Coordonnes0),
+    sans_traces(Union0, Union),
+    sans_traces(Coordonnes0, Coordonnes).
 
 % exigences_en_union(+N, +L, +Def, -Exigences) : les groupes de la définition Def de (N, L) avec la coordination relue en union,
 % comme avant le renforcement (le typage de K lit les têtes ici : R7). L'union est recalculée depuis la lecture du libellé
@@ -617,8 +649,9 @@ entree_lexicale(en, P) :- wordnet:s(_, _, P, _, _, _), !.
 entree_lexicale(fr, P) :- ressources:wolf(_, P), !.
 
 % dans un libellé de genre, les mots de la représentation sont des prédicats sur l'œuvre
-genres(genre, A0, A) :- !, maplist(genre_unite, A0, A).
+genres(genre, A0, A) :- !, maplist(genre_unite_tracee, A0, A).
 genres(_, A, A).
+genre_unite_tracee(U0-O, U-O) :- genre_unite(U0, U).
 genre_unite(mot(W), genre(W)) :- ( libelles_iconclass:genre(W) ; libelles_iconclass:genre_mode(W) ), !.
 genre_unite(U, U).
 
@@ -628,11 +661,23 @@ genre_unite(U, U).
 % personne elle-même : ses mots ne sont pas une condition nouvelle)
 exigences_d_aspects(N, L, Gs) :-
     mots_du_gabarit_de_personne(N, L, Mg),
-    findall(un_de(As), ( libelles_lus:partie(N, L, R, gabarit, Net, _, Ph), R > 1, \+ lettres_doublees(Net),
-                         mots(Ph, Ws), segments_complets(L, Ws, Ss),
-                         findall(A, ( member(S, Ss), unites(L, S, A0), exclude(impliquee(Mg), A0, A1),
-                                      maplist(genre_unite, A1, A), A \== [] ), As),      % « portrayed » : sur l'œuvre
+    findall(un_de(As), ( segments_d_aspect(N, L, R, Ss),
+                         findall(A, ( member(S, Ss), unites_tracees(L, R, S, A0), exclude(impliquee_tracee(Mg), A0, A1),
+                                      maplist(genre_unite_tracee, A1, A), A \== [] ), As),      % « portrayed » : sur l'œuvre
                          As \== [] ), Gs).
+segments_d_aspect(N, L, R, Ss) :-
+    libelles_lus:partie(N, L, R, gabarit, Net, _, Ph), R > 1, \+ lettres_doublees(Net),
+    mots(Ph, Ws), segments_complets(L, Ws, Ss).
+impliquee_tracee(Mg, U-_) :- impliquee(Mg, U).
+
+% occurrences_impliquees(+N, +L, -Occs) : les occurrences des unités d'aspect que la personne implique (impliquee/2) : écartées de la
+% définition, elles sont dispensées par le bilan de FDEF
+occurrences_impliquees(N, L, Occs) :-
+    b_setval(definitions_langue, L),
+    mots_du_gabarit_de_personne(N, L, Mg),
+    findall(O, ( segments_d_aspect(N, L, R, Ss), member(S, Ss), unites_tracees(L, R, S, A0), member(U-Os, A0), impliquee(Mg, U),
+                 member(O, Os) ), Occs0),
+    sort(Occs0, Occs).
 
 impliquee(Mg, mot(W)) :- memberchk(W, Mg), !.
 impliquee(Mg, mot(W)) :- atomic_list_concat(Ps, ' ', W), Ps = [_, _|_], forall(member(P, Ps), ( memberchk(P, Mg) ; mot_ferme(P) )).
@@ -649,24 +694,65 @@ mots_du_gabarit_de_personne(N, L, Mg) :-
 
 % les unités d'un segment : ses noms propres (une suite de mots à majuscule, un nom), ses composés (WordNet en
 % anglais, mots clés d'Iconclass en français), ses mots pleins ; ni mots des classes fermées, ni ponctuation
-unites(L, S, Us) :-
-    noms(S, Ks), findall(nom([K]), member(K, Ks), Un),
+unites_tracees(L, R, S, Us) :-
+    noms_traces(R, S, Ks), findall(nom([K])-Os, member(K-Os, Ks), Un),
     findall(I, ( member(M, S), propre(M), M = mot(I, _, _, _, _, _, _, _, _) ), Ip),
-    unites_mots(L, S, S, Ip, Um),
-    append(Un, Um, Us0), list_to_set(Us0, Us).
+    unites_mots(L, R, S, S, Ip, Um),
+    append(Un, Um, Us0), fusionner_unites(Us0, Us).
+
+% les noms d'une suite de mots (noms/2), chacun avec les occurrences de ses suites et le titre qui les précède (« saint Luc » : D3,
+% le titre d'un nom porté est porté avec l'appellation)
+noms_traces(R, S, KOs) :-
+    findall(K-Os, ( suite_propre(S, Suite), noms_de(Suite, K), occurrences_du_nom(R, S, Suite, Os) ), Paires0),
+    keysort(Paires0, Paires), group_pairs_by_key(Paires, Groupes),
+    findall(K-Os, ( member(K-Oss, Groupes), append(Oss, Os0), sort(Os0, Os) ), KOs).
+occurrences_du_nom(R, S, Suite, Os) :-
+    findall(I, member(mot(I, _, _, _, _, _, _, _, _), Suite), Is0),
+    Suite = [mot(I0, _, _, _, _, _, _, _, _)|_],
+    titres_avant(S, I0, Ts), append(Ts, Is0, Is), occurrences(R, Is, Os).
+titres_avant(S, I0, Ts) :-
+    I1 is I0 - 1,
+    (   memberchk(mot(I1, F, _, _, _, _, _, _, _), S)
+    ->  (   F == '.' -> titres_avant(S, I1, Ts)
+        ;   titre(F) -> Ts = [I1]
+        ;   Ts = []
+        )
+    ;   Ts = []
+    ).
+occurrences(R, Is, Os) :- findall(o(R, 1, I), member(I, Is), Os0), sort(Os0, Os).
+
+% les unités sans doublon, dans l'ordre de leur première venue ; les origines d'une même unité sont réunies
+fusionner_unites([], []).
+fusionner_unites([U-O0|T], [U-O|R]) :-
+    partition(meme_unite(U), T, Memes, Autres),
+    pairs_values(Memes, Os), append([O0|Os], O1), sort(O1, O),
+    fusionner_unites(Autres, R).
+meme_unite(U, V-_) :- U == V.
 
 % le métalangage d'Iconclass (« specific aspects », « etc. », « other ») ne décrit pas l'image : il n'est pas exigé
 metalangage(F) :- downcase_atom(F, W), memberchk(W, [aspect, aspects, specific, etc, other, others, autre, autres, aspects]).
 
-unites_mots(_, _, [], _, []).
-unites_mots(L, S, [M|Ms], Couverts, Us) :-
+unites_mots(_, _, _, [], _, []).
+unites_mots(L, R, S, [M|Ms], Couverts, Us) :-
     M = mot(I, F, _, _, _, _, _, _, _),
     (   ( memberchk(I, Couverts) ; mot_ferme(F) ; \+ alphabetique(F) ; titre(F) ; metalangage(F) )
-    ->  unites_mots(L, S, Ms, Couverts, Us)
+    ->  unites_mots(L, R, S, Ms, Couverts, Us)
     ;   compose_couvrant(L, S, M, W, Cv)
-    ->  append(Couverts, Cv, C1), Us = [mot(W)|Us1], unites_mots(L, S, Ms, C1, Us1)
-    ;   lemme(M, W), Us = [mot(W)|Us1], unites_mots(L, S, Ms, Couverts, Us1)
+    ->  append(Couverts, Cv, C1), portee_du_compose(L, S, M, W, Cv, Suite), occurrences(R, [I|Suite], Os),
+        Us = [mot(W)-Os|Us1], unites_mots(L, R, S, Ms, C1, Us1)
+    ;   lemme(M, W), occurrences(R, [I], Os), Us = [mot(W)-Os|Us1], unites_mots(L, R, S, Ms, Couverts, Us1)
     ).
+
+% les mots (après le premier) que le composé W épelle : ceux que compose_couvrant/5 dit couverts en anglais ; en français, la suite qui
+% donne W (compose/4) : le nombre de mots passés par la construction (Cv) est calculé sur les mots de W, qui peut en compter d'autres
+% qu'elle (élision) : l'origine ne dit que ce que le composé contient
+portee_du_compose(en, _, _, _, Cv, Cv).
+portee_du_compose(fr, S, M, W, _, Is) :-
+    once(( append(_, [M|Ap], S),
+           between(1, 3, K), length(Suite, K), append(Suite, _, Ap),
+           findall(F, member(mot(_, F, _, _, _, _, _, _, _), [M|Suite]), Fs),
+           joindre(Fs, W0), downcase_atom(W0, W1), re_replace("’"/g, "'", W1, W2), atom_string(W, W2),
+           findall(J, member(mot(J, _, _, _, _, _, _, _, _), Suite), Is) )).
 
 % un composé dont M est le premier mot, et les mots qu'il couvre
 compose_couvrant(en, S, M, W, Cv) :-
@@ -927,9 +1013,8 @@ conditions(individu, N, L, _, Ph, Ms, Cs) :-
 
 conditions(recit, N, L, Net, Ph, Ms, Cs) :- conditions(individu, N, L, Net, Ph, Ms, Cs).
 conditions(attribut, _, L, _, Ph, _, [porteur(r, p)|Cs]) :-
-    mots(Ph, Ws), avant_deux_points(Ws, Av), defini(Ws, D),
-    ( noms(Av, [K|_]) -> Porteur = [nom(p, [K])] ; append(_, [mot(_, De, _, _, _, _, _, _, _)|Ap], Av), downcase_atom(De, Dm),
-      memberchk(Dm, [of, de, du, des]), include(nominal, Ap, [T|_]) -> lemme(T, W), Porteur = [tete(p, [W])] ; Porteur = [] ),
+    mots(Ph, Ws), defini(Ws, D),
+    porteur_d_attribut(Ws, PorteurTrace, T), pairs_keys(PorteurTrace, Porteur),
     segments(D, Ss),
     findall(Te, ( member(S, Ss), tete_segment(L, S, T, _, _), lemme_de_tete(L, S, T, Te) ), Tetes0), sort(Tetes0, Tetes),
     Tetes \== [],
@@ -939,12 +1024,31 @@ conditions(genre, _, L, _, Ph, _, [genre(Tetes)]) :-
     findall(Te, ( member(S, Ss), ( tete_segment(L, S, T, _, _) -> true ; member(T, S), T = mot(_, _, _, 'VERB', _, _, _, _, _) ),
                   lemme(T, Te) ), Tetes0), sort(Tetes0, Tetes).
 conditions(concept, _, L, Net, Ph, _, [concept(Tetes)|Ns]) :-
-    mots(Ph, Ws), segments(Ws, Ss),
-    findall(Te, ( member(S, Ss), \+ cite(S), tete_segment(L, S, T, _, _), lemme(T, Te) ), Tetes0), sort(Tetes0, Tetes),
-    findall(nom(r, [K]), titre_cite(Net, K), Ns).
+    mots(Ph, Ws),
+    tetes_de_concept(L, Ws, Paires), pairs_keys(Paires, Tetes0), sort(Tetes0, Tetes),
+    titres_cites(Net, Ph, Titres), findall(nom(r, [K]), member(K-_, Titres), Ns).
 conditions(scene, _, L, Net, Ph, _, [assertions(Fs)]) :-
     interpretation:interpreter(Net, L, description, Ph, Fs0),
     include(utile, Fs0, Fs).
+
+% le porteur d'un attribut, avec ses occurrences : [nom(p, [K])-Os], [tete(p, [W])-Os] ou [] ; T : le nom du porteur « of … »
+% (libre sinon). Comportement d'origine conservé (definition/3 est identique) et à revoir hors de FDEF : conditions/7 lit les têtes
+% des segments avec ce T lié, donc un porteur « of … » dont le nom n'est pas la tête d'un segment fait échouer la condition (plus de
+% porteur)
+porteur_d_attribut(Ws, Porteur, T) :-
+    avant_deux_points(Ws, Av),
+    (   noms_traces(1, Av, [K-Os|_]) -> Porteur = [nom(p, [K])-Os]
+    ;   append(_, [mot(_, De, _, _, _, _, _, _, _)|Ap], Av), downcase_atom(De, Dm),
+        memberchk(Dm, [of, de, du, des]), include(nominal, Ap, [T|_])
+    ->  lemme(T, W), T = mot(I, _, _, _, _, _, _, _, _), Porteur = [tete(p, [W])-[o(1, 1, I)]]
+    ;   Porteur = []
+    ).
+
+% les têtes des segments non cités d'un concept, chacune avec son occurrence
+tetes_de_concept(L, Ws, Paires) :-
+    segments(Ws, Ss),
+    findall(Te-o(1, 1, I), ( member(S, Ss), \+ cite(S), tete_segment(L, S, T, _, _), lemme(T, Te),
+                             T = mot(I, _, _, _, _, _, _, _, _) ), Paires).
 
 % une variante entre parenthèses est un nom propre (en anglais, au sens de WordNet : « (Black) » n'en est pas un)
 % (en anglais, aucun de ses mots n'est un mot commun de WordNet : « (Black) » n'est pas une variante, « (Heracles) »,
@@ -1224,10 +1328,15 @@ tete_d_aspect(genre, _, S, T) :- member(T, S), lemme(T, W), ( libelles_iconclass
 tete_d_aspect(_, L, S, T) :- tete_segment(L, S, T, _, _).
 % un segment entre guillemets (un titre de Ripa : « 'Solitudine' »)
 cite(S) :- member(mot(_, F, _, _, _, _, _, _, _), S), memberchk(F, ['\'', '‘', '’', '"']), !.
-titre_cite(Net, K) :-
+% titres_cites(+Net, +Phrases, -Paires) : K-Occurrences pour chaque titre cité ; ses mots sont ceux que ses positions dans Net
+% recoupent (positions en caractères, comme celles de la lecture), dans toutes les phrases de la partie (l'analyseur peut couper le
+% libellé avant le titre) : un mot qu'il colle au guillemet (« Sapientia' ») est un mot du titre
+titres_cites(Net, Ph, Paires) :-
     atom_string(Net, S),                         % une apostrophe entre deux lettres (« dell'Ingegno ») n'est pas un guillemet
-    re_foldl(cite_, "(?<!\\w)'(?<t>(?:[^']|(?<=\\w)'(?=\\w))+)'(?!\\w)", S, [], Ks0, []),
-    member(K1, Ks0), raisonnement:normaliser_nom(K1, K).
+    re_foldl(cite_, "(?<!\\w)'(?<t>(?:[^']|(?<=\\w)'(?=\\w))+)'(?!\\w)", S, [], Ps, [capture_type(range)]),
+    findall(K-Os, ( member(De-Lg, Ps), sub_string(S, De, Lg, _, K1), raisonnement:normaliser_nom(K1, K),
+                    Fin is De + Lg,
+                    findall(o(1, P, I), ( nth1(P, Ph, phrase(Ms)), member(mot(I, _, _, _, _, _, _, D, F), Ms), D < Fin, F > De ), Os) ), Paires).
 cite_(M, A, [T|A]) :- get_dict(t, M, T).
 
 utile(F) :- F =.. [P|_], memberchk(P, [entite, nom, propriete, evenement, role, relation, modalite, polarite, alternative,

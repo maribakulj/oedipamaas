@@ -1119,3 +1119,50 @@ Limites :
   statut reste `partielle`.
 
 Mesure : `docs/mesures/GENRE_OEUVRE_3112.md`.
+
+## 16. FDEF : la fidélité propre d'une définition (01/01)
+
+FCR (§ 13) juge la requête : un mot qu'elle perd interdit `compilee`. FDEF juge la **définition** elle-même, sans lire la requête : une
+définition `compilee` doit dire tout ce que le libellé exige, avec sa structure. C'est l'exigence, pas une garantie : rester `compilee` après FDEF ne
+certifie pas la fidélité (seuils du jugement aveugle non tenus, `docs/mesures/FDEF_0101.md`). Module `socle/fidelite_definitions.pl`, appelé par
+`compiler_definitions.pl` après FCR ; il ne fait que retirer (`compilee` devient au plus `partielle`), et ses raisons s'ajoutent après les
+précédentes. `definition/3`, `sens/5` et `requetes_index.pl` ne changent pas.
+
+- **La trace.** `definitions.pl` rend chaque unité avec les occurrences des mots qui la font (`definition_tracee/4`) ; `definition/3` en est la
+  projection. La trace doit rendre exactement la définition examinée, sinon l'examen est impossible.
+- **Les mots.** Chaque mot des parties lues est dispensé (les règles de `bilan_mots.pl`, par `bilan_par_couverture/5` ; en plus, dans un aspect,
+  les mots du gabarit de la personne, et la lettre doublée), porté, marque de lien, ou dans le reste (`mot_non_porte`). Un comparatif ou un
+  superlatif dont la forme diffère du lemme n'est porté que par sa forme.
+- **La polarité.** Une unité exigée dont le lecteur nie l'occurrence (« man without shadow ») : `unite_niee_exigee`.
+- **Les liens.** Un arc de l'arbre entre deux mots portés qui n'est ni interne à une unité, ni écrit par une contrainte, et le lien de chaque
+  groupe qui ne vient pas de la partie propre (aspect, personne héritée, parenthèse) : `lien_non_porte`.
+- **Les critères des requêtes**, appelés sans la requête : union non reconnue (`coordination_non_resolue`, C1), contexte avant « : » non
+  impliqué (C5), exclusion et résiduel (C6). Une parenthèse exigée dont des mots ne donnent pas d'unité : `parenthese_non_examinee`.
+- **Examen impossible** (trace différente, lecture absente, exception, échec) : `detecteur_en_erreur(fdef, E)` ou `detecteur_en_echec(fdef)`,
+  compté et imprimé ; les erreurs de ressource, l'abandon et l'arrêt sont relancés.
+
+L'index écrit pour chaque définition `fidelite(N, L, Lexique, Structure)`, chaque facette valant `complet`, `perte(Raisons)`,
+`hors_champ(Motif)` ou `impossible(Raison)` ; `statut/4` garde sa forme.
+
+**v0.3** (spécification § 14, après le jugement à l'aveugle de la v0.2 ; chaque règle ne fait que retirer) :
+
+- **La notice (FDEF-8).** La partie propre d'un individu ou d'un récit a le même bilan des mots que les autres. Sont portés les mots qui
+  écrivent l'un des noms admis par la définition (titre précédent compris ; « & », « and » et « et » se valent), dans l'ordre de la clé.
+  S'il reste un mot : `notice_non_examinee(Formes)`. Les liens et la polarité de la notice ne sont pas examinés : la facette de structure
+  reste `hors_champ(biographie)` quand rien d'autre n'est exigé ; la facette lexicale vaut `complet` quand la notice est réduite au nom.
+- **Le nom d'un autre référent (FDEF-9).** Un nom admis, strictement contenu (en mots) dans le nom-clé de la notation, quand la forme de la
+  clé dit un autre référent : membre d'une coordination (&, and, et), groupe dit avec un numéral cardinal (en chiffres ou en lettres ; un
+  chiffre romain n'en est pas un), possesseur (génitif, ou X de « R of X »). Raison `nom_d_un_autre_referent(Nom, Cle)`.
+- **« other », « autre » (FDEF-10).** Dans la partie propre, un mot d'altérité n'est dispensé ni comme métalangage en tête ni par sa
+  fonction, dans les deux langues. En tête d'un aspect, il reste du métalangage (il renvoie aux notations sœurs, comme « specific aspects »).
+
+Limites :
+- la polarité est celle du lecteur, avec ses erreurs ;
+- une parenthèse n'a pas d'arbre : ses liens et le degré de ses mots ne sont pas jugés ;
+- un lien écrit par une contrainte compte pour la définition, que la projection le vérifie ou non ;
+- le choix des sens et la portée d'une épithète sur une coordination ne sont pas examinés ;
+- une épithète ou un titre omis d'un nom (PLINY pour PLINY THE ELDER) n'est pas signalé : même référent, désignation plus vague ;
+- une clé inversée (« MUCIUS, P. ») ne porte pas le nom écrit dans l'ordre naturel (« P. Mucius ») : la notice reste non examinée ;
+- un complément n'est reconnu comme écrit par `complement(r, …)` que si une seule unité de l'alternative est hors du complément.
+
+Mesure : `docs/mesures/FDEF_0101.md`.
