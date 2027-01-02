@@ -1152,14 +1152,14 @@ titre ou une énumération. La v0.1 n'est pas intégrée.
 ### 15.2 v0.2 : l'identité dite par la forme
 
 La présomption `distincts` n'est levée que si l'identité est **dite par la forme**, lue sur les mots et l'arbre de la lecture, sans liste de mots
-(`identites_dites/3`). Pour deux noms N1 puis N2 d'une même classe de `meme` :
+(`identites_dites/3`). Un `meme` entre deux noms N1 puis N2 est **établi** si :
 
 - **(a) épithète** : N1 et N2 contigus, avec au plus un déterminant défini de N2 entre eux (« John the Baptist », « Dieu le Père ») ;
 - **(b) apposition à virgule** : N1, virgule (guillemets ignorés), déterminant défini de N2, des modifieurs de N2 admis, N2 ; N1 n'est le complément
   d'aucun nom ou verbe placé avant lui par une préposition (trait `case` d'un `ADP`, le premier conjoint comptant pour une coordination).
 
-Un « déterminant défini » est un `DET` au trait `Definite=Def`. La fermeture (`lever_etablies/4`) ne se fait que sur les couples établis, à
-l'intérieur d'une classe de `meme`. Tout autre `meme` entre deux noms propres garde `distincts` et donne la raison `identite_non_etablie(N1, N2)`
+Un « déterminant défini » est un `DET` au trait `Definite=Def`. La fermeture (`lever_etablies/4`) ne se fait que sur les `meme` établis : la
+forme sans `meme` ne lève rien, et un `meme` qui passe par un référent sans nom n'établit rien. Tout autre `meme` entre deux noms propres garde `distincts` et donne la raison `identite_non_etablie(N1, N2)`
 (les noms, dans l'ordre du texte ; après l'héritage, la variante écrite dans le libellé), posée en **dernier**, après toutes les corrections
 d'ensemble (`corriger_identites/2` ; `compiler/3`) : une compilation qui serait `compilee` devient `partielle`, une autre reçoit la raison en plus.
 Aucune raison antérieure n'est perdue. La définition d'une notation n'est pas touchée (`compiler_sans_identites/3`). L'état du texte est celui de

@@ -1068,13 +1068,13 @@ distinctions(Ph, Fs, Cs, Ds) :-
     findall(distincts(X, Y), ( member(nom(X, [K1]), Cs), member(nom(Y, [K2]), Cs), X @< Y, K1 \== K2 ), Presumes),
     identites_dites(Ph, Fs, Dites), lever_etablies(Dites, Cs, Presumes, Ds).
 
-% lever_etablies(+Dites, +Atomes, +Ds0, -Ds) : Ds0 sans les distincts(X, Y) dont X et Y sont liés par une chaîne d'identités établies : les couples
-% dits par la forme (Dites) dont les deux membres sont dans la même classe de la fermeture réflexive, symétrique et transitive des meme d'Atomes
+% lever_etablies(+Dites, +Atomes, +Ds0, -Ds) : Ds0 sans les distincts(X, Y) dont X et Y sont liés par une chaîne d'identités établies : les
+% atomes meme d'Atomes entre deux noms dont la forme dit l'identité (Dites). La forme seule, sans meme, ne lève rien ; un meme que la forme ne
+% dit pas, ou qui passe par un référent sans nom, ne compte pas dans la fermeture
 lever_etablies(Dites, Atomes, Ds0, Ds) :-
-    classes_de_meme(Atomes, Classes),
-    include(dans_la_meme_classe(Classes), Dites, Etablies), maplist(comme_meme, Etablies, Memes), classes_de_meme(Memes, Closes),
+    include(identite_etablie(Dites), Atomes, Etablis), classes_de_meme(Etablis, Closes),
     exclude(distinction_dite(Closes), Ds0, Ds).
-comme_meme(X-Y, meme(X, Y)).
+identite_etablie(Dites, C) :- nonvar(C), C = meme(X, Y), ( X @< Y -> memberchk(X-Y, Dites) ; memberchk(Y-X, Dites) ).
 
 % sans_distinctions_dites(+Dites, +Conjonction, -Reste) : la même règle sur la conjonction entière, là où la distribution d'un dépendant réunit des
 % atomes de deux lectures (les distincts de l'une ignorent les meme de l'autre). Seuls comptent les meme de la conjonction même
