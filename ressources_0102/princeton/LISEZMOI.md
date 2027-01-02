@@ -1,0 +1,8 @@
+# morphosemantic-links.xls (liens morphosémantiques de WordNet 3.0, Princeton University)
+
+- **Empreinte SHA-256 :** `6fd954785e04295c62ab7dd81a802f4bc53ce90e39a1fa0e33e23cd3db99068b` (3 415 040 octets). C'est celle que déclare `SHA_MORPHOSEM` dans `.github/workflows/tests.yml`, sur la branche du code.
+- **Source d'origine :** https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls (page « Standoff Files » de WordNet), avec son README `morphosemantic-links-README.txt`.
+- **Pourquoi cette copie :** le 01/01/2027, Princeton ne sert plus le fichier. Le certificat ne couvre plus ce nom d'hôte, et en HTTP la requête est renvoyée vers www.cs.princeton.edu, qui répond 404. La copie de l'Internet Archive refuse les machines de GitHub (429). Cette copie est celle que le projet avait téléchargée à la source et archivée (`/mnt/project-files/ressources_princeton_0101/`). Elle est identique à l'octet.
+- **Licence :** le README de Princeton ne mentionne aucune licence propre à ce fichier. La licence de WordNet 3.0 est reproduite dans `licences/WORDNET_LICENSE.txt`, et ce fichier est une ressource de WordNet 3.0 produite par Princeton. L'hébergement de cette copie a été décidé par la propriétaire du projet le 02/01/2027, en connaissant cette absence de licence écrite. Si Princeton ou un ayant droit le demande, la copie sera retirée.
+- **Attribution :** WordNet, Princeton University. Fellbaum, Christiane, Anne Osherson et Peter E. Clark, « Putting Semantics into WordNet's "Morphosemantic" Links », 2009.
+- **Usage :** la CI du code lit ce fichier à un commit épinglé de cette branche, après Princeton, et en contrôle l'empreinte.
