@@ -1127,7 +1127,9 @@ les deux noms d'un même individu (« God the Father », « John the Baptist »,
 conjonction était insatisfiable, et aucun texte ne pouvait donner le code. La distinction de deux noms est une **présomption** ; l'identité dite par
 le libellé est un **fait** du libellé, qui la lève et n'est jamais levé par elle.
 
-- **Règle DIS.** `distincts(X, Y)` n'est pas posé quand X et Y sont dans la même classe de la fermeture réflexive, symétrique et transitive des
+Ce qui suit est la **v0.1**, dont la lecture à l'aveugle (D-3) a échoué ; la règle en vigueur est la v0.2, à la fin de la section.
+
+- **Règle DIS (v0.1).** `distincts(X, Y)` n'est pas posé quand X et Y sont dans la même classe de la fermeture réflexive, symétrique et transitive des
   `meme` de la même alternative. Tous les autres `distincts` restent, y compris entre un nom hors de la classe et chacun de ses membres. `meme` ne
   change pas.
 - **Où.** À la pose (`distinctions/2`, sur les conditions d'une lecture, qui portent déjà ses `meme`), et là où la distribution d'un dépendant réunit
@@ -1138,5 +1140,34 @@ le libellé est un **fait** du libellé, qui la lève et n'est jamais levé par 
 
 Limite : l'analyseur peut lire une énumération (« Peter, Paul ») comme une apposition ; la requête exige alors que deux individus différents soient le
 même. Elle reste presque insatisfiable par les textes : l'erreur d'identité n'est pas aggravée, elle se mesure (D-3 de la spécification).
+
+Mesure : `docs/mesures/DISTINCTION_0101.md`.
+
+### 15.1 v0.1 : D-3 non tenu
+
+La v0.1 tenait tout `meme` pour un fait du libellé. La lecture à l'aveugle de 73 cas a donné 11 `compilee` vraies sur 13 (fausses : `71X2` en,
+`11D3371` fr) et, sur 60 `partielle`, 27 vraies, 27 fausses, 6 indécidables. Une apposition de l'analyseur est souvent un mauvais rattachement, un
+titre ou une énumération. La v0.1 n'est pas intégrée.
+
+### 15.2 v0.2 : l'identité dite par la forme
+
+La présomption `distincts` n'est levée que si l'identité est **dite par la forme**, lue sur les mots et l'arbre de la lecture, sans liste de mots
+(`identites_dites/3`). Pour deux noms N1 puis N2 d'une même classe de `meme` :
+
+- **(a) épithète** : N1 et N2 contigus, avec au plus un déterminant défini de N2 entre eux (« John the Baptist », « Dieu le Père ») ;
+- **(b) apposition à virgule** : N1, virgule (guillemets ignorés), déterminant défini de N2, des modifieurs de N2 admis, N2 ; N1 n'est le complément
+  d'aucun nom ou verbe placé avant lui par une préposition (trait `case` d'un `ADP`, le premier conjoint comptant pour une coordination).
+
+Un « déterminant défini » est un `DET` au trait `Definite=Def`. La fermeture (`lever_etablies/4`) ne se fait que sur les couples établis, à
+l'intérieur d'une classe de `meme`. Tout autre `meme` entre deux noms propres garde `distincts` et donne la raison `identite_non_etablie(N1, N2)`
+(les noms, dans l'ordre du texte ; après l'héritage, la variante écrite dans le libellé), posée en **dernier**, après toutes les corrections
+d'ensemble (`corriger_identites/2` ; `compiler/3`) : une compilation qui serait `compilee` devient `partielle`, une autre reçoit la raison en plus.
+Aucune raison antérieure n'est perdue. La définition d'une notation n'est pas touchée (`compiler_sans_identites/3`). L'état du texte est celui de
+la lecture qui pose `distincts` (les aspects sont lus sur leur propre texte) ; sans analyse, rien n'est établi.
+
+**Limite des analyses employées** : Stanza étiquette souvent « du », « au », « aux » comme un seul `DET`, sans préposition. La condition de (b) sur
+le complément ne le voit pas (« le devant du Tabernacle, le Hékal » est levé, contrairement à l'exemple de la spécification), et « au » défini
+satisfait (a). Aucune liste de mots n'est ajoutée : question ouverte, voir la mesure. Identités vraies laissées non établies : synonymes entre
+guillemets (`94L3291` fr).
 
 Mesure : `docs/mesures/DISTINCTION_0101.md`.
