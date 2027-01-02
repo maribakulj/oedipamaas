@@ -149,7 +149,8 @@ Première mesure Stanza (code `2e553ebc`) : 156 lignes levées, 216 avec la rais
 Hékal », l'exemple même de la spécification) et `71F2455` fr (« Jephté au Seigneur »). La règle des amalgames (§ 15.2) ne fait que restreindre les
 identités établies : `distincts` n'est retiré que par elles, et la raison ne porte que sur des `distincts` présents ; une ligne sans présomption
 levée ne peut donc pas changer. Les 121 lignes fr levées ou non établies, recompilées avec voisins : 2 changent (`12A4211`, `71F2455`), 119 sont
-identiques à l'index, 14 voisines des deux changées sont identiques.
+identiques à l'index, 14 voisines des deux changées sont identiques. Reconstruction complète ensuite (`--depuis=definitions_index`, code `c6cd9639`) :
+`requetes_index.pl` est identique à l'octet à l'index corrigé par lignes (`2653e735…`) et `definitions_index.pl` à celui de `main`.
 
 ### Limite observée
 
