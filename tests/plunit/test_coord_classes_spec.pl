@@ -3860,10 +3860,11 @@ preparer_le_plafond :-
 finir_le_plafond :- fidelite:effacer_etat_du_registre, retirer_registre.
 
 :- meta_predicate avec_attestation(+, +, 0).
-avec_attestation(requete_compilee(_, _, _, Su, _, _, _, Type/_/_), L, But) :-
+avec_attestation(requete_compilee(N, _, _, Su, _, _, _, Type/_/_), L, But) :-
     signature_famille:signature(Type, Su, Sig),
     setup_call_cleanup(
-        assertz(versions_libelle:versions_attestees([version_attestee(Sig, L,
+        % docs/VERSIONS_LIBELLE.md : une attestation porte la liste figée des notations qu'elle couvre
+        assertz(versions_libelle:versions_attestees([version_attestee(Sig, L, notations([N]),
                     qualification(essai_coord, '2027-01-01', 'tests/plunit/test_coord_classes_spec.pl'))]), Ref),
         But,
         erase(Ref)).
@@ -4003,12 +4004,20 @@ sous_groupe(N-L, G, O) :-
 groupes_fermes(Ms) :- plusieurs_coordinateurs(Ms), \+ separateur_apres_comitatif(Ms).
 
 % defaut_requete(+N-L, -Defaut, -Forte) : Forte = 1 si la suffisante est strictement plus forte
+% La référence est antérieure à SPEC_GENRE (genre_oeuvre_3112) : sa suffisante de genre est lue sous G1 (les seuls mots de genre) ;
+% la nécessaire est inchangée (G3) ; sans mot de genre, G2 est attendu tel quel.
 defaut_requete(N-L, Defaut, Forte) :-
-    once(avant_requete(N, L, S0, Ne0, St0, _)),
+    once(avant_requete(N, L, S00, Ne0, St0, _)),
     suffisante(N, L, S, Ne, St, Rs),
-    juger_suffisante(N-L, S0, S, Forte, D1),
-    premier_defaut([D1, statut(N-L, S0, S, St0, St, Rs), r3(N-L, Rs), necessaire(L, Ne0, Ne), inchangee(N-L, S0-Ne0, S-Ne, Rs),
-                    hors_termes(N-L, S0-Ne0-St0, S-Ne-St, Rs)], Defaut).
+    sous_g1(L, S00, S0),
+    (   S0 == aucune, S00 \== aucune
+    ->  Forte = 0,
+        (   S == aucune, Ne == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre] -> Defaut = aucun
+        ;   Defaut = g2_non_tenu(S00, S-Ne-St-Rs) )
+    ;   juger_suffisante(N-L, S0, S, Forte, D1),
+        premier_defaut([D1, statut(N-L, S0, S, St0, St, Rs), r3(N-L, Rs), necessaire(L, Ne0, Ne), inchangee(N-L, S0-Ne0, S-Ne, Rs),
+                        hors_termes(N-L, S0-Ne0-St0, S-Ne-St, Rs)], Defaut)
+    ).
 
 premier_defaut([], aucun).
 premier_defaut([C|Cs], D) :-
