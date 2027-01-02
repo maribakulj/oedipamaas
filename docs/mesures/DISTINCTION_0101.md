@@ -119,25 +119,27 @@ ne monte, nécessaire et type identiques. Le contrôle ne relit pas la forme (a)
 
 | | Stanza | UDPipe |
 |---|---|---|
-| lignes | 81 394 | (en cours) |
-| lignes changées | 371 | (en cours) |
-| écarts D-1 bis / D-2 bis | 0 / 0 | (en cours) |
-| lignes avec une présomption levée (paires) | 154 (154) | (en cours) |
-| lignes avec `identite_non_etablie` (raisons) | 218 (280) | (en cours) |
-| `compilee` perdues | 2 | (en cours) |
+| lignes | 81 394 | 81 394 |
+| lignes changées | 371 | 325 |
+| écarts D-1 bis / D-2 bis | 0 / 0 | 0 / 0 |
+| lignes avec une présomption levée (paires) | 154 (154) | 27 (27) |
+| lignes avec `identite_non_etablie` (raisons) | 218 (280) | 298 (304) |
+| `compilee` perdues | 2 | 1 |
 
 Stanza, présomption levée (langue, statut avant, après) : en `compilee` 6, `partielle` 103, `non_prise_en_charge` 1 ; fr `compilee` 3, `partielle` 41.
 Raison posée : en `compilee`→`partielle` 1, `partielle` 134, `non_prise_en_charge` 5 ; fr `compilee`→`partielle` 1, `partielle` 75,
 `non_prise_en_charge` 2.
-(en cours)
+UDPipe, présomption levée : en `compilee` 1, `partielle` 10 ; fr `compilee` 1, `partielle` 15. Raison posée : en `partielle` 193,
+`non_prise_en_charge` 1 ; fr `compilee`→`partielle` 1, `partielle` 99, `non_prise_en_charge` 4. L'index UDPipe de la branche est construit
+directement avec la règle des amalgames.
 
 `compilee` perdues (toutes par la seule raison) :
 
 - Stanza : `71X2` en, « Song of Solomon, Song of Songs » (`SOLOMON`, `SONG`) ; `94L3291` fr, « Hercule prend la ceinture du cadavre
   d'Hippolyte, l'Amazone » (`HIPPOLYTE`, `AMAZONE`, limite acceptée par la spécification) ;
-- UDPipe : (en cours)
+- UDPipe : `11D3371` fr, « le Christ à cheval menant une armée de chevaliers, 'Militia Christi' » (`CHRIST`, `MILITIA CHRISTI`).
 
-Le champ dérivé `famille` (foncteurs de la suffisante) perd `distincts` quand le dernier tombe (64 lignes sous Stanza) ; c'est la seule différence
+Le champ dérivé `famille` (foncteurs de la suffisante) perd `distincts` quand le dernier tombe (64 lignes sous Stanza, 13 sous UDPipe) ; c'est la seule différence
 hors suffisante, raisons et statut. Les listes : `/mnt/project-files/distinction_0101/v02/lignes_levees.tsv`, `lignes_non_etablies.tsv`
 (UDPipe : suffixe `_udpipe`). L'échantillon de D-3 bis n'est pas tiré ici.
 
