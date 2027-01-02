@@ -3536,6 +3536,93 @@ ancienne_union(N, L, As) :- avant_definition(N, L, def(_, [un_de(As)|_], _, _, _
 
 afficher(Titre, Ds) :- ( Ds == [] -> true ; afficher_defauts(Titre, Ds) ).
 
+% ================================================================================================================================
+% A22 (C2), 43C7123 fr : un terme dont un segment a pour tête un VERBE. « Quand le segment contient des mots de D [...] ou n'a pas un
+% référent unique : un dépendant reçu est posé tel quel, C restant libre dans l'alternative » (docs/preuves/COORDINATION_DE_CLASSE.md,
+% § 1). Seul un référent reçoit un dépendant, jamais l'événement d'un verbe de tête ; la coordination ne lève pas
+% coordination_mal_formee (une variable à deux sortes).
+% ================================================================================================================================
+
+% montage_verbe_de_tete(+Langue, +X, +Y, +Z, +Verbe, -Jetons) : « X , et Y de Z , où on Verbe » : la relative dépend de X, « de Z » de Y
+montage_verbe_de_tete(fr, X, Y, Z, F-Lm,
+    [ j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 4, punct), j(et, et, 'CCONJ', 4, cc), j(Y, Y, 'NOUN', 1, conj),
+      j(de, de, 'ADP', 6, case), j(Z, Z, 'NOUN', 4, nmod), j(',', ',', 'PUNCT', 10, punct), j('où', 'où', 'PRON', 10, 'obl:mod'),
+      j(on, on, 'PRON', 10, nsubj), j(F, Lm, 'VERB', 1, 'acl:relcl') ]).
+% le même sans la relative : aucun segment n'a de verbe de tête
+montage_sans_verbe(fr, X, Y, Z,
+    [ j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 4, punct), j(et, et, 'CCONJ', 4, cc), j(Y, Y, 'NOUN', 1, conj),
+      j(de, de, 'ADP', 6, case), j(Z, Z, 'NOUN', 4, nmod) ]).
+
+% les alternatives : les membres de chaque « ou », à plat
+alternatives_de(F, Alts) :-
+    findall(Cs, ( sub_term(O, F), nonvar(O), O = ou(Ds), member(D, Ds), conjoints(D, Cs) ), Alts).
+variable_d_evenement(F, V) :- sub_term(T, F), nonvar(T), ( T = evenement(v(V), _) ; T = role(v(V), _, _) ).
+deux_sortes(F, V) :-
+    sub_term(T, F), nonvar(T), ( T = type(v(V), _) ; T = nom(v(V), _) ), variable_d_evenement(F, V), !.
+% le dépendant « de Z » posé sur une variable C : C n'est pas celle d'un verbe
+dependant_de(Z, Cs, C) :-
+    member(relation(v(C), de, v(X)), Cs), member(type(v(X1), Z1), Cs), X1 == X, Z1 == Z.
+
+% controle_referent(+F, +Tete, +Z, +Verbe) : Tete = le type du terme qui a la relative. Aucune variable à deux sortes, aucun
+% événement ne reçoit « de Z », le référent du terme le reçoit ; et dans toute alternative du verbe sans référent du terme, « de Z » est
+% posé tel quel sur une variable libre, qui ne sert qu'à cela
+controle_referent(F, Tete, Z, Verbe) :-
+    (   deux_sortes(F, V) -> format(user_error, "    variable à deux sortes : ~w~n    ~q~n", [V, F]), fail ; true ),
+    assertion(\+ ( sub_term(T, F), nonvar(T), T = relation(v(E), de, _), variable_d_evenement(F, E) )),
+    conjoints(F, Tout), alternatives_de(F, Alts),
+    (   member(Bs, [Tout|Alts]), member(type(v(R), T2), Bs), T2 == Tete, dependant_de(Z, Bs, C2), C2 == R -> true
+    ;   format(user_error, "    le référent ~w ne reçoit pas « de ~w » : ~q~n", [Tete, Z, F]), fail ),
+    forall(( member(As, Alts), member(evenement(_, Lv), As), Lv == Verbe, \+ ( member(type(v(R1), T3), As), T3 == Tete,
+                                                                             dependant_de(Z, As, R2), R2 == R1 ) ),
+           (   pose_tel_quel(Z, As) -> true
+           ;   format(user_error, "    pas de « de ~w » posé tel quel dans le segment du verbe : ~q~n", [Z, As]), fail )).
+pose_tel_quel(Z, As) :-
+    dependant_de(Z, As, C), \+ variable_d_evenement(et(As), C),
+    exclude({C}/[G]>>( \+ ( sub_term(S, G), S == v(C) ) ), As, Sur_c), Sur_c = [_], !.
+% le cas du défaut est bien présent : une alternative porte le verbe sans le référent du terme
+alternative_du_verbe_seul(F, Tete, Z, Verbe) :-
+    alternatives_de(F, Alts), member(As, Alts), member(evenement(_, Lv), As), Lv == Verbe,
+    \+ ( member(type(v(R), T), As), T == Tete, dependant_de(Z, As, C), C == R ),
+    pose_tel_quel(Z, As), !.
+
+mots_verbe_de_tete(X, Y, Z, F-Lm) :-
+    random_permutation([jeu, danse, course, ronde, lutte], [X, Y|_]),
+    random_member(Z, [enfant, berger, soldat]),
+    random_member(F-Lm, [saute-sauter, chante-chanter, court-courir]).
+
+% graine fixée et graine variable (OEDIPAMAAS_GRAINE_COORD, sinon l'horloge), écrites sur la sortie d'erreur
+graines_verbe([25122601, G]) :-
+    ( getenv('OEDIPAMAAS_GRAINE_COORD', T), atom_number(T, G0), integer(G0) -> G = G0 ; get_time(Now), G is truncate(Now) ).
+
+:- begin_tests(coord_verbe_de_tete, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+% la ligne réelle : « 'hop petit coq' : jeu, et variantes de ce jeu, où l'on saute ... » compile
+test(la_43C7123_fr_compile_sans_coordination_mal_formee) :-
+    suffisante('43C7123', fr, S, _, St, Rs), assertion(S = requete(_, _)), assertion(memberchk(St, [compilee, partielle])),
+    S = requete(_, F), format(user_error, "  43C7123 fr : ~w ~q~n", [St, Rs]),
+    controle_referent(F, jeu, jeu, sauter), assertion(alternative_du_verbe_seul(F, jeu, jeu, sauter)).
+% et n'exige rien de moins que la suffisante d'avant la règle (§ 1 : les conditions sont conjointes, jamais retirées)
+test(la_43C7123_fr_n_a_aucun_gain) :-
+    lire_avant(['43C7123']), avant('43C7123', fr, S0, _, _, _), suffisante('43C7123', fr, S, _, _, _), sans_gain(fr, S, S0).
+test(montage_verbe_de_tete) :-
+    montage_verbe_de_tete(fr, jeu, variante, enfant, saute-sauter, Js), hote(N),
+    lecture_synthetique(fr, Js, suffisante(N, fr, requete(N, F), _, _, _)),
+    controle_referent(F, jeu, enfant, sauter), assertion(alternative_du_verbe_seul(F, jeu, enfant, sauter)).
+% limite : sans la relative, aucun verbe de tête ; le seul référent reçoit le dépendant
+test(montage_sans_verbe_le_referent_recoit) :-
+    montage_sans_verbe(fr, jeu, variante, enfant, Js), hote(N),
+    lecture_synthetique(fr, Js, suffisante(N, fr, requete(N, F), _, _, _)),
+    assertion(\+ variable_d_evenement(F, _)), conjoints(F, Cs),
+    assertion(( member(type(v(J), jeu), Cs), dependant_de(enfant, Cs, C), C == J )).
+test(aucun_evenement_ne_recoit_de_dependant_a_graines, [forall((graines_verbe(Gs), member(G, Gs)))]) :-
+    format(user_error, "graine (verbe de tête) : ~w~n", [G]), set_random(seed(G)),
+    forall(between(1, 4, _),
+           ( mots_verbe_de_tete(X, Y, Z, V), V = _-Lm, montage_verbe_de_tete(fr, X, Y, Z, V, Js), hote(N),
+             lecture_synthetique(fr, Js, suffisante(N, fr, requete(N, F), _, _, _)),
+             ( controle_referent(F, X, Z, Lm) -> true ; format(user_error, "  tirage ~w ~w ~w ~w~n", [X, Y, Z, V]), fail ) )).
+
+:- end_tests(coord_verbe_de_tete).
+
 :- begin_tests(coord_balayage, [condition(base_disponible), setup((preparer_la_base, balayer)), cleanup(retirer_registre)]).
 
 test(aucune_note_sur_non_prise_en_charge) :-
