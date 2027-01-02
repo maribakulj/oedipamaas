@@ -256,6 +256,8 @@ jobs:
           path: /home/runner/morphosem-ci/morphosemantic-links.xls
           key: morphosem-${{ env.SHA_MORPHOSEM }}
       - name: Liens morphosémantiques de WordNet (téléchargés si absents du cache ; empreinte toujours contrôlée ; copie du projet en seconde source)
+        env:
+          OEDIPAMAAS_MORPHOSEM_XLS: /home/runner/morphosem-ci/morphosemantic-links.xls
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$OEDIPAMAAS_MORPHOSEM_XLS")"
