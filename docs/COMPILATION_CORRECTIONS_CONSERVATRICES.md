@@ -1123,7 +1123,8 @@ Mesure : `docs/mesures/GENRE_OEUVRE_3112.md`.
 ## 16. FDEF : la fidélité propre d'une définition (01/01)
 
 FCR (§ 13) juge la requête : un mot qu'elle perd interdit `compilee`. FDEF juge la **définition** elle-même, sans lire la requête : une
-définition `compilee` dit tout ce que le libellé exige, avec sa structure. Module `socle/fidelite_definitions.pl`, appelé par
+définition `compilee` doit dire tout ce que le libellé exige, avec sa structure. C'est l'exigence, pas une garantie : rester `compilee` après FDEF ne
+certifie pas la fidélité (seuils du jugement aveugle non tenus, `docs/mesures/FDEF_0101.md`). Module `socle/fidelite_definitions.pl`, appelé par
 `compiler_definitions.pl` après FCR ; il ne fait que retirer (`compilee` devient au plus `partielle`), et ses raisons s'ajoutent après les
 précédentes. `definition/3`, `sens/5` et `requetes_index.pl` ne changent pas.
 
