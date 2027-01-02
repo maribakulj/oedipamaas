@@ -613,7 +613,7 @@ reste dans l'historique de la branche).
 
 Même procédure : classes écrites et gelées AVANT la production de l'arbre « après » (`provenance_lot_dis/CLASSES_LOT_DIS.md`, sha256 `a438a913…` ;
 ce qui avait été vu avant de les écrire y est déclaré) ; l'arbre « après » de la seizième étape (`d3a055d0…`, rejoué à l'identique), **augmenté du
-seul diff du lot** (`provenance_lot_dis/lot_origine.diff` : `git diff 8330dc2d c6cd9639 -- oedipamaas outils`), appliqué en trois voies. La
+seul diff du lot** (`provenance_lot_dis/lot_origine.diff` : `git diff 8330dc2d 02c5525e -- oedipamaas outils`), appliqué en trois voies. La
 résolution est `provenance_lot_dis/lot.diff` ; les lignes du diff d'origine non reprises sont listées une à une
 (`provenance_lot_dis/controle_hunks.txt`) :
 
@@ -626,15 +626,18 @@ résolution est `provenance_lot_dis/lot.diff` ; les lignes du diff d'origine non
 Contrôles : (1) l'arbre AVANT, avec sa base de la CI, reproduit les sept références de la seizième étape **octet pour octet** ; (2) la construction
 de la base ne donne aucun avertissement sur les fichiers résolus ; (3) les `libelles_lus.pl` et `definitions_index.pl` des arbres avant et après
 sont identiques ; (4) écarts dans les classes : 0 hors classe ; (5) **recoupement** : `requetes_index.pl`, `definitions_index.pl` et
-`noms_joints_index.pl` de l'arbre `3c841fe7…` sont identiques à ceux de la base construite depuis le code de la tête ; `libelles_lus.pl` n'en
+`noms_joints_index.pl` de l'arbre `856b6773…` sont identiques à ceux de la base construite depuis le code de la tête ; `libelles_lus.pl` n'en
 diffère que par la déclaration de l'analyseur.
 
 Écarts : l'index passe de `45ac0701…` à `bd1d6852…`. **Une ligne** de `requetes_index.pl` change (`71A3`, anglais) : elle reçoit
 `identite_non_etablie('GARDEN','GENESIS')` en gardant ses `distincts`, et reste `partielle`. Dans les sorties, seul `versions.base` change (17 lignes
 et 2 manifestes) ; les récapitulatifs sont identiques.
 
+Le lot a été refait après une correction de structure (`compiler/3` reste le point d'entrée d'une ligne), sous les mêmes classes : les sept
+références produites sont identiques à l'octet à celles de la première production.
+
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_dis.json` ; arbre résultant
-`3c841fe7a66c17f052d6ba84dd864b6fb5e8f037`.
+`856b6773a140ccbfc3e7907ec8d050564e92b253`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_dis.json`).
 

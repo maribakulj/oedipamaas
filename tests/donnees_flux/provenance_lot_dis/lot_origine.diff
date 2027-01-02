@@ -12,7 +12,7 @@ index 961a8e37..e5131934 100644
      ->  (   nonvar(Erreur)
          ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception), Origine = levee_par_compiler,
 diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
-index 2044871a..4d507dfe 100644
+index 2044871a..5a861992 100644
 --- a/oedipamaas/socle/requetes_iconclass.pl
 +++ b/oedipamaas/socle/requetes_iconclass.pl
 @@ -32,6 +32,9 @@
@@ -36,20 +36,29 @@ index 2044871a..4d507dfe 100644
  :- encoding(utf8).
  :- use_module(library(lists)).
  :- use_module(library(apply)).
-@@ -141,6 +144,12 @@
- :- use_module(coordination_classes, []).
+@@ -142,9 +145,18 @@
  
  compiler(N, L, Compilation) :-
-+    compiler_sans_identites(N, L, C0),
-+    raisons_d_identite(C0, Compilation).                            % DIS v0.2, la dernière étape (comme corriger_identites/2)
-+
-+% compiler_sans_identites(+N, +L, -Compilation) : compiler/3 avant la dernière étape (identite_non_etablie). Réservé aux traitements d'ensemble, qui la
-+% posent après leurs corrections (corriger_identites/2), et à l'examen d'une définition (fidelite:corriger_statut_de_definition), que DIS ne change pas
-+compiler_sans_identites(N, L, Compilation) :-
      compiler_sans_coordination(N, L, C0, Coordination),
-     appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
-     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
-@@ -161,6 +170,47 @@ compiler_sans_coordination(N, L, Compilation, Coordination) :-
+-    appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
+-    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+-    renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
++    appliquer_coordination(Coordination, C0, C1),                   % docs/preuves/COORDINATION_DE_CLASSE.md
++    C1 = compilation(_, _, _, _, _, _, Raisons, _),
++    renforcement:controler_raisons(Raisons),                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
++    etape_des_identites(C1, Compilation).                           % DIS v0.2, la dernière étape
++
++% compiler_sans_identites(+N, +L, -Compilation) : compiler/3 sans sa dernière étape (identite_non_etablie). Réservé aux traitements d'ensemble, qui la
++% posent après leurs corrections (corriger_identites/2), et à l'examen d'une définition (fidelite:corriger_statut_de_definition), que DIS ne change pas.
++% Il passe par compiler/3, seul point d'entrée de la compilation d'une ligne ; l'omission vaut pour ce fil d'exécution et le temps de cet appel
++:- thread_local identites_omises/0.
++compiler_sans_identites(N, L, Compilation) :-
++    setup_call_cleanup(asserta(identites_omises, Ref), compiler(N, L, Compilation), erase(Ref)).
++etape_des_identites(C0, C) :- ( identites_omises -> C = C0 ; raisons_d_identite(C0, C) ).
+ 
+ % compiler_sans_coordination(+N, +L, -Compilation, -Coordination) : la compilation avec l'union des classes, sur laquelle les
+ % gardes et les étapes d'ensemble décident comme avant, et la coordination à appliquer ensuite (corriger_coordination/3).
+@@ -161,6 +173,47 @@ compiler_sans_coordination(N, L, Compilation, Coordination) :-
  separer_coordination(compilation(N, L, T, S, Ne, St, Rs0, Fa), compilation(N, L, T, S, Ne, St, Rs, Fa), Coordination) :-
      extraire_coordination(Rs0, Coordination, Rs).
  
@@ -97,7 +106,7 @@ index 2044871a..4d507dfe 100644
  % version_union(+Compilation, -Union, -Coordination) : d'une compilation rendue par compiler/3, la compilation sur l'union et la
  % coordination à appliquer après les étapes d'ensemble. compiler/3 ne change une ligne qu'en y laissant la note
  % renforcee(coordination_de_classe) ou une raison de la coordination : seules ces lignes sont recompilées
-@@ -484,37 +534,39 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule
+@@ -484,37 +537,39 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule
      findall(I-F, ( member(I, [J|Sous]), memberchk(I-F, Paires) ), Branches0),
      findall(D-C, member(partage(J, C, D, _), Partages), DCs0), sort(DCs0, DCs1), un_conjoint_par_dependant(DCs1, DCs),
      atomes_de(FJ, AtomesJ),
@@ -148,7 +157,7 @@ index 2044871a..4d507dfe 100644
      ;   F = F0
      ).
  
-@@ -580,12 +632,12 @@ avec_les_noms_compiles(Paires, nom(V, Ks), nom(V, Kc)) :- !,
+@@ -580,12 +635,12 @@ avec_les_noms_compiles(Paires, nom(V, Ks), nom(V, Kc)) :- !,
      (   Compiles == [] -> Kc = Ks ; list_to_set(Compiles, Kc) ).
  avec_les_noms_compiles(_, A, A).
  
@@ -163,7 +172,7 @@ index 2044871a..4d507dfe 100644
      requetes:variables(F, Vs),
      (   Apport == [] -> A = []
      ;   member(C, Cibles), memberchk(C, Vs) -> A = Apport
-@@ -595,18 +647,22 @@ branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
+@@ -595,18 +650,22 @@ branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
      ;   A = Apport
      ),
      atomes_de(F, Atomes), exclude(deja_dit(Atomes), A, Neufs),
@@ -189,7 +198,7 @@ index 2044871a..4d507dfe 100644
  
  atomes_de(et(As), As) :- !.
  atomes_de(A, [A]).
-@@ -814,7 +870,8 @@ compiler_avec_voisins(N, L, C) :-
+@@ -814,7 +873,8 @@ compiler_avec_voisins(N, L, C) :-
      fidelite:corriger_complements(Cs4, Cs5),
      % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5) : la dernière étape d'ensemble, APRÈS
      % toutes les corrections (coordination et FCR ne voient pas la branche), comme compiler_tout.pl
@@ -199,7 +208,7 @@ index 2044871a..4d507dfe 100644
      renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, coordination, FCR) : renforcee(R) hors registre = erreur, avant de rendre C
      (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
      ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
-@@ -936,7 +993,7 @@ graphe_requete(Fs, Ph, Por, Cs, Rs) :-
+@@ -936,7 +996,7 @@ graphe_requete(Fs, Ph, Por, Cs, Rs) :-
      findall(V, ( member(evenement(V, _, P), Fs), dans(Fs, P, Por) ), Vs),
      findall(C, condition(Fs, Es, Vs, C), Cs00), list_to_set(Cs00, Cs01),
      corriger(Ph, Fs, Cs01, Cs02), composes(Cs02, Cs0), list_to_set(Cs0, Cs1),
@@ -208,7 +217,7 @@ index 2044871a..4d507dfe 100644
      findall(R, raison(Fs, Es, Vs, Cs, R), Rs0),
      ( Ph == [] -> Rt = [] ; ( Por = debuts(Ds0) -> true ; Ds0 = all ), analyse_corrigee:reecritures(Ph, Ds0, Rt) ),
      append(Rs0, Rt, Rs1), sort(Rs1, Rs).
-@@ -1003,9 +1060,111 @@ distribuer_a_droite(L, Td, ([type(X, T)]-[type(X, T)])-Ra-S, ([type(X, W)]-[type
+@@ -1003,9 +1063,111 @@ distribuer_a_droite(L, Td, ([type(X, T)]-[type(X, T)])-Ra-S, ([type(X, W)]-[type
      lexicalise(L, W), !.
  distribuer_a_droite(_, _, A, A).
  

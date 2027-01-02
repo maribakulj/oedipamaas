@@ -12,7 +12,7 @@ index 5e989696..4a043997 100644
      ->  Origine = aucune,
          (   bilan_mots:type_hors_champ(T, Motif) -> Examen = hors_champ(Motif) ; Examen = examinee ),
 diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
-index 98f1af02..075cee2e 100644
+index 98f1af02..bcb471bb 100644
 --- a/oedipamaas/socle/requetes_iconclass.pl
 +++ b/oedipamaas/socle/requetes_iconclass.pl
 @@ -79,7 +79,7 @@
@@ -24,19 +24,22 @@ index 98f1af02..075cee2e 100644
  :- encoding(utf8).
  :- use_module(library(lists)).
  :- use_module(library(apply)).
-@@ -98,9 +98,57 @@
- :- use_module(empreinte_code, []).
+@@ -99,7 +99,58 @@
  
  compiler(N, L, Compilation) :-
-+    compiler_sans_identites(N, L, C0),
-+    raisons_d_identite(C0, Compilation).                            % DIS v0.2, la dernière étape (comme corriger_identites/2)
-+
-+% compiler_sans_identites(+N, +L, -Compilation) : compiler/3 avant la dernière étape (identite_non_etablie). Réservé aux traitements d'ensemble, qui la
-+% posent après leurs corrections (corriger_identites/2), et à l'examen d'une définition (fidelite:corriger_statut_de_definition), que DIS ne change pas
-+compiler_sans_identites(N, L, Compilation) :-
      compiler_brute(N, L, C0),
-     necessaire_separee:affiner_compilation(C0, Compilation).        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
- 
+-    necessaire_separee:affiner_compilation(C0, Compilation).        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
++    necessaire_separee:affiner_compilation(C0, C1),                 % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
++    etape_des_identites(C1, Compilation).                           % DIS v0.2, la dernière étape
++
++% compiler_sans_identites(+N, +L, -Compilation) : compiler/3 sans sa dernière étape (identite_non_etablie). Réservé aux traitements d'ensemble, qui la
++% posent après leurs corrections (corriger_identites/2), et à l'examen d'une définition (fidelite:corriger_statut_de_definition), que DIS ne change pas.
++% Il passe par compiler/3, seul point d'entrée de la compilation d'une ligne ; l'omission vaut pour ce fil d'exécution et le temps de cet appel
++:- thread_local identites_omises/0.
++compiler_sans_identites(N, L, Compilation) :-
++    setup_call_cleanup(asserta(identites_omises, Ref), compiler(N, L, Compilation), erase(Ref)).
++etape_des_identites(C0, C) :- ( identites_omises -> C = C0 ; raisons_d_identite(C0, C) ).
++
 +% corriger_identites(+Compilations0, -Compilations) : DIS v0.2, la dernière étape, APRÈS toutes les corrections d'ensemble (elle ne change ni ce
 +% qu'elles lisent ni leurs raisons) : une suffisante qui exige encore meme et distincts d'un même couple (l'identité n'est pas dite par la forme) porte
 +% identite_non_etablie(N1, N2), et la ligne n'est pas compilee (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 15)
@@ -78,11 +81,10 @@ index 98f1af02..075cee2e 100644
 +formes_du_nom(un(Ks), Ks) :- !.
 +formes_du_nom(Ks, Ks) :- must_be(list, Ks).
 +
-+
+ 
  % compiler_sans_garde_l11s(+N, +L, -Compilation) : INTERNE (non exporté ; appelé par fidelite:lever_verbes_seuls/3, qui décide B4 sur l'ensemble et ne
  % l'appelle que pour une ligne qui vérifie B1 à B3 et n'a aucune collision). compiler/3 SANS la garde evenement_sans_participant(V) (L11s, lot 1),
- % levée seulement si la suffisante est exactement evenement(v(V), Lemme) pour le verbe seul de la lecture (B3, fidelite:verbe_seul/3). Sans B4
-@@ -311,7 +359,8 @@ compiler_avec_voisins(N, L, C) :-
+@@ -311,7 +362,8 @@ compiler_avec_voisins(N, L, C) :-
      % FCR, APRÈS le lot 3 (la suffisante est finale) : une compilee dont un mot n'est pas représenté devient partielle ; une partielle reçoit la raison
      fidelite:corriger_complements(Cs3, Cs5),
      % la désignation relationnelle : après toutes les corrections, comme compiler_tout.pl (§ 17.5)
@@ -92,7 +94,7 @@ index 98f1af02..075cee2e 100644
      (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
      ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
  
-@@ -432,7 +481,7 @@ graphe_requete(Fs, Ph, Por, Cs, Rs) :-
+@@ -432,7 +484,7 @@ graphe_requete(Fs, Ph, Por, Cs, Rs) :-
      findall(V, ( member(evenement(V, _, P), Fs), dans(Fs, P, Por) ), Vs),
      findall(C, condition(Fs, Es, Vs, C), Cs00), list_to_set(Cs00, Cs01),
      corriger(Ph, Fs, Cs01, Cs02), composes(Cs02, Cs0), list_to_set(Cs0, Cs1),
@@ -101,7 +103,7 @@ index 98f1af02..075cee2e 100644
      findall(R, raison(Fs, Es, Vs, Cs, R), Rs0),
      ( Ph == [] -> Rt = [] ; ( Por = debuts(Ds0) -> true ; Ds0 = all ), analyse_corrigee:reecritures(Ph, Ds0, Rt) ),
      append(Rs0, Rt, Rs1), sort(Rs1, Rs).
-@@ -499,9 +548,108 @@ distribuer_a_droite(L, Td, [type(X, T)]-Ra-S, [type(X, W)]-Ra-S) :-
+@@ -499,9 +551,108 @@ distribuer_a_droite(L, Td, [type(X, T)]-Ra-S, [type(X, W)]-Ra-S) :-
      lexicalise(L, W), !.
  distribuer_a_droite(_, _, A, A).
  

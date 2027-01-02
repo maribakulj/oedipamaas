@@ -1,4 +1,4 @@
-# Écarts entre le diff du lot (lot_origine.diff : git diff 8330dc2d c6cd9639 -- oedipamaas outils) et sa résolution (lot.diff) sur l'arbre de la
+# Écarts entre le diff du lot (lot_origine.diff : git diff 8330dc2d 02c5525e -- oedipamaas outils) et sa résolution (lot.diff) sur l'arbre de la
 # seizième étape (d3a055d0). Application en trois voies (git apply --3way) : conflits sur les trois fichiers, l'arbre n'ayant ni la coordination des
 # classes ni les changements postérieurs de main. La résolution reprend les seuls changements de DIS v0.2 : compiler_sans_identites/3, corriger_identites/2
 # et ses auxiliaires, la règle (distinctions/4, identites_dites/3, les formes, les amalgames), son appel avec l'analyse, la dernière étape dans
@@ -10,7 +10,7 @@
   non reprise : +    (   catch(requetes_iconclass:compiler_sans_identites(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
   hors du lot : -    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)),
   hors du lot : +    requetes_iconclass:compiler_sans_identites(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)),
-== oedipamaas/socle/requetes_iconclass.pl : lot 205 lignes, appliquées 155 ; lignes du lot non reprises 50 ; lignes hors du lot 5
+== oedipamaas/socle/requetes_iconclass.pl : lot 214 lignes, appliquées 158 ; lignes du lot non reprises 56 ; lignes hors du lot 7
   non reprise : +    identite_non_etablie(N1, N2) (DIS v0.2, § 15 du même document) est posée en DERNIER, après toutes les corrections d'ensemble
   non reprise : +    (corriger_identites/2 ; compiler/3) : la suffisante exige que deux noms désignent le même individu sans que la forme du texte le
   non reprise : +    dise ; la compilation qui serait compilee devient partielle, une autre reçoit la raison en plus.
@@ -18,6 +18,12 @@
   non reprise : -                                corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
   non reprise : +:- module(requetes_iconclass, [ compiler/3, compiler_sans_identites/3, compiler_avec_voisins/3, version_union/3,
   non reprise : +                                corriger_coordination/3, corriger_identites/2, controler_morphologie/0, lecture_corrigee/3 ]).
+  non reprise : -    appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
+  non reprise : -    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+  non reprise : -    renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
+  non reprise : +    appliquer_coordination(Coordination, C0, C1),                   % docs/preuves/COORDINATION_DE_CLASSE.md
+  non reprise : +    C1 = compilation(_, _, _, _, _, _, Raisons, _),
+  non reprise : +    renforcement:controler_raisons(Raisons),                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
   non reprise : +    graphe(N, L, Net, Ph, Fs), identites_dites(Ph, Fs, Dites),
   non reprise : -        append(AtomesJ, Neufs, Tous), et_ou_un(Tous, Formule)
   non reprise : +        append(AtomesJ, Neufs, Reunis), sans_distinctions_dites(Dites, Reunis, Tous), et_ou_un(Tous, Formule)
@@ -63,6 +69,8 @@
   non reprise : +sans_distinctions_dites(Dites, As, Reste) :- lever_etablies(Dites, As, As, Reste).
   hors du lot : -:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
   hors du lot : +:- module(requetes_iconclass, [ compiler/3, compiler_sans_identites/3, corriger_identites/2, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
+  hors du lot : -    necessaire_separee:affiner_compilation(C0, Compilation).        % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
+  hors du lot : +    necessaire_separee:affiner_compilation(C0, C1),                 % F-5 (a) : seule Nec change, et des notes limite_necessaire(_)
   hors du lot : +
   hors du lot : -    designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs),
   hors du lot : +    designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs6),
