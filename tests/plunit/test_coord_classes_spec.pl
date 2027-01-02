@@ -115,6 +115,7 @@
 :- use_module('../../oedipamaas/socle/inclusion', []).
 :- use_module(connaissances_essai, []).
 :- use_module(familles_d_essai, []).
+:- use_module(subsomption_d_essai, [subsume_requete/2]).
 :- use_module(adaptation_04, [k04/3]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -150,6 +151,58 @@ avertir :-
     (   base_disponible -> true
     ;   format(user_error, "AVERTISSEMENT test_coord_classes_spec : base absente ou incomplète (OEDIPAMAAS_BASE : iconclass, wordnet, ressources, libelles_lus, definitions_index.pl) ; les tests sur libellés sont SAUTÉS.~n", [])
     ).
+
+% ---- Lecture de la base : attendus écrits sur la lecture UDPipe ------------------------------------------------------------------
+% L'analyseur est celui que la base DÉCLARE (libelles_lus.code.empreinte, paramètre analyseur/1 : udpipe1 ou stanza) ; absent ou
+% inconnu : erreur, aucun repli. Certains attendus de ce fichier décrivent l'arbre d'UDPipe (D18 bis : la base courante est lue par
+% Stanza). Ils se jouent sur une base UDPipe déclarée et sont annoncés sautés sinon ; chacun porte son motif (udpipe_seul/3).
+analyseur_de_la_base(A) :-
+    getenv('OEDIPAMAAS_BASE', B),
+    directory_file_path(B, 'libelles_lus.code.empreinte', F),
+    setup_call_cleanup(open(F, read, S, [encoding(utf8)]), read_term(S, code_produit(_, _, _, _, _, _, Ps), []), close(S)),
+    (   memberchk(analyseur(A0), Ps), memberchk(A0, [udpipe1, stanza]) -> A = A0 ; domain_error(analyseur_de_la_base, Ps) ).
+lecture_udpipe :-
+    analyseur_de_la_base(A),
+    (   A == udpipe1 -> true
+    ;   format(user_error, "SAUTÉ : attendu écrit sur la lecture UDPipe ; base lue par ~w~n", [A]), fail ).
+lecture_stanza :- analyseur_de_la_base(stanza).
+% l'instance ne porte pas d'attendu écrit sur une autre lecture que celle de la base
+applicable(Test, Instance) :- \+ udpipe_seul(Test, Instance, _) -> true ; analyseur_de_la_base(udpipe1).
+% un témoin d'entrée qui ne vaut que sur la lecture UDPipe : vérifié sur une base UDPipe, annoncé sauté sinon
+temoin_udpipe(Motif, But) :-
+    (   analyseur_de_la_base(udpipe1) -> assertion(But)
+    ;   format(user_error, "SAUTÉ : témoin de lecture UDPipe (~w)~n", [Motif]) ).
+
+% udpipe_seul(Test, Instance, Motif)
+udpipe_seul(exige, '11T'-fr, 'Stanza lit Enfer et Purgatoire NOUN : l\'attendu nom(PURGATOIRE) est celui du PROPN d\'UDPipe ; voir exige_stanza/3').
+udpipe_seul(abstention, '12A73'-fr, 'Stanza lit « mariage et divorce » en chaîne conj bien formée (A2 sans objet) ; voir sans_abstention_stanza/2').
+udpipe_seul(abstention, '11L5'-fr, 'Stanza lit la chaîne complète (Droit, éthique, sciences en conj), comme en anglais ; voir sans_abstention_stanza/2').
+udpipe_seul(abstention, '11P162'-fr, 'Stanza lit deux chaînes, « ou » et « et », sous vs : l\'attendu suppose une seule chaîne ; aucun attendu spécifié').
+udpipe_seul(frequence, '91E73'-en, 'Stanza lit « pray » VERB racine et « shrine » en obl : la région n\'est pas un conjoint').
+udpipe_seul(frequence, '91E73'-fr, 'Stanza lit « sanctuaire » en nmod de Deucalion : la région n\'est pas un conjoint').
+udpipe_seul(sous_frequence, '73A36'-fr, 'Stanza rattache « parfois de Dieu » à « anges » (dépendant) et non à la liste définie').
+udpipe_seul(comitatif_abstention, '71F512'-en, 'Stanza lit « departs » VERB racine : scène, hors de la règle (classe et genre)').
+udpipe_seul(comitatif_abstention, '71D178'-en, 'Stanza lit « empty » VERB racine : scène, hors de la règle').
+udpipe_seul(comitatif_abstention, '73B83211'-en, 'Stanza lit « present » VERB racine : scène, hors de la règle').
+
+% la référence « sans la règle » pour les attendus qui reprennent le terme tel que le moteur le compile (A22, « tel qu'il est déjà
+% compilé » ; § 1, « inchangés ») : le code courant, option de coordination désactivée. L'héritage des noms (E-H,
+% docs/mesures/HERITAGE_NOMS_2612.md) a changé ces lectures depuis le code 7148226b. Les mémos de la
+% référence 7148226b sont mis de côté puis restaurés : les deux références ne se mélangent pas.
+memo_de_reference(avant_requete(_, _, _, _, _, _)).
+memo_de_reference(avant_compile(_)).
+memo_de_reference(jugees_memo(_)).
+:- meta_predicate avec_reference_sans_option(0).
+avec_reference_sans_option(But) :-
+    racine(R),
+    findall(M, ( memo_de_reference(M), predicate_property(M, dynamic), call(M) ), Memos),
+    (   getenv('OEDIPAMAAS_CODE_AVANT', Ancien) -> true ; Ancien = '' ),
+    setup_call_cleanup(
+        ( oublier_memos, setenv('OEDIPAMAAS_CODE_AVANT', R), setenv('OEDIPAMAAS_AIDE_SANS_OPTION', '1') ),
+        But,
+        ( setenv('OEDIPAMAAS_CODE_AVANT', Ancien), unsetenv('OEDIPAMAAS_AIDE_SANS_OPTION'),
+          oublier_memos, maplist([M]>>assertz(M), Memos) )).
+oublier_memos :- forall(memo_de_reference(M), retractall(M)).
 
 charger_la_base :-
     (   base_chargee -> true
@@ -281,6 +334,16 @@ incluse(L, Q1, Q2, R) :- k_d30(K), once(inclusion:inclusion(K, aucune, Q1, Q2, [
 % incluse_essai/4 : le K d'essai, où chaque mot est son propre type : les cas écrits à la main portent sur la FORME logique, sans synonymie
 % (physician / doctor sont un même synset de WordNet). Le § 4 (implique l'ancienne) reste jugé avec K d30.
 incluse_essai(L, Q1, Q2, R) :- k_essai(K), once(inclusion:inclusion(K, aucune, Q1, Q2, [langue_requete(L)], R0)), R = R0.
+% « pas de gain » : S implique S0. Deux preuves admises : (a) l'inclusion du noyau répond oui ; (b) seulement quand elle répond
+% indetermine (le noyau en a le droit, sur « meme » par exemple), la θ-subsomption de subsomption_d_essai.pl, sans code du moteur.
+% Un « non » reste un échec, comme un indetermine sans subsomption ; les deux formules sont alors affichées.
+sans_gain(L, S, S0) :-
+    incluse(L, S, S0, R),
+    (   preuve_sans_gain(R, S, S0) -> true
+    ;   format(user_error, "sans_gain non prouvé (inclusion : ~q)~n    S  = ~q~n    S0 = ~q~n", [R, S, S0]), fail ).
+preuve_sans_gain(R, _, _) :- R == oui, !.
+preuve_sans_gain(R, S, S0) :- nonvar(R), R = indetermine(_), subsume_requete(S, S0).
+
 implique(L, Q, Atome) :- incluse_essai(L, Q, requete(ref, Atome), R), R == oui.
 % un « non » démontré (contre-exemple), jamais un indéterminé
 n_implique_pas(L, Q, Atome) :- incluse_essai(L, Q, requete(ref, Atome), R), R = non(_).
@@ -302,6 +365,73 @@ etablie(L, Q, Mots) :-
 % ================================================================================================================================
 % Le registre (R5 ; F-28 R2, R3) : le premier groupe tourne sans base
 % ================================================================================================================================
+
+% ================================================================================================================================
+% La preuve de « pas de gain » par θ-subsomption (aide subsomption_d_essai.pl). Sans base. Chaque requête porte la notation t.
+% ================================================================================================================================
+
+q_meme(requete(t, et([nom(v(x), ['JOHN']), nom(v(y), ['BAPTIST']), meme(v(x), v(y))]))).
+
+% (S, S0, attendu) : attendu oui quand la subsomption doit prouver que S implique S0
+cas_subsomption(renommage, et([nom(v(x), ['A']), relation(v(x), with, v(y))]),
+                et([relation(v(a), with, v(b)), nom(v(a), ['A'])]), oui).
+cas_subsomption(conjoint_de_plus, et([nom(v(x), ['A']), type(v(y), b), relation(v(x), with, v(y))]),
+                et([nom(v(x), ['A']), type(v(y), b)]), oui).
+cas_subsomption(distincts_exige_absent, et([nom(v(x), ['A']), nom(v(y), ['B'])]),
+                et([nom(v(x), ['A']), nom(v(y), ['B']), distincts(v(x), v(y))]), non).          % gain réel
+cas_subsomption(branche_non_couverte, ou([nom(v(x), ['A']), nom(v(x), ['B'])]), nom(v(z), ['A']), non).
+cas_subsomption(chaque_branche_couverte, ou([nom(v(x), ['A']), nom(v(x), ['B'])]), ou([nom(v(z), ['B']), nom(v(z), ['A'])]), oui).
+cas_subsomption(une_branche_de_s0_suffit, nom(v(x), ['A']), ou([nom(v(z), ['B']), nom(v(z), ['A'])]), oui).
+cas_subsomption(disjonction_sous_conjonction, et([type(v(y), c), ou([nom(v(x), ['A']), nom(v(x), ['B'])])]),
+                et([type(v(y), c), nom(v(x), ['A'])]), non).
+cas_subsomption(liste_de_noms_plus_large_dans_s0, nom(v(x), ['A']), nom(v(x), ['A', 'AA']), non).    % aucune inclusion de listes
+cas_subsomption(liste_de_noms_plus_large_dans_s, nom(v(x), ['A', 'AA']), nom(v(x), ['A']), non).
+cas_subsomption(meme_variable_deux_types, et([type(v(x), a), type(v(y), b)]), et([type(v(z), a), type(v(z), b)]), non).
+cas_subsomption(distincts_ordre_strict, et([distincts(v(x), v(y)), nom(v(x), ['A']), nom(v(y), ['B'])]),
+                et([distincts(v(y), v(x)), nom(v(x), ['A']), nom(v(y), ['B'])]), non).
+cas_subsomption(arite, relation(v(x), with, v(y)), relation(v(x), on, v(y)), non).
+
+% une conjonction tirée au hasard, sans « meme »
+atome_tire(A) :-
+    random_member(X, [v(x), v(y), v(z)]), random_member(Y, [v(x), v(y), v(z)]), random_member(T, [a, b, c]),
+    random_member(A, [type(X, T), nom(X, [T]), propriete(X, T), relation(X, T, Y)]).
+renommer(v(x), v(m)). renommer(v(y), v(n)). renommer(v(z), v(o)).
+atome_renomme(type(X, T), type(X1, T)) :- renommer(X, X1).
+atome_renomme(nom(X, K), nom(X1, K)) :- renommer(X, X1).
+atome_renomme(propriete(X, T), propriete(X1, T)) :- renommer(X, X1).
+atome_renomme(relation(X, T, Y), relation(X1, T, Y1)) :- renommer(X, X1), renommer(Y, Y1).
+
+controle_subsomption_tiree(_) :-
+    random_between(1, 5, N), length(As, N), maplist(atome_tire, As),
+    random_permutation(As, Ps), random_between(1, N, K), length(Pris, K), append(Pris, _, Ps),
+    maplist(atome_renomme, Pris, Pris1),
+    S = requete(t, et(As)), S0 = requete(t, et(Pris1)),
+    assertion(subsume_requete(S, S0)),                                        % un sous-ensemble renommé est impliqué
+    assertion(\+ subsume_requete(S, requete(t, et([type(v(m), absent)|Pris1])))),   % un atome que S n'a pas : refus
+    % sûreté de l'aide, contre le noyau : ce qu'elle prouve n'est jamais réfuté par un contre-exemple
+    incluse_essai(en, S, S0, R), assertion(R \= non(_)).
+
+:- begin_tests(coord_subsomption).
+
+test(q_dans_q_avec_meme) :-
+    q_meme(Q), assertion(subsume_requete(Q, Q)),
+    incluse_essai(en, Q, Q, R), assertion(preuve_sans_gain(R, Q, Q)).     % le noyau répond oui ou indetermine
+test(table, [forall(cas_subsomption(_, F, F0, Attendu))]) :-
+    ( subsume_requete(requete(t, F), requete(t, F0)) -> Obtenu = oui ; Obtenu = non ),
+    assertion(Obtenu == Attendu).
+test(un_indetermine_sans_subsomption_est_un_echec, [fail]) :-
+    preuve_sans_gain(indetermine(essai), requete(t, nom(v(x), ['A'])), requete(t, nom(v(x), ['B']))).
+test(un_non_reste_un_echec_meme_subsume, [fail]) :-
+    q_meme(Q), preuve_sans_gain(non(essai), Q, Q).
+test(un_terme_inconnu_du_langage_est_une_erreur, [error(domain_error(atome_de_requete, _), _)]) :-
+    subsume_requete(requete(t, nom(v(x), ['A'])), requete(t, non(nom(v(x), ['A'])))).
+test(requetes_tirees_au_hasard, [forall(member(Source, [fixe, variable]))]) :-
+    ( Source == fixe -> G = 20270101 ; graine(G) ),
+    format(user_error, "coord_subsomption : graine ~d (OEDIPAMAAS_GRAINE_COORD)~n", [G]),
+    set_random(seed(G)),
+    numlist(1, 100, Is), maplist(controle_subsomption_tiree, Is).
+
+:- end_tests(coord_subsomption).
 
 :- begin_tests(coord_registre, [setup(injecter_registre), cleanup(retirer_registre)]).
 
@@ -499,6 +629,8 @@ exige('11T', fr, [type(v(z), enfer), nom(v(z), ['PURGATOIRE'])]).
 % dicible que si tous ses mots sont de genre : aucun terme n'est dicible, la ligne n'a pas de requête (G2). g2 : rien à exiger
 exige('11B22', en, g2).
 exige('11B23', en, g2).
+% la lecture Stanza de 11T fr : deux noms communs (NOUN), donc deux types (comme en anglais, hell et purgatory)
+exige_stanza('11T', fr, [type(v(z), enfer), type(v(z), purgatoire)]).
 
 genre_sans_requete_v02(N) :- memberchk(N, ['11B22', '11B23']).
 juger_g2_v02(N, L) :-
@@ -517,12 +649,26 @@ paire('25A15', en, latitude, longitude).
 paire('25G4', en, plant, herb).
 paire('25G4', fr, plante, herbe).
 
+% les instances écartées d'un groupe « forall » ne laissent aucune trace : elles sont annoncées ici, avec leur motif
+:- begin_tests(coord_lecture, [condition(base_disponible)]).
+
+test(instances_ecartees_de_cette_lecture_annoncees) :-
+    analyseur_de_la_base(A),
+    forall(( A \== udpipe1, udpipe_seul(Test, Instance, Motif) ),
+           format(user_error, "SAUTÉ : instance ~w ~w, lecture UDPipe seulement : ~w~n", [Test, Instance, Motif])).
+
+:- end_tests(coord_lecture).
+
 :- begin_tests(coord_requete, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
 % SPEC_GENRE v0.2 G5 (11B22, 11B23) : aucun terme n'est dicible, G2
 test(la_suffisante_exige_chaque_terme, [forall(exige(N, L, g2))]) :-
     juger_g2_v02(N, L).
-test(la_suffisante_exige_chaque_terme, [forall(( exige(N, L, Atomes), Atomes \== g2 ))]) :-
+test(la_suffisante_exige_chaque_terme, [forall(( exige(N, L, Atomes), Atomes \== g2, applicable(exige, N-L) ))]) :-
+    suffisante(N, L, S, _, _, _),
+    assertion(S = requete(_, _)),
+    forall(member(A, Atomes), ( implique(L, S, A) -> true ; format(user_error, "~w ~w : ~q n'implique pas ~q~n", [N, L, S, A]), fail )).
+test(la_suffisante_exige_chaque_terme_lecture_stanza, [condition(lecture_stanza), forall(exige_stanza(N, L, Atomes))]) :-
     suffisante(N, L, S, _, _, _),
     assertion(S = requete(_, _)),
     forall(member(A, Atomes), ( implique(L, S, A) -> true ; format(user_error, "~w ~w : ~q n'implique pas ~q~n", [N, L, S, A]), fail )).
@@ -682,13 +828,21 @@ sans_abstention('41B2', en).
 sans_abstention('41B2', fr).
 sans_abstention('73C9', fr).
 
+% la lecture Stanza : ces deux libellés français ont une chaîne conj bien formée, comme leur version anglaise ci-dessus (A2 ne
+% vaut que pour un « et » qu'aucune chaîne ne couvre)
+sans_abstention_stanza('12A73', fr).
+sans_abstention_stanza('11L5', fr).
+
 :- begin_tests(coord_abstention, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(la_ligne_passe_partielle_avec_la_raison_nommee, [forall(abstention(N, L, Raison))]) :-          % R3, A1, A2, A5
+test(la_ligne_passe_partielle_avec_la_raison_nommee, [forall(( abstention(N, L, Raison), applicable(abstention, N-L) ))]) :- % R3, A1, A2, A5
     suffisante(N, L, _, _, St, Rs),
     format(user_error, "coord_abstention : ~w ~w : ~w ~q~n", [N, L, St, Rs]),
     assertion(St == partielle), assertion(raison_nommee(Raison, Rs)).
 test(les_autres_lignes_n_ont_aucune_raison_de_retrait, [forall(sans_abstention(N, L))]) :-
+    suffisante(N, L, _, _, _, Rs), assertion(\+ une_raison_de_retrait(Rs)).
+test(les_autres_lignes_n_ont_aucune_raison_de_retrait_lecture_stanza,
+     [condition(lecture_stanza), forall(sans_abstention_stanza(N, L))]) :-
     suffisante(N, L, _, _, _, Rs), assertion(\+ une_raison_de_retrait(Rs)).
 test(une_abstention_n_affaiblit_pas_la_suffisante, [forall(abstention(N, L, _))]) :-
     avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
@@ -1130,7 +1284,7 @@ test(coordination_dans_la_region_inchangee, [forall(frequence_entiere(N, L))]) :
     lire_avant([N]), controle_inchange(N, L),
     avant(N, L, S0, Ne0, _, _), suffisante(N, L, S, Ne, _, Rs),
     assertion(S-Ne =@= S0-Ne0), nombre_de_notes(Rs, K), assertion(K == 0).
-test(conjoint_de_la_region_non_exige, [forall(non_exige_sous_frequence(N, L, A))]) :-
+test(conjoint_de_la_region_non_exige, [forall(( non_exige_sous_frequence(N, L, A), applicable(frequence, N-L) ))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
     assertion(\+ implique(L, S0, A)),                        % témoin : il ne l'était pas avant
     assertion(\+ implique(L, S, A)).
@@ -1328,14 +1482,16 @@ tirer_retire(r(L, F, M, Ts)) :-
 
 :- begin_tests(coord_retire, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(la_91E73_dit_sanctuaire_ou_deucalion_et_pyrrha, [forall(( retire_reel(N, L, Lieu), L == en ))]) :-
+% lecture UDPipe seulement : Stanza lit « pray » racine et « shrine » en obl, il n'y a pas d'union des trois termes (montage A12)
+test(la_91E73_dit_sanctuaire_ou_deucalion_et_pyrrha, [condition(lecture_udpipe), forall(( retire_reel(N, L, Lieu), L == en ))]) :-
     lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, St, Rs),
     controle_retire(L, N, S0, nom('DEUCALION'), nom('PYRRHA'), type(Lieu), S, St, Rs),
     assertion(raison_nommee(coordination_sous_frequence, Rs)).    % A15 : aussi après une simple virgule (« shrine »)
 % A19, A20 d : en français, « en prière » est après la coordination (Deucalion et Pyrrha), le sanctuaire retiré par A12 n'en est pas un
 % terme : il est distribué sur Deucalion et sur Pyrrha, pas sur le sanctuaire. Attendu : sanctuaire ou (D(Deucalion) et D(Pyrrha)), D(T)
 % étant la requête du code d'avant pour la lecture réduite « T en prière »
-test(la_91E73_fr_distribue_en_priere) :-
+% lecture UDPipe seulement : Stanza lit « sanctuaire » en nmod de Deucalion, le témoin (Pyrrha conj, prière nmod) n'existe pas
+test(la_91E73_fr_distribue_en_priere, [condition(lecture_udpipe)]) :-
     N = '91E73', L = fr, lire_avant([N]), avant(N, L, S0, _, _, _),
     once(libelles_lus:partie(N, L, 1, _, _, _, [phrase(Ms)])),
     assertion(( memberchk(mot(1, 'Deucalion', _, _, _, _, _, _, _), Ms), memberchk(mot(3, 'Pyrrha', _, _, _, 1, conj, _, _), Ms),
@@ -1443,7 +1599,7 @@ tirer_frequence(f(L, F, M, Ts)) :-
 
 :- begin_tests(coord_sous_frequence, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
-test(les_lignes_reelles_sont_partielles_avec_la_raison, [forall(sous_frequence_reelle(N, L))]) :-
+test(les_lignes_reelles_sont_partielles_avec_la_raison, [forall(( sous_frequence_reelle(N, L), applicable(sous_frequence, N-L) ))]) :-
     lire_avant([N]), avant(N, L, S0, Ne0, St0, Rs0), suffisante(N, L, S, Ne, St, Rs),
     format(user_error, "coord_sous_frequence : ~w ~w : ~w ~q~n", [N, L, St, Rs]),
     assertion(St0 == partielle),                                         % témoin
@@ -1569,7 +1725,7 @@ controle_trois_exiges(N, L, Termes, S0, S, St) :-
     assertion(implique_formule(L, N, et([R, X, Y, Z]), S)),
     forall(member(F, [et([R, X]), et([R, Y]), et([R, Z]), et([R, X, Y]), et([R, X, Z]), et([R, Y, Z])]),
            assertion(n_implique_pas_formule(L, N, F, S))),
-    incluse(L, S, S0, Inclusion), assertion(Inclusion == oui).
+    assertion(sans_gain(L, S, S0)).
 
 % --- montages synthétiques : montage_a16(+Rattachement, +Langue, +Groupes, +Coordinateurs, -Jetons, -Rangs) ----------------------------
 % Groupes : une liste de mots par alternative ; Coordinateurs : un par groupe (et, esperluette), placé avant son dernier terme
@@ -1994,7 +2150,7 @@ controle_sans_abstention(Ms) :-
              assertion(\+ raison_nommee(coordination_portee_comitative, Rs)),
              assertion(\+ raison_nommee(partage_non_distribue, Rs)),
              ( St0 \== compilee -> assertion(St \== compilee) ; true ),
-             incluse(L, S, S0, Inc), assertion(Inc == oui),
+             assertion(sans_gain(L, S, S0)),
              controle_tous_exiges(L-Forme-Ts, L, N, Ds, Fs, oui, S) )).
 
 % autre préposition : pas d'abstention comitative ; « X prep Y, Z et W » (Z et W conj de X) suit R1 : les trois termes
@@ -2123,13 +2279,15 @@ sans_raison_comitative(N-L) :-
 pas_de_gain(N-L) :-
     avant(N, L, S0, _, St0, _), suffisante(N, L, S, _, St, _),
     ( St0 \== compilee -> St \== compilee ; true ),
-    ( S0 = requete(_, _), S \=@= S0 -> incluse(L, S, S0, R), R == oui ; true ).
+    ( S0 = requete(_, _), S \=@= S0 -> sans_gain(L, S, S0) ; true ).
 
 :- begin_tests(coord_comitatif_reel, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
 % témoin sur l'entrée : les analyses des cas nommés rattachent les termes tantôt à la tête (71M63, 71F512), tantôt au nom comitatif ; la
 % condition d'A22 se lit sur le texte des cas nommés comme les listes le disent
-test(temoin_les_analyses_des_cas_nommes_different) :-
+% lecture UDPipe seulement : le témoin décrit les rattachements d'UDPipe (Stanza lit 71F512 comme une scène et rattache 71M63
+% autrement)
+test(temoin_les_analyses_des_cas_nommes_different, [condition(lecture_udpipe)]) :-
     forall(member(N, ['71M63', '71F512']),
            ( once(libelles_lus:partie(N, en, 1, _, _, _, [phrase(Ms)])),
              assertion(comitatif(Ms, _)), assertion(\+ nom_comitatif_tete(Ms)) )),
@@ -2141,14 +2299,14 @@ test(temoin_le_separateur_est_lu_sur_les_cas_nommes) :-
     forall(comitatif_abstention(N, L), assertion(abstention_attendue_sur(N, L))),
     forall(( comitatif_exige_tout(N1, L1) ; comitatif_libre(N1, L1) ), assertion(\+ abstention_attendue_sur(N1, L1))).
 
-test(le_cas_nomme_s_abstient_et_garde_l_union, [forall(comitatif_abstention(N, L))]) :-
+test(le_cas_nomme_s_abstient_et_garde_l_union, [forall(( comitatif_abstention(N, L), applicable(comitatif_abstention, N-L) ))]) :-
     lire_avant([N]), abstient_reel(N-L).
 test(le_cas_sans_separateur_exige_tous_les_termes, [forall(comitatif_exige_tout(N, L))]) :-
     lire_avant([N]), avant(N, L, S0, _, St0, _), suffisante(N, L, S, _, St, Rs),
     format(user_error, "  ~w ~w : ~w -> ~w ~q~n    avant ~q~n    S = ~q~n", [N, L, St0, St, Rs, S0, S]),
     assertion(\+ raison_nommee(coordination_portee_comitative, Rs)),
     ( St0 \== compilee -> assertion(St \== compilee) ; true ),
-    incluse(L, S, S0, Inc), assertion(Inc == oui),
+    assertion(sans_gain(L, S, S0)),
     union_d_avant(S0, Ds),
     ( rien_de_plus_reel(N, L) -> RienDePlus = oui ; RienDePlus = non ),
     controle_tous_exiges(N-L, L, N, Ds, [], RienDePlus, S).
@@ -2173,10 +2331,14 @@ test(toutes_les_lignes_comitatives_a_separateur_s_abstiennent) :-
     findall(N-L, ( member(N-L, Ps), abstention_attendue_sur(N, L), \+ hors_de_l_abstention(N, L, _) ), Dedans),
     length(Ps, KP), length(Dedans, KD),
     format(user_error, "coord_comitatif_reel : ~d lignes à préposition comitative et « et », ~d sous l'abstention : ~q~n", [KP, KD, Dedans]),
-    assertion(forall(comitatif_abstention(N1, L1), memberchk(N1-L1, Dedans))),
-    exclude(respecte, Dedans, Faux), length(Faux, KF),
-    ( Faux == [] -> true ; afficher_defauts(comitatif, Faux) ),
-    assertion(KF == 0).
+    % témoin : les cas nommés sont dans l'ensemble balayé (ceux que Stanza lit comme des scènes : lecture UDPipe seulement)
+    assertion(forall(( comitatif_abstention(N1, L1), applicable(comitatif_abstention, N1-L1) ), memberchk(N1-L1, Dedans))),
+    % « la lecture de main » est celle du moteur sans la règle, E-H compris (71F621 en et fr : la liste héritée de RUTH est restreinte)
+    avec_reference_sans_option((
+        pairs_keys(Dedans, Ns), lire_avant(Ns),
+        exclude(respecte, Dedans, Faux), length(Faux, KF),
+        ( Faux == [] -> true ; afficher_defauts(comitatif, Faux) ),
+        assertion(KF == 0) )).
 test(les_lignes_comitatives_sans_separateur_n_ont_pas_la_raison) :-
     lignes_comitatives(Ps),
     findall(N-L, ( member(N-L, Ps), \+ abstention_attendue_sur(N, L) ), Sans),
@@ -2196,9 +2358,10 @@ test(les_lignes_hors_de_la_regle_a_separateur_gardent_la_lecture_de_main) :-
 test(les_lignes_hors_de_la_regle_sans_separateur_suivent_les_autres_regles) :-
     lignes_comitatives(Ps),
     findall(N-L, ( member(N-L, Ps), \+ abstention_attendue_sur(N, L), hors_de_l_abstention(N, L, et_ou) ), EtOu),
-    assertion(memberchk('11G1922'-en, EtOu)), exclude(lecture_inchangee, EtOu, Faux), assertion(Faux == []),
+    % SPEC_GENRE G1 (comme le test précédent) : la suffisante d'un genre hors de la règle (11C2) est restreinte aux mots de genre
+    assertion(memberchk('11G1922'-en, EtOu)), exclude(lecture_inchangee_sous_g1, EtOu, Faux), assertion(Faux == []),
     findall(N-L, ( member(N-L, Ps), \+ abstention_attendue_sur(N, L), hors_de_l_abstention(N, L, notation) ), Notation),
-    assertion(memberchk('83(OVID, Metamorphoses XIV:772-804)'-en, Notation)),
+    temoin_udpipe('Stanza lit 83(OVID...) en comme une scène', memberchk('83(OVID, Metamorphoses XIV:772-804)'-en, Notation)),
     exclude(inchangee_requete, Notation, Faux2), assertion(Faux2 == []).
 % négatif : un comitatif entre parenthèses n'est pas de la partie propre
 test(le_comitatif_entre_parentheses_ne_compte_pas) :-
@@ -2378,8 +2541,10 @@ test(deux_rattachements_d_un_montage_sans_separateur_exigent_tous_les_termes,
 % les cas réels : le même libellé, ses termes rattachés à l'autre nom
 test(deux_rattachements_d_un_libelle_reel_decident_de_meme) :-
     reels_rattachables(Cas), length(Cas, K), assertion(K >= 30),
-    assertion(memberchk(r('71M63', en, _, _), Cas)), assertion(memberchk(r('42B741', fr, _, _), Cas)),
-    assertion(memberchk(r('42B113', en, _, _), Cas)), assertion(memberchk(r('71F512', en, _, _), Cas)),
+    % témoins : les cas nommés sont rattachables (71F512 en et 42B741 fr ne le sont que dans la lecture UDPipe)
+    assertion(memberchk(r('71M63', en, _, _), Cas)), assertion(memberchk(r('42B113', en, _, _), Cas)),
+    temoin_udpipe('Stanza rattache 42B741 fr sans nom comitatif à déplacer', memberchk(r('42B741', fr, _, _), Cas)),
+    temoin_udpipe('Stanza lit 71F512 en comme une scène', memberchk(r('71F512', en, _, _), Cas)),
     exclude(memes_decisions, Cas, Faux), length(Faux, E),
     findall(N-L, member(r(N, L, _, _), Faux), Ids),
     format(user_error, "coord_comitatif_metamorphique : ~d décisions qui dépendent du rattachement : ~q~n", [E, Ids]),
@@ -2912,7 +3077,8 @@ controle_des_reels(Controle) :-
 
 test(la_suffisante_distribue_le_dependant_sur_chaque_terme) :- controle_des_reels(distribuee).
 test(la_lecture_distribuee_implique_la_lecture_locale) :- controle_des_reels(locale).
-test(la_suffisante_ne_demande_rien_de_plus) :- controle_des_reels(exacte).
+% E-H : mêmes listes de noms que les lectures du moteur (code courant, option désactivée)
+test(la_suffisante_ne_demande_rien_de_plus) :- avec_reference_sans_option(controle_des_reels(exacte)).
 test(statut_note_et_necessaire) :- controle_des_reels(statut_et_necessaire).
 
 :- end_tests(coord_distribution_reelle).
@@ -3070,10 +3236,14 @@ test(la_ligne_est_partielle_et_reste_sous_la_lecture_d_avant, [forall(ligne_de_l
     lire_avant([N]), avant(N, L, S0, _, St0, _), suffisante(N, L, S, _, St, Rs),
     format(user_error, "  ~w ~w ~w : ~w -> ~w ~q~n", [G, N, L, St0, St, Rs]),
     assertion(St == partielle),
-    (   S0 = requete(_, _) -> incluse(L, S, S0, R), assertion(R == oui) ; assertion(S \= requete(_, _)) ).
+    % l'identité vaut inclusion (comme dans coord_abstention) : l'inclusion d'une requête contradictoire ou hors fragment dans
+    % elle-même est indéterminée
+    (   S0 = requete(_, _) -> ( S =@= S0 -> true ; incluse(L, S, S0, R), assertion(R == oui) )
+    ;   assertion(S \= requete(_, _)) ).
 % limite connue (A24) : « last words and last favours, nuncupate » : « last » est fondu dans « last word » ; la condition distribuée sur
 % « nuncupate » est ce type, plus forte que « last ». Le test échoue si la limite disparaît : elle est alors à revoir
-test(limite_connue_31E113_en_nuncupate_exige_last_word) :-
+% lecture UDPipe seulement : Stanza lit « nuncupate » VERB en parataxe, la limite n'existe pas dans cette lecture
+test(limite_connue_31E113_en_nuncupate_exige_last_word, [condition(lecture_udpipe)]) :-
     N = '31E113', L = en, lire_avant([N]), avant(N, L, S0, _, _, _), suffisante(N, L, S, _, _, _),
     alternatives_qui_nomment(nuncupate, S0, A0), assertion(A0 \== []),
     assertion(forall(member(A, A0), \+ nomme('last word', A))),                  % témoin : avant la règle, rien de tel
@@ -3180,13 +3350,16 @@ test(zeus_satisfait_la_lecture_distribuee_et_la_suffisante, [forall(member(L, [e
     % négatif : Zeus sans le lien aux amants, ou Europe sans lui, ne suffit pas
     controle_sans_le_dependant(N-L, L, N, Termes, Fs, S).
 % les lignes réelles du tirage qui ont une liste à plusieurs noms
+% E-H : la liste de noms d'un terme est celle que le moteur compile aujourd'hui (A22 : « tel qu'il est déjà compilé ») : les
+% lectures réduites sont faites par le code courant, option désactivée
 test(les_lignes_reelles_acceptent_chaque_nom) :-
-    jugees(Js),
-    include([j(N, L, _, _, _, _, Fs)]>>( listes_de_noms(Fs, [_|_]),
-                                         findall(x, libelles_lus:partie(N, L, _, _, _, _, _), [x]) ), Js, Qs),
-    length(Qs, K), format(user_error, "coord_noms : ~d lignes réelles à liste de plusieurs noms~n", [K]), assertion(K >= 2),
-    forall(member(j(N, L, _, _, _, _, Fs), Qs),
-           ( suffisante(N, L, S, _, _, _), controle_synonymes(N-L, L, N, Fs, S) )).
+    avec_reference_sans_option((
+        jugees(Js),
+        include([j(N, L, _, _, _, _, Fs)]>>( listes_de_noms(Fs, [_|_]),
+                                             findall(x, libelles_lus:partie(N, L, _, _, _, _, _), [x]) ), Js, Qs),
+        length(Qs, K), format(user_error, "coord_noms : ~d lignes réelles à liste de plusieurs noms~n", [K]), assertion(K >= 2),
+        forall(member(j(N, L, _, _, _, _, Fs), Qs),
+               ( suffisante(N, L, S, _, _, _), controle_synonymes(N-L, L, N, Fs, S) )) )).
 % limite et propriété : notation héritée, langue, dépendant et place tirés au hasard
 test(chaque_place_du_dependant_sur_un_nom_herite, [forall(member(L, [en, fr]))]) :-
     findall(h(F, '92B12182', L, Deps), ( member(F, [complement_apres_sur_dieu, complement_apres_sur_partenaire, adjectif_devant_le_dieu]),
@@ -3263,7 +3436,7 @@ controle_disjonctif(Id, N, L, X, Y, A, Js, S0, St0) :-
     format(user_error, "  ~q : ~w ~q~n    S = ~q~n", [Id, St, Rs, S]),
     assertion(\+ raison_nommee(partage_non_distribue, Rs)),
     ( St0 \== compilee -> assertion(St \== compilee) ; true ),
-    incluse(L, S, S0, Inc), assertion(Inc == oui),
+    assertion(sans_gain(L, S, S0)),
     propre_a(Y, Porteur, Seul), avec_partage(A, Seul, PorteurA), sans_partage(A, Seul, PorteurSans),
     forall(member(B, Branches),
            ( avec_partage(A, B, BA), sans_partage(A, B, BSans),
@@ -3362,6 +3535,93 @@ et_non_couvert(N, L) :-
 ancienne_union(N, L, As) :- avant_definition(N, L, def(_, [un_de(As)|_], _, _, _)), As = [_, _|_].
 
 afficher(Titre, Ds) :- ( Ds == [] -> true ; afficher_defauts(Titre, Ds) ).
+
+% ================================================================================================================================
+% A22 (C2), 43C7123 fr : un terme dont un segment a pour tête un VERBE. « Quand le segment contient des mots de D [...] ou n'a pas un
+% référent unique : un dépendant reçu est posé tel quel, C restant libre dans l'alternative » (docs/preuves/COORDINATION_DE_CLASSE.md,
+% § 1). Seul un référent reçoit un dépendant, jamais l'événement d'un verbe de tête ; la coordination ne lève pas
+% coordination_mal_formee (une variable à deux sortes).
+% ================================================================================================================================
+
+% montage_verbe_de_tete(+Langue, +X, +Y, +Z, +Verbe, -Jetons) : « X , et Y de Z , où on Verbe » : la relative dépend de X, « de Z » de Y
+montage_verbe_de_tete(fr, X, Y, Z, F-Lm,
+    [ j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 4, punct), j(et, et, 'CCONJ', 4, cc), j(Y, Y, 'NOUN', 1, conj),
+      j(de, de, 'ADP', 6, case), j(Z, Z, 'NOUN', 4, nmod), j(',', ',', 'PUNCT', 10, punct), j('où', 'où', 'PRON', 10, 'obl:mod'),
+      j(on, on, 'PRON', 10, nsubj), j(F, Lm, 'VERB', 1, 'acl:relcl') ]).
+% le même sans la relative : aucun segment n'a de verbe de tête
+montage_sans_verbe(fr, X, Y, Z,
+    [ j(X, X, 'NOUN', 0, root), j(',', ',', 'PUNCT', 4, punct), j(et, et, 'CCONJ', 4, cc), j(Y, Y, 'NOUN', 1, conj),
+      j(de, de, 'ADP', 6, case), j(Z, Z, 'NOUN', 4, nmod) ]).
+
+% les alternatives : les membres de chaque « ou », à plat
+alternatives_de(F, Alts) :-
+    findall(Cs, ( sub_term(O, F), nonvar(O), O = ou(Ds), member(D, Ds), conjoints(D, Cs) ), Alts).
+variable_d_evenement(F, V) :- sub_term(T, F), nonvar(T), ( T = evenement(v(V), _) ; T = role(v(V), _, _) ).
+deux_sortes(F, V) :-
+    sub_term(T, F), nonvar(T), ( T = type(v(V), _) ; T = nom(v(V), _) ), variable_d_evenement(F, V), !.
+% le dépendant « de Z » posé sur une variable C : C n'est pas celle d'un verbe
+dependant_de(Z, Cs, C) :-
+    member(relation(v(C), de, v(X)), Cs), member(type(v(X1), Z1), Cs), X1 == X, Z1 == Z.
+
+% controle_referent(+F, +Tete, +Z, +Verbe) : Tete = le type du terme qui a la relative. Aucune variable à deux sortes, aucun
+% événement ne reçoit « de Z », le référent du terme le reçoit ; et dans toute alternative du verbe sans référent du terme, « de Z » est
+% posé tel quel sur une variable libre, qui ne sert qu'à cela
+controle_referent(F, Tete, Z, Verbe) :-
+    (   deux_sortes(F, V) -> format(user_error, "    variable à deux sortes : ~w~n    ~q~n", [V, F]), fail ; true ),
+    assertion(\+ ( sub_term(T, F), nonvar(T), T = relation(v(E), de, _), variable_d_evenement(F, E) )),
+    conjoints(F, Tout), alternatives_de(F, Alts),
+    (   member(Bs, [Tout|Alts]), member(type(v(R), T2), Bs), T2 == Tete, dependant_de(Z, Bs, C2), C2 == R -> true
+    ;   format(user_error, "    le référent ~w ne reçoit pas « de ~w » : ~q~n", [Tete, Z, F]), fail ),
+    forall(( member(As, Alts), member(evenement(_, Lv), As), Lv == Verbe, \+ ( member(type(v(R1), T3), As), T3 == Tete,
+                                                                             dependant_de(Z, As, R2), R2 == R1 ) ),
+           (   pose_tel_quel(Z, As) -> true
+           ;   format(user_error, "    pas de « de ~w » posé tel quel dans le segment du verbe : ~q~n", [Z, As]), fail )).
+pose_tel_quel(Z, As) :-
+    dependant_de(Z, As, C), \+ variable_d_evenement(et(As), C),
+    exclude({C}/[G]>>( \+ ( sub_term(S, G), S == v(C) ) ), As, Sur_c), Sur_c = [_], !.
+% le cas du défaut est bien présent : une alternative porte le verbe sans le référent du terme
+alternative_du_verbe_seul(F, Tete, Z, Verbe) :-
+    alternatives_de(F, Alts), member(As, Alts), member(evenement(_, Lv), As), Lv == Verbe,
+    \+ ( member(type(v(R), T), As), T == Tete, dependant_de(Z, As, C), C == R ),
+    pose_tel_quel(Z, As), !.
+
+mots_verbe_de_tete(X, Y, Z, F-Lm) :-
+    random_permutation([jeu, danse, course, ronde, lutte], [X, Y|_]),
+    random_member(Z, [enfant, berger, soldat]),
+    random_member(F-Lm, [saute-sauter, chante-chanter, court-courir]).
+
+% graine fixée et graine variable (OEDIPAMAAS_GRAINE_COORD, sinon l'horloge), écrites sur la sortie d'erreur
+graines_verbe([25122601, G]) :-
+    ( getenv('OEDIPAMAAS_GRAINE_COORD', T), atom_number(T, G0), integer(G0) -> G = G0 ; get_time(Now), G is truncate(Now) ).
+
+:- begin_tests(coord_verbe_de_tete, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+
+% la ligne réelle : « 'hop petit coq' : jeu, et variantes de ce jeu, où l'on saute ... » compile
+test(la_43C7123_fr_compile_sans_coordination_mal_formee) :-
+    suffisante('43C7123', fr, S, _, St, Rs), assertion(S = requete(_, _)), assertion(memberchk(St, [compilee, partielle])),
+    S = requete(_, F), format(user_error, "  43C7123 fr : ~w ~q~n", [St, Rs]),
+    controle_referent(F, jeu, jeu, sauter), assertion(alternative_du_verbe_seul(F, jeu, jeu, sauter)).
+% et n'exige rien de moins que la suffisante d'avant la règle (§ 1 : les conditions sont conjointes, jamais retirées)
+test(la_43C7123_fr_n_a_aucun_gain) :-
+    lire_avant(['43C7123']), avant('43C7123', fr, S0, _, _, _), suffisante('43C7123', fr, S, _, _, _), sans_gain(fr, S, S0).
+test(montage_verbe_de_tete) :-
+    montage_verbe_de_tete(fr, jeu, variante, enfant, saute-sauter, Js), hote(N),
+    lecture_synthetique(fr, Js, suffisante(N, fr, requete(N, F), _, _, _)),
+    controle_referent(F, jeu, enfant, sauter), assertion(alternative_du_verbe_seul(F, jeu, enfant, sauter)).
+% limite : sans la relative, aucun verbe de tête ; le seul référent reçoit le dépendant
+test(montage_sans_verbe_le_referent_recoit) :-
+    montage_sans_verbe(fr, jeu, variante, enfant, Js), hote(N),
+    lecture_synthetique(fr, Js, suffisante(N, fr, requete(N, F), _, _, _)),
+    assertion(\+ variable_d_evenement(F, _)), conjoints(F, Cs),
+    assertion(( member(type(v(J), jeu), Cs), dependant_de(enfant, Cs, C), C == J )).
+test(aucun_evenement_ne_recoit_de_dependant_a_graines, [forall((graines_verbe(Gs), member(G, Gs)))]) :-
+    format(user_error, "graine (verbe de tête) : ~w~n", [G]), set_random(seed(G)),
+    forall(between(1, 4, _),
+           ( mots_verbe_de_tete(X, Y, Z, V), V = _-Lm, montage_verbe_de_tete(fr, X, Y, Z, V, Js), hote(N),
+             lecture_synthetique(fr, Js, suffisante(N, fr, requete(N, F), _, _, _)),
+             ( controle_referent(F, X, Z, Lm) -> true ; format(user_error, "  tirage ~w ~w ~w ~w~n", [X, Y, Z, V]), fail ) )).
+
+:- end_tests(coord_verbe_de_tete).
 
 :- begin_tests(coord_balayage, [condition(base_disponible), setup((preparer_la_base, balayer)), cleanup(retirer_registre)]).
 
@@ -3493,9 +3753,16 @@ noms_coordonnes(Ms, K) :-
     include([mot(_, _, _, U, _, _, _, _, _)]>>(U \== 'DET', U \== 'CCONJ', U \== 'PUNCT'), Ms, [mot(I, _, _, 'NOUN', _, 0, _, _, _)|Ts]),
     Ts \== [],
     forall(member(mot(_, _, _, U, _, H, D, _, _), Ts), ( U == 'NOUN', H == I, D == conj )),
-    once(( member(mot(_, F, _, 'CCONJ', _, _, cc, _, _), Ms), downcase_atom(F, Fd), memberchk(Fd, [and, et, '&']) )),
+    once(( member(mot(Ic, F, _, 'CCONJ', _, _, cc, _, _), Ms), downcase_atom(F, Fd), memberchk(Fd, [and, et, '&']) )),
+    coordinateur_devant_le_dernier_terme(Ic, I, Ts),                     % A16, A17 : R1 ne vaut que là
     \+ ( member(mot(_, O, _, _, _, _, _, _, _), Ms), downcase_atom(O, Od), memberchk(Od, [or, ou, '/']) ),
     length(Ts, K0), K is K0 + 1.
+
+% A16, A17 : R1 est la règle d'une liste à un seul coordinateur placé avant son dernier terme ; un terme écrit après le groupe
+% fermé (« X et Y ; Z ») est une alternative, pas un conjoint exigé
+coordinateur_devant_le_dernier_terme(Ic, I, Ts) :-
+    findall(J, member(mot(J, _, _, _, _, _, _, _, _), Ts), Js), msort([I|Js], Ids),
+    append(_, [P, Der], Ids), !, Ic > P, Ic < Der.
 
 plusieurs_coordinateurs(Ms) :-
     findall(x, ( member(mot(_, F, _, _, _, _, _, _, _), Ms), downcase_atom(F, Fd), memberchk(Fd, [and, et, '&']) ), [_, _|_]).
@@ -3584,22 +3851,45 @@ politique_de_la_ligne(N, L, Ty, Su, [Entree]) :-
 ligne(N, L, St, Rs, requete_compilee(N, L, Ty, S, Ne, St, Rs, Fa)) :-
     compilation_de(N, L, compilation(N, L, Ty, S, Ne, _, _, Fa)).
 
-:- begin_tests(coord_plafond, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
+% VER-26 option C (docs/VERSIONS_LIBELLE.md) : avant d'examiner un « etabli », le registre des défauts de la base est chargé (le
+% registre réel, jamais une absence déclarée) ; sans attestation dans la langue de la requête, une autre version présente bloque :
+% etabli devient etablissable. Une attestation d'essai de la signature exacte lève ce blocage : elle sépare le plafond de la note
+% (R5, F-28 R4) de celui des versions.
+preparer_le_plafond :-
+    preparer_la_base, getenv('OEDIPAMAAS_BASE', Base), fidelite:charger_registre_de_la_base(Base).
+finir_le_plafond :- fidelite:effacer_etat_du_registre, retirer_registre.
+
+:- meta_predicate avec_attestation(+, +, 0).
+avec_attestation(requete_compilee(N, _, _, Su, _, _, _, Type/_/_), L, But) :-
+    signature_famille:signature(Type, Su, Sig),
+    setup_call_cleanup(
+        % docs/VERSIONS_LIBELLE.md : une attestation porte la liste figée des notations qu'elle couvre
+        assertz(versions_libelle:versions_attestees([version_attestee(Sig, L, notations([N]),
+                    qualification(essai_coord, '2027-01-01', 'tests/plunit/test_coord_classes_spec.pl'))]), Ref),
+        But,
+        erase(Ref)).
+
+:- begin_tests(coord_plafond, [condition(base_disponible), setup(preparer_le_plafond), cleanup(finir_le_plafond)]).
 
 test(la_ligne_renforcee_donne_etablissable_jamais_etabli, [forall(paire(N, L, X, Y))]) :-
     suffisante(N, L, _, _, St, Rs), assertion(St == compilee), assertion(porte_la_note(Rs)),
     ligne(N, L, St, Rs, Ligne),
-    code_de(Ligne, L, [X, Y], S), assertion(S == etablissable).
+    avec_attestation(Ligne, L, code_de(Ligne, L, [X, Y], S)), assertion(S == etablissable).   % la note plafonne même attestée
 test(la_meme_ligne_sans_la_note_donne_etabli, [forall(paire(N, L, X, Y))]) :-   % témoin : la famille est bien justifiée
     suffisante(N, L, _, _, _, Rs), exclude([R]>>(R = renforcee(_)), Rs, Rs1),
     ligne(N, L, compilee, Rs1, Ligne),
-    code_de(Ligne, L, [X, Y], S), assertion(S == etabli).
+    avec_attestation(Ligne, L, code_de(Ligne, L, [X, Y], S)), assertion(S == etabli).
+test(sans_attestation_l_autre_version_bloque, [forall(paire(N, L, X, Y))]) :-   % VER-26 option C
+    suffisante(N, L, _, _, _, Rs), exclude([R]>>(R = renforcee(_)), Rs, Rs1),
+    ligne(N, L, compilee, Rs1, Ligne),
+    code_de(Ligne, L, [X, Y], S), assertion(S == etablissable).
 test(un_terme_seul_ne_donne_pas_un_code_etabli_ni_etablissable, [forall(paire(N, L, X, _))]) :-
     suffisante(N, L, _, _, St, Rs), ligne(N, L, St, Rs, Ligne),
     code_de(Ligne, L, [X], S), assertion(S \== etabli), assertion(S \== etablissable).
 test(un_libelle_a_un_segment_n_est_pas_plafonne) :-               % limite
     suffisante('49E32', en, _, _, compilee, Rs), ligne('49E32', en, compilee, Rs, Ligne),
-    code_de(Ligne, en, ['inorganic chemistry'], S), assertion(S == etabli).
+    avec_attestation(Ligne, en, code_de(Ligne, en, ['inorganic chemistry'], S)), assertion(S == etabli),
+    code_de(Ligne, en, ['inorganic chemistry'], S1), assertion(S1 == etablissable).     % VER-26 C : l'autre version bloque
 
 :- end_tests(coord_plafond).
 
@@ -3626,14 +3916,15 @@ test(r4_la_ligne_11L61_fr_ne_change_pas) :-
     avant_def('11L61', fr, D0), definition_de('11L61', fr, D), assertion(D =@= D0),
     avant('11L61', fr, S0, Ne0, St0, _), suffisante('11L61', fr, S, Ne, St, Rs),
     assertion(S-Ne =@= S0-Ne0), assertion(St == St0), nombre_de_notes(Rs, K), assertion(K == 0).
-test(temoin_la_contradiction_est_deja_dans_l_index_d_avant) :-
+% lecture UDPipe seulement : Stanza lit « De Civitate Dei » en flat:foreign et « Cité » en apposition, sans contradiction
+test(temoin_la_contradiction_est_deja_dans_l_index_d_avant, [condition(lecture_udpipe)]) :-
     avant('11L61', fr, S0, _, _, _), assertion(contradictoire(S0)),
     incluse(fr, S0, S0, R), assertion(R = indetermine(_)).
 test(defaut_anterieur_la_suffisante_de_11L61_fr_implique_l_ancienne) :-
     avant('11L61', fr, S0, _, _, _), suffisante('11L61', fr, S, _, _, _),
-    incluse(fr, S, S0, R),
-    ( R == oui -> true ; format(user_error, "coord_11l61 : défaut de lecture antérieur, ~q~n", [R]) ),
-    assertion(R == oui).
+    % l'identité vaut inclusion : l'inclusion d'une requête qui porte « meme » n'est pas décidée, même dans elle-même ; seconde preuve
+    % admise, la θ-subsomption (sans_gain/3)
+    ( S =@= S0 -> true ; sans_gain(fr, S, S0) ).
 
 :- end_tests(coord_11l61).
 
@@ -3646,6 +3937,12 @@ inchangee_requete(N-L) :-
     ->  suffisante(N, L, S, Ne, _, Rs),
         (   S-Ne =@= S0-Ne0, nombre_de_notes(Rs, 0), \+ une_raison_de_retrait(Rs) -> true
         ;   format(user_error, "coord_inchanges : ~w ~w : avant ~q, après ~q, raisons ~q~n", [N, L, S0-Ne0, S-Ne, Rs]), fail )
+    ;   true ).
+retrait_pur_depuis_avant(N-L) :-
+    (   once(avant_requete(N, L, S0, Ne0, _, _))
+    ->  suffisante(N, L, S, Ne, _, _),
+        (   Ne =@= Ne0, ( S =@= S0 -> true ; S0 = requete(_, _), sans_gain(L, S, S0) ) -> true
+        ;   format(user_error, "coord_inchanges : ~w ~w : ni inchangée ni retrait pur : avant ~q, après ~q~n", [N, L, S0-Ne0, S-Ne]), fail )
     ;   true ).
 inchangee_definition(N-L) :-
     (   once(avant_definition(N, L, D0))
@@ -3661,9 +3958,15 @@ test(definitions_des_scenes_individus_recits_rubriques) :-
     preparer_autres(quelconque-[scene, individu, recit, rubrique], Ps),
     assertion(Ps \== []),
     exclude(inchangee_definition, Ps, Faux), assertion(Faux == []).
+% « inchangés » : la règle de coordination désactivée et activée donnent la même requête. Depuis le code 7148226b, E-H a
+% restreint des listes de noms (retrait pur, nécessaire inchangée : docs/mesures/HERITAGE_NOMS_2612.md) : contre 7148226b, on exige
+% ces deux propriétés (nécessaire égale, suffisante incluse) et non l'identité
 test(requetes_des_scenes_individus_recits_rubriques) :-
     preparer_autres(quelconque-[scene, individu, recit, rubrique], Ps),
-    exclude(inchangee_requete, Ps, Faux), assertion(Faux == []).
+    exclude(retrait_pur_depuis_avant, Ps, Faux0), assertion(Faux0 == []),
+    avec_reference_sans_option((
+        pairs_keys(Ps, Ns), lire_avant(Ns),
+        exclude(inchangee_requete, Ps, Faux), assertion(Faux == []) )).
 test(requetes_des_noms_sur_gabarit) :-                   % la compilation par gabarit ne lit pas la partie propre
     preparer_autres(nom_sur_gabarit-[classe, genre], Ps0),
     include(est_nom_sur_gabarit, Ps0, Ps), assertion(Ps \== []),
@@ -3701,12 +4004,20 @@ sous_groupe(N-L, G, O) :-
 groupes_fermes(Ms) :- plusieurs_coordinateurs(Ms), \+ separateur_apres_comitatif(Ms).
 
 % defaut_requete(+N-L, -Defaut, -Forte) : Forte = 1 si la suffisante est strictement plus forte
+% La référence est antérieure à SPEC_GENRE (genre_oeuvre_3112) : sa suffisante de genre est lue sous G1 (les seuls mots de genre) ;
+% la nécessaire est inchangée (G3) ; sans mot de genre, G2 est attendu tel quel.
 defaut_requete(N-L, Defaut, Forte) :-
-    once(avant_requete(N, L, S0, Ne0, St0, _)),
+    once(avant_requete(N, L, S00, Ne0, St0, _)),
     suffisante(N, L, S, Ne, St, Rs),
-    juger_suffisante(N-L, S0, S, Forte, D1),
-    premier_defaut([D1, statut(N-L, S0, S, St0, St, Rs), r3(N-L, Rs), necessaire(L, Ne0, Ne), inchangee(N-L, S0-Ne0, S-Ne, Rs),
-                    hors_termes(N-L, S0-Ne0-St0, S-Ne-St, Rs)], Defaut).
+    sous_g1(L, S00, S0),
+    (   S0 == aucune, S00 \== aucune
+    ->  Forte = 0,
+        (   S == aucune, Ne == aucune, St == non_prise_en_charge, Rs == [genre_sans_mot_de_genre] -> Defaut = aucun
+        ;   Defaut = g2_non_tenu(S00, S-Ne-St-Rs) )
+    ;   juger_suffisante(N-L, S0, S, Forte, D1),
+        premier_defaut([D1, statut(N-L, S0, S, St0, St, Rs), r3(N-L, Rs), necessaire(L, Ne0, Ne), inchangee(N-L, S0-Ne0, S-Ne, Rs),
+                        hors_termes(N-L, S0-Ne0-St0, S-Ne-St, Rs)], Defaut)
+    ).
 
 premier_defaut([], aucun).
 premier_defaut([C|Cs], D) :-
