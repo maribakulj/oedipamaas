@@ -79,8 +79,8 @@ Les mesures ci-dessus sont celles de la branche avant la fusion et restent telle
 - **Disjonction avec la PR 132** : nos lignes changées (`main` → DEG : 435 lignes de requêtes, 14 définitions) n'ont aucune ligne ni aucune notation
   commune avec celles de la PR 132 (393 lignes de requêtes, 329 définitions). Celles-ci sont reconstituées en comparant l'index `main` `f655d5ac` de
   notre archive à celui de `campagne_b_rp/base_finale_0101/base/` (la remise `remise_0101b/statuts/` n'en donne que des exemples) : on retrouve ses
-  393 lignes et ses deux changements de statut. Aucune recompilation n'était donc demandée. Limite : la composition des deux changements sur
-  l'ensemble des lignes n'est pas mesurée, faute de base entière du code fusionné.
+  393 lignes et ses deux changements de statut. Aucune recompilation n'était donc demandée. La composition des deux
+  changements a été vérifiée ensuite, à l'intégration, sur la base entière du code fusionné : mêmes 435 lignes de requêtes et 14 définitions, mêmes valeurs.
 - **Tests sur le code fusionné** (`25dbaf78`) :
   - chaîne de la CI sur extraits : 89 réussis, 0 échec ;
   - sans base : `test_fcr_degre` 14 (+53 sous-tests), `test_genre_oeuvre` 16 (+103), `test_fcr_spec` 43 (+55), `test_fcr_v08` 51 (+140),

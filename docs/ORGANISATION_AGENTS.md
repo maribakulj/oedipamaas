@@ -539,3 +539,7 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 01/01 | Degré (FCR v0.9) : implémentation, contrôle sur base intégrale de la PR 185, reprise de main | prolog-engineer | Sonnet (signature des commits) | frontmatter | aucune | `docs/mesures/FCR_DEGRE_0101.md` |
 | 01/01 | Degré (FCR v0.9) : tests indépendants d'après la spécification | test-engineer | Sonnet (signature des commits) | frontmatter | lectures prises signalées | `tests/plunit/test_fcr_degre.pl` |
 | 01/01 | Degré (FCR v0.9) : relecture ciblée du code | session principale | Opus | — | aucun bloquant ; lecture du diff | ce journal |
+| 01–02/01 | FDEF : implémentation v0.1 à v0.3, mesure sur base intégrale | prolog-engineer | Sonnet (signature des commits) | frontmatter | lectures de FDEF-8, 9 et 10, tranchées | `docs/mesures/FDEF_0101.md` |
+| 01–02/01 | FDEF : tests indépendants d'après la spécification | test-engineer | Sonnet (signature des commits) | frontmatter | « another » / « un autre », tranché | `tests/plunit/test_fidelite_definitions.pl` |
+| 01–02/01 | FDEF : jugements à l'aveugle (deux populations de 200, second juge sur les désaccords) | semantic-auditor | Opus | frontmatter | aucune ; seuils non tenus, mesures gardées | `docs/mesures/FDEF_0101.md` |
+| 01–02/01 | FDEF : relecture ciblée du code | session principale | Opus | — | aucun bloquant ; lecture du module | ce journal |
