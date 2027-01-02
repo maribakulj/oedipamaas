@@ -539,3 +539,7 @@ pas reportées : leurs transcriptions ne sont pas disponibles dans l'environneme
 | 01/01 | Degré (FCR v0.9) : implémentation, contrôle sur base intégrale de la PR 185, reprise de main | prolog-engineer | Sonnet (signature des commits) | frontmatter | aucune | `docs/mesures/FCR_DEGRE_0101.md` |
 | 01/01 | Degré (FCR v0.9) : tests indépendants d'après la spécification | test-engineer | Sonnet (signature des commits) | frontmatter | lectures prises signalées | `tests/plunit/test_fcr_degre.pl` |
 | 01/01 | Degré (FCR v0.9) : relecture ciblée du code | session principale | Opus | — | aucun bloquant ; lecture du diff | ce journal |
+| 01–02/01 | Coordination : correctif de 43C7123 fr ; règle DIS v0.1 et v0.2, mesures | prolog-engineer | Sonnet (signature des commits) | frontmatter | attendus et formes, tranchés | `docs/mesures/DISTINCTION_0101.md` |
+| 01–02/01 | Coordination : attendus périmés, preuve par θ-subsomption ; tests de DIS | test-engineer | Sonnet (signature des commits) | frontmatter | 73B831, tranché | `tests/plunit/test_coord_classes_spec.pl` |
+| 01–02/01 | DIS : deux lectures aveugles des identités | semantic-auditor | Opus | frontmatter | aucune ; critère manqué deux fois, règle non intégrée | `docs/mesures/DISTINCTION_0101.md` |
+| 02/01 | Coordination : relecture ciblée du correctif | session principale | Opus | — | aucun bloquant ; lecture du diff | ce journal |
