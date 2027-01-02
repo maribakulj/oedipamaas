@@ -1650,14 +1650,33 @@ Questions et options : `docs/CHEMIN_COMPLET_2612.md`, § 5. (Ce Q-P1 n'est pas c
 
 ---
 
-## État des questions (tenu à jour ; dernière mise à jour : 31/12)
+## XXV. Décision du 02/01
+
+### RES-02. Héberger le fichier des liens morphosémantiques de WordNet
+- **Auteur :** propriétaire ; **date :** 02/01, 09 h 54 UTC ; **état :** exécutée (PR #205, #202 et #206).
+- **Question posée, sur une carte :** « Héberger nous-mêmes le fichier de Princeton, dont la licence n'est pas écrite ? »
+- **Option choisie :** « Héberger sur la branche de données ». La carte en donnait la conséquence : « La copie archivée va sur
+  donnees/banc-graphes, qui est publique. La CI repasse, mais on redistribue un fichier dont le README de Princeton ne donne
+  aucune licence. »
+- **Fait constaté :** depuis le 01/01, Princeton ne sert plus `morphosemantic-links.xls`, et l'Internet Archive refuse les
+  machines de GitHub. Aucune base ne pouvait plus se construire en CI.
+- **Exécution (choix techniques de l'orchestrateur) :** la copie est au commit `4f1eb72d` de `donnees/banc-graphes`, avec sa
+  provenance (`ressources_0102/princeton/LISEZMOI.md`). La CI la lit à ce commit, qui ne doit donc jamais être réécrit, après
+  Princeton et sous contrôle d'empreinte. Une copie conforme reste aussi dans le cache de la CI.
+- **Portée :** ce seul fichier. La décision n'autorise la redistribution d'aucune autre ressource ; les modèles d'UDPipe, en
+  particulier, ne sont toujours pas redistribués.
+- *Engagement écrit par l'orchestrateur avec la copie :* elle sera retirée si Princeton ou un ayant droit le demande.
+
+---
+
+## État des questions (tenu à jour ; dernière mise à jour : 02/01)
 
 Quatre catégories, distinguées à la demande de la propriétaire (REP-20). Le classement des 43 questions O3, SEL, LIC et
 CAH du 16/12 (`docs/BILAN_QUESTIONS_OUVERTES_1612.md`) est **historique** : son état courant est ici.
 
 ### 1. Décisions prises
 
-Toute entrée des sections I à XXIV d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
+Toute entrée des sections I à XXV d'auteur `propriétaire`, à l'état `décidée`, `en cours d'exécution` ou `exécutée`.
 Questions du bilan du 16/12 tranchées depuis :
 
 | identifiant | tranchée par | date |
@@ -1684,6 +1703,7 @@ Questions du bilan du 16/12 tranchées depuis :
 | ancrage déictique (« ce personnage ») | PER-31 : expérimentation sous option désactivée | 31/12 |
 | un seul membre et le code du groupe (fils de Noé) ; partition de `Tetes` | REL-31 : non, proposition conditionnelle distincte au plus ; option (a), mot à mot | 31/12 |
 | neuro-symbolique, entraînement de réseaux de neurones, représentations apprises | SYM-31 : hors d'Oedipamaas, dans le projet Neuroedipamaas, sauf décision explicite ; Stanza et UDPipe restent autorisés dans leur rôle (remplace NEU-31) | 31/12 |
+| héberger `morphosemantic-links.xls`, sans licence écrite | RES-02 : oui, sur la branche de données, pour ce seul fichier | 02/01 |
 
 ### 2. Choix techniques réversibles (orchestrateur)
 
