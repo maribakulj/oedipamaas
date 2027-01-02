@@ -214,8 +214,8 @@ en_1_1(D0, D) :-
 
 test(le_document_conforme_est_accepte) :- doc_12(D), valide(D, Es), assertion(Es == []).
 % la commande écrit la 1.9 (politique et témoins) ; la 1.2 reste une version connue du validateur (le document 1.2 ci-dessous reste conforme)
-test(la_version_ecrite_est_la_1_10_et_la_1_2_reste_connue) :- version_protocole(V), assertion(V == "1.10"),
-    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
+test(la_version_ecrite_est_la_1_11_et_la_1_2_reste_connue) :- version_protocole(V), assertion(V == "1.11"),
+    versions_protocole(Vs), assertion(Vs == ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
 test(une_version_inconnue_est_refusee) :-
     doc_12(D0), maj([protocole], "2.0", D0, D), valide(D, Es), assertion(nomme(Es, protocole)).
 
@@ -598,7 +598,7 @@ ligne(Id, D) :- lot(R), member(D, R.lignes), D.document == Id, !.
 
 test(la_commande_ecrit_la_1_10_et_chaque_ligne_est_conforme) :-          % la commande écrit la 1.9 (la 1.2 ajoutait les usages, la 1.7 le rang, la 1.8 le mode, la 1.9 les témoins)
     lot(R), assertion(R.exit == 0), length(R.lignes, N), assertion(N == 7),
-    forall(member(D, R.lignes), ( assertion(D.protocole == "1.10"), protocole:valider_sortie(D, Es), assertion(Es == []) )).
+    forall(member(D, R.lignes), ( assertion(D.protocole == "1.11"), protocole:valider_sortie(D, Es), assertion(Es == []) )).
 test(par_defaut_tous_les_codes_sont_ecrits_avec_leur_usage) :-
     ligne("tous", D), assertion(D.erreur == null), assertion(\+ get_dict(usages_filtres, D, _)),
     assertion(D.codes \== []),
@@ -629,7 +629,7 @@ test(une_ligne_en_erreur_n_a_pas_de_codes_et_ne_porte_pas_usages_filtres) :-    
     forall(member(Id, ["inconnue", "vide", "repete"]),
            ( ligne(Id, D), assertion(D.codes == null), assertion(\+ get_dict(usages_filtres, D, _)) )).
 test(le_manifeste_est_conforme_et_garde_les_comptes_des_codes_ecrits) :-
-    lot(R), M = R.manifeste, protocole:valider_manifeste(M, Es), assertion(Es == []), assertion(M.protocole == "1.10"),
+    lot(R), M = R.manifeste, protocole:valider_manifeste(M, Es), assertion(Es == []), assertion(M.protocole == "1.11"),
     findall(S, ( member(D, R.lignes), is_list(D.codes), member(C, D.codes), S = C.satisfaction.statut ), Ss0),
     msort(Ss0, Ss), clumped(Ss, Ps0), findall(A-N, ( member(S-N, Ps0), atom_string(A, S) ), Ps),
     dict_pairs(M.codes, _, Qs), msort(Qs, QsS), msort(Ps, PsS), assertion(QsS == PsS).

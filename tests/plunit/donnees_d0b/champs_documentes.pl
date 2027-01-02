@@ -17,7 +17,7 @@
 % 1.7 et de la 1.9 (rang, temoins, type_preuve, sans_lien_lexical) non plus : A2 compare `codes` entier à la référence.
 :- encoding(utf8).
 
-protocole_couvert("1.10").      % la 1.10 n'ajoute rien aux lignes du chemin historique (versions.politique y reste null)
+protocole_couvert("1.11").      % ni la 1.10 ni la 1.11 n'ajoutent rien aux lignes du chemin historique (versions.politique y reste null, aucune preuve)
 
 champ_documente("1.7", 'versions/k_rangs', null,
                 'docs/USAGES_SORTIE.md', "`versions.k_rangs` (`\"publies\"` ou\n`\"absents\"` ; `null` avec la référence historique").

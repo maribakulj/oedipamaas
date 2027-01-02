@@ -85,14 +85,21 @@ liens). Seul `OEDIPAMAAS_CODE_ORIGINE` se reconstruit : `git archive 6aabd9f4` (
 **Autres données.**
 - FCR : paire v0.8.1. « Après » : `index_apres/stanza/` de l'archive
   `/mnt/project-files/fidelite_complements_3012/implementation_v81/fcr_implementation_v81.tar.xz`
-  (`OEDIPAMAAS_INDEX_APRES_FCR`, `…_DEFINITIONS_APRES_FCR`) ; « avant » : `/mnt/project-files/base_ref_3112t/base`
-  (`…_INDEX_AVANT_FCR`, `…_DEFINITIONS_AVANT_FCR`).
+  (`OEDIPAMAAS_INDEX_APRES_FCR`, `…_DEFINITIONS_APRES_FCR`) ; « avant » : `/mnt/project-files/base_ref_3012s/base`
+  (`…_INDEX_AVANT_FCR`, `…_DEFINITIONS_AVANT_FCR`). `base_ref_3112t`, indiquée auparavant, porte déjà la raison FCR : avec elle,
+  les deux comparaisons échouent (1/1).
+- `test_meme_sens_independant` : `OEDIPAMAAS_K_COMPLET_ESSAI` et `…_K_ATTESTEES_ESSAI`, les K `k_att_0101/complet` et
+  `k_att_0101/attestees_seules` de `/mnt/project-files/chemin_2612/expressions_figees_0101/travail.tar.xz`.
+- `test_verificateur_p2_conformite`, groupe `reelles` : le lancer avec `-g 'set_test_options([output(always)]),run_tests(reelles)'` ;
+  sans cette option, la capture de la sortie par plunit refuse `set_stream/2`.
 - `OEDIPAMAAS_BASE_AVANT` sert à deux tests, avec deux sens. `test_coord_classes_spec` : la base courante (son défaut).
   `test_rp_v3_spec` : la base d'avant R-P, dont le dossier d'origine (`lot_rp/bases/avant`) est introuvable ; substitut possible,
   à confirmer : `base_ref_2412b` ou `base_ref_2512`. Ne pas la poser pour les deux à la fois.
 - Sur la branche `donnees/banc-graphes` (présence vérifiée) : `OEDIPAMAAS_LISTE_LOT3`
   (`lot3_mesures/prepositions_lieu/lignes_compilee_lieu_instrument.tsv`), `OEDIPAMAAS_RETENUS_LOT2` (`retenus_conditions.tsv`),
-  `OEDIPAMAAS_LOT1_BORNES` (`triage_1512/`, dont `LOT1_candidats_L11.tsv`) ; et `etudes_2012/chantier_r/n_prototype/`.
+  `OEDIPAMAAS_LOT1_BORNES` (`triage_1512/`, dont `LOT1_candidats_L11.tsv`) ; et `etudes_2012/chantier_r/n_prototype/`
+  (sous `/home/user/donnees/ressources/`). Cet état archivé contient trois scripts (`n_controle/*.py`) : le test de `test_separation_couches`
+  qui exige « aucun code » y échoue, sur `main` comme ailleurs.
 
 **Données perdues** (chantier A, PR 38 à 58) : `OEDIPAMAAS_INDEX_AVANT`, `…_INDEX_APRES` (celui du chantier A ; l'héritage reconstruit le sien, ci-dessous), `…_INDEX_AVANT_LOT1`,
 `…_INDEX_APRES_LOT1`, `…_INDEX_AVANT_LOT2`, `…_INDEX_APRES_LOT2`, `…_INDEX_AVANT_F5A`, `…_INDEX_SANS_C14`, `verdicts.tsv` du lot 2.

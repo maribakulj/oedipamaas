@@ -194,6 +194,11 @@ r('test_lot3_detecteurs_impl.pl', base_disponible, donnees, [base_index]).
 r('test_lot3_detecteurs_impl.pl', comparaison_disponible, donnees, [fichier('OEDIPAMAAS_INDEX_AVANT_LOT3'), base('requetes_index.pl')]).
 r('test_lot3_detecteurs_spec.pl', base_donnee(_), donnees, [var('OEDIPAMAAS_BASE')]).
 r('test_lot_parallele.pl', avec_base, donnees, [commande_base]).
+r('test_meme_sens_independant.pl', meme_sens_base, donnees,
+  [commande_base, fichier('OEDIPAMAAS_K_COMPLET_ESSAI'), fichier('OEDIPAMAAS_K_ATTESTEES_ESSAI')]).
+r('test_meme_sens_independant.pl', meme_sens_reference, donnees,
+  [commande_base, fichier('OEDIPAMAAS_K_COMPLET_ESSAI'), fichier('OEDIPAMAAS_K_ATTESTEES_ESSAI'),
+   autre('le commit de référence de la 1.10 dans l\'historique git (clone complet)')]).
 r('test_mesure_etapes.pl', configure, donnees,
   [base('iconclass.qlf'), base('wordnet.qlf'), base('ressources.qlf'), base('requetes_index.pl'), fichier('OEDIPAMAAS_K'), udpipe]).
 r('test_necessaire_separee.pl', base_disponible, donnees, [base_std]).

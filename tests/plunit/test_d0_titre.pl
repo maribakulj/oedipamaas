@@ -158,7 +158,11 @@ code_sans_champ(Attendu, C0, C) :-
     get_dict(satisfaction, C0, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_champ(Attendu), Ps0, Ps),
     C = C0.put(satisfaction, S0.put(preuves, Ps)).
 preuve_sans_champ(Attendu, P0, P) :-
-    get_dict(temoins, P0, Ts0), Ts0 \== [], maplist(temoin_sans_champ(Attendu), Ts0, Ts), P = P0.put(temoins, Ts).
+    get_dict(temoins, P0, Ts0), Ts0 \== [], maplist(temoin_sans_champ(Attendu), Ts0, Ts),
+    get_dict(meme_sens_suppose, P0, Ms0), maplist(meme_sens_sans_champ(Attendu), Ms0, Ms),       % la 1.11 reprend le champ du témoin
+    P = P0.put(temoins, Ts).put(meme_sens_suppose, Ms).
+meme_sens_sans_champ(Attendu, M0, M) :-
+    get_dict(texte, M0, X0), get_dict(champ, X0, C), C == Attendu, del(champ, X0, X), M = M0.put(texte, X).
 temoin_sans_champ(Attendu, T0, T) :-
     get_dict(champ, T0, C), ( C == Attendu -> true ; C == null, get_dict(type_appui, T0, "contrainte") ), del(champ, T0, T).
 
@@ -1024,7 +1028,7 @@ test(des_ecritures_equivalentes_sans_titre_ont_la_meme_sortie_sans_champ_additif
               member(V, [a, b, c, d, e]), format(string(Iv), "diff|~w|~w|~w", [N, V, B]), par_id(Sorties, Iv, Sv), champ_de_la_variante(V, Champ),
               (   get_dict(erreur, Sv, E), E \== null -> Pb = erreur(Iv)
               ;   champs_additifs(Sv, Cs), Cs \== [] -> Pb = champ_additif(Iv, Cs)
-              ;   get_dict(protocole, Sv, P), P \== "1.10" -> Pb = protocole(Iv, P)
+              ;   get_dict(protocole, Sv, P), P \== "1.11" -> Pb = protocole(Iv, P)
               ;   sortie_sans_id(Sv, Ev), \+ sans_champ_du_temoin(Champ, Ev, _) -> Pb = champ_du_temoin(Iv, Champ)
               ;   sortie_sans_id(Sv, Ev), sans_champ_du_temoin(Champ, Ev, Fv), Fv \== Fa -> cles_ecart(Fv, Fa, Cles), Pb = difference(Iv, Cles) ) ),
             Problemes),
@@ -1062,7 +1066,9 @@ sans_categorie_1_10(C0, C) :-
     get_dict(categorie, C0, _), del(categorie, C0, Ca), get_dict(versions_libelle, Ca, _), del(versions_libelle, Ca, C1),
     get_dict(satisfaction, C1, S0), get_dict(preuves, S0, Ps0), maplist(preuve_sans_identites_1_10, Ps0, Ps),
     C = C1.put(satisfaction, S0.put(preuves, Ps)).
-preuve_sans_identites_1_10(P0, P) :- get_dict(identites, P0, _), del(identites, P0, P).
+% la 1.11 ajoute meme_sens_suppose, exigé présent de même
+preuve_sans_identites_1_10(P0, P) :-
+    get_dict(identites, P0, _), del(identites, P0, P1), get_dict(meme_sens_suppose, P1, _), del(meme_sens_suppose, P1, P).
 
 % sans_champs_1_9(+L0, -L) : la ligne sans ce que la 1.9 ajoute ; chaque champ est exigé présent avant d'être retiré
 sans_champs_1_9(L0, L) :-
@@ -1125,10 +1131,10 @@ mentionne(Es, Champ) :- member(erreur(Champ, _), Es), !.
 
 :- begin_tests(protocole_1_4, [condition(chaine_ou_saut(protocole_1_4))]).
 
-% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.10 (version écrite depuis l'identité des entités et les catégories)
-test(toute_ligne_porte_le_protocole_1_10) :-
+% V1 : toute ligne de sortie, d'un document analysé, sans description, en erreur, porte la 1.11 (version écrite depuis l'hypothèse de même sens)
+test(toute_ligne_porte_le_protocole_1_11) :-
     lot_declaration(S1), lot_equivalence(S2), docs_differentiel(_), append(S1, S2, Toutes),
-    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.10", get_dict(document, S, Id) ), Pbs),
+    findall(Id-P, ( member(S, Toutes), get_dict(protocole, S, P), P \== "1.11", get_dict(document, S, Id) ), Pbs),
     rapporter(Pbs), assertion(Pbs == []),
     assertion(Toutes \== []).
 

@@ -112,6 +112,10 @@
     assertion du graphe, champ, décalages, mot, portée, type d'appui), `type_preuve` et `sans_lien_lexical` ; `usage.sans_lien_lexical`
     dit si les preuves acceptées qui donnent la classe sont toutes sans lien lexical ; la politique d'approbation (les familles) a une
     identité et une empreinte (politique_du_noyau/1). Aucun statut, classe ni terme de preuve ne change.
+    Le protocole 1.11 (docs/HYPOTHESE_MEME_SENS.md) : chaque preuve témoignée (celles du diagnostic comprises) porte
+    `meme_sens_suppose`, un élément par témoin `mot_egal`, dans l'ordre de `temoins` : l'hypothèse, non prouvée, que le mot a le même
+    sens dans le texte et dans le libellé. Présentation seulement : ni `hypotheses`, ni `raisons_non_etablissement`, ni statut, ni
+    catégorie n'en dépendent. Les formes sans témoins (codes_vers_json/5) ne le portent pas : elles ne connaissent pas le passage.
     Les statuts que le protocole 1.0 ne sait pas écrire (conditionnel_par_derivation, qui demande l'option derivations(oui),
     jamais donnée par la commande) lèvent une erreur : pas de repli silencieux.
 */
@@ -264,7 +268,7 @@ verdict_de(Verdicts, P, V) :- variant_sha1(P, H), memberchk(H-V, Verdicts).
 
 % un_code/10 : le code du protocole : celui du 1.1 (un_code_1_1/8, inchangé), auquel s'ajoutent usage (code, avec son rang : 1.7) et
 % appui_lexical et rang (1.7) de chaque preuve ; avec la source des témoins (1.9), temoins, type_preuve et sans_lien_lexical de chaque
-% preuve et usage.sans_lien_lexical : rien d'autre ne change (USAGES_SORTIE § 1)
+% preuve et usage.sans_lien_lexical, et meme_sens_suppose (1.11) : rien d'autre ne change (USAGES_SORTIE § 1)
 % un_code/8 : la même sans source de témoins ni catégorie (comme codes_vers_json/5) : la forme d'avant la 1.9 ; un_code/10 : avec la
 % catégorie (1.10) et les identités de chaque preuve
 un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
@@ -272,12 +276,12 @@ un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J) :-
 
 un_code(Langue, Reg, DocComplet, K, Kversion, Usage, Lu, Cat, Code, J) :-
     un_code_1_1(Langue, Reg, DocComplet, K, Kversion, Usage, Code, J0),
-    Code = code(_, St, Det, _),
+    Code = code(N, St, Det, _),
     preuves_du_detail(St, Det, Ps),
     get_dict(satisfaction, J0, Sat0), get_dict(preuves, Sat0, PJs0),
     maplist(avec_appui_lexical, Ps, PJs0, PJs1),
     maplist(avec_rang(K), Ps, PJs1, PJs2),
-    preuves_temoignees(Lu, Ps, PJs2, PJs),
+    preuves_temoignees(Lu, N, Ps, PJs2, PJs),
     rang_du_code_json(PJs, Rang),
     classe_du_code_json(PJs, ClasseCode),
     sans_appui_lexical_accepte(Ps, PJs, SansAppui),
@@ -373,8 +377,12 @@ preuve_de_categorie(Regime, Qs, P, PJ, preuve(Acceptee, Natures, Dans, Rang)) :-
     natures_de_la_preuve(P, Classe, Avec, Natures),
     (   Regime \== aucun, Qs = requete(_, F), preuve_dans_le_regime(Regime, F, P) -> Dans = true ; Dans = false ).
 
-preuves_temoignees(sans_temoins, _, PJs, PJs) :- !.
-preuves_temoignees(Lu, Ps, PJs0, PJs) :- maplist(avec_temoins(Lu), Ps, PJs0, PJs).
+% preuves_temoignees(+Lu, +Notation, +PreuvesDuNoyau, +PreuvesJson, -PreuvesJson) : les témoins (1.9) puis, d'après eux,
+% meme_sens_suppose (1.11)
+preuves_temoignees(sans_temoins, _, _, PJs, PJs) :- !.
+preuves_temoignees(Lu, N, Ps, PJs0, PJs) :-
+    maplist(avec_temoins(Lu), Ps, PJs0, PJs1),
+    maplist(avec_meme_sens(N), Ps, PJs1, PJs).
 usage_temoigne(sans_temoins, _, _, U, U) :- !.
 usage_temoigne(_, PJs, Classe, U0, U) :- sans_lien_lexical_du_code(PJs, Classe, Sans), U = U0.put(sans_lien_lexical, Sans).
 
@@ -1030,6 +1038,30 @@ avec_temoins(Lu, P, PJ0, PJ) :-
     classes_des_appuis_lexicaux(P, Cs), ( Cs == [] -> Sans = true ; Sans = false ),
     PJ = PJ0.put(_{temoins: Ts, type_preuve: Type, sans_lien_lexical: Sans}).
 
+% avec_meme_sens(+Notation, +PreuveDuNoyau, +PreuveJson, -PreuveJson) (1.11, docs/HYPOTHESE_MEME_SENS.md, § 2) : PreuveJson porte
+% déjà ses témoins, un par jugement, dans le même ordre ; un élément par témoin mot_egal (M1 : l'identité de forme, rien d'autre)
+avec_meme_sens(N, preuve(_, Vs, _, _, Js, _), PJ0, PJ) :-
+    ( Vs = [_, _, _, langues(_, LQ)] -> true ; domain_error(versions_de_la_preuve, Vs) ),
+    format(string(Notation), "~w", [N]),
+    atom_string(LQ, Langue),
+    get_dict(temoins, PJ0, Ts),
+    pairs_keys_values(Paires, Js, Ts),
+    include(jugement_a_mot_egal, Paires, Egales),
+    maplist(meme_sens(Notation, Langue), Egales, Elements),
+    PJ = PJ0.put(meme_sens_suppose, Elements).
+jugement_a_mot_egal(_-T) :- get_dict(type_appui, T, "mot_egal").
+% le mot est celui de l'atome de la requête (M2) ; le passage et l'atome sont ceux du témoin (M3, M4)
+meme_sens(Notation, Langue, j(_, A, _)-T,
+          _{mot: Mot, langue: Langue,
+            texte: _{referent: R, champ: Ch, debut: D, fin: F, forme: Forme},
+            libelle: _{notation: Notation, atome: Atome},
+            enonce: Enonce}) :-
+    type_de_l_atome(A, W),
+    format(string(Mot), "~w", [W]),
+    get_dict(referent, T, R), get_dict(champ, T, Ch), get_dict(debut, T, D), get_dict(fin, T, F), get_dict(mot, T, Forme),
+    get_dict(atome, T, Atome),
+    enonce_meme_sens(Mot, Langue, Notation, Enonce).
+
 temoins(Lu, preuve(_, Vs, _, _, Js, _), Ts) :-
     must_be(list, Js),
     controler_le_graphe(Lu, Vs),
@@ -1457,7 +1489,7 @@ preuves_avant_interruption_json(K, Verdicts, Entrees, Json) :-
     maplist(entree_avec_rangs(K), Entrees, Json0, Json).
 
 % preuves_avant_interruption_json(+K, +Verdicts, +Entrees, +Source, -Json) (protocole 1.9, que la commande écrit) : la forme /4, chaque
-% preuve avec ses témoins (avec_temoins/4)
+% preuve avec ses témoins (avec_temoins/4) et meme_sens_suppose (1.11)
 preuves_avant_interruption_json(K, Verdicts, Entrees, Source, Json) :-
     lire_la_source(Source, Lu),
     preuves_avant_interruption_json(K, Verdicts, Entrees, Json0),
@@ -1469,8 +1501,8 @@ entree_avec_identites(pi(N, Ps), E0, E) :-
     requete_du_code(N, LQ, _, Qs, _),
     identites_des_preuves(Qs, Ps, Identites),
     get_dict(preuves, E0, PJs0), maplist(avec_identites, Identites, PJs0, PJs), E = E0.put(preuves, PJs).
-entree_avec_temoins(Lu, pi(_, Ps), E0, E) :-
-    get_dict(preuves, E0, PJs0), maplist(avec_temoins(Lu), Ps, PJs0, PJs), E = E0.put(preuves, PJs).
+entree_avec_temoins(Lu, pi(N, Ps), E0, E) :-
+    get_dict(preuves, E0, PJs0), preuves_temoignees(Lu, N, Ps, PJs0, PJs), E = E0.put(preuves, PJs).
 entree_avec_rangs(K, pi(_, Ps), E0, E) :-
     get_dict(preuves, E0, PJs0), maplist(avec_rang(K), Ps, PJs0, PJs), E = E0.put(preuves, PJs).
 

@@ -211,7 +211,7 @@ test(incoherence_avec_l_usage, [throws(error(domain_error(categorie_coherente_av
 
 :- begin_tests(categories_protocole).
 
-test(version_1_10, [true(V == "1.10")]) :- protocole:version_protocole(V).
+test(version_1_11, [true(V == "1.11")]) :- protocole:version_protocole(V).
 test(quatre_classes, [true(N == 4)]) :- protocole:classes_de_categorie(Cs), length(Cs, N).
 % sans strate, l'identité de la politique est celle de la 1.9 ; avec, elle la couvre
 test(identite_de_politique_sans_strate, [true(A == B)]) :-
