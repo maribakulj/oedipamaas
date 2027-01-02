@@ -164,6 +164,8 @@ categorie_propre(Ctx, Occ, M, Cat) :-
 % socle/fidelite_definitions.pl) : les dispenses (de position, de fonction, de fréquence, avec l'héritage M1 des unités) et la classe du
 % reste sont celles de ce module ; il n'y a ni suffisante ni héritage de la représentation par unité. call(Couverture, P, Mots, Positions,
 % Mot, Categorie) réussit si l'occurrence Mot de la phrase P est portée, marque de lien, ou suit une dispense : Categorie est alors donnée.
+% FDEF-10 (SPEC_FIDELITE_DEFINITIONS.md, § 14) : ici seulement, un mot d'altérité (necessaire_separee:autre/2, les deux langues réunies) n'est
+% dispensé ni comme métalangage en tête ni par sa fonction : « other » comme « autre ». bilan_des_mots/5 ne change pas.
 :- meta_predicate bilan_par_couverture(+, +, +, 5, -).
 bilan_par_couverture(L, Type, Ph, Couverture, Bilan) :-
     must_be(oneof([en, fr]), L), must_be(atom, Type), must_be(list, Ph),
@@ -175,18 +177,24 @@ phrases_par_couverture(Ctx, Ph, Couverture, Bilan) :-
     append(Parts, Bilan).
 phrase_par_couverture(Ctx, Couverture, P-Ms, Entrees) :-
     Ctx = ctx(_, Type, _, _),
-    dispenses_positionnelles(Type, P, Ms, Positions),
+    dispenses_positionnelles(Type, P, Ms, Positions0),
+    exclude(alterite_en_tete(Ms), Positions0, Positions),
     maplist(avec_tete_d_unite(Ms), Ms, Paires),
     maplist(entree_par_couverture(Ctx, Couverture, P, Ms, Positions), Paires, Entrees).
 entree_par_couverture(Ctx, Couverture, P, Ms, Positions, M-T, mot(P, I, F, Cat)) :-
     M = mot(I, F, _, _, _, _, _, _, _),
     (   memberchk(I-Classe, Positions) -> Cat = dispense(Classe)
-    ;   fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
+    ;   \+ alterite(F), fonction_dispensee(Ms, M, Classe) -> Cat = dispense(Classe)
     ;   I \== T, tete_dispensee(Ctx, Couverture, P, Ms, Positions, T, Classe), herite_de_la_dispense(Ms, M) -> Cat = dispense(Classe)
     ;   call(Couverture, P, Ms, Positions, M, Cat0) -> Cat = Cat0
     ;   adverbe_de_frequence(Ctx, M) -> Cat = dispense(frequence)
     ;   classe_du_reste(Ms, M, Classe), Cat = reste(Classe)
     ).
+% un mot d'altérité (« other », « autre ») : le métalangage en tête ne le dispense pas
+alterite(F) :-
+    downcase_atom(F, W),
+    once(( necessaire_separee:autre(_, Formes), memberchk(W, Formes) )).
+alterite_en_tete(Ms, I-metalangage_en_tete) :- memberchk(mot(I, F, _, _, _, _, _, _, _), Ms), alterite(F).
 tete_dispensee(Ctx, Couverture, P, Ms, Positions, T, Classe) :-
     tete_de(Ms, T, M),
     (   fonction_dispensee(Ms, M, Classe) -> true

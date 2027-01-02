@@ -1120,7 +1120,7 @@ Limites :
 
 Mesure : `docs/mesures/GENRE_OEUVRE_3112.md`.
 
-## 15. FDEF : la fidélité propre d'une définition (01/01)
+## 16. FDEF : la fidélité propre d'une définition (01/01)
 
 FCR (§ 13) juge la requête : un mot qu'elle perd interdit `compilee`. FDEF juge la **définition** elle-même, sans lire la requête : une
 définition `compilee` dit tout ce que le libellé exige, avec sa structure. Module `socle/fidelite_definitions.pl`, appelé par
@@ -1141,14 +1141,26 @@ précédentes. `definition/3`, `sens/5` et `requetes_index.pl` ne changent pas.
   compté et imprimé ; les erreurs de ressource, l'abandon et l'arrêt sont relancés.
 
 L'index écrit pour chaque définition `fidelite(N, L, Lexique, Structure)`, chaque facette valant `complet`, `perte(Raisons)`,
-`hors_champ(Motif)` ou `impossible(Raison)` ; `statut/4` garde sa forme. Pour un individu ou un récit, la partie propre est
-`hors_champ(biographie)` ; ses aspects, parenthèses et exclusions sont examinés.
+`hors_champ(Motif)` ou `impossible(Raison)` ; `statut/4` garde sa forme.
+
+**v0.3** (spécification § 14, après le jugement à l'aveugle de la v0.2 ; chaque règle ne fait que retirer) :
+
+- **La notice (FDEF-8).** La partie propre d'un individu ou d'un récit a le même bilan des mots que les autres. Sont portés les mots qui
+  écrivent l'un des noms admis par la définition (titre précédent compris ; « & », « and » et « et » se valent), dans l'ordre de la clé.
+  S'il reste un mot : `notice_non_examinee(Formes)`. Les liens et la polarité de la notice ne sont pas examinés : la facette de structure
+  reste `hors_champ(biographie)` quand rien d'autre n'est exigé ; la facette lexicale vaut `complet` quand la notice est réduite au nom.
+- **Le nom d'un autre référent (FDEF-9).** Un nom admis, strictement contenu (en mots) dans le nom-clé de la notation, quand la forme de la
+  clé dit un autre référent : membre d'une coordination (&, and, et), groupe dit avec un numéral cardinal (en chiffres ou en lettres ; un
+  chiffre romain n'en est pas un), possesseur (génitif, ou X de « R of X »). Raison `nom_d_un_autre_referent(Nom, Cle)`.
+- **« other », « autre » (FDEF-10).** Un mot d'altérité n'est dispensé ni comme métalangage en tête ni par sa fonction, dans les deux langues.
 
 Limites :
 - la polarité est celle du lecteur, avec ses erreurs ;
 - une parenthèse n'a pas d'arbre : ses liens et le degré de ses mots ne sont pas jugés ;
 - un lien écrit par une contrainte compte pour la définition, que la projection le vérifie ou non ;
-- les noms d'un individu, le choix des sens et la portée d'une épithète sur une coordination ne sont pas examinés ;
+- le choix des sens et la portée d'une épithète sur une coordination ne sont pas examinés ;
+- une épithète ou un titre omis d'un nom (PLINY pour PLINY THE ELDER) n'est pas signalé : même référent, désignation plus vague ;
+- une clé inversée (« MUCIUS, P. ») ne porte pas le nom écrit dans l'ordre naturel (« P. Mucius ») : la notice reste non examinée ;
 - un complément n'est reconnu comme écrit par `complement(r, …)` que si une seule unité de l'alternative est hors du complément.
 
 Mesure : `docs/mesures/FDEF_0101.md`.
