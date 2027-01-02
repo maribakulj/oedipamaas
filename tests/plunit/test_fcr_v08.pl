@@ -1052,3 +1052,12 @@ test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
              ;   verifier_index(sans, Ns) ) )).
 
 :- end_tests(v08_m5_commande).
+
+% FDEF : les lignes factices ci-dessus perdent toutes compilee (définitions non examinables). Témoin d'une ligne saine, examinable, qui
+% reste compilee de bout en bout après FCR et FDEF, et son contraire : un mot perdu la rend partielle (temoin_examinable.pl).
+:- use_module(temoin_examinable, [verifier_temoins/1]).
+:- begin_tests(v08_temoin_examinable).
+
+test(ligne_saine_reste_compilee_mot_perdu_rend_partielle, [forall(member(Option, [sans, avec]))]) :- verifier_temoins(Option).
+
+:- end_tests(v08_temoin_examinable).

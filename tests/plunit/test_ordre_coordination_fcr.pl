@@ -842,3 +842,12 @@ test(propriete_a_graines, [forall((graines(Gs), member(G, Gs)))]) :-
     pairs_values(Ts, Es), verifier_octets_des_requetes(Es).
 
 :- end_tests(octets_stables).
+
+% FDEF : les définitions factices ci-dessus perdent toutes compilee. Témoin d'une ligne saine, examinable, avec le vrai FCR et le vrai
+% FDEF, avec et sans l'option, et son contraire (temoin_examinable.pl).
+:- use_module(temoin_examinable, [verifier_temoins/1]).
+:- begin_tests(ocf_temoin_examinable).
+
+test(ligne_saine_reste_compilee_mot_perdu_rend_partielle, [forall(member(Option, [sans, avec]))]) :- verifier_temoins(Option).
+
+:- end_tests(ocf_temoin_examinable).
