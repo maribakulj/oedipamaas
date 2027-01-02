@@ -1,17 +1,54 @@
-# Écarts entre le diff du lot (lot_origine.diff : git diff 1bdf27a4 2c8fb6de -- oedipamaas outils) et sa résolution (lot.diff) sur l'arbre de la
-# seizième étape (d3a055d0). Application en trois voies (git apply --3way) : conflit sur requetes_iconclass.pl, l'arbre n'ayant pas la coordination
-# des classes. La résolution reprend le seul changement de distinctions/2 et ses auxiliaires (distinction_dite/2, classes_de_meme/2, unir_meme/3,
-# touche/3). Ne sont pas repris : les trois appels de la distribution d'un dépendant et referent_du_segment/5 (second commit du lot), code de la
-# coordination absent de cet arbre ; sans_distinctions_dites/2 et son commentaire, que seuls ces appels utilisent. Aucune ligne hors du lot.
-== oedipamaas/socle/requetes_iconclass.pl : lot 37 lignes, appliquées 17 ; lignes du lot non reprises 20 ; lignes hors du lot 0
+# Écarts entre le diff du lot (lot_origine.diff : git diff 8330dc2d c6cd9639 -- oedipamaas outils) et sa résolution (lot.diff) sur l'arbre de la
+# seizième étape (d3a055d0). Application en trois voies (git apply --3way) : conflits sur les trois fichiers, l'arbre n'ayant ni la coordination des
+# classes ni les changements postérieurs de main. La résolution reprend les seuls changements de DIS v0.2 : compiler_sans_identites/3, corriger_identites/2
+# et ses auxiliaires, la règle (distinctions/4, identites_dites/3, les formes, les amalgames), son appel avec l'analyse, la dernière étape dans
+# compiler_avec_voisins/3 et compiler_tout.pl, l'appel de la définition dans fidelite.pl. Ne sont pas repris : la distribution d'un dépendant et
+# sans_distinctions_dites/2, code de la coordination des classes absent de cet arbre ; les commentaires de tête des modules. Les lignes « hors du lot »
+# sont les mêmes substitutions écrites sur les lignes de contexte plus anciennes de l'arbre.
+== oedipamaas/socle/fidelite.pl : lot 2 lignes, appliquées 0 ; lignes du lot non reprises 2 ; lignes hors du lot 2
+  non reprise : -    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
+  non reprise : +    (   catch(requetes_iconclass:compiler_sans_identites(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
+  hors du lot : -    requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)),
+  hors du lot : +    requetes_iconclass:compiler_sans_identites(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)),
+== oedipamaas/socle/requetes_iconclass.pl : lot 205 lignes, appliquées 155 ; lignes du lot non reprises 50 ; lignes hors du lot 5
+  non reprise : +    identite_non_etablie(N1, N2) (DIS v0.2, § 15 du même document) est posée en DERNIER, après toutes les corrections d'ensemble
+  non reprise : +    (corriger_identites/2 ; compiler/3) : la suffisante exige que deux noms désignent le même individu sans que la forme du texte le
+  non reprise : +    dise ; la compilation qui serait compilee devient partielle, une autre reçoit la raison en plus.
+  non reprise : -:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
+  non reprise : -                                corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
+  non reprise : +:- module(requetes_iconclass, [ compiler/3, compiler_sans_identites/3, compiler_avec_voisins/3, version_union/3,
+  non reprise : +                                corriger_coordination/3, corriger_identites/2, controler_morphologie/0, lecture_corrigee/3 ]).
+  non reprise : +    graphe(N, L, Net, Ph, Fs), identites_dites(Ph, Fs, Dites),
   non reprise : -        append(AtomesJ, Neufs, Tous), et_ou_un(Tous, Formule)
-  non reprise : +        append(AtomesJ, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule)
+  non reprise : +        append(AtomesJ, Neufs, Reunis), sans_distinctions_dites(Dites, Reunis, Tous), et_ou_un(Tous, Formule)
+  non reprise : -        foldl(recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires), Recus, Branches0, Branches1),
+  non reprise : -        foldl(porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ), Portes, Branches1, Branches),
+  non reprise : +        foldl(recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Dites), Recus, Branches0, Branches1),
+  non reprise : +        foldl(porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ, Dites), Portes, Branches1, Branches),
   non reprise : -        (   NonLus == [] -> Formule = F0 ; atomes_de(F0, A0), append(A0, NonLus, Tous), et_ou_un(Tous, Formule) )
   non reprise : +        (   NonLus == [] -> Formule = F0
-  non reprise : +        ;   atomes_de(F0, A0), append(A0, NonLus, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule) )
+  non reprise : +        ;   atomes_de(F0, A0), append(A0, NonLus, Reunis), sans_distinctions_dites(Dites, Reunis, Tous), et_ou_un(Tous, Formule) )
+  non reprise : -recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, D-C, Bs0, Bs) :-
+  non reprise : +recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Dites, D-C, Bs0, Bs) :-
+  non reprise : -    maplist(recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb), Bs0, Bs).
+  non reprise : -recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb, I-F0, I-F) :- branche_distribuee(A, Cibles, Ids, Ms, Sb, I-F0, F).
+  non reprise : +    maplist(recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb, Dites), Bs0, Bs).
+  non reprise : +recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb, Dites, I-F0, I-F) :- branche_distribuee(Dites, A, Cibles, Ids, Ms, Sb, I-F0, F).
+  non reprise : -porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ, D-C, Bs0, Bs) :-
+  non reprise : +porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ, Dites, D-C, Bs0, Bs) :-
+  non reprise : -    maplist(porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb), Bs0, Bs).
+  non reprise : +    maplist(porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb, Dites), Bs0, Bs).
+  non reprise : -porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb, I-F0, I-F) :-
+  non reprise : +porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb, Dites, I-F0, I-F) :-
+  non reprise : -    ->  branche_distribuee(Lus, Cibles, Ids, Ms, Sb, I-F0, F)
+  non reprise : +    ->  branche_distribuee(Dites, Lus, Cibles, Ids, Ms, Sb, I-F0, F)
+  non reprise : -% branche_distribuee(+Apport, +Cibles, +Ids, +Mots, +Segments, +I-Formule, -Branche) : l'alternative du segment I avec
+  non reprise : +% branche_distribuee(+Dites, +Apport, +Cibles, +Ids, +Mots, +Segments, +I-Formule, -Branche) : l'alternative du segment I avec
+  non reprise : -branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
+  non reprise : +branche_distribuee(Dites, Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
   non reprise : -    (   Neufs == [] -> Branche = F ; append(Atomes, Neufs, Tous), et_ou_un(Tous, Branche) ).
   non reprise : +    (   Neufs == [] -> Branche = F
-  non reprise : +    ;   append(Atomes, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Branche) ).
+  non reprise : +    ;   append(Atomes, Neufs, Reunis), sans_distinctions_dites(Dites, Reunis, Tous), et_ou_un(Tous, Branche) ).
   non reprise : -% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs
   non reprise : +% la variable du mot de tête du segment I (un mot dont la tête est hors du segment), s'il n'y en a qu'une parmi Vs et si c'est
   non reprise : +% un référent : celle d'un verbe de tête (v_…, « où l'on saute… ») est un événement (requetes:sorte/3), sur lequel rien de ce
@@ -19,8 +56,20 @@
   non reprise : -    sort(Referents0, [R]).
   non reprise : +    sort(Referents0, [R]),
   non reprise : +    R = v(Nom), sub_atom(Nom, 0, _, _, 'e_').
-  non reprise : +% sans_distinctions_dites(+Conjonction, -Reste) : la conjonction sans les distincts(X, Y) dont X et Y sont dans la même classe de
-  non reprise : +% la fermeture réflexive, symétrique et transitive de ses meme. Seuls comptent les meme de la conjonction même (ceux d'une
-  non reprise : +% alternative ou/1 qu'elle contient ne sont exigés que dans cette alternative). Appliquée aussi là où la distribution d'un
-  non reprise : +% dépendant réunit des atomes de deux lectures : les distincts de l'une ignorent les meme de l'autre
-  non reprise : +sans_distinctions_dites(As, Reste) :- classes_de_meme(As, Classes), exclude(distinction_dite(Classes), As, Reste).
+  non reprise : -    corriger_designation_relationnelle(Cs5, Cs),
+  non reprise : +    corriger_designation_relationnelle(Cs5, Cs6),
+  non reprise : +% sans_distinctions_dites(+Dites, +Conjonction, -Reste) : la même règle sur la conjonction entière, là où la distribution d'un dépendant réunit des
+  non reprise : +% atomes de deux lectures (les distincts de l'une ignorent les meme de l'autre). Seuls comptent les meme de la conjonction même
+  non reprise : +sans_distinctions_dites(Dites, As, Reste) :- lever_etablies(Dites, As, As, Reste).
+  hors du lot : -:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
+  hors du lot : +:- module(requetes_iconclass, [ compiler/3, compiler_sans_identites/3, corriger_identites/2, compiler_avec_voisins/3, controler_morphologie/0, lecture_corrigee/3 ]).
+  hors du lot : +
+  hors du lot : -    designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs),
+  hors du lot : +    designation_relationnelle:corriger_designation_relationnelle(Cs5, Cs6),
+== outils/requetes/compiler_tout.pl : lot 8 lignes, appliquées 4 ; lignes du lot non reprises 4 ; lignes hors du lot 2
+  non reprise : -:- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
+  non reprise : +:- use_module(socle(requetes_iconclass), [corriger_coordination/3, corriger_identites/2]).
+  non reprise : -    (   catch(requetes_iconclass:compiler(N, L, C0), E,
+  non reprise : +    (   catch(requetes_iconclass:compiler_sans_identites(N, L, C0), E,
+  hors du lot : -    (   catch(requetes_iconclass:compiler(N, L, C0), E, ( C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
+  hors du lot : +    (   catch(requetes_iconclass:compiler_sans_identites(N, L, C0), E, ( C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))

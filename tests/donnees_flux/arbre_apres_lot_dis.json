@@ -6,9 +6,9 @@
   {
    "nom": "distinction_dite",
    "diff": "provenance_lot_dis/lot.diff",
-   "sha256": "64babcccdbd7fdf3052f1ac2cedd3246599e50d63afd6378ee109300d9f88fe2",
-   "origine": "provenance_lot_dis/lot_origine.diff (git diff 1bdf27a4 2c8fb6de -- oedipamaas outils : règle DIS et correction de la coordination), en trois voies ; conflit résolu (controle_hunks.txt)",
-   "arbre_resultant": "62e8a8a45dd50a2b78902c3376d3bab7c21a2162"
+   "sha256": "c7f2d2e08c0ac7c6b6409f81b2a0d28d68b049302922098f4f28557bbace785e",
+   "origine": "provenance_lot_dis/lot_origine.diff (git diff 8330dc2d c6cd9639 -- oedipamaas outils : règle DIS v0.2 et amalgames), en trois voies ; conflits résolus (controle_hunks.txt)",
+   "arbre_resultant": "3c841fe7a66c17f052d6ba84dd864b6fb5e8f037"
   }
  ],
  "avant": {
@@ -32,5 +32,5 @@
    "sha256": "c7380599e3713073b5b264c22c38508e344248a5a1d6a90b8b02bef4e68259f3"
   }
  ],
- "arbre_resultant": "62e8a8a45dd50a2b78902c3376d3bab7c21a2162"
+ "arbre_resultant": "3c841fe7a66c17f052d6ba84dd864b6fb5e8f037"
 }

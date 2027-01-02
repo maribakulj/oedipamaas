@@ -606,32 +606,35 @@ sorties, seul `versions.base` change (17 lignes et 2 manifestes) ; les récapitu
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_genre_deg.json`).
 
-**Provenance, dix-septième étape : la règle DIS** (deux noms dits identiques ne sont pas dits distincts ;
+**Provenance, dix-septième étape : la règle DIS v0.2** (une identité dite par la forme lève `distincts` ; sinon `identite_non_etablie` ;
 `docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md`, § 15 ; `docs/mesures/DISTINCTION_0101.md`). La sortie change légitimement : seule l'empreinte de
-l'index dans `versions.base` change dans les sorties.
+l'index dans `versions.base` change dans les sorties. Elle remplace l'étape écrite pour la v0.1, qui n'a jamais été intégrée (D-3 non tenu ; elle
+reste dans l'historique de la branche).
 
-Même procédure : classes écrites et gelées AVANT la production de l'arbre « après » (`provenance_lot_dis/CLASSES_LOT_DIS.md`, sha256 `13faaf01…` ;
+Même procédure : classes écrites et gelées AVANT la production de l'arbre « après » (`provenance_lot_dis/CLASSES_LOT_DIS.md`, sha256 `a438a913…` ;
 ce qui avait été vu avant de les écrire y est déclaré) ; l'arbre « après » de la seizième étape (`d3a055d0…`, rejoué à l'identique), **augmenté du
-seul diff du lot** (`provenance_lot_dis/lot_origine.diff` : `git diff 1bdf27a4 2c8fb6de -- oedipamaas outils`), appliqué en trois voies. La
+seul diff du lot** (`provenance_lot_dis/lot_origine.diff` : `git diff 8330dc2d c6cd9639 -- oedipamaas outils`), appliqué en trois voies. La
 résolution est `provenance_lot_dis/lot.diff` ; les lignes du diff d'origine non reprises sont listées une à une
 (`provenance_lot_dis/controle_hunks.txt`) :
 
 | fichier | provenance et déclarations |
 |---|---|
-| `oedipamaas/socle/requetes_iconclass.pl` | `distinctions/2` et ses auxiliaires ; les appels de la distribution d'un dépendant et la correction de `referent_du_segment/5`, code de la coordination des classes absent de cet arbre, ne sont pas repris, ni `sans_distinctions_dites/2` qu'eux seuls utilisent |
+| `oedipamaas/socle/requetes_iconclass.pl` | la règle et la dernière étape ; la distribution d'un dépendant et `sans_distinctions_dites/2`, code de la coordination des classes absent de cet arbre, ne sont pas repris, ni les commentaires de tête |
+| `oedipamaas/socle/fidelite.pl` | l'appel de la définition (`compiler_sans_identites/3`) |
+| `outils/requetes/compiler_tout.pl` | la dernière étape d'ensemble |
 
 Contrôles : (1) l'arbre AVANT, avec sa base de la CI, reproduit les sept références de la seizième étape **octet pour octet** ; (2) la construction
-de la base ne donne aucun avertissement sur le fichier résolu ; (3) les `libelles_lus.pl` et `definitions_index.pl` des arbres avant et après sont
-identiques ; (4) écarts dans les classes : 0 hors classe ; (5) **recoupement** : `requetes_index.pl`, `definitions_index.pl` et
-`noms_joints_index.pl` de l'arbre `62e8a8a4…` sont identiques à ceux de la base construite depuis le code de la tête ; `libelles_lus.pl` n'en diffère
-que par la déclaration de l'analyseur.
+de la base ne donne aucun avertissement sur les fichiers résolus ; (3) les `libelles_lus.pl` et `definitions_index.pl` des arbres avant et après
+sont identiques ; (4) écarts dans les classes : 0 hors classe ; (5) **recoupement** : `requetes_index.pl`, `definitions_index.pl` et
+`noms_joints_index.pl` de l'arbre `3c841fe7…` sont identiques à ceux de la base construite depuis le code de la tête ; `libelles_lus.pl` n'en
+diffère que par la déclaration de l'analyseur.
 
-Écarts : l'index passe de `45ac0701…` à `94096efe…`. **Une ligne** de `requetes_index.pl` change (`71A3`, anglais) : un `distincts` entre deux noms
-reliés par `meme` est retiré de la suffisante ; ni statut, ni raisons, ni nécessaire ne changent. Dans les sorties, seul `versions.base` change
-(17 lignes et 2 manifestes) ; les récapitulatifs sont identiques.
+Écarts : l'index passe de `45ac0701…` à `bd1d6852…`. **Une ligne** de `requetes_index.pl` change (`71A3`, anglais) : elle reçoit
+`identite_non_etablie('GARDEN','GENESIS')` en gardant ses `distincts`, et reste `partielle`. Dans les sorties, seul `versions.base` change (17 lignes
+et 2 manifestes) ; les récapitulatifs sont identiques.
 
 **Arbre de référence du lot, pour le refaire** : `arbre_apres_lot_dis.json` ; arbre résultant
-`62e8a8a45dd50a2b78902c3376d3bab7c21a2162`.
+`3c841fe7a66c17f052d6ba84dd864b6fb5e8f037`.
 
 Le lot suivant partira de cet arbre « après » (`arbre_apres_lot_dis.json`).
 

@@ -1,33 +1,175 @@
+diff --git a/oedipamaas/socle/fidelite.pl b/oedipamaas/socle/fidelite.pl
+index 961a8e37..e5131934 100644
+--- a/oedipamaas/socle/fidelite.pl
++++ b/oedipamaas/socle/fidelite.pl
+@@ -1266,7 +1266,7 @@ corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen) :-
+ %   aucune                l'examen n'est pas impossible.
+ corriger_statut_de_definition(N, L, St0, Rs0, St, Rs, Examen, Origine) :-
+     memberchk(St0, [compilee, partielle]), !,
+-    (   catch(requetes_iconclass:compiler(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
++    (   catch(requetes_iconclass:compiler_sans_identites(N, L, compilation(N, L, T, S, Ne, Sq, Rq, Fa)), E,
+               ( relancer_si_ressource(E), renforcement:relancer_si_hors_registre(E), Erreur = erreur(E) ))   % hors registre et ressource = arrêt
+     ->  (   nonvar(Erreur)
+         ->  Erreur = erreur(Exception), Examen = requete_en_erreur(Exception), Origine = levee_par_compiler,
 diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
-index 2044871a..5cdddbad 100644
+index 2044871a..4d507dfe 100644
 --- a/oedipamaas/socle/requetes_iconclass.pl
 +++ b/oedipamaas/socle/requetes_iconclass.pl
-@@ -487,7 +487,7 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule
+@@ -32,6 +32,9 @@
+     residuel_non_represente (C6), reference_textuelle (C7). C8 (collision_de_soeurs(N2)) et C9 (divergence_des_langues) portent sur
+     plusieurs compilations : fidelite:corriger_voisinage/2,3 (outils/requetes/compiler_tout.pl), ou compiler_avec_voisins/3. Les
+     raisons nouvelles ne s'ajoutent qu'à une compilation qui serait compilee : toute autre compilation est inchangée.
++    identite_non_etablie(N1, N2) (DIS v0.2, § 15 du même document) est posée en DERNIER, après toutes les corrections d'ensemble
++    (corriger_identites/2 ; compiler/3) : la suffisante exige que deux noms désignent le même individu sans que la forme du texte le
++    dise ; la compilation qui serait compilee devient partielle, une autre reçoit la raison en plus.
+     C14 (defaut_de_ressource(Id), docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 8) vient après C8 et C9, ligne par ligne, sur le
+     registre des défauts de la base (fidelite:corriger_defauts/2) : compiler_tout.pl l'applique sur l'ensemble, compiler_avec_voisins/3
+     sur les compilations qu'elle calcule, d'après le registre de la base (fidelite:charger_registre_de_la_base/1) ou son absence déclarée. compiler/3, seul, n'applique ni C8, ni C9, ni C14.
+@@ -117,8 +120,8 @@
+     juxtaposition : non_prise_en_charge, genre_sans_mot_de_genre ; dans une juxtaposition, cette conjonction disparaît), jamais un
+     terme exigé abandonné seul.
+ */
+-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, version_union/3,
+-                                corriger_coordination/3, controler_morphologie/0, lecture_corrigee/3 ]).
++:- module(requetes_iconclass, [ compiler/3, compiler_sans_identites/3, compiler_avec_voisins/3, version_union/3,
++                                corriger_coordination/3, corriger_identites/2, controler_morphologie/0, lecture_corrigee/3 ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+@@ -141,6 +144,12 @@
+ :- use_module(coordination_classes, []).
+ 
+ compiler(N, L, Compilation) :-
++    compiler_sans_identites(N, L, C0),
++    raisons_d_identite(C0, Compilation).                            % DIS v0.2, la dernière étape (comme corriger_identites/2)
++
++% compiler_sans_identites(+N, +L, -Compilation) : compiler/3 avant la dernière étape (identite_non_etablie). Réservé aux traitements d'ensemble, qui la
++% posent après leurs corrections (corriger_identites/2), et à l'examen d'une définition (fidelite:corriger_statut_de_definition), que DIS ne change pas
++compiler_sans_identites(N, L, Compilation) :-
+     compiler_sans_coordination(N, L, C0, Coordination),
+     appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
+     Compilation = compilation(_, _, _, _, _, _, Raisons, _),
+@@ -161,6 +170,47 @@ compiler_sans_coordination(N, L, Compilation, Coordination) :-
+ separer_coordination(compilation(N, L, T, S, Ne, St, Rs0, Fa), compilation(N, L, T, S, Ne, St, Rs, Fa), Coordination) :-
+     extraire_coordination(Rs0, Coordination, Rs).
+ 
++% corriger_identites(+Compilations0, -Compilations) : DIS v0.2, la dernière étape, APRÈS toutes les corrections d'ensemble (elle ne change ni ce
++% qu'elles lisent ni leurs raisons) : une suffisante qui exige encore meme et distincts d'un même couple (l'identité n'est pas dite par la forme) porte
++% identite_non_etablie(N1, N2), et la ligne n'est pas compilee (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 15)
++corriger_identites(Cs0, Cs) :- must_be(list, Cs0), maplist(raisons_d_identite, Cs0, Cs).
++
++raisons_d_identite(C0, C) :-
++    C0 = compilation(N, L, T, S, Ne, St0, Rs0, Fa),
++    (   nonvar(S), S = requete(_, F), identites_non_etablies(N, L, F, Ids), Ids \== []
++    ->  append(Rs0, Ids, Rs1),
++        ( St0 == compilee -> St = partielle, fidelite:sans_recuperation(Rs1, Rs) ; St = St0, Rs = Rs1 ),
++        C = compilation(N, L, T, S, Ne, St, Rs, Fa)
++    ;   C = C0
++    ).
++
++% les raisons identite_non_etablie(N1, N2) d'une suffisante : pour chaque branche de sa forme disjonctive, les couples distincts(X, Y) dont X et Y sont
++% dans la même classe de ses meme ; N1 précède N2 dans le texte
++identites_non_etablies(N, L, F, Ids) :-
++    findall(X-Y-As, ( branche_dnf(F, As), classes_de_meme(As, Cl), member(C, As), C = distincts(X, Y), dans_la_meme_classe(Cl, X-Y) ), Couples),
++    (   Couples == [] -> Ids = []
++    ;   partie(N, L, Net, _), raisonnement:normaliser_nom(Net, Libelle),
++        findall(identite_non_etablie(N1, N2), ( member(X-Y-As, Couples), dans_l_ordre(X, Y, A, B),
++                                              nom_dit(As, Libelle, A, N1), nom_dit(As, Libelle, B, N2) ), Ids0),
++        sort(Ids0, Ids)
++    ).
++branche_dnf(ou(Fs), As) :- !, member(F, Fs), branche_dnf(F, As).
++branche_dnf(et(Fs), As) :- !, maplist(branche_dnf, Fs, Ass), append(Ass, As).
++branche_dnf(A, [A]).
++dans_la_meme_classe(Classes, X-Y) :- member(K, Classes), memberchk(X, K), memberchk(Y, K), !.
++dans_l_ordre(X, Y, A, B) :- position(X, PX), position(Y, PY), ( PX @=< PY -> A = X, B = Y ; A = Y, B = X ).
++position(v(V), Indices-V) :- atomic_list_concat(Parties, '_', V), findall(I, ( member(P, Parties), atom_number(P, I) ), Indices).
++% le nom d'une variable dans la raison : sa forme ; après l'héritage d'un nom, la liste a plusieurs variantes déclarées du même individu : celle qui
++% est écrite dans le libellé, sinon la première. Des distincts n'existent qu'entre des variables nommées : sans nom, erreur
++nom_dit(As, Libelle, V, Nom) :-
++    findall(K, ( member(nom(V1, Ks), As), V1 == V, formes_du_nom(Ks, Fs), member(K, Fs) ), Ks0), list_to_set(Ks0, Ks1),
++    (   member(Nom, Ks1), sub_atom(Libelle, _, _, _, Nom) -> true
++    ;   Ks1 = [Nom|_] -> true
++    ;   throw(error(existence_error(nom_de_la_variable, V), context(nom_dit/4, _)))
++    ).
++formes_du_nom(un(Ks), Ks) :- !.
++formes_du_nom(Ks, Ks) :- must_be(list, Ks).
++
+ % version_union(+Compilation, -Union, -Coordination) : d'une compilation rendue par compiler/3, la compilation sur l'union et la
+ % coordination à appliquer après les étapes d'ensemble. compiler/3 ne change une ligne qu'en y laissant la note
+ % renforcee(coordination_de_classe) ou une raison de la coordination : seules ces lignes sont recompilées
+@@ -484,37 +534,39 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule
+     findall(I-F, ( member(I, [J|Sous]), memberchk(I-F, Paires) ), Branches0),
+     findall(D-C, member(partage(J, C, D, _), Partages), DCs0), sort(DCs0, DCs1), un_conjoint_par_dependant(DCs1, DCs),
+     atomes_de(FJ, AtomesJ),
++    graphe(N, L, Net, Ph, Fs), identites_dites(Ph, Fs, Dites),
      (   Branches0 = [_]                                     % un seul segment lu : tous les dépendants, d'une seule lecture
      ->  apport(DCs, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, A, _, _),
          exclude(deja_dit(AtomesJ), A, Neufs),
 -        append(AtomesJ, Neufs, Tous), et_ou_un(Tous, Formule)
-+        append(AtomesJ, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule)
++        append(AtomesJ, Neufs, Reunis), sans_distinctions_dites(Dites, Reunis, Tous), et_ou_un(Tous, Formule)
      ;   partition(porte_par_le_terme(J, Ms, Ss), DCs, Portes, Recus),
          apport(Portes, J, Partages, N-L, Net, Ph, Ms, Ss, Paires, Ap, _, _),
          exclude(deja_dit(AtomesJ), Ap, NonLus),
-@@ -496,7 +496,8 @@ formule_distribuee([J|Sous], Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Formule
-         foldl(porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ), Portes, Branches1, Branches),
+         % un dépendant à la fois : chacun a ses mots, et une alternative peut être l'un d'eux sans rien dire des autres
+-        foldl(recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires), Recus, Branches0, Branches1),
+-        foldl(porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ), Portes, Branches1, Branches),
++        foldl(recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Dites), Recus, Branches0, Branches1),
++        foldl(porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ, Dites), Portes, Branches1, Branches),
          pairs_values(Branches, Alternatives),
          ou_ou_un(Alternatives, F0),
 -        (   NonLus == [] -> Formule = F0 ; atomes_de(F0, A0), append(A0, NonLus, Tous), et_ou_un(Tous, Formule) )
 +        (   NonLus == [] -> Formule = F0
-+        ;   atomes_de(F0, A0), append(A0, NonLus, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Formule) )
++        ;   atomes_de(F0, A0), append(A0, NonLus, Reunis), sans_distinctions_dites(Dites, Reunis, Tous), et_ou_un(Tous, Formule) )
      ).
  
  % un dépendant reçu d'un autre terme (D-C), posé sur chaque alternative Segment-Formule
-@@ -595,18 +596,22 @@ branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
+-recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, D-C, Bs0, Bs) :-
++recu_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, Paires, Dites, D-C, Bs0, Bs) :-
+     apport([D-C], J, Partages, N-L, Net, Ph, Ms, Ss, Paires, A, Cibles, Ids),
+-    maplist(recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb), Bs0, Bs).
+-recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb, I-F0, I-F) :- branche_distribuee(A, Cibles, Ids, Ms, Sb, I-F0, F).
++    maplist(recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb, Dites), Bs0, Bs).
++recu_dans_l_alternative(A, Cibles, Ids, Ms, Sb, Dites, I-F0, I-F) :- branche_distribuee(Dites, A, Cibles, Ids, Ms, Sb, I-F0, F).
+ 
+ % un dépendant que le terme porte lui-même : ce que la compilation en lit est posé sur les autres alternatives
+-porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ, D-C, Bs0, Bs) :-
++porte_dans_les_alternatives(J, Partages, N-L, Net, Ph, Ms, Ss, Sb, AtomesJ, Dites, D-C, Bs0, Bs) :-
+     lu_du_porteur([D-C], J, Partages, N-L, Net, Ph, Ms, Ss, AtomesJ, Lus, Cibles, Ids),
+-    maplist(porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb), Bs0, Bs).
++    maplist(porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb, Dites), Bs0, Bs).
+ % une alternative qui est le dépendant ou le contient, ou qui n'a ni le conjoint ni un référent unique, reste telle quelle
+-porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb, I-F0, I-F) :-
++porte_dans_l_alternative(Lus, Cibles, Ids, Ms, Sb, Dites, I-F0, I-F) :-
+     requetes:variables(F0, Vs),
+     (   \+ segment_avec(Sb, I, Ids),
+         ( member(C, Cibles), memberchk(C, Vs) -> true ; referent_du_segment(Ms, Sb, I, Vs, _) )
+-    ->  branche_distribuee(Lus, Cibles, Ids, Ms, Sb, I-F0, F)
++    ->  branche_distribuee(Dites, Lus, Cibles, Ids, Ms, Sb, I-F0, F)
+     ;   F = F0
+     ).
+ 
+@@ -580,12 +632,12 @@ avec_les_noms_compiles(Paires, nom(V, Ks), nom(V, Kc)) :- !,
+     (   Compiles == [] -> Kc = Ks ; list_to_set(Compiles, Kc) ).
+ avec_les_noms_compiles(_, A, A).
+ 
+-% branche_distribuee(+Apport, +Cibles, +Ids, +Mots, +Segments, +I-Formule, -Branche) : l'alternative du segment I avec
++% branche_distribuee(+Dites, +Apport, +Cibles, +Ids, +Mots, +Segments, +I-Formule, -Branche) : l'alternative du segment I avec
+ % l'apport. Une alternative qui ne parle pas du conjoint (un segment rattaché sous lui) reçoit l'apport sur son propre
+ % référent, le mot de tête de son segment. L'apport est posé tel quel à côté d'elle quand le segment contient des mots du
+ % dépendant (l'alternative est alors le dépendant lui-même, ou le contient) ou faute d'un référent unique. Segments : ceux
+ % de definitions:segments_de_base/2 ; un mot du dépendant repris d'un autre segment n'en fait pas partie
+-branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
++branche_distribuee(Dites, Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
+     requetes:variables(F, Vs),
+     (   Apport == [] -> A = []
+     ;   member(C, Cibles), memberchk(C, Vs) -> A = Apport
+@@ -595,18 +647,22 @@ branche_distribuee(Apport, Cibles, Ids, Ms, Ss, I-F, Branche) :-
      ;   A = Apport
      ),
      atomes_de(F, Atomes), exclude(deja_dit(Atomes), A, Neufs),
 -    (   Neufs == [] -> Branche = F ; append(Atomes, Neufs, Tous), et_ou_un(Tous, Branche) ).
 +    (   Neufs == [] -> Branche = F
-+    ;   append(Atomes, Neufs, Reunis), sans_distinctions_dites(Reunis, Tous), et_ou_un(Tous, Branche) ).
++    ;   append(Atomes, Neufs, Reunis), sans_distinctions_dites(Dites, Reunis, Tous), et_ou_un(Tous, Branche) ).
  
  segment_avec(Ss, I, Ids) :- nth1(I, Ss, S), member(mot(M, _, _, _, _, _, _, _, _), S), memberchk(M, Ids), !.
  
@@ -47,25 +189,52 @@ index 2044871a..5cdddbad 100644
  
  atomes_de(et(As), As) :- !.
  atomes_de(A, [A]).
-@@ -1003,9 +1008,27 @@ distribuer_a_droite(L, Td, ([type(X, T)]-[type(X, T)])-Ra-S, ([type(X, W)]-[type
+@@ -814,7 +870,8 @@ compiler_avec_voisins(N, L, C) :-
+     fidelite:corriger_complements(Cs4, Cs5),
+     % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5) : la dernière étape d'ensemble, APRÈS
+     % toutes les corrections (coordination et FCR ne voient pas la branche), comme compiler_tout.pl
+-    corriger_designation_relationnelle(Cs5, Cs),
++    corriger_designation_relationnelle(Cs5, Cs6),
++    corriger_identites(Cs6, Cs),                            % DIS v0.2 : en dernier (identite_non_etablie), comme compiler_tout.pl
+     renforcement:controler_compilations(Cs),                % R3 : les raisons FINALES (après C8, C9, C14, lots 2 et 3, coordination, FCR) : renforcee(R) hors registre = erreur, avant de rendre C
+     (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
+     ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+@@ -936,7 +993,7 @@ graphe_requete(Fs, Ph, Por, Cs, Rs) :-
+     findall(V, ( member(evenement(V, _, P), Fs), dans(Fs, P, Por) ), Vs),
+     findall(C, condition(Fs, Es, Vs, C), Cs00), list_to_set(Cs00, Cs01),
+     corriger(Ph, Fs, Cs01, Cs02), composes(Cs02, Cs0), list_to_set(Cs0, Cs1),
+-    distinctions(Cs1, Ds), append(Cs1, Ds, Cs),
++    distinctions(Ph, Fs, Cs1, Ds), append(Cs1, Ds, Cs),
+     findall(R, raison(Fs, Es, Vs, Cs, R), Rs0),
+     ( Ph == [] -> Rt = [] ; ( Por = debuts(Ds0) -> true ; Ds0 = all ), analyse_corrigee:reecritures(Ph, Ds0, Rt) ),
+     append(Rs0, Rt, Rs1), sort(Rs1, Rs).
+@@ -1003,9 +1060,111 @@ distribuer_a_droite(L, Td, ([type(X, T)]-[type(X, T)])-Ra-S, ([type(X, W)]-[type
      lexicalise(L, W), !.
  distribuer_a_droite(_, _, A, A).
  
 -% deux noms propres différents d'un même libellé : deux individus (docs/PLAN_V1.md, C2.3)
-+% deux noms propres différents d'un même libellé : deux individus (docs/PLAN_V1.md, C2.3). C'est une PRÉSOMPTION par défaut ;
-+% l'identité que la construction du libellé dit (meme : « God the Father », « John the Baptist ») la lève, jamais l'inverse
-+% (règle DIS, docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 15)
- distinctions(Cs, Ds) :-
+-distinctions(Cs, Ds) :-
 -    findall(distincts(X, Y), ( member(nom(X, [K1]), Cs), member(nom(Y, [K2]), Cs), X @< Y, K1 \== K2 ), Ds).
++% deux noms propres différents d'un même libellé : deux individus (docs/PLAN_V1.md, C2.3). C'est une PRÉSOMPTION par défaut ; seule une identité
++% DITE PAR LA FORME la lève (règle DIS v0.2, docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 15) : un meme ne suffit pas (l'apposition lue par
++% l'analyseur est souvent un rattachement faux, un titre ou une énumération). Un meme entre deux noms non établis garde le distincts, et la
++% compilation porte identite_non_etablie (raisons_d_identite/2)
++distinctions(Ph, Fs, Cs, Ds) :-
 +    findall(distincts(X, Y), ( member(nom(X, [K1]), Cs), member(nom(Y, [K2]), Cs), X @< Y, K1 \== K2 ), Presumes),
-+    classes_de_meme(Cs, Classes), exclude(distinction_dite(Classes), Presumes, Ds).
++    identites_dites(Ph, Fs, Dites), lever_etablies(Dites, Cs, Presumes, Ds).
 +
-+% sans_distinctions_dites(+Conjonction, -Reste) : la conjonction sans les distincts(X, Y) dont X et Y sont dans la même classe de
-+% la fermeture réflexive, symétrique et transitive de ses meme. Seuls comptent les meme de la conjonction même (ceux d'une
-+% alternative ou/1 qu'elle contient ne sont exigés que dans cette alternative). Appliquée aussi là où la distribution d'un
-+% dépendant réunit des atomes de deux lectures : les distincts de l'une ignorent les meme de l'autre
-+sans_distinctions_dites(As, Reste) :- classes_de_meme(As, Classes), exclude(distinction_dite(Classes), As, Reste).
-+distinction_dite(Classes, C) :- nonvar(C), C = distincts(X, Y), member(K, Classes), memberchk(X, K), memberchk(Y, K), !.
++% lever_etablies(+Dites, +Atomes, +Ds0, -Ds) : Ds0 sans les distincts(X, Y) dont X et Y sont liés par une chaîne d'identités établies : les
++% atomes meme d'Atomes entre deux noms dont la forme dit l'identité (Dites). La forme seule, sans meme, ne lève rien ; un meme que la forme ne
++% dit pas, ou qui passe par un référent sans nom, ne compte pas dans la fermeture
++lever_etablies(Dites, Atomes, Ds0, Ds) :-
++    include(identite_etablie(Dites), Atomes, Etablis), classes_de_meme(Etablis, Closes),
++    exclude(distinction_dite(Closes), Ds0, Ds).
++identite_etablie(Dites, C) :- nonvar(C), C = meme(X, Y), ( X @< Y -> memberchk(X-Y, Dites) ; memberchk(Y-X, Dites) ).
++
++% sans_distinctions_dites(+Dites, +Conjonction, -Reste) : la même règle sur la conjonction entière, là où la distribution d'un dépendant réunit des
++% atomes de deux lectures (les distincts de l'une ignorent les meme de l'autre). Seuls comptent les meme de la conjonction même
++sans_distinctions_dites(Dites, As, Reste) :- lever_etablies(Dites, As, As, Reste).
++distinction_dite(Classes, C) :- nonvar(C), C = distincts(X, Y), dans_la_meme_classe(Classes, X-Y).
 +classes_de_meme(As, Classes) :- foldl(unir_meme, As, [], Classes).
 +unir_meme(C, Classes0, Classes) :-
 +    (   C = meme(X, Y)
@@ -74,6 +243,116 @@ index 2044871a..5cdddbad 100644
 +    ;   Classes = Classes0
 +    ).
 +touche(X, Y, K) :- ( memberchk(X, K) -> true ; memberchk(Y, K) ).
++
++% identites_dites(+Phrases, +Faits, -Dites) : les couples X-Y de référents nommés dont la forme du texte DIT l'identité (DIS v0.2), lue sur les mots
++% et l'arbre de la même lecture, sans liste de mots. Sans analyse (Phrases = []), le texte n'est pas accessible : aucune identité n'est établie
++%   (a) épithète : N1 puis N2, contigus, avec au plus un déterminant défini de N2 entre eux (« John the Baptist », « Dieu le Père ») ;
++%   (b) apposition à virgule : N1, virgule (guillemets ignorés), déterminant défini de N2, des modifieurs de N2 admis, N2 ; N1 n'est le complément
++%       d'aucun nom ou verbe placé avant lui par une préposition (sinon le rattachement est ambigu : « le devant du Tabernacle, le Hékal »)
++identites_dites([], _, []) :- !.
++identites_dites(Ph, Fs, Dites) :-
++    findall(X-E, ( member(nom(_, Ent, _, P), Fs), X = v(Ent), etendue_du_nom(Ent, P, E) ), Noms),
++    findall(X-Y, ( member(X-A, Noms), member(Y-B, Noms), X @< Y, dite_par_la_forme(Ph, A, B) ), Dites0),
++    sort(Dites0, Dites).
++% nom(S, H, I, J) : le nom, de la phrase S, dont la tête de l'entité est le mot H et qui couvre les mots I à J
++etendue_du_nom(Ent, Passage, nom(S, H, I, J)) :-
++    (   atomic_list_concat([e, Se, He], '_', Ent), atom_number(Se, S), atom_number(He, H),
++        atomic_list_concat([pn, Sp, Ia, Ja], '_', Passage), atom_number(Sp, S), atom_number(Ia, I0), atom_number(Ja, J0)
++    ->  I is min(I0, J0), J is max(I0, J0)
++    ;   throw(error(domain_error(nom_du_texte, Ent-Passage), context(etendue_du_nom/3, _)))
++    ).
++
++dite_par_la_forme(Ph, nom(S, H1, I1, J1), nom(S, H2, I2, J2)) :-
++    nth1(S, Ph, phrase(Ms)),
++    (   J1 < I2 -> N1 = nom(H1, I1, J1), N2 = nom(H2, I2, J2)
++    ;   J2 < I1 -> N1 = nom(H2, I2, J2), N2 = nom(H1, I1, J1)
++    ),
++    (   epithete(Ms, N1, N2) -> true ; apposition_a_virgule(Ms, N1, N2) ), !.
++
++mots_entre(Ms, J, I, Entre) :- findall(M, ( member(M, Ms), M = mot(K, _, _, _, _, _, _, _, _), K > J, K < I ), Entre).
++
++epithete(Ms, nom(_, _, J1), N2) :-
++    N2 = nom(_, I2, _), mots_entre(Ms, J1, I2, Entre),
++    (   Entre == [] -> true ; Entre = [D], determinant_defini(D, N2) ).
++
++apposition_a_virgule(Ms, nom(H1, I1, J1), N2) :-
++    N2 = nom(_, I2, _), mots_entre(Ms, J1, I2, Entre0), exclude(guillemet, Entre0, [V, D|Modifieurs]),
++    V = mot(_, ',', _, _, _, _, _, _, _),
++    determinant_defini(D, N2),
++    forall(member(M, Modifieurs), modifie(Ms, M, N2)),
++    \+ complement_d_un_anterieur(Ms, H1, I1).
++
++guillemet(mot(_, F, _, _, _, _, _, _, _)) :- memberchk(F, ['\'', '"', '«', '»', '“', '”', '‘', '’', '‚', '„', '‹', '›', '`', '´']).
++
++% les amalgames de la préposition et de l'article : classe fermée de la grammaire française, non une liste de cas. Un DET de ces formes vaut une
++% préposition suivie d'un article : il compte comme case pour son nom, et n'est jamais un déterminant défini pour (a) ni (b). L'analyseur ne le
++% dit pas toujours (Stanza : « du » DET sans préposition). En anglais, rien
++amalgame(fr, du).
++amalgame(fr, des).
++amalgame(fr, au).
++amalgame(fr, aux).
++% la langue est celle de la lecture en cours (definitions_langue, posée par toute compilation) ; non posée : erreur, jamais un repli
++mot_amalgame(mot(_, F, _, 'DET', _, _, _, _, _)) :-
++    (   nb_current(definitions_langue, L), L \== [] -> true
++    ;   throw(error(existence_error(langue_du_texte, definitions_langue), context(identites_dites/3, _))) ),
++    must_be(oneof([en, fr]), L),
++    downcase_atom(F, W), amalgame(L, W), !.
++
++% un déterminant défini (traits UD, aucune liste de mots hors la classe des amalgames) qui détermine le nom N2
++determinant_defini(D, nom(H2, I2, J2)) :-
++    D = mot(_, _, _, 'DET', Traits, H, _, _, _),
++    memberchk('Definite'='Def', Traits), \+ mot_amalgame(D), ( H == H2 -> true ; between(I2, J2, H) ).
++
++% le mot, hors ponctuation, dépend (directement ou non) d'un mot du nom N2
++modifie(Ms, mot(K, _, _, C, _, H, _, _, _), N2) :- C \== 'PUNCT', monte_vers(Ms, H, N2, [K]).
++monte_vers(_, H, nom(H2, I2, J2), _) :- ( H == H2 ; between(I2, J2, H) ), !.
++monte_vers(Ms, H, N2, Vus) :-
++    H > 0, \+ memberchk(H, Vus), memberchk(mot(H, _, _, _, _, HH, _, _, _), Ms), monte_vers(Ms, HH, N2, [H|Vus]).
++
++% le mot T (ou le premier conjoint de sa coordination) est rattaché par une préposition (ou un amalgame) à un nom ou un verbe placé avant le mot I
++complement_d_un_anterieur(Ms, T, I) :-
++    memberchk(mot(T, _, _, _, _, H, R, _, _), Ms),
++    (   relation_ud(R, conj), H > 0, H \== T -> complement_d_un_anterieur(Ms, H, I)
++    ;   introduit_par_une_preposition(Ms, T),
++        H > 0, H < I, memberchk(mot(H, _, _, Ch, _, _, _, _, _), Ms), memberchk(Ch, ['NOUN', 'PROPN', 'VERB'])
++    ).
++introduit_par_une_preposition(Ms, T) :-
++    (   member(mot(_, _, _, 'ADP', _, T, Rc, _, _), Ms), relation_ud(Rc, case) -> true
++    ;   member(M, Ms), M = mot(_, _, _, 'DET', _, T, _, _, _), mot_amalgame(M) -> true ).
++relation_ud(R, Base) :- ( R == Base -> true ; atom_concat(Base, ':', P), sub_atom(R, 0, _, _, P) ).
  
  % une négation ou une modalité du libellé (« angels without wings », « possibly ») : le langage des requêtes n'a pas de
  % négation, et la condition deviendrait positive ; la construction n'est pas prise en charge (docs/NOYAU.md, § 3)
+diff --git a/outils/requetes/compiler_tout.pl b/outils/requetes/compiler_tout.pl
+index 9022f6ad..a9773368 100644
+--- a/outils/requetes/compiler_tout.pl
++++ b/outils/requetes/compiler_tout.pl
+@@ -57,7 +57,7 @@
+ :- use_module(socle(empreinte_code)).
+ :- use_module(socle(renforcement), []).
+ :- use_module(socle(designation_relationnelle), [corriger_designation_relationnelle/2]).
+-:- use_module(socle(requetes_iconclass), [corriger_coordination/3]).
++:- use_module(socle(requetes_iconclass), [corriger_coordination/3, corriger_identites/2]).
+ :- use_module(socle(coordination_classes), []).
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+@@ -110,7 +110,9 @@ main :-
+     fidelite:corriger_complements(Cs4, Cs5),
+     % la désignation relationnelle (docs/CAMPAGNE_B_DESIGNATION_RELATIONNELLE.md, § 17.5) : la dernière étape d'ensemble, APRÈS
+     % toutes les corrections (coordination et FCR ne voient pas la branche) ; la liste contrôlée ci-dessous est celle qui est écrite
+-    corriger_designation_relationnelle(Cs5, Cs),
++    corriger_designation_relationnelle(Cs5, Cs6),
++    % DIS v0.2 : en dernier, après toutes les corrections d'ensemble : identite_non_etablie, et la ligne n'est pas compilee
++    corriger_identites(Cs6, Cs),
+     renforcement:controler_compilations(Cs),                     % F-28 R3 : les raisons FINALES, avant toute écriture de l'index (erreur : la commande s'arrête, rien n'est écrit)
+     get_time(T1), Dt is T1 - T0, format(user_error, "~1f s~n", [Dt]),
+     atom_concat(Base, '/requetes_index.pl', Sortie),
+@@ -227,7 +229,7 @@ releve_des_defauts(Base, Cs1, Cs, Opt) :-
+ % R3 bis (docs/RENFORCEMENT_SUFFISANTE.md) : une note renforcee(R) hors registre (renforcement(regle_hors_registre(R))) arrête le lot : elle est
+ % relancée, elle ne devient pas une ligne « invalide ». Les autres exceptions gardent leur traitement.
+ compiler_un(N-L, C) :-
+-    (   catch(requetes_iconclass:compiler(N, L, C0), E,
++    (   catch(requetes_iconclass:compiler_sans_identites(N, L, C0), E,
+               ( renforcement:relancer_si_hors_registre(E),          % R3 bis : arrête le lot (sinon : réussit, et l'exception devient une ligne invalide)
+                 C0 = compilation(N, L, inconnu, aucune, aucune, invalide, [exception(E)], aucune) ))
+     ->  C = C0
