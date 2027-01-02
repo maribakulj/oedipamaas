@@ -29,8 +29,6 @@
       - la place relative des raisons lexicales et de structure dans statut/4 ; le protocole de Couverture de bilan_par_couverture/5 ;
       - la facette de notice_non_examinee et de nom_d_un_autre_referent (l'une ou l'autre acceptée), la facette de structure d'un
         individu ou d'un récit (réduit au nom ou non) ;
-      - FDEF-10 « même traitement » quand le mot anglais est exigé par la définition et le mot français écarté (another / un autre) : le
-        test exige la symétrie des pertes, sans dire lequel des deux traitements ;
       - FDEF-9 quand chaque membre d'une coordination a sa propre unité, les deux exigées (« unit un autre référent qu'elle » : aucun
         attendu), et un ordinal de règne (HENRY IV pour « Henry ») : épithète ou autre référent, la spécification ne le dit pas.
 
@@ -1061,11 +1059,12 @@ test(la_definition_admet_le_nom_court, [forall(montage_admet(N, K))]) :-
 :- end_tests(fdef9_montages).
 
 % ================================================================================================================================
-% § 14, FDEF-10 : « other » comme « autre » : sur deux phrases parallèles, le mot anglais est perdu si et seulement si le français l'est
+% § 14, FDEF-10 : « other » comme « autre » : sur deux phrases parallèles, le mot anglais est perdu si et seulement si le français l'est.
+% FDEF-10 vaut pour la partie propre ; en tête d'aspect, « other » / « autre » reste du métalangage dispensé. Quand la définition exige
+% l'un et écarte l'autre (another / un autre), la différence est dans la définition, pas dans FDEF : on compare le traitement par FDEF.
 % ================================================================================================================================
 % alterite(Montage, MotAnglais, MotFrancais) : milieu de phrase (adjectif, déterminant), après un article, en tête d'aspect
 alterite(altere_adj, other, autre).
-alterite(altere_det, another, autre).
 alterite(altere_article, other, autres).
 alterite(altere_en_tete, other, autres).
 
@@ -1081,6 +1080,18 @@ test(meme_traitement_en_et_fr, [forall(alterite(Id, En, Fr))]) :-
     (   Pe == Pf -> true
     ;   ( definition_ecrite(Termes, N, en, De) -> true ; De = aucune ), ( definition_ecrite(Termes, N, fr, Df) -> true ; Df = aucune ),
         format(user_error, "~n  ~w : « ~w » perdu en : ~w ; « ~w » perdu fr : ~w~n    ~q~n    ~q~n", [Id, En, Pe, Fr, Pf, De, Df]), fail ).
+
+% § 14, FDEF-10 avec FDEF-1 : ni « another » ni « autre » n'est dispensé ; celui que la définition porte est complet, celui qu'elle ne
+% porte pas est nommé
+test(ni_another_ni_autre_dispense, [forall(member(L-Mot, [en-another, fr-autre]))]) :-
+    montage(altere_det, N, _, _), !,
+    resultat(R), index_ecrit(R, Termes),
+    ligne(Termes, N, L, ligne(_, _, Lx, _)),
+    (   definition_ecrite(Termes, N, L, def(_, Ex, _, _, _)) -> true ; Ex = [] ),
+    (   member(un_de(As), Ex), member(Al, As), member(U, Al), nom_d_unite(U, Mot) -> Porte = oui ; Porte = non ),
+    (   Porte == oui, Lx == complet -> true
+    ;   Porte == non, Lx \== absente, mots_perdus(Lx, Ms), memberchk(Mot, Ms) -> true
+    ;   format(user_error, "~n  altere_det ~w « ~w » porte : ~w ; lexique : ~q~n", [L, Mot, Porte, Lx]), fail ).
 
 :- end_tests(fdef10_alterite).
 
