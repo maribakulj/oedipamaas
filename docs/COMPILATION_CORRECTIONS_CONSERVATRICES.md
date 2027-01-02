@@ -1165,9 +1165,13 @@ d'ensemble (`corriger_identites/2` ; `compiler/3`) : une compilation qui serait 
 Aucune raison antérieure n'est perdue. La définition d'une notation n'est pas touchée (`compiler_sans_identites/3`). L'état du texte est celui de
 la lecture qui pose `distincts` (les aspects sont lus sur leur propre texte) ; sans analyse, rien n'est établi.
 
-**Limite des analyses employées** : Stanza étiquette souvent « du », « au », « aux » comme un seul `DET`, sans préposition. La condition de (b) sur
-le complément ne le voit pas (« le devant du Tabernacle, le Hékal » est levé, contrairement à l'exemple de la spécification), et « au » défini
-satisfait (a). Aucune liste de mots n'est ajoutée : question ouverte, voir la mesure. Identités vraies laissées non établies : `94L3291` fr (« d'Hippolyte,
-l'Amazone » : le premier nom est complément), les synonymes entre guillemets.
+**Amalgames** (`amalgame/2`, décision du 02/01). « du », « des », « au », « aux » sont les amalgames de la préposition et de l'article : une classe
+fermée de la grammaire française, non une liste de cas. Un `DET` de ces formes vaut une préposition suivie d'un article : (1) il compte comme `case`
+pour le nom qu'il détermine (la condition de (b) sur le complément voit « le devant du Tabernacle, le Hékal ») ; (2) il n'est jamais un déterminant
+défini, ni pour (a) ni pour (b) (« le voeu de Jephté au Seigneur » n'établit rien). L'analyseur ne le dit pas toujours (Stanza étiquette « du » en
+`DET`, sans préposition). En anglais, rien. La langue est celle de la lecture en cours ; non posée, la règle lève une erreur.
+
+Identités vraies laissées non établies : `94L3291` fr (« d'Hippolyte, l'Amazone » : le premier nom est complément), les synonymes entre
+guillemets.
 
 Mesure : `docs/mesures/DISTINCTION_0101.md`.

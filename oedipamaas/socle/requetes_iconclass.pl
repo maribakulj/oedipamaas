@@ -1129,9 +1129,24 @@ apposition_a_virgule(Ms, nom(H1, I1, J1), N2) :-
 
 guillemet(mot(_, F, _, _, _, _, _, _, _)) :- memberchk(F, ['\'', '"', '«', '»', '“', '”', '‘', '’', '‚', '„', '‹', '›', '`', '´']).
 
-% un déterminant défini (traits UD, aucune liste de mots) qui détermine le nom N2
-determinant_defini(mot(_, _, _, 'DET', Traits, H, _, _, _), nom(H2, I2, J2)) :-
-    memberchk('Definite'='Def', Traits), ( H == H2 -> true ; between(I2, J2, H) ).
+% les amalgames de la préposition et de l'article : classe fermée de la grammaire française, non une liste de cas. Un DET de ces formes vaut une
+% préposition suivie d'un article : il compte comme case pour son nom, et n'est jamais un déterminant défini pour (a) ni (b). L'analyseur ne le
+% dit pas toujours (Stanza : « du » DET sans préposition). En anglais, rien
+amalgame(fr, du).
+amalgame(fr, des).
+amalgame(fr, au).
+amalgame(fr, aux).
+% la langue est celle de la lecture en cours (definitions_langue, posée par toute compilation) ; non posée : erreur, jamais un repli
+mot_amalgame(mot(_, F, _, 'DET', _, _, _, _, _)) :-
+    (   nb_current(definitions_langue, L), L \== [] -> true
+    ;   throw(error(existence_error(langue_du_texte, definitions_langue), context(identites_dites/3, _))) ),
+    must_be(oneof([en, fr]), L),
+    downcase_atom(F, W), amalgame(L, W), !.
+
+% un déterminant défini (traits UD, aucune liste de mots hors la classe des amalgames) qui détermine le nom N2
+determinant_defini(D, nom(H2, I2, J2)) :-
+    D = mot(_, _, _, 'DET', Traits, H, _, _, _),
+    memberchk('Definite'='Def', Traits), \+ mot_amalgame(D), ( H == H2 -> true ; between(I2, J2, H) ).
 
 % le mot, hors ponctuation, dépend (directement ou non) d'un mot du nom N2
 modifie(Ms, mot(K, _, _, C, _, H, _, _, _), N2) :- C \== 'PUNCT', monte_vers(Ms, H, N2, [K]).
@@ -1139,13 +1154,16 @@ monte_vers(_, H, nom(H2, I2, J2), _) :- ( H == H2 ; between(I2, J2, H) ), !.
 monte_vers(Ms, H, N2, Vus) :-
     H > 0, \+ memberchk(H, Vus), memberchk(mot(H, _, _, _, _, HH, _, _, _), Ms), monte_vers(Ms, HH, N2, [H|Vus]).
 
-% le mot T (ou le premier conjoint de sa coordination) est rattaché par une préposition à un nom ou un verbe placé avant le mot I
+% le mot T (ou le premier conjoint de sa coordination) est rattaché par une préposition (ou un amalgame) à un nom ou un verbe placé avant le mot I
 complement_d_un_anterieur(Ms, T, I) :-
     memberchk(mot(T, _, _, _, _, H, R, _, _), Ms),
     (   relation_ud(R, conj), H > 0, H \== T -> complement_d_un_anterieur(Ms, H, I)
-    ;   member(mot(_, _, _, 'ADP', _, T, Rc, _, _), Ms), relation_ud(Rc, case),
+    ;   introduit_par_une_preposition(Ms, T),
         H > 0, H < I, memberchk(mot(H, _, _, Ch, _, _, _, _, _), Ms), memberchk(Ch, ['NOUN', 'PROPN', 'VERB'])
     ).
+introduit_par_une_preposition(Ms, T) :-
+    (   member(mot(_, _, _, 'ADP', _, T, Rc, _, _), Ms), relation_ud(Rc, case) -> true
+    ;   member(M, Ms), M = mot(_, _, _, 'DET', _, T, _, _, _), mot_amalgame(M) -> true ).
 relation_ud(R, Base) :- ( R == Base -> true ; atom_concat(Base, ':', P), sub_atom(R, 0, _, _, P) ).
 
 % une négation ou une modalité du libellé (« angels without wings », « possibly ») : le langage des requêtes n'a pas de
