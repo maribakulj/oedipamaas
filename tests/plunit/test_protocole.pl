@@ -1432,7 +1432,7 @@ test(une_ligne_en_erreur_n_a_pas_de_codes, [forall(ligne_fautive(I, _, _))]) :-
 
 test(ligne_valide_n_est_pas_arretee_par_les_fautives, [forall(ligne_valide(I, Id))]) :-
     % la commande écrit la version 1.10 du protocole, quelle que soit la version déclarée par la ligne d'entrée (1.0 à 1.10)
-    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.10"), assertion(is_list(D.codes)),
+    sortie_json(I, D), assertion(D.erreur == null), assertion(D.protocole == "1.11"), assertion(is_list(D.codes)),
     ( Id == 0 -> assertion(( D.document == 0 ; D.document == "0" )) ; assertion(D.document == Id) ).
 
 test(les_documents_valides_du_lot_sont_conformes, [forall(ligne_valide(I, _))]) :-

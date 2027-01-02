@@ -243,6 +243,8 @@ test_lot3_detecteurs_spec.pl	lot3_index_complet	base_donnee(lot3_index_complet)	
 test_lot3_detecteurs_spec.pl	lot3_invariants	base_donnee(lot3_invariants)	OEDIPAMAAS_BASE
 test_lot3_detecteurs_spec.pl	lot3_lignes_reelles	base_donnee(lot3_lignes_reelles)	OEDIPAMAAS_BASE
 test_lot_parallele.pl	lot_parallele_base	avec_base	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
+test_meme_sens_independant.pl	meme_sens_bout_en_bout	meme_sens_base	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES + OEDIPAMAAS_K_COMPLET_ESSAI + OEDIPAMAAS_K_ATTESTEES_ESSAI
+test_meme_sens_independant.pl	meme_sens_reference_110	meme_sens_reference	OEDIPAMAAS_BASE (requetes_index.pl) + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES + OEDIPAMAAS_K_COMPLET_ESSAI + OEDIPAMAAS_K_ATTESTEES_ESSAI + le commit de référence de la 1.10 dans l'historique git (clone complet)
 test_mesure_etapes.pl	non_interference	configure	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_K + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_mesure_etapes.pl	non_interference_interruptions	configure	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, requetes_index.pl) + OEDIPAMAAS_K + OEDIPAMAAS_UDPIPE + OEDIPAMAAS_MODELES
 test_necessaire_separee.pl	avenant_d4_compilation	base_disponible	OEDIPAMAAS_BASE (iconclass.qlf, wordnet.qlf, ressources.qlf, libelles_lus.qlf|libelles_lus.pl, definitions_index.qlf|definitions_index.pl)

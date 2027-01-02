@@ -1,8 +1,13 @@
-/*  Le protocole JSON/JSONL, versions 1.0 à 1.10 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
+/*  Le protocole JSON/JSONL, versions 1.0 à 1.11 (docs/INTEGRATION_NOYAU.md, § 3, « Protocole 1.3 », « Protocole 1.4 » et « Protocole 1.5 » ; docs/NOYAU_0_4.md, § 7 ; docs/USAGES_SORTIE.md) : l'entrée d'un
     document, et le validateur de schéma de la sortie. Le module ne dépend ni du lecteur ni du noyau : il ne lit que des dicts
     (json_read_dict).
 
-    Onze versions. La 1.10 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.10 (l'identité des
+    Douze versions. La 1.11 est celle que la commande écrit (raisonneur « noyau-0.4 », ou « historique-t1t2 »). La 1.11 (l'hypothèse de
+    même sens ; docs/HYPOTHESE_MEME_SENS.md) est la 1.10 plus, par preuve (celles du diagnostic comprises), `meme_sens_suppose`,
+    obligatoire et de schéma fermé : [{mot, langue, texte : {referent, champ, debut, fin, forme}, libelle : {notation, atome}, enonce}] ;
+    elle contrôle : un élément par témoin `mot_egal`, dans l'ordre de `temoins`, égal à son témoin sur referent, champ, debut, fin, forme
+    (le `mot` du témoin) et atome ; langue = versions.langues.requete ; libelle.notation = la notation du code (ou de l'entrée du
+    diagnostic) ; mot = le mot de l'atome ; enonce recalculé (enonce_meme_sens/4). La 1.10 (l'identité des
     entités et les trois catégories de codes ; docs/INTEGRATION_NOYAU.md, « Protocole 1.10 ») est la 1.9 plus
     `versions.politique.familles[].regime_identite`, `versions.politique.strates`, `versions.politique.versions_attestees`, par preuve
     `identites`, par code `categorie` et `versions_libelle` et, au manifeste, `codes_par_categorie` ; elle contrôle : etabli => certifie ;
@@ -72,7 +77,7 @@
         Les six codes d'entrée (liste fermée) : ligne_illisible, protocole_inconnu, id_manquant, id_invalide, texte_absent,
         champ_invalide. Une langue, un genre ou une option invalide est champ_invalide, de champ « langue », « genre » ou
         « options.CLE » ; un id vide est id_invalide. Les champs inconnus de l'entrée sont ignorés (semver : un champ ajouté
-        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.10 ». L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
+        ne casse pas un lecteur 1.0) ; les options inconnues sont refusées. `protocole`, facultatif : « 1.0 » à « 1.11 ». L'option `usages` (1.2) : une liste non vide de classes d'usage ; une classe inconnue
         est champ_invalide (options.usages).
 
     valider_sortie(+Dict, -Erreurs)
@@ -113,6 +118,7 @@
                        usages_de_sortie/1,
                        classes_d_appui_lexical/1,
                        mention_calcul_incomplet/1,
+                       enonce_meme_sens/4,
                        phases_couts/1,
                        phases_interruption/1,
                        causes_interruption/1,
@@ -128,9 +134,9 @@
 :- use_module(library(apply)).
 :- use_module(library(crypto)).
 
-% la version que la commande écrit ; la 1.0 (noyau-0.3), la 1.1 et la 1.2 restent valides pour le validateur
-version_protocole("1.10").
-versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
+% la version que la commande écrit ; les versions antérieures restent valides pour le validateur
+version_protocole("1.11").
+versions_protocole(["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
 
 % les usages de la sortie (protocole 1.2, USAGES_SORTIE § 4), dans l'ordre de présentation ; les classes d'un appui lexical, de la meilleure
 % à la pire
@@ -139,6 +145,12 @@ classes_d_appui_lexical([mot_egal_type, direct, inclusion]).
 
 % la mention de chaque entrée de diagnostic.preuves_avant_interruption (NOYAU 0.4, Q3)
 mention_calcul_incomplet("calcul incomplet : d'autres solutions, peut-être sans hypothèse, n'ont pas été cherchées").
+
+% enonce_meme_sens(+Mot, +Langue, +Notation, -Enonce) (1.11, docs/HYPOTHESE_MEME_SENS.md, M5) : la phrase d'un élément de
+% meme_sens_suppose ; la sortie l'écrit, le validateur la recalcule
+enonce_meme_sens(Mot, Langue, Notation, Enonce) :-
+    format(string(Enonce), "supposé, non prouvé : « ~w » (~w) a le même sens dans le texte et dans la définition tirée du libellé de ~w ; distinct de l'hypothèse d'inventaire",
+           [Mot, Langue, Notation]).
 
 % les réglages par défaut (4e précision) : aucune valeur par défaut n'est « sans borne » ; la garde dure vaut le double du
 % délai plus 5 000 ms
@@ -163,6 +175,7 @@ raisonneurs_de("1.7", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.8", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.9", ["noyau-0.4", "historique-t1t2"]).
 raisonneurs_de("1.10", ["noyau-0.4", "historique-t1t2"]).
+raisonneurs_de("1.11", ["noyau-0.4", "historique-t1t2"]).
 % les raisons que le noyau fournit, dans l'ordre où la sortie les donne ; celles que T1/T2 donnait et que le noyau ne
 % fournit pas
 raisons_fournies([sans_suffisante, appui_manquant, hypothese_requise, contradiction, non_certifiable, refutation_locale,
@@ -198,7 +211,7 @@ lire_entree(D, R, GenreDefaut) :-
 
 entree_(D, GenreDefaut, R) :-
     (   get_dict(protocole, D, P), P \== null, \+ ( versions_protocole(Vp), memberchk(P, Vp) )
-    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\", \"1.9\" ou \"1.10\")")
+    ->  R = erreur(protocole_inconnu, protocole, "version du protocole inconnue (attendu : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\", \"1.9\", \"1.10\" ou \"1.11\")")
     ;   \+ ( get_dict(id, D, Id0), Id0 \== null )
     ->  R = erreur(id_manquant, id, "id absent ou nul")
     ;   get_dict(id, D, Id), \+ id_valide(Id)
@@ -403,29 +416,32 @@ absence_d_historique(D, E) :-
     get_dict(erreur, D, null), get_dict(raisonneur, D, "historique-t1t2"),
     err(historique, "champ obligatoire absent (raisonneur historique)", E).
 
-c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\", \"1.9\" ou \"1.10\" attendue", E).
+c_protocole(Ch, X, E) :- \+ ( versions_protocole(Vs), memberchk(X, Vs) ), err(Ch, "version du protocole : \"1.0\", \"1.1\", \"1.2\", \"1.3\", \"1.4\", \"1.5\", \"1.6\", \"1.7\", \"1.8\", \"1.9\", \"1.10\" ou \"1.11\" attendue", E).
 
 % la version du protocole d'un document (ou du manifeste) ; « 1.0 » si elle est absente ou illisible (l'erreur est donnée ailleurs)
 version_du(D, V) :- ( is_dict(D), get_dict(protocole, D, V0), string(V0), versions_protocole(Vs), memberchk(V0, Vs) -> V = V0 ; V = "1.0" ).
 % les ajouts de la 1.1 valent aussi pour la 1.2 et la 1.3 (version mineure) ; ceux de la 1.2 (les usages) valent aussi pour la 1.3
-depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
-depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
+depuis_1_1(D) :- version_du(D, V), memberchk(V, ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
+depuis_1_2(D) :- version_du(D, V), memberchk(V, ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
 % ceux de la 1.3 (la complétude décisionnelle et diagnostique : F-27) valent aussi pour la 1.4
-depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
+depuis_1_3(D) :- version_du(D, V), memberchk(V, ["1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
 % ceux de la 1.4 (le titre comme déclaration : F-37) valent aussi pour la 1.5 et la 1.6
-depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
+depuis_1_4(D) :- version_du(D, V), memberchk(V, ["1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
 % ceux de la 1.5 (le genre et le mode strict de la lecture, la liste M du récit rapporté : D0-b, D-r) valent aussi pour la 1.6, la 1.7 et la 1.8
-depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]).
+depuis_1_5(D) :- version_du(D, V), memberchk(V, ["1.5", "1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
 % celui de la 1.6 (étape 0 de la V1 : la règle de cohérence sur appui_lexical_direct) vaut aussi pour la 1.7 et la 1.8
-depuis_1_6(D) :- version_du(D, V), memberchk(V, ["1.6", "1.7", "1.8", "1.9", "1.10"]).
+depuis_1_6(D) :- version_du(D, V), memberchk(V, ["1.6", "1.7", "1.8", "1.9", "1.10", "1.11"]).
 % ceux de la 1.7 (les propositions en deux rangs) valent aussi pour la 1.8
-depuis_1_7(D) :- version_du(D, V), memberchk(V, ["1.7", "1.8", "1.9", "1.10"]).
+depuis_1_7(D) :- version_du(D, V), memberchk(V, ["1.7", "1.8", "1.9", "1.10", "1.11"]).
 % celui de la 1.8 (les deux modes : versions.second_rang) vaut aussi pour la 1.9
-depuis_1_8(D) :- version_du(D, V), memberchk(V, ["1.8", "1.9", "1.10"]).
-% ceux de la 1.9 (versions.politique, les témoins) valent aussi pour la 1.10
-depuis_1_9(D) :- version_du(D, V), memberchk(V, ["1.9", "1.10"]).
-% ceux de la 1.10 (le régime d'identité, les strates, preuves[].identites, codes[].categorie, le compte par catégorie)
-depuis_1_10(D) :- version_du(D, "1.10").
+depuis_1_8(D) :- version_du(D, V), memberchk(V, ["1.8", "1.9", "1.10", "1.11"]).
+% ceux de la 1.9 (versions.politique, les témoins) valent aussi pour la 1.10 et la 1.11
+depuis_1_9(D) :- version_du(D, V), memberchk(V, ["1.9", "1.10", "1.11"]).
+% ceux de la 1.10 (le régime d'identité, les strates, preuves[].identites, codes[].categorie, le compte par catégorie) valent aussi
+% pour la 1.11
+depuis_1_10(D) :- version_du(D, V), memberchk(V, ["1.10", "1.11"]).
+% celui de la 1.11 (preuves[].meme_sens_suppose)
+depuis_1_11(D) :- version_du(D, "1.11").
 % un document ou un manifeste du noyau (noyau-0.4) en 1.5 et suivantes
 noyau_1_5(D) :- depuis_1_5(D), is_dict(D), get_dict(raisonneur, D, "noyau-0.4").
 % le raisonneur : celui de la version du protocole (noyau-0.3 en 1.0, noyau-0.4 en 1.1 ; la baseline va avec les deux)
@@ -890,6 +906,8 @@ c_entree_avant_interruption(D, Ch, X, E) :-
     ;   enfant(Ch, X, notation, t_chaine, E)
     ;   enfant(Ch, X, mention, c_mention, E)
     ;   enfant(Ch, X, preuves, c_preuves_interrompues(D), E)
+    ;   depuis_1_11(D), noeud(X, notation, N), noeud(X, preuves, Ps), is_list(Ps), sous(Ch, preuves, C),
+        coherence_notation_du_meme_sens(N, C, Ps, E)
     ).
 c_mention(Ch, X, E) :- mention_calcul_incomplet(M), X \== M, err(Ch, "la mention « calcul incomplet » est exigée, telle quelle", E).
 c_preuves_interrompues(D, Ch, X, E) :-
@@ -966,6 +984,9 @@ un_code(D, Ch, C, E) :- depuis_1_3(D), enfant(Ch, C, complet_diagnostic, t_bool,
 un_code(_, Ch, C, E) :- enfant(Ch, C, raisons_non_etablissement, t_liste(c_raison), E).
 un_code(D, Ch, C, E) :- depuis_1_9(D), enfant(Ch, C, perimetre_appui, c_perimetre_appui, E).
 un_code(D, Ch, C, E) :- depuis_1_9(D), coherence_perimetre_du_code(D, Ch, C, E).
+un_code(D, Ch, C, E) :-
+    depuis_1_11(D), noeud(C, notation, N), preuves_du(C, Ps), sous(Ch, satisfaction, Cs), sous(Cs, preuves, Cp),
+    coherence_notation_du_meme_sens(N, Cp, Ps, E).
 un_code(D, Ch, C, E) :- coherence_code(D, Ch, C, E).
 
 c_satisfaction(D, Ch, S, E) :-
@@ -985,7 +1006,10 @@ c_necessaire_etat(Ch, X, E) :- etats_de_la_necessaire(Vs), t_vocabulaire_chaines
 c_statut(Ch, X, E) :- statuts_noyau(Ss), t_vocabulaire(Ss, Ch, X, E).
 
 c_preuve(D, Ch, P, E) :-
-    (   depuis_1_10(D)
+    (   depuis_1_11(D)
+    ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang,
+                      temoins, type_preuve, sans_lien_lexical, identites, meme_sens_suppose], [], E)
+    ;   depuis_1_10(D)
     ->  objet(Ch, P, [referents, belnap, derivation, certification, verificateur, hypotheses, terme, appui_lexical, rang,
                       temoins, type_preuve, sans_lien_lexical, identites], [], E)
     ;   depuis_1_9(D)
@@ -1005,6 +1029,8 @@ c_preuve(D, Ch, P, E) :- depuis_1_9(D), enfant(Ch, P, sans_lien_lexical, t_bool,
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), coherence_temoins(Ch, P, E).
 c_preuve(D, Ch, P, E) :- depuis_1_9(D), perimetre_sans_option(D, Ch, P, E).
 c_preuve(D, Ch, P, E) :- depuis_1_10(D), enfant(Ch, P, identites, t_liste(c_identite), E).
+c_preuve(D, Ch, P, E) :- depuis_1_11(D), enfant(Ch, P, meme_sens_suppose, t_liste(c_meme_sens), E).
+c_preuve(D, Ch, P, E) :- depuis_1_11(D), coherence_meme_sens(D, Ch, P, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, verificateur, c_verdict, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, referents, c_referents, E).
 c_preuve(_, Ch, P, E) :- enfant(Ch, P, belnap, c_belnap, E).
@@ -1030,6 +1056,71 @@ c_preuve(_, Ch, P, E) :-
     noeud(P, certification, Ce), noeud(Ce, negative, true),
     sous(Ch, 'certification/negative', C),
     err(C, "une réfutation va dans ecartes, jamais dans les preuves d'un code (L6)", E).
+% 1.11 (docs/HYPOTHESE_MEME_SENS.md, § 2) : un élément de meme_sens_suppose, schéma fermé
+c_meme_sens(Ch, X, E) :-
+    langues(Ls),
+    (   objet(Ch, X, [mot, langue, texte, libelle, enonce], [], E)
+    ;   member(K, [mot, enonce]), enfant(Ch, X, K, t_chaine, E)
+    ;   enfant(Ch, X, langue, t_vocabulaire(Ls), E)
+    ;   enfant(Ch, X, texte, c_texte_du_meme_sens, E)
+    ;   enfant(Ch, X, libelle, c_libelle_du_meme_sens, E)
+    ).
+c_texte_du_meme_sens(Ch, X, E) :-
+    (   objet(Ch, X, [referent, champ, debut, fin, forme], [], E)
+    ;   enfant(Ch, X, referent, t_chaine, E)
+    ;   enfant(Ch, X, champ, nul_ou(t_vocabulaire_chaines(["description", "texte"])), E)
+    ;   member(K, [debut, fin]), enfant(Ch, X, K, nul_ou(entier_positif_ou_nul), E)
+    ;   enfant(Ch, X, forme, nul_ou(t_chaine), E)
+    ).
+c_libelle_du_meme_sens(Ch, X, E) :-
+    (   objet(Ch, X, [notation, atome], [], E)
+    ;   member(K, [notation, atome]), enfant(Ch, X, K, t_chaine, E)
+    ).
+% 1.11 (§ 3) : un élément par témoin mot_egal, dans le même ordre, chacun égal à son témoin ; la langue est celle de la requête ;
+% l'énoncé est recalculé. La notation est contrôlée avec le code ou l'entrée du diagnostic (coherence_notation_du_meme_sens/4).
+% L'égalité avec le témoin porte la nullité commune de champ, debut, fin et forme (coherence_temoin/3)
+coherence_meme_sens(_, Ch, P, E) :-
+    noeud(P, temoins, Ts), is_list(Ts), noeud(P, meme_sens_suppose, Ms), is_list(Ms), sous(Ch, meme_sens_suppose, C),
+    include(temoin_mot_egal, Ts, Egaux),
+    (   \+ same_length(Egaux, Ms)
+    ->  err(C, "un élément par témoin mot_egal, dans l'ordre de temoins, et aucun autre", E)
+    ;   nth1(I, Egaux, T), nth1(I, Ms, M), sous(C, I, Ci), ecart_au_temoin(Ci, M, T, E)
+    ).
+coherence_meme_sens(D, Ch, P, E) :-
+    noeud(P, meme_sens_suppose, Ms), is_list(Ms), nth1(I, Ms, M), sous(Ch, meme_sens_suppose, C), sous(C, I, Ci),
+    (   noeud(M, langue, L), \+ ( noeud(D, versions, V), noeud(V, langues, Ls), noeud(Ls, requete, L) )
+    ->  sous(Ci, langue, Cl), err(Cl, "la langue de la requête (versions.langues.requete) est attendue", E)
+    ;   noeud(M, mot, Mot), string(Mot), noeud(M, langue, L), string(L), noeud(M, libelle, Lib), noeud(Lib, notation, N), string(N),
+        noeud(M, enonce, En), enonce_meme_sens(Mot, L, N, Attendu), En \== Attendu,
+        sous(Ci, enonce, Ce), err(Ce, "l'énoncé de l'hypothèse de même sens est exigé, tel quel (mot, langue, notation)", E)
+    ;   noeud(M, mot, Mot), string(Mot), noeud(M, libelle, Lib), noeud(Lib, atome, A), string(A), \+ mot_de_l_atome(A, Mot),
+        sous(Ci, mot, Cm), err(Cm, "le mot de l'atome du libellé est attendu", E)
+    ).
+% mot_de_l_atome(+Texte, -Mot) : le mot d'un atome lexical écrit (libelle.atome) ; échoue si le texte ne se lit pas comme un tel atome
+mot_de_l_atome(Texte, Mot) :-
+    catch(term_string(A, Texte), error(syntax_error(_), _), fail),
+    nonvar(A), mot_d_un_atome(A, W), atom(W), atom_string(W, Mot).
+mot_d_un_atome(type(_, W), W).
+mot_d_un_atome(genre(W), W).
+mot_d_un_atome(propriete(_, W), W).
+mot_d_un_atome(evenement(_, W), W).
+mot_d_un_atome(relation(_, W, _), W).
+temoin_mot_egal(T) :- noeud(T, type_appui, "mot_egal").
+% les champs d'un élément repris du témoin : (partie de l'élément, champ de la partie, champ du témoin)
+champ_repris_du_temoin(texte, referent, referent).
+champ_repris_du_temoin(texte, champ, champ).
+champ_repris_du_temoin(texte, debut, debut).
+champ_repris_du_temoin(texte, fin, fin).
+champ_repris_du_temoin(texte, forme, mot).
+champ_repris_du_temoin(libelle, atome, atome).
+ecart_au_temoin(Ch, M, T, E) :-
+    champ_repris_du_temoin(Partie, K, Kt), noeud(M, Partie, X), noeud(X, K, V), noeud(T, Kt, Vt), V \== Vt,
+    sous(Ch, Partie, C0), sous(C0, K, C), err(C, "égal au témoin mot_egal de même rang", E).
+coherence_notation_du_meme_sens(N, Ch, Ps, E) :-
+    nth1(I, Ps, P), noeud(P, meme_sens_suppose, Ms), is_list(Ms), nth1(J, Ms, M), noeud(M, libelle, Lib),
+    noeud(Lib, notation, N2), N2 \== N,
+    sous(Ch, I, C0), sous(C0, meme_sens_suppose, C1), sous(C1, J, C2), sous(C2, 'libelle/notation', C),
+    err(C, "la notation du code (ou de l'entrée du diagnostic) est attendue", E).
 % 1.9 : un témoin : ce que la preuve cite, ou null avec sa raison ; champ, debut, fin et mot vont ensemble (raison si et seulement s'ils
 % sont null) ; raison_type si et seulement si type_appui est null
 types_d_appui(["mot_egal", "chemin_de_sens", "couverture", "designation", "alias", "egalite"]).
