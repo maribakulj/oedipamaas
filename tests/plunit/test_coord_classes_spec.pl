@@ -115,6 +115,7 @@
 :- use_module('../../oedipamaas/socle/inclusion', []).
 :- use_module(connaissances_essai, []).
 :- use_module(familles_d_essai, []).
+:- use_module(subsomption_d_essai, [subsume_requete/2]).
 :- use_module(adaptation_04, [k04/3]).
 :- use_module(library(plunit)).
 :- use_module(library(lists)).
@@ -333,6 +334,16 @@ incluse(L, Q1, Q2, R) :- k_d30(K), once(inclusion:inclusion(K, aucune, Q1, Q2, [
 % incluse_essai/4 : le K d'essai, où chaque mot est son propre type : les cas écrits à la main portent sur la FORME logique, sans synonymie
 % (physician / doctor sont un même synset de WordNet). Le § 4 (implique l'ancienne) reste jugé avec K d30.
 incluse_essai(L, Q1, Q2, R) :- k_essai(K), once(inclusion:inclusion(K, aucune, Q1, Q2, [langue_requete(L)], R0)), R = R0.
+% « pas de gain » : S implique S0. Deux preuves admises : (a) l'inclusion du noyau répond oui ; (b) seulement quand elle répond
+% indetermine (le noyau en a le droit, sur « meme » par exemple), la θ-subsomption de subsomption_d_essai.pl, sans code du moteur.
+% Un « non » reste un échec, comme un indetermine sans subsomption ; les deux formules sont alors affichées.
+sans_gain(L, S, S0) :-
+    incluse(L, S, S0, R),
+    (   preuve_sans_gain(R, S, S0) -> true
+    ;   format(user_error, "sans_gain non prouvé (inclusion : ~q)~n    S  = ~q~n    S0 = ~q~n", [R, S, S0]), fail ).
+preuve_sans_gain(R, _, _) :- R == oui, !.
+preuve_sans_gain(R, S, S0) :- nonvar(R), R = indetermine(_), subsume_requete(S, S0).
+
 implique(L, Q, Atome) :- incluse_essai(L, Q, requete(ref, Atome), R), R == oui.
 % un « non » démontré (contre-exemple), jamais un indéterminé
 n_implique_pas(L, Q, Atome) :- incluse_essai(L, Q, requete(ref, Atome), R), R = non(_).
@@ -354,6 +365,73 @@ etablie(L, Q, Mots) :-
 % ================================================================================================================================
 % Le registre (R5 ; F-28 R2, R3) : le premier groupe tourne sans base
 % ================================================================================================================================
+
+% ================================================================================================================================
+% La preuve de « pas de gain » par θ-subsomption (aide subsomption_d_essai.pl). Sans base. Chaque requête porte la notation t.
+% ================================================================================================================================
+
+q_meme(requete(t, et([nom(v(x), ['JOHN']), nom(v(y), ['BAPTIST']), meme(v(x), v(y))]))).
+
+% (S, S0, attendu) : attendu oui quand la subsomption doit prouver que S implique S0
+cas_subsomption(renommage, et([nom(v(x), ['A']), relation(v(x), with, v(y))]),
+                et([relation(v(a), with, v(b)), nom(v(a), ['A'])]), oui).
+cas_subsomption(conjoint_de_plus, et([nom(v(x), ['A']), type(v(y), b), relation(v(x), with, v(y))]),
+                et([nom(v(x), ['A']), type(v(y), b)]), oui).
+cas_subsomption(distincts_exige_absent, et([nom(v(x), ['A']), nom(v(y), ['B'])]),
+                et([nom(v(x), ['A']), nom(v(y), ['B']), distincts(v(x), v(y))]), non).          % gain réel
+cas_subsomption(branche_non_couverte, ou([nom(v(x), ['A']), nom(v(x), ['B'])]), nom(v(z), ['A']), non).
+cas_subsomption(chaque_branche_couverte, ou([nom(v(x), ['A']), nom(v(x), ['B'])]), ou([nom(v(z), ['B']), nom(v(z), ['A'])]), oui).
+cas_subsomption(une_branche_de_s0_suffit, nom(v(x), ['A']), ou([nom(v(z), ['B']), nom(v(z), ['A'])]), oui).
+cas_subsomption(disjonction_sous_conjonction, et([type(v(y), c), ou([nom(v(x), ['A']), nom(v(x), ['B'])])]),
+                et([type(v(y), c), nom(v(x), ['A'])]), non).
+cas_subsomption(liste_de_noms_plus_large_dans_s0, nom(v(x), ['A']), nom(v(x), ['A', 'AA']), non).    % aucune inclusion de listes
+cas_subsomption(liste_de_noms_plus_large_dans_s, nom(v(x), ['A', 'AA']), nom(v(x), ['A']), non).
+cas_subsomption(meme_variable_deux_types, et([type(v(x), a), type(v(y), b)]), et([type(v(z), a), type(v(z), b)]), non).
+cas_subsomption(distincts_ordre_strict, et([distincts(v(x), v(y)), nom(v(x), ['A']), nom(v(y), ['B'])]),
+                et([distincts(v(y), v(x)), nom(v(x), ['A']), nom(v(y), ['B'])]), non).
+cas_subsomption(arite, relation(v(x), with, v(y)), relation(v(x), on, v(y)), non).
+
+% une conjonction tirée au hasard, sans « meme »
+atome_tire(A) :-
+    random_member(X, [v(x), v(y), v(z)]), random_member(Y, [v(x), v(y), v(z)]), random_member(T, [a, b, c]),
+    random_member(A, [type(X, T), nom(X, [T]), propriete(X, T), relation(X, T, Y)]).
+renommer(v(x), v(m)). renommer(v(y), v(n)). renommer(v(z), v(o)).
+atome_renomme(type(X, T), type(X1, T)) :- renommer(X, X1).
+atome_renomme(nom(X, K), nom(X1, K)) :- renommer(X, X1).
+atome_renomme(propriete(X, T), propriete(X1, T)) :- renommer(X, X1).
+atome_renomme(relation(X, T, Y), relation(X1, T, Y1)) :- renommer(X, X1), renommer(Y, Y1).
+
+controle_subsomption_tiree(_) :-
+    random_between(1, 5, N), length(As, N), maplist(atome_tire, As),
+    random_permutation(As, Ps), random_between(1, N, K), length(Pris, K), append(Pris, _, Ps),
+    maplist(atome_renomme, Pris, Pris1),
+    S = requete(t, et(As)), S0 = requete(t, et(Pris1)),
+    assertion(subsume_requete(S, S0)),                                        % un sous-ensemble renommé est impliqué
+    assertion(\+ subsume_requete(S, requete(t, et([type(v(m), absent)|Pris1])))),   % un atome que S n'a pas : refus
+    % sûreté de l'aide, contre le noyau : ce qu'elle prouve n'est jamais réfuté par un contre-exemple
+    incluse_essai(en, S, S0, R), assertion(R \= non(_)).
+
+:- begin_tests(coord_subsomption).
+
+test(q_dans_q_avec_meme) :-
+    q_meme(Q), assertion(subsume_requete(Q, Q)),
+    incluse_essai(en, Q, Q, R), assertion(preuve_sans_gain(R, Q, Q)).     % le noyau répond oui ou indetermine
+test(table, [forall(cas_subsomption(_, F, F0, Attendu))]) :-
+    ( subsume_requete(requete(t, F), requete(t, F0)) -> Obtenu = oui ; Obtenu = non ),
+    assertion(Obtenu == Attendu).
+test(un_indetermine_sans_subsomption_est_un_echec, [fail]) :-
+    preuve_sans_gain(indetermine(essai), requete(t, nom(v(x), ['A'])), requete(t, nom(v(x), ['B']))).
+test(un_non_reste_un_echec_meme_subsume, [fail]) :-
+    q_meme(Q), preuve_sans_gain(non(essai), Q, Q).
+test(un_terme_inconnu_du_langage_est_une_erreur, [error(domain_error(atome_de_requete, _), _)]) :-
+    subsume_requete(requete(t, nom(v(x), ['A'])), requete(t, non(nom(v(x), ['A'])))).
+test(requetes_tirees_au_hasard, [forall(member(Source, [fixe, variable]))]) :-
+    ( Source == fixe -> G = 20270101 ; graine(G) ),
+    format(user_error, "coord_subsomption : graine ~d (OEDIPAMAAS_GRAINE_COORD)~n", [G]),
+    set_random(seed(G)),
+    numlist(1, 100, Is), maplist(controle_subsomption_tiree, Is).
+
+:- end_tests(coord_subsomption).
 
 :- begin_tests(coord_registre, [setup(injecter_registre), cleanup(retirer_registre)]).
 
@@ -1647,7 +1725,7 @@ controle_trois_exiges(N, L, Termes, S0, S, St) :-
     assertion(implique_formule(L, N, et([R, X, Y, Z]), S)),
     forall(member(F, [et([R, X]), et([R, Y]), et([R, Z]), et([R, X, Y]), et([R, X, Z]), et([R, Y, Z])]),
            assertion(n_implique_pas_formule(L, N, F, S))),
-    incluse(L, S, S0, Inclusion), assertion(Inclusion == oui).
+    assertion(sans_gain(L, S, S0)).
 
 % --- montages synthétiques : montage_a16(+Rattachement, +Langue, +Groupes, +Coordinateurs, -Jetons, -Rangs) ----------------------------
 % Groupes : une liste de mots par alternative ; Coordinateurs : un par groupe (et, esperluette), placé avant son dernier terme
@@ -2072,7 +2150,7 @@ controle_sans_abstention(Ms) :-
              assertion(\+ raison_nommee(coordination_portee_comitative, Rs)),
              assertion(\+ raison_nommee(partage_non_distribue, Rs)),
              ( St0 \== compilee -> assertion(St \== compilee) ; true ),
-             incluse(L, S, S0, Inc), assertion(Inc == oui),
+             assertion(sans_gain(L, S, S0)),
              controle_tous_exiges(L-Forme-Ts, L, N, Ds, Fs, oui, S) )).
 
 % autre préposition : pas d'abstention comitative ; « X prep Y, Z et W » (Z et W conj de X) suit R1 : les trois termes
@@ -2201,7 +2279,7 @@ sans_raison_comitative(N-L) :-
 pas_de_gain(N-L) :-
     avant(N, L, S0, _, St0, _), suffisante(N, L, S, _, St, _),
     ( St0 \== compilee -> St \== compilee ; true ),
-    ( S0 = requete(_, _), S \=@= S0 -> incluse(L, S, S0, R), R == oui ; true ).
+    ( S0 = requete(_, _), S \=@= S0 -> sans_gain(L, S, S0) ; true ).
 
 :- begin_tests(coord_comitatif_reel, [condition(base_disponible), setup(preparer_la_base), cleanup(retirer_registre)]).
 
@@ -2228,7 +2306,7 @@ test(le_cas_sans_separateur_exige_tous_les_termes, [forall(comitatif_exige_tout(
     format(user_error, "  ~w ~w : ~w -> ~w ~q~n    avant ~q~n    S = ~q~n", [N, L, St0, St, Rs, S0, S]),
     assertion(\+ raison_nommee(coordination_portee_comitative, Rs)),
     ( St0 \== compilee -> assertion(St \== compilee) ; true ),
-    incluse(L, S, S0, Inc), assertion(Inc == oui),
+    assertion(sans_gain(L, S, S0)),
     union_d_avant(S0, Ds),
     ( rien_de_plus_reel(N, L) -> RienDePlus = oui ; RienDePlus = non ),
     controle_tous_exiges(N-L, L, N, Ds, [], RienDePlus, S).
@@ -3358,7 +3436,7 @@ controle_disjonctif(Id, N, L, X, Y, A, Js, S0, St0) :-
     format(user_error, "  ~q : ~w ~q~n    S = ~q~n", [Id, St, Rs, S]),
     assertion(\+ raison_nommee(partage_non_distribue, Rs)),
     ( St0 \== compilee -> assertion(St \== compilee) ; true ),
-    incluse(L, S, S0, Inc), assertion(Inc == oui),
+    assertion(sans_gain(L, S, S0)),
     propre_a(Y, Porteur, Seul), avec_partage(A, Seul, PorteurA), sans_partage(A, Seul, PorteurSans),
     forall(member(B, Branches),
            ( avec_partage(A, B, BA), sans_partage(A, B, BSans),
@@ -3756,10 +3834,9 @@ test(temoin_la_contradiction_est_deja_dans_l_index_d_avant, [condition(lecture_u
     incluse(fr, S0, S0, R), assertion(R = indetermine(_)).
 test(defaut_anterieur_la_suffisante_de_11L61_fr_implique_l_ancienne) :-
     avant('11L61', fr, S0, _, _, _), suffisante('11L61', fr, S, _, _, _),
-    % l'identité vaut inclusion : l'inclusion d'une requête qui porte « meme » n'est pas décidée, même dans elle-même
-    ( S =@= S0 -> R = oui ; incluse(fr, S, S0, R) ),
-    ( R == oui -> true ; format(user_error, "coord_11l61 : défaut de lecture antérieur, ~q~n", [R]) ),
-    assertion(R == oui).
+    % l'identité vaut inclusion : l'inclusion d'une requête qui porte « meme » n'est pas décidée, même dans elle-même ; seconde preuve
+    % admise, la θ-subsomption (sans_gain/3)
+    ( S =@= S0 -> true ; sans_gain(fr, S, S0) ).
 
 :- end_tests(coord_11l61).
 
@@ -3776,7 +3853,7 @@ inchangee_requete(N-L) :-
 retrait_pur_depuis_avant(N-L) :-
     (   once(avant_requete(N, L, S0, Ne0, _, _))
     ->  suffisante(N, L, S, Ne, _, _),
-        (   Ne =@= Ne0, ( S =@= S0 -> true ; S0 = requete(_, _), incluse(L, S, S0, R), R == oui ) -> true
+        (   Ne =@= Ne0, ( S =@= S0 -> true ; S0 = requete(_, _), sans_gain(L, S, S0) ) -> true
         ;   format(user_error, "coord_inchanges : ~w ~w : ni inchangée ni retrait pur : avant ~q, après ~q~n", [N, L, S0-Ne0, S-Ne]), fail )
     ;   true ).
 inchangee_definition(N-L) :-
