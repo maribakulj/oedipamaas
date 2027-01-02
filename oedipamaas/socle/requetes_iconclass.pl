@@ -144,16 +144,19 @@
 :- use_module(coordination_classes, []).
 
 compiler(N, L, Compilation) :-
-    compiler_sans_identites(N, L, C0),
-    raisons_d_identite(C0, Compilation).                            % DIS v0.2, la dernière étape (comme corriger_identites/2)
-
-% compiler_sans_identites(+N, +L, -Compilation) : compiler/3 avant la dernière étape (identite_non_etablie). Réservé aux traitements d'ensemble, qui la
-% posent après leurs corrections (corriger_identites/2), et à l'examen d'une définition (fidelite:corriger_statut_de_definition), que DIS ne change pas
-compiler_sans_identites(N, L, Compilation) :-
     compiler_sans_coordination(N, L, C0, Coordination),
-    appliquer_coordination(Coordination, C0, Compilation),          % docs/preuves/COORDINATION_DE_CLASSE.md
-    Compilation = compilation(_, _, _, _, _, _, Raisons, _),
-    renforcement:controler_raisons(Raisons).                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
+    appliquer_coordination(Coordination, C0, C1),                   % docs/preuves/COORDINATION_DE_CLASSE.md
+    C1 = compilation(_, _, _, _, _, _, Raisons, _),
+    renforcement:controler_raisons(Raisons),                % R3 : une note renforcee(R) hors registre est une erreur, jamais un repli
+    etape_des_identites(C1, Compilation).                           % DIS v0.2, la dernière étape
+
+% compiler_sans_identites(+N, +L, -Compilation) : compiler/3 sans sa dernière étape (identite_non_etablie). Réservé aux traitements d'ensemble, qui la
+% posent après leurs corrections (corriger_identites/2), et à l'examen d'une définition (fidelite:corriger_statut_de_definition), que DIS ne change pas.
+% Il passe par compiler/3, seul point d'entrée de la compilation d'une ligne ; l'omission vaut pour ce fil d'exécution et le temps de cet appel
+:- thread_local identites_omises/0.
+compiler_sans_identites(N, L, Compilation) :-
+    setup_call_cleanup(asserta(identites_omises, Ref), compiler(N, L, Compilation), erase(Ref)).
+etape_des_identites(C0, C) :- ( identites_omises -> C = C0 ; raisons_d_identite(C0, C) ).
 
 % compiler_sans_coordination(+N, +L, -Compilation, -Coordination) : la compilation avec l'union des classes, sur laquelle les
 % gardes et les étapes d'ensemble décident comme avant, et la coordination à appliquer ensuite (corriger_coordination/3).
