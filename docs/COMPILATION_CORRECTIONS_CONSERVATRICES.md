@@ -1167,7 +1167,7 @@ la lecture qui pose `distincts` (les aspects sont lus sur leur propre texte) ; s
 
 **Limite des analyses employées** : Stanza étiquette souvent « du », « au », « aux » comme un seul `DET`, sans préposition. La condition de (b) sur
 le complément ne le voit pas (« le devant du Tabernacle, le Hékal » est levé, contrairement à l'exemple de la spécification), et « au » défini
-satisfait (a). Aucune liste de mots n'est ajoutée : question ouverte, voir la mesure. Identités vraies laissées non établies : synonymes entre
-guillemets (`94L3291` fr).
+satisfait (a). Aucune liste de mots n'est ajoutée : question ouverte, voir la mesure. Identités vraies laissées non établies : `94L3291` fr (« d'Hippolyte,
+l'Amazone » : le premier nom est complément), les synonymes entre guillemets.
 
 Mesure : `docs/mesures/DISTINCTION_0101.md`.

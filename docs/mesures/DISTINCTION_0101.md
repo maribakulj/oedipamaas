@@ -96,3 +96,57 @@ Sur les six lignes de `test_heritage_noms.pl`, la règle retire le `distincts` d
 (`11H(ANTONY OF PADUA)343` en), Lazare et Marie-Madeleine (`11H(LAZARUS)68` et `0` en), Paul et Jean (`11H(JOHN & PAUL)69` fr), Scipion et
 l'Africain (`98B(SCIPIO AFRICANUS MAJOR)57` fr). Seule la dernière identité est juste : les autres viennent d'un `meme` mal lu. Ces compilations
 sont celles de la base du test (libellés d'avant l'héritage), pas des index mesurés plus haut.
+
+## v0.2 : l'identité dite par la forme (02/01)
+
+La v0.1 ci-dessus n'est pas intégrée : **D-3 n'est pas tenu** (2 `compilee` fausses sur 13, `71X2` en et `11D3371` fr ; 27 `partielle` fausses et 6
+indécidables sur 60). Ses chiffres restent tels qu'ils ont été mesurés. Spécification v0.2 ; règle : § 15.2.
+
+### Méthode
+
+Index entiers reconstruits avec `outils/base/reconstruire_chaine.pl`, contre `main` (`8330dc2d`), code de la branche `2e553ebc` :
+
+- **Stanza** : deux copies de `campagne_b_rp/base_finale_0101/base/`, `definitions_index.pl` et `requetes_index.pl` refaits (`--depuis=definitions_index`) ;
+- **UDPipe** : copie de `base_ref_2712b/base/`, chaîne entière sous `main` (`--tout --udpipe --base-ci`), puis les deux index sous la branche.
+
+`definitions_index.pl` est identique à l'octet à celui de `main`. Contrôle sans code du moteur (fermeture recalculée) : D-1 bis, toute alternative
+d'une suffisante qui exige `meme` et `distincts` d'un couple porte `identite_non_etablie` et n'est pas `compilee` ; D-2 bis, la suffisante privée de
+ses `distincts` est inchangée, aucun `distincts` ajouté, ceux retirés sont entre membres d'une même classe, la raison s'ajoute à la fin, aucun statut
+ne monte, nécessaire et type identiques. Le contrôle ne relit pas la forme (a)/(b) des paires levées : les tests synthétiques le font.
+
+### Résultats
+
+| | Stanza | UDPipe |
+|---|---|---|
+| lignes | 81 394 | (en cours) |
+| lignes changées | 371 | (en cours) |
+| écarts D-1 bis / D-2 bis | 0 / 0 | (en cours) |
+| lignes avec une présomption levée (paires) | 156 (156) | (en cours) |
+| lignes avec `identite_non_etablie` (raisons) | 216 (278) | (en cours) |
+| `compilee` perdues | 2 | (en cours) |
+
+Stanza, présomption levée (langue, statut avant, après) : en `compilee` 6, `partielle` 103, `non_prise_en_charge` 1 ; fr `compilee` 3, `partielle` 43.
+Raison posée : en `compilee`→`partielle` 1, `partielle` 134, `non_prise_en_charge` 5 ; fr `compilee`→`partielle` 1, `partielle` 73,
+`non_prise_en_charge` 2.
+(en cours)
+
+`compilee` perdues (toutes par la seule raison) :
+
+- Stanza : `71X2` en, « Song of Solomon, Song of Songs » (`SOLOMON`, `SONG`) ; `94L3291` fr, « Hercule prend la ceinture du cadavre
+  d'Hippolyte, l'Amazone » (`HIPPOLYTE`, `AMAZONE`, limite acceptée par la spécification) ;
+- UDPipe : (en cours)
+
+Le champ dérivé `famille` (foncteurs de la suffisante) perd `distincts` quand le dernier tombe (65 lignes sous Stanza) ; c'est la seule différence
+hors suffisante, raisons et statut. Les listes : `/mnt/project-files/distinction_0101/v02/lignes_levees.tsv`, `lignes_non_etablies.tsv`
+(UDPipe : suffixe `_udpipe`). L'échantillon de D-3 bis n'est pas tiré ici.
+
+### Limites observées (aucune correction : aucune liste de mots)
+
+- « du », « au » sous Stanza sont un `DET` sans préposition : `12A4211` fr (« le devant du Tabernacle, le Hékal ») est **levé**, contrairement à
+  l'exemple de la spécification, (b) ne voyant pas le complément.
+- La forme (a) admet des paires qui ne sont pas un même individu, quand l'analyseur les lie par `meme` : « près de Jébus le Lévite » (`71F521` fr),
+  « le voeu de Jephté au Seigneur » (`71F2455` fr), « montre à Jean la Jérusalem » (`73G571` fr).
+
+### Tests
+
+(en cours)
