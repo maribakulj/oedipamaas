@@ -104,9 +104,10 @@ indécidables sur 60). Ses chiffres restent tels qu'ils ont été mesurés. Spé
 
 ### Méthode
 
-Index entiers reconstruits avec `outils/base/reconstruire_chaine.pl`, contre `main` (`8330dc2d`), code de la branche `2e553ebc` :
+Index entiers reconstruits avec `outils/base/reconstruire_chaine.pl`, contre `main` (`8330dc2d`) :
 
 - **Stanza** : deux copies de `campagne_b_rp/base_finale_0101/base/`, `definitions_index.pl` et `requetes_index.pl` refaits (`--depuis=definitions_index`) ;
+  puis, après la règle des amalgames (§ 15.2), les 121 lignes fr levées ou non établies recompilées avec leurs voisines et remplacées ;
 - **UDPipe** : copie de `base_ref_2712b/base/`, chaîne entière sous `main` (`--tout --udpipe --base-ci`), puis les deux index sous la branche.
 
 `definitions_index.pl` est identique à l'octet à celui de `main`. Contrôle sans code du moteur (fermeture recalculée) : D-1 bis, toute alternative
@@ -121,12 +122,12 @@ ne monte, nécessaire et type identiques. Le contrôle ne relit pas la forme (a)
 | lignes | 81 394 | (en cours) |
 | lignes changées | 371 | (en cours) |
 | écarts D-1 bis / D-2 bis | 0 / 0 | (en cours) |
-| lignes avec une présomption levée (paires) | 156 (156) | (en cours) |
-| lignes avec `identite_non_etablie` (raisons) | 216 (278) | (en cours) |
+| lignes avec une présomption levée (paires) | 154 (154) | (en cours) |
+| lignes avec `identite_non_etablie` (raisons) | 218 (280) | (en cours) |
 | `compilee` perdues | 2 | (en cours) |
 
-Stanza, présomption levée (langue, statut avant, après) : en `compilee` 6, `partielle` 103, `non_prise_en_charge` 1 ; fr `compilee` 3, `partielle` 43.
-Raison posée : en `compilee`→`partielle` 1, `partielle` 134, `non_prise_en_charge` 5 ; fr `compilee`→`partielle` 1, `partielle` 73,
+Stanza, présomption levée (langue, statut avant, après) : en `compilee` 6, `partielle` 103, `non_prise_en_charge` 1 ; fr `compilee` 3, `partielle` 41.
+Raison posée : en `compilee`→`partielle` 1, `partielle` 134, `non_prise_en_charge` 5 ; fr `compilee`→`partielle` 1, `partielle` 75,
 `non_prise_en_charge` 2.
 (en cours)
 
@@ -136,16 +137,22 @@ Raison posée : en `compilee`→`partielle` 1, `partielle` 134, `non_prise_en_ch
   d'Hippolyte, l'Amazone » (`HIPPOLYTE`, `AMAZONE`, limite acceptée par la spécification) ;
 - UDPipe : (en cours)
 
-Le champ dérivé `famille` (foncteurs de la suffisante) perd `distincts` quand le dernier tombe (65 lignes sous Stanza) ; c'est la seule différence
+Le champ dérivé `famille` (foncteurs de la suffisante) perd `distincts` quand le dernier tombe (64 lignes sous Stanza) ; c'est la seule différence
 hors suffisante, raisons et statut. Les listes : `/mnt/project-files/distinction_0101/v02/lignes_levees.tsv`, `lignes_non_etablies.tsv`
 (UDPipe : suffixe `_udpipe`). L'échantillon de D-3 bis n'est pas tiré ici.
 
-### Limites observées (aucune correction : aucune liste de mots)
+### Amalgames (décision du 02/01)
 
-- « du », « au » sous Stanza sont un `DET` sans préposition : `12A4211` fr (« le devant du Tabernacle, le Hékal ») est **levé**, contrairement à
-  l'exemple de la spécification, (b) ne voyant pas le complément.
-- La forme (a) admet des paires qui ne sont pas un même individu, quand l'analyseur les lie par `meme` : « près de Jébus le Lévite » (`71F521` fr),
-  « le voeu de Jephté au Seigneur » (`71F2455` fr), « montre à Jean la Jérusalem » (`73G571` fr).
+Première mesure Stanza (code `2e553ebc`) : 156 lignes levées, 216 avec la raison ; elle levait `12A4211` fr (« le devant du Tabernacle, le
+Hékal », l'exemple même de la spécification) et `71F2455` fr (« Jephté au Seigneur »). La règle des amalgames (§ 15.2) ne fait que restreindre les
+identités établies : `distincts` n'est retiré que par elles, et la raison ne porte que sur des `distincts` présents ; une ligne sans présomption
+levée ne peut donc pas changer. Les 121 lignes fr levées ou non établies, recompilées avec voisins : 2 changent (`12A4211`, `71F2455`), 119 sont
+identiques à l'index, 14 voisines des deux changées sont identiques.
+
+### Limite observée
+
+La forme (a) admet des paires qui ne sont pas un même individu, quand l'analyseur les lie par `meme` : « près de Jébus le Lévite » (`71F521` fr),
+« montre à Jean la Jérusalem » (`73G571` fr). Aucune correction : la spécification les admet.
 
 ### Tests
 
