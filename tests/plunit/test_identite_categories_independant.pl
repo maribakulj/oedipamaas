@@ -10,6 +10,8 @@
     sans attestation, la bloque ; le registre des défauts est déclaré absent.
 
     GÉNÉRATEURS : graine fixée 3112, et graine variable par la variable d'environnement OEDIPAMAAS_GRAINE_IDENTITE (affichée).
+    Quand une campagne exige que des genres de cas soient tirés, elle tire au-delà de N jusqu'à les avoir (tirer_couvrant/6, 20 × N
+    au plus) : la présence d'un genre ne dépend pas de la chance sur N cas.
 
     INTERFACES QUE LA SPEC NE NOMME PAS (dites ici, à vérifier contre l'implémentation ; chacune est isolée dans un seul prédicat) :
       - le calcul de la catégorie : aucun prédicat nommé ; les tests passent par codage:coder/5 puis sortie_noyau:codes_vers_json/6 et lisent
@@ -62,6 +64,23 @@ graine_variable(G) :-
 
 sig(F, S) :- signature_famille:signature(classe, F, S).
 
+% Campagnes dont la non-vacuité exige que des genres de cas soient tirés : les N premiers cas, puis d'autres tant qu'un genre de Requis
+% manque, 20 × N au plus. call(Cas, Genre) tire et contrôle un cas ; un cas en échec fait échouer la campagne. La suite aléatoire des N
+% premiers cas est celle d'une campagne de N cas.
+:- meta_predicate tirer_couvrant(+, +, +, +, 1, -).
+tirer_couvrant(Campagne, Graine, N, Requis, Cas, Genres) :-
+    Borne is 20 * N,
+    tirer_couvrant_(1, N-Borne, Requis, Cas, Campagne-Graine, Genres).
+tirer_couvrant_(I, N-Borne, Manquants0, Cas, Campagne-Graine, [K|Ks]) :-
+    (   call(Cas, K) -> true ; format(user_error, "~Ncampagne ~w, graine ~w : le cas ~d échoue~n", [Campagne, Graine, I]), fail ),
+    exclude(==(K), Manquants0, Manquants),
+    (   I >= N, Manquants == [] -> Ks = []
+    ;   I >= Borne
+    ->  format(user_error, "~Ncampagne ~w, graine ~w : ~q jamais tiré en ~d cas (borne 20 × ~d)~n", [Campagne, Graine, Manquants, I, N]),
+        fail
+    ;   I1 is I + 1,
+        tirer_couvrant_(I1, N-Borne, Manquants, Cas, Campagne-Graine, Ks) ).
+
 % une domain_error est levée (SPEC § A.2 : « toute entrée non conforme est une domain_error »)
 leve_domain_error(Goal) :-
     catch(( Goal -> R = vrai ; R = faux ), error(domain_error(_, _), _), R = domaine),
@@ -112,6 +131,23 @@ avec_monde(Langues, Entrees, Lignes, F, Goal) :-
 
 attestation(F, LQ, version_attestee(S, LQ, notations(['N']), qualification(essai, '2027-01-01', 'docs/essai.md'))) :- sig(F, S).
 exclusion(N, L, version_exclue(N, L, source_essai)).
+
+% le tirage des campagnes : des genres pris dans une suite écrite à la main (a au rang 1, b au rang Rang)
+genre_au_rang(Compteur, Rang, Genre) :-
+    arg(1, Compteur, I0), I is I0 + 1, nb_setarg(1, Compteur, I), ( I =:= Rang -> Genre = b ; Genre = a ).
+
+:- begin_tests(tirage_couvrant).
+% couvert dans les N premiers : exactement N cas, comme une campagne de N cas
+test(couvert_dans_les_n_premiers, [forall(member(Rang, [1, 5]))]) :-
+    tirer_couvrant(essai, 0, 5, [a, b], genre_au_rang(c(0), Rang), Gs), length(Gs, L), assertion(L == 5).
+% couvert après N : le tirage s'arrête au premier cas qui complète ; limite : le dernier rang permis, 20 × N
+test(couvert_apres_n, [forall(member(Rang, [6, 37, 100]))]) :-
+    tirer_couvrant(essai, 0, 5, [a, b], genre_au_rang(c(0), Rang), Gs), length(Gs, L), assertion(L == Rang).
+test(jamais_couvert_dans_la_borne, [fail]) :-
+    tirer_couvrant(essai, 0, 5, [a, b], genre_au_rang(c(0), 101), _).
+test(un_cas_en_echec_fait_echouer, [fail]) :-
+    tirer_couvrant(essai, 0, 5, [], [G]>>(G = a, fail), _).
+:- end_tests(tirage_couvrant).
 
 % =============================================================================================================================
 % A.1 : les paires libres. Oracle de force brute écrit d'après SPEC § A.1
@@ -460,9 +496,8 @@ test(forme_inconnue_refusee, [forall(member(E, [famille_justifiee(_), famille_ju
 % générateur : la signature d'une formule au hasard, les trois formes d'entrée ; l'attendu vient de l'oracle
 campagne_admission(Graine, N) :-
     set_random(seed(Graine)),
-    findall(G, ( between(1, N, _), formule_bien_formee(F), admission(F, Graine, G) ), Gs),
-    length(Gs, NG), assertion(NG =:= N),                                 % un cas en échec serait perdu par findall
-    forall(member(G, [vide, simple, coarg, evenements]), assertion(memberchk(G, Gs))).
+    tirer_couvrant(admission, Graine, N, [vide, simple, coarg, evenements], cas_admission(Graine), _).   % la campagne n'est pas vide
+cas_admission(Graine, Genre) :- formule_bien_formee(F), admission(F, Graine, Genre).
 admission(F, Graine, Genre) :-
     oracle_paires(F, PL), sig(F, S),
     (   deux_evenements(F) -> Genre = evenements                                    % W3
@@ -663,13 +698,17 @@ profils_parmi(Pool, Ps) :- random_between(1, 3, N), length(Ps, N), maplist({Pool
 
 campagne_w1(Graine, N) :-
     set_random(seed(Graine)),
-    findall(G, ( between(1, N, _), cas_w1(Graine, G) ), Gs),
-    length(Gs, NG), assertion(NG =:= N),                                 % un cas en échec serait perdu par findall
-    aggregate_all(count, member(mele, Gs), NM), aggregate_all(count, member(mele_exploitable, Gs), NX),
-    aggregate_all(count, member(mele_bloque, Gs), NB),
-    format(user_error, "~N% W1, graine ~w : preuves mêlées : ~d établis exploitables, ~d établis bloqués, ~d non établis, sur ~d~n",
-           [Graine, NX, NB, NM, N]),
-    assertion(NX + NB > N // 20), assertion(NX > 0), assertion(NB > 0).  % la campagne n'est pas vide, dans les deux sens
+    % la campagne n'est pas vide, dans les deux sens
+    tirer_couvrant(w1, Graine, N, [mele_exploitable, mele_bloque], cas_w1(Graine), Gs),
+    comptes_w1(Gs, NX, NB, NM), length(Gs, Tires),
+    format(user_error, "~N% W1, graine ~w : preuves mêlées : ~d établis exploitables, ~d établis bloqués, ~d non établis, \
+sur ~d cas tirés (minimum ~d)~n", [Graine, NX, NB, NM, Tires, N]),
+    % le taux de cas établis mêlés se juge sur les N premiers cas, sans tirage supplémentaire
+    length(Premiers, N), append(Premiers, _, Gs), comptes_w1(Premiers, NX1, NB1, _),
+    assertion(NX1 + NB1 > N // 20).
+comptes_w1(Gs, NX, NB, NM) :-
+    aggregate_all(count, member(mele_exploitable, Gs), NX), aggregate_all(count, member(mele_bloque, Gs), NB),
+    aggregate_all(count, member(mele, Gs), NM).
 cas_w1(Graine, Genre) :-
     q_au_hasard(F), profils_au_hasard(F, Profils),
     sig(F, S), graphe_de_profils(Profils, Es-X), index_essai([e('N', F, compilee, [])]), graphe(Es, X, G, _),
@@ -688,6 +727,8 @@ cas_w1(Graine, Genre) :-
 
 test(invariant_graine_fixee) :- campagne_w1(3112, 150).
 test(invariant_graine_variable) :- graine_variable(G), campagne_w1(G, 150).
+% régression : les 150 premiers cas de cette graine n'ont aucun établi bloqué (échec de la CI avant le tirage complémentaire)
+test(invariant_graine_761220) :- campagne_w1(761220, 150).
 
 :- end_tests(w1_preuves_hors_regime).
 
@@ -1457,9 +1498,8 @@ test(aucun_autre_champ_modifie, [forall(( member(Nom, [chien, aigle, georges]) )
 % générateur : des conditions retirées au hasard, plusieurs à la fois ; l'attendu est la table des règles
 campagne_categories(Graine, N) :-
     set_random(seed(Graine)),
-    findall(Cl, ( between(1, N, _), cas_categories(Graine, Cl) ), Cls),
-    length(Cls, NCls), assertion(NCls =:= N),
-    forall(member(C, ["conditionnel_qualifie", "exploratoire_non_qualifie", "hors_categorie"]), assertion(memberchk(C, Cls))).
+    tirer_couvrant(categories, Graine, N, ["conditionnel_qualifie", "exploratoire_non_qualifie", "hors_categorie"],
+                   cas_categories(Graine), _).                          % la campagne n'est pas vide
 appliquer_le_manque(_-D, C0, C) :- put_dict(D, C0, C).
 cas_categories(Graine, Cl) :-
     base(chien, C0),
@@ -1516,9 +1556,8 @@ controler_un_monde(Graine, M, Genre) :-
     ).
 campagne_versions(Graine, N) :-
     set_random(seed(Graine)),
-    findall(G, ( between(1, N, _), monde_au_hasard(M), controler_un_monde(Graine, M, G) ), Gs),
-    length(Gs, NG), assertion(NG =:= N),
-    assertion(memberchk(etablie, Gs)), assertion(memberchk(bloquee, Gs)).
+    tirer_couvrant(versions, Graine, N, [etablie, bloquee], cas_versions(Graine), _).   % la campagne n'est pas vide
+cas_versions(Graine, Genre) :- monde_au_hasard(M), controler_un_monde(Graine, M, Genre).
 
 :- begin_tests(v3_versions_par_code, [cleanup(vider_index)]).
 
