@@ -34,11 +34,12 @@ env:
   # sans le fichier, ou avec une autre empreinte, la construction échoue, sans repli). OEDIPAMAAS_MORPHOSEM_XLS (le chemin du fichier) reste
   # au niveau des étapes ou des jobs qui construisent la base : le job `tests` ne doit pas la voir (des tests en dépendent).
   MORPHOSEM_URL: https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls
-  # Seconde source, essayée après Princeton, avec des attentes croissantes (elle répond 429 aux exécuteurs trop pressants) : la
-  # copie de la même URL par l'Internet Archive. Le 01/01/2027, Princeton ne sert plus le fichier (certificat sans ce nom d'hôte ;
-  # en HTTP, renvoi vers www.cs.princeton.edu, qui répond 404). Le contenu est contrôlé par SHA_MORPHOSEM quelle que soit la
-  # source ; la source employée est écrite au journal ; une copie conforme est gardée dans le cache Actions du dépôt.
-  MORPHOSEM_URL_ARCHIVE: https://web.archive.org/web/2024id_/https://wordnetcode.princeton.edu/standoff-files/morphosemantic-links.xls
+  # Seconde source, essayée après Princeton : la copie du projet sur la branche de données, à un commit épinglé (hébergement
+  # décidé par la propriétaire le 02/01/2027 ; provenance et licence : ressources_0102/princeton/LISEZMOI.md de cette branche).
+  # Le 01/01/2027, Princeton ne sert plus le fichier (certificat sans ce nom d'hôte ; en HTTP, renvoi vers www.cs.princeton.edu,
+  # qui répond 404). Le contenu est contrôlé par SHA_MORPHOSEM quelle que soit la source ; la source employée est écrite au
+  # journal ; une copie conforme est gardée dans le cache Actions du dépôt.
+  MORPHOSEM_URL_PROJET: https://raw.githubusercontent.com/maribakulj/oedipamaas/4f1eb72d6fa21eb6013a055024ce822ce98116bd/ressources_0102/princeton/morphosemantic-links.xls
   SHA_MORPHOSEM: 6fd954785e04295c62ab7dd81a802f4bc53ce90e39a1fa0e33e23cd3db99068b      # morphosemantic-links.xls (3 415 040 octets)
 
 jobs:
@@ -76,8 +77,8 @@ jobs:
   # Le lecteur : UDPipe 1 est compilé depuis ses sources (commit épinglé) ; les modèles UD 2.5 (CC BY-NC-SA 4.0, non redistribuables)
   # sont TÉLÉCHARGÉS depuis leur source officielle (LINDAT) à chaque exécution, avec contrôle de leur empreinte SHA-256, et ne sont ni
   # commités ni mis en cache ni publiés. Seul le binaire compilé est mis en cache. Il en va de même du fichier des liens
-  # morphosémantiques de Princeton (MORPHOSEM_URL, SHA_MORPHOSEM) : empreinte contrôlée, jamais redistribué, gardé dans le cache
-  # Actions du dépôt (clé = empreinte ; la licence de WordNet le permet) depuis que Princeton ne le sert plus (01/01/2027) ;
+  # morphosémantiques de Princeton (MORPHOSEM_URL, SHA_MORPHOSEM) : empreinte contrôlée, copie du projet sur la branche de données et
+  # dans le cache Actions du dépôt (clé = empreinte) depuis que Princeton ne le sert plus (01/01/2027, décision de la propriétaire) ;
   # la base de la CI est compilée avec ces liens (xlrd, épinglé dans outils/ci/requirements-ci.in, les lit).
   chaine-complete-sur-extraits:
     if: github.event_name != 'schedule'
@@ -115,7 +116,7 @@ jobs:
           cp src/udpipe /home/runner/udpipe-ci/udpipe
       - name: "Empreinte du binaire UDPipe (journal, non bloquant : construction non reproductible, aucune valeur déclarée)"
         run: sha256sum /home/runner/udpipe-ci/udpipe | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Modèles d'UDPipe (téléchargés depuis LINDAT, empreinte contrôlée ; jamais redistribués)
+      - name: Modèles d'UDPipe (téléchargés depuis LINDAT, empreinte contrôlée ; copie du projet en seconde source)
         run: |
           set -euo pipefail
           mkdir -p "$OEDIPAMAAS_MODELES" && cd "$OEDIPAMAAS_MODELES"
@@ -135,7 +136,7 @@ jobs:
         with:
           path: /home/runner/morphosem-ci/morphosemantic-links.xls
           key: morphosem-${{ env.SHA_MORPHOSEM }}
-      - name: Liens morphosémantiques de WordNet (téléchargés si absents du cache ; empreinte toujours contrôlée ; jamais redistribués)
+      - name: Liens morphosémantiques de WordNet (téléchargés si absents du cache ; empreinte toujours contrôlée ; copie du projet en seconde source)
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$OEDIPAMAAS_MORPHOSEM_XLS")"
@@ -144,9 +145,9 @@ jobs:
           fi
           rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
           obtenu=""
-          for attente in 0 30 60 120; do
+          for attente in 0 30 60; do
             sleep "$attente"
-            for url in "$MORPHOSEM_URL" "$MORPHOSEM_URL_ARCHIVE"; do
+            for url in "$MORPHOSEM_URL" "$MORPHOSEM_URL_PROJET"; do
               if curl -sSfL --max-time 180 -o "$OEDIPAMAAS_MORPHOSEM_XLS" "$url" \
                  && echo "$SHA_MORPHOSEM  $OEDIPAMAAS_MORPHOSEM_XLS" | sha256sum -c -; then obtenu="$url"; break; fi
               rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
@@ -231,7 +232,7 @@ jobs:
           cp src/udpipe /home/runner/udpipe-ci/udpipe
       - name: "Empreinte du binaire UDPipe (journal, non bloquant : construction non reproductible, aucune valeur déclarée)"
         run: sha256sum /home/runner/udpipe-ci/udpipe | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Modèles d'UDPipe (téléchargés depuis LINDAT, empreinte contrôlée ; jamais redistribués)
+      - name: Modèles d'UDPipe (téléchargés depuis LINDAT, empreinte contrôlée ; copie du projet en seconde source)
         env:
           OEDIPAMAAS_UDPIPE: /home/runner/udpipe-ci/udpipe
           OEDIPAMAAS_MODELES: /home/runner/udpipe-ci/modeles
@@ -254,7 +255,7 @@ jobs:
         with:
           path: /home/runner/morphosem-ci/morphosemantic-links.xls
           key: morphosem-${{ env.SHA_MORPHOSEM }}
-      - name: Liens morphosémantiques de WordNet (téléchargés si absents du cache ; empreinte toujours contrôlée ; jamais redistribués)
+      - name: Liens morphosémantiques de WordNet (téléchargés si absents du cache ; empreinte toujours contrôlée ; copie du projet en seconde source)
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$OEDIPAMAAS_MORPHOSEM_XLS")"
@@ -263,9 +264,9 @@ jobs:
           fi
           rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
           obtenu=""
-          for attente in 0 30 60 120; do
+          for attente in 0 30 60; do
             sleep "$attente"
-            for url in "$MORPHOSEM_URL" "$MORPHOSEM_URL_ARCHIVE"; do
+            for url in "$MORPHOSEM_URL" "$MORPHOSEM_URL_PROJET"; do
               if curl -sSfL --max-time 180 -o "$OEDIPAMAAS_MORPHOSEM_XLS" "$url" \
                  && echo "$SHA_MORPHOSEM  $OEDIPAMAAS_MORPHOSEM_XLS" | sha256sum -c -; then obtenu="$url"; break; fi
               rm -f "$OEDIPAMAAS_MORPHOSEM_XLS"
