@@ -17,7 +17,8 @@
 
     Parties lues : la partie propre et les parties de gabarit. La partie propre d'un individu ou d'un recit (la notice) n'a que le bilan
     des mots, le nom exigé y comptant comme porté : ni liens, ni polarité ; ce qui reste n'est pas dit perdu, mais non examiné (FDEF-8).
-    FDEF-10 : « other » et « autre » ne sont jamais dispensés comme métalangage ni par leur fonction (bilan_par_couverture/5).
+    FDEF-10 : dans la partie propre, « other » et « autre » ne sont dispensés ni comme métalangage ni par leur fonction
+    (bilan_par_couverture/5) ; en tête d'un aspect ils restent du métalangage.
     Catégorie d'un mot (FDEF-1) : dispense(Classe) (bilan_mots : de position, de fonction, de fréquence ; en plus
     implique_par_la_personne, lettre_doublee), porte (son occurrence est dans l'origine d'une unité de la trace ; un comparatif ou un
     superlatif dont la forme diffère du lemme doit de plus être porté par sa forme, DEG), marque_de_lien, reste(Classe).

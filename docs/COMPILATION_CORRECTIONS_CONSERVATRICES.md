@@ -1152,7 +1152,8 @@ L'index écrit pour chaque définition `fidelite(N, L, Lexique, Structure)`, cha
 - **Le nom d'un autre référent (FDEF-9).** Un nom admis, strictement contenu (en mots) dans le nom-clé de la notation, quand la forme de la
   clé dit un autre référent : membre d'une coordination (&, and, et), groupe dit avec un numéral cardinal (en chiffres ou en lettres ; un
   chiffre romain n'en est pas un), possesseur (génitif, ou X de « R of X »). Raison `nom_d_un_autre_referent(Nom, Cle)`.
-- **« other », « autre » (FDEF-10).** Un mot d'altérité n'est dispensé ni comme métalangage en tête ni par sa fonction, dans les deux langues.
+- **« other », « autre » (FDEF-10).** Dans la partie propre, un mot d'altérité n'est dispensé ni comme métalangage en tête ni par sa
+  fonction, dans les deux langues. En tête d'un aspect, il reste du métalangage (il renvoie aux notations sœurs, comme « specific aspects »).
 
 Limites :
 - la polarité est celle du lecteur, avec ses erreurs ;
