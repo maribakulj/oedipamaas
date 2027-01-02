@@ -149,7 +149,7 @@ Première mesure Stanza (code `2e553ebc`) : 156 lignes levées, 216 avec la rais
 Hékal », l'exemple même de la spécification) et `71F2455` fr (« Jephté au Seigneur »). La règle des amalgames (§ 15.2) ne fait que restreindre les
 identités établies : `distincts` n'est retiré que par elles, et la raison ne porte que sur des `distincts` présents ; une ligne sans présomption
 levée ne peut donc pas changer. Les 121 lignes fr levées ou non établies, recompilées avec voisins : 2 changent (`12A4211`, `71F2455`), 119 sont
-identiques à l'index, 14 voisines des deux changées sont identiques. Reconstruction complète ensuite (`--depuis=definitions_index`, code `c6cd9639`) :
+identiques à l'index, 14 voisines des deux changées sont identiques. Reconstruction complète ensuite (`--depuis=definitions_index`, code `c6cd9639`, puis `02c5525e`) :
 `requetes_index.pl` est identique à l'octet à l'index corrigé par lignes (`2653e735…`) et `definitions_index.pl` à celui de `main`.
 
 ### Limite observée
@@ -157,6 +157,27 @@ identiques à l'index, 14 voisines des deux changées sont identiques. Reconstru
 La forme (a) admet des paires qui ne sont pas un même individu, quand l'analyseur les lie par `meme` : « près de Jébus le Lévite » (`71F521` fr),
 « montre à Jean la Jérusalem » (`73G571` fr). Aucune correction : la spécification les admet.
 
-### Tests
+### Références du flux
 
-(en cours)
+L'index des extraits de la CI change d'une ligne (`71A3` en, qui reçoit `identite_non_etablie('GARDEN','GENESIS')`) : dix-septième étape refaite
+pour la v0.2 (`tests/donnees_flux/LISEZMOI.md`). Seule `versions.base` change dans les sorties ; `test_chaine_ci_flux.py` : 45 réussis.
+
+### Tests (base Stanza de la branche)
+
+Première passe sur le code `c6cd9639` : la séparation de la dernière étape en `compiler_sans_identites/3` contournait `compiler/3`, que des tests
+doublent ou lisent (`test_fcr_degre`, `test_fcr_v08`, `test_ordre_coordination_fcr`, `test_renforcement_branchements` échouaient). Corrigé
+(`compiler/3` reste le point d'entrée d'une ligne) ; ces quatre fichiers passent, `requetes_index.pl` et `definitions_index.pl` reconstruits sont
+identiques à l'octet. UDPipe n'a pas été reconstruit après cette correction de structure.
+
+- `test_heritage_noms.pl` : 104 tests réussis. `test_coord_classes_spec.pl` : 697 réussis, 12 échecs (`coord_plafond`, 11 ;
+  `coord_metamorphique`, 1), les mêmes sur `main` ; `coord_requete` réussit.
+- `test_lot3_detecteurs_impl.pl` : 2 échecs, aussi sur `main` (10 542 `compilee` sur `main`, 10 540 sur la branche : les deux perdues).
+- `test_compilation_fidelite.pl`, 1 échec dû à la règle : `c9_jumelle_non_prise_en_charge_11H_MARK_51_fr` suppose que `compiler/3` rende
+  `11H(MARK)51` fr `compilee` ; elle porte `identite_non_etablie('MARC','ANIANUS')`. La ligne de l'index est `partielle` des deux côtés.
+- `test_distinction_noms.pl`, 118 réussis, 8 échecs : 7 tests sur libellés réels, qui dans le fichier entier ne chargent pas la morphologie (un
+  groupe antérieur déclare `iconclass:n/1`, et `charger_base/1` se croit chargé) ; `d2_seuls_retraits_raison_et_baisses`, qui exige la famille
+  inchangée (64 lignes perdent le seul foncteur `distincts`). Les groupes sur libellés réels joués seuls : 6 réussis et 1 échec sous Stanza
+  (`11D3371` fr : pas de second nom propre sous cet analyseur) ; sous UDPipe, 4 réussis et 3 échecs (`71X2` en, `94L3291` fr et en : pas de
+  `meme` sous cet analyseur). Aucun test n'est modifié.
+- Tous les autres fichiers qui touchent `requetes_iconclass` réussissent.
+
